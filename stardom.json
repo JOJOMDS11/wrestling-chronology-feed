@@ -1432,6 +1432,105 @@
         "sources": []
       },
       {
+        "id": "stardom:2025-04-02:stardom-nighter-2025-in-korakuen-apr",
+        "company": "stardom",
+        "date": "2025-04-02",
+        "year": 2025,
+        "title": "STARDOM NIGHTER 2025 in KORAKUEN Apr.",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202504",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2025-04-06:stardom-dream-in-anjo",
+        "company": "stardom",
+        "date": "2025-04-06",
+        "year": 2025,
+        "title": "STARDOM DREAM in ANJO〜中野たむ凱旋〜",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202504",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2025-04-10:stardom-in-osaka-2025-apr",
+        "company": "stardom",
+        "date": "2025-04-10",
+        "year": 2025,
+        "title": "STARDOM in OSAKA 2025 Apr.",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202504",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2025-04-11:stardom-in-sakae-2025-apr-day1",
+        "company": "stardom",
+        "date": "2025-04-11",
+        "year": 2025,
+        "title": "STARDOM in SAKAE 2025 Apr. ～Day1～",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202504",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2025-04-12:stardom-in-sakae-2025-apr-day2",
+        "company": "stardom",
+        "date": "2025-04-12",
+        "year": 2025,
+        "title": "STARDOM in SAKAE 2025 Apr. ～Day2～",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202504",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2025-04-13:stardom-in-hamamatsu-2025",
+        "company": "stardom",
+        "date": "2025-04-13",
+        "year": 2025,
+        "title": "STARDOM in HAMAMATSU 2025",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202504",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2025-04-18:stardom-american-dream-2025-in-sin-city",
+        "company": "stardom",
+        "date": "2025-04-18",
+        "year": 2025,
+        "title": "STARDOM American Dream 2025 in Sin City",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202504",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2025-04-19:stardom-american-dream-2025-in-neon-city",
+        "company": "stardom",
+        "date": "2025-04-19",
+        "year": 2025,
+        "title": "STARDOM American Dream 2025 in Neon City",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202504",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2025-04-24:stardom-nighter-2025-in-korakuen-apr-2",
+        "company": "stardom",
+        "date": "2025-04-24",
+        "year": 2025,
+        "title": "STARDOM NIGHTER 2025 in KORAKUEN Apr.2",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202504",
+        "provisional": false,
+        "sources": []
+      },
+      {
         "id": "stardom:2025-04-27:all-star-grand-queendom-2025",
         "company": "stardom",
         "date": "2025-04-27",
@@ -1439,6 +1538,248 @@
         "title": "ALL STAR GRAND QUEENDOM 2025",
         "show": "PPV",
         "official_url": "https://wwr-stardom.com/en/event/20250427-yokohama/",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2025-04-27:divinez-presents-all-star-grand-queendom-2025",
+        "company": "stardom",
+        "date": "2025-04-27",
+        "year": 2025,
+        "title": "カードファイト!! ヴァンガード Divinez presents ALL STAR GRAND QUEENDOM 2025",
+        "show": "PPV",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202504",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2025-04-29:stardom-golden-week-fight-tour-2025-in-fukuyama",
+        "company": "stardom",
+        "date": "2025-04-29",
+        "year": 2025,
+        "title": "STARDOM Golden Week Fight Tour 2025 in FUKUYAMA",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202504",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2025-05-01:stardom-golden-week-fight-tour-2025-in-takamatsu-presents",
+        "company": "stardom",
+        "date": "2025-05-01",
+        "year": 2025,
+        "title": "STARDOM Golden Week Fight Tour 2025 in TAKAMATSU～イレブンリース presents 高松大会～",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202505",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2025-05-03:stardom-golden-week-fight-tour-2025-in-kumamoto",
+        "company": "stardom",
+        "date": "2025-05-03",
+        "year": 2025,
+        "title": "STARDOM Golden Week Fight Tour 2025 in KUMAMOTO",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202505",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2025-05-05:stardom-golden-week-fight-tour-2025-in-satsuma-sendai-presents",
+        "company": "stardom",
+        "date": "2025-05-05",
+        "year": 2025,
+        "title": "STARDOM Golden Week Fight Tour 2025 in SATSUMA-SENDAI』ドリームパスポートpresents 薩摩川内大会",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202505",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2025-05-06:stardom-golden-week-fight-tour-2025-in-fukuoka",
+        "company": "stardom",
+        "date": "2025-05-06",
+        "year": 2025,
+        "title": "STARDOM Golden Week Fight Tour 2025 in FUKUOKA",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202505",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2025-05-09:stomping-presents-new-blood21",
+        "company": "stardom",
+        "date": "2025-05-09",
+        "year": 2025,
+        "title": "プロレスファン必携アプリSTOMPING Presents NEW BLOOD21",
+        "show": "New Blood",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202505",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2025-05-11:stardom-in-korakuen-2025-may",
+        "company": "stardom",
+        "date": "2025-05-11",
+        "year": 2025,
+        "title": "STARDOM in KORAKUEN 2025 May.",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202505",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2025-05-17:stardom-in-nagano-2025-may",
+        "company": "stardom",
+        "date": "2025-05-17",
+        "year": 2025,
+        "title": "STARDOM in NAGANO 2025 May.",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202505",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2025-05-18:stardom-in-toyama-2025-belle-hair-room-presents",
+        "company": "stardom",
+        "date": "2025-05-18",
+        "year": 2025,
+        "title": "STARDOM in TOYAMA 2025～BELLE HAIR ROOM presents 富山大会～",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202505",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2025-05-21:stardom-nighter-2025-in-korakuen-may",
+        "company": "stardom",
+        "date": "2025-05-21",
+        "year": 2025,
+        "title": "STARDOM NIGHTER 2025　in KORAKUEN May.",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202505",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2025-05-24:stardom-in-osaka-2025-may",
+        "company": "stardom",
+        "date": "2025-05-24",
+        "year": 2025,
+        "title": "STARDOM in OSAKA 2025 May.",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202505",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2025-05-25:stardom-in-kyoto-2025-may",
+        "company": "stardom",
+        "date": "2025-05-25",
+        "year": 2025,
+        "title": "STARDOM in KYOTO 2025 May.",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202505",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2025-06-04:stomping-presents-new-blood22",
+        "company": "stardom",
+        "date": "2025-06-04",
+        "year": 2025,
+        "title": "プロレスファン必携アプリSTOMPING Presents NEW BLOOD22",
+        "show": "New Blood",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202506",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2025-06-08:stardom-in-korakuen-2025-jun",
+        "company": "stardom",
+        "date": "2025-06-08",
+        "year": 2025,
+        "title": "STARDOM in KORAKUEN 2025 Jun.",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202506",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2025-06-14:stardom-in-numazu-2025",
+        "company": "stardom",
+        "date": "2025-06-14",
+        "year": 2025,
+        "title": "STARDOM in NUMAZU 2025",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202506",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2025-06-15:stardom-in-maibara-2025-jun",
+        "company": "stardom",
+        "date": "2025-06-15",
+        "year": 2025,
+        "title": "STARDOM in MAIBARA 2025 Jun.",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202506",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2025-06-21:stardom-the-conversion-2025",
+        "company": "stardom",
+        "date": "2025-06-21",
+        "year": 2025,
+        "title": "STARDOM THE CONVERSION 2025",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202506",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2025-06-25:stardom-in-osaka-2025-jun",
+        "company": "stardom",
+        "date": "2025-06-25",
+        "year": 2025,
+        "title": "STARDOM in OSAKA 2025 Jun.",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202506",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2025-06-27:stardom-in-kochi-2025-presents",
+        "company": "stardom",
+        "date": "2025-06-27",
+        "year": 2025,
+        "title": "STARDOM in KOCHI 2025 ～まつもとデイクリニックpresents 高知大会～",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202506",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2025-06-28:stardom-in-matsue-2025",
+        "company": "stardom",
+        "date": "2025-06-28",
+        "year": 2025,
+        "title": "STARDOM in MATSUE 2025 〜鹿島沙希凱旋〜",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202506",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2025-06-29:stardom-in-okayama-2025-jun",
+        "company": "stardom",
+        "date": "2025-06-29",
+        "year": 2025,
+        "title": "STARDOM in OKAYAMA 2025 Jun.",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202506",
         "provisional": false,
         "sources": []
       },
@@ -1692,7 +2033,10 @@
     24299,
     24300,
     24301,
-    24302
+    24302,
+    24303,
+    24304,
+    24305
   ],
-  "historyCursor": 24303
+  "historyCursor": 24306
 }
