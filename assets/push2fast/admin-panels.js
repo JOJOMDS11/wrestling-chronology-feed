@@ -1,9 +1,9 @@
-import {cageControls} from './cage2001.js?v=20113';
-import {detectPart} from './multipart1943.js?v=20113';
-import {chooseEvent,namedMatch,stage,eventName,numericDates,displayEventTitle,normalized} from './identity1940.js?v=20113';
-import {openPartialEditor} from './partial-matches.js?v=20113';
-import {mountDmMonitor,isDmUrl} from './dm-monitor.js?v=20113';
-import {mountAdminTools} from './admin-tools.js?v=20113';
+import {cageControls} from './cage2001.js?v=20114';
+import {detectPart} from './multipart1943.js?v=20114';
+import {chooseEvent,namedMatch,stage,eventName,numericDates,displayEventTitle,normalized} from './identity1940.js?v=20114';
+import {openPartialEditor} from './partial-matches.js?v=20114';
+import {mountDmMonitor,isDmUrl} from './dm-monitor.js?v=20114';
+import {mountAdminTools} from './admin-tools.js?v=20114';
 // JOJO PUSH 2 FAST — admin-panels
 // Shared state is passed explicitly through the runtime; no globals or eval.
 export function create_admin_panels(__jojoRuntime){

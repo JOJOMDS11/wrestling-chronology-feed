@@ -1,10 +1,10 @@
-import {dailymotionSpec} from './dailymotion.js?v=20113';
-import {numericDates,stage,eventName,suggestEventKind} from './identity1940.js?v=20113';
-import {cageControls} from './cage2001.js?v=20113';
-import {detectPart,coverage,partNumber} from './multipart1943.js?v=20113';
-import {openSync,openSyncPicker,createMissing} from './legend-sync.js?v=20113';
-import {dmApi} from './dm-monitor.js?v=20113';
-import {openPartialEditor,publicVideo,previewDmCandidate,mountDmTools} from './partial-matches.js?v=20113';
+import {dailymotionSpec} from './dailymotion.js?v=20114';
+import {numericDates,stage,eventName,suggestEventKind} from './identity1940.js?v=20114';
+import {cageControls} from './cage2001.js?v=20114';
+import {detectPart,coverage,partNumber} from './multipart1943.js?v=20114';
+import {openSync,openSyncPicker,createMissing} from './legend-sync.js?v=20114';
+import {dmApi} from './dm-monitor.js?v=20114';
+import {openPartialEditor,publicVideo,previewDmCandidate,mountDmTools} from './partial-matches.js?v=20114';
 const P='community_critic_partial_garimpo_',names={youtube:'YouTube · canais oficiais',okru:'OK.ru',bilibili:'Bilibili',dailymotion:'Dailymotion',archive:'Internet Archive',nv:'Wrestling NV · metadados'};
 const E=(tag,t='',cls='')=>{const x=document.createElement(tag);x.textContent=t;if(cls)x.className=cls;return x};
 const B=(t,fn,primary=false)=>{const b=E('button',t,'act '+(primary?'primary':'secondary'));b.type='button';b.onclick=fn;return b};

@@ -1,4 +1,5 @@
-import {requestCage,cageJobText,watchCageJob} from './cage2001.js?v=20113';
+import {searchCardNotes,bindShowSearch} from './web-notes-rc112.js?v=20114';
+import {requestCage,cageJobText,watchCageJob} from './cage2001.js?v=20114';
 
 const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n;};
 const button=(label,click)=>{const b=el('button',label,'act secondary');b.type='button';b.onclick=click;return b;};
@@ -129,9 +130,9 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   }).finally(()=>jobs.delete(key));
   jobs.set(key,promise);return promise;
  }
- const general=()=>stage('event','Nota geral do show');
+ const general=async()=>{sections.get('web-show')?.remove();const box=el('section','','rc5-stage');sections.set('web-show',box);output.append(box);box.append(el('strong','Nota geral do show · CAGEMATCH'));const score=field(box,'Nota geral (0–10)');score.type='number';score.min=0;score.max=10;score.step='.01';const ref=field(box,'Referência exata do show');ref.type='url';ref.value=reference.value;const msg=el('p','','jc-note');const search=bindShowSearch(R,event,score,ref,msg);box.append(search,button('Salvar nota geral verificada',async()=>{if(!active()||score.value===''||!confirm('Confirma a nota geral e referência?'))return;try{await R.jojoAccount('community_sync1928_event_cage_set',{id:event.id,score:Number(score.value),reference:ref.value,verified:true});msg.textContent='Nota geral salva.';R.jcRefreshSummaries?.(true);box.append(button('Atualizar card / notas',onSaved));}catch(e){msg.textContent=e.message;}}),msg);await search.onclick();};
  const card=()=>stage('card','Metadados do card');
- const matchNotes=()=>stage('guide','Notas das lutas · WON + CAGEMATCH','both');
+ const matchNotes=async()=>{if(jobs.has('web-card'))return jobs.get('web-card');sections.get('web-card')?.remove();const box=el('section','','rc5-stage');output.append(box);sections.set('web-card',box);const promise=(async()=>{await ensureReady();if(active())await searchCardNotes(R,event.id,box,()=>active()&&box.isConnected,onSaved);})().catch(e=>{if(active())box.textContent=e.message;}).finally(()=>jobs.delete('web-card'));jobs.set('web-card',promise);return promise;};
  let syncing=false;
  actions.append(button('Buscar notas das lutas (WON + CAGEMATCH)',matchNotes),button('Buscar card',card),button('Buscar nota do show (CAGEMATCH)',general),button('Sincronizar tudo',async()=>{
    if(syncing)return;syncing=true;

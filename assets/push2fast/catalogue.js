@@ -1,7 +1,7 @@
-import {multipartLabel} from './multipart1943.js?v=20113';
-import {displayEventTitle,stage,eventName} from './identity1940.js?v=20113';
-import {loadPartialIndex,enrichPreview,partialInfo,hasContent,contentFits,partialText} from './partial-index.js?v=20113';
-import {loadManualEvents} from './legend-sync.js?v=20113';
+import {multipartLabel} from './multipart1943.js?v=20114';
+import {displayEventTitle,stage,eventName} from './identity1940.js?v=20114';
+import {loadPartialIndex,enrichPreview,partialInfo,hasContent,contentFits,partialText} from './partial-index.js?v=20114';
+import {loadManualEvents} from './legend-sync.js?v=20114';
 // JOJO PUSH 2 FAST — catalogue
 // Shared state is passed explicitly through the runtime; no globals or eval.
 export function create_catalogue(__jojoRuntime){
