@@ -1,7 +1,7 @@
-import {bindShowSearch} from './web-notes-rc112.js?v=20114';
-import {metadataApi} from './cards-admin-rc7.js?v=20114';
-import {ratingReveal} from './ratings-preference-rc9.js?v=20114';
-import {exactEvent,openSync} from './legend-sync.js?v=20114';
+import {bindShowSearch} from './web-notes-rc112.js?v=20116';
+import {metadataApi} from './cards-admin-rc7.js?v=20116';
+import {ratingReveal} from './ratings-preference-rc9.js?v=20116';
+import {exactEvent,openSync} from './legend-sync.js?v=20116';
 const E=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;return n;};
 const B=(label,fn)=>{const b=E('button',label,'act secondary');b.type='button';b.onclick=fn;return b;};
 export function mergeHistoricalRatings(base,extra){

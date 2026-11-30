@@ -1,7 +1,7 @@
-import {mountCardAdmin} from './card-admin-rc5.js?v=20114';
-import {lookupEvent,cageJobText,watchCageJob,cageReference,watchCardJob,cardJobText} from './cage2001.js?v=20114';
-import {suggestEventKind} from './identity1940.js?v=20114';
-import {mergeRatings} from './legend-ratings.js?v=20114';
+import {mountCardAdmin} from './card-admin-rc5.js?v=20116';
+import {lookupEvent,cageJobText,watchCageJob,cageReference,watchCardJob,cardJobText} from './cage2001.js?v=20116';
+import {suggestEventKind} from './identity1940.js?v=20116';
+import {mergeRatings} from './legend-ratings.js?v=20116';
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const eventNorm=s=>norm(String(s||'').replace(/\s+#\d+\s*$/,'')).replace(/^(?:(?:wwe|wwf|njpw|aew|tna|roh|stardom|nxt) )+/,'').replace(/\b(?:tag|day|night|dia|noite)\s*0*(\d+)\b/g,' day $1').replace(/\b(?:19|20)\d{2}\b/g,'').trim().replace(/\s+/g,' ');
 const coOf=r=>r._company||r.company;

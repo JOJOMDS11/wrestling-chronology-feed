@@ -1,6 +1,6 @@
 // JOJO 2.0: bindings between the selected Stitch structural shells and the existing runtime.
 // No catalogue, access code, demo scores or simulated user data is stored here.
-import {hasContent} from './partial-index.js?v=20114';
+import {hasContent} from './partial-index.js?v=20116';
 export function install20(R){
  const mounted=document.getElementById('stHeroImg');if(!mounted||mounted.dataset.rc7Mounted)return;mounted.dataset.rc7Mounted='1';
  const $=id=>document.getElementById(id), E=(tag,cls='',text='')=>{let e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}, B=(text,fn,cls='act secondary')=>{let b=E('button',cls,text);b.type='button';b.onclick=fn;return b};

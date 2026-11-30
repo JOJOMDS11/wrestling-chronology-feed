@@ -1,9 +1,9 @@
-import {cageControls} from './cage2001.js?v=20114';
-import {detectPart} from './multipart1943.js?v=20114';
-import {chooseEvent,namedMatch,stage,eventName,numericDates,displayEventTitle,normalized} from './identity1940.js?v=20114';
-import {openPartialEditor} from './partial-matches.js?v=20114';
-import {mountDmMonitor,isDmUrl} from './dm-monitor.js?v=20114';
-import {mountAdminTools} from './admin-tools.js?v=20114';
+import {cageControls} from './cage2001.js?v=20116';
+import {detectPart} from './multipart1943.js?v=20116';
+import {chooseEvent,namedMatch,stage,eventName,numericDates,displayEventTitle,normalized} from './identity1940.js?v=20116';
+import {openPartialEditor} from './partial-matches.js?v=20116';
+import {mountDmMonitor,isDmUrl} from './dm-monitor.js?v=20116';
+import {mountAdminTools} from './admin-tools.js?v=20116';
 // JOJO PUSH 2 FAST — admin-panels
 // Shared state is passed explicitly through the runtime; no globals or eval.
 export function create_admin_panels(__jojoRuntime){
@@ -388,6 +388,7 @@ function initReviewPanel(){
  });
  var pfReviewJob=null;
  function load(silent){if(!(0,__jojoRuntime.jojoIsAdmin)())return Promise.resolve();if(pfReviewJob)return pfReviewJob;pfReviewJob=(0,__jojoRuntime.pfFullCatalogues)().then(()=>loadCore(silent)).catch(e=>{candidateLoadState='error';setMsg('Catálogo indisponível: '+e.message)}).finally(()=>{pfReviewJob=null});return pfReviewJob}
+ __jojoRuntime.rc116AutoMatchCandidates=async()=>{if(!__jojoRuntime.jojoIsAdmin())throw Error('Apenas administradores');await load(true);if(!__jojoRuntime.jojoIsAdmin())throw Error('Sessão alterada');if(candidateLoadState!=='ok')throw Error('AutoMatch indisponível');return pendingList().slice();};
  function loadCore(silent){
   candidateLoadState='loading';
   if(!silent)setMsg('Consultando candidatos e aprovações na Oracle e Internet Archive…');
