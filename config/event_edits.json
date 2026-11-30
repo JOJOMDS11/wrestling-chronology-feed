@@ -1020,19 +1020,23 @@
       "updatedAt": "2026-11-29T01:17:09Z"
     },
     "lucha:s01e01": {
-      "revision": 2,
+      "revision": 3,
       "removed": [],
       "added": [
         {
           "type": "bilibili",
           "videoId": "4787877764930048",
           "url": "https://www.bilibili.tv/en/video/4787877764930048",
-          "label": "Adição manual · bilibili"
+          "label": "Adição manual · bilibili",
+          "part": 0,
+          "partTotal": 0
         }
       ],
       "sourceThumbnails": {},
+      "sourceParts": {},
+      "sourceEmbeds": {},
       "thumbnailUrl": "https://i.ytimg.com/vi/3VHcv05e6gI/maxresdefault.jpg",
-      "updatedAt": "2026-11-28T21:54:07Z"
+      "updatedAt": "2026-11-30T17:15:28Z"
     },
     "lucha:s01e02": {
       "revision": 1,
@@ -1446,6 +1450,173 @@
       "sourceEmbeds": {},
       "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/en/c/ca/War_of_the_Worlds_2016.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
       "updatedAt": "2026-11-30T05:28:29Z"
+    },
+    "njpw:2018-06-09:ppv:content": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "sourceParts": {
+        "archive|https://archive.org/download/NJPWContent/NJPW.2018.06.09.Dominion.6.9.In.Osaka-Jo.Hall.ENGLISH.WEB.h264-LATE.mp4": {
+          "part": 0,
+          "partTotal": 0
+        }
+      },
+      "sourceEmbeds": {},
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/en/c/c2/NJPW_Dominion_6.9_in_Osaka-jo_Hall.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+      "updatedAt": "2026-11-30T13:47:33Z"
+    },
+    "auto:roh:2026-11-26:honorclub": {
+      "revision": 1,
+      "removed": [],
+      "added": [
+        {
+          "type": "okru",
+          "videoId": "18318429522528",
+          "url": "https://ok.ru/video/18318429522528",
+          "label": "Adição manual · okru",
+          "part": 0,
+          "partTotal": 0
+        }
+      ],
+      "sourceThumbnails": {},
+      "sourceParts": {},
+      "sourceEmbeds": {},
+      "thumbnailUrl": "https://pbs.twimg.com/media/HYKvGzIXMAA_WIc?format=jpg&name=large",
+      "updatedAt": "2026-11-30T14:07:10Z"
+    },
+    "lucha:s01e08": {
+      "revision": 2,
+      "removed": [],
+      "added": [
+        {
+          "type": "bilibili",
+          "videoId": "4787922796419584",
+          "url": "https://www.bilibili.tv/en/video/4787922796419584",
+          "label": "Adição manual · bilibili",
+          "part": 0,
+          "partTotal": 0
+        }
+      ],
+      "sourceThumbnails": {},
+      "sourceParts": {},
+      "sourceEmbeds": {},
+      "thumbnailUrl": "https://i.ytimg.com/vi/6fFGNXo39dE/hqdefault.jpg",
+      "updatedAt": "2026-11-30T17:15:39Z"
+    },
+    "lucha:s01e09": {
+      "revision": 3,
+      "removed": [],
+      "added": [
+        {
+          "type": "bilibili",
+          "videoId": "4787925538970112",
+          "url": "https://www.bilibili.tv/en/video/4787925538970112",
+          "label": "Adição manual · bilibili",
+          "part": 0,
+          "partTotal": 0
+        }
+      ],
+      "sourceThumbnails": {},
+      "sourceParts": {},
+      "sourceEmbeds": {},
+      "thumbnailUrl": "https://m.media-amazon.com/images/M/MV5BZDc5N2MzYjktOTRmMy00NDFmLWI5ZTEtZjhkMWE0N2VjMGU0XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+      "updatedAt": "2026-11-30T17:16:39Z"
+    },
+    "lucha:s01e10": {
+      "revision": 1,
+      "removed": [],
+      "added": [
+        {
+          "type": "bilibili",
+          "videoId": "4787925647104512",
+          "url": "https://www.bilibili.tv/en/video/4787925647104512",
+          "label": "Adição manual · bilibili",
+          "part": 0,
+          "partTotal": 0
+        }
+      ],
+      "sourceThumbnails": {},
+      "sourceParts": {},
+      "sourceEmbeds": {},
+      "thumbnailUrl": "https://luchaunderground.com/wp-content/uploads/2024/05/S1E10.jpeg",
+      "updatedAt": "2026-11-30T17:17:55Z"
+    },
+    "njpw:2026-11-03:ppv:powerstruggle2026": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "sourceParts": {
+        "archive|https://archive.org/download/njpw-power-struggle-super-junior-tag-league-2026-03-11-26/NJPW%20Power%20Struggle%20~%20Super%20Junior%20Tag%20League%202026%2003-11-26.mp4": {
+          "part": 0,
+          "partTotal": 0
+        }
+      },
+      "sourceEmbeds": {},
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Power_Struggle_2026.jpg/250px-Power_Struggle_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "updatedAt": "2026-11-30T18:40:08Z"
+    },
+    "stardom:2024-09-21:stardom-in-sendai-2024-sep": {
+      "revision": 1,
+      "removed": [],
+      "added": [
+        {
+          "type": "archive",
+          "videoId": "ac535b493164d2ffa0a08cbdc841d3ed3",
+          "url": "https://archive.org/embed/stardom-in-sendai-2024-21-09-24",
+          "label": "Adição manual · archive",
+          "part": 0,
+          "partTotal": 0
+        }
+      ],
+      "sourceThumbnails": {},
+      "sourceParts": {},
+      "sourceEmbeds": {},
+      "thumbnailUrl": "https://mibih.wordpress.com/wp-content/uploads/2024/03/stardom_sendai_24.jpg",
+      "updatedAt": "2026-11-30T19:21:39Z"
+    },
+    "manual1928:f31c65130b510b33e6a32f16": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "sourceParts": {},
+      "sourceEmbeds": {},
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/en/6/6a/The_New_Beginning_in_Osaka_%282016%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+      "updatedAt": "2026-11-30T19:58:34Z"
+    },
+    "manual1928:5417faef398f512415c76961": {
+      "revision": 3,
+      "removed": [],
+      "added": [
+        {
+          "type": "bilibili",
+          "videoId": "4790220331549184",
+          "url": "https://www.bilibili.tv/en/video/4790220331549184",
+          "label": "Adição manual · bilibili",
+          "part": 0,
+          "partTotal": 0
+        }
+      ],
+      "sourceThumbnails": {},
+      "sourceParts": {},
+      "sourceEmbeds": {},
+      "thumbnailUrl": "https://static.wikia.nocookie.net/puroresusystem/images/c/c0/NBOsakaposter2024.jpg/revision/latest?cb=20240211152342",
+      "updatedAt": "2026-11-30T21:17:32Z",
+      "eventDate": "2024-02-11"
+    },
+    "manual1928:3120ed13acfc0fb2b813b2f1": {
+      "revision": 3,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "sourceParts": {},
+      "sourceEmbeds": {},
+      "thumbnailUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS29EqGrQkAFvtKUB79siKBUxdYwnZ-N8p-vM2j-DNVvMWTjIscrrZn14U&s=10",
+      "updatedAt": "2026-11-30T21:31:28Z",
+      "eventTitle": "Zack Sabre Jr. vs Bryan Danielson",
+      "eventDate": "2024-02-11"
     }
   },
   "manualEvents": {
