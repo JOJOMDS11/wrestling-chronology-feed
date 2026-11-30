@@ -1,0 +1,50 @@
+name: JOJO PUSH 2 FAST - atualizar índice leve
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'wwe.json'
+      - 'wcw.json'
+      - 'ecw.json'
+      - 'tna.json'
+      - 'roh.json'
+      - 'njpw.json'
+      - 'nxt.json'
+      - 'aew.json'
+      - 'lucha.json'
+      - 'stardom.json'
+      - 'updates.json'
+      - 'config/event_edits.json'
+      - 'scripts/build_fast_index.py'
+permissions:
+  contents: write
+concurrency:
+  group: jojo-updates-json
+  cancel-in-progress: false
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Gerar índice sem alterar o catálogo
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 scripts/build_fast_index.py
+            if git diff --quiet -- assets/fast-home.json; then exit 0; fi
+            git add assets/fast-home.json
+            git commit -m 'JOJO: regenerar índice leve da Home'
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$((attempt * 2))"
+          done
+          exit 1

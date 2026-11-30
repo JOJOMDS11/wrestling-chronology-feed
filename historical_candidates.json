@@ -1,0 +1,1345 @@
+{
+  "generatedAt": "2026-11-29T15:23:21.819895+00:00",
+  "cursor": 3,
+  "done": [
+    "njpw|1989",
+    "njpw|1990",
+    "njpw|1991"
+  ],
+  "progress": {
+    "processed": 3,
+    "total": 104,
+    "lastGroup": [
+      "njpw",
+      "1991"
+    ]
+  },
+  "warnings": [],
+  "matches": [
+    {
+      "targetId": "wiki:njpw:1989-04-24:battle-satellite-in-tokyo-dome",
+      "date": "1989-04-24",
+      "title": "Battle Satellite in Tokyo Dome",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:1990-02-10:super-fight-in-tokyo-dome",
+      "date": "1990-02-10",
+      "title": "Super Fight in Tokyo Dome",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:1991-03-21:starrcade-in-tokyo-dome",
+      "date": "1991-03-21",
+      "title": "Starrcade in Tokyo Dome",
+      "company": "njpw",
+      "candidates": []
+    }
+  ],
+  "references": [],
+  "dailyPages": {
+    "njpw_fan": 2
+  },
+  "dailyCache": {
+    "njpw_fan": [
+      {
+        "title": "Masatora Yasuda, Yuji Nagata & Yuya Uemura vs. Yoshinobu Kanemaru, Yujiro Takahashi & SANADA - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/28/2026)",
+        "url": "https://www.dailymotion.com/video/xc0wx26",
+        "platform": "dailymotion",
+        "videoId": "xc0wx26",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1099,
+        "scope": "match"
+      },
+      {
+        "title": "Kosei Fujita, Hartley Jackson & Ryohei Oiwa vs. Shion Obata, Alex Zayne & Lance Archer - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/28/2026)",
+        "url": "https://www.dailymotion.com/video/xc0wx2e",
+        "platform": "dailymotion",
+        "videoId": "xc0wx2e",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1075,
+        "scope": "match"
+      },
+      {
+        "title": "Daiki Nagai, Jeff Cobb & Yota Tsuji vs. Zane Jay, Jake Lee & Callum Newman - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/28/2026)",
+        "url": "https://www.dailymotion.com/video/xc0wx2a",
+        "platform": "dailymotion",
+        "videoId": "xc0wx2a",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 940,
+        "scope": "match"
+      },
+      {
+        "title": "Tatsuya Matsumoto, Boltin Oleg & Aaron Wolf vs. Gedo, OSKAR & Yuto-Ice - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/28/2026)",
+        "url": "https://www.dailymotion.com/video/xc0wx2m",
+        "platform": "dailymotion",
+        "videoId": "xc0wx2m",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1163,
+        "scope": "match"
+      },
+      {
+        "title": "Toru Yano & Togi Makabe vs. Great-O-Khan & HENARE - World Tag League 2026 Block B Match: NJPW WORLD TAG LEAGUE 2026 (11/28/2026)",
+        "url": "https://www.dailymotion.com/video/xc0wx2i",
+        "platform": "dailymotion",
+        "videoId": "xc0wx2i",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 991,
+        "scope": "match"
+      },
+      {
+        "title": "Shun Skywalker & Ren Narita vs. Chase Owens & Don Fale - World Tag League 2026 Block B Match: NJPW WORLD TAG LEAGUE 2026 (11/28/2026)",
+        "url": "https://www.dailymotion.com/video/xc0wx1u",
+        "platform": "dailymotion",
+        "videoId": "xc0wx1u",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 870,
+        "scope": "match"
+      },
+      {
+        "title": "YOSHI-HASHI & Hirooki Goto vs. Satoshi Kojima & Shota Umino - World Tag League 2026 Block B Match: NJPW WORLD TAG LEAGUE 2026 (11/28/2026)",
+        "url": "https://www.dailymotion.com/video/xc0wx22",
+        "platform": "dailymotion",
+        "videoId": "xc0wx22",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1306,
+        "scope": "match"
+      },
+      {
+        "title": "Drilla Moloney & Shingo Takagi vs. Taichi & Zack Sabre Jr. - World Tag League 2026 Block B Match: NJPW WORLD TAG LEAGUE 2026 (11/28/2026)",
+        "url": "https://www.dailymotion.com/video/xc0wx1y",
+        "platform": "dailymotion",
+        "videoId": "xc0wx1y",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 2434,
+        "scope": "match"
+      },
+      {
+        "title": "Shion Obata, Satoshi Kojima & Shota Umino vs. Yoshinobu Kanemaru, Chase Owens & Don Fale - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/25/2026)",
+        "url": "https://www.dailymotion.com/video/xc0mkqe",
+        "platform": "dailymotion",
+        "videoId": "xc0mkqe",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1120,
+        "scope": "match"
+      },
+      {
+        "title": "Masatora Yasuda, Yuji Nagata & Yuya Uemura vs. Yoshinobu Kanemaru, Yujiro Takahashi & SANADA - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/27/2026)",
+        "url": "https://www.dailymotion.com/video/xc0mk92",
+        "platform": "dailymotion",
+        "videoId": "xc0mk92",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1038,
+        "scope": "match"
+      },
+      {
+        "title": "Kosei Fujita, Hartley Jackson & Ryohei Oiwa vs. Taisei Nakahara, Alex Zayne & Lance Archer - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/27/2026)",
+        "url": "https://www.dailymotion.com/video/xc0mk8y",
+        "platform": "dailymotion",
+        "videoId": "xc0mk8y",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 977,
+        "scope": "match"
+      },
+      {
+        "title": "Toru Yano & Togi Makabe vs. Shun Skywalker & Ren Narita - World Tag League 2026 Block B Match: NJPW WORLD TAG LEAGUE 2026 (11/27/2026)",
+        "url": "https://www.dailymotion.com/video/xc0mjrm",
+        "platform": "dailymotion",
+        "videoId": "xc0mjrm",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1088,
+        "scope": "match"
+      },
+      {
+        "title": "Daiki Nagai, Jeff Cobb & Yota Tsuji vs. Zane Jay, Jake Lee & Callum Newman - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/27/2026)",
+        "url": "https://www.dailymotion.com/video/xc0mjri",
+        "platform": "dailymotion",
+        "videoId": "xc0mjri",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1028,
+        "scope": "match"
+      },
+      {
+        "title": "Tatsuya Matsumoto, Boltin Oleg & Aaron Wolf vs. Gedo, OSKAR & Yuto-Ice - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/27/2026)",
+        "url": "https://www.dailymotion.com/video/xc0mjra",
+        "platform": "dailymotion",
+        "videoId": "xc0mjra",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 965,
+        "scope": "match"
+      },
+      {
+        "title": "Satoshi Kojima & Shota Umino vs. Chase Owens & Don Fale - World Tag League 2026 Block B Match: NJPW WORLD TAG LEAGUE 2026 (11/27/2026)",
+        "url": "https://www.dailymotion.com/video/xc0mjre",
+        "platform": "dailymotion",
+        "videoId": "xc0mjre",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 915,
+        "scope": "match"
+      },
+      {
+        "title": "Taichi & Zack Sabre Jr. vs. Great-O-Khan & HENARE - World Tag League 2026 Block B Match: NJPW WORLD TAG LEAGUE 2026 (11/27/2026)",
+        "url": "https://www.dailymotion.com/video/xc0mi0y",
+        "platform": "dailymotion",
+        "videoId": "xc0mi0y",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1410,
+        "scope": "match"
+      },
+      {
+        "title": "YOSHI-HASHI & Hirooki Goto vs. Drilla Moloney & Shingo Takagi - World Tag League 2026 Block B Match: NJPW WORLD TAG LEAGUE 2026 (11/27/2026)",
+        "url": "https://www.dailymotion.com/video/xc0mhqq",
+        "platform": "dailymotion",
+        "videoId": "xc0mhqq",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1981,
+        "scope": "match"
+      },
+      {
+        "title": "Yushin Hatazawa, Toru Yano & Togi Makabe vs. Dick Togo, Shun Skywalker & Ren Narita - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/25/2026)",
+        "url": "https://www.dailymotion.com/video/xbzy5zm",
+        "platform": "dailymotion",
+        "videoId": "xbzy5zm",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 859,
+        "scope": "match"
+      },
+      {
+        "title": "Masatora Yasuda, Taichi & Zack Sabre Jr. vs. Jakob Austin Young, Great-O-Khan & HENARE - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/25/2026)",
+        "url": "https://www.dailymotion.com/video/xbzy51q",
+        "platform": "dailymotion",
+        "videoId": "xbzy51q",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1201,
+        "scope": "match"
+      },
+      {
+        "title": "Tatsuya Matsumoto, YOSHI-HASHI & Hirooki Goto vs. Daiki Nagai, Drilla Moloney & Shingo Takagi - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/25/2026)",
+        "url": "https://www.dailymotion.com/video/xbzy51u",
+        "platform": "dailymotion",
+        "videoId": "xbzy51u",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 848,
+        "scope": "match"
+      },
+      {
+        "title": "Hartley Jackson & Ryohei Oiwa vs. Yujiro Takahashi & SANADA - World Tag League 2026 Block A Match: NJPW WORLD TAG LEAGUE 2026 (11/25/2026)",
+        "url": "https://www.dailymotion.com/video/xbzxra6",
+        "platform": "dailymotion",
+        "videoId": "xbzxra6",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 989,
+        "scope": "match"
+      },
+      {
+        "title": "Jeff Cobb & Yota Tsuji vs. Alex Zayne & Lance Archer - World Tag League 2026 Block A Match: NJPW WORLD TAG LEAGUE 2026 (11/25/2026)",
+        "url": "https://www.dailymotion.com/video/xbzy4hi",
+        "platform": "dailymotion",
+        "videoId": "xbzy4hi",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1170,
+        "scope": "match"
+      },
+      {
+        "title": "OSKAR & Yuto-Ice vs. Jake Lee & Callum Newman - World Tag League 2026 Block A Match: NJPW WORLD TAG LEAGUE 2026 (11/25/2026)",
+        "url": "https://www.dailymotion.com/video/xbzy4hm",
+        "platform": "dailymotion",
+        "videoId": "xbzy4hm",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1561,
+        "scope": "match"
+      },
+      {
+        "title": "Yuji Nagata & Yuya Uemura vs. Boltin Oleg & Aaron Wolf - World Tag League 2026 Block A Match: NJPW WORLD TAG LEAGUE 2026 (11/25/2026)",
+        "url": "https://www.dailymotion.com/video/xbzy4hq",
+        "platform": "dailymotion",
+        "videoId": "xbzy4hq",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 2040,
+        "scope": "match"
+      },
+      {
+        "title": "Boltin Oleg vs. Shion Obata - Hiroshi Tanahashi Produce Shion Obata Debut Singles Match: NJPW TANAHASHI JAM 2 (11/19/2026)",
+        "url": "https://www.dailymotion.com/video/xbzm6me",
+        "platform": "dailymotion",
+        "videoId": "xbzm6me",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1087,
+        "scope": "match"
+      },
+      {
+        "title": "Shota Umino vs. Axe Wang - Hiroshi Tanahashi Produce Axe Wang NJPW Debut Singles Match: NJPW TANAHASHI JAM 2 (11/19/2026)",
+        "url": "https://www.dailymotion.com/video/xbzm6ma",
+        "platform": "dailymotion",
+        "videoId": "xbzm6ma",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1060,
+        "scope": "match"
+      },
+      {
+        "title": "Tatsuya Matsumoto, YOH, YOSHI-HASHI & Hirooki Goto vs. Togi Makabe, Satoshi Kojima, Yuji Nagata & Ryusuke Taguchi - Hiroshi Tanahashi Produce Goto Revolution Army vs. JUSTICE Taguchi Japan Eight Man Tag Team Match: NJPW TANAHASHI JAM 2 (11/19/2026)",
+        "url": "https://www.dailymotion.com/video/xbzm63u",
+        "platform": "dailymotion",
+        "videoId": "xbzm63u",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1005,
+        "scope": "match"
+      },
+      {
+        "title": "Satoshi Kojima & Shota Umino vs. Taichi & Zack Sabre Jr. - World Tag League 2026 Block B Match: NJPW WORLD TAG LEAGUE 2026 (11/24/2026)",
+        "url": "https://www.dailymotion.com/video/xbzm4ku",
+        "platform": "dailymotion",
+        "videoId": "xbzm4ku",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1442,
+        "scope": "match"
+      },
+      {
+        "title": "Toru Yano & Togi Makabe vs. Chase Owens & Don Fale - World Tag League 2026 Block B Match: NJPW WORLD TAG LEAGUE 2026 (11/24/2026)",
+        "url": "https://www.dailymotion.com/video/xbzm4km",
+        "platform": "dailymotion",
+        "videoId": "xbzm4km",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 849,
+        "scope": "match"
+      },
+      {
+        "title": "YOSHI-HASHI & Hirooki Goto vs. Shun Skywalker & Ren Narita - World Tag League 2026 Block B Match: NJPW WORLD TAG LEAGUE 2026 (11/24/2026)",
+        "url": "https://www.dailymotion.com/video/xbzm4kq",
+        "platform": "dailymotion",
+        "videoId": "xbzm4kq",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1193,
+        "scope": "match"
+      },
+      {
+        "title": "Drilla Moloney & Shingo Takagi vs. Great-O-Khan & HENARE - World Tag League 2026 Block B Match: NJPW WORLD TAG LEAGUE 2026 (11/24/2026)",
+        "url": "https://www.dailymotion.com/video/xbzm4ka",
+        "platform": "dailymotion",
+        "videoId": "xbzm4ka",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1881,
+        "scope": "match"
+      },
+      {
+        "title": "Gedo, OSKAR & Yuto-Ice vs. Zane Jay, Jake Lee & Callum Newman - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/24/2026)",
+        "url": "https://www.dailymotion.com/video/xbzm4ky",
+        "platform": "dailymotion",
+        "videoId": "xbzm4ky",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1146,
+        "scope": "match"
+      },
+      {
+        "title": "Daiki Nagai, Jeff Cobb & Yota Tsuji vs. Taisei Nakahara, Alex Zayne & Lance Archer - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/24/2026)",
+        "url": "https://www.dailymotion.com/video/xbzm4ki",
+        "platform": "dailymotion",
+        "videoId": "xbzm4ki",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1128,
+        "scope": "match"
+      },
+      {
+        "title": "Kosei Fujita, Hartley Jackson & Ryohei Oiwa vs. Yoshinobu Kanemaru, Yujiro Takahashi & SANADA - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/24/2026)",
+        "url": "https://www.dailymotion.com/video/xbzm4ke",
+        "platform": "dailymotion",
+        "videoId": "xbzm4ke",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 841,
+        "scope": "match"
+      },
+      {
+        "title": "Masatora Yasuda, Yuji Nagata & Yuya Uemura vs. Axe Wang, Shion Obata & Tatsuya Matsumoto - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/24/2026)",
+        "url": "https://www.dailymotion.com/video/xbzm4k6",
+        "platform": "dailymotion",
+        "videoId": "xbzm4k6",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1010,
+        "scope": "match"
+      },
+      {
+        "title": "Robbie X vs. Jake Lee - Hiroshi Tanahashi Produce 10-Man Monster Rambo: NJPW TANAHASHI JAM 2 (11/19/2026)",
+        "url": "https://www.dailymotion.com/video/xbzavwi",
+        "platform": "dailymotion",
+        "videoId": "xbzavwi",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1124,
+        "scope": "match"
+      },
+      {
+        "title": "Kaisei Takechi, Aaron Wolf, Yuya Uemura & Tatsumi Fujinami vs. Yoshinobu Kanemaru, Yujiro Takahashi, SANADA & Ren Narita - Hiroshi Tanahashi Produce Special Eight Man Tag Team Match: NJPW TANAHASHI JAM 2 (11/19/2026)",
+        "url": "https://www.dailymotion.com/video/xbzavea",
+        "platform": "dailymotion",
+        "videoId": "xbzavea",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1152,
+        "scope": "match"
+      },
+      {
+        "title": "Takeshi Masada, Kosei Fujita & Zack Sabre Jr. vs. Kaito Kiyomiya, Hartley Jackson & Ryohei Oiwa - Hiroshi Tanahashi Produce Special Six Man Tag Team Match: NJPW TANAHASHI JAM 2 (11/19/2026)",
+        "url": "https://www.dailymotion.com/video/xbzau9i",
+        "platform": "dailymotion",
+        "videoId": "xbzau9i",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 2478,
+        "scope": "match"
+      },
+      {
+        "title": "Post-match comments following the main event: NJPW TANAHASHI JAM 2 (11/19/2026)",
+        "url": "https://www.dailymotion.com/video/xbzaute",
+        "platform": "dailymotion",
+        "videoId": "xbzaute",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 604,
+        "scope": "unknown"
+      },
+      {
+        "title": "Toru Yano vs. Shun Skywalker - NJPW WORLD Television Championship Match: NJPW TANAHASHI JAM 2 (11/19/2026)",
+        "url": "https://www.dailymotion.com/video/xbzarh2",
+        "platform": "dailymotion",
+        "videoId": "xbzarh2",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1113,
+        "scope": "match"
+      },
+      {
+        "title": "Yushin Hatazawa, Toru Yano & Togi Makabe vs. Yoshinobu Kanemaru, Chase Owens & Don Fale - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/23/2026)",
+        "url": "https://www.dailymotion.com/video/xbzaosu",
+        "platform": "dailymotion",
+        "videoId": "xbzaosu",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 972,
+        "scope": "match"
+      },
+      {
+        "title": "OSKAR & Yuto-Ice vs. Alex Zayne & Lance Archer - World Tag League 2026 Block A Match: NJPW WORLD TAG LEAGUE 2026 (11/23/2026)",
+        "url": "https://www.dailymotion.com/video/xbzaose",
+        "platform": "dailymotion",
+        "videoId": "xbzaose",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 2084,
+        "scope": "match"
+      },
+      {
+        "title": "Jeff Cobb & Yota Tsuji vs. Hartley Jackson & Ryohei Oiwa - World Tag League 2026 Block A Match: NJPW WORLD TAG LEAGUE 2026 (11/23/2026)",
+        "url": "https://www.dailymotion.com/video/xbzaos6",
+        "platform": "dailymotion",
+        "videoId": "xbzaos6",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1183,
+        "scope": "match"
+      },
+      {
+        "title": "Boltin Oleg & Aaron Wolf vs. Yujiro Takahashi & SANADA - World Tag League 2026 Block A Match: NJPW WORLD TAG LEAGUE 2026 (11/23/2026)",
+        "url": "https://www.dailymotion.com/video/xbzaosy",
+        "platform": "dailymotion",
+        "videoId": "xbzaosy",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 981,
+        "scope": "match"
+      },
+      {
+        "title": "Taisei Nakahara, Satoshi Kojima & Shota Umino vs. Masatora Yasuda, Taichi & Zack Sabre Jr. - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/23/2026)",
+        "url": "https://www.dailymotion.com/video/xbzaosa",
+        "platform": "dailymotion",
+        "videoId": "xbzaosa",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 969,
+        "scope": "match"
+      },
+      {
+        "title": "Tatsuya Matsumoto, YOSHI-HASHI & Hirooki Goto vs. Dick Togo, Shun Skywalker & Ren Narita - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/23/2026)",
+        "url": "https://www.dailymotion.com/video/xbzaosi",
+        "platform": "dailymotion",
+        "videoId": "xbzaosi",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 876,
+        "scope": "match"
+      },
+      {
+        "title": "Daiki Nagai, Drilla Moloney & Shingo Takagi vs. Jakob Austin Young, Great-O-Khan & HENARE - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/23/2026)",
+        "url": "https://www.dailymotion.com/video/xbzaosq",
+        "platform": "dailymotion",
+        "videoId": "xbzaosq",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 971,
+        "scope": "match"
+      },
+      {
+        "title": "Yuji Nagata & Yuya Uemura vs. Jake Lee & Callum Newman - World Tag League 2026 Block A Match: NJPW WORLD TAG LEAGUE 2026 (11/23/2026)",
+        "url": "https://www.dailymotion.com/video/xbzaosm",
+        "platform": "dailymotion",
+        "videoId": "xbzaosm",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1079,
+        "scope": "match"
+      },
+      {
+        "title": "Yota Tsuji vs. Ares - Pre-Show Special Singles Match: NJPW Bound for Unbound (11/20/2026)",
+        "url": "https://www.dailymotion.com/video/xbyrwly",
+        "platform": "dailymotion",
+        "videoId": "xbyrwly",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 979,
+        "scope": "match"
+      },
+      {
+        "title": "Drilla Moloney vs. Daiki Nagai - Special Challenge Singles Match: NJPW Bound for Unbound (11/20/2026)",
+        "url": "https://www.dailymotion.com/video/xbyrwlu",
+        "platform": "dailymotion",
+        "videoId": "xbyrwlu",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1372,
+        "scope": "match"
+      }
+    ]
+  },
+  "profileCursor": 2,
+  "nvCache": {},
+  "nvCursor": 0,
+  "nvPauseUntil": 0.0,
+  "dailyPauseUntil": 0.0,
+  "dailySearchCache": {
+    "NJPW Starrcade in Tokyo Dome 1991-03-21": {
+      "at": 1795965800.335465,
+      "items": [
+        {
+          "title": "Genichiro Tenryu vs Tatsumi Fujinami (NJPW Battle Formation In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbum3ai",
+          "platform": "dailymotion",
+          "videoId": "xbum3ai",
+          "origin": "Dailymotion pesquisa",
+          "duration": 620,
+          "scope": "match"
+        },
+        {
+          "title": "Minoru Suzuki vs Yuji Nagata (NJPW Wrestle Kingdom In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbk961m",
+          "platform": "dailymotion",
+          "videoId": "xbk961m",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1187,
+          "scope": "match"
+        },
+        {
+          "title": "KUSHIDA vs Hiromu Takahashi (NJPW Wrestle Kingdom 11 In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbl6iva",
+          "platform": "dailymotion",
+          "videoId": "xbl6iva",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1497,
+          "scope": "match"
+        },
+        {
+          "title": "Great Muta vs Jinsei Shinzaki (NJPW Battle Formation In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbum436",
+          "platform": "dailymotion",
+          "videoId": "xbum436",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1371,
+          "scope": "match"
+        },
+        {
+          "title": "Nobuhiko Takada vs Shinya Hashimoto (NJPW Battle Formation In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbum9ji",
+          "platform": "dailymotion",
+          "videoId": "xbum9ji",
+          "origin": "Dailymotion pesquisa",
+          "duration": 949,
+          "scope": "match"
+        },
+        {
+          "title": "Kenny Omega vs KUSHIDA (NJPW Wrestle Kingdom 10 In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbl6ahy",
+          "platform": "dailymotion",
+          "videoId": "xbl6ahy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1281,
+          "scope": "match"
+        },
+        {
+          "title": "Yota Tsuji vs David Finlay (NJPW Wrestle Kingdom 19 In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbm66ey",
+          "platform": "dailymotion",
+          "videoId": "xbm66ey",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1837,
+          "scope": "match"
+        },
+        {
+          "title": "Shinjiro Otani vs Ultimo Dragon (NJPW Final Power Hall In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbyao0e",
+          "platform": "dailymotion",
+          "videoId": "xbyao0e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1132,
+          "scope": "match"
+        },
+        {
+          "title": "Kenny Omega vs Chris Jericho (NJPW Wrestle Kingdom 12 In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbl6n86",
+          "platform": "dailymotion",
+          "videoId": "xbl6n86",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2860,
+          "scope": "match"
+        },
+        {
+          "title": "Naomichi Marufuji vs Tiger Mask (NJPW Wrestle Kingdom IV In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbke9ri",
+          "platform": "dailymotion",
+          "videoId": "xbke9ri",
+          "origin": "Dailymotion pesquisa",
+          "duration": 887,
+          "scope": "match"
+        },
+        {
+          "title": "Yuji Nagata vs Minoru Suzuki (NJPW Wrestle Kingdom V In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbkeel2",
+          "platform": "dailymotion",
+          "videoId": "xbkeel2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1342,
+          "scope": "match"
+        },
+        {
+          "title": "Takashi Sugiura vs Hirooki Goto (NJPW Wrestle Kingdom IV In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbke82y",
+          "platform": "dailymotion",
+          "videoId": "xbke82y",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1370,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs. Kenny Omega (NJPW Wrestle Kingdom 11 In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbl6gke",
+          "platform": "dailymotion",
+          "videoId": "xbl6gke",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4293,
+          "scope": "match"
+        },
+        {
+          "title": "Chris Jericho vs Tetsuya Naito (NJPW Wrestle Kingdom 13 In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbliyh2",
+          "platform": "dailymotion",
+          "videoId": "xbliyh2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2140,
+          "scope": "match"
+        },
+        {
+          "title": "Shinsuke Nakamura vs Go Shiozaki (NJPW Wrestle Kingdom V In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbkecx2",
+          "platform": "dailymotion",
+          "videoId": "xbkecx2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1044,
+          "scope": "match"
+        },
+        {
+          "title": "Hiromu Takahashi vs El Desperado (NJPW Wrestle Kingdom 18 In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbm61pi",
+          "platform": "dailymotion",
+          "videoId": "xbm61pi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1320,
+          "scope": "match"
+        },
+        {
+          "title": "Yuji Nagata vs Masato Tanaka (NJPW Wrestle Kingdom III In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbk98xu",
+          "platform": "dailymotion",
+          "videoId": "xbk98xu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 748,
+          "scope": "match"
+        },
+        {
+          "title": "Tama Tonga vs Shingo Takagi (NJPW Wrestle Kingdom 18 In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbm65bm",
+          "platform": "dailymotion",
+          "videoId": "xbm65bm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1412,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Go Shiozaki (NJPW Wrestle Kingdom IV In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbke8tu",
+          "platform": "dailymotion",
+          "videoId": "xbke8tu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1428,
+          "scope": "match"
+        },
+        {
+          "title": "Minoru Suzuki vs Hirooki Goto (NJPW Wrestle Kingdom 12 In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xblighm",
+          "platform": "dailymotion",
+          "videoId": "xblighm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1654,
+          "scope": "match"
+        }
+      ]
+    }
+  },
+  "dailySearchCursor": {
+    "njpw|1991": 0
+  },
+  "individualCandidates": [
+    {
+      "title": "Adam Page & Brodido (Bandido & Brody King) (c) Vs. Swerve Strickland & The New Level (Austin Creed & Kofi) Texas Deathmatch For The AEW World Trios Championships AEW Full Gear 2026",
+      "url": "https://archive.org/download/six-man-texas-deathmatch-aew-full-gear-2026/Adam%20Page%20%26%20Brodido%20%28Bandido%20%26%20Brody%20King%29%20%28c%29%20vs.%20Swerve%20Strickland%20%26%20The%20New%20Level%20%28Austin%20Creed%20%26%20Kofi%29%20-%20Texas%20Deathmatch%20for%20the%20AEW%20World%20Trios%20Championships%20-%20AEW%20Full%20Gear%202026.mp4",
+      "platform": "archive",
+      "videoId": "a352f4a8b9adc4253b4043d2d2932be4e",
+      "origin": "metadata",
+      "duration": null,
+      "scope": "match"
+    },
+    {
+      "title": "AEW Full Gear 2026 Tommaso Ciampa(c) VS Ilja Dragunov AEW National Championship",
+      "url": "https://archive.org/download/aew-full-gear-2026-tommaso-ciampac-vs-ilja-dragunov-aew-national-championship/AEW%20Full%20Gear%202026%20Tommaso%20Ciampa%28c%29%20VS%20Ilja%20Dragunov%20AEW%20National%20Championship.mp4",
+      "platform": "archive",
+      "videoId": "a90fcf8b0c2ca41aa55d6d71761a61b51",
+      "origin": "metadata",
+      "duration": null,
+      "scope": "match"
+    },
+    {
+      "title": "Masatora Yasuda, Yuji Nagata & Yuya Uemura vs. Yoshinobu Kanemaru, Yujiro Takahashi & SANADA - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/28/2026)",
+      "url": "https://www.dailymotion.com/video/xc0wx26",
+      "platform": "dailymotion",
+      "videoId": "xc0wx26",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1099,
+      "scope": "match"
+    },
+    {
+      "title": "Kosei Fujita, Hartley Jackson & Ryohei Oiwa vs. Shion Obata, Alex Zayne & Lance Archer - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/28/2026)",
+      "url": "https://www.dailymotion.com/video/xc0wx2e",
+      "platform": "dailymotion",
+      "videoId": "xc0wx2e",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1075,
+      "scope": "match"
+    },
+    {
+      "title": "Daiki Nagai, Jeff Cobb & Yota Tsuji vs. Zane Jay, Jake Lee & Callum Newman - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/28/2026)",
+      "url": "https://www.dailymotion.com/video/xc0wx2a",
+      "platform": "dailymotion",
+      "videoId": "xc0wx2a",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 940,
+      "scope": "match"
+    },
+    {
+      "title": "Tatsuya Matsumoto, Boltin Oleg & Aaron Wolf vs. Gedo, OSKAR & Yuto-Ice - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/28/2026)",
+      "url": "https://www.dailymotion.com/video/xc0wx2m",
+      "platform": "dailymotion",
+      "videoId": "xc0wx2m",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1163,
+      "scope": "match"
+    },
+    {
+      "title": "Toru Yano & Togi Makabe vs. Great-O-Khan & HENARE - World Tag League 2026 Block B Match: NJPW WORLD TAG LEAGUE 2026 (11/28/2026)",
+      "url": "https://www.dailymotion.com/video/xc0wx2i",
+      "platform": "dailymotion",
+      "videoId": "xc0wx2i",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 991,
+      "scope": "match"
+    },
+    {
+      "title": "Shun Skywalker & Ren Narita vs. Chase Owens & Don Fale - World Tag League 2026 Block B Match: NJPW WORLD TAG LEAGUE 2026 (11/28/2026)",
+      "url": "https://www.dailymotion.com/video/xc0wx1u",
+      "platform": "dailymotion",
+      "videoId": "xc0wx1u",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 870,
+      "scope": "match"
+    },
+    {
+      "title": "YOSHI-HASHI & Hirooki Goto vs. Satoshi Kojima & Shota Umino - World Tag League 2026 Block B Match: NJPW WORLD TAG LEAGUE 2026 (11/28/2026)",
+      "url": "https://www.dailymotion.com/video/xc0wx22",
+      "platform": "dailymotion",
+      "videoId": "xc0wx22",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1306,
+      "scope": "match"
+    },
+    {
+      "title": "Drilla Moloney & Shingo Takagi vs. Taichi & Zack Sabre Jr. - World Tag League 2026 Block B Match: NJPW WORLD TAG LEAGUE 2026 (11/28/2026)",
+      "url": "https://www.dailymotion.com/video/xc0wx1y",
+      "platform": "dailymotion",
+      "videoId": "xc0wx1y",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 2434,
+      "scope": "match"
+    },
+    {
+      "title": "Shion Obata, Satoshi Kojima & Shota Umino vs. Yoshinobu Kanemaru, Chase Owens & Don Fale - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/25/2026)",
+      "url": "https://www.dailymotion.com/video/xc0mkqe",
+      "platform": "dailymotion",
+      "videoId": "xc0mkqe",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1120,
+      "scope": "match"
+    },
+    {
+      "title": "Masatora Yasuda, Yuji Nagata & Yuya Uemura vs. Yoshinobu Kanemaru, Yujiro Takahashi & SANADA - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/27/2026)",
+      "url": "https://www.dailymotion.com/video/xc0mk92",
+      "platform": "dailymotion",
+      "videoId": "xc0mk92",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1038,
+      "scope": "match"
+    },
+    {
+      "title": "Kosei Fujita, Hartley Jackson & Ryohei Oiwa vs. Taisei Nakahara, Alex Zayne & Lance Archer - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/27/2026)",
+      "url": "https://www.dailymotion.com/video/xc0mk8y",
+      "platform": "dailymotion",
+      "videoId": "xc0mk8y",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 977,
+      "scope": "match"
+    },
+    {
+      "title": "Toru Yano & Togi Makabe vs. Shun Skywalker & Ren Narita - World Tag League 2026 Block B Match: NJPW WORLD TAG LEAGUE 2026 (11/27/2026)",
+      "url": "https://www.dailymotion.com/video/xc0mjrm",
+      "platform": "dailymotion",
+      "videoId": "xc0mjrm",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1088,
+      "scope": "match"
+    },
+    {
+      "title": "Daiki Nagai, Jeff Cobb & Yota Tsuji vs. Zane Jay, Jake Lee & Callum Newman - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/27/2026)",
+      "url": "https://www.dailymotion.com/video/xc0mjri",
+      "platform": "dailymotion",
+      "videoId": "xc0mjri",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1028,
+      "scope": "match"
+    },
+    {
+      "title": "Tatsuya Matsumoto, Boltin Oleg & Aaron Wolf vs. Gedo, OSKAR & Yuto-Ice - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/27/2026)",
+      "url": "https://www.dailymotion.com/video/xc0mjra",
+      "platform": "dailymotion",
+      "videoId": "xc0mjra",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 965,
+      "scope": "match"
+    },
+    {
+      "title": "Satoshi Kojima & Shota Umino vs. Chase Owens & Don Fale - World Tag League 2026 Block B Match: NJPW WORLD TAG LEAGUE 2026 (11/27/2026)",
+      "url": "https://www.dailymotion.com/video/xc0mjre",
+      "platform": "dailymotion",
+      "videoId": "xc0mjre",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 915,
+      "scope": "match"
+    },
+    {
+      "title": "Taichi & Zack Sabre Jr. vs. Great-O-Khan & HENARE - World Tag League 2026 Block B Match: NJPW WORLD TAG LEAGUE 2026 (11/27/2026)",
+      "url": "https://www.dailymotion.com/video/xc0mi0y",
+      "platform": "dailymotion",
+      "videoId": "xc0mi0y",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1410,
+      "scope": "match"
+    },
+    {
+      "title": "YOSHI-HASHI & Hirooki Goto vs. Drilla Moloney & Shingo Takagi - World Tag League 2026 Block B Match: NJPW WORLD TAG LEAGUE 2026 (11/27/2026)",
+      "url": "https://www.dailymotion.com/video/xc0mhqq",
+      "platform": "dailymotion",
+      "videoId": "xc0mhqq",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1981,
+      "scope": "match"
+    },
+    {
+      "title": "Yushin Hatazawa, Toru Yano & Togi Makabe vs. Dick Togo, Shun Skywalker & Ren Narita - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/25/2026)",
+      "url": "https://www.dailymotion.com/video/xbzy5zm",
+      "platform": "dailymotion",
+      "videoId": "xbzy5zm",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 859,
+      "scope": "match"
+    },
+    {
+      "title": "Masatora Yasuda, Taichi & Zack Sabre Jr. vs. Jakob Austin Young, Great-O-Khan & HENARE - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/25/2026)",
+      "url": "https://www.dailymotion.com/video/xbzy51q",
+      "platform": "dailymotion",
+      "videoId": "xbzy51q",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1201,
+      "scope": "match"
+    },
+    {
+      "title": "Tatsuya Matsumoto, YOSHI-HASHI & Hirooki Goto vs. Daiki Nagai, Drilla Moloney & Shingo Takagi - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/25/2026)",
+      "url": "https://www.dailymotion.com/video/xbzy51u",
+      "platform": "dailymotion",
+      "videoId": "xbzy51u",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 848,
+      "scope": "match"
+    },
+    {
+      "title": "Hartley Jackson & Ryohei Oiwa vs. Yujiro Takahashi & SANADA - World Tag League 2026 Block A Match: NJPW WORLD TAG LEAGUE 2026 (11/25/2026)",
+      "url": "https://www.dailymotion.com/video/xbzxra6",
+      "platform": "dailymotion",
+      "videoId": "xbzxra6",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 989,
+      "scope": "match"
+    },
+    {
+      "title": "Jeff Cobb & Yota Tsuji vs. Alex Zayne & Lance Archer - World Tag League 2026 Block A Match: NJPW WORLD TAG LEAGUE 2026 (11/25/2026)",
+      "url": "https://www.dailymotion.com/video/xbzy4hi",
+      "platform": "dailymotion",
+      "videoId": "xbzy4hi",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1170,
+      "scope": "match"
+    },
+    {
+      "title": "OSKAR & Yuto-Ice vs. Jake Lee & Callum Newman - World Tag League 2026 Block A Match: NJPW WORLD TAG LEAGUE 2026 (11/25/2026)",
+      "url": "https://www.dailymotion.com/video/xbzy4hm",
+      "platform": "dailymotion",
+      "videoId": "xbzy4hm",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1561,
+      "scope": "match"
+    },
+    {
+      "title": "Yuji Nagata & Yuya Uemura vs. Boltin Oleg & Aaron Wolf - World Tag League 2026 Block A Match: NJPW WORLD TAG LEAGUE 2026 (11/25/2026)",
+      "url": "https://www.dailymotion.com/video/xbzy4hq",
+      "platform": "dailymotion",
+      "videoId": "xbzy4hq",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 2040,
+      "scope": "match"
+    },
+    {
+      "title": "Boltin Oleg vs. Shion Obata - Hiroshi Tanahashi Produce Shion Obata Debut Singles Match: NJPW TANAHASHI JAM 2 (11/19/2026)",
+      "url": "https://www.dailymotion.com/video/xbzm6me",
+      "platform": "dailymotion",
+      "videoId": "xbzm6me",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1087,
+      "scope": "match"
+    },
+    {
+      "title": "Shota Umino vs. Axe Wang - Hiroshi Tanahashi Produce Axe Wang NJPW Debut Singles Match: NJPW TANAHASHI JAM 2 (11/19/2026)",
+      "url": "https://www.dailymotion.com/video/xbzm6ma",
+      "platform": "dailymotion",
+      "videoId": "xbzm6ma",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1060,
+      "scope": "match"
+    },
+    {
+      "title": "Tatsuya Matsumoto, YOH, YOSHI-HASHI & Hirooki Goto vs. Togi Makabe, Satoshi Kojima, Yuji Nagata & Ryusuke Taguchi - Hiroshi Tanahashi Produce Goto Revolution Army vs. JUSTICE Taguchi Japan Eight Man Tag Team Match: NJPW TANAHASHI JAM 2 (11/19/2026)",
+      "url": "https://www.dailymotion.com/video/xbzm63u",
+      "platform": "dailymotion",
+      "videoId": "xbzm63u",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1005,
+      "scope": "match"
+    },
+    {
+      "title": "Satoshi Kojima & Shota Umino vs. Taichi & Zack Sabre Jr. - World Tag League 2026 Block B Match: NJPW WORLD TAG LEAGUE 2026 (11/24/2026)",
+      "url": "https://www.dailymotion.com/video/xbzm4ku",
+      "platform": "dailymotion",
+      "videoId": "xbzm4ku",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1442,
+      "scope": "match"
+    },
+    {
+      "title": "Toru Yano & Togi Makabe vs. Chase Owens & Don Fale - World Tag League 2026 Block B Match: NJPW WORLD TAG LEAGUE 2026 (11/24/2026)",
+      "url": "https://www.dailymotion.com/video/xbzm4km",
+      "platform": "dailymotion",
+      "videoId": "xbzm4km",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 849,
+      "scope": "match"
+    },
+    {
+      "title": "YOSHI-HASHI & Hirooki Goto vs. Shun Skywalker & Ren Narita - World Tag League 2026 Block B Match: NJPW WORLD TAG LEAGUE 2026 (11/24/2026)",
+      "url": "https://www.dailymotion.com/video/xbzm4kq",
+      "platform": "dailymotion",
+      "videoId": "xbzm4kq",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1193,
+      "scope": "match"
+    },
+    {
+      "title": "Drilla Moloney & Shingo Takagi vs. Great-O-Khan & HENARE - World Tag League 2026 Block B Match: NJPW WORLD TAG LEAGUE 2026 (11/24/2026)",
+      "url": "https://www.dailymotion.com/video/xbzm4ka",
+      "platform": "dailymotion",
+      "videoId": "xbzm4ka",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1881,
+      "scope": "match"
+    },
+    {
+      "title": "Gedo, OSKAR & Yuto-Ice vs. Zane Jay, Jake Lee & Callum Newman - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/24/2026)",
+      "url": "https://www.dailymotion.com/video/xbzm4ky",
+      "platform": "dailymotion",
+      "videoId": "xbzm4ky",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1146,
+      "scope": "match"
+    },
+    {
+      "title": "Daiki Nagai, Jeff Cobb & Yota Tsuji vs. Taisei Nakahara, Alex Zayne & Lance Archer - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/24/2026)",
+      "url": "https://www.dailymotion.com/video/xbzm4ki",
+      "platform": "dailymotion",
+      "videoId": "xbzm4ki",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1128,
+      "scope": "match"
+    },
+    {
+      "title": "Kosei Fujita, Hartley Jackson & Ryohei Oiwa vs. Yoshinobu Kanemaru, Yujiro Takahashi & SANADA - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/24/2026)",
+      "url": "https://www.dailymotion.com/video/xbzm4ke",
+      "platform": "dailymotion",
+      "videoId": "xbzm4ke",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 841,
+      "scope": "match"
+    },
+    {
+      "title": "Masatora Yasuda, Yuji Nagata & Yuya Uemura vs. Axe Wang, Shion Obata & Tatsuya Matsumoto - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/24/2026)",
+      "url": "https://www.dailymotion.com/video/xbzm4k6",
+      "platform": "dailymotion",
+      "videoId": "xbzm4k6",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1010,
+      "scope": "match"
+    },
+    {
+      "title": "Robbie X vs. Jake Lee - Hiroshi Tanahashi Produce 10-Man Monster Rambo: NJPW TANAHASHI JAM 2 (11/19/2026)",
+      "url": "https://www.dailymotion.com/video/xbzavwi",
+      "platform": "dailymotion",
+      "videoId": "xbzavwi",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1124,
+      "scope": "match"
+    },
+    {
+      "title": "Kaisei Takechi, Aaron Wolf, Yuya Uemura & Tatsumi Fujinami vs. Yoshinobu Kanemaru, Yujiro Takahashi, SANADA & Ren Narita - Hiroshi Tanahashi Produce Special Eight Man Tag Team Match: NJPW TANAHASHI JAM 2 (11/19/2026)",
+      "url": "https://www.dailymotion.com/video/xbzavea",
+      "platform": "dailymotion",
+      "videoId": "xbzavea",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1152,
+      "scope": "match"
+    },
+    {
+      "title": "Takeshi Masada, Kosei Fujita & Zack Sabre Jr. vs. Kaito Kiyomiya, Hartley Jackson & Ryohei Oiwa - Hiroshi Tanahashi Produce Special Six Man Tag Team Match: NJPW TANAHASHI JAM 2 (11/19/2026)",
+      "url": "https://www.dailymotion.com/video/xbzau9i",
+      "platform": "dailymotion",
+      "videoId": "xbzau9i",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 2478,
+      "scope": "match"
+    },
+    {
+      "title": "Post-match comments following the main event: NJPW TANAHASHI JAM 2 (11/19/2026)",
+      "url": "https://www.dailymotion.com/video/xbzaute",
+      "platform": "dailymotion",
+      "videoId": "xbzaute",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 604,
+      "scope": "unknown"
+    },
+    {
+      "title": "Toru Yano vs. Shun Skywalker - NJPW WORLD Television Championship Match: NJPW TANAHASHI JAM 2 (11/19/2026)",
+      "url": "https://www.dailymotion.com/video/xbzarh2",
+      "platform": "dailymotion",
+      "videoId": "xbzarh2",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1113,
+      "scope": "match"
+    },
+    {
+      "title": "Yushin Hatazawa, Toru Yano & Togi Makabe vs. Yoshinobu Kanemaru, Chase Owens & Don Fale - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/23/2026)",
+      "url": "https://www.dailymotion.com/video/xbzaosu",
+      "platform": "dailymotion",
+      "videoId": "xbzaosu",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 972,
+      "scope": "match"
+    },
+    {
+      "title": "OSKAR & Yuto-Ice vs. Alex Zayne & Lance Archer - World Tag League 2026 Block A Match: NJPW WORLD TAG LEAGUE 2026 (11/23/2026)",
+      "url": "https://www.dailymotion.com/video/xbzaose",
+      "platform": "dailymotion",
+      "videoId": "xbzaose",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 2084,
+      "scope": "match"
+    },
+    {
+      "title": "Jeff Cobb & Yota Tsuji vs. Hartley Jackson & Ryohei Oiwa - World Tag League 2026 Block A Match: NJPW WORLD TAG LEAGUE 2026 (11/23/2026)",
+      "url": "https://www.dailymotion.com/video/xbzaos6",
+      "platform": "dailymotion",
+      "videoId": "xbzaos6",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1183,
+      "scope": "match"
+    },
+    {
+      "title": "Boltin Oleg & Aaron Wolf vs. Yujiro Takahashi & SANADA - World Tag League 2026 Block A Match: NJPW WORLD TAG LEAGUE 2026 (11/23/2026)",
+      "url": "https://www.dailymotion.com/video/xbzaosy",
+      "platform": "dailymotion",
+      "videoId": "xbzaosy",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 981,
+      "scope": "match"
+    },
+    {
+      "title": "Taisei Nakahara, Satoshi Kojima & Shota Umino vs. Masatora Yasuda, Taichi & Zack Sabre Jr. - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/23/2026)",
+      "url": "https://www.dailymotion.com/video/xbzaosa",
+      "platform": "dailymotion",
+      "videoId": "xbzaosa",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 969,
+      "scope": "match"
+    },
+    {
+      "title": "Tatsuya Matsumoto, YOSHI-HASHI & Hirooki Goto vs. Dick Togo, Shun Skywalker & Ren Narita - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/23/2026)",
+      "url": "https://www.dailymotion.com/video/xbzaosi",
+      "platform": "dailymotion",
+      "videoId": "xbzaosi",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 876,
+      "scope": "match"
+    },
+    {
+      "title": "Daiki Nagai, Drilla Moloney & Shingo Takagi vs. Jakob Austin Young, Great-O-Khan & HENARE - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/23/2026)",
+      "url": "https://www.dailymotion.com/video/xbzaosq",
+      "platform": "dailymotion",
+      "videoId": "xbzaosq",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 971,
+      "scope": "match"
+    },
+    {
+      "title": "Yuji Nagata & Yuya Uemura vs. Jake Lee & Callum Newman - World Tag League 2026 Block A Match: NJPW WORLD TAG LEAGUE 2026 (11/23/2026)",
+      "url": "https://www.dailymotion.com/video/xbzaosm",
+      "platform": "dailymotion",
+      "videoId": "xbzaosm",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1079,
+      "scope": "match"
+    },
+    {
+      "title": "Yota Tsuji vs. Ares - Pre-Show Special Singles Match: NJPW Bound for Unbound (11/20/2026)",
+      "url": "https://www.dailymotion.com/video/xbyrwly",
+      "platform": "dailymotion",
+      "videoId": "xbyrwly",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 979,
+      "scope": "match"
+    },
+    {
+      "title": "Drilla Moloney vs. Daiki Nagai - Special Challenge Singles Match: NJPW Bound for Unbound (11/20/2026)",
+      "url": "https://www.dailymotion.com/video/xbyrwlu",
+      "platform": "dailymotion",
+      "videoId": "xbyrwlu",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1372,
+      "scope": "match"
+    },
+    {
+      "title": "Genichiro Tenryu vs Tatsumi Fujinami (NJPW Battle Formation In Tokyo Dome)",
+      "url": "https://www.dailymotion.com/video/xbum3ai",
+      "platform": "dailymotion",
+      "videoId": "xbum3ai",
+      "origin": "Dailymotion pesquisa",
+      "duration": 620,
+      "scope": "match"
+    },
+    {
+      "title": "Minoru Suzuki vs Yuji Nagata (NJPW Wrestle Kingdom In Tokyo Dome)",
+      "url": "https://www.dailymotion.com/video/xbk961m",
+      "platform": "dailymotion",
+      "videoId": "xbk961m",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1187,
+      "scope": "match"
+    },
+    {
+      "title": "KUSHIDA vs Hiromu Takahashi (NJPW Wrestle Kingdom 11 In Tokyo Dome)",
+      "url": "https://www.dailymotion.com/video/xbl6iva",
+      "platform": "dailymotion",
+      "videoId": "xbl6iva",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1497,
+      "scope": "match"
+    },
+    {
+      "title": "Great Muta vs Jinsei Shinzaki (NJPW Battle Formation In Tokyo Dome)",
+      "url": "https://www.dailymotion.com/video/xbum436",
+      "platform": "dailymotion",
+      "videoId": "xbum436",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1371,
+      "scope": "match"
+    },
+    {
+      "title": "Nobuhiko Takada vs Shinya Hashimoto (NJPW Battle Formation In Tokyo Dome)",
+      "url": "https://www.dailymotion.com/video/xbum9ji",
+      "platform": "dailymotion",
+      "videoId": "xbum9ji",
+      "origin": "Dailymotion pesquisa",
+      "duration": 949,
+      "scope": "match"
+    },
+    {
+      "title": "Kenny Omega vs KUSHIDA (NJPW Wrestle Kingdom 10 In Tokyo Dome)",
+      "url": "https://www.dailymotion.com/video/xbl6ahy",
+      "platform": "dailymotion",
+      "videoId": "xbl6ahy",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1281,
+      "scope": "match"
+    },
+    {
+      "title": "Yota Tsuji vs David Finlay (NJPW Wrestle Kingdom 19 In Tokyo Dome)",
+      "url": "https://www.dailymotion.com/video/xbm66ey",
+      "platform": "dailymotion",
+      "videoId": "xbm66ey",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1837,
+      "scope": "match"
+    },
+    {
+      "title": "Shinjiro Otani vs Ultimo Dragon (NJPW Final Power Hall In Tokyo Dome)",
+      "url": "https://www.dailymotion.com/video/xbyao0e",
+      "platform": "dailymotion",
+      "videoId": "xbyao0e",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1132,
+      "scope": "match"
+    },
+    {
+      "title": "Kenny Omega vs Chris Jericho (NJPW Wrestle Kingdom 12 In Tokyo Dome)",
+      "url": "https://www.dailymotion.com/video/xbl6n86",
+      "platform": "dailymotion",
+      "videoId": "xbl6n86",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2860,
+      "scope": "match"
+    },
+    {
+      "title": "Naomichi Marufuji vs Tiger Mask (NJPW Wrestle Kingdom IV In Tokyo Dome)",
+      "url": "https://www.dailymotion.com/video/xbke9ri",
+      "platform": "dailymotion",
+      "videoId": "xbke9ri",
+      "origin": "Dailymotion pesquisa",
+      "duration": 887,
+      "scope": "match"
+    },
+    {
+      "title": "Yuji Nagata vs Minoru Suzuki (NJPW Wrestle Kingdom V In Tokyo Dome)",
+      "url": "https://www.dailymotion.com/video/xbkeel2",
+      "platform": "dailymotion",
+      "videoId": "xbkeel2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1342,
+      "scope": "match"
+    },
+    {
+      "title": "Takashi Sugiura vs Hirooki Goto (NJPW Wrestle Kingdom IV In Tokyo Dome)",
+      "url": "https://www.dailymotion.com/video/xbke82y",
+      "platform": "dailymotion",
+      "videoId": "xbke82y",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1370,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada vs. Kenny Omega (NJPW Wrestle Kingdom 11 In Tokyo Dome)",
+      "url": "https://www.dailymotion.com/video/xbl6gke",
+      "platform": "dailymotion",
+      "videoId": "xbl6gke",
+      "origin": "Dailymotion pesquisa",
+      "duration": 4293,
+      "scope": "match"
+    },
+    {
+      "title": "Chris Jericho vs Tetsuya Naito (NJPW Wrestle Kingdom 13 In Tokyo Dome)",
+      "url": "https://www.dailymotion.com/video/xbliyh2",
+      "platform": "dailymotion",
+      "videoId": "xbliyh2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2140,
+      "scope": "match"
+    },
+    {
+      "title": "Shinsuke Nakamura vs Go Shiozaki (NJPW Wrestle Kingdom V In Tokyo Dome)",
+      "url": "https://www.dailymotion.com/video/xbkecx2",
+      "platform": "dailymotion",
+      "videoId": "xbkecx2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1044,
+      "scope": "match"
+    },
+    {
+      "title": "Hiromu Takahashi vs El Desperado (NJPW Wrestle Kingdom 18 In Tokyo Dome)",
+      "url": "https://www.dailymotion.com/video/xbm61pi",
+      "platform": "dailymotion",
+      "videoId": "xbm61pi",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1320,
+      "scope": "match"
+    },
+    {
+      "title": "Yuji Nagata vs Masato Tanaka (NJPW Wrestle Kingdom III In Tokyo Dome)",
+      "url": "https://www.dailymotion.com/video/xbk98xu",
+      "platform": "dailymotion",
+      "videoId": "xbk98xu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 748,
+      "scope": "match"
+    },
+    {
+      "title": "Tama Tonga vs Shingo Takagi (NJPW Wrestle Kingdom 18 In Tokyo Dome)",
+      "url": "https://www.dailymotion.com/video/xbm65bm",
+      "platform": "dailymotion",
+      "videoId": "xbm65bm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1412,
+      "scope": "match"
+    },
+    {
+      "title": "Hiroshi Tanahashi vs Go Shiozaki (NJPW Wrestle Kingdom IV In Tokyo Dome)",
+      "url": "https://www.dailymotion.com/video/xbke8tu",
+      "platform": "dailymotion",
+      "videoId": "xbke8tu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1428,
+      "scope": "match"
+    },
+    {
+      "title": "Minoru Suzuki vs Hirooki Goto (NJPW Wrestle Kingdom 12 In Tokyo Dome)",
+      "url": "https://www.dailymotion.com/video/xblighm",
+      "platform": "dailymotion",
+      "videoId": "xblighm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1654,
+      "scope": "match"
+    }
+  ],
+  "enabled": true
+}

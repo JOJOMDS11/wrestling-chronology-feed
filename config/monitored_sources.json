@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "about": "Perfis para descoberta de metadados públicos. Vídeos não são incorporados automaticamente sem revisão de autorização.",
+  "profiles": [
+    {
+      "id": "okru-910420669433",
+      "platform": "okru",
+      "url": "https://ok.ru/profile/910420669433/video",
+      "label": "OK.ru — perfil 910420669433",
+      "enabled": true
+    },
+    {
+      "id": "okru-910148261710",
+      "platform": "okru",
+      "url": "https://ok.ru/profile/910148261710/video",
+      "label": "OK.ru · perfil 910148261710 · RAW, SmackDown e NXT",
+      "enabled": true
+    },
+    {
+      "id": "okru-579391530351",
+      "platform": "okru",
+      "url": "https://ok.ru/profile/579391530351/video",
+      "label": "OK.ru — perfil 579391530351",
+      "enabled": true
+    },
+    {
+      "id": "okru-group-53164030820549",
+      "platform": "okru",
+      "url": "https://ok.ru/group/53164030820549/video",
+      "label": "OK.ru — grupo WWE Wrestling Live (11 vídeos, não verificado)",
+      "enabled": false
+    },
+    {
+      "id": "bilibili-2027368045",
+      "platform": "bilibili",
+      "url": "https://www.bilibili.tv/en/space/2027368045",
+      "label": "Bilibili · EliteOfHonor2 (AEW / ROH)",
+      "enabled": true
+    },
+    {
+      "id": "Internet Archive · ROH Wrestling",
+      "platform": "archive",
+      "url": "https://archive.org/search?query=subject%3A%22ROH+Wrestling%22&sort=-addeddate",
+      "label": "Internet Archive · ROH Wrestling · busca diária por assunto",
+      "enabled": true,
+      "note": "Pesquisa metadados de vídeos públicos para revisão; nunca os aprova automaticamente"
+    },
+    {
+      "id": "custom-ba903e32ed9d8f83",
+      "platform": "okru",
+      "url": "https://ok.ru/profile/910622468192/video",
+      "label": "arabe",
+      "enabled": true
+    },
+    {
+      "id": "custom-184a9d51b2846724",
+      "platform": "bilibili",
+      "url": "https://www.bilibili.tv/en/space/1131940199",
+      "label": "STARDOM · perfil 1131940199",
+      "enabled": true
+    },
+    {
+      "id": "custom-9d15c9de57a13dc6",
+      "platform": "bilibili",
+      "url": "https://www.bilibili.tv/en/space/1150072112",
+      "label": "STARDOM · perfil 1150072112",
+      "enabled": true
+    },
+    {
+      "id": "custom-b78d5a39b3c16fa0",
+      "platform": "bilibili",
+      "url": "https://www.bilibili.tv/en/space/1944433218",
+      "label": "STARDOM Bilibili 03",
+      "enabled": true
+    }
+  ],
+  "video_examples_for_review": [
+    {
+      "id": "16975515421433",
+      "url": "https://ok.ru/video/16975515421433",
+      "note": "O mesmo vídeo foi atribuído a dois eventos diferentes; associação não verificada"
+    },
+    {
+      "id": "16916107430649",
+      "url": "https://ok.ru/video/16916107430649",
+      "note": "Exemplo associado pelo usuário ao Crown Jewel; título publicado não confirma identidade"
+    },
+    {
+      "id": "16275297405518",
+      "url": "https://ok.ru/video/16275297405518",
+      "title": "WWE.RAW.2026.11.02.NF.iNT.1080p.H.264",
+      "sourceProfile": "okru-910148261710",
+      "possibleEventIds": [
+        "wwe:2026-11-02:raw"
+      ],
+      "note": "Vídeo enviado pelo administrador; inclusão apenas como candidato. Verificação de reprodução e aprovação manual obrigatórias."
+    },
+    {
+      "id": "16414871980622",
+      "url": "https://ok.ru/video/16414871980622",
+      "title": "SmackDown 13/11/2026 — vídeo indicado para conferir",
+      "sourceProfile": "okru-910148261710",
+      "possibleEventIds": [
+        "wwe:2026-11-13:smackdown"
+      ],
+      "note": "Vídeo enviado pelo administrador; inclusão apenas como candidato. Verificação de reprodução e aprovação manual obrigatórias."
+    }
+  ]
+}

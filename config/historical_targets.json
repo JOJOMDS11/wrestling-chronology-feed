@@ -1,0 +1,7291 @@
+{
+  "cutoff": "2026-11-29",
+  "generatedAt": "2026-11-29T14:43:07.240Z",
+  "targets": [
+    {
+      "id": "lucha:s04e21",
+      "company": "lucha",
+      "date": "2018-10-31",
+      "title": "S04E21 · Ultima Lucha Cuatro - Part 1",
+      "show": "Season 4",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 4x21 - Ultima Lucha Cuatro Part 1",
+          "url": "https://ok.ru/video/15525725014534",
+          "platform": "okru",
+          "videoId": "15525725014534",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s04e20",
+      "company": "lucha",
+      "date": "2018-10-24",
+      "title": "S04E20 · Seven to Survive",
+      "show": "Season 4",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 4x20 - Seven to Survive",
+          "url": "https://ok.ru/video/15525724948998",
+          "platform": "okru",
+          "videoId": "15525724948998",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s04e19",
+      "company": "lucha",
+      "date": "2018-10-17",
+      "title": "S04E19 · Savagery",
+      "show": "Season 4",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 4x19 - Savagery",
+          "url": "https://ok.ru/video/15525725276678",
+          "platform": "okru",
+          "videoId": "15525725276678",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s04e18",
+      "company": "lucha",
+      "date": "2018-10-10",
+      "title": "S04E18 · Spiders And Skeletons",
+      "show": "Season 4",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 4x18 - Spiders and Skeletons",
+          "url": "https://ok.ru/video/15525725145606",
+          "platform": "okru",
+          "videoId": "15525725145606",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s04e17",
+      "company": "lucha",
+      "date": "2018-10-03",
+      "title": "S04E17 · The Moth And The Butterfly",
+      "show": "Season 4",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 4x17 - The Moth and the Butterfly",
+          "url": "https://ok.ru/video/15525725211142",
+          "platform": "okru",
+          "videoId": "15525725211142",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s04e16",
+      "company": "lucha",
+      "date": "2018-09-26",
+      "title": "S04E16 · Kill Mill",
+      "show": "Season 4",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 4x16 - Kill Mil",
+          "url": "https://ok.ru/video/15525725342214",
+          "platform": "okru",
+          "videoId": "15525725342214",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s04e15",
+      "company": "lucha",
+      "date": "2018-09-19",
+      "title": "S04E15 · The Hunted",
+      "show": "Season 4",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 4x15 - The Hunted",
+          "url": "https://ok.ru/video/15525724883462",
+          "platform": "okru",
+          "videoId": "15525724883462",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s04e14",
+      "company": "lucha",
+      "date": "2018-09-12",
+      "title": "S04E14 · Pet Cemetary",
+      "show": "Season 4",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 4x14 - Pet Cemetery",
+          "url": "https://ok.ru/video/15525725473286",
+          "platform": "okru",
+          "videoId": "15525725473286",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s04e13",
+      "company": "lucha",
+      "date": "2018-09-05",
+      "title": "S04E13 · The Circle Of Life",
+      "show": "Season 4",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 4x13 - The Circle of Life",
+          "url": "https://ok.ru/video/15525724817926",
+          "platform": "okru",
+          "videoId": "15525724817926",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s04e12",
+      "company": "lucha",
+      "date": "2018-08-29",
+      "title": "S04E12 · Til Death Do Us Part",
+      "show": "Season 4",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 4x12 - Til Death Do Us Part",
+          "url": "https://ok.ru/video/15525725604358",
+          "platform": "okru",
+          "videoId": "15525725604358",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s04e11",
+      "company": "lucha",
+      "date": "2018-08-22",
+      "title": "S04E11 · Last Man or Machine Standing",
+      "show": "Season 4",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 4x11 - Last Man or Machine Standing",
+          "url": "https://ok.ru/video/15525725407750",
+          "platform": "okru",
+          "videoId": "15525725407750",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s04e10",
+      "company": "lucha",
+      "date": "2018-08-15",
+      "title": "S04E10 · A Snake Scorned",
+      "show": "Season 4",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 4x10 - A Snake Scorned",
+          "url": "https://ok.ru/video/15525724752390",
+          "platform": "okru",
+          "videoId": "15525724752390",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s04e09",
+      "company": "lucha",
+      "date": "2018-08-08",
+      "title": "S04E09 · A Match Made in Heaven",
+      "show": "Season 4",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 4x09 - A Match Made in Heaven",
+          "url": "https://ok.ru/video/15525725735430",
+          "platform": "okru",
+          "videoId": "15525725735430",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s04e08",
+      "company": "lucha",
+      "date": "2018-08-01",
+      "title": "S04E08 · The Ranks of the Reptiles",
+      "show": "Season 4",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 4x08 - The Ranks of the Reptiles",
+          "url": "https://ok.ru/video/15525724359174",
+          "platform": "okru",
+          "videoId": "15525724359174",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s04e07",
+      "company": "lucha",
+      "date": "2018-07-25",
+      "title": "S04E07 · The Gift That Keeps on Giving",
+      "show": "Season 4",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 4x07 - The Gift That Keeps on Giving",
+          "url": "https://ok.ru/video/15525724555782",
+          "platform": "okru",
+          "videoId": "15525724555782",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s04e06",
+      "company": "lucha",
+      "date": "2018-07-18",
+      "title": "S04E06 · Break the Machine",
+      "show": "Season 4",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 4x06 - Break the Machine",
+          "url": "https://ok.ru/video/15525724424710",
+          "platform": "okru",
+          "videoId": "15525724424710",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s04e05",
+      "company": "lucha",
+      "date": "2018-07-11",
+      "title": "S04E05 · Sacrificio",
+      "show": "Season 4",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 4x05 - Sacrificio",
+          "url": "https://ok.ru/video/15525725669894",
+          "platform": "okru",
+          "videoId": "15525725669894",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s04e04",
+      "company": "lucha",
+      "date": "2018-07-04",
+      "title": "S04E04 · Pain, Love and Sacrifice to the Gods",
+      "show": "Season 4",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 4x04 - Pain Love and Sacrifice to the Gods",
+          "url": "https://ok.ru/video/15525725800966",
+          "platform": "okru",
+          "videoId": "15525725800966",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e40",
+      "company": "lucha",
+      "date": "2017-10-18",
+      "title": "S03E40 · Ultima Lucha Tres Part 4",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x40 - Ultima Lucha Tres Part 4",
+          "url": "https://ok.ru/video/15525713349126",
+          "platform": "okru",
+          "videoId": "15525713349126",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e39",
+      "company": "lucha",
+      "date": "2017-10-11",
+      "title": "S03E39 · Ultima Lucha Tres Part 3",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x39 - Ultima Lucha Tres Part 3",
+          "url": "https://ok.ru/video/15525713545734",
+          "platform": "okru",
+          "videoId": "15525713545734",
+          "origin": "metadata"
+        },
+        {
+          "title": "Lucha Underground 3x39 - Ultima Lucha Tres Part 3",
+          "url": "https://ok.ru/video/15525712955910",
+          "platform": "okru",
+          "videoId": "15525712955910",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e38",
+      "company": "lucha",
+      "date": "2017-10-04",
+      "title": "S03E38 · Ultima Lucha Tres Part 2",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x38 - Ultima Lucha Tres Part 2",
+          "url": "https://ok.ru/video/15525714201094",
+          "platform": "okru",
+          "videoId": "15525714201094",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e37",
+      "company": "lucha",
+      "date": "2017-09-27",
+      "title": "S03E37 · Ultima Lucha Tres Part 1",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x37 - Ultima Lucha Tres Part 1",
+          "url": "https://ok.ru/video/15525713611270",
+          "platform": "okru",
+          "videoId": "15525713611270",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e36",
+      "company": "lucha",
+      "date": "2017-09-20",
+      "title": "S03E36 · The Rise Of The Ring Announcer",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x36 - The Rise of the Ring Announcer",
+          "url": "https://ok.ru/video/15525716363782",
+          "platform": "okru",
+          "videoId": "15525716363782",
+          "origin": "metadata"
+        },
+        {
+          "title": "Lucha Underground 3x36 - The Rise of the Ring Announcer",
+          "url": "https://ok.ru/video/15525713480198",
+          "platform": "okru",
+          "videoId": "15525713480198",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e35",
+      "company": "lucha",
+      "date": "2017-09-13",
+      "title": "S03E35 · Cien",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x35 - Cien",
+          "url": "https://ok.ru/video/15525715249670",
+          "platform": "okru",
+          "videoId": "15525715249670",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e34",
+      "company": "lucha",
+      "date": "2017-09-06",
+      "title": "S03E34 · Career Opportunities",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x34 - Career Opportunities",
+          "url": "https://ok.ru/video/15525718002182",
+          "platform": "okru",
+          "videoId": "15525718002182",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e33",
+      "company": "lucha",
+      "date": "2017-08-30",
+      "title": "S03E33 · Havoc Running Wild",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x33 - Havoc Running Wild",
+          "url": "https://ok.ru/video/15525713676806",
+          "platform": "okru",
+          "videoId": "15525713676806",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e32",
+      "company": "lucha",
+      "date": "2017-08-23",
+      "title": "S03E32 · The Cueto Cup",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x32 - The Cueto Cup",
+          "url": "https://ok.ru/video/15525715642886",
+          "platform": "okru",
+          "videoId": "15525715642886",
+          "origin": "metadata"
+        },
+        {
+          "title": "Lucha Underground 3x32 - The Cueto Cup",
+          "url": "https://ok.ru/video/15525714463238",
+          "platform": "okru",
+          "videoId": "15525714463238",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e31",
+      "company": "lucha",
+      "date": "2017-08-16",
+      "title": "S03E31 · The Cup Runneth Over",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x31 - The Cup Runneth Over",
+          "url": "https://ok.ru/video/15525716756998",
+          "platform": "okru",
+          "videoId": "15525716756998",
+          "origin": "metadata"
+        },
+        {
+          "title": "Lucha Underground 3x31 - The Cup Runneth Over",
+          "url": "https://ok.ru/video/15525716101638",
+          "platform": "okru",
+          "videoId": "15525716101638",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e30",
+      "company": "lucha",
+      "date": "2017-08-09",
+      "title": "S03E30 · Bloodlines",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x30 - Bloodlines",
+          "url": "https://ok.ru/video/15525717477894",
+          "platform": "okru",
+          "videoId": "15525717477894",
+          "origin": "metadata"
+        },
+        {
+          "title": "Lucha Underground 3x30 - Bloodlines",
+          "url": "https://ok.ru/video/15525714594310",
+          "platform": "okru",
+          "videoId": "15525714594310",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e28",
+      "company": "lucha",
+      "date": "2017-07-26",
+      "title": "S03E28 · Booyaka! Booyaka!",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x28 - Booyaka! Booyaka!",
+          "url": "https://ok.ru/video/15525713873414",
+          "platform": "okru",
+          "videoId": "15525713873414",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e27",
+      "company": "lucha",
+      "date": "2017-07-19",
+      "title": "S03E27 · Fade To Black",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x27 - Fade to Black",
+          "url": "https://ok.ru/video/15525716691462",
+          "platform": "okru",
+          "videoId": "15525716691462",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e26",
+      "company": "lucha",
+      "date": "2017-07-12",
+      "title": "S03E26 · A Fenix To A Flame",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x26 - A Fenix to a Flame",
+          "url": "https://ok.ru/video/15525718133254",
+          "platform": "okru",
+          "videoId": "15525718133254",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e24",
+      "company": "lucha",
+      "date": "2017-06-28",
+      "title": "S03E24 · Macho Madness",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x24 - Macho Madness",
+          "url": "https://ok.ru/video/15525715184134",
+          "platform": "okru",
+          "videoId": "15525715184134",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e23",
+      "company": "lucha",
+      "date": "2017-06-21",
+      "title": "S03E23 · Family First",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x23 - Family First",
+          "url": "https://ok.ru/video/15525717019142",
+          "platform": "okru",
+          "videoId": "15525717019142",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e22",
+      "company": "lucha",
+      "date": "2017-06-14",
+      "title": "S03E22 · The Cup Begins",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x22 - The Cup Begins",
+          "url": "https://ok.ru/video/15525717936646",
+          "platform": "okru",
+          "videoId": "15525717936646",
+          "origin": "metadata"
+        },
+        {
+          "title": "Lucha Underground 3x22 - The Cup Begins",
+          "url": "https://ok.ru/video/15525714332166",
+          "platform": "okru",
+          "videoId": "15525714332166",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e21",
+      "company": "lucha",
+      "date": "2017-06-07",
+      "title": "S03E21 · Sudden Death",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x21 - Sudden Death",
+          "url": "https://ok.ru/video/15525713938950",
+          "platform": "okru",
+          "videoId": "15525713938950",
+          "origin": "metadata"
+        },
+        {
+          "title": "Lucha Underground 3x21 - Sudden Death",
+          "url": "https://ok.ru/video/15525712693766",
+          "platform": "okru",
+          "videoId": "15525712693766",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e20",
+      "company": "lucha",
+      "date": "2017-05-31",
+      "title": "S03E20 · All Night Long... Again",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x20 - All Night Long Again",
+          "url": "https://ok.ru/video/15525717084678",
+          "platform": "okru",
+          "videoId": "15525717084678",
+          "origin": "metadata"
+        },
+        {
+          "title": "Lucha Underground 3x20 - All Night Long Again",
+          "url": "https://ok.ru/video/15525716822534",
+          "platform": "okru",
+          "videoId": "15525716822534",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e19",
+      "company": "lucha",
+      "date": "2017-01-11",
+      "title": "S03E19 · Gods Among Men",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x19 - Gods Among Men",
+          "url": "https://ok.ru/video/15525715905030",
+          "platform": "okru",
+          "videoId": "15525715905030",
+          "origin": "metadata"
+        },
+        {
+          "title": "Lucha Underground 3x19 - Gods Among Men",
+          "url": "https://ok.ru/video/15525715053062",
+          "platform": "okru",
+          "videoId": "15525715053062",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e18",
+      "company": "lucha",
+      "date": "2017-01-04",
+      "title": "S03E18 · Evil Rising",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x18 - Evil Rising",
+          "url": "https://ok.ru/video/15525714266630",
+          "platform": "okru",
+          "videoId": "15525714266630",
+          "origin": "metadata"
+        },
+        {
+          "title": "Lucha Underground 3x18 - Evil Rising",
+          "url": "https://ok.ru/video/15525714135558",
+          "platform": "okru",
+          "videoId": "15525714135558",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e17",
+      "company": "lucha",
+      "date": "2016-12-28",
+      "title": "S03E17 · The Gauntlet",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x17 - The Gauntlet",
+          "url": "https://ok.ru/video/15525715315206",
+          "platform": "okru",
+          "videoId": "15525715315206",
+          "origin": "metadata"
+        },
+        {
+          "title": "Lucha Underground 3x17 - The Gauntlet",
+          "url": "https://ok.ru/video/15525713218054",
+          "platform": "okru",
+          "videoId": "15525713218054",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e16",
+      "company": "lucha",
+      "date": "2016-12-21",
+      "title": "S03E16 · The Battle of the Bulls",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x16 - The Battle of the Bulls",
+          "url": "https://ok.ru/video/15525717674502",
+          "platform": "okru",
+          "videoId": "15525717674502",
+          "origin": "metadata"
+        },
+        {
+          "title": "Lucha Underground 3x16 - The Battle of the Bulls",
+          "url": "https://ok.ru/video/15525715839494",
+          "platform": "okru",
+          "videoId": "15525715839494",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e15",
+      "company": "lucha",
+      "date": "2016-12-14",
+      "title": "S03E15 · En La Sombras",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x15 - En La Sombra",
+          "url": "https://ok.ru/video/15525714725382",
+          "platform": "okru",
+          "videoId": "15525714725382",
+          "origin": "metadata"
+        },
+        {
+          "title": "Lucha Underground 3x15 - En La Sombra",
+          "url": "https://ok.ru/video/15525714528774",
+          "platform": "okru",
+          "videoId": "15525714528774",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e14",
+      "company": "lucha",
+      "date": "2016-12-07",
+      "title": "S03E14 · The Bulls of Boyle Heights",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x14 - Bulls of Boyle Heights",
+          "url": "https://ok.ru/video/15525714987526",
+          "platform": "okru",
+          "videoId": "15525714987526",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e13",
+      "company": "lucha",
+      "date": "2016-11-30",
+      "title": "S03E13 · Breaker of Bones",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x13 - Breaker of Bones",
+          "url": "https://ok.ru/video/15525713414662",
+          "platform": "okru",
+          "videoId": "15525713414662",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e11",
+      "company": "lucha",
+      "date": "2016-11-16",
+      "title": "S03E11 · Aztec Warfare III",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x11 - Aztec Warfare III",
+          "url": "https://ok.ru/video/15525718198790",
+          "platform": "okru",
+          "videoId": "15525718198790",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e10",
+      "company": "lucha",
+      "date": "2016-11-09",
+      "title": "S03E10 · Ready for War",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x10 - Ready for War",
+          "url": "https://ok.ru/video/15525715970566",
+          "platform": "okru",
+          "videoId": "15525715970566",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e09",
+      "company": "lucha",
+      "date": "2016-11-02",
+      "title": "S03E09 · Loser Leaves Lucha",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x09 - Loser Leaves Lucha",
+          "url": "https://ok.ru/video/15525713742342",
+          "platform": "okru",
+          "videoId": "15525713742342",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e08",
+      "company": "lucha",
+      "date": "2016-10-26",
+      "title": "S03E08 · Gifts of the Gods",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x08 - Gift of the Gods",
+          "url": "https://ok.ru/video/15525714397702",
+          "platform": "okru",
+          "videoId": "15525714397702",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e07",
+      "company": "lucha",
+      "date": "2016-10-19",
+      "title": "S03E07 · Payback Time",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x07 - Payback Time",
+          "url": "https://ok.ru/video/15525714070022",
+          "platform": "okru",
+          "videoId": "15525714070022",
+          "origin": "metadata"
+        },
+        {
+          "title": "Lucha Underground 3x07 - Payback Time",
+          "url": "https://ok.ru/video/15525712562694",
+          "platform": "okru",
+          "videoId": "15525712562694",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e06",
+      "company": "lucha",
+      "date": "2016-10-12",
+      "title": "S03E06 · The Open Road to Revenge",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x06 - The Open Road to Revenge",
+          "url": "https://ok.ru/video/15525716429318",
+          "platform": "okru",
+          "videoId": "15525716429318",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e05",
+      "company": "lucha",
+      "date": "2016-10-05",
+      "title": "S03E05 · The Prince and The Monster",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x05 - The Prince and the Monster",
+          "url": "https://ok.ru/video/15525717215750",
+          "platform": "okru",
+          "videoId": "15525717215750",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e03",
+      "company": "lucha",
+      "date": "2016-09-21",
+      "title": "S03E03 · Ultimate Opportunities",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x03 - Ultimate Opportunities",
+          "url": "https://ok.ru/video/15525715511814",
+          "platform": "okru",
+          "videoId": "15525715511814",
+          "origin": "metadata"
+        },
+        {
+          "title": "Lucha Underground 3x03 - Ultimate Opportunities",
+          "url": "https://ok.ru/video/15525713021446",
+          "platform": "okru",
+          "videoId": "15525713021446",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s03e02",
+      "company": "lucha",
+      "date": "2016-09-14",
+      "title": "S03E02 · The Amulet",
+      "show": "Season 3",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground 3x02 - The Amulet",
+          "url": "https://ok.ru/video/15525713086982",
+          "platform": "okru",
+          "videoId": "15525713086982",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s01e10",
+      "company": "lucha",
+      "date": "2015-01-14",
+      "title": "S01E10 · Law of the Jungle",
+      "show": "Season 1",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground Season 1 Episode 10",
+          "url": "https://www.bilibili.tv/en/video/4787925647104512",
+          "platform": "bilibili",
+          "videoId": "4787925647104512",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s01e09",
+      "company": "lucha",
+      "date": "2015-01-07",
+      "title": "S01E09 · Aztec Warfare",
+      "show": "Season 1",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground Season 1 Episode 9",
+          "url": "https://www.bilibili.tv/en/video/4787925538970112",
+          "platform": "bilibili",
+          "videoId": "4787925538970112",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "lucha:s01e08",
+      "company": "lucha",
+      "date": "2014-12-17",
+      "title": "S01E08 · A Unique Opportunity",
+      "show": "Season 1",
+      "missing": false,
+      "known": [
+        {
+          "title": "Lucha Underground Season 1 Episode 8",
+          "url": "https://www.bilibili.tv/en/video/4787922796419584",
+          "platform": "bilibili",
+          "videoId": "4787922796419584",
+          "origin": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "stardom:2026-11-28:16th-goddesses-of-stardom-tag-league-okazaki",
+      "company": "stardom",
+      "date": "2026-11-28",
+      "title": "16th GODDESSES OF STARDOM Tag League — OKAZAKI",
+      "show": "Torneio",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2026-11-26:black-friday-2026",
+      "company": "roh",
+      "date": "2026-11-26",
+      "title": "Black Friday 2026",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "stardom:2026-11-23:16th-goddesses-of-stardom-tag-league-koriyama",
+      "company": "stardom",
+      "date": "2026-11-23",
+      "title": "16th GODDESSES OF STARDOM Tag League — KORIYAMA",
+      "show": "Torneio",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "stardom:2026-11-22:16th-goddesses-of-stardom-tag-league-fukushima",
+      "company": "stardom",
+      "date": "2026-11-22",
+      "title": "16th GODDESSES OF STARDOM Tag League — FUKUSHIMA",
+      "show": "Torneio",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "stardom:2026-11-21:16th-goddesses-of-stardom-tag-league-akita",
+      "company": "stardom",
+      "date": "2026-11-21",
+      "title": "16th GODDESSES OF STARDOM Tag League — AKITA",
+      "show": "Torneio",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2026-11-20:roh-fortnight-to-final-battle",
+      "company": "roh",
+      "date": "2026-11-20",
+      "title": "ROH Fortnight to Final Battle",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "stardom:2026-11-18:16th-goddesses-of-stardom-tag-league-korakuen-vol-2",
+      "company": "stardom",
+      "date": "2026-11-18",
+      "title": "16th GODDESSES OF STARDOM Tag League — KORAKUEN vol.2",
+      "show": "Torneio",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "stardom:2026-11-15:16th-goddesses-of-stardom-tag-league-kochi",
+      "company": "stardom",
+      "date": "2026-11-15",
+      "title": "16th GODDESSES OF STARDOM Tag League — KOCHI",
+      "show": "Torneio",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2026-11-15|lucha kingdom",
+      "company": "njpw",
+      "date": "2026-11-15",
+      "title": "Lucha Kingdom",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "stardom:2026-11-14:16th-goddesses-of-stardom-tag-league-matsuyama-ehime",
+      "company": "stardom",
+      "date": "2026-11-14",
+      "title": "16th GODDESSES OF STARDOM Tag League — MATSUYAMA-EHIME",
+      "show": "Torneio",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "stardom:2026-11-11:16th-goddesses-of-stardom-tag-league-korakuen-vol-1",
+      "company": "stardom",
+      "date": "2026-11-11",
+      "title": "16th GODDESSES OF STARDOM Tag League — KORAKUEN vol.1",
+      "show": "Torneio",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "stardom:2026-11-08:16th-goddesses-of-stardom-tag-league-takasaki",
+      "company": "stardom",
+      "date": "2026-11-08",
+      "title": "16th GODDESSES OF STARDOM Tag League — TAKASAKI",
+      "show": "Torneio",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "auto:wwe:2026-11-04:nxt",
+      "company": "nxt",
+      "date": "2026-11-04",
+      "title": "WWE NXT — 04/11/2026",
+      "show": "NXT",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "stardom:2026-11-03:16th-goddesses-of-stardom-tag-league-numazu",
+      "company": "stardom",
+      "date": "2026-11-03",
+      "title": "16th GODDESSES OF STARDOM Tag League — NUMAZU",
+      "show": "Torneio",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "stardom:2026-11-01:16th-goddesses-of-stardom-tag-league-opening-night",
+      "company": "stardom",
+      "date": "2026-11-01",
+      "title": "16th GODDESSES OF STARDOM Tag League — Opening Night",
+      "show": "Torneio",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2026-10-31:halloween-havoc",
+      "company": "wwe",
+      "date": "2026-10-31",
+      "title": "Halloween Havoc",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "official:aew:2026-10-06:grand-slam-france",
+      "company": "aew",
+      "date": "2026-10-06",
+      "title": "AEW Grand Slam: France 2026",
+      "show": "Especial",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2026-09-26:worlds-collide",
+      "company": "wwe",
+      "date": "2026-09-26",
+      "title": "Worlds Collide",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2026-09-13:arena-cdmx",
+      "company": "wwe",
+      "date": "2026-09-13",
+      "title": "Arena CDMX",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2026-09-11:tripleman-a-34",
+      "company": "wwe",
+      "date": "2026-09-11",
+      "title": "Triplemanía 34",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2026-09-06:sunday-night-s-main-event",
+      "company": "wwe",
+      "date": "2026-09-06",
+      "title": "Sunday Night's Main Event",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:aew:2026-08-30:all-in-79",
+      "company": "aew",
+      "date": "2026-08-30",
+      "title": "All In [ 79 ]",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:aew:2026-07-26:redemption-78",
+      "company": "aew",
+      "date": "2026-07-26",
+      "title": "Redemption [ 78 ]",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2026-07-18:saturday-night-s-main-event",
+      "company": "wwe",
+      "date": "2026-07-18",
+      "title": "Saturday Night's Main Event",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2026-06-28:the-great-american-bash",
+      "company": "wwe",
+      "date": "2026-06-28",
+      "title": "The Great American Bash",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2026-06-08|njpw vs ddt part 2",
+      "company": "njpw",
+      "date": "2026-06-08",
+      "title": "NJPW vs. DDT Part 2",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2026-05-23:saturday-night-s-main-event",
+      "company": "wwe",
+      "date": "2026-05-23",
+      "title": "Saturday Night's Main Event",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "stardom:2026-04-26:all-star-grand-queendom-2026",
+      "company": "stardom",
+      "date": "2026-04-26",
+      "title": "ALL STAR GRAND QUEENDOM 2026",
+      "show": "PPV",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2026-04-17|death vegas invitational",
+      "company": "njpw",
+      "date": "2026-04-17",
+      "title": "Death Vegas Invitational",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2026-04-12|fantastica mania usa",
+      "company": "njpw",
+      "date": "2026-04-12",
+      "title": "Fantastica Mania USA",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2026-03-27:global-wars-canada",
+      "company": "roh",
+      "date": "2026-03-27",
+      "title": "Global Wars Canada",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2026-01-24:saturday-night-s-main-event",
+      "company": "wwe",
+      "date": "2026-01-24",
+      "title": "Saturday Night's Main Event",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2025-12-20:guerra-de-titanes",
+      "company": "wwe",
+      "date": "2025-12-20",
+      "title": "Guerra de Titanes",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2025-12-13:saturday-night-s-main-event",
+      "company": "wwe",
+      "date": "2025-12-13",
+      "title": "Saturday Night's Main Event",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2025-12-06:deadline",
+      "company": "wwe",
+      "date": "2025-12-06",
+      "title": "Deadline",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2025-11-01:saturday-night-s-main-event",
+      "company": "wwe",
+      "date": "2025-11-01",
+      "title": "Saturday Night's Main Event",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2025-10-25:halloween-havoc",
+      "company": "wwe",
+      "date": "2025-10-25",
+      "title": "Halloween Havoc",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2025-10-05|historic x over in guangzhou",
+      "company": "njpw",
+      "date": "2025-10-05",
+      "title": "Historic X-Over in Guangzhou",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:aew:2025-09-20:all-out-70",
+      "company": "aew",
+      "date": "2025-09-20",
+      "title": "All Out [ 70 ]",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2025-09-12:worlds-collide",
+      "company": "wwe",
+      "date": "2025-09-12",
+      "title": "Worlds Collide",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2025-09-06:dean-3",
+      "company": "roh",
+      "date": "2025-09-06",
+      "title": "DEAN~!!! 3",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2025-08-16:tripleman-a-xxxiii",
+      "company": "wwe",
+      "date": "2025-08-16",
+      "title": "Triplemanía XXXIII",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:aew:2025-07-12:all-in-68",
+      "company": "aew",
+      "date": "2025-07-12",
+      "title": "All In [ 68 ]",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2025-07-12:saturday-night-s-main-event",
+      "company": "wwe",
+      "date": "2025-07-12",
+      "title": "Saturday Night's Main Event",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2025-06-17:cmll-vs-aew-roh",
+      "company": "roh",
+      "date": "2025-06-17",
+      "title": "CMLL vs. AEW & ROH",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2025-06-09|njpw vs ddt toru yano vs super sasadango machine",
+      "company": "njpw",
+      "date": "2025-06-09",
+      "title": "NJPW vs. DDT: Toru Yano vs. Super Sasadango Machine",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2025-05-25:dean-2",
+      "company": "roh",
+      "date": "2025-05-25",
+      "title": "DEAN~!!! 2",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2025-05-25:border-brawl",
+      "company": "tna",
+      "date": "2025-05-25",
+      "title": "Border Brawl",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2025-05-24:saturday-night-s-main-event",
+      "company": "wwe",
+      "date": "2025-05-24",
+      "title": "Saturday Night's Main Event",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "stardom:2025-04-27:all-star-grand-queendom-2025",
+      "company": "stardom",
+      "date": "2025-04-27",
+      "title": "ALL STAR GRAND QUEENDOM 2025",
+      "show": "PPV",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2025-04-12:prelude-to-spring-breakthru",
+      "company": "roh",
+      "date": "2025-04-12",
+      "title": "Prelude to Spring BreakThru",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:aew:2025-04-06:dynasty-66",
+      "company": "aew",
+      "date": "2025-04-06",
+      "title": "Dynasty [ 66 ]",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:aew:2025-03-09:revolution-65",
+      "company": "aew",
+      "date": "2025-03-09",
+      "title": "Revolution [ 65 ]",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2025-02-15:global-wars-australia",
+      "company": "roh",
+      "date": "2025-02-15",
+      "title": "Global Wars Australia",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2025-02-10|the new beginning in osaka",
+      "company": "njpw",
+      "date": "2025-02-10",
+      "title": "The New Beginning in Osaka",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2025-01-25:saturday-night-s-main-event",
+      "company": "wwe",
+      "date": "2025-01-25",
+      "title": "Saturday Night's Main Event",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:aew:2025-01-05:wrestle-dynasty-64",
+      "company": "aew",
+      "date": "2025-01-05",
+      "title": "Wrestle Dynasty [ 64 ]",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2025-01-05:wrestle-dynasty",
+      "company": "roh",
+      "date": "2025-01-05",
+      "title": "Wrestle Dynasty",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2024-12-15|strong style evolved",
+      "company": "njpw",
+      "date": "2024-12-15",
+      "title": "Strong Style Evolved",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2024-12-14|immortal fighting spirit 7",
+      "company": "njpw",
+      "date": "2024-12-14",
+      "title": "Immortal Fighting Spirit [ 7 ]",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2024-12-14:saturday-night-s-main-event",
+      "company": "wwe",
+      "date": "2024-12-14",
+      "title": "Saturday Night's Main Event",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2024-12-07:deadline",
+      "company": "wwe",
+      "date": "2024-12-07",
+      "title": "Deadline",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2024-11-17|historic x over 2",
+      "company": "njpw",
+      "date": "2024-11-17",
+      "title": "Historic X-Over 2",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2024-11-08|fighting spirit unleashed",
+      "company": "njpw",
+      "date": "2024-11-08",
+      "title": "Fighting Spirit Unleashed",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2024-11-04|power struggle",
+      "company": "njpw",
+      "date": "2024-11-04",
+      "title": "Power Struggle",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2024-10-27:halloween-havoc",
+      "company": "wwe",
+      "date": "2024-10-27",
+      "title": "Halloween Havoc",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2024-10-20|royal quest iv",
+      "company": "njpw",
+      "date": "2024-10-20",
+      "title": "Royal Quest IV",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2024-10-14|king of pro wrestling",
+      "company": "njpw",
+      "date": "2024-10-14",
+      "title": "King of Pro-Wrestling",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2024-09-29|destruction in kobe",
+      "company": "njpw",
+      "date": "2024-09-29",
+      "title": "Destruction in Kobe",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2024-08-30|capital collision",
+      "company": "njpw",
+      "date": "2024-08-30",
+      "title": "Capital Collision",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:aew:2024-08-25:all-in-62",
+      "company": "aew",
+      "date": "2024-08-25",
+      "title": "All In [ 62 ]",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2024-07-13|fantastica mania lucha libre usa",
+      "company": "njpw",
+      "date": "2024-07-13",
+      "title": "Fantastica Mania Lucha Libre USA",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2024-06-21|fantastica mania mexico",
+      "company": "njpw",
+      "date": "2024-06-21",
+      "title": "Fantastica Mania Mexico",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2024-06-15|all together sapporo",
+      "company": "njpw",
+      "date": "2024-06-15",
+      "title": "All Together: Sapporo",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2024-06-10|despe invitacional",
+      "company": "njpw",
+      "date": "2024-06-10",
+      "title": "Despe Invitacional",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2024-06-09|dominion 6 9 in osaka jo hall",
+      "company": "njpw",
+      "date": "2024-06-09",
+      "title": "Dominion 6.9 in Osaka-jo Hall",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2024-05-11|resurgence",
+      "company": "njpw",
+      "date": "2024-05-11",
+      "title": "Resurgence",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2024-05-06|all together 2024",
+      "company": "njpw",
+      "date": "2024-05-06",
+      "title": "All Together 2024",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2024-05-04|jon moxley c vs ren narita for the iwgp world heavyweight championship",
+      "company": "njpw",
+      "date": "2024-05-04",
+      "title": "Jon Moxley (c) vs. Ren Narita for the IWGP World Heavyweight Championship",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2024-05-03|wrestling dontaku",
+      "company": "njpw",
+      "date": "2024-05-03",
+      "title": "Wrestling Dontaku",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2024-04-29|satsuma no kuni",
+      "company": "njpw",
+      "date": "2024-04-29",
+      "title": "Satsuma no Kuni",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "stardom:2024-04-21:stardom-in-osaka-2024",
+      "company": "stardom",
+      "date": "2024-04-21",
+      "title": "STARDOM in OSAKA 2024",
+      "show": "Turnê",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "wiki:aew:2024-04-21:dynasty-60",
+      "company": "aew",
+      "date": "2024-04-21",
+      "title": "Dynasty [ 60 ]",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "stardom:2024-04-20:stardom-in-kobe-2024",
+      "company": "stardom",
+      "date": "2024-04-20",
+      "title": "STARDOM in KOBE 2024",
+      "show": "Turnê",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "stardom:2024-04-14:stardom-in-hamamatsu-2024",
+      "company": "stardom",
+      "date": "2024-04-14",
+      "title": "STARDOM in HAMAMATSU 2024",
+      "show": "Turnê",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2024-04-14|wrestling world",
+      "company": "njpw",
+      "date": "2024-04-14",
+      "title": "Wrestling World",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "stardom:2024-04-13:stardom-in-numazu-2024",
+      "company": "stardom",
+      "date": "2024-04-13",
+      "title": "STARDOM in NUMAZU 2024",
+      "show": "Turnê",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "stardom:2024-04-12:stardom-in-korakuen-2024-apr",
+      "company": "stardom",
+      "date": "2024-04-12",
+      "title": "STARDOM in KORAKUEN 2024 Apr.",
+      "show": "Turnê",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2024-04-12|windy city riot",
+      "company": "njpw",
+      "date": "2024-04-12",
+      "title": "Windy City Riot",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wwe:2024-04-07:ppv:wrestlemania2024-night2",
+      "company": "wwe",
+      "date": "2024-04-07",
+      "title": "WrestleMania XL — Noite 2",
+      "show": "PPV",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "wwe:2024-04-06:ppv:wrestlemania2024-night1",
+      "company": "wwe",
+      "date": "2024-04-06",
+      "title": "WrestleMania XL — Noite 1",
+      "show": "PPV",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2024-04-06|sakura genesis",
+      "company": "njpw",
+      "date": "2024-04-06",
+      "title": "Sakura Genesis",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "stardom:2024-04-04:stardom-american-dream-2024-in-the-keystone-state",
+      "company": "stardom",
+      "date": "2024-04-04",
+      "title": "STARDOM American Dream 2024 in the Keystone State",
+      "show": "Turnê",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2024-03-06|njpw 52nd anniversary show",
+      "company": "njpw",
+      "date": "2024-03-06",
+      "title": "NJPW 52nd Anniversary Show",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:aew:2024-03-03:revolution-59",
+      "company": "aew",
+      "date": "2024-03-03",
+      "title": "Revolution [ 59 ]",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2024-02-23|the new beginning in sapporo",
+      "company": "njpw",
+      "date": "2024-02-23",
+      "title": "The New Beginning in Sapporo",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2024-02-11|the new beginning in osaka",
+      "company": "njpw",
+      "date": "2024-02-11",
+      "title": "The New Beginning in Osaka",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2024-01-20|the new beginning in nagoya",
+      "company": "njpw",
+      "date": "2024-01-20",
+      "title": "The New Beginning in Nagoya",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2024-01-13|battle in the valley",
+      "company": "njpw",
+      "date": "2024-01-13",
+      "title": "Battle in the Valley",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2024-01-05|new year dash",
+      "company": "njpw",
+      "date": "2024-01-05",
+      "title": "New Year Dash!!",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:aew:2023-12-30:worlds-end-58",
+      "company": "aew",
+      "date": "2023-12-30",
+      "title": "Worlds End [ 58 ]",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:aew:2023-11-18:full-gear-57",
+      "company": "aew",
+      "date": "2023-11-18",
+      "title": "Full Gear [ 57 ]",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2023-11-10|lonestar shootout",
+      "company": "njpw",
+      "date": "2023-11-10",
+      "title": "Lonestar Shootout",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2023-11-04|power struggle",
+      "company": "njpw",
+      "date": "2023-11-04",
+      "title": "Power Struggle",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2023-10-28|fighting spirit unleashed",
+      "company": "njpw",
+      "date": "2023-10-28",
+      "title": "Fighting Spirit Unleashed",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2023-10-27:turning-point",
+      "company": "tna",
+      "date": "2023-10-27",
+      "title": "Turning Point",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2023-10-14|royal quest iii",
+      "company": "njpw",
+      "date": "2023-10-14",
+      "title": "Royal Quest III",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2023-10-09|destruction in ryogoku",
+      "company": "njpw",
+      "date": "2023-10-09",
+      "title": "Destruction in Ryogoku",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2023-09-24|destruction in kobe",
+      "company": "njpw",
+      "date": "2023-09-24",
+      "title": "Destruction in Kobe",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:aew:2023-09-03:all-out-56",
+      "company": "aew",
+      "date": "2023-09-03",
+      "title": "All Out [ 56 ]",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:aew:2023-08-27:all-in-55",
+      "company": "aew",
+      "date": "2023-08-27",
+      "title": "All In [ 55 ]",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2023-08-19|all star junior festival usa",
+      "company": "njpw",
+      "date": "2023-08-19",
+      "title": "All Star Junior Festival USA",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2023-07-05|jon moxley vs el desperado in a final death match",
+      "company": "njpw",
+      "date": "2023-07-05",
+      "title": "Jon Moxley vs. El Desperado in a Final Death match",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2023-07-04|independence day",
+      "company": "njpw",
+      "date": "2023-07-04",
+      "title": "Independence Day",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2023-06-30|fantastica mania mexico",
+      "company": "njpw",
+      "date": "2023-06-30",
+      "title": "Fantastica Mania Mexico",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2023-06-04|dominion 6 4 in osaka jo hall",
+      "company": "njpw",
+      "date": "2023-06-04",
+      "title": "Dominion 6.4 in Osaka-jo Hall",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2023-05-21|resurgence",
+      "company": "njpw",
+      "date": "2023-05-21",
+      "title": "Resurgence",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2023-05-03|wrestling dontaku",
+      "company": "njpw",
+      "date": "2023-05-03",
+      "title": "Wrestling Dontaku",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2023-04-29|wrestling satsuma no kuni",
+      "company": "njpw",
+      "date": "2023-04-29",
+      "title": "Wrestling Satsuma no Kuni",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2023-04-08|sakura genesis",
+      "company": "njpw",
+      "date": "2023-04-08",
+      "title": "Sakura Genesis",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2023-03-06|njpw 51st anniversary show",
+      "company": "njpw",
+      "date": "2023-03-06",
+      "title": "NJPW 51st Anniversary Show",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:aew:2023-03-05:revolution-52",
+      "company": "aew",
+      "date": "2023-03-05",
+      "title": "Revolution [ 52 ]",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2023-03-01|all star junior festival",
+      "company": "njpw",
+      "date": "2023-03-01",
+      "title": "All Star Junior Festival",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2023-02-11|the new beginning in osaka",
+      "company": "njpw",
+      "date": "2023-02-11",
+      "title": "The New Beginning in Osaka",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2023-02-05|hiromu takahashi c vs yoh for the iwgp junior heavyweight championship",
+      "company": "njpw",
+      "date": "2023-02-05",
+      "title": "Hiromu Takahashi (c) vs. Yoh for the IWGP Junior Heavyweight Championship",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2023-01-22|the new beginning in nagoya",
+      "company": "njpw",
+      "date": "2023-01-22",
+      "title": "The New Beginning in Nagoya",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2023-01-05|new year dash",
+      "company": "njpw",
+      "date": "2023-01-05",
+      "title": "New Year Dash!!",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2022-12-02:throwback-throwdown-iii",
+      "company": "tna",
+      "date": "2022-12-02",
+      "title": "Throwback Throwdown III",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2022-11-20|historic x over",
+      "company": "njpw",
+      "date": "2022-11-20",
+      "title": "Historic X-Over",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:aew:2022-11-19:full-gear-50",
+      "company": "aew",
+      "date": "2022-11-19",
+      "title": "Full Gear [ 50 ]",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2022-10-10|declaration of power",
+      "company": "njpw",
+      "date": "2022-10-10",
+      "title": "Declaration of Power",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2022-09-25|burning spirit",
+      "company": "njpw",
+      "date": "2022-09-25",
+      "title": "Burning Spirit",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:aew:2022-09-04:all-out-48",
+      "company": "aew",
+      "date": "2022-09-04",
+      "title": "All Out [ 48 ]",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2022-08-21|fighting spirit unleashed",
+      "company": "njpw",
+      "date": "2022-08-21",
+      "title": "Fighting Spirit Unleashed",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2022-06-04:in-your-house",
+      "company": "wwe",
+      "date": "2022-06-04",
+      "title": "In Your House",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:aew:2022-03-06:revolution-41",
+      "company": "aew",
+      "date": "2022-03-06",
+      "title": "Revolution [ 41 ]",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2021-12-18:throwback-throwdown-ii",
+      "company": "tna",
+      "date": "2021-12-18",
+      "title": "Throwback Throwdown II",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:aew:2021-11-13:full-gear-39",
+      "company": "aew",
+      "date": "2021-11-13",
+      "title": "Full Gear [ 39 ]",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2021-11-12:honor-for-all",
+      "company": "roh",
+      "date": "2021-11-12",
+      "title": "Honor For All",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2021-10-09:knockouts-knockdown",
+      "company": "tna",
+      "date": "2021-10-09",
+      "title": "Knockouts Knockdown",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:aew:2021-09-05:all-out-37",
+      "company": "aew",
+      "date": "2021-09-05",
+      "title": "All Out [ 37 ]",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2021-08-22:takeover-36",
+      "company": "wwe",
+      "date": "2021-08-22",
+      "title": "TakeOver 36",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2021-06-13:takeover-in-your-house",
+      "company": "wwe",
+      "date": "2021-06-13",
+      "title": "TakeOver: In Your House",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2021-04-08:500",
+      "company": "wwe",
+      "date": "2021-04-08",
+      "title": "500",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2021-04-07:takeover-stand-deliver",
+      "company": "wwe",
+      "date": "2021-04-07",
+      "title": "TakeOver: Stand & Deliver",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:aew:2021-03-07:revolution-31",
+      "company": "aew",
+      "date": "2021-03-07",
+      "title": "Revolution [ 31 ]",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2021-01-22:superstar-spectacle",
+      "company": "wwe",
+      "date": "2021-01-22",
+      "title": "Superstar Spectacle",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2020-12-06:takeover-wargames",
+      "company": "wwe",
+      "date": "2020-12-06",
+      "title": "TakeOver: WarGames",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:aew:2020-11-07:full-gear-28",
+      "company": "aew",
+      "date": "2020-11-07",
+      "title": "Full Gear [ 28 ]",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2020-10-04:takeover-31",
+      "company": "wwe",
+      "date": "2020-10-04",
+      "title": "TakeOver 31",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:aew:2020-09-05:all-out-25",
+      "company": "aew",
+      "date": "2020-09-05",
+      "title": "All Out [ 25 ]",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2020-08-22:takeover-xxx",
+      "company": "wwe",
+      "date": "2020-08-22",
+      "title": "TakeOver XXX",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2020-07-12|dominion in osaka jo hall",
+      "company": "njpw",
+      "date": "2020-07-12",
+      "title": "Dominion in Osaka-jo Hall",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2020-06-07:takeover-in-your-house",
+      "company": "wwe",
+      "date": "2020-06-07",
+      "title": "TakeOver: In Your House",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wwe:2020-04-05:ppv:wrestlemania2020-night2",
+      "company": "wwe",
+      "date": "2020-04-05",
+      "title": "WrestleMania 36 — Noite 2",
+      "show": "PPV",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "wwe:2020-04-04:ppv:wrestlemania2020-night1",
+      "company": "wwe",
+      "date": "2020-04-04",
+      "title": "WrestleMania 36 — Noite 1",
+      "show": "PPV",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2020-03-25:wrestlemania-36",
+      "company": "wwe",
+      "date": "2020-03-25",
+      "title": "WrestleMania 36",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2020-02-29:gateway-to-honor",
+      "company": "roh",
+      "date": "2020-02-29",
+      "title": "Gateway to Honor",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2020-02-28:bound-by-honor",
+      "company": "roh",
+      "date": "2020-02-28",
+      "title": "Bound by Honor",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2020-02-27:super-showdown",
+      "company": "wwe",
+      "date": "2020-02-27",
+      "title": "Super ShowDown",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2020-02-16:takeover-portland",
+      "company": "wwe",
+      "date": "2020-02-16",
+      "title": "TakeOver: Portland",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2020-02-09|the new beginning in osaka",
+      "company": "njpw",
+      "date": "2020-02-09",
+      "title": "The New Beginning in Osaka",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2020-02-09:free-enterprise",
+      "company": "roh",
+      "date": "2020-02-09",
+      "title": "Free Enterprise",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2020-02-02|kazuchika okada vs taichi",
+      "company": "njpw",
+      "date": "2020-02-02",
+      "title": "Kazuchika Okada vs. Taichi",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2020-02-01|coca cola roxy",
+      "company": "njpw",
+      "date": "2020-02-01",
+      "title": "Coca-Cola Roxy",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2020-02-01|the new beginning in sapporo",
+      "company": "njpw",
+      "date": "2020-02-01",
+      "title": "The New Beginning in Sapporo",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2020-01-30|charles f dodge city center",
+      "company": "njpw",
+      "date": "2020-01-30",
+      "title": "Charles F. Dodge City Center",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2020-01-27|durham armory",
+      "company": "njpw",
+      "date": "2020-01-27",
+      "title": "Durham Armory",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2020-01-26|war memorial auditorium",
+      "company": "njpw",
+      "date": "2020-01-26",
+      "title": "War Memorial Auditorium",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2020-01-25:worlds-collide",
+      "company": "wwe",
+      "date": "2020-01-25",
+      "title": "Worlds Collide",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2020-01-24|the new beginning usa",
+      "company": "njpw",
+      "date": "2020-01-24",
+      "title": "The New Beginning USA",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2020-01-12:honor-reigns-supreme",
+      "company": "roh",
+      "date": "2020-01-12",
+      "title": "Honor Reigns Supreme",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2020-01-12:takeover-blackpool-ii",
+      "company": "wwe",
+      "date": "2020-01-12",
+      "title": "TakeOver: Blackpool II",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2020-01-11:saturday-night-at-center-stage",
+      "company": "roh",
+      "date": "2020-01-11",
+      "title": "Saturday Night at Center Stage",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2020-01-06|new year dash",
+      "company": "njpw",
+      "date": "2020-01-06",
+      "title": "New Year Dash!!",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-12-15:final-battle-fallout",
+      "company": "roh",
+      "date": "2019-12-15",
+      "title": "Final Battle Fallout",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-12-14:final-battle",
+      "company": "roh",
+      "date": "2019-12-14",
+      "title": "Final Battle",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2019-12-01:starrcade",
+      "company": "wwe",
+      "date": "2019-12-01",
+      "title": "Starrcade",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2019-11-09:turning-point",
+      "company": "tna",
+      "date": "2019-11-09",
+      "title": "Turning Point",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2019-11-03|power struggle",
+      "company": "njpw",
+      "date": "2019-11-03",
+      "title": "Power Struggle",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-11-03:unauthorized",
+      "company": "roh",
+      "date": "2019-11-03",
+      "title": "Unauthorized",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-11-02:the-experience",
+      "company": "roh",
+      "date": "2019-11-02",
+      "title": "The Experience",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-10-27:bolton-whites-hotel",
+      "company": "roh",
+      "date": "2019-10-27",
+      "title": "Bolton Whites Hotel",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-10-26:newport-centre",
+      "company": "roh",
+      "date": "2019-10-26",
+      "title": "Newport Centre",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-10-25:honor-united-2019",
+      "company": "roh",
+      "date": "2019-10-25",
+      "title": "Honor United 2019",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2019-10-19:all-glory",
+      "company": "tna",
+      "date": "2019-10-19",
+      "title": "All Glory",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2019-10-14|king of pro wrestling",
+      "company": "njpw",
+      "date": "2019-10-14",
+      "title": "King of Pro-Wrestling",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-10-12:glory-by-honor-xvii",
+      "company": "roh",
+      "date": "2019-10-12",
+      "title": "Glory By Honor XVII",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2019-10-04:tales-from-the-ring-3",
+      "company": "tna",
+      "date": "2019-10-04",
+      "title": "Tales From The Ring 3",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-09-28:death-before-dishonor-xvii-fallout",
+      "company": "roh",
+      "date": "2019-09-28",
+      "title": "Death Before Dishonor XVII Fallout",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-09-27:death-before-dishonor-xvii",
+      "company": "roh",
+      "date": "2019-09-27",
+      "title": "Death Before Dishonor XVII",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2019-09-22|destruction in kobe",
+      "company": "njpw",
+      "date": "2019-09-22",
+      "title": "Destruction in Kobe",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2019-09-16|destruction in kagoshima",
+      "company": "njpw",
+      "date": "2019-09-16",
+      "title": "Destruction in Kagoshima",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2019-09-15|destruction in beppu",
+      "company": "njpw",
+      "date": "2019-09-15",
+      "title": "Destruction in Beppu",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2019-09-15:lucha-invades-ny",
+      "company": "tna",
+      "date": "2019-09-15",
+      "title": "Lucha Invades NY",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2019-09-13:operation-override",
+      "company": "tna",
+      "date": "2019-09-13",
+      "title": "Operation Override",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-09-08:potawatomi-hotel-casino",
+      "company": "roh",
+      "date": "2019-09-08",
+      "title": "Potawatomi Hotel & Casino",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-09-07:odeum-expo-center",
+      "company": "roh",
+      "date": "2019-09-07",
+      "title": "Odeum Expo Center",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-09-06:global-wars-espectacular",
+      "company": "roh",
+      "date": "2019-09-06",
+      "title": "Global Wars Espectacular",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:aew:2019-08-31:all-out-17",
+      "company": "aew",
+      "date": "2019-08-31",
+      "title": "All Out [ 17 ]",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2019-08-31|royal quest",
+      "company": "njpw",
+      "date": "2019-08-31",
+      "title": "Royal Quest",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-08-25:honor-for-all",
+      "company": "roh",
+      "date": "2019-08-25",
+      "title": "Honor For All",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-08-24:saturday-night-at-center-stage",
+      "company": "roh",
+      "date": "2019-08-24",
+      "title": "Saturday Night at Center Stage",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2019-08-08|summer supercard",
+      "company": "njpw",
+      "date": "2019-08-08",
+      "title": "Summer Supercard",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-08-08:summer-supercard",
+      "company": "roh",
+      "date": "2019-08-08",
+      "title": "Summer Supercard",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2019-07-27:smackville",
+      "company": "wwe",
+      "date": "2019-07-27",
+      "title": "Smackville",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-07-21:mass-hysteria",
+      "company": "roh",
+      "date": "2019-07-21",
+      "title": "Mass Hysteria",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-07-20:manhattan-mayhem",
+      "company": "roh",
+      "date": "2019-07-20",
+      "title": "Manhattan Mayhem",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2019-07-13:evolve-131-10th-anniversary-celebration",
+      "company": "wwe",
+      "date": "2019-07-13",
+      "title": "Evolve 131: 10th Anniversary Celebration",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2019-07-07:slammiversary-xvii",
+      "company": "tna",
+      "date": "2019-07-07",
+      "title": "Slammiversary XVII",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2019-06-30|unsw roundhouse",
+      "company": "njpw",
+      "date": "2019-06-30",
+      "title": "UNSW Roundhouse",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:aew:2019-06-29:fyter-fest-12",
+      "company": "aew",
+      "date": "2019-06-29",
+      "title": "Fyter Fest [ 12 ]",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2019-06-29|southern showdown",
+      "company": "njpw",
+      "date": "2019-06-29",
+      "title": "Southern Showdown",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-06-28:best-in-the-world",
+      "company": "roh",
+      "date": "2019-06-28",
+      "title": "Best in the World",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2019-06-09|dominion 6 9 in osaka jo hall",
+      "company": "njpw",
+      "date": "2019-06-09",
+      "title": "Dominion 6.9 in Osaka-jo Hall",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2019-06-07:super-showdown",
+      "company": "wwe",
+      "date": "2019-06-07",
+      "title": "Super ShowDown",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-06-02:viking-pavilion",
+      "company": "roh",
+      "date": "2019-06-02",
+      "title": "Viking Pavilion",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-06-01:state-of-the-art",
+      "company": "roh",
+      "date": "2019-06-01",
+      "title": "State of the Art",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2019-06-01:takeover-xxv",
+      "company": "wwe",
+      "date": "2019-06-01",
+      "title": "TakeOver: XXV",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2019-05-12|odeum expo center",
+      "company": "njpw",
+      "date": "2019-05-12",
+      "title": "Odeum Expo Center",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-05-12:odeum-expo-center",
+      "company": "roh",
+      "date": "2019-05-12",
+      "title": "Odeum Expo Center",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2019-05-11|deltaplex arena",
+      "company": "njpw",
+      "date": "2019-05-11",
+      "title": "DeltaPlex Arena",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-05-11:deltaplex-arena",
+      "company": "roh",
+      "date": "2019-05-11",
+      "title": "DeltaPlex Arena",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2019-05-11:salute-to-the-troops",
+      "company": "tna",
+      "date": "2019-05-11",
+      "title": "Salute to the Troops",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2019-05-09|ted reeve arena",
+      "company": "njpw",
+      "date": "2019-05-09",
+      "title": "Ted Reeve Arena",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-05-09:ted-reeve-arena",
+      "company": "roh",
+      "date": "2019-05-09",
+      "title": "Ted Reeve Arena",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2019-05-08|war of the worlds",
+      "company": "njpw",
+      "date": "2019-05-08",
+      "title": "War of the Worlds",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-05-08:war-of-the-worlds",
+      "company": "roh",
+      "date": "2019-05-08",
+      "title": "War of the Worlds",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2019-05-04|kazuchika okada c vs sanada for the iwgp heavyweight championship",
+      "company": "njpw",
+      "date": "2019-05-04",
+      "title": "Kazuchika Okada (c) vs. Sanada for the IWGP Heavyweight Championship",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2019-05-03|wrestling dontaku",
+      "company": "njpw",
+      "date": "2019-05-03",
+      "title": "Wrestling Dontaku",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2019-04-29|wrestling hinokuni",
+      "company": "njpw",
+      "date": "2019-04-29",
+      "title": "Wrestling Hinokuni",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-04-27:crockett-cup",
+      "company": "roh",
+      "date": "2019-04-27",
+      "title": "Crockett Cup",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2019-04-21:the-shield-s-final-chapter",
+      "company": "wwe",
+      "date": "2019-04-21",
+      "title": "The Shield's Final Chapter",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-04-14:masters-of-the-craft",
+      "company": "roh",
+      "date": "2019-04-14",
+      "title": "Masters Of The Craft",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2019-04-13:critical-transformation",
+      "company": "tna",
+      "date": "2019-04-13",
+      "title": "Critical Transformation",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2019-04-06|g1 supercard",
+      "company": "njpw",
+      "date": "2019-04-06",
+      "title": "G1 Supercard",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-04-06:g1-supercard",
+      "company": "roh",
+      "date": "2019-04-06",
+      "title": "G1 Supercard",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-03-31:road-to-g1-supercard",
+      "company": "roh",
+      "date": "2019-03-31",
+      "title": "Road to G1 Supercard",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-03-15:roh-17th-anniversary-show",
+      "company": "roh",
+      "date": "2019-03-15",
+      "title": "ROH 17th Anniversary Show",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2019-03-02:opening-day",
+      "company": "tna",
+      "date": "2019-03-02",
+      "title": "Opening Day",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-02-24:the-briscoes-jay-briscoe-and-mark-briscoe-c-vs-david-finlay-and-j",
+      "company": "roh",
+      "date": "2019-02-24",
+      "title": "The Briscoes ( Jay Briscoe and Mark Briscoe ) (c) vs. David Finlay and Juice Robinson for the ROH World Tag Team Championship",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2019-02-23|the briscoe brothers jay briscoe and mark briscoe c vs finjuice juice robinson and david finlay for the roh world tag team championship",
+      "company": "njpw",
+      "date": "2019-02-23",
+      "title": "The Briscoe Brothers ( Jay Briscoe and Mark Briscoe ) (c) vs. FinJuice ( Juice Robinson and David Finlay ) for the ROH World Tag Team Championship",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-02-23:honor-rising-japan",
+      "company": "roh",
+      "date": "2019-02-23",
+      "title": "Honor Rising: Japan",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2019-02-22|honor rising japan",
+      "company": "njpw",
+      "date": "2019-02-22",
+      "title": "Honor Rising: Japan",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2019-02-11|the new beginning in osaka",
+      "company": "njpw",
+      "date": "2019-02-11",
+      "title": "The New Beginning in Osaka",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-02-10:bound-by-honor",
+      "company": "roh",
+      "date": "2019-02-10",
+      "title": "Bound By Honor",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2019-02-03|tetsuya naito c vs taichi for the iwgp intercontinental championship",
+      "company": "njpw",
+      "date": "2019-02-03",
+      "title": "Tetsuya Naito (c) vs. Taichi for the IWGP Intercontinental Championship",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2019-02-03:halftime-heat",
+      "company": "wwe",
+      "date": "2019-02-03",
+      "title": "Halftime Heat",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2019-02-02|the new beginning in sapporo",
+      "company": "njpw",
+      "date": "2019-02-02",
+      "title": "The New Beginning in Sapporo",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2019-02-02|war memorial auditorium",
+      "company": "njpw",
+      "date": "2019-02-02",
+      "title": "War Memorial Auditorium",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2019-02-01|grady cole center",
+      "company": "njpw",
+      "date": "2019-02-01",
+      "title": "Grady Cole Center",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2019-01-30|the new beginning usa",
+      "company": "njpw",
+      "date": "2019-01-30",
+      "title": "The New Beginning USA",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-01-26:austin-highway-event-center",
+      "company": "roh",
+      "date": "2019-01-26",
+      "title": "Austin Highway Event Center",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-01-25:nrg-arena",
+      "company": "roh",
+      "date": "2019-01-25",
+      "title": "NRG Arena",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-01-24:road-to-g1-supercard",
+      "company": "roh",
+      "date": "2019-01-24",
+      "title": "Road to G1 Supercard",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2019-01-13:honor-reigns-supreme",
+      "company": "roh",
+      "date": "2019-01-13",
+      "title": "Honor Reigns Supreme",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2019-01-05|new year dash",
+      "company": "njpw",
+      "date": "2019-01-05",
+      "title": "New Year Dash!!",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2018-12-21:back-to-cali",
+      "company": "tna",
+      "date": "2018-12-21",
+      "title": "Back to Cali",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-12-14:final-battle",
+      "company": "roh",
+      "date": "2018-12-14",
+      "title": "Final Battle",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2018-11-30:gold-rush",
+      "company": "tna",
+      "date": "2018-11-30",
+      "title": "Gold Rush",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2018-11-24:starrcade",
+      "company": "wwe",
+      "date": "2018-11-24",
+      "title": "Starrcade",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2018-11-16:bcw-25th-anniversary",
+      "company": "tna",
+      "date": "2018-11-16",
+      "title": "BCW 25th Anniversary",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-11-11:mattamy-athletic-centre",
+      "company": "roh",
+      "date": "2018-11-11",
+      "title": "Mattamy Athletic Centre",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-11-09:buffalo-riverworks",
+      "company": "roh",
+      "date": "2018-11-09",
+      "title": "Buffalo RiverWorks",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-11-08:lowell-memorial-auditorium",
+      "company": "roh",
+      "date": "2018-11-08",
+      "title": "Lowell Memorial Auditorium",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s04e22",
+      "company": "lucha",
+      "date": "2018-11-07",
+      "title": "S04E22 · Ultima Lucha Cuatro - Part 2",
+      "show": "Season 4",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-11-07:global-wars",
+      "company": "roh",
+      "date": "2018-11-07",
+      "title": "Global Wars",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-11-04:survival-of-the-fittest",
+      "company": "roh",
+      "date": "2018-11-04",
+      "title": "Survival of the Fittest",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2018-11-03|power struggle",
+      "company": "njpw",
+      "date": "2018-11-03",
+      "title": "Power Struggle",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-10-29:bullet-club-cody-kenny-omega-and-marty-scurll-vs-chris-jericho-an",
+      "company": "roh",
+      "date": "2018-10-29",
+      "title": "Bullet Club ( Cody , Kenny Omega , and Marty Scurll ) vs. Chris Jericho and The Young Bucks ( Matt Jackson and Nick Jackson )",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-10-28:sea-of-honor",
+      "company": "roh",
+      "date": "2018-10-28",
+      "title": "Sea of Honor",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-10-12:glory-by-honor-xvi",
+      "company": "roh",
+      "date": "2018-10-12",
+      "title": "Glory By Honor XVI",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2018-10-08|king of pro wrestling",
+      "company": "njpw",
+      "date": "2018-10-08",
+      "title": "King of Pro-Wrestling",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2018-09-30|fighting spirit unleashed",
+      "company": "njpw",
+      "date": "2018-09-30",
+      "title": "Fighting Spirit Unleashed",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2018-09-23|destruction in kobe",
+      "company": "njpw",
+      "date": "2018-09-23",
+      "title": "Destruction in Kobe",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2018-09-17|destruction in beppu",
+      "company": "njpw",
+      "date": "2018-09-17",
+      "title": "Destruction in Beppu",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2018-09-15|destruction in hiroshima",
+      "company": "njpw",
+      "date": "2018-09-15",
+      "title": "Destruction in Hiroshima",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2018-09-14:night-of-the-dummies",
+      "company": "tna",
+      "date": "2018-09-14",
+      "title": "Night of the Dummies",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-09-01:all-in-a",
+      "company": "roh",
+      "date": "2018-09-01",
+      "title": "All In [ a ]",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2018-08-31:bad-intentions",
+      "company": "tna",
+      "date": "2018-08-31",
+      "title": "Bad Intentions",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-08-19:york-hall",
+      "company": "roh",
+      "date": "2018-08-19",
+      "title": "York Hall",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-08-18:doncaster-dome",
+      "company": "roh",
+      "date": "2018-08-18",
+      "title": "Doncaster Dome",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-08-16:honor-re-united",
+      "company": "roh",
+      "date": "2018-08-16",
+      "title": "Honor Re-United",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2018-07-22:slammiversary-xvi",
+      "company": "tna",
+      "date": "2018-07-22",
+      "title": "Slammiversary XVI",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-07-20:honor-for-all",
+      "company": "roh",
+      "date": "2018-07-20",
+      "title": "Honor for All",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2018-07-07|g1 special in san francisco",
+      "company": "njpw",
+      "date": "2018-07-07",
+      "title": "G1 Special in San Francisco",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2018-06-29|ceonjpw when worlds collide",
+      "company": "njpw",
+      "date": "2018-06-29",
+      "title": "CEO×NJPW: When Worlds Collide",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-06-29:best-in-the-world",
+      "company": "roh",
+      "date": "2018-06-29",
+      "title": "Best in the World",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2018-06-19:u-k-championship",
+      "company": "wwe",
+      "date": "2018-06-19",
+      "title": "U.K. Championship",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2018-06-18:united-kingdom-championship-tournament",
+      "company": "wwe",
+      "date": "2018-06-18",
+      "title": "United Kingdom Championship Tournament",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-06-16:gilley-s-dallas",
+      "company": "roh",
+      "date": "2018-06-16",
+      "title": "Gilley's Dallas",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-06-15:state-of-the-art",
+      "company": "roh",
+      "date": "2018-06-15",
+      "title": "State of the Art",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2018-06-15:zero-fear",
+      "company": "tna",
+      "date": "2018-06-15",
+      "title": "Zero Fear",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-05-27:doncaster-dome",
+      "company": "roh",
+      "date": "2018-05-27",
+      "title": "Doncaster Dome",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-05-26:crystal-palace-national-sports-centre",
+      "company": "roh",
+      "date": "2018-05-26",
+      "title": "Crystal Palace National Sports Centre",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-05-24:honor-united",
+      "company": "roh",
+      "date": "2018-05-24",
+      "title": "Honor United",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2018-05-13|odeum expo center",
+      "company": "njpw",
+      "date": "2018-05-13",
+      "title": "Odeum Expo Center",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-05-13:odeum-expo-center",
+      "company": "roh",
+      "date": "2018-05-13",
+      "title": "Odeum Expo Center",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2018-05-12|royal oak music theatre",
+      "company": "njpw",
+      "date": "2018-05-12",
+      "title": "Royal Oak Music Theatre",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-05-12:royal-oak-music-theatre",
+      "company": "roh",
+      "date": "2018-05-12",
+      "title": "Royal Oak Music Theatre",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2018-05-11|ted reeve arena",
+      "company": "njpw",
+      "date": "2018-05-11",
+      "title": "Ted Reeve Arena",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-05-11:ted-reeve-arena",
+      "company": "roh",
+      "date": "2018-05-11",
+      "title": "Ted Reeve Arena",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2018-05-11:cali-combat",
+      "company": "tna",
+      "date": "2018-05-11",
+      "title": "Cali Combat",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2018-05-09|war of the worlds",
+      "company": "njpw",
+      "date": "2018-05-09",
+      "title": "War of the Worlds",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-05-09:war-of-the-worlds",
+      "company": "roh",
+      "date": "2018-05-09",
+      "title": "War of the Worlds",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2018-05-04|kazuchika okada c vs hiroshi tanahashi for the iwgp heavyweight championship",
+      "company": "njpw",
+      "date": "2018-05-04",
+      "title": "Kazuchika Okada (c) vs. Hiroshi Tanahashi for the IWGP Heavyweight Championship",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2018-05-03|wrestling dontaku",
+      "company": "njpw",
+      "date": "2018-05-03",
+      "title": "Wrestling Dontaku",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2018-04-29|wrestling hinokuni",
+      "company": "njpw",
+      "date": "2018-04-29",
+      "title": "Wrestling Hinokuni",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-04-28:rp-funding-center",
+      "company": "roh",
+      "date": "2018-04-28",
+      "title": "RP Funding Center",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-04-27:bound-by-honor",
+      "company": "roh",
+      "date": "2018-04-27",
+      "title": "Bound By Honor",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2018-04-27:greatest-royal-rumble",
+      "company": "wwe",
+      "date": "2018-04-27",
+      "title": "Greatest Royal Rumble",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-04-15:masters-of-the-craft",
+      "company": "roh",
+      "date": "2018-04-15",
+      "title": "Masters of the Craft",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-04-07:supercard-of-honor-xii",
+      "company": "roh",
+      "date": "2018-04-07",
+      "title": "Supercard of Honor XII",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2018-04-01|sakura genesis",
+      "company": "njpw",
+      "date": "2018-04-01",
+      "title": "Sakura Genesis",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2018-03-25|strong style evolved",
+      "company": "njpw",
+      "date": "2018-03-25",
+      "title": "Strong Style Evolved",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2018-03-16:march-breakdown",
+      "company": "tna",
+      "date": "2018-03-16",
+      "title": "March Breakdown",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-03-09:roh-16th-anniversary-show",
+      "company": "roh",
+      "date": "2018-03-09",
+      "title": "ROH 16th Anniversary Show",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2018-03-09:last-chancery",
+      "company": "tna",
+      "date": "2018-03-09",
+      "title": "Last Chancery",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-03-03:manhattan-mayhem",
+      "company": "roh",
+      "date": "2018-03-03",
+      "title": "Manhattan Mayhem",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2018-02-24|golden lovers kenny omega and kota ibushi vs bullet club cody and marty scurll",
+      "company": "njpw",
+      "date": "2018-02-24",
+      "title": "Golden Lovers ( Kenny Omega and Kota Ibushi ) vs. Bullet Club ( Cody and Marty Scurll )",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-02-24:golden-lovers-kenny-omega-and-kota-ibushi-vs-bullet-club-cody-and",
+      "company": "roh",
+      "date": "2018-02-24",
+      "title": "Golden Lovers ( Kenny Omega and Kota Ibushi ) vs. Bullet Club ( Cody and Marty Scurll )",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2018-02-23|honor rising japan",
+      "company": "njpw",
+      "date": "2018-02-23",
+      "title": "Honor Rising: Japan",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-02-23:honor-rising-japan",
+      "company": "roh",
+      "date": "2018-02-23",
+      "title": "Honor Rising: Japan",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2018-02-16:canadian-clash",
+      "company": "tna",
+      "date": "2018-02-16",
+      "title": "Canadian Clash",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2018-02-10|the new beginning in osaka",
+      "company": "njpw",
+      "date": "2018-02-10",
+      "title": "The New Beginning in Osaka",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2018-02-09:honor-reigns-supreme",
+      "company": "roh",
+      "date": "2018-02-09",
+      "title": "Honor Reigns Supreme",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2018-02-09:brace-for-impact",
+      "company": "tna",
+      "date": "2018-02-09",
+      "title": "Brace for Impact",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2018-01-28|kenny omega c vs jay white for the iwgp united states heavyweight championship",
+      "company": "njpw",
+      "date": "2018-01-28",
+      "title": "Kenny Omega (c) vs. Jay White for the IWGP United States Heavyweight Championship",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2018-01-27|the new beginning in sapporo",
+      "company": "njpw",
+      "date": "2018-01-27",
+      "title": "The New Beginning in Sapporo",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2018-01-18:barbed-wire-massacre-iii",
+      "company": "tna",
+      "date": "2018-01-18",
+      "title": "Barbed Wire Massacre III",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2018-01-10:collision-in-oklahoma",
+      "company": "tna",
+      "date": "2018-01-10",
+      "title": "Collision in Oklahoma",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2018-01-05|new year dash",
+      "company": "njpw",
+      "date": "2018-01-05",
+      "title": "New Year Dash!!",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2018-01-04|wrestle kingdom 12",
+      "company": "njpw",
+      "date": "2018-01-04",
+      "title": "Wrestle Kingdom 12",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2017-12-15:final-battle",
+      "company": "roh",
+      "date": "2017-12-15",
+      "title": "Final Battle",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2017-12-08:gfw-amped-anthology-part-4",
+      "company": "tna",
+      "date": "2017-12-08",
+      "title": "GFW Amped Anthology – Part 4",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2017-11-11:elite",
+      "company": "roh",
+      "date": "2017-11-11",
+      "title": "Elite",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2017-11-05|power struggle",
+      "company": "njpw",
+      "date": "2017-11-05",
+      "title": "Power Struggle",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2017-10-15|odeum expo center",
+      "company": "njpw",
+      "date": "2017-10-15",
+      "title": "Odeum Expo Center",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2017-10-15:odeum-expo-center",
+      "company": "roh",
+      "date": "2017-10-15",
+      "title": "Odeum Expo Center",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2017-10-14|express live",
+      "company": "njpw",
+      "date": "2017-10-14",
+      "title": "Express Live",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2017-10-14:express-live",
+      "company": "roh",
+      "date": "2017-10-14",
+      "title": "Express Live",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2017-10-13|stage ae",
+      "company": "njpw",
+      "date": "2017-10-13",
+      "title": "Stage AE",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2017-10-13:stage-ae",
+      "company": "roh",
+      "date": "2017-10-13",
+      "title": "Stage AE",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2017-10-13:gfw-amped-anthology-part-3",
+      "company": "tna",
+      "date": "2017-10-13",
+      "title": "GFW Amped Anthology – Part 3",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2017-10-12|global wars",
+      "company": "njpw",
+      "date": "2017-10-12",
+      "title": "Global Wars",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2017-10-12:global-wars",
+      "company": "roh",
+      "date": "2017-10-12",
+      "title": "Global Wars",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2017-10-09|king of pro wrestling",
+      "company": "njpw",
+      "date": "2017-10-09",
+      "title": "King of Pro-Wrestling",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2017-09-24|destruction in kobe",
+      "company": "njpw",
+      "date": "2017-09-24",
+      "title": "Destruction in Kobe",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2017-09-22:death-before-dishonor-xv",
+      "company": "roh",
+      "date": "2017-09-22",
+      "title": "Death Before Dishonor XV",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2017-09-16|destruction in hiroshima",
+      "company": "njpw",
+      "date": "2017-09-16",
+      "title": "Destruction in Hiroshima",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2017-09-15:gfw-amped-anthology-part-2",
+      "company": "tna",
+      "date": "2017-09-15",
+      "title": "GFW Amped Anthology – Part 2",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2017-09-12:mae-young-classic-finale",
+      "company": "wwe",
+      "date": "2017-09-12",
+      "title": "Mae Young Classic Finale",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2017-09-10|destruction in fukushima",
+      "company": "njpw",
+      "date": "2017-09-10",
+      "title": "Destruction in Fukushima",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2017-08-20|edinburgh corn exchange",
+      "company": "njpw",
+      "date": "2017-08-20",
+      "title": "Edinburgh Corn Exchange",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2017-08-19|liverpool olympia",
+      "company": "njpw",
+      "date": "2017-08-19",
+      "title": "Liverpool Olympia",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2017-08-19:war-of-the-worlds-uk-liverpool",
+      "company": "roh",
+      "date": "2017-08-19",
+      "title": "War of the Worlds UK: Liverpool",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2017-08-18|war of the worlds uk",
+      "company": "njpw",
+      "date": "2017-08-18",
+      "title": "War of the Worlds UK",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2017-08-11:gfw-amped-anthology-part-1",
+      "company": "tna",
+      "date": "2017-08-11",
+      "title": "GFW Amped Anthology – Part 1",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s03e29",
+      "company": "lucha",
+      "date": "2017-08-02",
+      "title": "S03E29 · The Hunger Inside",
+      "show": "Season 3",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "lucha:s03e25",
+      "company": "lucha",
+      "date": "2017-07-05",
+      "title": "S03E25 · Left For Dead",
+      "show": "Season 3",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2017-07-02|kenny omega vs tomohiro ishii to determine the inaugural iwgp united states heavyweight champion",
+      "company": "njpw",
+      "date": "2017-07-02",
+      "title": "Kenny Omega vs. Tomohiro Ishii to determine the inaugural IWGP United States Heavyweight Champion",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2017-07-01|g1 special in usa",
+      "company": "njpw",
+      "date": "2017-07-01",
+      "title": "G1 Special in USA",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2017-06-23:best-in-the-world",
+      "company": "roh",
+      "date": "2017-06-23",
+      "title": "Best in the World",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2017-06-16:no-surrender",
+      "company": "tna",
+      "date": "2017-06-16",
+      "title": "No Surrender",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2017-06-11|dominion 6 11 in osaka jo hall",
+      "company": "njpw",
+      "date": "2017-06-11",
+      "title": "Dominion 6.11 in Osaka-jo Hall",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2017-05-14|2300 arena",
+      "company": "njpw",
+      "date": "2017-05-14",
+      "title": "2300 Arena",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2017-05-12|hammerstein ballroom",
+      "company": "njpw",
+      "date": "2017-05-12",
+      "title": "Hammerstein Ballroom",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2017-05-12:war-of-the-worlds",
+      "company": "roh",
+      "date": "2017-05-12",
+      "title": "War of the Worlds",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2017-05-11:turning-point",
+      "company": "tna",
+      "date": "2017-05-11",
+      "title": "Turning Point",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2017-05-10|ford community performing arts center",
+      "company": "njpw",
+      "date": "2017-05-10",
+      "title": "Ford Community & Performing Arts Center",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2017-05-07|war of the worlds",
+      "company": "njpw",
+      "date": "2017-05-07",
+      "title": "War of the Worlds",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2017-05-07:united-kingdom-championship-special",
+      "company": "wwe",
+      "date": "2017-05-07",
+      "title": "United Kingdom Championship Special",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2017-05-03|wrestling dontaku",
+      "company": "njpw",
+      "date": "2017-05-03",
+      "title": "Wrestling Dontaku",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2017-04-14:victory-road-knockouts-knockdown",
+      "company": "tna",
+      "date": "2017-04-14",
+      "title": "Victory Road – Knockouts Knockdown",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2017-04-09|sakura genesis",
+      "company": "njpw",
+      "date": "2017-04-09",
+      "title": "Sakura Genesis",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2017-04-01:supercard-of-honor-xi",
+      "company": "roh",
+      "date": "2017-04-01",
+      "title": "Supercard of Honor XI",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2017-03-17:rivals",
+      "company": "tna",
+      "date": "2017-03-17",
+      "title": "Rivals",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2017-03-10:roh-15th-anniversary-show",
+      "company": "roh",
+      "date": "2017-03-10",
+      "title": "ROH 15th Anniversary Show",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2017-02-27|the briscoe brothers jay briscoe and mark briscoe and chaos kazuchika okada and will ospreay vs bullet club kenny omega cody matt jackson and nick jackson",
+      "company": "njpw",
+      "date": "2017-02-27",
+      "title": "The Briscoe Brothers ( Jay Briscoe and Mark Briscoe ) and Chaos ( Kazuchika Okada and Will Ospreay ) vs. Bullet Club ( Kenny Omega , Cody , Matt Jackson and Nick Jackson )",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2017-02-27:bullet-club-cody-kenny-omega-matt-jackson-and-nick-jackson-vs-cha",
+      "company": "roh",
+      "date": "2017-02-27",
+      "title": "Bullet Club ( Cody , Kenny Omega , Matt Jackson and Nick Jackson ) vs. Chaos ( Jay Briscoe , Kazuchika Okada , Mark Briscoe , and Will Ospreay )",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2017-02-26|honor rising japan",
+      "company": "njpw",
+      "date": "2017-02-26",
+      "title": "Honor Rising: Japan",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2017-02-26:honor-rising-japan",
+      "company": "roh",
+      "date": "2017-02-26",
+      "title": "Honor Rising: Japan",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2017-02-11|the new beginning in osaka",
+      "company": "njpw",
+      "date": "2017-02-11",
+      "title": "The New Beginning in Osaka",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2017-02-10:joker-s-wild",
+      "company": "tna",
+      "date": "2017-02-10",
+      "title": "Joker's Wild",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2017-02-05|the new beginning in sapporo resurrection",
+      "company": "njpw",
+      "date": "2017-02-05",
+      "title": "The New Beginning in Sapporo ~Resurrection!~",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2017-01-15:night-2-tyler-bate-vs-pete-dunne-in-the-tournament-final-for-the-",
+      "company": "wwe",
+      "date": "2017-01-15",
+      "title": "Night 2: Tyler Bate vs. Pete Dunne in the tournament final for the inaugural WWE United Kingdom Championship",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2017-01-14:united-kingdom-championship-tournament",
+      "company": "wwe",
+      "date": "2017-01-14",
+      "title": "United Kingdom Championship Tournament",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2017-01-05|new year dash",
+      "company": "njpw",
+      "date": "2017-01-05",
+      "title": "New Year Dash!!",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2016-12-12:december",
+      "company": "tna",
+      "date": "2016-12-12",
+      "title": "December",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2016-12-02:final-battle",
+      "company": "roh",
+      "date": "2016-12-02",
+      "title": "Final Battle",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s03e12",
+      "company": "lucha",
+      "date": "2016-11-23",
+      "title": "S03E12 · Every Woman is Sexy, Every Woman is a Star",
+      "show": "Season 3",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2016-11-05|power struggle",
+      "company": "njpw",
+      "date": "2016-11-05",
+      "title": "Power Struggle",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2016-11-04:against-all-odds",
+      "company": "tna",
+      "date": "2016-11-04",
+      "title": "Against All Odds",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2016-10-10|king of pro wrestling",
+      "company": "njpw",
+      "date": "2016-10-10",
+      "title": "King of Pro-Wrestling",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2016-09-30:all-star-extravaganza-viii",
+      "company": "roh",
+      "date": "2016-09-30",
+      "title": "All Star Extravaganza VIII",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s03e04",
+      "company": "lucha",
+      "date": "2016-09-28",
+      "title": "S03E04 · Brothers in Broken Arms",
+      "show": "Season 3",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2016-09-25|destruction in kobe",
+      "company": "njpw",
+      "date": "2016-09-25",
+      "title": "Destruction in Kobe",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2016-09-22|destruction in hiroshima",
+      "company": "njpw",
+      "date": "2016-09-22",
+      "title": "Destruction in Hiroshima",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2016-09-17|destruction in tokyo",
+      "company": "njpw",
+      "date": "2016-09-17",
+      "title": "Destruction in Tokyo",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2016-09-16:september",
+      "company": "tna",
+      "date": "2016-09-16",
+      "title": "September",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2016-09-14:cruiserweight-classic-finale",
+      "company": "wwe",
+      "date": "2016-09-14",
+      "title": "Cruiserweight Classic Finale",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2016-08-27:field-of-honor",
+      "company": "roh",
+      "date": "2016-08-27",
+      "title": "Field of Honor",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2016-08-26:x-travaganza",
+      "company": "tna",
+      "date": "2016-08-26",
+      "title": "X-Travaganza",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2016-08-19:death-before-dishonor-xiv",
+      "company": "roh",
+      "date": "2016-08-19",
+      "title": "Death Before Dishonor XIV",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2016-07-22:world-cup",
+      "company": "tna",
+      "date": "2016-07-22",
+      "title": "World Cup",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s02e26",
+      "company": "lucha",
+      "date": "2016-07-20",
+      "title": "S02E26 · Ultima Lucha Dos - Part 3 Finale",
+      "show": "Season 2",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "lucha:s02e25",
+      "company": "lucha",
+      "date": "2016-07-13",
+      "title": "S02E25 · Ultima Lucha Dos - Part 2",
+      "show": "Season 2",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "lucha:s02e24",
+      "company": "lucha",
+      "date": "2016-07-06",
+      "title": "S02E24 · Ultima Lucha Dos - Part 1",
+      "show": "Season 2",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "lucha:s02e23",
+      "company": "lucha",
+      "date": "2016-06-29",
+      "title": "S02E23 · The Phoenix, The Dragon and The Spaceman",
+      "show": "Season 2",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2016-06-24:best-in-the-world-16",
+      "company": "roh",
+      "date": "2016-06-24",
+      "title": "Best in the World '16",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s02e22",
+      "company": "lucha",
+      "date": "2016-06-22",
+      "title": "S02E22 · Fame and Fortune",
+      "show": "Season 2",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2016-06-19|dominion 6 19 in osaka jo hall",
+      "company": "njpw",
+      "date": "2016-06-19",
+      "title": "Dominion 6.19 in Osaka-jo Hall",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s02e21",
+      "company": "lucha",
+      "date": "2016-06-15",
+      "title": "S02E21 · Six to Survive",
+      "show": "Season 2",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "lucha:s02e20",
+      "company": "lucha",
+      "date": "2016-06-08",
+      "title": "S02E20 · The Contenders",
+      "show": "Season 2",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "lucha:s02e19",
+      "company": "lucha",
+      "date": "2016-06-01",
+      "title": "S02E19 · Judgement Day",
+      "show": "Season 2",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "lucha:s02e18",
+      "company": "lucha",
+      "date": "2016-05-25",
+      "title": "S02E18 · Enter the Mundo",
+      "show": "Season 2",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2016-05-20:victory-road",
+      "company": "tna",
+      "date": "2016-05-20",
+      "title": "Victory Road",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s02e17",
+      "company": "lucha",
+      "date": "2016-05-18",
+      "title": "S02E17 · Crime & Punishment",
+      "show": "Season 2",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2016-05-14|terminal 5",
+      "company": "njpw",
+      "date": "2016-05-14",
+      "title": "Terminal 5",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s02e16",
+      "company": "lucha",
+      "date": "2016-05-11",
+      "title": "S02E16 · Graver Consequences",
+      "show": "Season 2",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2016-05-11|ted reeve arena",
+      "company": "njpw",
+      "date": "2016-05-11",
+      "title": "Ted Reeve Arena",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2016-05-09|war of the worlds",
+      "company": "njpw",
+      "date": "2016-05-09",
+      "title": "War of the Worlds",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2016-05-08|global wars",
+      "company": "njpw",
+      "date": "2016-05-08",
+      "title": "Global Wars",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2016-05-08:global-wars",
+      "company": "roh",
+      "date": "2016-05-08",
+      "title": "Global Wars",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s02e15",
+      "company": "lucha",
+      "date": "2016-05-04",
+      "title": "S02E15 · No Mas",
+      "show": "Season 2",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2016-05-03|wrestling dontaku",
+      "company": "njpw",
+      "date": "2016-05-03",
+      "title": "Wrestling Dontaku",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s02e14",
+      "company": "lucha",
+      "date": "2016-04-27",
+      "title": "S02E14 · Cage in a Cage",
+      "show": "Season 2",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2016-04-22:knockouts-knockdown",
+      "company": "tna",
+      "date": "2016-04-22",
+      "title": "Knockouts Knockdown",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s02e13",
+      "company": "lucha",
+      "date": "2016-04-20",
+      "title": "S02E13 · Monster Meets Monster",
+      "show": "Season 2",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "lucha:s02e12",
+      "company": "lucha",
+      "date": "2016-04-13",
+      "title": "S02E12 · Three’s a Crowd",
+      "show": "Season 2",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2016-04-10|invasion attack",
+      "company": "njpw",
+      "date": "2016-04-10",
+      "title": "Invasion Attack",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s02e11",
+      "company": "lucha",
+      "date": "2016-04-06",
+      "title": "S02E11 · Bird of War",
+      "show": "Season 2",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "lucha:s02e10",
+      "company": "lucha",
+      "date": "2016-03-30",
+      "title": "S02E10 · El Jefe is Back",
+      "show": "Season 2",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "lucha:s02e09",
+      "company": "lucha",
+      "date": "2016-03-23",
+      "title": "S02E09 · Aztec Warfare II",
+      "show": "Season 2",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "lucha:s02e08",
+      "company": "lucha",
+      "date": "2016-03-16",
+      "title": "S02E08 · Life After Death",
+      "show": "Season 2",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "lucha:s02e07",
+      "company": "lucha",
+      "date": "2016-03-09",
+      "title": "S02E07 · Death Comes in Threes",
+      "show": "Season 2",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2016-03-04:joker-s-wild",
+      "company": "tna",
+      "date": "2016-03-04",
+      "title": "Joker's Wild",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s02e06",
+      "company": "lucha",
+      "date": "2016-03-02",
+      "title": "S02E06 · Gift of the Gods Ladder Match",
+      "show": "Season 2",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2016-02-26:roh-14th-anniversary-show",
+      "company": "roh",
+      "date": "2016-02-26",
+      "title": "ROH 14th Anniversary Show",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s02e05",
+      "company": "lucha",
+      "date": "2016-02-24",
+      "title": "S02E05 · The Machine",
+      "show": "Season 2",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2016-02-20:jay-lethal-c-vs-tomoaki-honma-for-the-roh-world-championship",
+      "company": "roh",
+      "date": "2016-02-20",
+      "title": "Jay Lethal (c) vs. Tomoaki Honma for the ROH World Championship",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2016-02-19:honor-rising-japan",
+      "company": "roh",
+      "date": "2016-02-19",
+      "title": "Honor Rising: Japan",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s02e04",
+      "company": "lucha",
+      "date": "2016-02-17",
+      "title": "S02E04 · Cero Miedo",
+      "show": "Season 2",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2016-02-11|the new beginning in osaka",
+      "company": "njpw",
+      "date": "2016-02-11",
+      "title": "The New Beginning in Osaka",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s02e03",
+      "company": "lucha",
+      "date": "2016-02-10",
+      "title": "S02E03 · The Hunt is on...",
+      "show": "Season 2",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2016-02-05:rivals",
+      "company": "tna",
+      "date": "2016-02-05",
+      "title": "Rivals",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s02e02",
+      "company": "lucha",
+      "date": "2016-02-03",
+      "title": "S02E02 · The Dark & The Mysterious",
+      "show": "Season 2",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "lucha:s02e01",
+      "company": "lucha",
+      "date": "2016-01-27",
+      "title": "S02E01 · A Much Darker Place",
+      "show": "Season 2",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2015-12-18:final-battle",
+      "company": "roh",
+      "date": "2015-12-18",
+      "title": "Final Battle",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2015-12-16:takeover-london",
+      "company": "wwe",
+      "date": "2015-12-16",
+      "title": "TakeOver: London",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2015-12-04:global-impact-usa-vs-the-world",
+      "company": "tna",
+      "date": "2015-12-04",
+      "title": "Global Impact – USA vs. The World",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2015-11-07|power struggle",
+      "company": "njpw",
+      "date": "2015-11-07",
+      "title": "Power Struggle",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2015-11-06:the-tna-classic",
+      "company": "tna",
+      "date": "2015-11-06",
+      "title": "The TNA Classic",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2015-10-12|king of pro wrestling",
+      "company": "njpw",
+      "date": "2015-10-12",
+      "title": "King of Pro-Wrestling",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2015-10-07:takeover-respect",
+      "company": "wwe",
+      "date": "2015-10-07",
+      "title": "TakeOver: Respect",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2015-10-03:live-from-madison-square-garden",
+      "company": "wwe",
+      "date": "2015-10-03",
+      "title": "Live from Madison Square Garden",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2015-10-02|uprising",
+      "company": "njpw",
+      "date": "2015-10-02",
+      "title": "Uprising",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2015-09-27|destruction in kobe",
+      "company": "njpw",
+      "date": "2015-09-27",
+      "title": "Destruction in Kobe",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2015-09-23|destruction in okayama",
+      "company": "njpw",
+      "date": "2015-09-23",
+      "title": "Destruction in Okayama",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2015-09-18:all-star-extravaganza-vii",
+      "company": "roh",
+      "date": "2015-09-18",
+      "title": "All Star Extravaganza VII",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2015-09-04:gut-check",
+      "company": "tna",
+      "date": "2015-09-04",
+      "title": "Gut Check",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2015-08-22:field-of-honor-2015",
+      "company": "roh",
+      "date": "2015-08-22",
+      "title": "Field of Honor 2015",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2015-08-22:takeover-brooklyn",
+      "company": "wwe",
+      "date": "2015-08-22",
+      "title": "TakeOver: Brooklyn",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s01e39",
+      "company": "lucha",
+      "date": "2015-08-05",
+      "title": "S01E39 · Ultima Lucha: Part 2",
+      "show": "Season 1",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2015-08-05:world-cup",
+      "company": "tna",
+      "date": "2015-08-05",
+      "title": "World Cup",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s01e38",
+      "company": "lucha",
+      "date": "2015-07-29",
+      "title": "S01E38 · Ultima Lucha: Part 1",
+      "show": "Season 1",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "lucha:s01e37",
+      "company": "lucha",
+      "date": "2015-07-22",
+      "title": "S01E37 · PenUltimaLucha",
+      "show": "Season 1",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "lucha:s01e36",
+      "company": "lucha",
+      "date": "2015-07-15",
+      "title": "S01E36 · The Beginning of the End",
+      "show": "Season 1",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "lucha:s01e35",
+      "company": "lucha",
+      "date": "2015-07-08",
+      "title": "S01E35 · Fuel to the Fire",
+      "show": "Season 1",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2015-07-05|dominion 7 5 in osaka jo hall",
+      "company": "njpw",
+      "date": "2015-07-05",
+      "title": "Dominion 7.5 in Osaka-jo Hall",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2015-07-04:the-beast-in-the-east",
+      "company": "wwe",
+      "date": "2015-07-04",
+      "title": "The Beast in the East",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s01e34",
+      "company": "lucha",
+      "date": "2015-07-01",
+      "title": "S01E34 · Gold and Guerreros",
+      "show": "Season 1",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2015-07-01:knockouts-knockdown",
+      "company": "tna",
+      "date": "2015-07-01",
+      "title": "Knockouts Knockdown",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s01e33",
+      "company": "lucha",
+      "date": "2015-06-24",
+      "title": "S01E33 · Death vs. The Dragon",
+      "show": "Season 1",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2015-06-19:best-in-the-world-2015",
+      "company": "roh",
+      "date": "2015-06-19",
+      "title": "Best in the World 2015",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s01e32",
+      "company": "lucha",
+      "date": "2015-06-17",
+      "title": "S01E32 · All Night Long",
+      "show": "Season 1",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "lucha:s01e31",
+      "company": "lucha",
+      "date": "2015-06-10",
+      "title": "S01E31 · The Desolation of Drago",
+      "show": "Season 1",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "lucha:s01e30",
+      "company": "lucha",
+      "date": "2015-06-03",
+      "title": "S01E30 · Submit to the Master",
+      "show": "Season 1",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "lucha:s01e29",
+      "company": "lucha",
+      "date": "2015-05-27",
+      "title": "S01E29 · Fight to the Death",
+      "show": "Season 1",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "lucha:s01e28",
+      "company": "lucha",
+      "date": "2015-05-20",
+      "title": "S01E28 · Shoots and Ladders",
+      "show": "Season 1",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2015-05-20:takeover-unstoppable",
+      "company": "wwe",
+      "date": "2015-05-20",
+      "title": "TakeOver: Unstoppable",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2015-05-16|bullet club a j styles matt jackson and nick jackson versus chaos trent beretta kazuchika okada and rocky romero",
+      "company": "njpw",
+      "date": "2015-05-16",
+      "title": "Bullet Club ( A.J. Styles , Matt Jackson and Nick Jackson ) versus CHAOS ( Trent Beretta , Kazuchika Okada , and Rocky Romero )",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2015-05-15|global wars",
+      "company": "njpw",
+      "date": "2015-05-15",
+      "title": "Global Wars",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2015-05-15:global-wars-15",
+      "company": "roh",
+      "date": "2015-05-15",
+      "title": "Global Wars '15",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s01e27",
+      "company": "lucha",
+      "date": "2015-05-13",
+      "title": "S01E27 · Ancient Medallions",
+      "show": "Season 1",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2015-05-13|bullet club a j styles matt jackson and nick jackson versus the kingdom adam cole matt taven and michael bennett",
+      "company": "njpw",
+      "date": "2015-05-13",
+      "title": "Bullet Club ( A.J. Styles , Matt Jackson , and Nick Jackson ) versus The Kingdom ( Adam Cole , Matt Taven , and Michael Bennett )",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2015-05-12|war of the worlds",
+      "company": "njpw",
+      "date": "2015-05-12",
+      "title": "War of the Worlds",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s01e26",
+      "company": "lucha",
+      "date": "2015-05-06",
+      "title": "S01E26 · The Best in the Business",
+      "show": "Season 1",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2015-05-06:x-travaganza",
+      "company": "tna",
+      "date": "2015-05-06",
+      "title": "X-Travaganza",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2015-05-03|wrestling dontaku",
+      "company": "njpw",
+      "date": "2015-05-03",
+      "title": "Wrestling Dontaku",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s01e25",
+      "company": "lucha",
+      "date": "2015-04-29",
+      "title": "S01E25 · The Way of the Drago",
+      "show": "Season 1",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2015-04-28:king-of-the-ring",
+      "company": "wwe",
+      "date": "2015-04-28",
+      "title": "King of the Ring",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s01e24",
+      "company": "lucha",
+      "date": "2015-04-22",
+      "title": "S01E24 · Trios Champions",
+      "show": "Season 1",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "lucha:s01e23",
+      "company": "lucha",
+      "date": "2015-04-15",
+      "title": "S01E23 · Fire in the Cosmos",
+      "show": "Season 1",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "lucha:s01e22",
+      "company": "lucha",
+      "date": "2015-04-08",
+      "title": "S01E22 · Mask vs. Mask",
+      "show": "Season 1",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2015-04-05|invasion attack",
+      "company": "njpw",
+      "date": "2015-04-05",
+      "title": "Invasion Attack",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s01e21",
+      "company": "lucha",
+      "date": "2015-04-01",
+      "title": "S01E21 · Uno! Dos! Tres!",
+      "show": "Season 1",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2015-04-01:hardcore-justice",
+      "company": "tna",
+      "date": "2015-04-01",
+      "title": "Hardcore Justice",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s01e20",
+      "company": "lucha",
+      "date": "2015-03-25",
+      "title": "S01E20 · The Art of War",
+      "show": "Season 1",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "lucha:s01e19",
+      "company": "lucha",
+      "date": "2015-03-18",
+      "title": "S01E19 · Grave Consequences",
+      "show": "Season 1",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "lucha:s01e18",
+      "company": "lucha",
+      "date": "2015-03-11",
+      "title": "S01E18 · No Escape",
+      "show": "Season 1",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2015-03-06:joker-s-wild",
+      "company": "tna",
+      "date": "2015-03-06",
+      "title": "Joker's Wild",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s01e17",
+      "company": "lucha",
+      "date": "2015-03-04",
+      "title": "S01E17 · A War Started in Mexico...",
+      "show": "Season 1",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2015-03-01:roh-13th-anniversary-show",
+      "company": "roh",
+      "date": "2015-03-01",
+      "title": "ROH 13th Anniversary Show",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s01e16",
+      "company": "lucha",
+      "date": "2015-02-25",
+      "title": "S01E16 · Caged Animals",
+      "show": "Season 1",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "lucha:s01e15",
+      "company": "lucha",
+      "date": "2015-02-18",
+      "title": "S01E15 · Eye for an Eye",
+      "show": "Season 1",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "lucha:s01e14",
+      "company": "lucha",
+      "date": "2015-02-11",
+      "title": "S01E14 · A Shot of El Patrón",
+      "show": "Season 1",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2015-02-11|the new beginning in osaka",
+      "company": "njpw",
+      "date": "2015-02-11",
+      "title": "The New Beginning in Osaka",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2015-02-11:takeover-rival",
+      "company": "wwe",
+      "date": "2015-02-11",
+      "title": "TakeOver: Rival",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2015-02-06:rivals",
+      "company": "tna",
+      "date": "2015-02-06",
+      "title": "Rivals",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "lucha:s01e13",
+      "company": "lucha",
+      "date": "2015-02-04",
+      "title": "S01E13 · Johnny Mundo vs The Machine (aka Unexpected Guests)",
+      "show": "Season 1",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "lucha:s01e12",
+      "company": "lucha",
+      "date": "2015-01-28",
+      "title": "S01E12 · They Call Him Cage",
+      "show": "Season 1",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "lucha:s01e11",
+      "company": "lucha",
+      "date": "2015-01-21",
+      "title": "S01E11 · Last Luchador Standing",
+      "show": "Season 1",
+      "missing": false,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2015-01-09:turning-point",
+      "company": "tna",
+      "date": "2015-01-09",
+      "title": "Turning Point",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2014-12-11:takeover-r-evolution",
+      "company": "wwe",
+      "date": "2014-12-11",
+      "title": "TakeOver: R Evolution",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2014-12-07:final-battle",
+      "company": "roh",
+      "date": "2014-12-07",
+      "title": "Final Battle",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2014-12-05:victory-road",
+      "company": "tna",
+      "date": "2014-12-05",
+      "title": "Victory Road",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2014-11-08|power struggle",
+      "company": "njpw",
+      "date": "2014-11-08",
+      "title": "Power Struggle",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2014-11-07:knockouts-knockdown",
+      "company": "tna",
+      "date": "2014-11-07",
+      "title": "Knockouts Knockdown",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2014-10-13|king of pro wrestling",
+      "company": "njpw",
+      "date": "2014-10-13",
+      "title": "King of Pro-Wrestling",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2014-09-23|destruction in okayama",
+      "company": "njpw",
+      "date": "2014-09-23",
+      "title": "Destruction in Okayama",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2014-09-21|destruction in kobe",
+      "company": "njpw",
+      "date": "2014-09-21",
+      "title": "Destruction in Kobe",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2014-09-11:takeover-fatal-4-way",
+      "company": "wwe",
+      "date": "2014-09-11",
+      "title": "TakeOver: Fatal 4-Way",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2014-09-06:all-star-extravaganza-vi",
+      "company": "roh",
+      "date": "2014-09-06",
+      "title": "All Star Extravaganza VI",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2014-09-05:world-cup",
+      "company": "tna",
+      "date": "2014-09-05",
+      "title": "World Cup",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2014-08-01:x-travaganza",
+      "company": "tna",
+      "date": "2014-08-01",
+      "title": "X-Travaganza",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2014-07-04:global-impact-japan",
+      "company": "tna",
+      "date": "2014-07-04",
+      "title": "Global Impact Japan",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2014-06-22:best-in-the-world",
+      "company": "roh",
+      "date": "2014-06-22",
+      "title": "Best in the World",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2014-06-21|dominion 6 21",
+      "company": "njpw",
+      "date": "2014-06-21",
+      "title": "Dominion 6.21",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2014-05-29:takeover",
+      "company": "wwe",
+      "date": "2014-05-29",
+      "title": "TakeOver",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2014-05-25|back to the yokohama arena",
+      "company": "njpw",
+      "date": "2014-05-25",
+      "title": "Back to the Yokohama Arena",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2014-05-17|war of the worlds",
+      "company": "njpw",
+      "date": "2014-05-17",
+      "title": "War of the Worlds",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2014-05-17:war-of-the-worlds",
+      "company": "roh",
+      "date": "2014-05-17",
+      "title": "War of the Worlds",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2014-05-10|global wars",
+      "company": "njpw",
+      "date": "2014-05-10",
+      "title": "Global Wars",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2014-05-10:global-wars",
+      "company": "roh",
+      "date": "2014-05-10",
+      "title": "Global Wars",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2014-05-09:joker-s-wild-2",
+      "company": "tna",
+      "date": "2014-05-09",
+      "title": "Joker's Wild 2",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2014-05-03|wrestling dontaku",
+      "company": "njpw",
+      "date": "2014-05-03",
+      "title": "Wrestling Dontaku",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2014-04-06|invasion attack",
+      "company": "njpw",
+      "date": "2014-04-06",
+      "title": "Invasion Attack",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2014-02-27:arrival",
+      "company": "wwe",
+      "date": "2014-02-27",
+      "title": "Arrival",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2014-02-11|the new beginning in osaka",
+      "company": "njpw",
+      "date": "2014-02-11",
+      "title": "The New Beginning in Osaka",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2014-02-09|the new beginning in hiroshima",
+      "company": "njpw",
+      "date": "2014-02-09",
+      "title": "The New Beginning in Hiroshima",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2014-02-07:oldschool",
+      "company": "tna",
+      "date": "2014-02-07",
+      "title": "#OldSchool",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2014-01-10:hardcore-justice-3",
+      "company": "tna",
+      "date": "2014-01-10",
+      "title": "Hardcore Justice 3",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2014-01-03:tag-team-tournament",
+      "company": "tna",
+      "date": "2014-01-03",
+      "title": "Tag Team Tournament",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2013-12-06:world-cup",
+      "company": "tna",
+      "date": "2013-12-06",
+      "title": "World Cup",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2013-11-09|power struggle",
+      "company": "njpw",
+      "date": "2013-11-09",
+      "title": "Power Struggle",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2013-11-01:tournament-of-champions",
+      "company": "tna",
+      "date": "2013-11-01",
+      "title": "Tournament of Champions",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2013-10-14|king of pro wrestling",
+      "company": "njpw",
+      "date": "2013-10-14",
+      "title": "King of Pro-Wrestling",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2013-09-29|destruction",
+      "company": "njpw",
+      "date": "2013-09-29",
+      "title": "Destruction",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2013-09-20:death-before-dishonor-xi",
+      "company": "roh",
+      "date": "2013-09-20",
+      "title": "Death Before Dishonor XI",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2013-09-06:knockouts-knockdown",
+      "company": "tna",
+      "date": "2013-09-06",
+      "title": "Knockouts Knockdown",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2013-08-02:10-reunion",
+      "company": "tna",
+      "date": "2013-08-02",
+      "title": "10 Reunion",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2013-07-05:hardcore-justice-2",
+      "company": "tna",
+      "date": "2013-07-05",
+      "title": "Hardcore Justice 2",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2013-06-22|dominion 6 22",
+      "company": "njpw",
+      "date": "2013-06-22",
+      "title": "Dominion 6.22",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2013-06-22:best-in-the-world",
+      "company": "roh",
+      "date": "2013-06-22",
+      "title": "Best in the World",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2013-05-04:border-wars",
+      "company": "roh",
+      "date": "2013-05-04",
+      "title": "Border Wars",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2013-05-03|wrestling dontaku",
+      "company": "njpw",
+      "date": "2013-05-03",
+      "title": "Wrestling Dontaku",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2013-04-07|invasion attack",
+      "company": "njpw",
+      "date": "2013-04-07",
+      "title": "Invasion Attack",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2013-04-05:supercard-of-honor-vii",
+      "company": "roh",
+      "date": "2013-04-05",
+      "title": "Supercard of Honor VII",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2013-03-02:roh-11th-anniversary-show",
+      "company": "roh",
+      "date": "2013-03-02",
+      "title": "ROH 11th Anniversary Show",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2013-02-10|the new beginning",
+      "company": "njpw",
+      "date": "2013-02-10",
+      "title": "The New Beginning",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2012-12-16:final-battle-doomsday",
+      "company": "roh",
+      "date": "2012-12-16",
+      "title": "Final Battle: Doomsday",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2012-11-11|power struggle",
+      "company": "njpw",
+      "date": "2012-11-11",
+      "title": "Power Struggle",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2012-10-28|kaz hayashi keiji muto and masakatsu funaki vs tenkoji hiroyoshi tenzan and satoshi kojima and wataru inoue in a six man tag team match",
+      "company": "njpw",
+      "date": "2012-10-28",
+      "title": "Kaz Hayashi , Keiji Muto , and Masakatsu Funaki vs. TenKoji ( Hiroyoshi Tenzan and Satoshi Kojima ) and Wataru Inoue in a Six-Man Tag Team match",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2012-10-27|we are pro wrestling love in taiwan",
+      "company": "njpw",
+      "date": "2012-10-27",
+      "title": "We Are Pro-Wrestling Love in Taiwan",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2012-10-13:glory-by-honor-xi-the-unbreakable-hope",
+      "company": "roh",
+      "date": "2012-10-13",
+      "title": "Glory By Honor XI: The Unbreakable Hope",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2012-09-23|destruction",
+      "company": "njpw",
+      "date": "2012-09-23",
+      "title": "Destruction",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2012-09-15:death-before-dishonor-x-state-of-emergency",
+      "company": "roh",
+      "date": "2012-09-15",
+      "title": "Death Before Dishonor X: State of Emergency",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2012-08-11:boiling-point",
+      "company": "roh",
+      "date": "2012-08-11",
+      "title": "Boiling Point",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2012-07-01|summer night fever in ryogoku we are pro wrestling love",
+      "company": "njpw",
+      "date": "2012-07-01",
+      "title": "Summer Night Fever in Ryogoku ~ We Are Pro-Wrestling Love",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2012-06-24:best-in-the-world-hostage-crisis",
+      "company": "roh",
+      "date": "2012-06-24",
+      "title": "Best in the World: Hostage Crisis",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2012-06-16|dominion 6 16",
+      "company": "njpw",
+      "date": "2012-06-16",
+      "title": "Dominion 6.16",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2012-05-12:border-wars",
+      "company": "roh",
+      "date": "2012-05-12",
+      "title": "Border Wars",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2012-03-31:davey-richards-c-vs-michael-elgin-for-the-roh-world-championship",
+      "company": "roh",
+      "date": "2012-03-31",
+      "title": "Davey Richards (c) vs. Michael Elgin for the ROH World Championship",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2012-03-30:showdown-in-the-sun",
+      "company": "roh",
+      "date": "2012-03-30",
+      "title": "Showdown in the Sun",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2012-03-04:roh-10th-anniversary-show-young-wolves-rising",
+      "company": "roh",
+      "date": "2012-03-04",
+      "title": "ROH 10th Anniversary Show: Young Wolves Rising",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2012-02-12|the new beginning",
+      "company": "njpw",
+      "date": "2012-02-12",
+      "title": "The New Beginning",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2012-01-22|la sombra c vs volador jr for the nwa world historic welterweight championship",
+      "company": "njpw",
+      "date": "2012-01-22",
+      "title": "La Sombra (c) vs. Volador Jr. for the NWA World Historic Welterweight Championship",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2012-01-21|fantastica mania",
+      "company": "njpw",
+      "date": "2012-01-21",
+      "title": "Fantastica Mania",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2011-12-23:final-battle",
+      "company": "roh",
+      "date": "2011-12-23",
+      "title": "Final Battle",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2011-06-26:best-in-the-world-2011",
+      "company": "roh",
+      "date": "2011-06-26",
+      "title": "Best in the World 2011",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2011-05-15|asylum arena",
+      "company": "njpw",
+      "date": "2011-05-15",
+      "title": "Asylum Arena",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2011-05-14|pier 36 basketball city",
+      "company": "njpw",
+      "date": "2011-05-14",
+      "title": "Pier 36 Basketball City",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2011-05-13|invasion tour attack on the east coast",
+      "company": "njpw",
+      "date": "2011-05-13",
+      "title": "Invasion Tour: Attack on the East Coast",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2011-04-02:wrestling-s-greatest-tag-team-charlie-haas-shelton-benjamin-vs-th",
+      "company": "roh",
+      "date": "2011-04-02",
+      "title": "Wrestling's Greatest Tag Team ( Charlie Haas & Shelton Benjamin ) vs The American Wolves ( Eddie Edwards & Davey Richards )",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2011-04-01:honor-takes-center-stage",
+      "company": "roh",
+      "date": "2011-04-01",
+      "title": "Honor Takes Center Stage",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2011-02-26:roh-9th-anniversary-show",
+      "company": "roh",
+      "date": "2011-02-26",
+      "title": "ROH 9th Anniversary Show",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2011-02-24:global-impact-3",
+      "company": "tna",
+      "date": "2011-02-24",
+      "title": "Global Impact 3",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2011-01-23|goldenlovers kota ibushi and kenny omega vs apollo 55 prince devitt and ryusuke taguchi for the iwgp junior heavyweight tag team championship",
+      "company": "njpw",
+      "date": "2011-01-23",
+      "title": "Golden☆Lovers ( Kota Ibushi and Kenny Omega ) vs. Apollo 55 ( Prince Devitt and Ryusuke Taguchi ) for the IWGP Junior Heavyweight Tag Team Championship",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2011-01-22|fantastica mania",
+      "company": "njpw",
+      "date": "2011-01-22",
+      "title": "Fantastica Mania",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2010-12-18:final-battle",
+      "company": "roh",
+      "date": "2010-12-18",
+      "title": "Final Battle",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2010-09-11:glory-by-honor-ix",
+      "company": "roh",
+      "date": "2010-09-11",
+      "title": "Glory By Honor IX",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2010-04-03:the-big-bang",
+      "company": "roh",
+      "date": "2010-04-03",
+      "title": "The Big Bang!",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2009-12-19:final-battle",
+      "company": "roh",
+      "date": "2009-12-19",
+      "title": "Final Battle",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2009-11-08|destruction 09",
+      "company": "njpw",
+      "date": "2009-11-08",
+      "title": "Destruction '09",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2009-10-12|masahiro chono 25th anniversary",
+      "company": "njpw",
+      "date": "2009-10-12",
+      "title": "Masahiro Chono 25th Anniversary",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2009-09-25|leonis iv",
+      "company": "njpw",
+      "date": "2009-09-25",
+      "title": "Leonis IV",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2009-07-21|leonis iii",
+      "company": "njpw",
+      "date": "2009-07-21",
+      "title": "Leonis III",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2009-06-20|dominion 6 20",
+      "company": "njpw",
+      "date": "2009-06-20",
+      "title": "Dominion 6.20",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2009-04-05|resolution",
+      "company": "njpw",
+      "date": "2009-04-05",
+      "title": "Resolution",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2009-04-04:take-no-prisoners",
+      "company": "roh",
+      "date": "2009-04-04",
+      "title": "Take No Prisoners",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2009-03-19|leonis ii",
+      "company": "njpw",
+      "date": "2009-03-19",
+      "title": "Leonis II",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2009-03-06|strong style 37th anniversary",
+      "company": "njpw",
+      "date": "2009-03-06",
+      "title": "Strong Style 37th Anniversary",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2009-01-31:caged-collision",
+      "company": "roh",
+      "date": "2009-01-31",
+      "title": "Caged Collision",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2008-10-20|leonis",
+      "company": "njpw",
+      "date": "2008-10-20",
+      "title": "Leonis",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2008-09-19:driven",
+      "company": "roh",
+      "date": "2008-09-19",
+      "title": "Driven",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2008-08-26|red shoes unno 20th anniversary",
+      "company": "njpw",
+      "date": "2008-08-26",
+      "title": "Red Shoes Unno 20th Anniversary",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2008-07-26:new-horizons",
+      "company": "roh",
+      "date": "2008-07-26",
+      "title": "New Horizons",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:2008-07-20:the-great-american-bash",
+      "company": "wwe",
+      "date": "2008-07-20",
+      "title": "The Great American Bash",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2008-06-07:respect-is-earned-ii",
+      "company": "roh",
+      "date": "2008-06-07",
+      "title": "Respect is Earned II",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2008-05-02|aggressive",
+      "company": "njpw",
+      "date": "2008-05-02",
+      "title": "Aggressive",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2008-03-30|new dimension",
+      "company": "njpw",
+      "date": "2008-03-30",
+      "title": "New Dimension",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2008-03-21|masahiro chono produce crash ii",
+      "company": "njpw",
+      "date": "2008-03-21",
+      "title": "Masahiro Chono Produce ~CRASH II~",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2008-03-16:take-no-prisoners",
+      "company": "roh",
+      "date": "2008-03-16",
+      "title": "Take No Prisoners",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "ref|njpw|2008-01-25|exciting battle",
+      "company": "njpw",
+      "date": "2008-01-25",
+      "title": "Exciting Battle",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2007-12-29:rising-above",
+      "company": "roh",
+      "date": "2007-12-29",
+      "title": "Rising Above",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2007-11-11:destruction-07",
+      "company": "njpw",
+      "date": "2007-11-11",
+      "title": "Destruction '07",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2007-10-08:explosion-07",
+      "company": "njpw",
+      "date": "2007-10-08",
+      "title": "Explosion '07",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2007-10-06:undeniable",
+      "company": "roh",
+      "date": "2007-10-06",
+      "title": "Undeniable",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2007-09-15:man-up",
+      "company": "roh",
+      "date": "2007-09-15",
+      "title": "Man Up",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2007-06-23:driven",
+      "company": "roh",
+      "date": "2007-06-23",
+      "title": "Driven",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:roh:2007-05-12:respect-is-earned",
+      "company": "roh",
+      "date": "2007-05-12",
+      "title": "Respect is Earned",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2006-01-04:toukon-shidou-chapter-1",
+      "company": "njpw",
+      "date": "2006-01-04",
+      "title": "Toukon Shidou Chapter 1",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2005-10-08:toukon-souzou-new-chapter",
+      "company": "njpw",
+      "date": "2005-10-08",
+      "title": "Toukon Souzou New Chapter",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2005-05-14:nexess-vi",
+      "company": "njpw",
+      "date": "2005-05-14",
+      "title": "Nexess VI",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2005-03-26:nexess-v",
+      "company": "njpw",
+      "date": "2005-03-26",
+      "title": "Nexess V",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2005-01-04:toukon-festival-wrestling-world",
+      "company": "njpw",
+      "date": "2005-01-04",
+      "title": "Toukon Festival: Wrestling World",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2004-11-13:toukon-festival",
+      "company": "njpw",
+      "date": "2004-11-13",
+      "title": "Toukon Festival",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2004-05-03:nexess",
+      "company": "njpw",
+      "date": "2004-05-03",
+      "title": "Nexess",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2004-03-28:king-of-sports",
+      "company": "njpw",
+      "date": "2004-03-28",
+      "title": "King of Sports",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2004-01-04:wrestling-world",
+      "company": "njpw",
+      "date": "2004-01-04",
+      "title": "Wrestling World",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2003-12-31:nwa-tna-ppv-78-best-of-tna-2003-special",
+      "company": "tna",
+      "date": "2003-12-31",
+      "title": "NWA-TNA PPV #78: Best of TNA 2003 Special",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2003-12-24:nwa-tna-ppv-77-best-of-the-x-division-in-2003-special",
+      "company": "tna",
+      "date": "2003-12-24",
+      "title": "NWA-TNA PPV #77: Best of the X-Division in 2003 Special",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2003-11-03:yokohama-dead-out",
+      "company": "njpw",
+      "date": "2003-11-03",
+      "title": "Yokohama Dead Out",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2003-10-13:ultimate-crush-ii",
+      "company": "njpw",
+      "date": "2003-10-13",
+      "title": "Ultimate Crush II",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:tna:2003-09-10:nwa-tna-ppv-62-one-cent-ppv-special",
+      "company": "tna",
+      "date": "2003-09-10",
+      "title": "NWA-TNA PPV #62: One Cent PPV Special",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2003-08-28:osaka-dream-night",
+      "company": "njpw",
+      "date": "2003-08-28",
+      "title": "Osaka Dream Night",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2003-05-02:ultimate-crush",
+      "company": "njpw",
+      "date": "2003-05-02",
+      "title": "Ultimate Crush",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2003-01-04:wrestling-world",
+      "company": "njpw",
+      "date": "2003-01-04",
+      "title": "Wrestling World",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2002-10-14:the-spiral",
+      "company": "njpw",
+      "date": "2002-10-14",
+      "title": "The Spiral",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2002-06-07:battle-zone",
+      "company": "njpw",
+      "date": "2002-06-07",
+      "title": "Battle Zone",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2002-05-02:toukon-memorial-day-30th-anniversary",
+      "company": "njpw",
+      "date": "2002-05-02",
+      "title": "Toukon Memorial Day 30th Anniversary",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2002-01-04:wrestling-world",
+      "company": "njpw",
+      "date": "2002-01-04",
+      "title": "Wrestling World",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2001-10-08:indicate-of-next",
+      "company": "njpw",
+      "date": "2001-10-08",
+      "title": "Indicate of Next",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2001-07-20:dome-quake",
+      "company": "njpw",
+      "date": "2001-07-20",
+      "title": "Dome-Quake",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2001-06-06:super-force-group-declaration",
+      "company": "njpw",
+      "date": "2001-06-06",
+      "title": "Super-Force Group Declaration",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2001-05-05:wrestling-dontaku",
+      "company": "njpw",
+      "date": "2001-05-05",
+      "title": "Wrestling Dontaku",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2001-04-09:strong-style",
+      "company": "njpw",
+      "date": "2001-04-09",
+      "title": "Strong Style",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2001-01-04:wrestling-world",
+      "company": "njpw",
+      "date": "2001-01-04",
+      "title": "Wrestling World",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2000-12-14:the-2nd-judgement",
+      "company": "njpw",
+      "date": "2000-12-14",
+      "title": "The 2nd Judgement!!",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2000-10-09:do-judge",
+      "company": "njpw",
+      "date": "2000-10-09",
+      "title": "Do Judge!!",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:ecw:2000-08-26:rhino-vs-kid-kash",
+      "company": "ecw",
+      "date": "2000-08-26",
+      "title": "Rhino vs. Kid Kash",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2000-07-30:riki-choshu-revival",
+      "company": "njpw",
+      "date": "2000-07-30",
+      "title": "Riki Choshu Revival",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2000-05-05:wrestling-dontaku",
+      "company": "njpw",
+      "date": "2000-05-05",
+      "title": "Wrestling Dontaku",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2000-04-07:dome-impact",
+      "company": "njpw",
+      "date": "2000-04-07",
+      "title": "Dome Impact",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:2000-01-04:wrestling-world",
+      "company": "njpw",
+      "date": "2000-01-04",
+      "title": "Wrestling World",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:1999-10-11:final-dome",
+      "company": "njpw",
+      "date": "1999-10-11",
+      "title": "Final Dome",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:1999-08-08:jingu-climax",
+      "company": "njpw",
+      "date": "1999-08-08",
+      "title": "Jingu Climax",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:1999-04-10:strong-style-symphony-new-japan-spirit",
+      "company": "njpw",
+      "date": "1999-04-10",
+      "title": "Strong Style Symphony - New Japan Spirit",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:1999-01-04:wrestling-world",
+      "company": "njpw",
+      "date": "1999-01-04",
+      "title": "Wrestling World",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:ecw:1998-12-12:ecw-fmw-supershow",
+      "company": "ecw",
+      "date": "1998-12-12",
+      "title": "ECW/FMW Supershow",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:1998-08-08:rising-the-next-generations-in-osaka-dome",
+      "company": "njpw",
+      "date": "1998-08-08",
+      "title": "Rising The Next Generations in Osaka Dome",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:1998-04-04:antonio-inoki-retirement-show",
+      "company": "njpw",
+      "date": "1998-04-04",
+      "title": "Antonio Inoki Retirement Show",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:1998-01-04:final-power-hall-in-tokyo-dome",
+      "company": "njpw",
+      "date": "1998-01-04",
+      "title": "Final Power Hall in Tokyo Dome",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:1997-11-02:final-power-hall-in-fukuoka-dome",
+      "company": "njpw",
+      "date": "1997-11-02",
+      "title": "Final Power Hall in Fukuoka Dome",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:1997-08-10:the-four-heaven-in-nagoya-dome",
+      "company": "njpw",
+      "date": "1997-08-10",
+      "title": "The Four Heaven in Nagoya Dome",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:1997-05-03:strong-style-evolution",
+      "company": "njpw",
+      "date": "1997-05-03",
+      "title": "Strong Style Evolution",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:1997-04-12:battle-formation",
+      "company": "njpw",
+      "date": "1997-04-12",
+      "title": "Battle Formation",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:1996-06-01:world-wrestling-peace-festival",
+      "company": "njpw",
+      "date": "1996-06-01",
+      "title": "World Wrestling Peace Festival",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:1996-05-28:in-your-house-beware-of-dog-2",
+      "company": "wwe",
+      "date": "1996-05-28",
+      "title": "In Your House: Beware of Dog 2",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:1996-04-29:battle-formation",
+      "company": "njpw",
+      "date": "1996-04-29",
+      "title": "Battle Formation",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:1996-01-04:wrestling-world",
+      "company": "njpw",
+      "date": "1996-01-04",
+      "title": "Wrestling World",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:1995-11-14:hamamatsu-arena",
+      "company": "njpw",
+      "date": "1995-11-14",
+      "title": "Hamamatsu Arena",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:1995-11-13:njpw-wcw-world-in-japan",
+      "company": "njpw",
+      "date": "1995-11-13",
+      "title": "NJPW/WCW World in Japan",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:1995-10-09:new-japan-pro-wrestling-vs-uwf-international",
+      "company": "njpw",
+      "date": "1995-10-09",
+      "title": "New Japan Pro Wrestling Vs. UWF International",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:1995-05-03:wrestling-dontaku",
+      "company": "njpw",
+      "date": "1995-05-03",
+      "title": "Wrestling Dontaku",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:1995-04-28:collision-in-korea",
+      "company": "njpw",
+      "date": "1995-04-28",
+      "title": "Collision in Korea",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wcw:1995-04-28:collision-in-korea",
+      "company": "wcw",
+      "date": "1995-04-28",
+      "title": "Collision in Korea",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:1995-04-02:bridge-of-dreams",
+      "company": "njpw",
+      "date": "1995-04-02",
+      "title": "Bridge of Dreams",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:1995-01-04:battle-7",
+      "company": "njpw",
+      "date": "1995-01-04",
+      "title": "Battle 7",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:1994-05-01:wrestling-dontaku",
+      "company": "njpw",
+      "date": "1994-05-01",
+      "title": "Wrestling Dontaku",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:1994-01-04:battlefield",
+      "company": "njpw",
+      "date": "1994-01-04",
+      "title": "Battlefield",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:ecw:1993-10-02:badd-company-pat-tanaka-and-paul-diamond-vs-the-bad-breed-axl-rot",
+      "company": "ecw",
+      "date": "1993-10-02",
+      "title": "Badd Company ( Pat Tanaka and Paul Diamond ) vs. The Bad Breed ( Axl Rotten and Ian Rotten ) vs. The Public Enemy ( Johnny Grunge and Rocco Rock )",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:1993-05-03:wrestling-dontaku",
+      "company": "njpw",
+      "date": "1993-05-03",
+      "title": "Wrestling Dontaku",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:1993-01-04:fantastic-story-in-tokyo-dome",
+      "company": "njpw",
+      "date": "1993-01-04",
+      "title": "Fantastic Story in Tokyo Dome",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wcw:1993-01-04:wcw-new-japan-supershow-iii",
+      "company": "wcw",
+      "date": "1993-01-04",
+      "title": "WCW/New Japan Supershow III",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:1992-01-04:super-warriors-in-tokyo-dome",
+      "company": "njpw",
+      "date": "1992-01-04",
+      "title": "Super Warriors in Tokyo Dome",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wcw:1992-01-04:wcw-new-japan-supershow-ii",
+      "company": "wcw",
+      "date": "1992-01-04",
+      "title": "WCW/New Japan Supershow II",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:1991-03-21:starrcade-in-tokyo-dome",
+      "company": "njpw",
+      "date": "1991-03-21",
+      "title": "Starrcade in Tokyo Dome",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:1990-02-10:super-fight-in-tokyo-dome",
+      "company": "njpw",
+      "date": "1990-02-10",
+      "title": "Super Fight in Tokyo Dome",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:wwe:1989-12-12:no-holds-barred-the-match-the-movie",
+      "company": "wwe",
+      "date": "1989-12-12",
+      "title": "No Holds Barred: The Match/The Movie",
+      "show": "",
+      "missing": true,
+      "known": []
+    },
+    {
+      "id": "wiki:njpw:1989-04-24:battle-satellite-in-tokyo-dome",
+      "company": "njpw",
+      "date": "1989-04-24",
+      "title": "Battle Satellite in Tokyo Dome",
+      "show": "",
+      "missing": true,
+      "known": []
+    }
+  ]
+}

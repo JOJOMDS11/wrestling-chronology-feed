@@ -1,0 +1,29 @@
+# Local secrets and generated caches (never commit real values)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*auth_state*.json
+*storage_state*.json
+*okru_state*.json
+*wrestlingnv_state*.json
+*.sqlite
+*.sqlite3
+*.db
+*.log
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+playwright-report/
+test-results/
+
+# Additional local secrets
+*.crt.key
+credentials.json
+secrets.json
+*.bak
+*.swp

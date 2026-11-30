@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict';import {historicalCandidateMatch} from '../assets/push2fast/completeness.js';
+const dt=t=>t.match(/\d{4}-\d{2}-\d{2}/)?.[0]||'',r={_company:'njpw',title:'Power Struggle',date:'2018-11-03'};
+assert(historicalCandidateMatch({title:'NJPW Power Struggle 2018-11-03'},r,dt));assert(!historicalCandidateMatch({title:'NJPW Power Struggle 2018-11-04'},r,dt));assert(!historicalCandidateMatch({title:'AEW Power Struggle 2018-11-03'},r,dt));assert(!historicalCandidateMatch({title:'NJPW Power Struggle 2018-11-03 Highlights'},r,dt));console.log('PASS: correspondência histórica exige marca, data e título; rejeita highlights');

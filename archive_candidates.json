@@ -1,0 +1,566 @@
+{
+  "schemaVersion": 1,
+  "source": "Internet Archive (metadados sem aprovação automática)",
+  "candidates": [
+    {
+      "videoId": "a6ec43f228781bb7f3c1055ed42ff95ca",
+      "platform": "archive",
+      "url": "https://archive.org/download/wwe.-raw.-2026.11.09.-nf.-def.-720p.-webrip.-hfr.h-264-heel/WWE.RAW.2026.11.09.NF.DEF.1080p%20saveclips.org-6af397cb8ba74.mp4",
+      "duration": "2:28:38",
+      "detail": "https://archive.org/details/wwe.-raw.-2026.11.09.-nf.-def.-720p.-webrip.-hfr.h-264-heel",
+      "title": "WWE. RAW. 2026.11.09. NF. DEF. 720p. WEBRip. HFR.h 264 HEEL",
+      "filename": "WWE.RAW.2026.11.09.NF.DEF.1080p saveclips.org-6af397cb8ba74.mp4",
+      "publishedAt": "2026-11-10T23:03:07Z",
+      "thumbnailUrl": "https://archive.org/services/img/wwe.-raw.-2026.11.09.-nf.-def.-720p.-webrip.-hfr.h-264-heel",
+      "possibleEventIds": [
+        "auto:wwe:2026-11-09:raw"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "acab861731c5b2b70cddb5db4c43a758d",
+      "platform": "archive",
+      "url": "https://archive.org/download/wwe.-raw.-2026.11.09.-nf.-def.-720p.-webrip.-hfr.h-264-heel/WWE.RAW.2026.11.09.NF.DEF.720p.WEBRip.HFR.h264-HEEL.mp4",
+      "duration": "2:28:38",
+      "detail": "https://archive.org/details/wwe.-raw.-2026.11.09.-nf.-def.-720p.-webrip.-hfr.h-264-heel",
+      "title": "WWE. RAW. 2026.11.09. NF. DEF. 720p. WEBRip. HFR.h 264 HEEL",
+      "filename": "WWE.RAW.2026.11.09.NF.DEF.720p.WEBRip.HFR.h264-HEEL.mp4",
+      "publishedAt": "2026-11-10T23:03:07Z",
+      "thumbnailUrl": "https://archive.org/services/img/wwe.-raw.-2026.11.09.-nf.-def.-720p.-webrip.-hfr.h-264-heel",
+      "possibleEventIds": [
+        "auto:wwe:2026-11-09:raw"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "af4d8488ae62ea5c3dee6e4c34b84603b",
+      "platform": "archive",
+      "url": "https://archive.org/download/wwe.-raw.-2026.11.09.-nf.-def.-720p.-webrip.-hfr.h-264-heel/pTgARYuBF7bswLfk%20saveclips.org-6af399ec45e55.mp4",
+      "duration": "2:29:02",
+      "detail": "https://archive.org/details/wwe.-raw.-2026.11.09.-nf.-def.-720p.-webrip.-hfr.h-264-heel",
+      "title": "WWE. RAW. 2026.11.09. NF. DEF. 720p. WEBRip. HFR.h 264 HEEL",
+      "filename": "pTgARYuBF7bswLfk saveclips.org-6af399ec45e55.mp4",
+      "publishedAt": "2026-11-10T23:03:07Z",
+      "thumbnailUrl": "https://archive.org/services/img/wwe.-raw.-2026.11.09.-nf.-def.-720p.-webrip.-hfr.h-264-heel",
+      "possibleEventIds": [
+        "auto:wwe:2026-11-09:raw"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "a9d3e3550d0b12fc40e73c370708fd3df",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew.-dynamite.-2026.09.23.-my-aew.-720p.-webrip.-h-264-star/AEW.Collision.2026.09.23.MyAEW.720p.WEBRip.H264-Star.mp4",
+      "duration": "1:18:55",
+      "detail": "https://archive.org/details/aew.-dynamite.-2026.09.23.-my-aew.-720p.-webrip.-h-264-star",
+      "title": "AEW. Dynamite. 2026.09.23. My AEW. 720p. WEBRip. H 264 Star",
+      "filename": "AEW.Collision.2026.09.23.MyAEW.720p.WEBRip.H264-Star.mp4",
+      "publishedAt": "2026-09-24T17:22:47Z",
+      "thumbnailUrl": "https://archive.org/services/img/aew.-dynamite.-2026.09.23.-my-aew.-720p.-webrip.-h-264-star",
+      "possibleEventIds": [
+        "official:aew:2026-09-23:dynamite"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "a3d6226454a2a62f0db3110dd21eb972b",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew.-dynamite.-2026.09.23.-my-aew.-720p.-webrip.-h-264-star/AEW.Dynamite.2026.09.23.MyAEW.720p.WEBRip.H264-Star.mp4",
+      "duration": "1:53:55",
+      "detail": "https://archive.org/details/aew.-dynamite.-2026.09.23.-my-aew.-720p.-webrip.-h-264-star",
+      "title": "AEW. Dynamite. 2026.09.23. My AEW. 720p. WEBRip. H 264 Star",
+      "filename": "AEW.Dynamite.2026.09.23.MyAEW.720p.WEBRip.H264-Star.mp4",
+      "publishedAt": "2026-09-24T17:22:47Z",
+      "thumbnailUrl": "https://archive.org/services/img/aew.-dynamite.-2026.09.23.-my-aew.-720p.-webrip.-h-264-star",
+      "possibleEventIds": [
+        "official:aew:2026-09-23:dynamite"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "a03a54ba388d51da72d874e0769c67ad0",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew.-dynamite.-2026.09.23.-tbs.-1080p.-web.-hfr.-avchd-sc-sdh/AEW.Collision.2026.09.23.TBS.1080p.WEB.HFR.AVCHD-SC-SDH.mp4",
+      "duration": "1:02:54",
+      "detail": "https://archive.org/details/aew.-dynamite.-2026.09.23.-tbs.-1080p.-web.-hfr.-avchd-sc-sdh",
+      "title": "AEW. Dynamite. 2026.09.23. TBS. 1080p. WEB. HFR. AVCHD SC SDH",
+      "filename": "AEW.Collision.2026.09.23.TBS.1080p.WEB.HFR.AVCHD-SC-SDH.mp4",
+      "publishedAt": "2026-09-24T11:59:34Z",
+      "thumbnailUrl": "https://archive.org/services/img/aew.-dynamite.-2026.09.23.-tbs.-1080p.-web.-hfr.-avchd-sc-sdh",
+      "possibleEventIds": [
+        "official:aew:2026-09-23:dynamite"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "ac629849d1e3d9c0159cc81b8fcec2a6a",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew.-dynamite.-2026.09.23.-tbs.-1080p.-web.-hfr.-avchd-sc-sdh/AEW.Dynamite.2026.09.23.MAX.720p.mp4",
+      "duration": "1:40:25",
+      "detail": "https://archive.org/details/aew.-dynamite.-2026.09.23.-tbs.-1080p.-web.-hfr.-avchd-sc-sdh",
+      "title": "AEW. Dynamite. 2026.09.23. TBS. 1080p. WEB. HFR. AVCHD SC SDH",
+      "filename": "AEW.Dynamite.2026.09.23.MAX.720p.mp4",
+      "publishedAt": "2026-09-24T11:59:34Z",
+      "thumbnailUrl": "https://archive.org/services/img/aew.-dynamite.-2026.09.23.-tbs.-1080p.-web.-hfr.-avchd-sc-sdh",
+      "possibleEventIds": [
+        "official:aew:2026-09-23:dynamite"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "a4d957ae96c77b8d5ab6ac9e98f13c110",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew.-dynamite.-2026.09.23.-tbs.-1080p.-web.-hfr.-avchd-sc-sdh/AEW.Dynamite.2026.09.23.TBS.1080p.WEB.HFR.AVCHD-SC-SDH.mp4",
+      "duration": "1:39:54",
+      "detail": "https://archive.org/details/aew.-dynamite.-2026.09.23.-tbs.-1080p.-web.-hfr.-avchd-sc-sdh",
+      "title": "AEW. Dynamite. 2026.09.23. TBS. 1080p. WEB. HFR. AVCHD SC SDH",
+      "filename": "AEW.Dynamite.2026.09.23.TBS.1080p.WEB.HFR.AVCHD-SC-SDH.mp4",
+      "publishedAt": "2026-09-24T11:59:34Z",
+      "thumbnailUrl": "https://archive.org/services/img/aew.-dynamite.-2026.09.23.-tbs.-1080p.-web.-hfr.-avchd-sc-sdh",
+      "possibleEventIds": [
+        "official:aew:2026-09-23:dynamite"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "a4b38293871bd89fa41fbf39c98ac959d",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew.-dynamite.-2026.09.23.-tbs.-1080p.-web.-hfr.-avchd-sc-sdh/AEW.Dynamite.and.Collision.2026.09.23.MyAEW.720p.ia.mp4",
+      "duration": "3:26:06",
+      "detail": "https://archive.org/details/aew.-dynamite.-2026.09.23.-tbs.-1080p.-web.-hfr.-avchd-sc-sdh",
+      "title": "AEW. Dynamite. 2026.09.23. TBS. 1080p. WEB. HFR. AVCHD SC SDH",
+      "filename": "AEW.Dynamite.and.Collision.2026.09.23.MyAEW.720p.ia.mp4",
+      "publishedAt": "2026-09-24T11:59:34Z",
+      "thumbnailUrl": "https://archive.org/services/img/aew.-dynamite.-2026.09.23.-tbs.-1080p.-web.-hfr.-avchd-sc-sdh",
+      "possibleEventIds": [
+        "official:aew:2026-09-23:dynamite"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "adff4318319ca9f8ad09fd346e5a0b05b",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew.-dynamite.-2026.09.23.-tbs.-1080p.-web.-hfr.-avchd-sc-sdh/AEW.Dynamite.and.Collision.2026.09.23.MyAEW.720p.mp4",
+      "duration": "3:26:06",
+      "detail": "https://archive.org/details/aew.-dynamite.-2026.09.23.-tbs.-1080p.-web.-hfr.-avchd-sc-sdh",
+      "title": "AEW. Dynamite. 2026.09.23. TBS. 1080p. WEB. HFR. AVCHD SC SDH",
+      "filename": "AEW.Dynamite.and.Collision.2026.09.23.MyAEW.720p.mp4",
+      "publishedAt": "2026-09-24T11:59:34Z",
+      "thumbnailUrl": "https://archive.org/services/img/aew.-dynamite.-2026.09.23.-tbs.-1080p.-web.-hfr.-avchd-sc-sdh",
+      "possibleEventIds": [
+        "official:aew:2026-09-23:dynamite"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "a2396dbcde21ae02a2df7849a9b62a673",
+      "platform": "archive",
+      "url": "https://archive.org/download/wwe-nxt-10-11-2026-mp-4-mania/WWE%20NXT%20-%2010-11-2026%20%28Mp4Mania%29.mp4",
+      "duration": "1:39:38",
+      "detail": "https://archive.org/details/wwe-nxt-10-11-2026-mp-4-mania",
+      "title": "WWE NXT 10 11 2026 ( Mp 4 Mania)",
+      "filename": "WWE NXT - 10-11-2026 (Mp4Mania).mp4",
+      "publishedAt": "2026-11-12T16:53:52Z",
+      "thumbnailUrl": "https://archive.org/services/img/wwe-nxt-10-11-2026-mp-4-mania",
+      "possibleEventIds": [
+        "auto:wwe:2026-11-10:nxt"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "a6481ead2bf5a4ccffbe480c54334351e",
+      "platform": "archive",
+      "url": "https://archive.org/download/tna-impact-wrestling-12-11-26/TNA%20Impact%20Wrestling%2012-11-26.mp4",
+      "duration": "1:33:09",
+      "detail": "https://archive.org/details/tna-impact-wrestling-12-11-26",
+      "title": "TNA Impact Wrestling 12-11-26",
+      "filename": "TNA Impact Wrestling 12-11-26.mp4",
+      "publishedAt": "2026-11-14T01:23:52Z",
+      "thumbnailUrl": "https://archive.org/services/img/tna-impact-wrestling-12-11-26",
+      "possibleEventIds": [
+        "official:tna:2026-11-12:impact"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "a7f94679960c4f19c8ad90cd926496da1",
+      "platform": "archive",
+      "url": "https://archive.org/download/tna-impact-wrestling-05-11-26/TNA%20Impact%20Wrestling%2005-11-26.ia.mp4",
+      "duration": "1:25:03",
+      "detail": "https://archive.org/details/tna-impact-wrestling-05-11-26",
+      "title": "TNA Impact Wrestling 05-11-26",
+      "filename": "TNA Impact Wrestling 05-11-26.ia.mp4",
+      "publishedAt": "2026-11-06T20:56:59Z",
+      "thumbnailUrl": "https://archive.org/services/img/tna-impact-wrestling-05-11-26",
+      "possibleEventIds": [
+        "official:tna:2026-11-05:impact"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "a1856defc26c41fb93f5b80bfa316804e",
+      "platform": "archive",
+      "url": "https://archive.org/download/tna-impact-wrestling-05-11-26/TNA%20Impact%20Wrestling%2005-11-26.mp4",
+      "duration": "1:25:03",
+      "detail": "https://archive.org/details/tna-impact-wrestling-05-11-26",
+      "title": "TNA Impact Wrestling 05-11-26",
+      "filename": "TNA Impact Wrestling 05-11-26.mp4",
+      "publishedAt": "2026-11-06T20:56:59Z",
+      "thumbnailUrl": "https://archive.org/services/img/tna-impact-wrestling-05-11-26",
+      "possibleEventIds": [
+        "official:tna:2026-11-05:impact"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "a440ae782214d58ddd69e84b72269b72a",
+      "platform": "archive",
+      "url": "https://archive.org/download/tna-impact-wrestling-29-10-26/TNA%20Impact%20Wrestling%2029-10-26.ia.mp4",
+      "duration": "1:34:05",
+      "detail": "https://archive.org/details/tna-impact-wrestling-29-10-26",
+      "title": "TNA Impact Wrestling 29-10-26",
+      "filename": "TNA Impact Wrestling 29-10-26.ia.mp4",
+      "publishedAt": "2026-10-30T22:25:18Z",
+      "thumbnailUrl": "https://archive.org/services/img/tna-impact-wrestling-29-10-26",
+      "possibleEventIds": [
+        "auto:tna:2026-10-29:impact"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "a746136ba751ccb91976aca892cbd254c",
+      "platform": "archive",
+      "url": "https://archive.org/download/tna-impact-wrestling-29-10-26/TNA%20Impact%20Wrestling%2029-10-26.mp4",
+      "duration": "1:34:05",
+      "detail": "https://archive.org/details/tna-impact-wrestling-29-10-26",
+      "title": "TNA Impact Wrestling 29-10-26",
+      "filename": "TNA Impact Wrestling 29-10-26.mp4",
+      "publishedAt": "2026-10-30T22:25:18Z",
+      "thumbnailUrl": "https://archive.org/services/img/tna-impact-wrestling-29-10-26",
+      "possibleEventIds": [
+        "auto:tna:2026-10-29:impact"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "aee3a52bba9e1ff3696da239af5abc033",
+      "platform": "archive",
+      "url": "https://archive.org/download/roh-on-honor-club-episode-192-12-11-26/ROH%20on%20HonorClub%20Episode%20192%2012-11-26.mp4",
+      "detail": "https://archive.org/details/roh-on-honor-club-episode-192-12-11-26",
+      "title": "ROH on HonorClub Episode 192 12-11-26",
+      "filename": "ROH on HonorClub Episode 192 12-11-26.mp4",
+      "thumbnailUrl": "https://archive.org/services/img/roh-on-honor-club-episode-192-12-11-26",
+      "possibleEventIds": [
+        "auto:roh:2026-11-12:honorclub"
+      ],
+      "confidence": "ROH Wrestling: assunto, título e data; reprodução/direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive · ROH Wrestling"
+      ]
+    },
+    {
+      "videoId": "a7ff5ee6de525d05ec3a9cddae0cc2ef1",
+      "platform": "archive",
+      "url": "https://archive.org/download/full-gear-2026/Full%20Gear%202026.mp4",
+      "detail": "https://archive.org/details/full-gear-2026",
+      "title": "AEW Full Gear 2026",
+      "filename": "Full Gear 2026.mp4",
+      "thumbnailUrl": "https://archive.org/services/img/full-gear-2026",
+      "possibleEventIds": [
+        "reference:aew:2026-11-14:aew-full-gear-2026"
+      ],
+      "confidence": "Metadados: nome e ano semelhantes; reprodução e direitos NÃO verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive - PPV pendente"
+      ]
+    },
+    {
+      "videoId": "a352f4a8b9adc4253b4043d2d2932be4e",
+      "platform": "archive",
+      "url": "https://archive.org/download/six-man-texas-deathmatch-aew-full-gear-2026/Adam%20Page%20%26%20Brodido%20%28Bandido%20%26%20Brody%20King%29%20%28c%29%20vs.%20Swerve%20Strickland%20%26%20The%20New%20Level%20%28Austin%20Creed%20%26%20Kofi%29%20-%20Texas%20Deathmatch%20for%20the%20AEW%20World%20Trios%20Championships%20-%20AEW%20Full%20Gear%202026.mp4",
+      "detail": "https://archive.org/details/six-man-texas-deathmatch-aew-full-gear-2026",
+      "title": "Adam Page & Brodido (Bandido & Brody King) (c) Vs. Swerve Strickland & The New Level (Austin Creed & Kofi) Texas Deathmatch For The AEW World Trios Championships AEW Full Gear 2026",
+      "filename": "Adam Page & Brodido (Bandido & Brody King) (c) vs. Swerve Strickland & The New Level (Austin Creed & Kofi) - Texas Deathmatch for the AEW World Trios Championships - AEW Full Gear 2026.mp4",
+      "thumbnailUrl": "https://archive.org/services/img/six-man-texas-deathmatch-aew-full-gear-2026",
+      "possibleEventIds": [
+        "reference:aew:2026-11-14:aew-full-gear-2026"
+      ],
+      "confidence": "Metadados: nome e ano semelhantes; reprodução e direitos NÃO verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive - PPV pendente"
+      ]
+    },
+    {
+      "videoId": "a90fcf8b0c2ca41aa55d6d71761a61b51",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew-full-gear-2026-tommaso-ciampac-vs-ilja-dragunov-aew-national-championship/AEW%20Full%20Gear%202026%20Tommaso%20Ciampa%28c%29%20VS%20Ilja%20Dragunov%20AEW%20National%20Championship.mp4",
+      "detail": "https://archive.org/details/aew-full-gear-2026-tommaso-ciampac-vs-ilja-dragunov-aew-national-championship",
+      "title": "AEW Full Gear 2026 Tommaso Ciampa(c) VS Ilja Dragunov AEW National Championship",
+      "filename": "AEW Full Gear 2026 Tommaso Ciampa(c) VS Ilja Dragunov AEW National Championship.mp4",
+      "thumbnailUrl": "https://archive.org/services/img/aew-full-gear-2026-tommaso-ciampac-vs-ilja-dragunov-aew-national-championship",
+      "possibleEventIds": [
+        "reference:aew:2026-11-14:aew-full-gear-2026"
+      ],
+      "confidence": "Metadados: nome e ano semelhantes; reprodução e direitos NÃO verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive - PPV pendente"
+      ]
+    },
+    {
+      "videoId": "a1cb4cc2f9568a774787c5356e1d89d6f",
+      "platform": "archive",
+      "url": "https://archive.org/download/tna-impact-wrestling-19-11-26/TNA%20Impact%20Wrestling%2019-11-26.mp4",
+      "duration": "1:34:02",
+      "detail": "https://archive.org/details/tna-impact-wrestling-19-11-26",
+      "title": "TNA Impact Wrestling 19-11-26",
+      "filename": "TNA Impact Wrestling 19-11-26.mp4",
+      "publishedAt": "2026-11-20T20:08:15Z",
+      "thumbnailUrl": "https://archive.org/services/img/tna-impact-wrestling-19-11-26",
+      "possibleEventIds": [
+        "auto:tna:2026-11-19:impact"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "ac3a7a7093d5f12c48f7c3895bf934e24",
+      "platform": "archive",
+      "url": "https://archive.org/download/roh-on-honor-club-episode-193-19-11-26/ROH%20On%20HonorClub%20Episode%20193%2019-11-26.mp4",
+      "detail": "https://archive.org/details/roh-on-honor-club-episode-193-19-11-26",
+      "title": "ROH On HonorClub Episode 193 19-11-26",
+      "filename": "ROH On HonorClub Episode 193 19-11-26.mp4",
+      "thumbnailUrl": "https://archive.org/services/img/roh-on-honor-club-episode-193-19-11-26",
+      "possibleEventIds": [
+        "auto:roh:2026-11-19:honorclub"
+      ],
+      "confidence": "ROH Wrestling: assunto, título e data; reprodução/direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive · ROH Wrestling"
+      ]
+    },
+    {
+      "videoId": "a650137acd4ff54d9a465e54979107ee5",
+      "platform": "archive",
+      "url": "https://archive.org/download/wwe.-raw.-2026.11.23.-nf.-def.-720p.-webrip.h-264-heel/WWE.RAW.2026.11.23.NF.DEF.720p.WEBRip.h264-HEEL.mp4",
+      "duration": "2:25:24",
+      "detail": "https://archive.org/details/wwe.-raw.-2026.11.23.-nf.-def.-720p.-webrip.h-264-heel",
+      "title": "WWE. RAW. 2026.11.23. NF. DEF. 720p. WEBRip.h 264 HEEL",
+      "filename": "WWE.RAW.2026.11.23.NF.DEF.720p.WEBRip.h264-HEEL.mp4",
+      "publishedAt": "2026-11-27T15:20:08Z",
+      "thumbnailUrl": "https://archive.org/services/img/wwe.-raw.-2026.11.23.-nf.-def.-720p.-webrip.h-264-heel",
+      "possibleEventIds": [
+        "auto:wwe:2026-11-23:raw"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "ab941ee2c02cf7f2049f506052ddaec06",
+      "platform": "archive",
+      "url": "https://archive.org/download/tna-impact-wrestling-26-11-26/TNA%20Impact%20Wrestling%2026-11-26.mp4",
+      "duration": "1:32:58",
+      "detail": "https://archive.org/details/tna-impact-wrestling-26-11-26",
+      "title": "TNA Impact Wrestling 26-11-26",
+      "filename": "TNA Impact Wrestling 26-11-26.mp4",
+      "publishedAt": "2026-11-27T18:24:33Z",
+      "thumbnailUrl": "https://archive.org/services/img/tna-impact-wrestling-26-11-26",
+      "possibleEventIds": [
+        "auto:tna:2026-11-26:impact"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "a5af0f51cdaca037052d80ca4f90e69b0",
+      "platform": "archive",
+      "url": "https://archive.org/download/wwe.-nxt.-2026.10.13.-nf.i-nt.-720p.-webrip.-hfr.h-264-heel/2026-10-14%2007-32-04.ia.mp4",
+      "duration": "2:05:48",
+      "detail": "https://archive.org/details/wwe.-nxt.-2026.10.13.-nf.i-nt.-720p.-webrip.-hfr.h-264-heel",
+      "title": "WWE. NXT. 2026.10.13. NF.i NT. 720p. WEBRip. HFR.h 264 HEEL",
+      "filename": "2026-10-14 07-32-04.ia.mp4",
+      "publishedAt": "2026-10-19T18:17:47Z",
+      "thumbnailUrl": "https://archive.org/services/img/wwe.-nxt.-2026.10.13.-nf.i-nt.-720p.-webrip.-hfr.h-264-heel",
+      "possibleEventIds": [
+        "auto:wwe:2026-10-13:nxt"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "a296aef118727dff9f4b8ef760474a2d5",
+      "platform": "archive",
+      "url": "https://archive.org/download/wwe.-nxt.-2026.10.13.-nf.i-nt.-720p.-webrip.-hfr.h-264-heel/2026-10-14%2007-32-04.mp4",
+      "duration": "2:05:48",
+      "detail": "https://archive.org/details/wwe.-nxt.-2026.10.13.-nf.i-nt.-720p.-webrip.-hfr.h-264-heel",
+      "title": "WWE. NXT. 2026.10.13. NF.i NT. 720p. WEBRip. HFR.h 264 HEEL",
+      "filename": "2026-10-14 07-32-04.mp4",
+      "publishedAt": "2026-10-19T18:17:47Z",
+      "thumbnailUrl": "https://archive.org/services/img/wwe.-nxt.-2026.10.13.-nf.i-nt.-720p.-webrip.-hfr.h-264-heel",
+      "possibleEventIds": [
+        "auto:wwe:2026-10-13:nxt"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "ac1619afb51a9a6ce093f5756cc4c1a49",
+      "platform": "archive",
+      "url": "https://archive.org/download/wwe.-nxt.-2026.10.13.-nf.i-nt.-720p.-webrip.-hfr.h-264-heel/WWE.NXT.2026.10.13.NF.iNT.720p.WEBRip.HFR.h264-HEEL.mp4",
+      "duration": "1:47:10",
+      "detail": "https://archive.org/details/wwe.-nxt.-2026.10.13.-nf.i-nt.-720p.-webrip.-hfr.h-264-heel",
+      "title": "WWE. NXT. 2026.10.13. NF.i NT. 720p. WEBRip. HFR.h 264 HEEL",
+      "filename": "WWE.NXT.2026.10.13.NF.iNT.720p.WEBRip.HFR.h264-HEEL.mp4",
+      "publishedAt": "2026-10-19T18:17:47Z",
+      "thumbnailUrl": "https://archive.org/services/img/wwe.-nxt.-2026.10.13.-nf.i-nt.-720p.-webrip.-hfr.h-264-heel",
+      "possibleEventIds": [
+        "auto:wwe:2026-10-13:nxt"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "ae5e2ebd27fa9bfd8625370bfab6d1065",
+      "platform": "archive",
+      "url": "https://archive.org/download/wwe.-nxt.-2026.10.06.-nf.i-nt.-720p/WWE.NXT.2026.10.06.NF.iNT.720p.mp4",
+      "duration": "1:37:46",
+      "detail": "https://archive.org/details/wwe.-nxt.-2026.10.06.-nf.i-nt.-720p",
+      "title": "WWE. NXT. 2026.10.06. NF.i NT. 720p",
+      "filename": "WWE.NXT.2026.10.06.NF.iNT.720p.mp4",
+      "publishedAt": "2026-10-09T23:19:12Z",
+      "thumbnailUrl": "https://archive.org/services/img/wwe.-nxt.-2026.10.06.-nf.i-nt.-720p",
+      "possibleEventIds": [
+        "auto:wwe:2026-10-06:nxt"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "a1a107b60b23dc588a28f3da3b1a2bf25",
+      "platform": "archive",
+      "url": "https://archive.org/download/wwesd04/2026/WWE.SmackDown.2026.06.26.NF.VOD.1080p.WEB.h265-HEEL.mp4",
+      "duration": "2:03:42",
+      "detail": "https://archive.org/details/wwesd04",
+      "title": "wwesd04",
+      "filename": "2026/WWE.SmackDown.2026.06.26.NF.VOD.1080p.WEB.h265-HEEL.mp4",
+      "publishedAt": "2026-06-26",
+      "thumbnailUrl": "https://archive.org/services/img/wwesd04",
+      "possibleEventIds": [
+        "auto:wwe:2026-06-26:smackdown"
+      ],
+      "confidence": "item configurado; título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive · wwesd04"
+      ]
+    },
+    {
+      "videoId": "a82c128b8c921bea5e4f5ac463e8810a8",
+      "platform": "archive",
+      "url": "https://archive.org/download/wwesd04/2026/WWE.SmackDown.2026.07.03.1080p.WEB.h264-HEEL.mp4",
+      "duration": "1:27:16",
+      "detail": "https://archive.org/details/wwesd04",
+      "title": "wwesd04",
+      "filename": "2026/WWE.SmackDown.2026.07.03.1080p.WEB.h264-HEEL.mp4",
+      "publishedAt": "2026-07-03",
+      "thumbnailUrl": "https://archive.org/services/img/wwesd04",
+      "possibleEventIds": [
+        "auto:wwe:2026-07-03:smackdown"
+      ],
+      "confidence": "item configurado; título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive · wwesd04"
+      ]
+    }
+  ]
+}

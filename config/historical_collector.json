@@ -1,0 +1,13 @@
+{
+  "dailymotionProfiles": [
+    "braunnnie",
+    "njpw_fan",
+    "SenorLARIATO",
+    "lapida_ph"
+  ],
+  "note": "Inclua somente perfis autorizados para consulta por API. Wrestling NV: importar exportações autorizadas de metadados, sem sessão ou scraping de players.",
+  "nvPublicAuthorized": false,
+  "nvPublicCategories": [],
+  "dailymotionSearch": true,
+  "enabled": true
+}

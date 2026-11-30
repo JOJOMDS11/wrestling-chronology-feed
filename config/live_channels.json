@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 2,
+  "playerStatus": "pending",
+  "shows": [
+    {
+      "company": "wwe",
+      "show": "RAW",
+      "title": "Monday Night RAW",
+      "weekday": 1,
+      "channels": []
+    },
+    {
+      "company": "wwe",
+      "show": "SmackDown",
+      "title": "Friday Night SmackDown",
+      "weekday": 5,
+      "channels": []
+    },
+    {
+      "company": "wwe",
+      "show": "NXT",
+      "title": "WWE NXT",
+      "weekday": 2,
+      "channels": []
+    },
+    {
+      "company": "aew",
+      "show": "Dynamite",
+      "title": "AEW Dynamite",
+      "weekday": 3,
+      "channels": []
+    },
+    {
+      "company": "aew",
+      "show": "Collision",
+      "title": "AEW Collision",
+      "weekday": 6,
+      "channels": []
+    }
+  ]
+}

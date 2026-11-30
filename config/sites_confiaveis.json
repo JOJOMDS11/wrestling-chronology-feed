@@ -1,0 +1,40 @@
+{
+  "instrucoes": "Adicione uma entrada em links para cada site ou arquivo. Use URL HTTPS. ativo=false oculta. Se preencher arquivo, o botão exibirá Abrir arquivo. Publique com Commit changes no GitHub.",
+  "links": [
+    {
+      "nome": "OK.ru — Perfil 1",
+      "url": "https://ok.ru/profile/910420669433/video",
+      "arquivo": "",
+      "descricao": "Perfil que você acompanha no OK.ru.",
+      "ativo": true
+    },
+    {
+      "nome": "OK.ru — perfil 910148261710 (SmackDown / NXT)",
+      "url": "https://ok.ru/profile/910148261710/video",
+      "arquivo": "",
+      "descricao": "Perfil monitorado para descoberta de SmackDown e NXT. Vídeos exigem conferência manual; disponibilidade não garantida.",
+      "ativo": true
+    },
+    {
+      "nome": "OK.ru — Perfil 3",
+      "url": "https://ok.ru/profile/579391530351/video",
+      "arquivo": "",
+      "descricao": "Perfil com muitos registros históricos de AEW, ROH e TNA nos APKs Wrestling Chronology.",
+      "ativo": true
+    },
+    {
+      "nome": "Bilibili — EliteOfHonor2 (AEW full shows)",
+      "url": "https://www.bilibili.tv/en/space/2027368045",
+      "arquivo": "",
+      "descricao": "Uploader com shows completos da AEW (ex.: Blood and Guts 04/11/2026). Abre em nova aba; sem player integrado.",
+      "ativo": true
+    },
+    {
+      "nome": "Exemplo — substitua pelo arquivo que encontrar",
+      "url": "https://example.com/",
+      "arquivo": "Nome do evento ou arquivo",
+      "descricao": "Exemplo desativado. Edite o nome, link e coloque ativo=true para exibir.",
+      "ativo": false
+    }
+  ]
+}

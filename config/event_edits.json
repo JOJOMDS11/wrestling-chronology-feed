@@ -1,0 +1,1493 @@
+{
+  "schemaVersion": 1,
+  "events": {
+    "wwe:2026-11-02:raw": {
+      "revision": 2,
+      "removed": [
+        "okru|16275187173966"
+      ],
+      "added": [
+        {
+          "type": "okru",
+          "videoId": "16365068290638",
+          "url": "https://ok.ru/video/16365068290638",
+          "label": "Adição manual · okru",
+          "thumbnail": "https://iv.okcdn.ru/videoPreview?id=18725556259406&type=37&idx=3&scl=4&tkn=zix_GhGrN-CQm-LZnbca87ZSqQU&fn=external_8"
+        }
+      ],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=18725556259406&type=37&idx=3&scl=4&tkn=zix_GhGrN-CQm-LZnbca87ZSqQU&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "wwe:2026-11-06:smackdown": {
+      "revision": 3,
+      "removed": [],
+      "added": [
+        {
+          "type": "okru",
+          "videoId": "16332367006286",
+          "url": "https://ok.ru/video/16332367006286",
+          "label": "Adição manual · okru",
+          "part": 0,
+          "partTotal": 0
+        }
+      ],
+      "sourceThumbnails": {},
+      "sourceParts": {},
+      "thumbnailUrl": "https://www.wwe.com/f/styles/wwe_16_9_s/public/video/thumb/2026/11/dchisd1420_01_yt_rev_1.jpg",
+      "updatedAt": "2026-11-30T03:44:25Z"
+    },
+    "official:tna:2026-11-15:destination-x": {
+      "revision": 2,
+      "removed": [],
+      "added": [
+        {
+          "type": "okru",
+          "videoId": "17035794320121",
+          "url": "https://ok.ru/video/17035794320121",
+          "label": "Adição manual · okru"
+        }
+      ],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=18988212030030&type=37&idx=1&scl=4&tkn=saBQKPknrT0oOIu7C5QTXZxSqC8&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "reference:wwe:2026-10-10:money-in-the-bank-2026": {
+      "revision": 3,
+      "removed": [],
+      "added": [
+        {
+          "type": "okru",
+          "videoId": "16289278724713",
+          "url": "https://ok.ru/video/16289278724713",
+          "label": "Adição manual · okru"
+        }
+      ],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://www.f4wonline.com/wp-content/uploads/2026/10/WWE-Money-in-the-Bank-2026-Roman-Reigns-vs-LA-Knight.jpg",
+      "updatedAt": "2026-11-29T00:50:20Z"
+    },
+    "aew:2026-09-26:ppv": {
+      "revision": 3,
+      "removed": [
+        "archive|https://archive.org/download/aewppv2026/AEW%20All%20Out%202026/AEW.All.Out.2026.PPV.1080p.WEB.h264-HEEL.mp4"
+      ],
+      "added": [
+        {
+          "type": "archive",
+          "videoId": "a09bb51d4b3d8991b8b0288f691338163",
+          "url": "https://archive.org/download/aewppv2026/AEW%20All%20Out%202026/AEW.All.Out.2026.PPV.1080p.WEB.h264-HEEL.mp4",
+          "label": "Adição manual · archive"
+        }
+      ],
+      "sourceThumbnails": {
+        "okru|16095663688303": "https://iv.okcdn.ru/videoPreview?id=18210323171925&type=37&idx=3&tkn=WbP4geoqN7Nu-uCsGn6-Jgmg6H0&fn=external_8",
+        "bilibili|4801077654460928": "https://pic.bstarstatic.com/ugc/33b46f1a9cd9ce5926a370275542e3a1.jpg@720w_405h_1e_1c_90q"
+      },
+      "thumbnailUrl": "",
+      "updatedAt": "2026-11-16T17:11:21Z"
+    },
+    "wwe:1985-02-18:ppv:wwfmsgthewartosettleitall": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=3591856392893&type=38&idx=9&tkn=ZB8LOU-zJXPwwqrsEbpD1iimKCw&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "wwe:1986-05-03:saturdaynight": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=3587951233725&type=37&idx=10&tkn=JVFFIxRtII67cdTLsTwkYYOiL90&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "wwe:1986-08-28:ppv:wwfthebigeventthebiggesteventofalltime": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=5845298907873&type=32&idx=0&tkn=keVNQELf1Fh36T7_9Fo9Csfxk5A&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "wwe:1988-01-24:ppv:wwfroyalrumble": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=3806896065085&type=37&idx=11&tkn=8BS2Zk0ZBlE77D0VjX47QCWHBv4&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "wwe:1997-09-20:ppv:wwfonenightonly": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=7397133191741&type=32&idx=0&tkn=qhE-3R1Y6eVwL1OhgdYTBpbhXG0&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "wwe:2026-10-19:raw": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=18457643059790&type=37&idx=2&scl=4&tkn=sfD8GF4SAkwksjzmNyqKRdjLHDc&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "wwe:2026-10-30:smackdown": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=18667378641486&type=37&idx=3&scl=4&tkn=3DY5h4OyEuAnHMeg11GxQd98UR4&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "wwe:2021-04-10:ppv:wrestlemania2021-night1": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://jojomds11.github.io/wrestling-chronology-feed/undefined",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "wwe:2021-04-11:ppv:wrestlemania2021-night2": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://jojomds11.github.io/wrestling-chronology-feed/undefined",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "wwe:2022-04-02:ppv:wrestlemania2022-night1": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://jojomds11.github.io/wrestling-chronology-feed/undefined",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "wwe:2022-04-03:ppv:wrestlemania2022-night2": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://jojomds11.github.io/wrestling-chronology-feed/undefined",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "wwe:2023-04-01:special:wrestlemania2023-extras": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://jojomds11.github.io/wrestling-chronology-feed/undefined",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "wwe:2023-04-01:ppv:wrestlemania2023-night1": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://jojomds11.github.io/wrestling-chronology-feed/undefined",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "wwe:2023-04-02:ppv:wrestlemania2023-night2": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://jojomds11.github.io/wrestling-chronology-feed/undefined",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "wwe:2024-04-06:special:wrestlemania2024-extras": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://jojomds11.github.io/wrestling-chronology-feed/undefined",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "wwe:2025-04-19:special:wrestlemania2025-extras": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://jojomds11.github.io/wrestling-chronology-feed/undefined",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "wwe:2025-04-19:ppv:wrestlemania2025-night1": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://jojomds11.github.io/wrestling-chronology-feed/undefined",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "wwe:2025-04-20:ppv:wrestlemania2025-night2": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://jojomds11.github.io/wrestling-chronology-feed/undefined",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "wwe:2026-04-18:ppv:wrestlemania2026-night1": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://jojomds11.github.io/wrestling-chronology-feed/undefined",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "wwe:2026-04-19:ppv:wrestlemania2026-night2": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://jojomds11.github.io/wrestling-chronology-feed/undefined",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "wwe:2025-08-02:ppv:summerslam2025-night1": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://jojomds11.github.io/wrestling-chronology-feed/undefined",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "wwe:2025-08-03:ppv:summerslam2025-night2": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://jojomds11.github.io/wrestling-chronology-feed/undefined",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "wwe:2026-08-01:ppv:summerslam2026-night1": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://jojomds11.github.io/wrestling-chronology-feed/undefined",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "wwe:2026-08-02:ppv:summerslam2026-night2": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://jojomds11.github.io/wrestling-chronology-feed/undefined",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "wcw:1983-09-07:ppv:jcpnwamidatlanticchampionshipwrestlingracetostarrcade": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=3541947452093&type=37&idx=9&tkn=TX8Hjd-eu1traMvFdfko3nHpbOM&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "wcw:1986-02-07:ppv:jcpnwasuperstarsonthesuperstation": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=3542233647805&type=37&idx=4&tkn=a0tFbS_V24aY5O_1VBn8r81dJqA&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "wcw:1987-02-07:ppv:jcpnwasupertownsonsuperstations": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=5873941744271&type=37&idx=10&tkn=hGSuw149gG7bWlMYiOnREtkXJk0&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "wcw:1987-04-10:ppv:jcpcrockettcup": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=5873161734799&type=38&idx=10&tkn=24nwcFkYmYnsZ5Mu0fFyUP0wZ0Q&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "wcw:1987-07-10:ppv": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=3546066520765&type=32&idx=8&tkn=3wKBYN7r_sTQJRkdyr7HrhriAgc&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "ecw:1992-11-28:specials": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=1165051955755&type=37&idx=5&tkn=OBLNvscAtd_jPBlbt-oEiZTnvDU&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "ecw:1993-06-19:ppv:supersummersizzlerspectacular": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=7573932542526&type=37&idx=1&tkn=WLsQpqaRyGBxPlCNvwJAihk1lH4&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "ecw:1994-02-05:ppv:thenightthelinewascrossed": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=8813359139544&type=37&idx=14&tkn=0OT1JZ1qxxGb2xZUrKvbrh82C_E&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "ecw:1994-05-14:ppv:whenworldscollide": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=8900532898319&type=38&idx=4&tkn=ES7W1vPkFroT-Fly_lsRW15JS_4&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "ecw:1994-06-24:ppv:hostilecityshowdown": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=8786199907017&type=37&idx=11&tkn=7rWaivjNqlnQPi2OFA6PgoszY0A&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "ecw:1994-07-16:ppv:heatwave": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=8484920298115&type=37&idx=9&tkn=GXYE2i91c9aCUXWSU4EavJ-wfLM&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "ecw:1994-08-13:ppv:hardcoreheaven": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=8601375083141&type=37&idx=13&tkn=VW2ovHRPW860JUOGU9Wj1CKKPrA&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "ecw:1994-11-05:ppv:novembertoremember": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=8680862452456&type=37&idx=14&tkn=pWdEU2l7acIqlY1a9EaYeD6wf-c&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "ecw:1995-05-13:ppv:enterthesandman": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=8531546933892&type=37&idx=3&tkn=ZI0uD8p-HMrdvdm617QgqNHoijE&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "ecw:1995-07-15:ppv:heatwave": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=8969012447892&type=37&idx=14&tkn=kMb-cOjqvnqOCtlX4dHIfvKjbJY&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "ecw:2006-06-11:ppv:ecwonenightstand": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=885750827563&type=37&idx=8&tkn=T3UJZQAoIhcP3FsLAhrBgRZSl4Q&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "ecw:2006-12-03:ppv:ecwdecembertodismemberyoubetterwatchout": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=6972633778749&type=32&idx=0&tkn=XJuwrU_W1kUHqBk95lgbvZY3d8w&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "roh:2025-02-17:honorclub": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=7611479558723&type=37&idx=3&tkn=frov38MZW7jubFBV10-bNkVULlE&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "roh:2025-12-02:honorclub": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=9772490492527&type=37&idx=6&tkn=fX9JgolxbmDYHIlvgRAPiqGWisw&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "roh:2026-03-13:specials": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=12191811897944&type=37&idx=13&tkn=XxPkVqvdbe37zwuGbBzvtdzDpEs&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "aew:2025-06-04:specials": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=8862603348591&type=37&idx=2&tkn=TjDu5YZ1-VtsPjU_MDGzyaOCEfo&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "aew:2025-09-20:ppv:alloutsaturdaytailgatebrawl": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=9195569351279&type=37&idx=5&tkn=AK-iQsazvmKmAG2F0ljcKV1vf78&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "aew:2025-10-18:ppv:wrestledreamzerohour": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=9324528929391&type=37&idx=8&tkn=pTp3dbfia4LWvDuK2QHJFFY4-no&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "aew:2025-11-05:dynamite": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=9311805901354&type=37&idx=14&tkn=tipzEiZ8Hxnel_ixZJOsaruZRmA&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "aew:2025-11-22:ppv:fullgearzerohour": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=9490234083861&type=37&idx=1&tkn=0N4ku0VHt3BddhepEzvJ53jsG0M&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "aew:2026-01-17:collision": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=10448711715406&type=37&idx=13&tkn=4oCXVDlCq2ibNIep1sg8yBFOReE&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "aew:2026-03-07:collision": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=11830043085423&type=37&idx=1&tkn=gs5GQSeRakli_HK-LxWqR-64gow&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "aew:2026-03-18:dynamite": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=12032913574452&type=37&idx=5&tkn=hDqkSdWxlQw0_vSyUGSBytgsLM8&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "aew:2026-03-21:collision": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=12806729697903&type=37&idx=2&tkn=MG_nJWWRZwfzTeMtisJuZhBi6gE&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "aew:2026-05-06:collision": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=16233590819460&type=37&idx=0&tkn=vWcI6hPTKI4hZxaDHKF2R4N84SY&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "aew:2026-06-28:ppv:forbiddendoorbuyin": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=16241142663758&type=37&idx=3&tkn=g0SphNiJcyuI4tqH8aQyoxzxPu4&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "aew:2026-07-02:collision": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=16455513344623&type=37&idx=2&tkn=7cMKwtw8AtUXHT9plQFEazVjzbk&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "aew:2026-08-12:dynamite": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=17167059585614&type=37&idx=1&scl=4&tkn=O7W64d6gewVHLn-MdIZRgiQL870&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "aew:2026-08-30:ppv:allinlondonbuyin": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=17828638034543&type=37&idx=0&scl=4&tkn=57w1OexJWHzSmH1IflO4WGx20QE&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "aew:2026-09-26:ppv:alloutsaturdaytailgatebrawl": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=18078901733999&type=37&idx=1&scl=4&tkn=OmeFKfvp3F4PyvA4LNK6dsgzxSY&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "aew:2026-09-26:ppv:alloutbuyin": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=18078948854383&type=37&idx=0&scl=4&tkn=k6My-Uc0tlgmqcQroAiuiQVucU0&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "aew:2026-10-03:collision": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=18204201192047&type=37&idx=1&scl=4&tkn=gz97tpYbmutzU5DWzZIodqwCoVA&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "aew:2026-10-06:dynamite": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=18198477933134&type=37&idx=2&scl=4&tkn=4Icvhhpk440ufNR76ydOuaFyqXk&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "aew:2026-10-10:collision": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=18279978633806&type=37&idx=2&scl=4&tkn=qgkComEK0tZfR12Gp41tAaWZB78&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "aew:2026-10-14:collision": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=18360436525646&type=37&idx=3&scl=4&tkn=GVAke0Ex1ACS4Ddi6hHF3EGUvyg&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "aew:2026-10-14:dynamite": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=18352296036942&type=37&idx=1&scl=4&tkn=pq5Zt_7sP-2E9OXSqFPVBElVIjk&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "aew:2026-10-17:ppv:saturdaytailgatebrawlwrestledream1017saturdaytailgatebrawl": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=18709169638061&type=37&idx=1&scl=4&tkn=AHdh5tYegzDt5lqRIf5r6NoRJhk&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "aew:2026-10-17:ppv:wrestledreambuyin": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=18474429123280&type=37&idx=2&scl=4&tkn=3FmLrnRTFMFfX5WVuCbANFmsoEQ&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "aew:2026-10-17:ppv": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=18474504948432&type=37&idx=3&scl=4&tkn=cgEfbu5rXyVNmFrzF7A4eJ3wHYY&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "aew:2026-10-21:dynamite": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=18487334537806&type=37&idx=2&scl=4&tkn=ghXx6K9YXtiR3HRGUDprewVjVAE&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "aew:2026-10-24:collision": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=18857585871533&type=37&idx=0&scl=4&tkn=MiX_vBiNC3TRj4M-oDA_NKuuGS4&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "aew:2026-10-28:dynamite": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=18711793961583&type=37&idx=1&scl=4&tkn=G7MHoz8tYm72U0E2Gmttvt5jXiI&fn=external_8",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "official:aew:2026-09-09:dynamite": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://pic.bstarstatic.com/ugc/1b998f7a483287e427b9ddd171e6fa11.jpg@720w_405h_1e_1c_90q",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "official:aew:2026-09-12:collision": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://pic.bstarstatic.com/ugc/5e6963db71221c3ef491c9c07535df68.jpg@720w_405h_1e_1c_90q",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "official:aew:2026-09-16:dynamite": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://pic.bstarstatic.com/ugc/175909369325315f3d646a5273da766c.jpg@720w_405h_1e_1c_90q",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "official:aew:2026-09-19:collision": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://pic.bstarstatic.com/ugc/3530f30026fe800066508fba35665f62.jpg@720w_405h_1e_1c_90q",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "official:aew:2026-09-23:collision": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://pic.bstarstatic.com/ugc/aea38dc7d5997d40ef61ee57b978ae90.jpg@720w_405h_1e_1c_90q",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "official:aew:2026-09-26:all-out": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://pic.bstarstatic.com/ugc/33b46f1a9cd9ce5926a370275542e3a1.jpg@720w_405h_1e_1c_90q",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "official:aew:2026-10-03:collision": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://pic.bstarstatic.com/ugc/a14f74d80855b103c926974907c5191a.jpg@720w_405h_1e_1c_90q",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "official:aew:2026-10-14:collision": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://pic.bstarstatic.com/ugc/74a7a16d6768e44768c445e32f7e8d29.jpg@720w_405h_1e_1c_90q",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "official:aew:2026-10-17:wrestledream": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://pic.bstarstatic.com/ugc/1250ed8e2d0e827d1b6e0d682d3c4e2c.jpg@720w_405h_1e_1c_90q",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "official:aew:2026-10-21:dynamite": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://pic.bstarstatic.com/ugc/b080edb335381e9cff779322ca9e1421.jpg@720w_405h_1e_1c_90q",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "official:aew:2026-10-24:collision": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://pic.bstarstatic.com/ugc/703daf0ead0fbe2138fffde5c1cf0972.jpg@720w_405h_1e_1c_90q",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "official:aew:2026-10-28:dynamite": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://pic.bstarstatic.com/ugc/239fc85efa7f60ccfb093761b20b2ba2.jpg@720w_405h_1e_1c_90q",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "auto:tna:2026-10-29:impact": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://archive.org/services/img/tna-impact-wrestling-29-10-26",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "official:aew:2026-10-31:collision": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://pic.bstarstatic.com/ugc/2d65b3cf7ab9d40e08ca558a7450a646.jpg@720w_405h_1e_1c_90q",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "official:aew:2026-11-04:dynamite": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://pic.bstarstatic.com/ugc/794a5f6fa5cef5119248e11e502ca325.jpg@720w_405h_1e_1c_90q",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "provisional:roh:2026-11-05:honorclub": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://pic.bstarstatic.com/ugc/34054ef0c976789371a52b01c6b25bd2.jpg@720w_405h_1e_1c_90q",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "official:tna:2026-11-05:impact": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://archive.org/services/img/tna-impact-wrestling-05-11-26",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "official:aew:2026-11-07:collision": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://pic.bstarstatic.com/ugc/7b067682f6f8e1efb4823d2493943545.jpg@720w_405h_1e_1c_90q",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "official:wwe:2026-11-07:crown-jewel-2026": {
+      "revision": 2,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://www.eventbrite.com/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1197058468%252F50170488152%252F1%252Foriginal.20261102-061604%3Fw%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26s%3Dde62fc5deaf14f7e729927ea6eddbd5f&w=1880&q=75",
+      "updatedAt": "2026-11-29T00:49:52Z"
+    },
+    "auto:wwe:2026-11-09:raw": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://archive.org/services/img/wwe.-raw.-2026.11.09.-nf.-def.-720p.-webrip.-hfr.h-264-heel",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "auto:wwe:2026-11-10:nxt": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://archive.org/services/img/wwe-nxt-10-11-2026-mp-4-mania",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "official:aew:2026-11-11:dynamite": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://pic.bstarstatic.com/ugc/09dea1a3a44065660ada81cdd941aef1.jpg@720w_405h_1e_1c_90q",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "auto:roh:2026-11-12:honorclub": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://archive.org/services/img/roh-on-honor-club-episode-192-12-11-26",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "official:tna:2026-11-12:impact": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://archive.org/services/img/tna-impact-wrestling-12-11-26",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "official:wwe:2026-11-13:smackdown": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://jojomds11.github.io/wrestling-chronology-feed/undefined",
+      "updatedAt": "2026-11-16T21:55:11Z"
+    },
+    "manual:tna:2026-10-11:b0a4e458146ff767": {
+      "revision": 2,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/en/6/6f/TNA_Bound_for_Glory_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "updatedAt": "2026-11-30T00:48:32Z"
+    },
+    "auto:wwe:2026-11-20:smackdown": {
+      "revision": 2,
+      "removed": [],
+      "added": [
+        {
+          "type": "okru",
+          "videoId": "16499752438350",
+          "url": "https://ok.ru/video/16499752438350",
+          "label": "Adição manual · okru"
+        }
+      ],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=19084231182926&type=37&idx=0&scl=4&tkn=Pz8Ar9CLWriZ4gbAywKZTAl-x2k&fn=external_8",
+      "updatedAt": "2026-11-28T17:22:01Z"
+    },
+    "auto:aew:2026-11-21:collision": {
+      "revision": 3,
+      "removed": [],
+      "added": [
+        {
+          "type": "okru",
+          "videoId": "17118459202297",
+          "url": "https://ok.ru/video/17118459202297",
+          "label": "Adição manual · okru"
+        }
+      ],
+      "sourceThumbnails": {
+        "okru|18301469919840": "https://iv.okcdn.ru/videoPreview?id=22999296313952&type=37&idx=3&scl=4&tkn=5faFZe6Da4KveIZNZ_H3JlAkD_c&fn=external_8",
+        "bilibili|4801710019320832": "https://pic.bstarstatic.com/ugc/ded113ae8332955e5411d50a7981203c.jpg@720w_405h_1e_1c_90q"
+      },
+      "thumbnailUrl": "https://d1fcaprh3kb5t7.cloudfront.net/wp-content/uploads/2026/11/21003510/EE2B0EBF-3289-4B49-9FEE-6C0AA3831765-1.jpg",
+      "updatedAt": "2026-11-28T23:51:29Z"
+    },
+    "auto:wwe:2026-11-23:raw": {
+      "revision": 5,
+      "removed": [],
+      "added": [
+        {
+          "type": "okru",
+          "videoId": "16543114136142",
+          "url": "https://ok.ru/video/16543114136142",
+          "label": "Adição manual · okru"
+        }
+      ],
+      "sourceThumbnails": {
+        "okru|16542685596238": "https://iv.okcdn.ru/videoPreview?id=19147861068366&type=37&idx=3&scl=4&tkn=qYtIMSWyExasn6-bNFCQ_FHn7_Y&fn=external_8"
+      },
+      "thumbnailUrl": "https://i.ibb.co/nNh31YHZ/imagem-2026-11-24-210616944.png",
+      "updatedAt": "2026-11-28T18:24:09Z"
+    },
+    "auto:wwe:2026-11-27:smackdown": {
+      "revision": 2,
+      "removed": [],
+      "added": [
+        {
+          "type": "okru",
+          "videoId": "16598969748046",
+          "url": "https://ok.ru/video/16598969748046",
+          "label": "Adição manual · okru",
+          "thumbnail": "https://i.ibb.co/xSkJpgdv/imagem-2026-11-28-123300127.png"
+        }
+      ],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://www.pwtorch.com/site/wp-content/uploads/post/2026/11/HYJuIFTbAAA8FfS-678x381.jpg",
+      "updatedAt": "2026-11-29T00:42:55Z"
+    },
+    "reference:aew:2026-11-14:aew-full-gear-2026": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://pic.bstarstatic.com/ugc/19740558e762a3808972db7148ad7ae7.jpg@720w_405h_1e_1c_90q",
+      "updatedAt": "2026-11-28T17:22:01Z"
+    },
+    "auto:aew:2026-11-14:collision": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://pic.bstarstatic.com/ugc/3650726cbf127cbd0bc7d1b315ff88fb.jpg@720w_405h_1e_1c_90q",
+      "updatedAt": "2026-11-28T17:22:01Z"
+    },
+    "auto:wwe:2026-11-17:nxt": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=19024739437134&type=37&idx=3&scl=4&tkn=wGfUcDNKcb25Z_A5MJbLFaYVr8I&fn=external_8",
+      "updatedAt": "2026-11-28T17:22:01Z"
+    },
+    "auto:roh:2026-11-19:honorclub": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://pic.bstarstatic.com/ugc/97cde7d4b153e9313e642b4a041cd763.jpg@720w_405h_1e_1c_90q",
+      "updatedAt": "2026-11-28T17:22:01Z"
+    },
+    "auto:tna:2026-11-19:impact": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://archive.org/services/img/tna-impact-wrestling-19-11-26",
+      "updatedAt": "2026-11-28T17:22:01Z"
+    },
+    "auto:aew:2026-11-25:dynamite": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://pic.bstarstatic.com/ugc/860518ee224ddce5fc1b1dd2e501ac2e.jpg@720w_405h_1e_1c_90q",
+      "updatedAt": "2026-11-28T18:23:43Z"
+    },
+    "nxt:2026-10-31:nxthalloweenhavoc": {
+      "revision": 2,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/en/c/c6/NXT_Halloween_Havoc_2026_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "updatedAt": "2026-11-28T19:32:58Z"
+    },
+    "official:wwe:2026-11-28:survivor-series-wargames-2026": {
+      "revision": 4,
+      "removed": [
+        "okru|16613050616398",
+        "okru|16612766124622"
+      ],
+      "added": [],
+      "sourceThumbnails": {
+        "okru|16612648815182": "https://iv.okcdn.ru/videoPreview?id=19258929121870&type=37&idx=1&scl=4&tkn=oiSIKynMT6aEjLpS3spfKSMHv54&fn=external_8"
+      },
+      "sourceParts": {
+        "okru|16612648815182": {
+          "part": 0,
+          "partTotal": 0
+        }
+      },
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/en/b/bd/Survivor_Series_2026_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "updatedAt": "2026-11-30T01:51:08Z"
+    },
+    "auto:wwe:2026-11-24:nxt": {
+      "revision": 2,
+      "removed": [],
+      "added": [
+        {
+          "type": "okru",
+          "videoId": "18267877608032",
+          "url": "https://ok.ru/video/18267877608032",
+          "label": "Adição manual · okru"
+        }
+      ],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://d1fcaprh3kb5t7.cloudfront.net/wp-content/uploads/2026/11/24194442/NXT-1124.jpg",
+      "updatedAt": "2026-11-29T01:17:09Z"
+    },
+    "lucha:s01e01": {
+      "revision": 2,
+      "removed": [],
+      "added": [
+        {
+          "type": "bilibili",
+          "videoId": "4787877764930048",
+          "url": "https://www.bilibili.tv/en/video/4787877764930048",
+          "label": "Adição manual · bilibili"
+        }
+      ],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://i.ytimg.com/vi/3VHcv05e6gI/maxresdefault.jpg",
+      "updatedAt": "2026-11-28T21:54:07Z"
+    },
+    "lucha:s01e02": {
+      "revision": 1,
+      "removed": [],
+      "added": [
+        {
+          "type": "bilibili",
+          "videoId": "4787892392039936",
+          "url": "https://www.bilibili.tv/en/video/4787892392039936",
+          "label": "Adição manual · bilibili"
+        }
+      ],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://i.ytimg.com/vi/hx0Kkir__PU/sddefault.jpg",
+      "updatedAt": "2026-11-28T21:54:25Z"
+    },
+    "lucha:s01e03": {
+      "revision": 1,
+      "removed": [],
+      "added": [
+        {
+          "type": "bilibili",
+          "videoId": "4787909479372288",
+          "url": "https://www.bilibili.tv/en/video/4787909479372288",
+          "label": "Adição manual · bilibili"
+        }
+      ],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://i.ytimg.com/vi/rpeJBMlUL9U/sddefault.jpg",
+      "updatedAt": "2026-11-28T22:01:01Z"
+    },
+    "lucha:s01e04": {
+      "revision": 1,
+      "removed": [],
+      "added": [
+        {
+          "type": "bilibili",
+          "videoId": "4787909508733440",
+          "url": "https://www.bilibili.tv/en/video/4787909508733440",
+          "label": "Adição manual · bilibili"
+        }
+      ],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://i.ytimg.com/vi/xbbIhwtj9AY/sddefault.jpg",
+      "updatedAt": "2026-11-28T22:01:16Z"
+    },
+    "lucha:s01e05": {
+      "revision": 2,
+      "removed": [],
+      "added": [
+        {
+          "type": "bilibili",
+          "videoId": "4787909537700352",
+          "url": "https://www.bilibili.tv/en/video/4787909537700352",
+          "label": "Adição manual · bilibili",
+          "part": 0,
+          "partTotal": 0
+        }
+      ],
+      "sourceThumbnails": {},
+      "sourceParts": {},
+      "thumbnailUrl": "https://i.ytimg.com/vi/oM5aMYPhHe4/sddefault.jpg",
+      "updatedAt": "2026-11-30T04:03:01Z"
+    },
+    "lucha:s01e06": {
+      "revision": 1,
+      "removed": [],
+      "added": [
+        {
+          "type": "bilibili",
+          "videoId": "4787921964505600",
+          "url": "https://www.bilibili.tv/en/video/4787921964505600",
+          "label": "Adição manual · bilibili"
+        }
+      ],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://images.sr.roku.com/idType/roku/context/global/id/02cee4fe1fa653d6b82b5c2c0167e59a/images/gracenote/assets/p11086857_b_h10_af.jpg/magic/fit-in/0x720/filters:format(webp)",
+      "updatedAt": "2026-11-28T22:03:08Z"
+    },
+    "lucha:s01e07": {
+      "revision": 1,
+      "removed": [],
+      "added": [
+        {
+          "type": "bilibili",
+          "videoId": "4787922668361216",
+          "url": "https://www.bilibili.tv/en/video/4787922668361216",
+          "label": "Adição manual · bilibili"
+        }
+      ],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://canvas-lb.tubitv.com/opts/5PfZeAKWX6z-IQ==/683b7ab2-8161-4e1c-9039-976246fdd4e1/CJ4GEMADOgUxLjEuOQ==",
+      "updatedAt": "2026-11-28T23:46:32Z"
+    },
+    "official:aew:2026-11-26:collision": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {
+        "okru|16582354078286": "https://iv.okcdn.ru/videoPreview?id=19211023157838&type=37&idx=1&scl=4&tkn=IK6av7CAIik71-1M06hVAmMjzjg&fn=external_8",
+        "bilibili|4801767956552192": "https://pic.bstarstatic.com/ugc/aa1a3a1e1bcdeaf7c637dbcafbac2afd.jpg@720w_405h_1e_1c_90q"
+      },
+      "thumbnailUrl": "https://thepopbreak.com/wp-content/uploads/2026/11/aew-dynamite-11-25-26.jpeg",
+      "updatedAt": "2026-11-29T00:24:30Z"
+    },
+    "auto:tna:2026-11-26:impact": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {
+        "archive|ab941ee2c02cf7f2049f506052ddaec06": "https://archive.org/services/img/tna-impact-wrestling-26-11-26"
+      },
+      "thumbnailUrl": "https://i0.wp.com/www.ewrestlingnews.com/wp-content/uploads/2026/11/f4eb72f73d3451d1c41ee5051f6cbfdf-1-1.jpg?resize=696%2C390&quality=30&ssl=1",
+      "updatedAt": "2026-11-29T00:43:31Z"
+    },
+    "auto:wwe:2026-10-27:nxt": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://www.wwe.com/f/styles/wwe_16_9_s/public/video/thumb/2026/10/dchinxt938_02_yt_rev_1.jpg",
+      "updatedAt": "2026-11-29T01:34:25Z"
+    },
+    "official:wwe:2026-12-12:wrestlepalooza-2026": {
+      "revision": 1,
+      "removed": [
+        "okru|16916107430649"
+      ],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "",
+      "updatedAt": "2026-11-29T01:35:44Z"
+    },
+    "wwe:2020-04-04:ppv:wrestlemania2020-night1": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://cdn.moviefone.com/image-assets/669680/fMqdfG9mh1ik5NriPkzEy0xACp6.jpg?d=480x720&q=50",
+      "updatedAt": "2026-11-29T13:21:39Z"
+    },
+    "manual:njpw:2026-11-20:cacd860cea47c51c": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://zonawrestling.net/wp-content/uploads/2026/11/20/risultati-njpw-bound-for-unbound-2026.jpg",
+      "updatedAt": "2026-11-29T13:35:12Z"
+    },
+    "lucha:s04e01": {
+      "revision": 2,
+      "removed": [],
+      "added": [
+        {
+          "type": "okru",
+          "videoId": "15525724031494",
+          "url": "https://ok.ru/video/15525724031494",
+          "label": "Adição manual · okru"
+        }
+      ],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://i.ytimg.com/vi/WhIVN5l8L8U/maxresdefault.jpg",
+      "updatedAt": "2026-11-30T00:21:22Z"
+    },
+    "lucha:s04e02": {
+      "revision": 1,
+      "removed": [],
+      "added": [
+        {
+          "type": "okru",
+          "videoId": "15525724293638",
+          "url": "https://ok.ru/video/15525724293638",
+          "label": "Adição manual · okru"
+        }
+      ],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://platform.cagesideseats.com/wp-content/uploads/sites/54/chorus/uploads/chorus_asset/file/11582133/DgKDf2yUcAAhLfS.jpg?quality=90&strip=all&crop=0%2C16.666666666667%2C100%2C66.666666666667&w=2400",
+      "updatedAt": "2026-11-29T13:41:53Z"
+    },
+    "lucha:s04e03": {
+      "revision": 2,
+      "removed": [],
+      "added": [
+        {
+          "type": "okru",
+          "videoId": "15525725538822",
+          "url": "https://ok.ru/video/15525725538822",
+          "label": "Adição manual · okru"
+        }
+      ],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://m.media-amazon.com/images/M/MV5BZTU5ZThiZDgtMmE0Zi00ODI0LWFhY2QtN2MwYzkzYTIyM2M3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+      "updatedAt": "2026-11-29T13:43:37Z"
+    },
+    "lucha:s03e01": {
+      "revision": 1,
+      "removed": [],
+      "added": [
+        {
+          "type": "okru",
+          "videoId": "15525712759302",
+          "url": "https://ok.ru/video/15525712759302",
+          "label": "Adição manual · okru"
+        }
+      ],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://images.plex.tv/photo?size=large-1920&scale=1&url=https%3A%2F%2Fmetadata-static.plex.tv%2F8%2Fgracenote%2F850e04ccf07e0011ffc393235e6a56ad.jpg",
+      "updatedAt": "2026-11-29T13:50:12Z"
+    },
+    "stardom:2024-04-27:stardom-all-star-grand-queendom-2024": {
+      "revision": 1,
+      "removed": [],
+      "added": [
+        {
+          "type": "bilibili",
+          "videoId": "4799386032282112",
+          "url": "https://www.bilibili.tv/en/video/4799386032282112",
+          "label": "Adição manual · bilibili"
+        }
+      ],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/3d/All_Star_Grand_Queendom_2024_poster.jpg/250px-All_Star_Grand_Queendom_2024_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "updatedAt": "2026-11-29T14:35:45Z"
+    },
+    "stardom:2024-04-21:stardom-in-osaka-2024": {
+      "revision": 1,
+      "removed": [],
+      "added": [
+        {
+          "type": "bilibili",
+          "videoId": "4791014014066176",
+          "url": "https://www.bilibili.tv/en/video/4791014014066176",
+          "label": "Adição manual · bilibili"
+        }
+      ],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://i.redd.it/xsyipa1ylqvc1.jpeg",
+      "updatedAt": "2026-11-29T15:54:54Z"
+    },
+    "wwe:2020-10-29:nxt-uk": {
+      "revision": 2,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://www.wrestlerant.com/uploads/5/7/3/2/5732092/published/walter-vs-ilja-dragunov-4.jpg?1604025404",
+      "updatedAt": "2026-11-29T16:49:28Z"
+    },
+    "stardom:2024-01-20:stardom-award-2023-in-takadanobaba-day-1": {
+      "revision": 1,
+      "removed": [],
+      "added": [
+        {
+          "type": "archive",
+          "videoId": "a249cc7dd2e5731a57450d5f9107193f3",
+          "url": "https://archive.org/embed/stardom-award-2023-in-takadanobaba-day-1-20-01-24",
+          "label": "Adição manual · archive"
+        }
+      ],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6GEULMJ-5KHAnkoQYu9YCxqnqPylul0XWox-odPnMe0CW7aSLMxRcAQVf&s=10",
+      "updatedAt": "2026-11-29T17:24:30Z"
+    },
+    "stardom:2025-04-27:all-star-grand-queendom-2025": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://pbs.twimg.com/media/GoAU0BSbwAEnAV8?format=jpg&name=large",
+      "updatedAt": "2026-11-29T18:46:02Z"
+    },
+    "stardom:2024-02-18:stardom-in-shibuya-2024": {
+      "revision": 1,
+      "removed": [],
+      "added": [
+        {
+          "type": "archive",
+          "videoId": "ad7176f65b0a4227f22af8ac8ff85e80c",
+          "url": "https://archive.org/embed/stardom-in-shibuya-2024-18-02-24",
+          "label": "Adição manual · archive"
+        }
+      ],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://www.stardom-world.com/storage/generated/images/thumbnail/original/content-28a543c2a9eee8c0d6fbfaff7ca7e224-eyecatch.jpg?ts=1706005468",
+      "updatedAt": "2026-11-29T19:49:23Z"
+    },
+    "stardom:2024-03-30:stardom-in-sendai-2024": {
+      "revision": 1,
+      "removed": [],
+      "added": [
+        {
+          "type": "archive",
+          "videoId": "a85d482536818f7b27414e4bf914b68f5",
+          "url": "https://archive.org/embed/stardom-in-sendai-2024-30-03-24",
+          "label": "Adição manual · archive"
+        }
+      ],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://wwr-stardom.com/archive/wp-content/uploads/2024/03/20240330-DSC00910-scaled.jpg",
+      "updatedAt": "2026-11-29T23:45:36Z"
+    },
+    "stardom:2024-03-17:stardom-cinderella-tournament-2024": {
+      "revision": 3,
+      "removed": [],
+      "added": [
+        {
+          "type": "archive",
+          "videoId": "a2d42dc2b6f9a0da385f375c4dea97020",
+          "url": "https://archive.org/embed/stardom-cinderella-tournament-2024-day-4-17-03-24",
+          "label": "Adição manual · archive",
+          "part": 0,
+          "partTotal": 0
+        }
+      ],
+      "sourceThumbnails": {},
+      "sourceParts": {},
+      "thumbnailUrl": "https://wwr-stardom.com/archive/wp-content/uploads/2024/03/c2e74d59b910f45671ea391f8c2409c8-2.jpg",
+      "updatedAt": "2026-11-30T01:44:07Z",
+      "eventTitle": "STARDOM CINDERELLA TOURNAMENT 2024 - DAY 4"
+    },
+    "wwe:2020-04-05:ppv:wrestlemania2020-night2": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/pt/3/33/WM36_Poster.jpg?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=original",
+      "updatedAt": "2026-11-30T00:18:05Z"
+    },
+    "auto:tna:2026-11-06:xplosion": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {
+        "okru|18067918555744": "https://iv.okcdn.ru/videoPreview?id=22648682515040&type=37&idx=1&scl=4&tkn=GCmgCAK8ZdXleY-EVf2hVF3D6TQ&fn=external_8"
+      },
+      "thumbnailUrl": "https://arab-wrestling.com/content/images/8acf7loin4mcu7uo.jpg?w=480",
+      "updatedAt": "2026-11-30T00:24:11Z"
+    },
+    "stardom:2024-03-09:stardom-cinderella-tournament-2024": {
+      "revision": 1,
+      "removed": [],
+      "added": [
+        {
+          "type": "archive",
+          "videoId": "a15bb347f7a51c8c205af17c1039e66c6",
+          "url": "https://archive.org/embed/stardom-cinderella-tournament-2024-day-1-09-03-24",
+          "label": "Adição manual · archive"
+        }
+      ],
+      "sourceThumbnails": {},
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/en/2/2e/Stardom_Cinderella_Tournament_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "updatedAt": "2026-11-30T01:26:16Z"
+    },
+    "auto:wwe:2026-11-16:raw": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "sourceParts": {
+        "okru|16458775923278": {
+          "part": 0,
+          "partTotal": 0
+        }
+      },
+      "thumbnailUrl": "https://www.wwe.com/f/styles/wwe_16_9_xl/public/2026/11/20261116_RAW_final.jpg",
+      "updatedAt": "2026-11-30T03:44:05Z"
+    },
+    "nxt:2026-10-13:nxt": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "sourceParts": {
+        "archive|https://archive.org/download/wwe.-nxt.-2026.10.13.-nf.i-nt.-720p.-webrip.-hfr.h-264-heel/WWE.NXT.2026.10.13.NF.iNT.720p.WEBRip.HFR.h264-HEEL.mp4": {
+          "part": 0,
+          "partTotal": 0
+        },
+        "okru|16152891493072": {
+          "part": 0,
+          "partTotal": 0
+        },
+        "okru|16041459583566": {
+          "part": 0,
+          "partTotal": 0
+        },
+        "okru|17645189466720": {
+          "part": 0,
+          "partTotal": 0
+        },
+        "okru|16084766034644": {
+          "part": 0,
+          "partTotal": 0
+        },
+        "okru|17006323239575": {
+          "part": 0,
+          "partTotal": 0
+        },
+        "okru|18913720207943": {
+          "part": 0,
+          "partTotal": 0
+        }
+      },
+      "thumbnailUrl": "https://www.wwe.com/f/styles/wwe_16_9_s/public/video/thumb/2026/10/dchinxt936_02_yt_rev_2.jpg",
+      "updatedAt": "2026-11-30T03:57:16Z"
+    },
+    "manual1928:ac9de03f2f08dec286e2faa5": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "sourceParts": {},
+      "sourceEmbeds": {},
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/en/c/ca/War_of_the_Worlds_2016.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "updatedAt": "2026-11-30T05:28:29Z"
+    }
+  },
+  "manualEvents": {
+    "manual:tna:2026-10-11:b0a4e458146ff767": {
+      "id": "manual:tna:2026-10-11:b0a4e458146ff767",
+      "company": "tna",
+      "date": "2026-10-11",
+      "year": 2026,
+      "title": "Bound for Glory",
+      "show": "PPV",
+      "sources": [
+        {
+          "type": "bilibili",
+          "videoId": "4801244516850176",
+          "url": "https://www.bilibili.tv/en/video/4801244516850176",
+          "label": "Adição manual · bilibili"
+        }
+      ],
+      "thumbnail": "",
+      "scheduled": false,
+      "manual": true,
+      "createdAt": "2026-11-16T22:13:27Z"
+    },
+    "manual:njpw:2026-11-20:cacd860cea47c51c": {
+      "id": "manual:njpw:2026-11-20:cacd860cea47c51c",
+      "company": "njpw",
+      "date": "2026-11-20",
+      "year": 2026,
+      "title": "Bound for Unbound",
+      "show": "PPV",
+      "sources": [
+        {
+          "type": "okru",
+          "videoId": "18221795838560",
+          "url": "https://ok.ru/video/18221795838560",
+          "label": "Adição manual · okru"
+        }
+      ],
+      "thumbnail": "",
+      "scheduled": false,
+      "manual": true,
+      "createdAt": "2026-11-29T13:20:56Z"
+    }
+  }
+}

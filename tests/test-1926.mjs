@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {create_editor_audit} from '../assets/push2fast/editor-audit.js';
+const R={jl178Months:[['january','jan','janeiro'],['february','feb'],['march','mar'],['april','apr'],['may'],['june','jun'],['july','jul'],['august','aug'],['september','sep','sept'],['october','oct','outubro'],['november','nov'],['december','dec']],isPpv:r=>r.show==='PPV',jojoIsAdmin:()=>true,txt:()=>{}};
+Object.assign(R,create_editor_audit(R));
+const r={title:'NXT UK',show:'NXT UK',_company:'wwe',date:'2020-10-29'};
+assert.equal(R.jl178CoverIdentity(r).weekly,true);
+assert.equal(R.jl178CoverQuery(r),'wwe nxt uk 2020-10-29');
+const queries=R.jl179CoverQueries(r);assert.equal(queries.length,3);assert(queries.every(q=>q.includes('2020')&&q.includes('29')));assert(queries.some(q=>q.includes('site:wwe.com')));
+const official={title:'WWE NXT UK: Oct. 29, 2020 | WWE',reference:'https://www.wwe.com/shows/nxtuk/2020-10-29'};
+const review={title:'WWE NXT UK Review – October 29, 2020',reference:'https://example.org/nxt-uk-review-october-29-2020'};
+assert(R.jl179CoverRank(r,official)>R.jl179CoverRank(r,review));assert(R.jl179CoverRank(r,review)>0);
+for(const title of ['WWE (NXT/NXT UK) - Worlds Collide 2020 Official Theme Song','Pete Dunne Signed 2020 Topps Chrome WWE NXT UK Refractor Card #96','NXT UK TakeOver: Blackpool II (TV Special 2020)','WWE NXT UK: Oct. 22, 2020','NXT UK 2020','WWE NXT: Oct. 29, 2020','NXT UK TakeOver: Blackpool II October 29, 2020','NXT UK October 29, 2020 Theme Song']) assert.equal(R.jl179CoverRank(r,{title}),0,title);
+assert.equal(R.jl179CoverRank(r,{title:'NXT UK October 29, 2020',reference:'https://www.ebay.com/item/42'}),0);
+const ppv={title:'WrestleMania 36 Night 1',show:'PPV',_company:'wwe',date:'2020-04-04'};assert(R.jl179CoverRank(ppv,{title:'WrestleMania 36 Night 1 2020 poster'})>0);assert.equal(R.jl179CoverRank(ppv,{title:'WrestleMania 36 Night 2 2020 poster'}),0);
+const lucha={title:'S04E21 · Ultima Lucha Cuatro - Part 1',_company:'lucha',date:'2018-10-31'};assert(R.jl179CoverRank(lucha,{title:'Lucha Underground S04E21'})>0);assert.equal(R.jl179CoverRank(lucha,{title:'Lucha Underground S04E20'}),0);
+const ctx={event:r};R.eventEditor=ctx;let calls=[];R.jojoAccount=async (a,p)=>{calls.push(p.query);return {images:calls.length===1?[review,review,review]:[official]}};const result=await R.jl179SearchCovers(ctx,{});assert.equal(calls.length,3);assert(result.includes(official));
+console.log('PASS: NXT UK exact date, 3 variants, official priority, 9 bad candidates rejected, PPV and Lucha preserved, no premature search stop');

@@ -1,0 +1,4 @@
+import assert from 'node:assert/strict';
+import {visibleMatches,publicVideo} from '../assets/push2fast/partial-matches.js';
+const base='https://www.dailymotion.com/video/';const data=[{url:base+'xone',stars:null},{url:base+'xtwo',stars:4.5},{url:base+'xthree',historic:true},{url:base+'xfour',stars:4.25},{url:'https://wrestlingnv.com/s/Raw',stars:5}];
+assert.equal(visibleMatches(data,false).length,4);assert.deepEqual(visibleMatches(data,true).map(x=>x.url),[base+'xtwo',base+'xthree']);assert(!publicVideo('https://www.dailymotion.com/user/braunnnie'));assert(!publicVideo('javascript:alert(1)'));assert(!publicVideo('https://evil.example/video/xabc'));assert(publicVideo('https://geo.dailymotion.com/player/xc394.html?video=xabc'));console.log('PASS: fallback parcial, filtro 4.5+/histórica, URL individual segura');

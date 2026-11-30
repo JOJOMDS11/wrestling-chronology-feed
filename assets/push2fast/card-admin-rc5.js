@@ -1,0 +1,173 @@
+import {requestCage,cageJobText,watchCageJob} from './cage2001.js?v=20110';
+
+const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n;};
+const button=(label,click)=>{const b=el('button',label,'act secondary');b.type='button';b.onclick=click;return b;};
+const field=(root,label,tag='input')=>{const l=el('label',label,'jc-field'),n=el(tag);l.append(n);root.append(l);return n;};
+
+export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=>{},onVideos,onEdit,initial,initialMatches,initialSource}){
+ const panel=el('details','','jc-panel rc5-card-admin');
+ panel.append(el('summary','Revisar card e notas'));
+ const actions=el('div','','rc5-card-actions'), output=el('div','','rc5-card-output');
+ const reference=field(panel,'Referência CAGEMATCH do evento (opcional)');
+ reference.type='url';reference.placeholder='https://www.cagematch.net/?id=1&nr=…';
+ reference.value=event.reference||'';
+ const wiki=field(panel,'Artigo Wikipedia do evento (opcional para buscar card)');wiki.type='url';wiki.placeholder='https://en.wikipedia.org/wiki/…';
+ const previous=el('div','','rc5-card-output');panel.append(previous,actions,output);root.append(panel);
+ const active=()=>panel.isConnected&&valid();
+ let prepared;
+ const ensureReady=()=>prepared||(prepared=Promise.resolve().then(ready).catch(e=>{prepared=null;throw e;}));
+ const jobs=new Map(),sections=new Map();
+ const createStatus=(label)=>{
+  const section=el('section','','rc5-stage'), status=el('p','Buscando…','jc-note'), rows=el('div');
+  status.setAttribute('role','status');section.append(el('strong',label),status,rows);
+  return {section,status,rows};
+ };
+ const importBox=el('details','','jc-panel rc5-manual-card');
+ importBox.append(el('summary','Importação manual assistida'));
+ const source=field(importBox,'Fonte HTTPS conferida');source.type='url';
+ const input=field(importBox,'Participantes, estipulações e notas (JSON)','textarea');
+ input.placeholder='[{"label":"A vs. B","stipulation":"Luta individual"}]';input.rows=5;
+ const schema=el('details');schema.append(el('summary','Campos aceitos'),
+  el('p','label, stipulation e duration em segundos. Para WON use stars e source. Para CAGEMATCH use cage e cageSource com a referência da luta (id=111).'));
+ const complete=field(importBox,'Conferi que a fonte contém o card integral');complete.type='checkbox';
+ const expected=field(importBox,'Total de lutas confirmado pela fonte');expected.type='number';expected.min=1;expected.max=60;expected.hidden=true;expected.parentElement.hidden=true;
+ complete.onchange=()=>{expected.hidden=!complete.checked;expected.parentElement.hidden=!complete.checked;};
+ const preview=el('div','','rc5-preview');preview.setAttribute('aria-live','polite');
+ const previewBtn=button('Gerar prévia',async()=>{
+  if(previewBtn.disabled||!active())return;
+  previewBtn.disabled=true;preview.textContent='Validando…';
+  try{
+   const draft={id:event.id,source:source.value.trim(),matches:JSON.parse(input.value),complete:complete.checked};
+   if(complete.checked)draft.expected=Number(expected.value);
+   await ensureReady();if(!active())return;
+   const data=await R.jojoAccount('community_rc5_preview',draft);
+   if(!active())return;
+   const list=el('ol');
+   for(const m of data.changes){
+    const rating=[Number.isFinite(m.ratings?.stars)?'WON '+m.ratings.stars+'★':'',Number.isFinite(m.ratings?.cage)?'CAGEMATCH '+m.ratings.cage+'/10':''].filter(Boolean).join(' · ');
+    list.append(el('li',m.label+' · '+(m.existing?(m.fillStipulation?'completar estipulação':'preservar linha existente'):'adicionar')+(rating?' · '+rating:'')));
+   }
+   const save=button('Confirmar e salvar importação',async()=>{
+    if(!active()||save.disabled)return;
+    save.disabled=true;
+    try{
+     await R.jojoAccount('community_rc5_approve',{...draft,preview:data.token,verified:true});
+     if(active()){preview.textContent='Card salvo.';await onSaved();}
+    }catch(e){if(active())preview.append(el('p',e.message,'jc-warn'));}
+   });
+   preview.replaceChildren(el('strong',({complete:'Card completo',announced:'Card anunciado',partial:'Card parcial'})[data.state]+' · '+data.changes.length+' lutas na prévia'),list,save);
+  }catch(e){if(active())preview.textContent=e.message;}
+  finally{previewBtn.disabled=false;}
+ });
+ importBox.addEventListener('input',()=>preview.replaceChildren());
+ importBox.append(schema,previewBtn,preview);panel.append(importBox);
+
+ function fill(matches,url){
+  importBox.open=true;complete.checked=false;complete.onchange();
+  source.value=url||'';
+  input.value=JSON.stringify(matches.map(m=>Object.fromEntries(['label','stipulation','duration','stars','source','cage','cageSource'].filter(k=>m[k]!==undefined).map(k=>[k,m[k]]))),null,2);
+  preview.replaceChildren();input.focus();
+ }
+ function stage(kind,label,provider=''){
+  const key=kind+'|'+provider;
+  if(jobs.has(key))return jobs.get(key);
+  sections.get(key)?.remove();
+  const {section,status,rows}=createStatus(label);output.append(section);sections.set(key,section);
+  const promise=new Promise(resolve=>{
+   function draw(value){
+    if(!active()){resolve();return;}
+    const at=value.result||{};
+    const pending=['queued','working'].includes(value.status);
+    const found=(at.rows||[]).filter(m=>provider==='both'?(Number.isFinite(m.stars)||Number.isFinite(m.cage)):provider==='won'?Number.isFinite(m.stars):Number.isFinite(m.cage));
+    status.textContent=kind==='guide'&&value.status==='done'?(found.length?`${found.filter(m=>Number.isFinite(m.stars)).length} WON · ${found.filter(m=>Number.isFinite(m.cage)).length} CAGEMATCH`:'Sem nota verificada'):cageJobText(value); if(kind==='event'&&value.status!=='done'&&Number.isFinite(at.score))status.textContent+=' · Nota disponível: '+at.score+'/10';
+    if(!pending&&kind==='guide'&&value.status!=='done'&&at.providers?.won?.found)status.textContent='WON disponível · CAGEMATCH: '+(at.providers.cagematch?.message||'consulte o estado abaixo');
+    rows.replaceChildren();
+    if(!pending&&at.providers){
+     const summary=el('div','','rc5-provider-summary');
+     for(const [key,caption] of [['won','WON'],['cagematch','CAGEMATCH']]){
+      const info=at.providers[key];if(!info)continue;
+      summary.append(el('p',caption+' · '+(info.message||info.state),'jc-note'));
+     }
+     rows.append(summary);
+    }
+    if(kind==='card'&&at.source?.startsWith('https://en.wikipedia.org/wiki/'))wiki.value=at.source;
+    if(kind==='card'&&at.rows?.length){
+     status.textContent=(at.saved?'Card completo salvo e vinculado · ':'Card candidato · ')+at.rows.length+' lutas encontradas · '+(at.message||'Confira a cobertura');
+     const list=el('ol');for(const m of at.rows)list.append(el('li',m.label+(m.stipulation?' · '+m.stipulation:'')));
+     rows.append(list);
+     if(at.evidence?.dropped?.length){const det=el('details');det.append(el('summary',at.evidence.dropped.length+' linhas não interpretadas (podem conter spoilers)'));for(const x of at.evidence.dropped)det.append(el('p',x.reason+' · '+(x.row||[]).join(' | ')));rows.append(det)}
+     if(at.saved)rows.append(button('Atualizar card do show',onSaved));
+     else rows.append(button('Revisar e mesclar',()=>fill(at.rows,at.source)));
+    }
+    if(kind==='guide'&&found.length){
+     const list=el('ol');
+     for(const m of found)list.append(el('li',m.label+' · '+[Number.isFinite(m.stars)?'WON '+m.stars+'★':'',Number.isFinite(m.cage)?'CAGEMATCH '+m.cage+'/10':''].filter(Boolean).join(' · ')));
+     rows.append(list);
+     if(value.status==='done'||at.independentWon?.saved||at.providers?.won?.found)rows.append(button('Atualizar notas do show',onSaved));
+     else rows.append(button('Revisar notas para importar',()=>fill(found,at.reference||source.value||found[0].source||found[0].cageSource)));
+    }
+    if(at.choices?.length){
+     for(const url of at.choices){
+      const link=el('a','Conferir referência ↗','act secondary');link.href=url;link.target='_blank';link.rel='noopener noreferrer';
+      rows.append(link,button('Consultar esta referência',()=>{reference.value=url;stage(kind,label,provider);}));
+     }
+    }
+    if(!pending||(value.status==='queued'&&Number(value.nextAt||at.nextAt)*1000>Date.now())){
+     resolve();
+     if((kind==='event'&&Number.isFinite(at.score))||(kind==='guide'&&(value.status==='done'||at.independentWon?.saved)))R.jcRefreshSummaries?.(true);
+    }
+   }
+   (async()=>{
+    try{
+     await ensureReady();
+     if(!active()){resolve();return;}
+     const data=await requestCage(R,{id:event.id,kind,provider,reference:kind==='card'?(wiki.value.trim()||reference.value.trim()):reference.value.trim()});
+     draw(data);
+     if(active()&&!(data.status==='queued'&&Number(data.nextAt||data.result?.nextAt)*1000>Date.now()))watchCageJob(R,data,active,draw,resolve);
+    }catch(e){if(active())status.textContent=e.message;resolve();}
+   })();
+  }).finally(()=>jobs.delete(key));
+  jobs.set(key,promise);return promise;
+ }
+ const general=()=>stage('event','Nota geral do show');
+ const card=()=>stage('card','Metadados do card');
+ const matchNotes=()=>stage('guide','Notas das lutas · WON + CAGEMATCH','both');
+ let syncing=false;
+ actions.append(button('Buscar notas das lutas (WON + CAGEMATCH)',matchNotes),button('Buscar card',card),button('Buscar nota do show (CAGEMATCH)',general),button('Sincronizar tudo',async()=>{
+   if(syncing)return;syncing=true;
+   try{
+    output.replaceChildren();
+    // The public provider shares a clock. Keep stages visible when the second
+    // request needs a later window, while the card and local data still resolve.
+    await card();if(!active())return;
+    await matchNotes();if(!active())return;
+    await general();
+   }finally{syncing=false;}
+  }));
+ if(onEdit)actions.append(button('Editar card existente',onEdit));
+ if(onVideos){
+  const videos=button('Procurar vídeos das lutas no Garimpo',async()=>{
+   if(videos.disabled)return;videos.disabled=true;
+   const {section,status}=createStatus('Vídeos das lutas');output.append(section);
+   try{await onVideos();if(active())status.textContent='Busca adicionada à fila do Garimpo.';}
+   catch(e){if(active())status.textContent=e.message;}
+   finally{videos.disabled=false;}
+  });
+  actions.append(videos);
+ }
+ if(initialMatches?.length){fill(initialMatches,initialSource);if(initialSource?.startsWith('https://en.wikipedia.org/wiki/'))wiki.value=initialSource;}
+ let contextLoaded=false;
+ async function loadContext(){
+  if(contextLoaded||!active())return;contextLoaded=true;
+  try{await ensureReady();if(!active())return;const d=await R.jojoAccount('community_rc5_card_context',{id:event.id});if(!active())return;
+   if(!wiki.value&&d.source?.startsWith('https://en.wikipedia.org/wiki/'))wiki.value=d.source;
+   if(!reference.value&&d.reference)reference.value=d.reference;
+   if(d.rows?.length&&d.status==='review')previous.replaceChildren(el('p',d.rows.length+' lutas candidatas já encontradas pela Administração.'),button('Rever candidato encontrado',()=>fill(d.rows,d.source)));
+  }catch(e){contextLoaded=false;if(active())previous.textContent='Não foi possível recuperar a referência existente: '+e.message;}
+ }
+ panel.addEventListener('toggle',()=>{if(panel.open)loadContext();});
+ if(panel.open)loadContext();
+ if(initial==='card')card();
+ return panel;
+}
+

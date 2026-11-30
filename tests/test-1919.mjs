@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {detailKey,detailSignature,detailMarked,detailRecord,detailCsv} from '../assets/push2fast/completeness.js';
+import {create_catalogue} from '../assets/push2fast/catalogue.js';
+const seed=JSON.parse(fs.readFileSync('config/stardom_confirmed.json')).events[0];
+const r={...seed,type:'event',hasVideo:false,candidates:[],issues:[]};
+const marks={[detailKey(r)]:{signature:detailSignature(r)}};
+assert(detailMarked(r,marks));assert(!detailMarked({...r,hasVideo:true},marks));assert(!detailMarked({...r,issues:['new']},marks));assert(!detailMarked({...r,candidates:[{url:'https://example.com/video'}]},marks));
+assert(!detailMarked({...r,type:'ref'},marks));
+const rec=detailRecord(r,marks);assert.equal(rec.ajeitado_local,true);assert.equal(rec.com_fonte,false);assert.equal(rec.referencia,seed.official_url);
+assert(detailCsv([rec]).includes('ALL STAR GRAND QUEENDOM 2026'));assert(detailCsv([{titulo:'=1+2'}]).includes("'=1+2"));assert(detailCsv([{titulo:'A, "B"'}]).includes('A, ""B""'));
+const schedule={events:[],suppressedForecasts:[]};const R={jojoScheduleFix:schedule,state:{updates:[],approvedSources:{},eventEdits:{}},clean:s=>String(s||'').toLowerCase()};const c=create_catalogue(R);R.jojoScheduleSuppressed=c.jojoScheduleSuppressed;R.isPpv=c.isPpv;R.weeklyBucket=c.weeklyBucket;
+globalThis.fetch=async p=>({ok:true,json:async()=>p.includes('stardom_confirmed')?{events:[seed]}:{events:[],suppressedForecasts:[]}});
+await c.jojoFetchSchedule();await c.jojoFetchSchedule();assert.equal(R.jojoScheduleFix.events.length,1);R.state.updates=c.jojoReconcileSchedule([]);const rows=c.mergeUpdates('stardom',[]);assert.equal(rows.length,1);assert.equal(rows[0].date,'2026-04-26');assert.equal(rows[0].sources.length,0);
+const existing={...seed,id:'existing',title:'Mizkan Fruitis presents ALL STAR GRAND QUEENDOM 2026',sources:[{type:'mp4',url:'https://example.com/authorized.mp4'}]};const merged=c.mergeUpdates('stardom',[existing]);assert.equal(merged.length,1);assert.equal(merged[0].sources.length,1);assert.equal(merged[0].id,'existing');
+console.log('PASS: marcação, reabertura por alterações, separação de fonte, CSV, seed, deduplicação e preservação de fonte');

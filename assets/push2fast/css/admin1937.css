@@ -1,0 +1,10 @@
+#stAdminPage[data-v1937] .ja37-legacy{display:none!important}
+#stAdminPage[data-v1937] .ja37-section[hidden]{display:none!important}
+#stAdminPage[data-v1937] .ja37-section{min-width:0;display:grid;gap:12px;align-content:start}
+#stAdminPage[data-v1937] .ja37-section h2{margin:0;font-size:1.35rem}
+#stAdminPage[data-v1937] .ja37-nav{display:grid;gap:6px}
+#stAdminPage[data-v1937] .ja37-nav button{text-align:left;width:100%;padding:11px 14px}
+#stAdminPage[data-v1937] .ja37-nav button[aria-pressed=true]{border-color:#a078ff;background:#372749;color:#eee5ff}
+.ja37-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ja37-box{background:#211e26;border:1px solid #494454;border-radius:10px;padding:14px;min-width:0}.ja37-box h3,.ja37-box h4{margin:0 0 8px}.ja37-box p{margin:8px 0}.ja37-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-top:12px}.ja37-line{padding:8px 0;border-bottom:1px solid #494454;overflow-wrap:anywhere}
+#reviewPanel[open]{width:min(1440px,96vw);max-width:96vw;max-height:94vh}
+@media(max-width:700px){#stAdminPage[data-v1937] .ja37-nav{display:flex;overflow-x:auto}#stAdminPage[data-v1937] .ja37-nav button{width:auto;white-space:nowrap}.ja37-actions button{flex:1 1 auto}#reviewPanel[open]{width:98vw;max-width:98vw}}
