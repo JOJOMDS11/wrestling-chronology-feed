@@ -1,6 +1,6 @@
-import {multipartLabel} from './multipart1943.js?v=20111';
-import {displayEventTitle,stage,eventName} from './identity1940.js?v=20111';
-import {partialInfo,hasContent,partialText,contentFits,loadPartialIndex,enrichPreview} from './partial-index.js?v=20111';
+import {multipartLabel} from './multipart1943.js?v=20112';
+import {displayEventTitle,stage,eventName} from './identity1940.js?v=20112';
+import {partialInfo,hasContent,partialText,contentFits,loadPartialIndex,enrichPreview} from './partial-index.js?v=20112';
 // JOJO PUSH 2 FAST — home
 // Shared state is passed explicitly through the runtime; no globals or eval.
 export function create_home(__jojoRuntime){

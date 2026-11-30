@@ -1,5 +1,5 @@
-import {dailymotionSpec} from './dailymotion.js?v=20111';
-import {mountDmTools,previewDmCandidate} from './partial-matches.js?v=20111';
+import {dailymotionSpec} from './dailymotion.js?v=20112';
+import {mountDmTools,previewDmCandidate} from './partial-matches.js?v=20112';
 // JOJO PUSH 2 FAST — editor-audit
 // Shared state is passed explicitly through the runtime; no globals or eval.
 export function create_editor_audit(__jojoRuntime){

@@ -1,4 +1,4 @@
-import {applyRatingAccount} from './ratings-preference-rc9.js?v=20111';
+import {applyRatingAccount} from './ratings-preference-rc9.js?v=20112';
 // JOJO PUSH 2 FAST — account
 // Shared state is passed explicitly through the runtime; no globals or eval.
 export function create_account(__jojoRuntime){

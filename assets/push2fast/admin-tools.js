@@ -1,6 +1,6 @@
 // JOJO 1.9.8 — ferramentas administrativas; carregado com AutoMatch.
 // Apenas formatos oficiais de incorporação. Não extrai URLs de mídia.
-import {dmShared,dmSaveShared} from './dailymotion.js?v=20111';
+import {dmShared,dmSaveShared} from './dailymotion.js?v=20112';
 export function dmToolParse(raw, player='') {
   const text=String(raw||'').trim();
   const valid=v=>/^[A-Za-z0-9]{1,40}$/.test(v);

@@ -1,5 +1,5 @@
-import {createLiveAdmin1941} from './live-admin1941.js?v=20111';
-import {configureCardButton} from './card-button.js?v=20111';
+import {createLiveAdmin1941} from './live-admin1941.js?v=20112';
+import {configureCardButton} from './card-button.js?v=20112';
 // JOJO PUSH 2 FAST — live
 // Shared state is passed explicitly through the runtime; no globals or eval.
 export function create_live(__jojoRuntime){
