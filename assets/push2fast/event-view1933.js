@@ -1,5 +1,5 @@
-import {ratingButton} from './ratings-preference-rc9.js?v=20112';
-import {matchIdentity} from './legend-sync.js?v=20112';
+import {ratingButton} from './ratings-preference-rc9.js?v=20113';
+import {matchIdentity} from './legend-sync.js?v=20113';
 // Render only approved catalogue data. No demo scores, results or portraits.
 export function renderEventRegistry(R,root,r,available,ratings,full,onPlay,onSearch,valid){
  const E=(tag,c='',t='')=>{let n=document.createElement(tag);n.className=c;n.textContent=t;return n},B=(t,fn,c='act')=>{let b=E('button',c,t);b.type='button';b.onclick=fn;return b};

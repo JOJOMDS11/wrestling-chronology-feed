@@ -1,11 +1,11 @@
-import {syncEventNotes,syncEventText} from './cards-admin-rc7.js?v=20112';
-import {cageReference} from './cage2001.js?v=20112';
-import {numericDates,eventName,stage,suggestEventKind,eventCompanies} from './identity1940.js?v=20112';
-import {requestCage,cageJobText,watchCageJob} from './cage2001.js?v=20112';
-import {renderEventRegistry} from './event-view1933.js?v=20112';
-import {refreshAfterPartial} from './partial-index.js?v=20112';
-import {ratingsFor,matchLabel,matchIdentity,openSync,suggestMatchRatings,rememberManualEvent} from './legend-sync.js?v=20112';
-import {dmPlayback,dmShared,dmSaveShared,dailymotionSpec} from './dailymotion.js?v=20112';
+import {syncEventNotes,syncEventText} from './cards-admin-rc7.js?v=20113';
+import {cageReference} from './cage2001.js?v=20113';
+import {numericDates,eventName,stage,suggestEventKind,eventCompanies} from './identity1940.js?v=20113';
+import {requestCage,cageJobText,watchCageJob} from './cage2001.js?v=20113';
+import {renderEventRegistry} from './event-view1933.js?v=20113';
+import {refreshAfterPartial} from './partial-index.js?v=20113';
+import {ratingsFor,matchLabel,matchIdentity,openSync,suggestMatchRatings,rememberManualEvent} from './legend-sync.js?v=20113';
+import {dmPlayback,dmShared,dmSaveShared,dailymotionSpec} from './dailymotion.js?v=20113';
 const PREFIX='community_critic_partial_';
 const el=(tag,text='',cls='')=>{let x=document.createElement(tag);if(text)x.textContent=text;if(cls)x.className=cls;return x};
 const button=(text,fn,cls='act secondary')=>{let b=el('button',text,cls);b.type='button';b.onclick=fn;return b};
@@ -47,7 +47,7 @@ export async function partialSpec(R,raw){
 export function partialWatchRecord(R,m,r){return {...m,id:m.critic?m.id:'p'+m.id,company:r._company||r.company,date:r.date,title:r.title,event_id:R.watchId(r),video_scope:'match',video_url:publicVideo(m.url),catalogue_partial:!m.critic,from_event:true};}
 export async function play(R,m,r){
  const url=publicVideo(m.url),token=R.jojoMemberSession?.token;if(!url||!token||R.state.current!==r)return;
- const spec=await partialSpec(R,url),mod=await import('./watch-room.js?v=20112');if(R.state.current!==r||token!==R.jojoMemberSession?.token)return;
+ const spec=await partialSpec(R,url),mod=await import('./watch-room.js?v=20113');if(R.state.current!==r||token!==R.jojoMemberSession?.token)return;
  const match=partialWatchRecord(R,m,r);R.close();mod.openWatch(R,match,spec,async()=>r);
 }
 export async function openPartialEditor(R,c={},event=null,after=()=>{}){
@@ -134,7 +134,7 @@ export async function openPartialEditor(R,c={},event=null,after=()=>{}){
    if(web.state==='found'&&web.snippet){webInfo.title=web.snippet;webLinks.append(el('small','Evidência indexada pelo Google; confira a página original antes de salvar.'));}
    for(const u of web.choices||[])if(safePhoto(u))webLinks.append(link('Conferir candidato ↗',u));
    webLinks.append(link('Ver pesquisa no Google ↗','https://www.google.com/search?q='+encodeURIComponent(result.query||[p.label,p.title,p.date,'WON rating'].join(' '))));
-   webInfo.textContent=(notes.length?'Preenchido: '+notes.join(' · ')+'. ':'')+(web.state==='found'?'Resultado indexado: confira evento e fontes.':web.message||({ambiguous:'Resultados ambíguos; nenhuma nota nova da Web aplicada.',not_found:'Nenhuma nota inequívoca no índice; dados locais preservados.',unavailable:'Pesquisa indisponível.'}[web.state]||'Sem resultado.'));
+   webInfo.textContent=(notes.length?'Preenchido: '+notes.join(' · ')+'. ':'')+(web.state==='found'?'Resultado indexado: confira evento e fontes.':web.message||({ambiguous:'Resultados ambíguos; nenhuma nota nova da Web aplicada.',not_found:'Nenhuma nota inequívoca no índice; dados locais preservados.',unavailable:'Pesquisa indisponível.'}[web.state]||'Sem resultado.'))+(web.cageSearchMessage?' CAGEMATCH: '+web.cageSearchMessage:'');
   }catch(e){if(still())webInfo.textContent=e.message;}
   finally{if(version===webVersion)searchWeb.disabled=false;}
  });

@@ -1,9 +1,9 @@
-import {queueWatchSample} from './watch-samples.js?v=20112';
-import {dmEmbedConfig,startDmPoint} from './dm-sync-point.js?v=20112';
-import {partNumber,partTotal,coverage,choosePart,initialSource,sourceIdentity} from './multipart1943.js?v=20112';
-import {renderPartial} from './partial-matches.js?v=20112';
-import {configureCardButton} from './card-button.js?v=20112';
-import {dailymotionSpec,dmPlayback} from './dailymotion.js?v=20112';
+import {queueWatchSample} from './watch-samples.js?v=20113';
+import {dmEmbedConfig,startDmPoint} from './dm-sync-point.js?v=20113';
+import {partNumber,partTotal,coverage,choosePart,initialSource,sourceIdentity} from './multipart1943.js?v=20113';
+import {renderPartial} from './partial-matches.js?v=20113';
+import {configureCardButton} from './card-button.js?v=20113';
+import {dailymotionSpec,dmPlayback} from './dailymotion.js?v=20113';
 // JOJO PUSH 2 FAST — player
 // Shared state is passed explicitly through the runtime; no globals or eval.
 export function create_player(__jojoRuntime){
@@ -96,7 +96,7 @@ function connectExternal(source,embed,href,generation){
  let disposed=false,close=()=>{};
  stopExternal=()=>{disposed=true;close()};
  if(source.type==='youtube'){
-  import('./watch-room.js?v=20112').then(mod=>mod.youtubeAPI()).then(YT=>{
+  import('./watch-room.js?v=20113').then(mod=>mod.youtubeAPI()).then(YT=>{
    if(disposed||!valid())return;
     const instance=new YT.Player(embed,{events:{onReady:()=>{
     if(!valid())return;

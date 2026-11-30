@@ -18,7 +18,7 @@ export function openWebNotes(R,event,match,{watchId,matchId,onSaved=()=>{}}={}){
   if(Number.isFinite(v.stars)&&v.source){stars.value=v.stars;source.value=v.source;link('Fonte WON ↗',v.source);}
   if(Number.isFinite(v.cage)&&v.cageSource){cage.value=v.cage;cageSource.value=v.cageSource;link('Fonte CAGEMATCH ↗',v.cageSource);}
   for(const u of w.choices||[])link('Conferir candidato ↗',u);
-  status.textContent=w.state==='found'?'Campos preenchidos com as notas encontradas. Confira e salve.':w.message||'Nenhuma nota inequívoca encontrada. Confira data, fontes ou preencha manualmente.';
+  status.textContent=(w.state==='found'?'Preenchido: '+[Number.isFinite(v.stars)?'WON '+v.stars+'★':'',Number.isFinite(v.cage)?'CAGEMATCH '+v.cage+'/10':''].filter(Boolean).join(' · ')+'. Confira e salve.':w.message||'Nenhuma nota inequívoca encontrada. Confira data, fontes ou preencha manualmente.')+(w.cageSearchMessage?' CAGEMATCH: '+w.cageSearchMessage:'');
   if(w.snippet)status.title=w.snippet;
  }catch(e){if(valid())status.textContent=e.message;}finally{if(valid()){google();search.disabled=false;}}});
  const save=button('Confirmar e salvar notas',async()=>{if(!valid()||save.disabled)return;if(!confirm('Confirma as notas, a data e as referências desta luta?'))return;save.disabled=true;try{const v={...p,verified:true,stars:stars.value===''?null:Number(stars.value),source:source.value,cage:cage.value===''?null:Number(cage.value),cageSource:cageSource.value};const res=await R.jojoAccount('community_rc5_web_notes_save',v);if(!valid())return;if(!res.saved)throw Error('Salvamento não confirmado.');d.close();await onSaved(res.rating);}catch(e){if(valid())status.textContent=e.message;}finally{save.disabled=false;}});
