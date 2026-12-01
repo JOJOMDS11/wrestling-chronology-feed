@@ -1,8 +1,8 @@
-import {linkGroup,searchOptions} from './free-search.js?v=20261201notes14garimpo';
-import {bindShowSearch} from './web-notes-rc112.js?v=20261201notes14garimpo';
-import {metadataApi} from './cards-admin-rc7.js?v=20261201notes14garimpo';
+import {linkGroup,searchOptions} from './free-search.js?v=20261201notes15priority';
+import {bindShowSearch} from './web-notes-rc112.js?v=20261201notes15priority';
+import {metadataApi} from './cards-admin-rc7.js?v=20261201notes15priority';
 import {ratingReveal} from './ratings-preference-rc9.js?v=20116';
-import {exactEvent,openSync} from './legend-sync.js?v=20261201notes14garimpo';
+import {exactEvent,openSync} from './legend-sync.js?v=20261201notes15priority';
 const E=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;return n;};
 const B=(label,fn)=>{const b=E('button',label,'act secondary');b.type='button';b.onclick=fn;return b;};
 export function mergeHistoricalRatings(base,extra){

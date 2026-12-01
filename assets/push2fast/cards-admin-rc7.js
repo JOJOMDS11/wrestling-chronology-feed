@@ -1,6 +1,6 @@
-import {searchCardNotes} from './web-notes-rc112.js?v=20261201notes14garimpo';
-import {requestCage,cageJobText,watchCageJob} from './cage2001.js?v=20261201notes14garimpo';
-import {mountCardAdmin} from './card-admin-rc5.js?v=20261201notes14garimpo';
+import {searchCardNotes} from './web-notes-rc112.js?v=20261201notes15priority';
+import {requestCage,cageJobText,watchCageJob} from './cage2001.js?v=20261201notes15priority';
+import {mountCardAdmin} from './card-admin-rc5.js?v=20261201notes15priority';
 const E=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;return n;};
 const B=(text,fn)=>{const n=E('button',text,'act secondary');n.type='button';n.onclick=fn;return n;};
 export const metadataApi=(R,a,p={})=>R.jojoAccount('community_notes1929_rc7_'+a,p);

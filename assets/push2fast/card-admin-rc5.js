@@ -1,6 +1,6 @@
-import {linkGroup,searchOptions} from './free-search.js?v=20261201notes14garimpo';
-import {searchCardNotes,bindShowSearch} from './web-notes-rc112.js?v=20261201notes14garimpo';
-import {requestCage,cageJobText,watchCageJob} from './cage2001.js?v=20261201notes14garimpo';
+import {linkGroup,searchOptions} from './free-search.js?v=20261201notes15priority';
+import {searchCardNotes,bindShowSearch} from './web-notes-rc112.js?v=20261201notes15priority';
+import {requestCage,cageJobText,watchCageJob} from './cage2001.js?v=20261201notes15priority';
 
 const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n;};
 const button=(label,click)=>{const b=el('button',label,'act secondary');b.type='button';b.onclick=click;return b;};
@@ -133,7 +133,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
  }
  const general=async()=>{sections.get('web-show')?.remove();const box=el('section','','rc5-stage');sections.set('web-show',box);output.append(box);box.append(el('strong','Nota geral do show · CAGEMATCH'));const score=field(box,'Nota geral (0–10)');score.type='number';score.min=0;score.max=10;score.step='.01';const ref=field(box,'Referência exata do show');ref.type='url';ref.value=reference.value;const msg=el('p','','jc-note');const search=bindShowSearch(R,event,score,ref,msg);box.append(search,button('Salvar nota geral verificada',async()=>{if(!active()||score.value===''||!confirm('Confirma a nota geral e referência?'))return;try{await R.jojoAccount('community_sync1928_event_cage_set',{id:event.id,score:Number(score.value),reference:ref.value,verified:true});msg.textContent='Nota geral salva.';R.jcRefreshSummaries?.(true);await onSaved();}catch(e){msg.textContent=e.message;}}),msg);};
  const card=async()=>{if(!/^https:\/\/en\.wikipedia\.org\/wiki\//.test(wiki.value.trim())){output.append(el('p','Informe o artigo exato da Wikipedia ou use Operação Cards no Admin.','jc-note'));output.append(linkGroup(event,'','card'));return;}await stage('card','Metadados do card');if(!syncing&&active()&&sections.get('card|')?.textContent.includes('Card completo salvo e vinculado'))await onSaved();};
- const matchNotes=async()=>{if(jobs.has('web-card'))return jobs.get('web-card');sections.get('web-card')?.remove();const box=el('section','','rc5-stage');output.append(box);sections.set('web-card',box);const promise=(async()=>{await ensureReady();if(active())await searchCardNotes(R,event.id,box,()=>active()&&box.isConnected,onSaved);})().catch(e=>{if(active())box.textContent=e.message;}).finally(()=>jobs.delete('web-card'));jobs.set('web-card',promise);return promise;};
+ const matchNotes=async()=>{if(jobs.has('web-card'))return jobs.get('web-card');sections.get('web-card')?.remove();const box=el('section','','rc5-stage');output.append(box);sections.set('web-card',box);const promise=(async()=>{await ensureReady();if(active())await searchCardNotes(R,event.id,box,()=>active()&&box.isConnected,onSaved,reference.value.trim());})().catch(e=>{if(active())box.textContent=e.message;}).finally(()=>jobs.delete('web-card'));jobs.set('web-card',promise);return promise;};
  let syncing=false;
  actions.append(button('Buscar notas das lutas (WON + CAGEMATCH)',matchNotes),button('Buscar card',card),button('Buscar nota do show (CAGEMATCH)',general),button('Consultar card e notas locais',async()=>{
    if(syncing)return;syncing=true;
