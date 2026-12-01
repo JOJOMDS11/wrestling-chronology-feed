@@ -1,7 +1,7 @@
 import {queueWatchSample} from './watch-samples.js?v=20116';
 import {dmEmbedConfig,startDmPoint} from './dm-sync-point.js?v=20116';
 import {partNumber,partTotal,coverage,choosePart,initialSource,sourceIdentity} from './multipart1943.js?v=20116';
-import {renderPartial} from './partial-matches.js?v=20261201hotfix16';
+import {renderPartial} from './partial-matches.js?v=20261201auth17';
 import {configureCardButton} from './card-button.js?v=20116';
 import {dailymotionSpec,dmPlayback} from './dailymotion.js?v=20116';
 // JOJO PUSH 2 FAST — player
@@ -96,7 +96,7 @@ function connectExternal(source,embed,href,generation){
  let disposed=false,close=()=>{};
  stopExternal=()=>{disposed=true;close()};
  if(source.type==='youtube'){
-  import('./watch-room.js?v=20261201hotfix16').then(mod=>mod.youtubeAPI()).then(YT=>{
+  import('./watch-room.js?v=20261201auth17').then(mod=>mod.youtubeAPI()).then(YT=>{
    if(disposed||!valid())return;
     const instance=new YT.Player(embed,{events:{onReady:()=>{
     if(!valid())return;

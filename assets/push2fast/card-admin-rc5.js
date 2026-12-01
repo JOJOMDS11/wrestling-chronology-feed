@@ -1,6 +1,6 @@
-import {linkGroup,searchOptions} from './free-search.js?v=20261201hotfix16';
-import {searchCardNotes,bindShowSearch} from './web-notes-rc112.js?v=20261201hotfix16';
-import {requestCage,cageJobText,watchCageJob} from './cage2001.js?v=20261201hotfix16';
+import {linkGroup,searchOptions} from './free-search.js?v=20261201auth17';
+import {searchCardNotes,bindShowSearch} from './web-notes-rc112.js?v=20261201auth17';
+import {requestCage,cageJobText,watchCageJob} from './cage2001.js?v=20261201auth17';
 
 const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n;};
 const button=(label,click)=>{const b=el('button',label,'act secondary');b.type='button';b.onclick=click;return b;};

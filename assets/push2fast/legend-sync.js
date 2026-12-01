@@ -1,5 +1,5 @@
-import {mountCardAdmin} from './card-admin-rc5.js?v=20261201hotfix16';
-import {lookupEvent,cageJobText,watchCageJob,cageReference,watchCardJob,cardJobText} from './cage2001.js?v=20261201hotfix16';
+import {mountCardAdmin} from './card-admin-rc5.js?v=20261201auth17';
+import {lookupEvent,cageJobText,watchCageJob,cageReference,watchCardJob,cardJobText} from './cage2001.js?v=20261201auth17';
 import {suggestEventKind} from './identity1940.js?v=20116';
 import {mergeRatings} from './legend-ratings.js?v=20116';
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();

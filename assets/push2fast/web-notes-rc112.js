@@ -1,5 +1,5 @@
-import {matchIdentity} from './legend-sync.js?v=20261201hotfix16';
-import {linkGroup,searchOptions} from './free-search.js?v=20261201hotfix16';
+import {matchIdentity} from './legend-sync.js?v=20261201auth17';
+import {linkGroup,searchOptions} from './free-search.js?v=20261201auth17';
 // This is a dedicated immediate admin job, not the background notes queue.
 const refreshLocal=async(R,id,reference='',notify=()=>{})=>{
  let data=await R.jojoAccount('community_rc5_mass_cards_detail',{id,priority_notes:true,reference});
@@ -61,7 +61,7 @@ export async function searchCardNotes(R,id,host,valid,onSaved,reference=''){
    all.onclick=()=>selected.forEach(x=>x.c.checked=true);
    const auth=E('label','','jc-field'),check=E('input');check.type='checkbox';auth.append(check,document.createTextNode(' Conferi o evento, os valores selecionados e a permissão para reutilizar as fontes.'));batch.append(auth);
    const save=E('button','Confirmar e salvar todas as selecionadas','act primary');save.type='button';batch.append(save);
-   save.onclick=async()=>{if(!valid()||save.disabled)return;const chosen=selected.filter(x=>x.c.checked).map(x=>({match_id:x.row.match_id,type:x.row.type}));if(!check.checked||!chosen.length){status.textContent='Selecione as notas e confirme as fontes.';return;}save.disabled=true;try{const result=await R.jojoAccount('community_rc5_mass_cards_batch_approve',{id,token:preview.token,selected:chosen,verified:true,authorized:true});if(!valid())return;status.textContent=`Salvas: ${result.won||0} WON e ${result.cage||0} CAGEMATCH (snapshots confirmados).`;R.jcRefreshSummaries?.(true);await onSaved();}catch(e){if(valid())status.textContent=e.message;}finally{save.disabled=false;}};
+   save.onclick=async()=>{if(!valid()||save.disabled)return;const chosen=selected.filter(x=>x.c.checked).map(x=>({match_id:x.row.match_id,type:x.row.type}));if(!preview.preview_token){status.textContent='Atualização da Oracle pendente. Atualize o site após instalar o Hotfix 1.7.';return;}if(!check.checked||!chosen.length){status.textContent='Selecione as notas e confirme as fontes.';return;}save.disabled=true;try{const result=await R.jojoAccount('community_rc5_mass_cards_batch_approve',{id,preview_token:preview.preview_token,selected:chosen,verified:true,authorized:true});if(!valid())return;status.textContent=`Salvas: ${result.won||0} WON e ${result.cage||0} CAGEMATCH (snapshots confirmados).`;R.jcRefreshSummaries?.(true);await onSaved();}catch(e){if(valid())status.textContent=e.message;}finally{save.disabled=false;}};
   }
  }catch(e){if(valid())batch.append(E('p',e.message,'jc-note'));}
  host.append(list,manualLinks(event,'','notes'));
