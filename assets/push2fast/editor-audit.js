@@ -1,6 +1,6 @@
-import {linkGroup,searchOptions} from './free-search.js?v=20261201mass11ppv';
+import {linkGroup,searchOptions} from './free-search.js?v=20261201mass12fair';
 import {dailymotionSpec} from './dailymotion.js?v=20116';
-import {mountDmTools,previewDmCandidate} from './partial-matches.js?v=20261201mass11ppv';
+import {mountDmTools,previewDmCandidate} from './partial-matches.js?v=20261201mass12fair';
 // JOJO PUSH 2 FAST — editor-audit
 // Shared state is passed explicitly through the runtime; no globals or eval.
 export function create_editor_audit(__jojoRuntime){

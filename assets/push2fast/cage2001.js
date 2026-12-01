@@ -1,4 +1,4 @@
-import {linkGroup,searchOptions} from './free-search.js?v=20261201mass11ppv';
+import {linkGroup,searchOptions} from './free-search.js?v=20261201mass12fair';
 export async function requestCage(R,p){
  const uiStarted=Date.now();
  const job=await R.jojoAccount('community_rc5_lookup',p);

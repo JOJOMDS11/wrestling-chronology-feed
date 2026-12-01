@@ -1,5 +1,5 @@
-import {matchIdentity} from './legend-sync.js?v=20261201mass11ppv';
-import {linkGroup,searchOptions} from './free-search.js?v=20261201mass11ppv';
+import {matchIdentity} from './legend-sync.js?v=20261201mass12fair';
+import {linkGroup,searchOptions} from './free-search.js?v=20261201mass12fair';
 // Existing registered fights only. Search and confirmation do not create a card or a video link.
 export function openWebNotes(R,event,match,{watchId,matchId,onSaved=()=>{}}={}){
  if(!R.jojoIsAdmin())return;
