@@ -1,10 +1,11 @@
-import {syncEventNotes,syncEventText} from './cards-admin-rc7.js?v=20261201mass10';
-import {cageReference} from './cage2001.js?v=20116';
+import {linkGroup,searchOptions} from './free-search.js?v=20261201free11';
+import {syncEventNotes,syncEventText} from './cards-admin-rc7.js?v=20261201free11';
+import {cageReference} from './cage2001.js?v=20261201free11';
 import {numericDates,eventName,stage,suggestEventKind,eventCompanies} from './identity1940.js?v=20116';
-import {requestCage,cageJobText,watchCageJob} from './cage2001.js?v=20116';
-import {renderEventRegistry} from './event-view1933.js?v=20116';
+import {requestCage,cageJobText,watchCageJob} from './cage2001.js?v=20261201free11';
+import {renderEventRegistry} from './event-view1933.js?v=20261201free11';
 import {refreshAfterPartial} from './partial-index.js?v=20116';
-import {ratingsFor,matchLabel,matchIdentity,openSync,suggestMatchRatings,rememberManualEvent} from './legend-sync.js?v=20116';
+import {ratingsFor,matchLabel,matchIdentity,openSync,suggestMatchRatings,rememberManualEvent} from './legend-sync.js?v=20261201free11';
 import {dmPlayback,dmShared,dmSaveShared,dailymotionSpec} from './dailymotion.js?v=20116';
 const PREFIX='community_critic_partial_';
 const el=(tag,text='',cls='')=>{let x=document.createElement(tag);if(text)x.textContent=text;if(cls)x.className=cls;return x};
@@ -47,7 +48,7 @@ export async function partialSpec(R,raw){
 export function partialWatchRecord(R,m,r){return {...m,id:m.critic?m.id:'p'+m.id,company:r._company||r.company,date:r.date,title:r.title,event_id:R.watchId(r),video_scope:'match',video_url:publicVideo(m.url),catalogue_partial:!m.critic,from_event:true};}
 export async function play(R,m,r){
  const url=publicVideo(m.url),token=R.jojoMemberSession?.token;if(!url||!token||R.state.current!==r)return;
- const spec=await partialSpec(R,url),mod=await import('./watch-room.js?v=20261201mass10');if(R.state.current!==r||token!==R.jojoMemberSession?.token)return;
+ const spec=await partialSpec(R,url),mod=await import('./watch-room.js?v=20261201free11');if(R.state.current!==r||token!==R.jojoMemberSession?.token)return;
  const match=partialWatchRecord(R,m,r);R.close();mod.openWatch(R,match,spec,async()=>r);
 }
 export async function openPartialEditor(R,c={},event=null,after=()=>{}){
@@ -62,42 +63,7 @@ export async function openPartialEditor(R,c={},event=null,after=()=>{}){
  const wonStatus=el('p','','jc-note'),cageStatus=el('p','','jc-note');
  wonStatus.setAttribute('role','status');cageStatus.setAttribute('role','status');
  const choices=el('div','','jl32-actions');
- const find=provider=>async()=>{
-  const status=provider==='won'?wonStatus:cageStatus, btn=provider==='won'?findWon:findCage;
-  const r=rows.find(z=>R.watchId(z)===choice.value)||pendingEvent();
-  if(!r||!label.value.trim()){status.textContent='Informe empresa, evento, data e participantes.';return;}
-  btn.disabled=true;status.textContent='Buscando…';choices.replaceChildren();
-  const state=[company.value,date.value,label.value,choice.value,eventTitle.value].join('|');
-  const still=()=>valid()&&ratingInfo.isConnected&&state===[company.value,date.value,label.value,choice.value,eventTitle.value].join('|');
-  const render=(job)=>{
-   if(!still())return;
-   const data=job.result||{};
-   if(provider==='won'&&Number.isFinite(data.stars)&&safePhoto(data.source)){
-    officialWON={label:data.label||label.value,stars:data.stars,source:data.source};manualStars.value=data.stars;manualSource.value=data.source;manualConfirm.checked=false;if(data.stars>=4.5){historic.checked=true;if(!ref.value)ref.value=data.source;}
-    status.textContent='Encontrada · WON '+data.stars+'★';
-   }else if(provider==='cage'&&Number.isFinite(data.cage)&&/https:\/\/(?:www\.)?cagematch\.net\/\?id=111&nr=\d+/.test(data.cageSource||'')){
-    if(!cage.value){cage.value=data.cage;cageRef.value=data.cageSource;}if(data.cage>=8){historic.checked=true;if(!ref.value)ref.value=data.cageSource;}
-    status.textContent='Encontrada · CAGEMATCH '+data.cage+'/10';
-   }else if(job.status==='done'){
-    status.textContent=data[provider+'State']==='ambiguous'?'Ambígua · confira as referências':'Sem nota verificada';
-   }else status.textContent=cageJobText(job);
-   if(data.choices?.length){
-    choices.replaceChildren();
-    for(const u of data.choices){if(!/^https:\/\/www\.cagematch\.net\/\?id=(?:1|111)&nr=\d+$/.test(u))continue;
-     choices.append(link('Conferir referência ↗',u),button('Usar esta referência',()=>{draftReference.value=u;btn.click();}));
-    }
-   }
-  };
-  try{
-   const p={kind:'match',company:r._company||r.company||company.value,date:r.date,title:r.title,label:label.value.trim(),provider,
-    reference:draftReference.value.trim()||cageRef.value.trim()||cageReference(r)||(/cagematch\.net/.test(eventRef.value)?eventRef.value:'')};
-   const selected=rows.find(z=>R.watchId(z)===choice.value);if(selected){await R.jcCall('sync',{events:[R.jcMeta(selected)]});if(!still())return;p.event_id=R.watchId(selected);}const job=await requestCage(R,p);
-   if(!still())return;
-   render(job);
-   if(['queued','working'].includes(job.status)){polls.push(watchCageJob(R,job,still,render,()=>{btn.disabled=false;}));return;}
-  }catch(e){if(still())status.textContent=e.message;}
-  finally{if(!still()||!['Buscando…'].includes(status.textContent))btn.disabled=false;}
- };
+ const find=provider=>async()=>{const r=rows.find(z=>R.watchId(z)===choice.value)||pendingEvent();const status=provider==='won'?wonStatus:cageStatus;if(!r||!label.value.trim()){status.textContent='Informe evento, data e participantes.';return;}choices.replaceChildren(linkGroup(r,label.value,'notes'));status.textContent='Abra a pesquisa desejada, confira a nota e preencha os campos manuais.';manual.open=true;};
  const findWon=button('Buscar nota WON',find('won')),findCage=button('Buscar nota CAGEMATCH',find('cage'));
  const manual=el('details','','jc-panel');manual.append(el('summary','Importação manual de notas'));
  const draftReference=field(manual,'Referência exata da luta ou evento CAGEMATCH',el('input'));draftReference.type='url';
@@ -108,42 +74,13 @@ export async function openPartialEditor(R,c={},event=null,after=()=>{}){
  const communityInfo=el('p','JOJO · clique em Buscar notas para consultar as avaliações da galera.','jc-note');
  const webInfo=el('p','','jc-note'),webLinks=el('div','','jl32-actions');webInfo.setAttribute('role','status');
  let webVersion=0;
- const searchWeb=button('🔎 Buscar notas na Web · WON + CAGEMATCH + JOJO',async()=>{
-  const r=rows.find(z=>R.watchId(z)===choice.value)||pendingEvent();
-  if(!r||!label.value.trim()){webInfo.textContent='Informe empresa, evento, data e participantes.';return;}
-  const version=++webVersion,key=[company.value,date.value,label.value,choice.value,eventTitle.value].join('|');
-  const still=()=>valid()&&version===webVersion&&key===[company.value,date.value,label.value,choice.value,eventTitle.value].join('|');
-  searchWeb.disabled=true;webInfo.textContent='Pesquisando no Google (Serper) e consultando as notas JOJO…';webLinks.replaceChildren();
-  try{
-   const selected=rows.find(z=>R.watchId(z)===choice.value),p={company:r._company||r.company,date:r.date,title:r.title,label:label.value.trim()};
-   if(selected){await R.jcCall('sync',{events:[R.jcMeta(selected)]});if(!still())return;p.event_id=R.watchId(selected);}
-   const result=await R.jojoAccount('community_rc5_web_notes',p);if(!still())return;
-   const j=result.community||{},web=result.web||{},local=result.local||{};
-   communityInfo.textContent=j.state==='available'?(j.count?'⭐ JOJO '+Number(j.average).toLocaleString('pt-BR')+'/10 · '+j.count+' avaliação(ões)':'JOJO · ainda sem avaliações desta luta'):j.state==='ambiguous'?'JOJO · identidade ambígua; avaliações não combinadas.':'JOJO · evento ainda não cadastrado.';
-   const data=web.state==='found'?{...local,...web,source:Number.isFinite(web.stars)?web.source:local.source}:local;
-   const notes=[];
-   if(Number.isFinite(data.stars)&&safePhoto(data.source)){
-    officialWON={label:label.value,stars:data.stars,source:data.source};manualStars.value=data.stars;manualSource.value=data.source;manualConfirm.checked=false;
-    if(data.stars>=4.5){historic.checked=true;if(!ref.value)ref.value=data.source;}
-    notes.push('WON '+data.stars+'★');webLinks.append(link('Fonte WON ↗',data.source));
-   }
-   if(Number.isFinite(data.cage)&&safePhoto(data.cageSource)){
-    cage.value=data.cage;cageRef.value=data.cageSource;if(data.cage>=8){historic.checked=true;if(!ref.value)ref.value=data.cageSource;}
-    notes.push('CAGEMATCH '+data.cage+'/10');webLinks.append(link('Fonte CAGEMATCH ↗',data.cageSource));
-   }
-   if(web.state==='found'&&web.snippet){webInfo.title=web.snippet;webLinks.append(el('small','Evidência indexada pelo Google; confira a página original antes de salvar.'));}
-   for(const u of web.choices||[])if(safePhoto(u))webLinks.append(link('Conferir candidato ↗',u));
-   webLinks.append(link('Ver pesquisa no Google ↗','https://www.google.com/search?q='+encodeURIComponent(result.query||[p.label,p.title,p.date,'WON rating'].join(' '))));
-   webInfo.textContent=(notes.length?'Preenchido: '+notes.join(' · ')+'. ':'')+(web.state==='found'?'Resultado indexado: confira evento e fontes.':web.message||({ambiguous:'Resultados ambíguos; nenhuma nota nova da Web aplicada.',not_found:'Nenhuma nota inequívoca no índice; dados locais preservados.',unavailable:'Pesquisa indisponível.'}[web.state]||'Sem resultado.'))+(web.cageSearchMessage?' CAGEMATCH: '+web.cageSearchMessage:'');
-  }catch(e){if(still())webInfo.textContent=e.message;}
-  finally{if(version===webVersion)searchWeb.disabled=false;}
- });
+ const searchWeb=button('🔎 Consultar base local + pesquisar grátis',async()=>{const r=rows.find(z=>R.watchId(z)===choice.value)||pendingEvent();if(!r||!label.value.trim()){webInfo.textContent='Informe evento, data e participantes.';return;}webLinks.replaceChildren(linkGroup(r,label.value,'notes'));manual.open=true;communityInfo.textContent='JOJO · avaliações preservadas; consulte no card do evento.';webInfo.textContent='Consultando notas já registradas, sem Serper…';await loadRated();if(valid())webInfo.textContent='Base consultada. Para notas ausentes, use os atalhos e confirme as referências manualmente.';});
  const autoWonMatches=()=>officialWON&&manualStars.value!==''&&Number(manualStars.value)===officialWON.stars&&manualSource.value.trim()===officialWON.source;
  ratingInfo.after(manualStars.parentElement,manualSource.parentElement,communityInfo,searchWeb,webInfo,webLinks);
  const external=button('Consultar CAGEMATCH / Matchguide ↗',()=>window.open('https://www.google.com/search?q='+encodeURIComponent('site:cagematch.net '+label.value+' '+date.value+' '+(rows.find(x=>R.watchId(x)===choice.value)?.title||eventTitle.value)),'_blank','noopener,noreferrer'));
  manual.append(external);ratingInfo.after(wonStatus,cageStatus,choices,manual);
  d.onclose=()=>{for(const stop of polls)stop();};
- const searchPhoto=button('🔎 Buscar capa da luta',async()=>{if(!label.value.trim()){msg.textContent='Informe o nome da luta.';return}searchPhoto.disabled=true;previews.replaceChildren();msg.textContent='Buscando imagens…';try{const r=rows.find(x=>R.watchId(x)===choice.value),q=[label.value,r?.title,company.value,date.value].filter(Boolean).join(' ');const cleanLabel=label.value.split(/\s+[-–—]\s+/)[0].split(':')[0].trim();const people=cleanLabel.split(/\s+(?:vs\.?|versus|contra)\s+/i).map(x=>x.trim()).filter(Boolean);const exactQuery=people.map(x=>'\"'+x.replace(/\"/g,'')+'\"').join(' ')+' '+(r?.title||eventTitle.value)+' '+date.value;let images=[],photoErrors=[];for(const query of [exactQuery+' wrestling match photo',cleanLabel+' '+date.value+' wrestling']){try{const data=await R.jojoAccount('cover_search',{query});images.push(...(data.images||[]))}catch(err){photoErrors.push(err.message)}}if(images.length<3&&R.stSearchImages){try{images.push(...await R.stSearchImages({title:q,date:date.value,_company:company.value}))}catch{}}if(!valid())return;const seen=new Set();const photoNorm=x=>String(x||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();const rank=o=>{const title=photoNorm(o.title||o.label);return people.length>=2&&people.every(n=>title.includes(photoNorm(n)))?2:/\bvs\b|\bversus\b/.test(title)?-1:0;};images.sort((a,b)=>rank(b)-rank(a));const exact=el('div','','rc6-photo-exact'),fallback=el('details','','jc-panel');fallback.append(el('summary','Outras imagens do evento · não confirmadas para esta luta'));previews.append(exact,fallback);let verified=0;for(const o of images){if(rank(o)<0)continue;const u=safePhoto(o.url);if(!u||seen.has(u)||/\b(ebay|topps|amazon|theme song|trading card)\b/i.test([o.title,o.label,o.reference].join(' ')))continue;seen.add(u);const img=el('img');img.src=u;img.loading='lazy';img.referrerPolicy='no-referrer';img.style.cssText='max-width:150px;max-height:100px';const card=el('div','','jc-panel');card.append(img,el('small',o.title||o.label||'Imagem para revisão'),button('Usar esta capa',()=>{photo.value=u;photoRights.checked=false;msg.textContent='Confirme a autorização da capa.'}),...(safePhoto(o.reference)?[link('Origem',safePhoto(o.reference))]:[]));if(rank(o)===2){exact.append(card);verified++;}else fallback.append(card);if(seen.size>=6)break}fallback.hidden=fallback.children.length===1;msg.textContent=seen.size?(verified?verified+' imagem(ns) com participantes no título. Confira a origem.':'Somente imagens não confirmadas para esta luta. Confira a seção abaixo.'):(photoErrors.length?'Busca de capas: '+[...new Set(photoErrors)].join(' · '):'Nenhuma capa localizada. Tente Google Imagens ou envie arquivo.')}catch(e){msg.textContent=e.message}finally{searchPhoto.disabled=false}});const google=button('Google Imagens ↗',()=>window.open('https://www.google.com/search?tbm=isch&q='+encodeURIComponent([label.value,rows.find(x=>R.watchId(x)===choice.value)?.title,date.value].filter(Boolean).join(' ')),'_blank','noopener,noreferrer'));photo.parentElement.after(searchPhoto,google,previews);const quick=el('div','','reviewRow');quick.append(button('🔎 Buscar notas na Web',()=>searchWeb.click()),findWon,findCage,button('🖼 Buscar imagem agora',()=>{searchPhoto.click();photo.scrollIntoView({block:'center'})}));body.prepend(quick);
+ const searchPhoto=button('🖼 Mostrar 3 buscas de capa',()=>{const r=rows.find(x=>R.watchId(x)===choice.value)||pendingEvent();if(!r||!label.value.trim()){msg.textContent='Informe evento e participantes.';return;}previews.replaceChildren(linkGroup(r,label.value));msg.textContent='Abra uma pesquisa e cole a URL da imagem autorizada.';});photo.parentElement.after(searchPhoto,previews);const quick=el('div','','reviewRow');quick.append(button('🔎 Notas locais + pesquisas grátis',()=>searchWeb.click()),findWon,findCage,button('🖼 Buscar imagem agora',()=>{searchPhoto.click();photo.scrollIntoView({block:'center'})}));body.prepend(quick);
  body.append(button('Hospedar capa no ImgBB',async()=>{try{const f=file.files[0];if(!photoRights.checked||!f||f.size>2*1024*1024||!['image/jpeg','image/png','image/webp'].includes(f.type))throw Error('Escolha imagem autorizada de até 2 MB.');const key=R.jojoPromptMaster('Master Key para hospedar a imagem');if(!key)return;const image=await new Promise((ok,no)=>{const reader=new FileReader();reader.onload=()=>ok(String(reader.result).split(',')[1]);reader.onerror=no;reader.readAsDataURL(f)});const res=await fetch(R.state.eventEditApi+'/api/jojo-monitor/thumbnails/upload',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key,rightsConfirmed:true,image})});const data=await res.json();if(!res.ok||!safePhoto(data.url))throw Error(data.message||'Upload falhou');if(valid()){photo.value=data.url;msg.textContent='Capa hospedada. Salve a luta.'}}catch(e){msg.textContent=e.message}}));critic.onchange=()=>applyRating(rated.find(x=>x.id===critic.value));const clearAuto=()=>{webVersion++;searchWeb.disabled=false;webInfo.textContent='';webLinks.replaceChildren();communityInfo.textContent='JOJO · identidade alterada; consulte novamente.';for(const stop of polls)stop();polls=[];officialWON=null;manualStars.value='';manualSource.value='';manualConfirm.checked=false;draftReference.value='';wonStatus.textContent='';cageStatus.textContent='';critic.value='';rated=[];cage.value='';cageRef.value='';ref.value='';historic.checked=false;ratingInfo.textContent='Identidade alterada: busque notas novamente.'};label.addEventListener('input',clearAuto);choice.onchange=()=>{for(const control of [kind,eventRef])control.parentElement.hidden=!!choice.value;clearAuto();loadRated()};
  async function load(){
   const n=++generation;rows=[];choice.replaceChildren(new Option('Selecione o evento existente ou preencha um novo',''));
@@ -213,7 +150,7 @@ export async function openPartialEditor(R,c={},event=null,after=()=>{}){
 export async function renderPartial(R,r){let root=R.$('jl1921Partial'),empty=R.$('stPlayerEmpty');if(!root||!empty)return;empty.closest('.screen')?.classList.remove('jl33-has-matches');const title=empty.querySelector('h2'),normal='Este evento ainda não está disponível na biblioteca.';if(title)title.textContent=normal;root.hidden=true;root.replaceChildren();let token=R.jojoMemberSession?.token;if(!token)return;let full=R.jlHasVideo(r);let anchor=R.$('jl35PartialAnchor');if(!anchor){anchor=el('span');anchor.id='jl35PartialAnchor';anchor.hidden=true;root.before(anchor);}anchor.after(root);let valid=()=>R.state.current===r&&token===R.jojoMemberSession?.token;try{const result=await api(R,'list',{event_id:R.watchId(r)});if(!valid())return;let all=result.rows||[],shown=visibleMatches(all,full);if(!full&&shown.length&&title){title.textContent='Show completo indisponível · lutas disponíveis abaixo';empty.closest('.screen')?.classList.add('jl33-has-matches');}const notes=result.ratings||[];for(const m of shown){const hits=notes.filter(n=>matchLabel(m.label,n.label,r));if(hits.length===1)m.label=hits[0].label;}root.hidden=false;if(!full&&shown.length){const meta=R.$('shade')?.querySelector('.st11-meta-actions');if(meta&&!meta.closest('.j20-viewer'))meta.after(root);}
  const grouped=new Map();for(const m of shown){const k=[...grouped.keys()].find(k=>matchLabel(m.label,grouped.get(k).label,r))||matchIdentity(m.label,r)||matchNorm(m.label);if(!grouped.has(k))grouped.set(k,{...m,alternates:[]});else if(grouped.get(k).url!==m.url){const first=grouped.get(k);first.alternates.push(m);if(!first.photo&&m.photo)first.photo=m.photo;if(!Number.isFinite(first.cage)&&Number.isFinite(m.cage)){first.cage=m.cage;first.cageSource=m.cageSource}if(!Number.isFinite(first.stars)&&Number.isFinite(m.stars)){first.stars=m.stars;first.reference=m.reference}}}
  const registry=el('div','','jl33-registry');root.append(registry);renderEventRegistry(R,registry,r,[...grouped.values()],notes,full,(m)=>{if(valid())play(R,m,r).catch(e=>alert(e.message))},()=>{if(valid())openSync(R,r,()=>renderPartial(R,r))},valid);
- if(R.jojoIsAdmin()){const admin=el('div','','jl32-actions jl32-admin');const syncInfo=el('p','','jc-note');const sync=button('🔄 Sincronizar notas WON e CAGEMATCH',async()=>{sync.disabled=true;syncInfo.textContent='Consultando as fontes separadamente…';try{await R.jcCall('sync',{events:[R.jcMeta(r)]});syncInfo.textContent=syncEventText(await syncEventNotes(R,R.watchId(r)));admin.append(button('Atualizar card e notas',()=>renderPartial(R,r)))}catch(e){syncInfo.textContent=e.message}finally{sync.disabled=false}});admin.append(sync,syncInfo,button('Gerenciar card e notas',()=>openSync(R,r,()=>renderPartial(R,r))));admin.append(button('+ Vincular luta individual',()=>openPartialEditor(R,{},r,()=>renderPartial(R,r))));root.append(admin);let managed=el('details','','jc-panel');managed.append(el('summary','Gerenciar lutas vinculadas · '+all.length));for(let m of all.filter(x=>x.editable)){let line=el('div','','reviewRow');line.append(el('span',m.label+(shown.includes(m)?'':' · oculta quando o show completo está disponível')),button('Editar',()=>openPartialEditor(R,m,r,()=>renderPartial(R,r))),button('Remover',async()=>{if(!confirm('Remover este vínculo de luta individual?'))return;try{await api(R,'remove',{event_id:R.watchId(r),id:m.id});renderPartial(R,r);refreshAfterPartial(R,r).catch(console.warn)}catch(e){alert(e.message)}}));managed.append(line)}root.append(managed)}
+ if(R.jojoIsAdmin()){const admin=el('div','','jl32-actions jl32-admin');const syncInfo=el('p','','jc-note');const sync=button('🔎 Notas locais / pesquisas grátis',()=>openSync(R,r,()=>renderPartial(R,r)));admin.append(sync,syncInfo,button('Gerenciar card e notas',()=>openSync(R,r,()=>renderPartial(R,r))));admin.append(button('+ Vincular luta individual',()=>openPartialEditor(R,{},r,()=>renderPartial(R,r))));root.append(admin);let managed=el('details','','jc-panel');managed.append(el('summary','Gerenciar lutas vinculadas · '+all.length));for(let m of all.filter(x=>x.editable)){let line=el('div','','reviewRow');line.append(el('span',m.label+(shown.includes(m)?'':' · oculta quando o show completo está disponível')),button('Editar',()=>openPartialEditor(R,m,r,()=>renderPartial(R,r))),button('Remover',async()=>{if(!confirm('Remover este vínculo de luta individual?'))return;try{await api(R,'remove',{event_id:R.watchId(r),id:m.id});renderPartial(R,r);refreshAfterPartial(R,r).catch(console.warn)}catch(e){alert(e.message)}}));managed.append(line)}root.append(managed)}
  }catch(e){if(valid()&&R.jojoIsAdmin()){root.hidden=false;root.append(el('p','Lutas individuais: '+e.message+' · confira a API Oracle.','jc-note'))}}}
 export function installPartial(R){let root=R.$('jl1921Collector');if(!root||root.dataset.ready)return;root.dataset.ready='1';let body=R.$('jl1921Candidates'),status=R.$('jl1921Status'),search=R.$('jl1921Search'),filter=R.$('jl1921Scope');let all=[],page=0;function draw(){if(!R.jojoIsAdmin())return;body.replaceChildren();let q=search.value.toLowerCase().trim(),rows=all.filter(x=>(!q||(x.title+' '+x.origin).toLowerCase().includes(q))&&(!filter.value||x.scope===filter.value));let count=Math.max(1,Math.ceil(rows.length/25));page=Math.min(page,count-1);body.append(el('p',rows.length+' candidatos · página '+(page+1)+'/'+count+' · nenhum aprovado automaticamente','jc-note'));for(let c of rows.slice(page*25,page*25+25)){let row=el('div','','reviewRow jl1921-match');row.append(el('strong',c.title),el('small',(c.scope==='match'?'Possível luta individual':'Tipo não confirmado')+' · '+(c.origin||'')+(c.duration?' · '+Math.round(c.duration/60)+' min':'')),link('↗ Conferir candidato',publicVideo(c.url)),button('Vincular somente a luta',()=>openPartialEditor(R,c, null,()=>{status.textContent='Vínculo salvo na Oracle. A fonte do show completo não foi alterada.'}),'act primary'));body.append(row)}let nav=el('div','','reviewRow');let prev=button('Anterior',()=>{page--;draw()}),next=button('Próxima',()=>{page++;draw()});prev.disabled=page===0;next.disabled=page+1>=count;nav.append(prev,next);body.append(nav)}
  async function refresh(){if(!R.jojoIsAdmin())return;let token=R.jojoMemberSession?.token;status.textContent='Consultando o último relatório…';try{let res=await fetch('./historical_candidates.json',{cache:'no-store'});if(!res.ok)throw Error('Relatório indisponível');let data=await res.json();if(token!==R.jojoMemberSession?.token||!R.jojoIsAdmin())return;all=(data.individualCandidates||[]).filter(x=>publicVideo(x.url));page=0;status.textContent=(data.enabled===false?'Pausado':'Fila habilitada')+' · '+(data.progress?.processed||0)+'/'+(data.progress?.total||0)+' grupos · '+(data.generatedAt||'Ainda sem execução')+(data.warnings?.length?' · '+data.warnings.join(' / '):'');draw()}catch(e){if(token===R.jojoMemberSession?.token)status.textContent=e.message}}

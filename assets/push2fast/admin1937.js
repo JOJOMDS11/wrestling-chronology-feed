@@ -1,6 +1,6 @@
-import {mountCardsRC7} from './cards-admin-rc7.js?v=20261201mass10';
-import {mountNotesRC6} from './notes-rc6.js?v=20261201mass10';
-import {openSync,queueCard} from './legend-sync.js?v=20116';
+import {mountCardsRC7} from './cards-admin-rc7.js?v=20261201free11';
+import {mountNotesRC6} from './notes-rc6.js?v=20261201free11';
+import {openSync,queueCard} from './legend-sync.js?v=20261201free11';
 // Functional navigation over the existing admin tools. No duplicate event handlers or data.
 const E=(tag,text='',cls='')=>{const x=document.createElement(tag);x.textContent=text;x.className=cls;return x};
 const B=(text,fn)=>{const b=E('button',text,'act secondary');b.type='button';b.onclick=fn;return b};

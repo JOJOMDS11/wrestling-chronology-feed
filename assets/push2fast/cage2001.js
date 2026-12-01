@@ -1,3 +1,4 @@
+import {linkGroup,searchOptions} from './free-search.js?v=20261201free11';
 export async function requestCage(R,p){
  const uiStarted=Date.now();
  const job=await R.jojoAccount('community_rc5_lookup',p);
@@ -84,27 +85,6 @@ export function cageControls(R,root,getEvent,getQuery=()=>'',valid=()=>true,getD
  const edit=E('button','Registrar nota do show');edit.type='button';edit.className='act secondary';edit.disabled=true;let current=null;
  async function refresh(){const g=++gen,r=getEvent();current=null;edit.disabled=!r;if(!r){status.textContent='Informe os dados do evento para buscar a nota.';return}status.textContent='Evento · '+r.date+' · consultando nota…';try{let d=await R.jojoAccount('community_sync1928_event_cage_get',{id:R.watchId(r)});if(g!==gen||!valid())return;current=d.rating;status.textContent='Evento · '+r.date+(current?' · CAGEMATCH '+Number(current.score).toLocaleString('pt-BR')+'/10 · atualizado '+new Date(current.checked*1000).toLocaleString('pt-BR'):' · sem nota confirmada');}catch(e){if(g===gen&&valid())status.textContent='Nota indisponível: '+e.message}}
  edit.onclick=async()=>{const r=getEvent();if(!r||!valid()||!R.jojoIsAdmin())return;const ref=prompt('Página exata do EVENTO no CAGEMATCH (id=1&nr=...)',current?.reference||'');if(!ref)return;const score=prompt('Nota total do evento (0–10). Confira nome, empresa e data: '+r.date,current?.score??'');if(score==null||!score.trim())return;const value=Number(score.replace(',','.'));if(!Number.isFinite(value)||value<0||value>10){status.textContent='Nota inválida.';return}if(!confirm('Confirma que a página e a nota correspondem a '+r.title+' · '+r.date+'?'))return;try{await R.jcCall('sync',{events:[R.jcMeta(r)]});if(!valid())return;await R.jojoAccount('community_sync1928_event_cage_set',{id:R.watchId(r),score:value,reference:ref,verified:true});await refresh()}catch(e){status.textContent=e.message}};
- let cancelPoll=()=>{};
- const lookup=E('button','🔎 Buscar nota na fonte');lookup.type='button';lookup.className='act secondary';
- lookup.onclick=async()=>{
-  const r=getEvent(),draft=r?null:getDraft();
-  if(!valid())return;
-  if(!r&&!draft){status.textContent='Informe empresa, nome e data do evento.';return}
-  cancelPoll();lookup.disabled=true;let pending=false;status.textContent='Buscando…';
-  const still=()=>valid()&&(r?getEvent()?.id===r.id:!getEvent()&&JSON.stringify(getDraft())===JSON.stringify(draft));
-  const apply=async value=>{
-   if(!still())return;
-   if(value.status==='done'){if(r)await refresh();if(still())onResult(value.result||{})}
-   if(still())status.textContent=cageJobText(value);
-  };
-  try{
-   const d=await (r?lookupEvent(R,r):requestCage(R,{kind:'event',...draft}));
-   await apply(d);
-   if(still()&&['queued','working'].includes(d.status)){
-    pending=true;cancelPoll=watchCageJob(R,d,still,apply,()=>{lookup.disabled=false;});
-   }
-  }catch(e){if(valid())status.textContent=e.message}
-  finally{if(!pending)lookup.disabled=false;}
- };
+ const links=E('div'),lookup=E('button','🔎 Mostrar 3 buscas gratuitas');lookup.type='button';lookup.className='act secondary';lookup.onclick=()=>{const r=getEvent()||getDraft();if(!valid()||!r){status.textContent='Informe o evento e a data.';return;}links.replaceChildren(linkGroup(r,'','show'));status.textContent='Confira a nota geral e use Registrar nota do show.';};box.append(links);
  box.append(lookup,search,edit,status);root.append(box);return refresh;
 }
