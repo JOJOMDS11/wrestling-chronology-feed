@@ -1,6 +1,6 @@
-import {linkGroup,searchOptions} from './free-search.js?v=20261201mass12fair';
-import {searchCardNotes,bindShowSearch} from './web-notes-rc112.js?v=20261201mass12fair';
-import {requestCage,cageJobText,watchCageJob} from './cage2001.js?v=20261201mass12fair';
+import {linkGroup,searchOptions} from './free-search.js?v=20261201notes14garimpo';
+import {searchCardNotes,bindShowSearch} from './web-notes-rc112.js?v=20261201notes14garimpo';
+import {requestCage,cageJobText,watchCageJob} from './cage2001.js?v=20261201notes14garimpo';
 
 const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n;};
 const button=(label,click)=>{const b=el('button',label,'act secondary');b.type='button';b.onclick=click;return b;};
@@ -151,7 +151,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   const videos=button('Procurar vídeos das lutas no Garimpo',async()=>{
    if(videos.disabled)return;videos.disabled=true;
    const {section,status}=createStatus('Vídeos das lutas');output.append(section);
-   try{await onVideos();if(active())status.textContent='Busca adicionada à fila do Garimpo.';}
+   try{await ensureReady();const r=await onVideos();if(active())status.textContent=r?.job?`${r.targets} lutas adicionadas ao lote #${r.job} · ${r.skipped||0} ambíguas ignoradas. Confira Garimpo > Fila (respeita a pausa global).`:'Busca adicionada à fila do Garimpo.';}
    catch(e){if(active())status.textContent=e.message;}
    finally{videos.disabled=false;}
   });

@@ -1,5 +1,5 @@
-import {mountCardAdmin} from './card-admin-rc5.js?v=20261201mass12fair';
-import {lookupEvent,cageJobText,watchCageJob,cageReference,watchCardJob,cardJobText} from './cage2001.js?v=20261201mass12fair';
+import {mountCardAdmin} from './card-admin-rc5.js?v=20261201notes14garimpo';
+import {lookupEvent,cageJobText,watchCageJob,cageReference,watchCardJob,cardJobText} from './cage2001.js?v=20261201notes14garimpo';
 import {suggestEventKind} from './identity1940.js?v=20116';
 import {mergeRatings} from './legend-ratings.js?v=20116';
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
@@ -33,7 +33,18 @@ export async function suggestMatchRatings(R,{company,date,label,event}){const al
 let eventCache=null;export async function loadManualEvents(R){const tok=R.jojoMemberSession?.token;if(!tok)return;if(!eventCache||eventCache.token!==tok||Date.now()-eventCache.at>30000){const entry={token:tok,at:Date.now(),promise:R.jojoAccount('community_sync1928_list',{})};eventCache=entry;entry.promise.catch(()=>{if(eventCache===entry)eventCache=null})}const data=await eventCache.promise;if(tok!==R.jojoMemberSession?.token)return;for(const r of data.rows||[])R.state.manualPpvs[r.id]=r;}
 export function rememberManualEvent(R,event){eventCache=null;R.state.manualPpvs[event.id]=event;return {...event,_company:event.company};}
 export async function createMissing(R,t){if(!R.jojoIsAdmin())throw Error('Apenas ADM');const token=R.jojoMemberSession?.token;let title=t.title?.trim()||prompt('Nome exato do evento (não o nome da luta)','');if(!title?.trim())return null;let date=t.date||prompt('Data confirmada do evento (AAAA-MM-DD)','');if(!date)return null;if(!/^\d{4}-\d{2}-\d{2}$/.test(date))throw Error('Data inválida');const rows=await R.jl162Rows(t.company);if(token!==R.jojoMemberSession?.token||!R.jojoIsAdmin())throw Error('Sessão alterada');let hits=rows.filter(r=>r.date===date&&eventNorm(r.title)===eventNorm(title));if(hits.length===1)return hits[0];if(hits.length>1)throw Error('Há mais de um evento correspondente. Selecione o correto.');let reference=t.reference&&/^https:\/\//.test(t.reference)?t.reference:prompt('URL HTTPS de referência do evento (página oficial ou referência histórica)','');if(!reference)return null;const weekly=(t.kind||suggestEventKind(title))==='weekly';if(!t.confirmed&&!confirm('Criar '+title+' · '+date+' SEM vídeo completo?\nTipo identificado: '+(weekly?'Semanal':'Evento especial / PPV')+'\nReferência: '+reference+'\nConfira o nome, a data e a referência. Nenhuma luta será publicada automaticamente.'))return null;const d=await R.jojoAccount('community_sync1928_create',{company:t.company,title:title.trim(),date,reference,kind:weekly?'weekly':'ppv',verified:true});if(token!==R.jojoMemberSession?.token||!R.jojoIsAdmin())throw Error('Sessão alterada');if(!d.event)throw Error('API não confirmou cadastro');return rememberManualEvent(R,d.event);}
-export async function queueMatch(R,r){if(!R.jojoIsAdmin())throw Error('Apenas ADM');let urls=(r.sources||[]).map(x=>x.url||R.jl164Url(x)).filter(Boolean);let group=globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2);let name='Lutas · '+r.title+' · '+r.date;await R.jojoAccount('community_critic_partial_garimpo_add',{sources:['youtube','dailymotion','archive','okru','bilibili','nv'],mode:'match',notify:true,group,name,label:name,targets:[{id:r.id,company:coOf(r),date:r.date,title:r.title,show:r.show||'',missing:false,existing:urls.slice(0,40)}]});}
+export async function queueMatch(R,r){
+ if(!R.jojoIsAdmin())throw Error('Apenas ADM');const token=R.jojoMemberSession?.token,id=R.watchId(r);
+ const data=await R.jojoAccount('community_rc5_web_card_list',{id});if(token!==R.jojoMemberSession?.token||!R.jojoIsAdmin())throw Error('Sessão alterada');
+ const event=data.event,rows=data.rows||[];if(!event||event.id!==id||!rows.length)throw Error('Cadastre o card antes de procurar vídeos das lutas.');
+ const counts=new Map();for(const m of rows){const key=matchIdentity(m.label,event);if(key)counts.set(key,(counts.get(key)||0)+1)}
+ const matches=rows.filter(m=>{const key=matchIdentity(m.label,event);return key&&counts.get(key)===1&&!/\b(?:defeated|winner|by escaping|by pinning|by submitting)\b/i.test(m.label)});
+ if(!matches.length)throw Error('Nenhuma luta possui identidade única para o Garimpo.');
+ const group=globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2),name='Lutas · '+event.title+' · '+event.date;
+ const targets=matches.map(m=>({id:r.id,company:event.company,date:event.date,title:event.title,show:r.show||'',matchLabel:m.label,missing:false,existing:[]}));
+ const response=await R.jojoAccount('community_critic_partial_garimpo_add',{sources:['youtube','dailymotion','archive','okru','bilibili','nv'],mode:'match',notify:true,group,name,label:name,targets});
+ if(!response.id)throw Error('Oracle não confirmou a fila de lutas.');return {job:response.id,targets:targets.length,skipped:rows.length-targets.length};
+}
 export async function queueCard(R,r){
  if(!R.jojoIsAdmin())throw Error('Apenas ADM');
  await R.jcCall('sync',{events:[R.jcMeta(r)]});
