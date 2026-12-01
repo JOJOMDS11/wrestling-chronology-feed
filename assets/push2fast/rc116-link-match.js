@@ -1,5 +1,5 @@
-import {openPartialEditor,publicVideo} from './partial-matches.js?v=20261201notes15priority';
-import {matchLabel} from './legend-sync.js?v=20261201notes15priority';
+import {openPartialEditor,publicVideo} from './partial-matches.js?v=20261201hotfix16';
+import {matchLabel} from './legend-sync.js?v=20261201hotfix16';
 const E=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;return n;};
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const B=(t,f)=>{const b=E('button',t,'act secondary');b.type='button';b.onclick=f;return b;};

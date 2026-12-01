@@ -1,11 +1,11 @@
-import {linkGroup,searchOptions} from './free-search.js?v=20261201notes15priority';
-import {syncEventNotes,syncEventText} from './cards-admin-rc7.js?v=20261201notes15priority';
-import {cageReference} from './cage2001.js?v=20261201notes15priority';
+import {linkGroup,searchOptions} from './free-search.js?v=20261201hotfix16';
+import {syncEventNotes,syncEventText} from './cards-admin-rc7.js?v=20261201hotfix16';
+import {cageReference} from './cage2001.js?v=20261201hotfix16';
 import {numericDates,eventName,stage,suggestEventKind,eventCompanies} from './identity1940.js?v=20116';
-import {requestCage,cageJobText,watchCageJob} from './cage2001.js?v=20261201notes15priority';
-import {renderEventRegistry} from './event-view1933.js?v=20261201notes15priority';
+import {requestCage,cageJobText,watchCageJob} from './cage2001.js?v=20261201hotfix16';
+import {renderEventRegistry} from './event-view1933.js?v=20261201hotfix16';
 import {refreshAfterPartial} from './partial-index.js?v=20116';
-import {ratingsFor,matchLabel,matchIdentity,openSync,suggestMatchRatings,rememberManualEvent} from './legend-sync.js?v=20261201notes15priority';
+import {ratingsFor,matchLabel,matchIdentity,openSync,suggestMatchRatings,rememberManualEvent} from './legend-sync.js?v=20261201hotfix16';
 import {dmPlayback,dmShared,dmSaveShared,dailymotionSpec} from './dailymotion.js?v=20116';
 const PREFIX='community_critic_partial_';
 const el=(tag,text='',cls='')=>{let x=document.createElement(tag);if(text)x.textContent=text;if(cls)x.className=cls;return x};
@@ -48,7 +48,7 @@ export async function partialSpec(R,raw){
 export function partialWatchRecord(R,m,r){return {...m,id:m.critic?m.id:'p'+m.id,company:r._company||r.company,date:r.date,title:r.title,event_id:R.watchId(r),video_scope:'match',video_url:publicVideo(m.url),catalogue_partial:!m.critic,from_event:true};}
 export async function play(R,m,r){
  const url=publicVideo(m.url),token=R.jojoMemberSession?.token;if(!url||!token||R.state.current!==r)return;
- const spec=await partialSpec(R,url),mod=await import('./watch-room.js?v=20261201notes15priority');if(R.state.current!==r||token!==R.jojoMemberSession?.token)return;
+ const spec=await partialSpec(R,url),mod=await import('./watch-room.js?v=20261201hotfix16');if(R.state.current!==r||token!==R.jojoMemberSession?.token)return;
  const match=partialWatchRecord(R,m,r);R.close();mod.openWatch(R,match,spec,async()=>r);
 }
 export async function openPartialEditor(R,c={},event=null,after=()=>{}){

@@ -1,5 +1,5 @@
-import {matchIdentity} from './legend-sync.js?v=20261201notes15priority';
-import {linkGroup,searchOptions} from './free-search.js?v=20261201notes15priority';
+import {matchIdentity} from './legend-sync.js?v=20261201hotfix16';
+import {linkGroup,searchOptions} from './free-search.js?v=20261201hotfix16';
 // This is a dedicated immediate admin job, not the background notes queue.
 const refreshLocal=async(R,id,reference='',notify=()=>{})=>{
  let data=await R.jojoAccount('community_rc5_mass_cards_detail',{id,priority_notes:true,reference});
@@ -50,5 +50,19 @@ export async function searchCardNotes(R,id,host,valid,onSaved,reference=''){
  const x=scan.scan||{};status.textContent=rows.length?`${stateText(x.state)} · ${rows.length} lutas · ${won} WON · ${cage} CAGEMATCH disponíveis na base oficial · ${x.linked_won||0} novas WON vinculadas · ${x.linked_cage||0} novas CAGEMATCH vinculadas · ${proposed} lutas com evidências · ${x.http_calls??0} consultas externas (${x.tavily_calls??0} de pesquisa web) · 0 Serper · ${x.message||''}`:'Sem lutas cadastradas. Busque o card primeiro.';
  if(['working','busy','expired','error','changed'].includes(x.state)){const retry=E('button','↻ Consultar novamente','act secondary');retry.type='button';retry.onclick=()=>searchCardNotes(R,id,host,valid,onSaved,reference).catch(e=>{status.textContent=e.message;});host.append(retry);}
  if((x.linked_won||0)+(x.linked_cage||0)+(x.linked_show||0)>0){R.jcRefreshSummaries?.(true);const reload=E('button','Atualizar card com as notas salvas','act secondary');reload.type='button';reload.onclick=onSaved;host.append(reload);}
+ const batch=E('section','','jc-panel');batch.append(E('h3','Confirmar notas encontradas em lote'));host.append(batch);
+ try{
+  const preview=await R.jojoAccount('community_rc5_mass_cards_batch_preview',{id});if(!valid())return;
+  if(!preview.rows?.length){batch.append(E('p','Nenhuma nota adicional elegível para confirmação em lote.','jc-note'));}
+  else{
+   batch.append(E('p',`${preview.rows.length} avaliações propostas · confira evento, valores e fontes. Dados de bases locais são snapshots, não consulta atual ao CAGEMATCH.`,'jc-note'));
+   const selected=[];const all=E('button','Selecionar todas','act secondary');all.type='button';batch.append(all);
+   for(const row of preview.rows){const line=E('label','','jc-field'),c=E('input');c.type='checkbox';c.checked=true;selected.push({c,row});line.append(c,document.createTextNode(` ${row.label} · ${row.type.toUpperCase()} ${row.value} · ${row.source} · ${row.observed_at||'data de coleta não registrada'} `));const a=E('a','Fonte ↗');a.href=row.reference;a.target='_blank';a.rel='noopener noreferrer';line.append(a);batch.append(line);}
+   all.onclick=()=>selected.forEach(x=>x.c.checked=true);
+   const auth=E('label','','jc-field'),check=E('input');check.type='checkbox';auth.append(check,document.createTextNode(' Conferi o evento, os valores selecionados e a permissão para reutilizar as fontes.'));batch.append(auth);
+   const save=E('button','Confirmar e salvar todas as selecionadas','act primary');save.type='button';batch.append(save);
+   save.onclick=async()=>{if(!valid()||save.disabled)return;const chosen=selected.filter(x=>x.c.checked).map(x=>({match_id:x.row.match_id,type:x.row.type}));if(!check.checked||!chosen.length){status.textContent='Selecione as notas e confirme as fontes.';return;}save.disabled=true;try{const result=await R.jojoAccount('community_rc5_mass_cards_batch_approve',{id,token:preview.token,selected:chosen,verified:true,authorized:true});if(!valid())return;status.textContent=`Salvas: ${result.won||0} WON e ${result.cage||0} CAGEMATCH (snapshots confirmados).`;R.jcRefreshSummaries?.(true);await onSaved();}catch(e){if(valid())status.textContent=e.message;}finally{save.disabled=false;}};
+  }
+ }catch(e){if(valid())batch.append(E('p',e.message,'jc-note'));}
  host.append(list,manualLinks(event,'','notes'));
 }

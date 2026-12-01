@@ -1,4 +1,4 @@
-import {openPartialEditor,previewDmCandidate} from './partial-matches.js?v=20261201notes15priority';
+import {openPartialEditor,previewDmCandidate} from './partial-matches.js?v=20261201hotfix16';
 const P='community_critic_partial_garimpo_';
 const E=(tag,text='')=>{const n=document.createElement(tag);n.textContent=text;return n};
 const btn=(text,fn)=>{const n=E('button',text);n.type='button';n.onclick=fn;return n};
