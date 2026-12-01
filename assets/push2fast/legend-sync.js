@@ -1,4 +1,4 @@
-import {mountCardAdmin} from './card-admin-rc5.js?v=20261201auth17';
+import {mountCardAdmin} from './card-admin-rc5.js?v=2026120122';
 import {lookupEvent,cageJobText,watchCageJob,cageReference,watchCardJob,cardJobText} from './cage2001.js?v=20261201auth17';
 import {suggestEventKind} from './identity1940.js?v=20116';
 import {mergeRatings} from './legend-ratings.js?v=20116';

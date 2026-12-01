@@ -1,13 +1,15 @@
-import {createLiveAdmin1941} from './live-admin1941.js?v=20116';
+import {createParty21} from './party21.js?v=2026120122';
+import {createLiveAdmin1941} from './live-admin1941.js?v=2026120122';
 import {configureCardButton} from './card-button.js?v=20116';
 // JOJO PUSH 2 FAST — live
 // Shared state is passed explicitly through the runtime; no globals or eval.
 export function create_live(__jojoRuntime){
-const liveAdmin1941=createLiveAdmin1941(__jojoRuntime,{off:noBroadcast1940,key:liveKey1940Proxy,agenda:st11AgendaRows,preview:preview1940,broadcast:broadcastButton1940});
+const watchParty21=createParty21(__jojoRuntime);
+const liveAdmin1941=createLiveAdmin1941(__jojoRuntime,{off:noBroadcast1940,key:liveKey1940Proxy,agenda:st11AgendaRows,preview:preview1940,broadcast:broadcastButton1940,party:watchParty21.admin});
 function liveKey1940Proxy(t,d){return liveKey1940(t,d)}
 function jojoLiveDateTime(sec){return __jojoRuntime.pfBRDateTime.format(new Date(sec*1000))}
 
-async function jojoLiveFetch(){var epoch=__jojoRuntime.jojoLiveEpoch,req=++__jojoRuntime.jojoLiveReq;try{var d=await (0,__jojoRuntime.jojoAccount)('live_state');if(epoch!==__jojoRuntime.jojoLiveEpoch||req!==__jojoRuntime.jojoLiveReq||((0,__jojoRuntime.$)('jojoLivePanel').hidden&&!((0,__jojoRuntime.jojoIsAdmin)()&&(0,__jojoRuntime.$)('jl17AdminDialog').open)))return;__jojoRuntime.jojoLiveRemote=d;(0,__jojoRuntime.jl174RememberAgenda)(d);(0,__jojoRuntime.jojoLiveCatalog)();(0,__jojoRuntime.st11DrawAgenda)();(0,__jojoRuntime.jojoRenderChannel)();(0,__jojoRuntime.jlRollbackHome)()}catch(e){if(epoch===__jojoRuntime.jojoLiveEpoch&&req===__jojoRuntime.jojoLiveReq){__jojoRuntime.jojoLiveRemote=null;(0,__jojoRuntime.jojoLiveCatalog)();(0,__jojoRuntime.jojoRenderChannel)();(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('jlState'),'Controle Oracle indisponível: '+e.message);(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('jlFeedback'),'Controle Oracle indisponível: '+e.message)}}}
+async function jojoLiveFetch(){var epoch=__jojoRuntime.jojoLiveEpoch,req=++__jojoRuntime.jojoLiveReq;try{var d=await (0,__jojoRuntime.jojoAccount)('live_state');if(epoch!==__jojoRuntime.jojoLiveEpoch||req!==__jojoRuntime.jojoLiveReq||((0,__jojoRuntime.$)('jojoLivePanel').hidden&&!((0,__jojoRuntime.jojoIsAdmin)()&&(0,__jojoRuntime.$)('jl17AdminDialog').open)))return;__jojoRuntime.jojoLiveRemote=d;watchParty21.refresh(d);(0,__jojoRuntime.jl174RememberAgenda)(d);(0,__jojoRuntime.jojoLiveCatalog)();(0,__jojoRuntime.st11DrawAgenda)();(0,__jojoRuntime.jojoRenderChannel)();(0,__jojoRuntime.jlRollbackHome)()}catch(e){if(epoch===__jojoRuntime.jojoLiveEpoch&&req===__jojoRuntime.jojoLiveReq){__jojoRuntime.jojoLiveRemote=null;(0,__jojoRuntime.jojoLiveCatalog)();(0,__jojoRuntime.jojoRenderChannel)();(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('jlState'),'Controle Oracle indisponível: '+e.message);(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('jlFeedback'),'Controle Oracle indisponível: '+e.message)}}}
 
 const liveKey1940=(title,date)=>String(date)+'|'+String(title||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 function noBroadcast1940(e,d){return !!e.noBroadcast1940||(d?.noBroadcastIds1940||[]).includes(String(e.id||''))||(d?.noBroadcast1940||[]).includes(liveKey1940(e.title,e.date||__jojoRuntime.jojoLiveDate(0,new Date(e.start*1000))))}
@@ -240,7 +242,7 @@ function jl174Init(){
 
 function jl174RememberAgenda(d){__jojoRuntime.jl174Agenda={token:__jojoRuntime.jojoMemberSession?.token,at:Date.now(),active:d.active,current:(d.current||[]).map(e=>({test:e.test,start:e.start,end:e.end}))};(0,__jojoRuntime.jl174LiveNav)();}
 
-function jl174LiveNav(){const d=__jojoRuntime.jojoLiveRemote||(__jojoRuntime.jojoMemberSession&&__jojoRuntime.jl174Agenda?.token===__jojoRuntime.jojoMemberSession.token&&Date.now()-__jojoRuntime.jl174Agenda.at<150000?__jojoRuntime.jl174Agenda:null),now=Date.now()/1000;const active=!!d&&d.active&&(d.current||[]).some(e=>!e.test&&now>=e.start&&now<e.end);const b=(0,__jojoRuntime.$)('jojoLiveTab');b.classList.toggle('jl174-live',active);let label=active?'🔴 Ao Vivo':'Ao Vivo';if(b.textContent!==label)(0,__jojoRuntime.txt)(b,label);b.title=active?'Evento em horário programado; reprodução não verificada':'Agenda de transmissões';}
+function jl174LiveNav(){const d=__jojoRuntime.jojoLiveRemote||(__jojoRuntime.jojoMemberSession&&__jojoRuntime.jl174Agenda?.token===__jojoRuntime.jojoMemberSession.token&&Date.now()-__jojoRuntime.jl174Agenda.at<150000?__jojoRuntime.jl174Agenda:null),now=Date.now()/1000;const active=!!d&&d.active&&(d.current||[]).some(e=>!e.test&&now>=e.start&&now<e.end);const b=(0,__jojoRuntime.$)('jojoLiveTab');b.classList.toggle('jl174-live',active);let label=active?'🔴 Ao Vivo':'Ao Vivo';if(b.firstChild?.nodeType===3)b.firstChild.nodeValue=label;else b.prepend(document.createTextNode(label));b.title=active?'Evento em horário programado; reprodução não verificada':'Agenda de transmissões';}
 
 function jl175Duplicate(url,rows){if(!url)return false;try{let x=new URL(url).href;return rows.some(s=>{try{return new URL(s.url).href===x}catch(e){return false}})}catch(e){return false}}
 

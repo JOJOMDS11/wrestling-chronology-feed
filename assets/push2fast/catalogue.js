@@ -1,7 +1,8 @@
+import {addCoverStatus} from './cover-status21.js?v=2026120122';
 import {multipartLabel} from './multipart1943.js?v=20116';
 import {displayEventTitle,stage,eventName} from './identity1940.js?v=20116';
 import {loadPartialIndex,enrichPreview,partialInfo,hasContent,contentFits,partialText} from './partial-index.js?v=20116';
-import {loadManualEvents} from './legend-sync.js?v=20261201auth17';
+import {loadManualEvents} from './legend-sync.js?v=2026120122';
 // JOJO PUSH 2 FAST — catalogue
 // Shared state is passed explicitly through the runtime; no globals or eval.
 export function create_catalogue(__jojoRuntime){
@@ -168,7 +169,7 @@ function cardDateBR(iso){var m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})$/
 
 function render(){__jojoRuntime.stPage=Math.max(1,Math.min(__jojoRuntime.stPage,Math.ceil(__jojoRuntime.state.filtered.length/__jojoRuntime.state.limit)||1));var rows=__jojoRuntime.state.filtered.slice((__jojoRuntime.stPage-1)*__jojoRuntime.state.limit,__jojoRuntime.stPage*__jojoRuntime.state.limit),frag=document.createDocumentFragment();rows.forEach(function(r){var card=(0,__jojoRuntime.el)('button','event');card.type='button';card.setAttribute('aria-label','Abrir '+r.title);var img=(0,__jojoRuntime.el)('img','thumb');img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';var link=(0,__jojoRuntime.eventImage)(r);(0,__jojoRuntime.jojoSetPoster)(img,link,r.title,r._company);card.append(img);var bd=(0,__jojoRuntime.el)('div','eventBody');bd.append((0,__jojoRuntime.el)('div','eventMeta',[(0,__jojoRuntime.cardDateBR)(r.date),__jojoRuntime.names[r._company],r.show].filter(Boolean).join(' · ')));bd.append((0,__jojoRuntime.el)('div','eventTitle',displayEventTitle(r)||'Evento sem título'));var ss=r.sources||[];bd.append((0,__jojoRuntime.el)('div','eventTypes',r.scheduled?(r.provisional?'📅 Previsão semanal · Sem vídeo':r.date<(0,__jojoRuntime.jojoLiveDate)(0)?'📅 Já exibido · Aguardando vídeo':'📅 Evento registrado · Aguardando vídeo'):(ss.length?ss.map(__jojoRuntime.sourceName).filter(function(v,i,a){return a.indexOf(v)===i}).slice(0,2).join(' · '):'Aguardando vídeo')));
  var partsLabel=multipartLabel(ss);if(partsLabel)bd.append((0,__jojoRuntime.el)('div','eventTypes',partsLabel));
- var partial=partialText(__jojoRuntime,r);if(partial){if(!__jojoRuntime.jlHasVideo(r))bd.lastElementChild.textContent=partial;else bd.append((0,__jojoRuntime.el)('div','st-pending-tag',partial));}
+ var partial=partialText(__jojoRuntime,r);addCoverStatus(__jojoRuntime,card,img,r,!!partial);if(partial){if(!__jojoRuntime.jlHasVideo(r))bd.lastElementChild.textContent=partial;else bd.append((0,__jojoRuntime.el)('div','st-pending-tag',partial));}
  var hintCount=(__jojoRuntime.state.autoMatchHints||{})[r.id]||0;
  if(hintCount&&(!ss.length||r.scheduled)){
   var hint=(0,__jojoRuntime.el)('div','eventTypes','🎬 '+hintCount+' possível(is) vídeo(s) no AutoMatch · revisão pendente');

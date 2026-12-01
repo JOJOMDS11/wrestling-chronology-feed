@@ -1,19 +1,20 @@
-import {mountAdmin1937} from './admin1937.js?v=20261201auth17';
+import {mountAdmin1937} from './admin1937.js?v=2026120122';
 import {installShare,incomingLink} from './share.js?v=20116';
-import {installGarimpo} from './garimpo.js?v=20261201auth17';
-import {installPartial} from './partial-matches.js?v=20261201auth17';
+import {installGarimpo} from './garimpo.js?v=2026120122';
+import {installPartial} from './partial-matches.js?v=2026120122';
 import {installCompleteness,installAuditFilters} from './completeness.js?v=20116';
 import {install20} from './jojo20.js?v=20116';
-import {create_home} from './home.js?v=20116';
-import {create_player} from './player.js?v=20261201auth17';
-import {create_catalogue} from './catalogue.js?v=20261201auth17';
-import {create_editor_audit} from './editor-audit.js?v=20261201auth17';
-import {create_live} from './live.js?v=20116';
+import {create_home} from './home.js?v=2026120122';
+import {create_player} from './player.js?v=2026120122';
+import {create_catalogue} from './catalogue.js?v=2026120122';
+import {create_editor_audit} from './editor-audit.js?v=2026120122';
+import {create_live} from './live.js?v=2026120122';
 import {create_account} from './account.js?v=20261201auth17';
-import {create_community} from './community.js?v=20261201auth17';
+import {create_community} from './community.js?v=2026120122';
 
 (function(){'use strict';
 const __jojoRuntime={
+get rc82CompanyLogo(){return rc82CompanyLogo},
 get jojoOpenPrefs(){return jojoOpenPrefs},
 get loadTrustedSites(){return loadTrustedSites},
 get $(){return $}, set $(v){$=v},
@@ -756,7 +757,7 @@ jcReportSource=__jojo_community.jcReportSource,
 jc181CardsAdmin=__jojo_community.jc181CardsAdmin,
 jcInit=__jojo_community.jcInit;
 let pfAdminModuleJob=null;
-function pfLoadAdminModule(){if(!pfAdminModuleJob)pfAdminModuleJob=import('./admin-panels.js?v=20261201auth17').then(m=>{let a=m.create_admin_panels(__jojoRuntime);initMonitorManual=a.initMonitorManual;initFillPhotos=a.initFillPhotos;initAutoMatchSync=a.initAutoMatchSync;initLinkHealth=a.initLinkHealth;initReviewPanel=a.initReviewPanel;loadMonitorStatus=a.loadMonitorStatus;initPpvAudit=a.initPpvAudit;initRecentLinksAudit=a.initRecentLinksAudit;}).catch(e=>{pfAdminModuleJob=null;throw e});return pfAdminModuleJob}
+function pfLoadAdminModule(){if(!pfAdminModuleJob)pfAdminModuleJob=import('./admin-panels.js?v=2026120122').then(m=>{let a=m.create_admin_panels(__jojoRuntime);initMonitorManual=a.initMonitorManual;initFillPhotos=a.initFillPhotos;initAutoMatchSync=a.initAutoMatchSync;initLinkHealth=a.initLinkHealth;initReviewPanel=a.initReviewPanel;loadMonitorStatus=a.loadMonitorStatus;initPpvAudit=a.initPpvAudit;initRecentLinksAudit=a.initRecentLinksAudit;}).catch(e=>{pfAdminModuleJob=null;throw e});return pfAdminModuleJob}
 
 var codes=['wwe','wcw','ecw','tna','roh','njpw','nxt','aew','lucha','stardom'];
 var names={all:'TODAS',wwe:'WWE',wcw:'WCW',ecw:'ECW',tna:'TNA',roh:'ROH',njpw:'NJPW',nxt:'NXT',aew:'AEW',lucha:'LUCHA UNDERGROUND',stardom:'STARDOM'};
@@ -1017,15 +1018,28 @@ let jl162CreateMissing=null,jl162CreateBack=false;
 /* Auditoria de vinculos: fontes do editor + aprovacoes da Oracle; candidatos separados. */
 /* initRecentLinksAudit → admin-panels.js */
 
-const rc82CompanyLogos={"wwe": "https://upload.wikimedia.org/wikipedia/commons/9/9c/WWE_Official_Logo.svg", "wcw": "https://upload.wikimedia.org/wikipedia/commons/3/3a/WCW_%281988-1999%29_Logo.svg", "tna": "https://upload.wikimedia.org/wikipedia/commons/4/4a/TNA_Wrestling_%282024%29_Logo.svg", "roh": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Ring_of_Honor_logo_2022_-_transparent_all_black_lettering.png", "nxt": "https://upload.wikimedia.org/wikipedia/commons/e/ec/WWE_NXT_2024_Logo.svg", "aew": "https://upload.wikimedia.org/wikipedia/commons/c/c7/AEW_Logo_%28simplified%29.svg", "stardom": "./assets/stardom-logo.svg"};
+const rc82CompanyLogos={"ecw":"./assets/ecw-original.jpg","wwe": "https://upload.wikimedia.org/wikipedia/commons/9/9c/WWE_Official_Logo.svg", "wcw": "https://upload.wikimedia.org/wikipedia/commons/3/3a/WCW_%281988-1999%29_Logo.svg", "tna": "https://upload.wikimedia.org/wikipedia/commons/4/4a/TNA_Wrestling_%282024%29_Logo.svg", "roh": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Ring_of_Honor_logo_2022_-_transparent_all_black_lettering.png", "nxt": "https://upload.wikimedia.org/wikipedia/commons/e/ec/WWE_NXT_2024_Logo.svg", "aew": "https://upload.wikimedia.org/wikipedia/commons/c/c7/AEW_Logo_%28simplified%29.svg", "stardom": "./assets/stardom-logo.svg"};
 const rc82LogoArticles={ecw:['Extreme Championship Wrestling',/^(?:file:)?(?:ecw|extreme championship wrestling)[ _-].*logo|^file:ecwlogo/i],njpw:['New Japan Pro-Wrestling',/^file:(?:njpw|new japan pro[ -]wrestling).*logo/i],lucha:['Lucha Underground',/^file:lucha[ _-]?underground.*logo/i]};
+const rc82LogoPending=new Map();
+function rc82LogoUrl(code){
+ if(rc82CompanyLogos[code])return Promise.resolve(rc82CompanyLogos[code]);
+ if(rc82LogoPending.has(code))return rc82LogoPending.get(code);
+ const spec=rc82LogoArticles[code];if(!spec)return Promise.resolve('');
+ const task=(async()=>{try{
+  let u=new URL('https://en.wikipedia.org/w/api.php');u.search=new URLSearchParams({action:'query',titles:spec[0],prop:'images',imlimit:'100',format:'json',formatversion:'2',origin:'*'});
+  let d=await fetch(u).then(r=>{if(!r.ok)throw Error('logo');return r.json()});let hits=(d.query?.pages?.[0]?.images||[]).filter(x=>spec[1].test(x.title)&&!/anniversary|  |event|championship belt/i.test(x.title));if(!hits.length)return '';
+  u.search=new URLSearchParams({action:'query',titles:hits[0].title,prop:'imageinfo',iiprop:'url',iiurlwidth:'160',format:'json',formatversion:'2',origin:'*'});
+  d=await fetch(u).then(r=>{if(!r.ok)throw Error('logo');return r.json()});const img=d.query?.pages?.[0]?.imageinfo?.[0];const url=img?.thumburl||img?.url;
+  return url&&new URL(url).hostname==='upload.wikimedia.org'?url:'';
+ }catch{return ''}})();
+ rc82LogoPending.set(code,task);return task;
+}
 async function rc82CompanyLogo(code,button){
- const fallback=()=>button.replaceChildren(document.createTextNode(names[code]));
- const show=url=>{const logo=el('img','j20-company-logo');logo.src=url;logo.alt=names[code];logo.referrerPolicy='no-referrer';logo.onerror=fallback;button.replaceChildren(logo)};
- button.setAttribute('aria-label',names[code]);button.title=names[code];
- if(rc82CompanyLogos[code]){show(rc82CompanyLogos[code]);return;}
- const spec=rc82LogoArticles[code];if(!spec)return;
- try{let u=new URL('https://en.wikipedia.org/w/api.php');u.search=new URLSearchParams({action:'query',titles:spec[0],prop:'images',imlimit:'100',format:'json',formatversion:'2',origin:'*'});let d=await fetch(u).then(r=>{if(!r.ok)throw Error('logo');return r.json()});let hits=(d.query?.pages?.[0]?.images||[]).filter(x=>spec[1].test(x.title)&&!/anniversary|  |event|championship belt/i.test(x.title));if(!hits.length)return;u.search=new URLSearchParams({action:'query',titles:hits[0].title,prop:'imageinfo',iiprop:'url',iiurlwidth:'160',format:'json',formatversion:'2',origin:'*'});d=await fetch(u).then(r=>{if(!r.ok)throw Error('logo');return r.json()});const img=d.query?.pages?.[0]?.imageinfo?.[0];const url=img?.thumburl||img?.url;if(url&&new URL(url).hostname==='upload.wikimedia.org')show(url)}catch{}
+ const label=names[code]||String(code).toUpperCase();
+ const fallback=()=>button.replaceChildren(document.createTextNode(label));
+ button.setAttribute('aria-label',label);button.title=label;
+ const url=await rc82LogoUrl(code);if(!url){fallback();return;}
+ const logo=el('img','j20-company-logo');logo.src=url;logo.alt=label;logo.referrerPolicy='no-referrer';logo.onerror=fallback;button.replaceChildren(logo);
 }
 function init(){var all=el('button','choice','TODAS');all.dataset.company='all';all.type='button';all.setAttribute('aria-pressed','false');all.addEventListener('click',function(){pfChooseLibrary('all')});$companies.append(all);codes.forEach(function(c){var b=el('button','choice',names[c]);b.dataset.company=c;b.type='button';rc82CompanyLogo(c,b);b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){pfChooseLibrary(c)});$companies.append(b)});var timer;$('search').addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(apply,180)});$('year').addEventListener('change',function(){apply()});$('order').addEventListener('change',function(){jojoPrefs.recent=$('order').value==='new';jojoSavePrefs();apply()});$('showFilter').addEventListener('change',apply);$('ppvOnly').addEventListener('change',apply);$('jlContentType')?.addEventListener('change',apply);$('jlHomeContentType')?.addEventListener('change',stRenderHome);$('jlVideoOnly').addEventListener('click',jlToggleVideoOnly);$('more').addEventListener('click',function(){stPage++;render()});$('close').addEventListener('click',close);/* RC11: close player with X or Escape, not backdrop */$('video').addEventListener('error',function(){if(state.current&&state.source)txt($('videoInfo'),'O MP4 não abriu no player HTML da TV. Tente Player do Archive ou Abrir fonte.')});$('video').addEventListener('ended',onVideoEnded);$('video').addEventListener('loadedmetadata',function(){var sec=state.resumeSeconds; if(!sec||state.source&&state.source.type!=='archive')return;var max=Number.isFinite(this.duration)&&this.duration>0?Math.max(0,this.duration-5):sec;try{this.currentTime=Math.min(sec,max);txt($('videoInfo'),'Retomando em '+formatSeconds(this.currentTime)+'…')}catch(e){}state.resumeSeconds=0});$('video').addEventListener('timeupdate',function(){if(Date.now()-state.lastWatchSave>4000)saveWatch()});$('video').addEventListener('pause',function(){if(state.current&&state.source&&state.source.type==='archive'&&this.currentTime>1)saveWatch()});window.addEventListener('pagehide',function(){if(state.current&&state.source)saveWatch()});$('sourceChoice').addEventListener('change',function(){if(state.current&&state.source)saveWatch();changeSource(this.value)});$('playDirect').addEventListener('click',playDirect);$('playEmbed').addEventListener('click',playEmbed);$('vlcBtn').addEventListener('click',vlc);$('debugSource').addEventListener('click',function(){updateSourceDebug();$('sourceDebug').open=!$('sourceDebug').open});loadBrokenSources();$('findOtherSource').addEventListener('click',function(){if(state.current)jcReportSource(state.current)});$('prevEvent').addEventListener('click',function(){switchEvent(-1)});$('nextEvent').addEventListener('click',function(){switchEvent(1)});try{state.autoNext=localStorage.getItem(jojoPrivateKey('wc_autoplay'))!=='false'}catch(e){}$('autoplayNext').checked=state.autoNext;$('autoplayNext').addEventListener('change',function(){state.autoNext=!!this.checked;try{localStorage.setItem(jojoPrivateKey('wc_autoplay'),String(state.autoNext))}catch(e){}});$('lock').addEventListener('click',lock);$('continueClear').addEventListener('click',function(){if(confirm('Limpar o histórico de Continue assistindo somente deste navegador?'))storeWatch([])});renderContinue();document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.querySelector('dialog[open]'))return;if(e.key==='Escape'||e.key==='Backspace'&&$('shade').classList.contains('show')&&!isTyping(document.activeElement)){if($('shade').classList.contains('show')){close();e.preventDefault();return}}spatial(e)});var initial='wwe';try{var saved=localStorage.getItem(jojoPrivateKey('wc_company'));if(['all'].concat(codes).indexOf(saved)>=0)initial=saved}catch(e){}pfBootReady=Promise.all([fetchUpdates(),loadEventEdits(),jojoLoadMirrors(),pfLoadHomeIndex().catch(()=>null)]).then(()=>{jojoSeedAgenda();$('order').value=jojoPrefs.recent?'new':'old'});pfBootReady.then(()=>{if(stView==='home')pfHome()});jojoInitExtras();loadTrustedSites();initEventEditor();pfAdminClickGuard()}
 // JOJO 2026-11-28: viewer preferences, separate live surface and provisional agenda.

@@ -1,0 +1,32 @@
+.mega21-cover-frame{
+  display:block;position:relative;width:100%;min-width:0;
+}
+.mega21-cover-frame > img.thumb{display:block;width:100%}
+.mega21-cover-status{
+  position:absolute;inset:auto .4rem .4rem;display:flex;align-items:center;justify-content:space-between;
+  gap:.35rem;width:max-content;max-width:calc(100% - .8rem);padding:.2rem .38rem;
+  border-radius:.35rem;background:#1d172bea;color:#f5eefa;font-size:.73rem;font-weight:700;line-height:1.2;
+}
+.mega21-cover-status[hidden]{display:none}
+.mega21-cover-company{color:#ffdb7a;font-size:.67rem;overflow-wrap:anywhere}
+.mega21-cover-company img{display:block;width:2.3rem;height:1rem;object-fit:contain;background:#f2eff6;border-radius:2px}
+.jc-profilehero .jc-banner{
+  width:100%;height:clamp(96px,24vw,235px);aspect-ratio:4/1;
+  object-fit:cover;object-position:center 44%;display:block;background:#221a30;
+}
+button[data-company] .j20-company-logo{
+  width:clamp(44px,8vw,70px);height:34px;object-fit:contain;padding:4px 6px;background:#f2eff6;
+}
+button[data-company=lucha] .j20-company-logo,
+button[data-company=aew] .j20-company-logo{background:#fff;padding:2px}
+.mega21-search{display:flex;align-items:end;gap:.6rem;flex-wrap:wrap}
+.mega21-search label{max-width:100%}
+.mega21-bout{gap:.55rem;flex-wrap:wrap}
+.mega21-party{margin:0 0 1rem;border-color:#7047a0}
+.mega21-party-row{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:.45rem 0}
+.mega21-party-indicator{color:#cba1fe;font-weight:700}
+.mega21-party-dialog video{display:block;width:100%;max-height:50dvh;background:#100c18}
+@media(max-width:600px){
+  .mega21-party-dialog{width:94vw}
+  .mega21-cover-status{font-size:.68rem}
+}

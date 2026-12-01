@@ -14,10 +14,34 @@ export function createLiveAdmin1941(R, helpers) {
   const labels={off:'Não transmitir',ended:'Encerrado previsto',live:'Em horário de transmissão',scheduled:'Agendado'};
   function select(label,choices,value,change){const l=node('label','la41-filter'),s=node('select');l.append(node('span','',label),s);for(const [key,name] of choices)s.add(new Option(name,key));s.value=value;s.onchange=()=>change(s.value);return l;}
   function testSource(e){const ss=available(e);if(ss.length===1){helpers.preview(ss[0]);return} if(!ss.length){R.jl171Open(e);return} const d=node('dialog','jc-dialog la41-choice');d.append(node('h3','','Testar fonte · '+e.title),node('p','muted','Selecione um servidor autorizado. Este teste não ativa o evento.'));for(const s of ss)d.append(btn(s.label+' · '+s.player,()=>{d.close();helpers.preview(s)}));d.append(btn('Fechar',()=>d.close()));d.addEventListener('close',()=>d.remove(),{once:true});document.body.append(d);d.showModal()}
+  function override(e){
+    const action=btn(e.manualOverride21?'Encerrar transmissão':'Iniciar agora',async()=>{
+      if(e.manualOverride21){
+        if(confirm('Encerrar a transmissão manual?'))await R.jojoLiveAct('live_manual21',{id:e.id,mode:'end'});
+        return;
+      }
+      const list=available(e);
+      if(!list.length)return;
+      const dialog=node('dialog','jc-dialog'),form=node('form','jc-body');
+      const source=node('select'),minutes=node('input'),rights=node('input');
+      for(const s of list)source.add(new Option(s.label,s.id));
+      minutes.type='number';minutes.min='15';minutes.max='480';minutes.value='120';minutes.required=true;
+      rights.type='checkbox';rights.required=true;
+      const opts=[['Fonte vinculada',source],['Duração em minutos',minutes],['Confirmo a autorização para transmitir agora',rights]];
+      form.append(node('h3','','Iniciar transmissão · '+e.title));
+      for(const [name,input] of opts){const label=node('label','jc-field',name);label.append(input);form.append(label);}
+      const submit=node('button','act primary','Iniciar agora');submit.type='submit';
+      form.append(submit,btn('Fechar',()=>dialog.close()));
+      form.onsubmit=async ev=>{ev.preventDefault();submit.disabled=true;await R.jojoLiveAct('live_manual21',{id:e.id,mode:'start',source_id:source.value,minutes:Number(minutes.value),authorized:rights.checked});dialog.close()};
+      dialog.append(form);document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();
+    });
+    action.disabled=!e.manualOverride21&&(!e.start||!available(e).length);
+    return action;
+  }
   function init(){if(controls)return;const dialog=$('jl17AdminDialog'),admin=$('jlAdmin');if(!dialog||!admin)return;dialog.classList.add('la41-admin');
     const heading=dialog.querySelector('.jl17-admin-head');heading.querySelector('small').textContent='CENTRO DE OPERAÇÕES DE TRANSMISSÃO';heading.querySelector('h2').textContent='Central Administrativa de Transmissões e Agenda';
     const summary=node('p','la41-summary','Aguardando dados da Oracle…');heading.firstElementChild.append(summary);
-    const actions=node('div','la41-actions');heading.append(actions);actions.append(btn('↻ Recarregar agenda',()=>R.jojoLiveFetch()),btn('◉ Testar players',()=>R.jl17AdminTabs('sources')),btn('+ Agendar nova transmissão',()=>{R.jl17AdminTabs('windows');scheduleOpen=true;syncVisibility();$('jlEvent').focus();},'la41-gold'));
+    const actions=node('div','la41-actions');heading.append(actions);actions.append(btn('↻ Recarregar agenda',()=>R.jojoLiveFetch()),btn('◉ Testar players',()=>R.jl17AdminTabs('sources')),btn('Watch Party',helpers.party),btn('+ Agendar nova transmissão',()=>{R.jl17AdminTabs('windows');scheduleOpen=true;syncVisibility();$('jlEvent').focus();},'la41-gold'));
     const oldClose=$('jl17AdminClose');oldClose.hidden=true;
     const settings=node('details','la41-settings');settings.append(node('summary','','Configurações da transmissão e agenda automática'));for(const id of ['jlSettings','jlCalendarInfo','jlTest','jlTestStop','jlRestore'])settings.append($(id));
     const schedule=$('jlWindow');schedule.classList.add('la41-new');const cancel=btn('Cancelar',()=>{scheduleOpen=false;syncVisibility()});schedule.append(cancel);
@@ -38,7 +62,7 @@ export function createLiveAdmin1941(R, helpers) {
     const hl=controls.highlight;hl.replaceChildren();hl.hidden=!live.length;for(const e of live){const r=node('div','la41-live-card');const info=node('div','la41-live-info');info.append(node('span','la41-live-label','EM HORÁRIO DE TRANSMISSÃO'),node('h3','',e.title),node('small','',`${R.jojoLiveDateTime(e.start)} — ${R.jojoLiveDateTime(e.end)} · ${sources(e).length} fontes cadastradas`));r.append(info,btn('◉ Monitorar player',()=>testSource(e)),btn('Editar parâmetros',()=>edit(e),'la41-purple'),helpers.broadcast(e,d));hl.append(r)}
     const today=R.jojoLiveDate(0),week=R.jojoLiveDate(7);const selected=all.filter(e=>(status==='all'||kind(e)===status)&&(company==='all'||co(e)===company)&&(period==='all'||period==='today'&&date(e)===today||period==='week'&&date(e)>=today&&date(e)<=week||period==='month'&&date(e).slice(0,7)===today.slice(0,7))).sort((a,b)=>date(a).localeCompare(date(b))||(a.start||0)-(b.start||0));
     controls.body.replaceChildren();controls.empty.textContent=selected.length?'':'Nenhum evento corresponde aos filtros.';controls.empty.hidden=!!selected.length;
-    for(const e of selected){const tr=node('tr'),td=()=>node('td'),tim=td();tim.append(node('strong','',e.start?fmt(e.start,{weekday:'short',day:'2-digit',month:'2-digit'}):date(e).split('-').reverse().join('/')),node('small','la41-gold-text',e.start?fmt(e.start,{hour:'2-digit',minute:'2-digit'})+' BRT':'A confirmar'));const companyCell=td();companyCell.append(node('span','la41-company',co(e)));const eventCell=td();eventCell.append(node('strong','',e.title));if(e.end)eventCell.append(node('small','', 'Até '+R.jojoLiveDateTime(e.end)));const type=td();type.append(node('span','la41-purple-text',e.automatic?'● Automática':e.start?'● Manual':'● Horário a confirmar'));if(e.estimated||e.provisional)type.append(node('small','','Horário estimado'));if(e.publishedStart)type.append(node('small','','Início publicado'));const source=td(),ss=sources(e);source.append(node('strong','',ss.length?`${ss.length} fonte(s)`:'Sem link'),node('small','',ss.length?[...new Set(ss.map(s=>String(s.player||'externo').toUpperCase()))].join(' / '):'Pendente'));const stat=td(),k=kind(e);stat.append(node('span','la41-state la41-'+k,labels[k]));const actions=td(),wrap=node('div','la41-row-actions');if(e.start){wrap.append(btn('↗ Links',()=>edit(e)),btn('▶ Testar',()=>testSource(e)));if(!available(e).length)wrap.lastChild.disabled=true;}wrap.append(helpers.broadcast(e,d));if(e.start){wrap.append(btn(e.automatic?'Ignorar':'Remover',()=>{if(confirm('Remover este item da grade?'))R.jojoLiveAct('live_delete',{kind:'windows',id:e.id})}));}actions.append(wrap);tr.append(tim,companyCell,eventCell,type,source,stat,actions);controls.body.append(tr)}
+    for(const e of selected){const tr=node('tr'),td=()=>node('td'),tim=td();tim.append(node('strong','',e.start?fmt(e.start,{weekday:'short',day:'2-digit',month:'2-digit'}):date(e).split('-').reverse().join('/')),node('small','la41-gold-text',e.start?fmt(e.start,{hour:'2-digit',minute:'2-digit'})+' BRT':'A confirmar'));const companyCell=td();companyCell.append(node('span','la41-company',co(e)));const eventCell=td();eventCell.append(node('strong','',e.title));if(e.end)eventCell.append(node('small','', 'Até '+R.jojoLiveDateTime(e.end)));const type=td();type.append(node('span','la41-purple-text',e.automatic?'● Automática':e.start?'● Manual':'● Horário a confirmar'));if(e.estimated||e.provisional)type.append(node('small','','Horário estimado'));if(e.publishedStart)type.append(node('small','','Início publicado'));const source=td(),ss=sources(e);source.append(node('strong','',ss.length?`${ss.length} fonte(s)`:'Sem link'),node('small','',ss.length?[...new Set(ss.map(s=>String(s.player||'externo').toUpperCase()))].join(' / '):'Pendente'));const stat=td(),k=kind(e);stat.append(node('span','la41-state la41-'+k,labels[k]));const actions=td(),wrap=node('div','la41-row-actions');if(e.start){wrap.append(btn('↗ Links',()=>edit(e)),btn('▶ Testar',()=>testSource(e)));if(!available(e).length)wrap.lastChild.disabled=true;}wrap.append(helpers.broadcast(e,d),override(e));if(e.start){wrap.append(btn(e.automatic?'Ignorar':'Remover',()=>{if(confirm('Remover este item da grade?'))R.jojoLiveAct('live_delete',{kind:'windows',id:e.id})}));}actions.append(wrap);tr.append(tim,companyCell,eventCell,type,source,stat,actions);controls.body.append(tr)}
     syncVisibility();
   }
   return {setTab,render};

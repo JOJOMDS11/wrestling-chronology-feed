@@ -1,8 +1,8 @@
-import {matchIdentity} from './legend-sync.js?v=20261201auth17';
+import {matchIdentity} from './legend-sync.js?v=2026120122';
 import {linkGroup,searchOptions} from './free-search.js?v=20261201auth17';
 // This is a dedicated immediate admin job, not the background notes queue.
-const refreshLocal=async(R,id,reference='',notify=()=>{})=>{
- let data=await R.jojoAccount('community_rc5_mass_cards_detail',{id,priority_notes:true,reference});
+const refreshLocal=async(R,id,reference='',notify=()=>{},mode='matches')=>{
+ let data=await R.jojoAccount('community_rc5_mass_cards_detail',{id,priority_notes:true,priority_mode:mode,reference});
  const deadline=Date.now()+150000;
  while(data.scan?.state==='working'&&data.scan?.job&&Date.now()<deadline){
   notify('Pesquisa prioritária em andamento · bases locais e fontes externas disponíveis…');
@@ -36,7 +36,7 @@ export function openWebNotes(R,event,match,{watchId,matchId,onSaved=()=>{}}={}){
 // Same authorized index search for event overview; never substitute match averages.
 export function bindShowSearch(R,event,score,reference,status){
  const box=document.createElement('div'),b=document.createElement('button');b.type='button';b.className='act secondary';b.textContent='↻ Buscar e preencher nota geral';
- b.onclick=async()=>{if(!R.jojoIsAdmin()||b.disabled)return;b.disabled=true;status.textContent='Consultando notas do show agora…';try{const scan=await refreshLocal(R,event.id,reference.value,msg=>{if(b.isConnected)status.textContent=msg;});const d=await R.jojoAccount('community_sync1928_event_cage_get',{id:event.id});if(!b.isConnected)return;const v=d.rating;if(v&&Number.isFinite(v.score)&&v.reference){if(score.value==='')score.value=v.score;if(!reference.value)reference.value=v.reference;status.textContent='Nota geral oficial carregada automaticamente.';R.jcRefreshSummaries?.(true);}else status.textContent=stateText(scan.scan?.state)+' · '+(scan.scan?.message||'Sem nota geral disponível.')+' · Não usamos média das lutas.';}catch(e){if(b.isConnected)status.textContent=e.message;}finally{b.disabled=false;}};box.append(b,manualLinks(event,'','show'));setTimeout(()=>{if(b.isConnected)b.click();},0);return box;
+ b.onclick=async()=>{if(!R.jojoIsAdmin()||b.disabled)return;b.disabled=true;status.textContent='Consultando notas do show agora…';try{const scan=await refreshLocal(R,event.id,reference.value,msg=>{if(b.isConnected)status.textContent=msg;},'show');const d=await R.jojoAccount('community_sync1928_event_cage_get',{id:event.id});if(!b.isConnected)return;const v=d.rating;if(v&&Number.isFinite(v.score)&&v.reference){if(score.value==='')score.value=v.score;if(!reference.value)reference.value=v.reference;status.textContent='Nota geral oficial carregada automaticamente.';R.jcRefreshSummaries?.(true);}else status.textContent=stateText(scan.scan?.state)+' · '+(scan.scan?.message||'Sem nota geral disponível.')+' · Não usamos média das lutas.';}catch(e){if(b.isConnected)status.textContent=e.message;}finally{b.disabled=false;}};box.append(b,manualLinks(event,'','show'));return box;
 }
 
 // Each request is bounded to one registered match; user confirms all found new values.
