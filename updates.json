@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T10:50:12.175259Z",
+  "generatedAt": "2026-12-02T19:00:00.232059Z",
   "events": [
     {
       "id": "aew:2025-10-22:dynamite",
@@ -2338,10 +2338,17 @@
           "url": "https://ok.ru/video/16827985431151",
           "label": "OK.ru · Revisão administrativa",
           "thumbnail": "https://iv.okcdn.ru/videoPreview?id=19190387837518&type=37&idx=1&scl=4&tkn=V6eWjkTE-UMRB_fJdGOBNDMcves&fn=external_8"
+        },
+        {
+          "type": "bilibili",
+          "videoId": "4801759098969088",
+          "url": "https://www.bilibili.tv/en/video/4801759098969088",
+          "label": "Bilibili · Revisão administrativa",
+          "thumbnail": "https://pic.bstarstatic.com/ugc/860518ee224ddce5fc1b1dd2e501ac2e.jpg@720w_405h_1e_1c_90q"
         }
       ],
       "description": "Previsão semanal automática para data futura; não confirma que a emissora realizará o show nesta data. Confirme a programação oficial antes de vincular vídeo.",
-      "approvedAt": "2026-11-28T17:21:56Z",
+      "approvedAt": "2026-12-02T15:43:53Z",
       "thumbnail": "https://pic.bstarstatic.com/ugc/860518ee224ddce5fc1b1dd2e501ac2e.jpg@720w_405h_1e_1c_90q"
     },
     {

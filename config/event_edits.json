@@ -1587,7 +1587,7 @@
       "updatedAt": "2026-11-30T19:58:34Z"
     },
     "manual1928:5417faef398f512415c76961": {
-      "revision": 3,
+      "revision": 4,
       "removed": [],
       "added": [
         {
@@ -1603,7 +1603,7 @@
       "sourceParts": {},
       "sourceEmbeds": {},
       "thumbnailUrl": "https://static.wikia.nocookie.net/puroresusystem/images/c/c0/NBOsakaposter2024.jpg/revision/latest?cb=20240211152342",
-      "updatedAt": "2026-11-30T21:17:32Z",
+      "updatedAt": "2026-12-02T14:51:41Z",
       "eventDate": "2024-02-11"
     },
     "manual1928:3120ed13acfc0fb2b813b2f1": {
@@ -1627,6 +1627,141 @@
       "sourceEmbeds": {},
       "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/en/6/69/WrestleMania_XL_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
       "updatedAt": "2026-12-01T01:05:46Z"
+    },
+    "auto:wwe:2026-12-01:nxt": {
+      "revision": 2,
+      "removed": [],
+      "added": [
+        {
+          "type": "okru",
+          "videoId": "17878683421311",
+          "url": "https://ok.ru/video/17878683421311",
+          "label": "Adição manual · okru",
+          "part": 0,
+          "partTotal": 0
+        },
+        {
+          "type": "okru",
+          "videoId": "16702591077076",
+          "url": "https://ok.ru/video/16702591077076",
+          "label": "Adição manual · okru",
+          "part": 0,
+          "partTotal": 0
+        }
+      ],
+      "sourceThumbnails": {},
+      "sourceParts": {},
+      "sourceEmbeds": {},
+      "thumbnailUrl": "https://www.wwe.com/f/styles/wwe_16_9_xl/public/2026/12/20261124_NXT_Match_FatalFourWay_16x9_tonight.jpg",
+      "updatedAt": "2026-12-02T13:24:16Z"
+    },
+    "auto:wwe:2026-11-04:nxt": {
+      "revision": 2,
+      "removed": [],
+      "added": [
+        {
+          "type": "okru",
+          "videoId": "17972703726176",
+          "url": "https://ok.ru/video/17972703726176",
+          "label": "Adição manual · okru",
+          "part": 0,
+          "partTotal": 0
+        }
+      ],
+      "sourceThumbnails": {},
+      "sourceParts": {},
+      "sourceEmbeds": {},
+      "thumbnailUrl": "https://www.wwe.com/f/styles/wwe_16_9_s/public/video/thumb/2026/11/dchinxt940_09_yt_rev_1.jpg",
+      "updatedAt": "2026-12-02T13:26:44Z"
+    },
+    "1998-12-27:starrcade": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "sourceParts": {
+        "archive|https://archive.org/download/06-wcw-n-wo-the-great-american-bash-1998/12%20WCW%20nWo%20Starrcade%201998.mp4": {
+          "part": 0,
+          "partTotal": 0
+        },
+        "archive|https://archive.org/download/dec.-27-1998/DEC.%2027%2C%201998.mp4": {
+          "part": 0,
+          "partTotal": 0
+        },
+        "archive|https://archive.org/download/Jan-5-1998-Dec-28-1998-2/12%2027%201998%20SC.mp4": {
+          "part": 0,
+          "partTotal": 0
+        },
+        "youtube|TcqsxZVbPmg": {
+          "part": 0,
+          "partTotal": 0
+        },
+        "archive|https://archive.org/download/wcwwrestling/WCW%20PPV/1998/WCW%20Starrcade%201998.mp4": {
+          "part": 0,
+          "partTotal": 0
+        }
+      },
+      "sourceEmbeds": {},
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/en/3/3a/Starrcade98.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+      "updatedAt": "2026-12-02T13:33:22Z"
+    },
+    "auto:tna:2026-11-27:xplosion": {
+      "revision": 1,
+      "removed": [],
+      "added": [
+        {
+          "type": "youtube",
+          "videoId": "ZWQhvcKSyU4",
+          "url": "https://www.youtube.com/watch?v=ZWQhvcKSyU4",
+          "label": "Adição manual · youtube",
+          "part": 0,
+          "partTotal": 0
+        }
+      ],
+      "sourceThumbnails": {},
+      "sourceParts": {},
+      "sourceEmbeds": {},
+      "thumbnailUrl": "https://i.ibb.co/CKBYhvFW/46266a50215b.png",
+      "updatedAt": "2026-12-02T15:39:14Z"
+    },
+    "manual1928:2d5725186160f0a3a0ad399c": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "sourceParts": {},
+      "sourceEmbeds": {},
+      "thumbnailUrl": "https://s1.dmcdn.net/v/hJxJ21h2bfuYAkBqu/x720",
+      "updatedAt": "2026-12-02T15:43:18Z"
+    },
+    "manual1928:7d5924e486606e154c7b4b7a": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "sourceParts": {},
+      "sourceEmbeds": {},
+      "thumbnailUrl": "https://turnbuckletimes.com/wp-content/uploads/2026/11/World-Tag-League-2026-Day-5-Nov-28th.jpg",
+      "updatedAt": "2026-12-02T15:53:27Z"
+    },
+    "manual1928:e98a27a0eef61a915582e852": {
+      "revision": 3,
+      "removed": [],
+      "added": [
+        {
+          "type": "youku",
+          "videoId": "XMzI5MTk1Mzc0OA==",
+          "url": "https://player.youku.com/embed/XMzI5MTk1Mzc0OA==",
+          "label": "Adição manual · youku",
+          "part": 0,
+          "partTotal": 0
+        }
+      ],
+      "sourceThumbnails": {},
+      "sourceParts": {},
+      "sourceEmbeds": {},
+      "thumbnailUrl": "https://i.pinimg.com/736x/13/50/c9/1350c9c2250aabc48c38e36e353ad4b0.jpg",
+      "updatedAt": "2026-12-02T18:53:55Z"
     }
   },
   "manualEvents": {
