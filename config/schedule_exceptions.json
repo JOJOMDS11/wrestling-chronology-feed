@@ -984,6 +984,30 @@
       "provisional": false,
       "sources": [],
       "status": "awaiting_video"
+    },
+    {
+      "id": "auto:wwe:2026-11-30:raw",
+      "company": "wwe",
+      "date": "2026-11-30",
+      "year": 2026,
+      "title": "Monday Night RAW",
+      "show": "RAW",
+      "official_url": "https://www.wwe.com/shows/raw/2026-11-30",
+      "provisional": false,
+      "sources": [],
+      "status": "awaiting_video"
+    },
+    {
+      "id": "auto:wwe:2026-12-01:nxt",
+      "company": "wwe",
+      "date": "2026-12-01",
+      "year": 2026,
+      "title": "WWE NXT",
+      "show": "NXT",
+      "official_url": "https://www.wwe.com/shows/wwenxt/2026-12-01",
+      "provisional": false,
+      "sources": [],
+      "status": "awaiting_video"
     }
   ],
   "suppressedForecasts": [

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-11-30T22:40:07.205229Z",
+  "checkedAt": "2026-12-02T06:59:24.523631Z",
   "source": "Wikipedia (referências históricas independentes, não calendário oficial nem fontes de vídeo)",
   "sources": {
     "wwe": {
@@ -52,8 +52,8 @@
         "2027": 2
       },
       "url": "https://en.wikipedia.org/wiki/List_of_WWE_pay-per-view_and_livestreaming_supercards",
-      "checkedAt": "2026-11-30T22:40:07.205229+00:00",
-      "lastSuccessAt": "2026-11-30T22:40:07.205229+00:00"
+      "checkedAt": "2026-12-02T06:59:24.523631+00:00",
+      "lastSuccessAt": "2026-12-02T06:59:24.523631+00:00"
     },
     "wcw": {
       "status": "updated",
@@ -80,8 +80,8 @@
         "2001": 3
       },
       "url": "https://en.wikipedia.org/wiki/List_of_JCP/WCW_closed-circuit_events_and_pay-per-view_events",
-      "checkedAt": "2026-11-30T22:40:07.205229+00:00",
-      "lastSuccessAt": "2026-11-30T22:40:07.205229+00:00"
+      "checkedAt": "2026-12-02T06:59:24.523631+00:00",
+      "lastSuccessAt": "2026-12-02T06:59:24.523631+00:00"
     },
     "ecw": {
       "status": "updated",
@@ -94,8 +94,8 @@
         "2001": 1
       },
       "url": "https://en.wikipedia.org/wiki/List_of_ECW_supercards_and_pay-per-view_events",
-      "checkedAt": "2026-11-30T22:40:07.205229+00:00",
-      "lastSuccessAt": "2026-11-30T22:40:07.205229+00:00"
+      "checkedAt": "2026-12-02T06:59:24.523631+00:00",
+      "lastSuccessAt": "2026-12-02T06:59:24.523631+00:00"
     },
     "tna": {
       "status": "updated",
@@ -128,8 +128,8 @@
         "2026": 8
       },
       "url": "https://en.wikipedia.org/wiki/List_of_TNA_pay-per-view_and_livestreaming_events",
-      "checkedAt": "2026-11-30T22:40:07.205229+00:00",
-      "lastSuccessAt": "2026-11-30T22:40:07.205229+00:00"
+      "checkedAt": "2026-12-02T06:59:24.523631+00:00",
+      "lastSuccessAt": "2026-12-02T06:59:24.523631+00:00"
     },
     "roh": {
       "status": "updated",
@@ -157,8 +157,8 @@
         "2026": 4
       },
       "url": "https://en.wikipedia.org/wiki/List_of_Ring_of_Honor_pay-per-view_and_livestreaming_events",
-      "checkedAt": "2026-11-30T22:40:07.205229+00:00",
-      "lastSuccessAt": "2026-11-30T22:40:07.205229+00:00"
+      "checkedAt": "2026-12-02T06:59:24.523631+00:00",
+      "lastSuccessAt": "2026-12-02T06:59:24.523631+00:00"
     },
     "aew": {
       "status": "updated",
@@ -175,12 +175,12 @@
         "2027": 1
       },
       "url": "https://en.wikipedia.org/wiki/List_of_All_Elite_Wrestling_pay-per-view_events",
-      "checkedAt": "2026-11-30T22:40:07.205229+00:00",
-      "lastSuccessAt": "2026-11-30T22:40:07.205229+00:00"
+      "checkedAt": "2026-12-02T06:59:24.523631+00:00",
+      "lastSuccessAt": "2026-12-02T06:59:24.523631+00:00"
     },
     "njpw": {
       "status": "updated",
-      "count": 406,
+      "count": 411,
       "yearCounts": {
         "1989": 1,
         "1990": 2,
@@ -198,9 +198,9 @@
         "2002": 4,
         "2003": 5,
         "2004": 4,
-        "2005": 4,
-        "2006": 1,
-        "2007": 3,
+        "2005": 5,
+        "2006": 3,
+        "2007": 5,
         "2008": 8,
         "2009": 10,
         "2010": 4,
@@ -223,8 +223,8 @@
         "2027": 3
       },
       "url": "https://en.wikipedia.org/wiki/List_of_major_NJPW_events",
-      "checkedAt": "2026-11-30T22:40:07.205229+00:00",
-      "lastSuccessAt": "2026-11-30T22:40:07.205229+00:00"
+      "checkedAt": "2026-12-02T06:59:24.523631+00:00",
+      "lastSuccessAt": "2026-12-02T06:59:24.523631+00:00"
     },
     "nxt": {
       "status": "updated",
@@ -240,8 +240,8 @@
         "2021": 5
       },
       "url": "https://en.wikipedia.org/wiki/NXT_TakeOver",
-      "checkedAt": "2026-11-30T22:40:07.205229+00:00",
-      "lastSuccessAt": "2026-11-30T22:40:07.205229+00:00"
+      "checkedAt": "2026-12-02T06:59:24.523631+00:00",
+      "lastSuccessAt": "2026-12-02T06:59:24.523631+00:00"
     }
   },
   "events": [
@@ -7036,6 +7036,20 @@
       "referenceOnly": true
     },
     {
+      "id": "wiki:njpw:2005-02-20:new-year-gold-series",
+      "company": "njpw",
+      "date": "2005-02-20",
+      "year": 2005,
+      "title": "New Year Gold Series",
+      "show": "PPV",
+      "official_url": "https://en.wikipedia.org/wiki/List_of_major_NJPW_events",
+      "referenceUrl": "https://en.wikipedia.org/wiki/List_of_major_NJPW_events",
+      "referenceType": "wikipedia",
+      "status": "reference_only",
+      "sources": [],
+      "referenceOnly": true
+    },
+    {
       "id": "wiki:wwe:2005-02-20:no-way-out",
       "company": "wwe",
       "date": "2005-02-20",
@@ -7708,6 +7722,20 @@
       "referenceOnly": true
     },
     {
+      "id": "wiki:njpw:2006-10-09:explosion",
+      "company": "njpw",
+      "date": "2006-10-09",
+      "year": 2006,
+      "title": "Explosion",
+      "show": "PPV",
+      "official_url": "https://en.wikipedia.org/wiki/List_of_major_NJPW_events",
+      "referenceUrl": "https://en.wikipedia.org/wiki/List_of_major_NJPW_events",
+      "referenceType": "wikipedia",
+      "status": "reference_only",
+      "sources": [],
+      "referenceOnly": true
+    },
+    {
       "id": "wiki:tna:2006-10-22:bound-for-glory",
       "company": "tna",
       "date": "2006-10-22",
@@ -7772,6 +7800,20 @@
       "show": "PPV",
       "official_url": "https://en.wikipedia.org/wiki/List_of_WWE_pay-per-view_and_livestreaming_supercards",
       "referenceUrl": "https://en.wikipedia.org/wiki/List_of_WWE_pay-per-view_and_livestreaming_supercards",
+      "referenceType": "wikipedia",
+      "status": "reference_only",
+      "sources": [],
+      "referenceOnly": true
+    },
+    {
+      "id": "wiki:njpw:2006-12-10:circuit-2006-final-next-progress",
+      "company": "njpw",
+      "date": "2006-12-10",
+      "year": 2006,
+      "title": "Circuit 2006 FINAL ~ NEXT PROGRESS ~",
+      "show": "PPV",
+      "official_url": "https://en.wikipedia.org/wiki/List_of_major_NJPW_events",
+      "referenceUrl": "https://en.wikipedia.org/wiki/List_of_major_NJPW_events",
       "referenceType": "wikipedia",
       "status": "reference_only",
       "sources": [],
@@ -7876,6 +7918,20 @@
       "referenceOnly": true
     },
     {
+      "id": "wiki:njpw:2007-02-18:circuit-2007-new-japan-ism",
+      "company": "njpw",
+      "date": "2007-02-18",
+      "year": 2007,
+      "title": "Circuit 2007 New Japan ISM",
+      "show": "PPV",
+      "official_url": "https://en.wikipedia.org/wiki/List_of_major_NJPW_events",
+      "referenceUrl": "https://en.wikipedia.org/wiki/List_of_major_NJPW_events",
+      "referenceType": "wikipedia",
+      "status": "reference_only",
+      "sources": [],
+      "referenceOnly": true
+    },
+    {
       "id": "wiki:wwe:2007-02-18:no-way-out",
       "company": "wwe",
       "date": "2007-02-18",
@@ -7912,6 +7968,20 @@
       "show": "PPV",
       "official_url": "https://en.wikipedia.org/wiki/List_of_WWE_pay-per-view_and_livestreaming_supercards",
       "referenceUrl": "https://en.wikipedia.org/wiki/List_of_WWE_pay-per-view_and_livestreaming_supercards",
+      "referenceType": "wikipedia",
+      "status": "reference_only",
+      "sources": [],
+      "referenceOnly": true
+    },
+    {
+      "id": "wiki:njpw:2007-04-13:circuit-2007-new-japan-brave",
+      "company": "njpw",
+      "date": "2007-04-13",
+      "year": 2007,
+      "title": "Circuit 2007 New Japan Brave",
+      "show": "PPV",
+      "official_url": "https://en.wikipedia.org/wiki/List_of_major_NJPW_events",
+      "referenceUrl": "https://en.wikipedia.org/wiki/List_of_major_NJPW_events",
       "referenceType": "wikipedia",
       "status": "reference_only",
       "sources": [],
