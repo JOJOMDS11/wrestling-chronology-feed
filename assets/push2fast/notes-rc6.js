@@ -1,4 +1,4 @@
-import {mountNotesLibrary,notesLink} from './admin-mega21.js?v=2026120222';
+import {mountNotesLibrary,notesLink} from './admin-mega21.js?v=2026120223';
 import {linkGroup,searchOptions} from './free-search.js?v=20261201auth17';
 import {bindShowSearch} from './web-notes-rc112.js?v=2026120122';
 import {metadataApi} from './cards-admin-rc7.js?v=2026120122';

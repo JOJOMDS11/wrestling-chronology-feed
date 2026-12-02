@@ -58,10 +58,11 @@ export function mountNotesLibrary(R,host){
   box.addEventListener('toggle',()=>{if(box.open)run('notes_status')()});
   host.append(box);
   const show=E('details','','jc-panel'),info=E('p','','jc-note'),check=E('input');check.type='checkbox';
-  const label=E('label','Ativar prioridade CAGEMATCH dos shows (até 2 eventos/hora)');label.prepend(check);
-  const load=async(action='show_status',body={})=>{try{const d=await api(R,action,body);check.checked=d.enabled;info.textContent=[d.enabled?'Ativo':'Desativado',d.authorizedDirect?'Acesso direto autorizado na configuração':'Somente bases locais autorizadas; acesso direto desativado','Notas gerais cadastradas: '+d.totalSaved,'Próxima: '+date(d.nextAt),...Object.entries(d.counts||{}).map(([k,v])=>k+': '+v)].join(' · ');}catch(e){info.textContent=e.message;}};
+  const label=E('label','Ativar prioridade CAGEMATCH dos shows (até 1 evento/hora)');label.prepend(check);
+  const load=async(action='show_status',body={})=>{try{const d=await api(R,action,body);check.checked=d.enabled;info.textContent=[d.enabled?'Ativo':'Desativado',d.authorizedDirect?'Acesso direto autorizado na configuração':'Somente bases locais autorizadas; acesso direto desativado','Notas gerais cadastradas: '+d.totalSaved,d.last?.state==='waiting_for_authorized_source'?'Aguardando fonte local autorizada':'','Próxima: '+date(d.nextAt),...Object.entries(d.counts||{}).map(([k,v])=>k+': '+v)].join(' · ');}catch(e){info.textContent=e.message;}};
   show.append(E('summary','Operação notas gerais · CAGEMATCH FREE'),label,B('Salvar configuração',()=>load('show_config',{enabled:check.checked})),B('Atualizar progresso',()=>load()),info);
   show.addEventListener('toggle',()=>{if(show.open)load();});host.append(show);
+  mountRatingsFree(R,host);
 }
 
 export function mountSourceReview(R,host){
@@ -95,4 +96,32 @@ export function mountSourceReview(R,host){
   kind.onchange=run('sources_status');box.append(controls,status,listing);
   box.addEventListener('toggle',()=>{if(box.open)run('sources_status')()});
   host.after(box);
+}
+
+
+function mountRatingsFree(R,host){
+  const panel=E('details','','jc-panel'),stat=E('p','','jc-note'),recent=E('div'),sources=E('div'),report=E('p','','jc-note'),list=E('div');
+  panel.append(E('summary','Operação Ratings FREE · WON e bases locais'));
+  const won=E('input');won.type='checkbox';const local=E('input');local.type='checkbox';
+  const wl=E('label','WON Wikipédia · até 5 shows / 30 min');wl.prepend(won);
+  const ll=E('label','Publicar evidências locais aprovadas');ll.prepend(local);
+  const controls=E('div','','rc5-card-actions');controls.append(wl,ll);
+  const words={identity:'Identidade divergente',conflict:'Valores conflitantes',reference:'Referência inválida',match_reference_missing:'Sem referência individual CAGEMATCH',invalid:'Nota inválida'};
+  const dict=(o={})=>Object.entries(o).map(([k,v])=>(words[k]||k)+': '+v).join(' · ');
+  async function load(){try{
+    const d=await api(R,'ratings_status');won.checked=d.won.enabled;local.checked=d.local.enabled;
+    const t=d.won.totals||{};
+    stat.textContent=[d.paused?'Pausa global ativa':'', 'WON '+(d.won.enabled?'ativo':'desativado'), 'Shows consultados '+(t.processed||0),'Notas citadas '+(t.found||0),'Novas vinculadas '+(t.linked||0),'Revisão '+(t.review||0),'Chamadas Wikimedia '+(t.calls||0),'Tavily 0 · Serper 0','Próxima elegibilidade '+date(d.won.nextAt),'Última rodada '+date(d.won.lastAt),d.won.last?.state||'Ainda sem rodada','Aprovações locais '+d.local.approvals,'Vínculos locais '+dict(d.local.linked),'Shows CAGEMATCH: '+d.show.totalSaved+' cadastrados; '+d.show.inbox+' na base de importação'].filter(Boolean).join(' · ');
+    recent.replaceChildren();for(const r of d.won.recent||[]){const a=r.detail||{};recent.append(E('p',[r.event_id,r.state,(a.mentions||0)+' citadas',(a.linked||0)+' novas',(a.review||0)+' revisão',a.page?'Wikipédia: '+a.page:''].filter(Boolean).join(' · '),'jc-note'));}
+  }catch(e){stat.textContent=e.message;}}
+  async function config(kind,enabled){try{await api(R,'ratings_config',{kind,enabled});await load();}catch(e){stat.textContent=e.message;}}
+  controls.append(B('Salvar WON',()=>config('won',won.checked)),B('Salvar bases locais',()=>config('local',local.checked)),B('Atualizar progresso',load));
+  const source=E('select'),field=E('select');for(const x of ['wrestlingbi','historical_won','extra_csv','cache','authorized_export'])source.add(new Option(x,x));for(const [x,y] of [['won','WON'],['cage','CAGEMATCH lutas']])field.add(new Option(y,x));
+  const doc=E('input');doc.type='text';doc.maxLength=800;doc.placeholder='Referência da autorização/licença dos dados';doc.setAttribute('aria-label','Documento de permissão de reuso');
+  const confirmUse=E('input');confirmUse.type='checkbox';const cl=E('label','Conferi a procedência e possuo permissão documentada de reutilização');cl.prepend(confirmUse);
+  let preview=null;const approval=B('Aprovar lote conferido',async()=>{if(!preview||!confirmUse.checked||doc.value.trim().length<16)return;try{const d=await api(R,'ratings_approve',{source:preview.source,field:preview.field,token:preview.token,document:doc.value.trim(),confirmed:true});report.textContent=d.approvedNow+' evidências aprovadas e enfileiradas; não são necessariamente notas novas.';preview=null;approval.disabled=true;confirmUse.checked=false;await load();}catch(e){report.textContent=e.message;}});approval.disabled=true;
+  function invalidate(){preview=null;approval.disabled=true;confirmUse.checked=false;list.replaceChildren();}source.onchange=invalidate;field.onchange=invalidate;
+  const previewBtn=B('Prévia do lote',async()=>{invalidate();try{preview=await api(R,'ratings_preview',{source:source.value,field:field.value});report.textContent=preview.pending+' elegíveis ainda não aprovadas · '+dict(preview.blocked);for(const r of preview.sample||[]){const row=E('p',[r.date,r.event,r.label,r.score].join(' · '),'jc-note');const a=E('a',' Fonte ↗');a.href=r.reference;a.target='_blank';a.rel='noopener noreferrer';row.append(a);list.append(row);}approval.disabled=!(preview.pending>0);}catch(e){report.textContent=e.message;}});
+  sources.append(E('h4','Revisão em lote por fonte e tipo de nota'),E('p','A licença do software não concede por si só direitos sobre dados de terceiros. Nenhuma fonte em review_required é liberada automaticamente. IDs internos dos CSVs não são referências CAGEMATCH.','jc-note'),source,field,previewBtn,report,list,doc,cl,approval);
+  panel.append(controls,stat,recent,sources);panel.addEventListener('toggle',()=>{if(panel.open)load();});host.append(panel);
 }

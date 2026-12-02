@@ -1,4 +1,4 @@
-import {mountAdmin1937} from './admin1937.js?v=2026120222';
+import {mountAdmin1937} from './admin1937.js?v=2026120223';
 import {installShare,incomingLink} from './share.js?v=20116';
 import {installGarimpo} from './garimpo.js?v=2026120122';
 import {installPartial} from './partial-matches.js?v=2026120122';
