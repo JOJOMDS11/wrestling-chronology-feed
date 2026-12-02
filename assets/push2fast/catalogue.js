@@ -2,7 +2,7 @@ import {addCoverStatus} from './cover-status21.js?v=2026120122';
 import {multipartLabel} from './multipart1943.js?v=20116';
 import {displayEventTitle,stage,eventName} from './identity1940.js?v=20116';
 import {loadPartialIndex,enrichPreview,partialInfo,hasContent,contentFits,partialText} from './partial-index.js?v=20116';
-import {loadManualEvents} from './legend-sync.js?v=2026120237';
+import {loadManualEvents} from './legend-sync.js?v=2026120236';
 // JOJO PUSH 2 FAST — catalogue
 // Shared state is passed explicitly through the runtime; no globals or eval.
 export function create_catalogue(__jojoRuntime){
