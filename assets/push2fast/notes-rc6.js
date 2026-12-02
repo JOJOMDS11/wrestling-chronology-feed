@@ -1,9 +1,9 @@
 import {mountNotesLibrary,notesLink} from './admin-mega21.js?v=2026120240';
 import {linkGroup,searchOptions} from './free-search.js?v=2026120238';
-import {bindShowSearch} from './web-notes-rc112.js?v=2026120240';
-import {metadataApi} from './cards-admin-rc7.js?v=2026120240';
+import {bindShowSearch} from './web-notes-rc112.js?v=2026120242';
+import {metadataApi} from './cards-admin-rc7.js?v=2026120242';
 import {ratingReveal} from './ratings-preference-rc9.js?v=20116';
-import {exactEvent,openSync} from './legend-sync.js?v=2026120240';
+import {exactEvent,openSync} from './legend-sync.js?v=2026120242';
 const E=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;return n;};
 const B=(label,fn)=>{const b=E('button',label,'act secondary');b.type='button';b.onclick=fn;return b;};
 export function mergeHistoricalRatings(base,extra){

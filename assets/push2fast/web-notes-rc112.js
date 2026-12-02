@@ -1,6 +1,6 @@
-import {mountCardCapture} from './card-capture38.js?v=2026120240';
-import {ratingImportBox} from './cage37.js?v=2026120240';
-import {matchIdentity} from './legend-sync.js?v=2026120240';
+import {mountCardCapture} from './card-capture38.js?v=2026120242';
+import {ratingImportBox} from './cage37.js?v=2026120242';
+import {matchIdentity} from './legend-sync.js?v=2026120242';
 import {linkGroup,searchOptions} from './free-search.js?v=2026120238';
 // This is a dedicated immediate admin job, not the background notes queue.
 export const refreshLocal=async(R,id,reference='',notify=()=>{},mode='matches',extra={})=>{

@@ -72,6 +72,20 @@
       "url": "https://www.bilibili.tv/en/space/1944433218",
       "label": "STARDOM Bilibili 03",
       "enabled": true
+    },
+    {
+      "id": "youku-japan-pw",
+      "platform": "youku",
+      "url": "https://www.youku.com/profile/index/?uid=UMTgyNDc4MjM5Ng==",
+      "label": "Youku · Japan PW · NJPW, NOAH, AJPW, DDT, Marigold, SEAdLINNNG, BASARA, Ganbare, Sendai Girls, TJPW e Stardom",
+      "enabled": true
+    },
+    {
+      "id": "youku-diconambrose",
+      "platform": "youku",
+      "url": "https://www.youku.com/profile/index/?uid=UMzk5NjEzOTcwNA==",
+      "label": "Youku · DiconAmbrose · AEW, NJPW, TNA, ROH, NOAH, AJPW, TJPW, Dragon Gate, Stardom e Marigold",
+      "enabled": true
     }
   ],
   "video_examples_for_review": [

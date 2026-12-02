@@ -67,31 +67,31 @@ function inText(text){
 
 export function collectRatingProposals(raw,event,label,kind,parse,canonical){
  const capture=blocks(String(raw||'').slice(0,300000));
- const related=new Map(),candidates=[];
- const identities=(items)=>items.map(x=>typeof x==='object'&&x?String(x.title||'')+' '+String(x.context||''):'');
- for(const item of [...capture.links,...capture.blocks.flatMap(b=>b.links)]){
-  const ref=canonical(matchRef(item)||'',kind);
-  if(ref&&sameIdentity(identities([item])[0],event,label,kind))related.set(ref,true);
- }
+ const candidates=[];
+ const identities=(items)=>items.map(x=>typeof x==='object'&&x?String(x.title||'')+' '+String(x.context||''):'' );
+ const refsFor=(items,field)=>UNIQUE(items.map(x=>canonical(matchRef(x)||'',kind,field)).filter(Boolean));
  for(const block of capture.blocks){
   const sources=[...block.links,...inText(block.text)];
-  const refs=UNIQUE(sources.map(x=>canonical(matchRef(x)||'',kind)).filter(Boolean));
-  const allRefs=UNIQUE(sources.flatMap(x=>[canonical(matchRef(x)||'','match'),canonical(matchRef(x)||'','show')]).filter(Boolean));
-  // A block with other matches is not a safe association for any of them.
-  if(refs.length>1||kind==='show'&&allRefs.some(r=>r.includes('id=111')))continue;
+  const cageRefs=refsFor(sources,'cage');
+  const wonRefs=refsFor(sources,'won');
+  const eventRefs=refsFor(sources,'event');
+  // A single field cannot be attributed to multiple competing pages.
+  if(cageRefs.length>1||wonRefs.length>1)continue;
   const context=[block.text,...identities(block.links)].join('\n');
-  const exact= sameIdentity(context,event,label,kind) || refs.length===1 && related.has(refs[0]) &&
-    datesIn(context).every(day=>day===event?.date) &&
-    (kind==='show'||sides(label).every(side=>side.every(name=>includes(norm(block.text),name))));
+  const exact=sameIdentity(context,event,label,kind);
   if(!exact)continue;
-  const ref=refs[0]|| (related.size===1?related.keys().next().value:'');
-  if(!ref)continue;
+  // Whole-card snippets are retained only as a review proposal. The card-table
+  // parser below performs the one-row-to-one-match association before saving.
   const found=parse(block.text,'',kind);
-  if(found.won.length||found.cage.length)candidates.push({ref,won:found.won,cage:found.cage,text:block.text.slice(0,3500)});
+  if(found.won.length||found.cage.length){
+   candidates.push({ref:cageRefs[0]||'',refs:cageRefs,wonRefs,cageRefs,eventRefs,
+    won:found.won,cage:found.cage,votes:null,text:block.text.slice(0,3500)});
+  }
  }
- const refs=UNIQUE(candidates.map(c=>c.ref));
- if(refs.length!==1)return {refs,won:[],cage:[],conflict:refs.length>1,candidates};
- const won=UNIQUE(candidates.flatMap(x=>x.won)),cage=UNIQUE(candidates.flatMap(x=>x.cage));
- return {refs,won,cage,conflict:won.length>1||cage.length>1,candidates};
+ const refs=UNIQUE(candidates.flatMap(c=>c.cageRefs||[]));
+ const wonRefs=UNIQUE(candidates.flatMap(c=>c.wonRefs||[]));
+ const eventRefs=UNIQUE(candidates.flatMap(c=>c.eventRefs||[]));
+ const won=UNIQUE(candidates.flatMap(c=>c.won)),cage=UNIQUE(candidates.flatMap(c=>c.cage));
+ return {refs,wonRefs,cageRefs:refs,eventRefs,won,cage,
+  conflict:won.length>1||cage.length>1||refs.length>1||wonRefs.length>1,candidates};
 }
-

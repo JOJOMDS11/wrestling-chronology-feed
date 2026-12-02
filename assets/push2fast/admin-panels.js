@@ -5,8 +5,8 @@ import {linkGroup,searchOptions} from './free-search.js?v=2026120238';
 import {cageControls} from './cage2001.js?v=20261201auth17';
 import {detectPart} from './multipart1943.js?v=20116';
 import {chooseEvent,namedMatch,stage,eventName,numericDates,displayEventTitle,normalized} from './identity1940.js?v=20116';
-import {openPartialEditor} from './partial-matches.js?v=2026120240';
-import {mountDmMonitor,isDmUrl} from './dm-monitor.js?v=2026120240';
+import {openPartialEditor} from './partial-matches.js?v=2026120242';
+import {mountDmMonitor,isDmUrl} from './dm-monitor.js?v=2026120242';
 import {mountAdminTools} from './admin-tools.js?v=20116';
 // JOJO PUSH 2 FAST — admin-panels
 // Shared state is passed explicitly through the runtime; no globals or eval.
@@ -322,39 +322,103 @@ function initReviewPanel(){
  function updateBadge(){var n=pendingList().length,b=(0,__jojoRuntime.$)('autoMatchBadge');(0,__jojoRuntime.txt)(b,String(n));b.hidden=!n}
  var target38=null,page38=0,size38=25,selected38=new Map(),selectionOwner38=null;var panel=(0,__jojoRuntime.$)('reviewPanel'),grid=(0,__jojoRuntime.$)('reviewCandidates'),message=(0,__jojoRuntime.$)('reviewMessage'),dialog=(0,__jojoRuntime.$)('reviewDialog');
  function setMsg(s){(0,__jojoRuntime.txt)(message,s)}
+ function sourceApiBase(){
+  if(cfg)return Promise.resolve(String(cfg).replace(/\/+$/,''));
+  return fetch('./config/monitor_api.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('API indisponível');return r.json()}).then(c=>{
+   const base=String(c.apiBase||'').replace(/\/+$/,'');if(!/^https:\/\/[^/\s?#]+$/i.test(base))throw Error('API HTTPS inválida');return base;
+  });
+ }
+ function sourceKeyValue(){
+  const input=(0,__jojoRuntime.$)('reviewSourceKey');
+  let value=String(input?.value||__jojoRuntime.jojoMemberSession?.token||'').trim();
+  if(!value&&!__jojoRuntime.jojoMemberSession?.token&&typeof __jojoRuntime.jojoPromptMaster==='function'){value=String(__jojoRuntime.jojoPromptMaster('Master Key da Oracle para gerenciar fontes:')||'').trim();if(input&&value)input.value=value;}
+  return value;
+ }
+ function manageSource(action,profile,enabled){
+  return sourceApiBase().then(base=>{
+   const body={key:sourceKeyValue(),action};
+   if(profile?.id)body.id=profile.id;
+   if(action==='add'||action==='update'){
+    body.url=(0,__jojoRuntime.$)('reviewSourceUrl').value.trim();
+    body.label=(0,__jojoRuntime.$)('reviewSourceLabel').value.trim();
+   }
+   if(action==='set_enabled')body.enabled=!!enabled;
+   if(!body.key)throw Error('Entre na conta administradora ou informe a Master Key.');
+   return fetch(base+'/api/jojo-monitor/sources/manage',{method:'POST',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>r.json().catch(()=>({message:'Resposta inválida da Oracle'})).then(d=>{if(!r.ok)throw Error(d.message||'Não foi possível alterar a fonte');return d;}));
+  });
+ }
+ var sourceEditingId='';
+ function resetSourceForm(){
+  sourceEditingId='';
+  const id=(0,__jojoRuntime.$)('reviewSourceId'),url=(0,__jojoRuntime.$)('reviewSourceUrl'),label=(0,__jojoRuntime.$)('reviewSourceLabel'),submit=(0,__jojoRuntime.$)('reviewSourceSubmit'),cancel=(0,__jojoRuntime.$)('reviewSourceCancel'),key=(0,__jojoRuntime.$)('reviewSourceKey');
+  if(id)id.value='';if(url)url.value='';if(label)label.value='';if(submit)submit.textContent='Cadastrar fonte';if(cancel)cancel.hidden=true;
+  if(key&&!__jojoRuntime.jojoMemberSession?.token)key.value='';
+ }
  function loadReviewProfiles(){
   if(dmMonitor)dmMonitor.refresh().catch(e=>{const node=document.querySelector('#jl1924Dm [role="status"]');if(node)node.textContent=e.message});
   var links=(0,__jojoRuntime.$)('reviewSourcesLinks'),note=(0,__jojoRuntime.$)('reviewSourcesNote'),filter=(0,__jojoRuntime.$)('reviewProfile');
-  return fetch('./config/monitored_sources.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('Configuração das fontes indisponível');return r.json()}).then(function(config){
-   var profiles=(config.profiles||[]).filter(function(p){return p&&p.enabled&&p.id!=='okru-group-57754900103204'&&/^https:\/\//.test(p.url||'')});
-   profiles.push({id:'Internet Archive',platform:'archive',url:'https://archive.org/',label:'Internet Archive · API pública de metadados',enabled:true});
-   var old=filter.value;filter.replaceChildren(new Option('Todos os perfis',''));
-   profiles.forEach(function(p){filter.add(new Option(p.label||p.id,p.id))});
-   if(profiles.some(function(p){return p.id===old}))filter.value=old;
-   function display(report){
-    var found=new Map(((report&&report.profiles)||[]).map(function(p){return [p.id,p]}));
-    var status={lista_lida:'Leitura OK',lista_parcial:'Leitura parcial (alguns vídeos não aparecem)',acesso_restrito:'Acesso restrito',sessao_ou_acesso_restrito:'Sessão restrita',sem_links_visiveis:'Sem vídeos detectáveis',consulta_falhou:'Falha na leitura',limite_requisicoes:'Limite do provedor',url_invalida:'Configuração não reconhecida (relatório antigo ou endereço sem suporte)',coleta_archive_separada:'Descoberta por metadados no GitHub',coleta_oracle_pendente:'Coleta pelo robô Oracle (aguardando relatório)'};
-    links.replaceChildren();const make=(tag,text='',cls='')=>{const e=document.createElement(tag);e.textContent=text;e.className=cls;return e};const wrap=make('div','','jf42-table-wrap'),table=make('table','','jf42-table'),head=make('thead'),tr=make('tr');for(const t of ['Plataforma','Nome do perfil / canal','Companhia / conteúdo','Link do perfil','Vídeos encontrados','Última coleta','Status','Ações operacionais'])tr.append(make('th',t));head.append(tr);table.append(head);const body=make('tbody');const platformNames={okru:'OK.ru',bilibili:'Bilibili',archive:'Internet Archive'};profiles.forEach(function(p){const check=found.get(p.id),row=make('tr'),platform=make('span',platformNames[p.platform]||p.platform,'jf42-platform jf42-'+p.platform),label=p.label||p.id,content=label.match(/(?:RAW, SmackDown e NXT|AEW \/ ROH|ROH Wrestling|STARDOM)/i)?.[0]||'—';const link=make('a',p.url.replace(/^https:\/\//,''));link.href=p.url;link.target='_blank';link.rel='noopener noreferrer';link.title=p.url;const state=p.id==='Internet Archive'?'Pesquisa diária de metadados':check?(status[check.state]||check.state||'Aguardando'):'Sem relatório';const cells=[platform,label,content,link,check?.found!=null?String(check.found):'—',check?(check.checkedAt||report?.checkedAt?new Date(check.checkedAt||report.checkedAt).toLocaleString('pt-BR'):'—'):'—',make('span',state,'jf42-state '+(check?.state==='lista_lida'?'jf42-ok':''))];for(const x of cells){const td=make('td');td.append(x);row.append(td)}const actions=make('td'),a=make('div','','ja38-actions'),view=make('button','Ver vídeos','act secondary');view.type='button';view.onclick=()=>__jojoRuntime.jf42Inspect?.(p.id);const open=make('a','↗ Perfil','act secondary');open.href=p.url;open.target='_blank';open.rel='noopener noreferrer';a.append(view,open);if(p.id!=='Internet Archive'){const edit=make('a','Editar config.','act secondary');edit.href='https://github.com/JOJOMDS11/wrestling-chronology-feed/edit/main/config/monitored_sources.json';edit.target='_blank';edit.rel='noopener noreferrer';edit.title='Editar, ativar ou desativar perfis no arquivo oficial do GitHub';a.append(edit)}actions.append(a);row.append(actions);body.append(row)});table.append(body);wrap.append(table);links.append(wrap);
-    (0,__jojoRuntime.txt)(note,profiles.length+' fonte(s) ativa(s). '+(report&&report.checkedAt?'Última leitura: '+new Date(report.checkedAt).toLocaleString('pt-BR')+'. ':'Ainda sem leitura confirmada. ')+'As fontes são monitoradas; vídeos e reprodução precisam de conferência manual.');
-   }
-   return (cfg?Promise.resolve(cfg):fetch('./config/monitor_api.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{const b=String(c.apiBase||'').replace(/\/+$/,'');if(!/^https:\/\/[^/\s?#]+$/.test(b))throw Error('API indisponível');return b})).then(base=>fetch(base+'/api/jojo-monitor/report',{cache:'no-store',credentials:'omit'}).then(function(r){if(!r.ok)throw Error();return r.json()})).catch(function(){return fetch('./source_monitor_status.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error();return r.json()})}).then(display).catch(function(){display(null)});
-  }).catch(function(){(0,__jojoRuntime.txt)(note,'Não foi possível carregar a lista de fontes. Confira o arquivo config/monitored_sources.json.');links.replaceChildren()});
+  return sourceApiBase().then(base=>fetch(base+'/api/jojo-monitor/sources?t='+Date.now(),{cache:'no-store',credentials:'omit'}).then(r=>r.json().then(d=>{if(!r.ok)throw Error(d.message||'Fontes indisponíveis');return d;}))).then(function(config){
+   var profiles=(config.profiles||[]).filter(function(p){return p&&p.id&&/^https:\/\//.test(p.url||'');});
+   var report=config.report||{},found=new Map(((report&&report.profiles)||[]).map(function(p){return [p.id,p]}));
+   var old=filter.value;filter.replaceChildren(new Option('Todos os perfis ativos',''));
+   profiles.filter(p=>p.enabled).forEach(function(p){filter.add(new Option(p.label||p.id,p.id))});
+   if(profiles.some(function(p){return p.id===old&&p.enabled}))filter.value=old;
+   var status={lista_lida:'Leitura OK',lista_parcial:'Leitura parcial',acesso_restrito:'Acesso restrito',sessao_ou_acesso_restrito:'Acesso restrito',sem_links_visiveis:'Sem vídeos detectáveis',consulta_falhou:'Falha na leitura',limite_requisicoes:'Limite do provedor',url_invalida:'URL não reconhecida',coleta_archive_separada:'Busca de metadados Archive',coleta_oracle_pendente:'Coleta Bilibili pendente'};
+   links.replaceChildren();const make=(tag,text='',cls='')=>{const e=document.createElement(tag);e.textContent=text;e.className=cls;return e};
+   const wrap=make('div','','jf42-table-wrap'),table=make('table','','jf42-table'),head=make('thead'),tr=make('tr');
+   for(const t of ['Plataforma','Nome do perfil / canal','Companhias / conteúdo','Link do perfil','Vídeos encontrados','Última coleta','Status','Ações no ADM'])tr.append(make('th',t));
+   head.append(tr);table.append(head);const body=make('tbody');
+   const platformNames={okru:'OK.ru',bilibili:'Bilibili',archive:'Internet Archive',youku:'Youku'};
+   profiles.forEach(function(p){
+    const check=found.get(p.id),row=make('tr'),platform=make('span',platformNames[p.platform]||p.platform,'jf42-platform jf42-'+p.platform);
+    const label=p.label||p.id;
+    const content=p.platform==='youku'?'Wrestling · perfis e PLEs':(label.match(/(?:RAW, SmackDown e NXT|AEW \/ ROH|ROH Wrestling|STARDOM)/i)?.[0]||'—');
+    const link=make('a',p.url.replace(/^https:\/\//,''));link.href=p.url;link.target='_blank';link.rel='noopener noreferrer';link.title=p.url;
+    const state=!p.enabled?'Desativada':check?(status[check.state]||check.state||'Aguardando próxima leitura'):'Aguardando próxima leitura';
+    const checkedAt=check?.checkedAt||report?.checkedAt;
+    const cells=[platform,label,content,link,p.enabled&&check?.found!=null?String(check.found):'—',p.enabled&&checkedAt?new Date(checkedAt).toLocaleString('pt-BR'):'—',make('span',state,'jf42-state '+(check?.state==='lista_lida'?'jf42-ok':''))];
+    for(const value of cells){const td=make('td');td.append(value);row.append(td);}
+    const actions=make('td'),actionWrap=make('div','','ja38-actions');
+    const open=make('a','↗ Perfil','act secondary');open.href=p.url;open.target='_blank';open.rel='noopener noreferrer';actionWrap.append(open);
+    if(p.platform!=='archive'&&p.enabled){const view=make('button','Ver vídeos','act secondary');view.type='button';view.onclick=()=>__jojoRuntime.jf42Inspect?.(p.id);actionWrap.append(view);}
+    if(/^[A-Za-z0-9_. \u00b7-]{3,100}$/.test(p.id)){
+     const edit=make('button','Editar','act secondary');edit.type='button';edit.onclick=()=>{
+      sourceEditingId=p.id;(0,__jojoRuntime.$)('reviewSourceId').value=p.id;(0,__jojoRuntime.$)('reviewSourceUrl').value=p.url;(0,__jojoRuntime.$)('reviewSourceLabel').value=p.label||p.id;
+      (0,__jojoRuntime.$)('reviewSourceSubmit').textContent='Salvar alterações';(0,__jojoRuntime.$)('reviewSourceCancel').hidden=false;
+      (0,__jojoRuntime.$)('reviewSourceFeedback').textContent='Editando '+(p.label||p.id)+'. Salvar aplicará a alteração na configuração central.';
+      (0,__jojoRuntime.$)('reviewSourceAddForm').scrollIntoView({block:'center'});(0,__jojoRuntime.$)('reviewSourceUrl').focus();
+     };
+     const toggle=make('button',p.enabled?'Desativar':'Ativar','act secondary');toggle.type='button';toggle.onclick=()=>{
+      if(!confirm((p.enabled?'Desativar':'Ativar')+' a fonte '+label+'?'))return;
+      toggle.disabled=true;manageSource('set_enabled',p,!p.enabled).then(d=>{(0,__jojoRuntime.$)('reviewSourceFeedback').textContent='✓ '+d.message;resetSourceForm();loadReviewProfiles();}).catch(e=>{(0,__jojoRuntime.$)('reviewSourceFeedback').textContent='⚠ '+e.message;}).finally(()=>{toggle.disabled=false;});
+     };
+     const del=make('button','Remover','act secondary');del.type='button';del.onclick=()=>{
+      if(!confirm('Remover '+label+' da lista de monitoramento? Candidatos e vínculos antigos serão preservados.'))return;
+      del.disabled=true;manageSource('delete',p).then(d=>{(0,__jojoRuntime.$)('reviewSourceFeedback').textContent='✓ '+d.message;resetSourceForm();loadReviewProfiles();}).catch(e=>{(0,__jojoRuntime.$)('reviewSourceFeedback').textContent='⚠ '+e.message;}).finally(()=>{del.disabled=false;});
+     };
+     actionWrap.append(edit,toggle,del);
+    }
+    actions.append(actionWrap);row.append(actions);body.append(row);
+   });
+   table.append(body);wrap.append(table);links.append(wrap);
+   const active=profiles.filter(p=>p.enabled).length,disabled=profiles.length-active;
+   (0,__jojoRuntime.txt)(note,active+' fonte(s) ativa(s) · '+disabled+' desativada(s) · '+(report&&report.checkedAt?'Última leitura: '+new Date(report.checkedAt).toLocaleString('pt-BR')+'. ':'Aguardando a primeira leitura. ')+'Edite e gerencie tudo aqui no ADM. Vídeos continuam pendentes de revisão e autorização.');
+  }).catch(function(error){
+   (0,__jojoRuntime.txt)(note,'Não foi possível consultar a configuração central na Oracle: '+error.message+'. A edição fica indisponível enquanto a API não responder.');links.replaceChildren();
+  });
  }
  __jojoRuntime.jf42ReloadProfiles=loadReviewProfiles;
  var newSourceForm=(0,__jojoRuntime.$)('reviewSourceAddForm');
- const sourceUrl=(0,__jojoRuntime.$)('reviewSourceUrl'),sourceKey=(0,__jojoRuntime.$)('reviewSourceKey');
- if(sourceUrl&&sourceKey)sourceUrl.addEventListener('input',()=>{sourceKey.required=!isDmUrl(sourceUrl.value)});
+ const sourceUrl=(0,__jojoRuntime.$)('reviewSourceUrl'),sourceKey=(0,__jojoRuntime.$)('reviewSourceKey'),sourceCancel=(0,__jojoRuntime.$)('reviewSourceCancel');
+ if(sourceUrl&&sourceKey)sourceUrl.addEventListener('input',()=>{sourceKey.required=!isDmUrl(sourceUrl.value)&&!__jojoRuntime.jojoMemberSession?.token;});
+ if(sourceCancel)sourceCancel.addEventListener('click',resetSourceForm);
  if(newSourceForm)newSourceForm.addEventListener('submit',function(e){
-  e.preventDefault();var add=(0,__jojoRuntime.$)('reviewSourceSubmit'),feedback=(0,__jojoRuntime.$)('reviewSourceFeedback'),key=(0,__jojoRuntime.$)('reviewSourceKey').value;
-  const url=(0,__jojoRuntime.$)('reviewSourceUrl').value.trim();
-  if(isDmUrl(url)){add.disabled=true;dmMonitor.add(url,(0,__jojoRuntime.$)('reviewSourceLabel').value.trim()).then(d=>{feedback.textContent='✅ '+d.message;(0,__jojoRuntime.$)('reviewSourceUrl').value='';(0,__jojoRuntime.$)('reviewSourceLabel').value='';sourceKey.required=true;}).catch(e=>feedback.textContent='⚠️ '+e.message).finally(()=>{add.disabled=false});return;}
-  if(!cfg){(0,__jojoRuntime.txt)(feedback,'API da Oracle indisponível.');return}
-  add.disabled=true;(0,__jojoRuntime.txt)(feedback,'Salvando fonte no GitHub…');
-  fetch(cfg+'/api/jojo-monitor/sources/add',{method:'POST',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:key,url:(0,__jojoRuntime.$)('reviewSourceUrl').value.trim(),label:(0,__jojoRuntime.$)('reviewSourceLabel').value.trim()})})
-  .then(function(r){return r.json().then(function(d){if(!r.ok)throw Error(d.message||'Fonte não cadastrada');return d})})
-  .then(function(d){(0,__jojoRuntime.txt)(feedback,'✅ '+d.message);(0,__jojoRuntime.$)('reviewSourceKey').value='';(0,__jojoRuntime.$)('reviewSourceUrl').value='';(0,__jojoRuntime.$)('reviewSourceLabel').value='';loadReviewProfiles()})
-  .catch(function(err){(0,__jojoRuntime.txt)(feedback,'⚠️ '+err.message);(0,__jojoRuntime.$)('reviewSourceKey').value=''})
-  .finally(function(){add.disabled=false});
+  e.preventDefault();var submit=(0,__jojoRuntime.$)('reviewSourceSubmit'),feedback=(0,__jojoRuntime.$)('reviewSourceFeedback'),url=sourceUrl.value.trim(),label=(0,__jojoRuntime.$)('reviewSourceLabel').value.trim();
+  if(isDmUrl(url)&&!sourceEditingId){submit.disabled=true;dmMonitor.add(url,label).then(d=>{feedback.textContent='✓ '+d.message;resetSourceForm();}).catch(e=>feedback.textContent='⚠ '+e.message).finally(()=>{submit.disabled=false});return;}
+  submit.disabled=true;feedback.textContent=sourceEditingId?'Salvando alterações na fonte…':'Cadastrando fonte no monitor…';
+  manageSource(sourceEditingId?'update':'add',{id:sourceEditingId||undefined}).then(function(d){feedback.textContent='✓ '+d.message;resetSourceForm();loadReviewProfiles();})
+   .catch(function(err){feedback.textContent='⚠ '+err.message;if(!__jojoRuntime.jojoMemberSession?.token)sourceKey.value='';})
+   .finally(function(){submit.disabled=false;});
  });
  function loadArchiveSuggestions(){return fetch('./archive_candidates.json?t='+Date.now(),{cache:'no-store'})
   .then(function(r){return r.ok?r.json():{candidates:[]}})
@@ -865,7 +929,7 @@ function loadMonitorStatus(){
  var fallback=function(){return fetch('./source_monitor_status.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('Relatório público indisponível');return r.json()}).then(function(d){d.origin='github';return d})};
  var fetchLive=function(){return fetch('./config/monitor_api.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('Configuração ausente');return r.json()}).then(function(conf){
   var base=String(conf.apiBase||'').trim().replace(/\/+$/,'');if(!/^https:\/\/[^\/\s?#]+$/i.test(base))throw Error('API não configurada');
-  return fetch(base+'/api/jojo-monitor/report',{cache:'no-store',credentials:'omit'}).then(function(r){if(!r.ok)throw Error('Oracle sem relatório');return r.json()});
+  return fetch(base+'/api/jojo-monitor/sources',{cache:'no-store',credentials:'omit'}).then(function(r){if(!r.ok)throw Error('Oracle sem configuração de fontes');return r.json()}).then(function(data){const report=data.report||{};report.origin='oracle';return report});
  })};
  return fetchLive().catch(fallback).then(function(report){
   var c=report.counts||{},profiles=Array.isArray(report.profiles)?report.profiles:[];
@@ -1046,7 +1110,7 @@ function initPpvAudit(){
  (0,__jojoRuntime.$)('ppvMissingCreateForm').addEventListener('submit',function(e){e.preventDefault();var it=missingTarget;if(!it)return;
   var urls=(0,__jojoRuntime.$)('ppvMissingCreateUrls').value.split(/\r?\n/).map(function(x){return x.trim()}).filter(Boolean),thumb=(0,__jojoRuntime.$)('ppvMissingCreateThumb').value.trim();
   if(urls.length<1||urls.length>6){(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('ppvMissingCreateFeedback'),'Informe de 1 a 6 URLs (uma por linha).');return}
-  if(urls.some(function(url){return !(0,__jojoRuntime.editKeyForUrl)(url)})){(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('ppvMissingCreateFeedback'),'Uma das URLs não é de um provedor permitido. Use OK.ru, Archive, YouTube, Bilibili ou Dailymotion.');return}
+  if(urls.some(function(url){return !(0,__jojoRuntime.editKeyForUrl)(url)})){(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('ppvMissingCreateFeedback'),'Uma das URLs não é de um provedor permitido. Use OK.ru, Archive, YouTube, Bilibili, Youku ou Dailymotion.');return}
   if(thumb&&!(0,__jojoRuntime.https)(thumb)){(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('ppvMissingCreateFeedback'),'A miniatura precisa usar HTTPS.');return}
   var key=(0,__jojoRuntime.$)('ppvMissingCreateKey').value,save=(0,__jojoRuntime.$)('ppvMissingCreateSave');save.disabled=true;(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('ppvMissingCreateFeedback'),'Salvando show na Oracle…');
   getBase().then(function(url){return fetch(url+'/api/jojo-monitor/ppvs/create',{method:'POST',cache:'no-store',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:key,company:it.company,date:it.date,title:it.title,sources:urls,thumbnailUrl:thumb,rightsConfirmed:(0,__jojoRuntime.$)('ppvMissingCreateRights').checked})})})

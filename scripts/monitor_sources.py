@@ -17,7 +17,7 @@ import re
 import sys
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urljoin, parse_qs
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,6 +27,8 @@ CANDIDATES = ROOT / 'video_candidates.json'
 STATUS = ROOT / 'source_monitor_status.json'
 USER_AGENT = 'JOJOLibraryMetadataMonitor/1.0 (+public profile metadata; no auth)' 
 VIDEO_URL = re.compile(r'(?:https?://(?:www\.)?ok\.ru)?/video/([0-9]{8,20})(?!\d)', re.I)
+YOUKU_VIDEO_URL = re.compile(r'^/v_show/id_(X[A-Za-z0-9_-]{5,100}={0,2})\.html/?$')
+YOUKU_PROFILE_URL = re.compile(r'^https://www\.youku\.com/profile/index/?\?uid=U[A-Za-z0-9_-]{5,100}={0,2}$')
 REMOVED_MARKERS = (
     'видео удалено', 'видео недоступно', 'video has been deleted',
     'video is unavailable', 'this video is not available',
@@ -58,14 +60,16 @@ def save_json(path, obj):
 
 
 def request_public(url, timeout=20):
-    """Return (HTTP status, body). 403/429 are never treated as removals."""
+    """Read only public profile metadata. No login, media download or bypass."""
     parsed = urlparse(url)
-    if parsed.scheme != 'https' or parsed.hostname not in ('ok.ru', 'www.ok.ru'):
-        raise ValueError('Apenas URLs públicas HTTPS de ok.ru são permitidas')
+    okru = parsed.scheme == 'https' and parsed.hostname in ('ok.ru', 'www.ok.ru') and re.fullmatch(r'/(?:profile|group)/[0-9]{6,20}/video/?', parsed.path) and not parsed.query
+    youku = parsed.scheme == 'https' and parsed.hostname == 'www.youku.com' and parsed.path.rstrip('/') == '/profile/index' and set(parse_qs(parsed.query)) == {'uid'} and len(parse_qs(parsed.query).get('uid', [])) == 1 and re.fullmatch(r'U[A-Za-z0-9_-]{5,100}={0,2}', parse_qs(parsed.query)['uid'][0])
+    if not (okru or youku):
+        raise ValueError('Apenas perfis públicos HTTPS de OK.ru ou Youku são permitidos')
     req = Request(url, headers={
         'User-Agent': USER_AGENT,
         'Accept': 'text/html,application/xhtml+xml',
-        'Accept-Language': 'pt-BR,pt;q=0.8,ru;q=0.6,en;q=0.4',
+        'Accept-Language': 'pt-BR,pt;q=0.8,zh-CN,zh;q=0.7,ja;q=0.6,en;q=0.5,ru;q=0.4',
     })
     try:
         with urlopen(req, timeout=timeout) as resp:
@@ -119,6 +123,74 @@ def list_profile_links(html_text):
     return list(by_id.values())[:MAX_NEW_PER_PROFILE]
 
 
+class YoukuProfileLinks(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.items = []
+        self.active = None
+        self.depth = 0
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if self.active and tag not in {'img', 'br', 'hr', 'input', 'source', 'meta', 'link', 'wbr'}:
+            self.depth += 1
+        if tag != 'a':
+            return
+        href = attrs.get('href') or ''
+        try:
+            absolute = urljoin('https://v.youku.com/', href)
+            parsed = urlparse(absolute)
+        except ValueError:
+            return
+        match = YOUKU_VIDEO_URL.fullmatch(parsed.path)
+        if parsed.scheme != 'https' or parsed.hostname != 'v.youku.com' or parsed.fragment or not match:
+            return
+        self.active = {'videoId': match.group(1), 'platform': 'youku',
+                       'title': (attrs.get('title') or attrs.get('aria-label') or '').strip(),
+                       'url': 'https://v.youku.com/v_show/id_' + match.group(1) + '.html',
+                       'duration': ''}
+        self.depth = 0
+
+    def handle_data(self, data):
+        if self.active and len(self.active['title']) < 240:
+            self.active['title'] += data[:240]
+
+    def handle_endtag(self, tag):
+        if self.active:
+            if tag == 'a' and self.depth == 0:
+                raw = ' '.join(self.active['title'].split())[:240]
+                duration = re.search(r'(?<!\d)(\d{1,4}:\d{2}(?::\d{2})?)(?!\d)', raw)
+                if duration:
+                    self.active['duration'] = duration.group(1)
+                    raw = raw.replace(duration.group(1), ' ')
+                self.active['title'] = ' '.join(raw.split())[:180]
+                existing = next((item for item in self.items if item['videoId'] == self.active['videoId']), None)
+                if existing is None:
+                    self.items.append(self.active)
+                else:
+                    if not existing.get('title') and self.active.get('title'):
+                        existing['title'] = self.active['title']
+                    if not existing.get('duration') and self.active.get('duration'):
+                        existing['duration'] = self.active['duration']
+                self.active = None
+            elif self.depth:
+                self.depth -= 1
+
+
+def list_youku_profile_links(html_text):
+    """Only explicit public v_show links from the profile page are candidates."""
+    parser = YoukuProfileLinks()
+    parser.feed(html_text)
+    by_id = {}
+    for item in parser.items:
+        current = by_id.setdefault(item['videoId'], dict(item))
+        if not current.get('title') and item.get('title'):
+            current['title'] = item['title']
+        if not current.get('duration') and item.get('duration'):
+            current['duration'] = item['duration']
+    return list(by_id.values())[:MAX_NEW_PER_PROFILE]
+
+
 def profile_state(code, html_text, count):
     if code in (401, 403):
         return 'acesso_restrito'
@@ -169,7 +241,19 @@ def identify_event(title, events):
     keywords = {
         'aew': ('aew', 'dynamite', 'collision', 'full gear', 'даинамит', 'дайнамит', 'коллижн', 'фулл гир'),
         'wwe': ('wwe', 'crown jewel', 'корон', 'роял рамбл', 'саммерслэм', 'кроун джуэл'),
-        'njpw': ('njpw', 'dominion', 'домин', 'реслинг кингдом'),
+        'njpw': ('njpw', 'new japan', 'dominion', 'домин', 'реслинг кингдом', '新日本プロレス'),
+        'roh': ('roh', 'ring of honor', 'honorclub'),
+        'tna': ('tna', 'impact wrestling', 'impact!'),
+        'noah': ('noah', 'pro wrestling noah', 'プロレスリング ノア'),
+        'ajpw': ('ajpw', 'all japan pro wrestling', '全日本プロレス'),
+        'marigold': ('marigold',),
+        'ddt': ('ddt', 'dramatic dream team'),
+        'dragon_gate': ('dragon gate',),
+        'tjpw': ('tjpw', 'tokyo joshi pro wrestling'),
+        'sendai_girls': ('sendai girls', 'senjo', '仙台女子'),
+        'seadlinnng': ('seadlinnng',),
+        'basara': ('basara',),
+        'ganbare': ('ganbare', 'ganbare pro wrestling'),
     }
     date_patterns = {}
     for ev in events:
@@ -178,7 +262,7 @@ def identify_event(title, events):
         key = ev.get('date', '')
         if len(key) == 10:
             yyyy, mm, dd = key.split('-')
-            date_patterns[ev.get('id', '')] = [key, f'{dd}.{mm}.{yyyy}', f'{mm}.{dd}.{yyyy}']
+            date_patterns[ev.get('id', '')] = [key, f'{yyyy}.{mm}.{dd}', f'{yyyy}/{mm}/{dd}', f'{dd}.{mm}.{yyyy}', f'{mm}.{dd}.{yyyy}']
     matches = []
     for ev in events:
         company = ev.get('company', '')
@@ -221,7 +305,7 @@ def monitor(config, updates, previous_candidates, previous_status, fetcher=reque
         if not re.fullmatch(r'\d{8,20}', vid):
             continue
         known.setdefault(vid, {
-            'videoId': vid, 'url': 'https://ok.ru/video/' + vid,
+            'videoId': vid, 'platform': 'okru', 'url': 'https://ok.ru/video/' + vid,
             'title': '', 'origin': 'exemplo_fornecido',
             'note': example.get('note', ''),
             'review': 'pendente', 'possibleEventIds': [],
@@ -240,24 +324,43 @@ def monitor(config, updates, previous_candidates, previous_status, fetcher=reque
             profiles.append({'id': profile.get('id'), 'label': profile.get('label'), 'url': url,
                              'state': 'coleta_oracle_pendente', 'found': None})
             continue
-        if not re.fullmatch(r'https://ok\.ru/(?:profile|group)/\d+/video/?', url):
+        if platform == 'youku' and YOUKU_PROFILE_URL.fullmatch(url):
+            parser = list_youku_profile_links
+        elif platform == 'okru' and re.fullmatch(r'https://ok\.ru/(?:profile|group)/\d+/video/?', url):
+            parser = list_profile_links
+        else:
             profiles.append({'id': profile.get('id'), 'label': profile.get('label'), 'url': url,
                              'state': 'url_invalida', 'found': 0})
             continue
         try:
             code, page = fetcher(url)
-            links = list_profile_links(page) if code == 200 else []
+            links = parser(page) if code == 200 else []
             state = profile_state(code, page, len(links))
             for link in links:
                 vid = link['videoId']
-                if vid not in known:
-                    known[vid] = {
-                        **link, 'origin': profile.get('id'), 'review': 'pendente',
-                        'possibleEventIds': identify_event(link['title'], events),
-                    }
-                elif not known[vid].get('title') and link['title']:
-                    known[vid]['title'] = link['title']
-                    known[vid]['possibleEventIds'] = identify_event(link['title'], events)
+                link.setdefault('platform', platform)
+                current = known.get(vid)
+                if current is None:
+                    current = {**link, 'origin': profile.get('id'), 'sourceProfiles': [profile.get('id')],
+                               'review': 'pendente', 'possibleEventIds': identify_event(link.get('title', ''), events)}
+                    known[vid] = current
+                else:
+                    profiles_seen = current.setdefault('sourceProfiles', [])
+                    if profile.get('id') not in profiles_seen:
+                        profiles_seen.append(profile.get('id'))
+                    current.setdefault('platform', platform)
+                    if not current.get('title') and link.get('title'):
+                        current['title'] = link['title']
+                    if not current.get('duration') and link.get('duration'):
+                        current['duration'] = link['duration']
+                    if not current.get('url'):
+                        current['url'] = link['url']
+                    current['possibleEventIds'] = identify_event(current.get('title', ''), events)
+                current['lastSeenAt'] = timestamp
+                if link.get('duration'):
+                    current['duration'] = link['duration']
+                if link.get('thumbnailUrl') and link['thumbnailUrl'].startswith('https://'):
+                    current['thumbnailUrl'] = link['thumbnailUrl'][:700]
             profiles.append({'id': profile.get('id'), 'label': profile.get('label'),
                              'url': url, 'state': state, 'found': len(links)})
         except (OSError, URLError, ValueError, TimeoutError) as exc:

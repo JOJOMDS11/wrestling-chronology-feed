@@ -1,5 +1,5 @@
 import {linkGroup,searchOptions} from './free-search.js?v=2026120238';
-import {searchCardNotes,bindShowSearch} from './web-notes-rc112.js?v=2026120240';
+import {searchCardNotes,bindShowSearch} from './web-notes-rc112.js?v=2026120242';
 import {requestCage,cageJobText,watchCageJob} from './cage2001.js?v=20261201auth17';
 
 const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n;};

@@ -2,10 +2,10 @@ import {dailymotionSpec} from './dailymotion.js?v=20116';
 import {numericDates,stage,eventName,suggestEventKind} from './identity1940.js?v=20116';
 import {cageControls} from './cage2001.js?v=20261201auth17';
 import {detectPart,coverage,partNumber} from './multipart1943.js?v=20116';
-import {openSync,openSyncPicker,createMissing} from './legend-sync.js?v=2026120240';
-import {dmApi} from './dm-monitor.js?v=2026120240';
-import {openPartialEditor,publicVideo,previewDmCandidate,mountDmTools} from './partial-matches.js?v=2026120240';
-const P='community_critic_partial_garimpo_',names={youtube:'YouTube · canais oficiais',okru:'OK.ru',bilibili:'Bilibili',youku:'Youku · referências autorizadas',dailymotion:'Dailymotion',archive:'Internet Archive',nv:'Wrestling NV · metadados'};
+import {openSync,openSyncPicker,createMissing} from './legend-sync.js?v=2026120242';
+import {dmApi} from './dm-monitor.js?v=2026120242';
+import {openPartialEditor,publicVideo,previewDmCandidate,mountDmTools} from './partial-matches.js?v=2026120242';
+const P='community_critic_partial_garimpo_',names={youtube:'YouTube · canais oficiais',okru:'OK.ru',bilibili:'Bilibili',youku:'Youku · busca pública + perfis',dailymotion:'Dailymotion',archive:'Internet Archive',nv:'Wrestling NV · metadados'};
 const E=(tag,t='',cls='')=>{const x=document.createElement(tag);x.textContent=t;if(cls)x.className=cls;return x};
 const B=(t,fn,primary=false)=>{const b=E('button',t,'act '+(primary?'primary':'secondary'));b.type='button';b.onclick=fn;return b};
 const select=(items)=>{const s=E('select');for(const [v,t] of items)s.add(new Option(t,v));return s};
@@ -31,6 +31,7 @@ export function installGarimpo(R){
    for(const [k,label] of [['cacheAgeSeconds','Cache'],['monitorAgeSeconds','Relatório'],['indexAgeSeconds','Índice']])if(Number.isFinite(d[k]))node.append(E('small',label+' · '+Math.floor(d[k]/60)+' min '));
    if(d.indexComplete===false)node.append(E('div','Índice parcial'));
    if(d.state)node.append(E('div',d.state));
+   if(Array.isArray(d.searchLinks)&&d.searchLinks.length){const links=E('div','','ja39-toolbar');for(const item of d.searchLinks){if(!item||!/^https:\/\/so\.youku\.com\/search_video\/q_/.test(item.url||''))continue;const a=E('a','Buscar Youku · '+String(item.language||'Idioma'),'act secondary');a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';links.append(a);}if(links.childElementCount){node.append(links);node.append(E('small','Busca pública do Youku; resultados exigem conferência e vínculo manual.'));}}
    if(Number.isInteger(d.exportsRead))node.append(E('div',d.exportsRead+' arquivo(s) consultado(s)'));
    if(d.searchErrors?.length)node.append(E('div',d.searchErrors.join(' · ')));
    if(counts(d.discarded))node.append(E('div','Descartes · '+counts(d.discarded)));
@@ -38,21 +39,25 @@ export function installGarimpo(R){
   }
  }
  function restoreScroll(){if(dlg.open){if(dlg.classList.contains('ja38-inline'))window.scrollTo(0,scrollByTab[modeTab]||0);else dlg.scrollTop=scrollByTab[modeTab]||0;}restoring=false} dlg.addEventListener('scroll',()=>{if(dlg.open&&!restoring)scrollByTab[modeTab]=dlg.classList.contains('ja38-inline')?window.scrollY:dlg.scrollTop},{passive:true});
- const manual=E('details');manual.append(E('summary','Adicionar referência autorizada (OK.ru / Bilibili / Youku)'));const mf=E('div','','jg1922-form'),mc=label(mf,'Empresa',select(R.codes.map(c=>[c,R.names[c]||c]))),mt=label(mf,'Evento',E('input')),md=label(mf,'Data do evento',E('input')),mv=label(mf,'Título da referência',E('input')),mu=label(mf,'URL da referência',E('input')),ms=E('p','','jc-note');md.type='date';mu.type='url';
+ const manual=E('details');manual.append(E('summary','Adicionar referência autorizada (OK.ru / Bilibili / Youku)'));const mf=E('div','','jg1922-form'),mc=label(mf,'Empresa do catálogo',select(R.codes.map(c=>[c,R.names[c]||c]))),otherCompany=E('input'),mt=label(mf,'Evento',E('input')),md=label(mf,'Data do evento',E('input')),mv=label(mf,'Título da referência',E('input')),mu=label(mf,'URL da referência',E('input')),ms=E('p','','jc-note');
+ otherCompany.maxLength=80;otherCompany.placeholder='Busca Youku em outras ligas: NOAH, AJPW, Marigold, DDT…';
+ const companyList=E('datalist');companyList.id='jg1922YoukuCompanies';for(const name of ['NJPW','NOAH','AJPW','Marigold','DDT','Dragon Gate','TJPW','Sendai Girls','SEAdLINNNG','BASARA','Ganbare','BJW','ZERO1','Stardom','TNA','ROH','AEW','WWE','CMLL','AAA','RPW','EVE','MLP','CZW','Ice Ribbon']){const option=E('option');option.value=name;companyList.append(option);}otherCompany.setAttribute('list',companyList.id);label(mf,'Companhia livre para pesquisa Youku',otherCompany);mf.append(companyList);
+ md.type='date';mu.type='url';
  const youkuSearch=E('div','','mega21-party-row');
- const queryLinks=[['Inglês','wrestling'],['Chinês','职业摔角'],['Japonês','プロレス']].map(([language,term])=>{
+ const queryLinks=[['Inglês','wrestling full show'],['Chinês','职业摔角 完整比赛'],['Japonês','プロレス 全試合']].map(([language,term])=>{
    const anchor=E('a','Buscar Youku · '+language,'act secondary');
    anchor.target='_blank';anchor.rel='noopener noreferrer';youkuSearch.append(anchor);return [anchor,term];
  });
  const updateYouku=()=>{
-   youkuSearch.hidden=!mt.value.trim();
+   youkuSearch.hidden=!(mt.value.trim()||otherCompany.value.trim());
    for(const [anchor,term] of queryLinks){
-     const query=['site:v.youku.com/v_show',R.names[mc.value]||mc.value,mt.value.trim(),md.value,mv.value.trim(),term].filter(Boolean);
-     const url=new URL('https://www.google.com/search');url.searchParams.set('q',query.join(' '));anchor.href=url.href;
+     const company=otherCompany.value.trim()||R.names[mc.value]||mc.value;
+     const query=[company,mt.value.trim(),md.value,mv.value.trim(),term].filter(Boolean).join(' ');
+     anchor.href='https://so.youku.com/search_video/q_'+encodeURIComponent(query);
    }
  };
- for(const control of [mc,mt,md,mv])control.addEventListener('input',updateYouku);
- updateYouku();manual.append(mf,youkuSearch,B('Adicionar para revisão',async()=>{if(!confirm('Confirma que esta referência pode ser fornecida? Ela não será publicada como vídeo.'))return;try{const d=await api('reference_add',{target:{company:mc.value,title:mt.value,date:md.value},title:mv.value,url:mu.value,authorized:true});ms.textContent=d.existing?'Referência já cadastrada.':'Referência adicionada para revisão, sem publicação.';await refresh()}catch(e){ms.textContent=e.message}}),ms);control.append(manual);
+ for(const control of [mc,otherCompany,mt,md,mv])control.addEventListener('input',updateYouku);
+ updateYouku();manual.append(mf,youkuSearch,B('Adicionar para revisão',async()=>{if(otherCompany.value.trim()){ms.textContent='Pesquisa Youku livre pronta. Para gravar a referência, primeiro cadastre o evento dessa companhia no catálogo; não vou associá-la à empresa selecionada por engano.';return;}if(!confirm('Confirma que esta referência pode ser fornecida? Ela não será publicada como vídeo.'))return;try{const d=await api('reference_add',{target:{company:mc.value,title:mt.value,date:md.value},title:mv.value,url:mu.value,authorized:true});ms.textContent=d.existing?'Referência já cadastrada.':'Referência adicionada para revisão, sem publicação.';await refresh()}catch(e){ms.textContent=e.message}}),ms);control.append(manual);
  const reconciliation=E('details'),reconcileList=E('div'),reconcileStatus=E('p','','jc-note');
  reconciliation.append(E('summary','Conferir pendências já vinculadas'));
  const reconcile=async(confirmLink)=>{
