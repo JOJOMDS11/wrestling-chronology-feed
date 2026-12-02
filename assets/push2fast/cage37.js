@@ -1,4 +1,3 @@
-import {ratingQuery} from './free-search.js?v=2026120238';
 // Local, user-initiated import. No network, no automatic publication, no invented URLs.
 const uniq=a=>[...new Set(a)];
 const numeric=s=>Number(String(s).replace(/\s/g,'').replace(',','.').replace('−','-'));
@@ -22,7 +21,7 @@ function wonToken(raw){
 }
 export function parseRatingPaste(raw,markup='',kind='match'){
  let text=String(raw||'').slice(0,300000),links=[];
- try{const d=JSON.parse(text);if([1,2].includes(d?.jojoRatingCapture)&&typeof d.text==='string'&&Array.isArray(d.links)){text=d.text.slice(0,250000);links=d.links.slice(0,500).map(x=>typeof x==='string'?x:x.url).filter(x=>typeof x==='string');if(typeof d.page==='string')links.push(d.page);}}catch{}
+ try{const d=JSON.parse(text);if(d?.jojoRatingCapture===1&&typeof d.text==='string'&&Array.isArray(d.links)){text=d.text.slice(0,250000);links=d.links.slice(0,500).map(x=>typeof x==='string'?x:x.url).filter(x=>typeof x==='string');if(typeof d.page==='string')links.push(d.page);}}catch{}
  for(const m of String(markup).slice(0,500000).matchAll(/\bhref\s*=\s*(?:"([^"]+)"|'([^']+)')/gi))links.push(m[1]||m[2]);
  for(const m of text.matchAll(/https:\/\/[^\s<>"'\])]+/gi))links.push(m[0].replace(/[.,;]+$/,''));
  const refs=uniq(links.map(x=>canonicalRatingRef(x,kind)).filter(Boolean));
@@ -30,18 +29,16 @@ export function parseRatingPaste(raw,markup='',kind='match'){
  const won=[];const addWon=v=>{let n=wonToken(v);if(n!==null)won.push(n)};
  if(kind==='match'){
   // Labelled tokens only: no arbitrary decimals, times or votes.
-  for(const m of clean.matchAll(/(?:\bWON(?:\s+rating)?|\bMeltzer(?:\s+star)?\s+rating)\s*(?:is\s+)?[:–—|]?\s*(?:\*\*(?=\d+[.,]\d+))?\s*(DUD|[+−-]?\s*(?:(?:[13]\/4|1\/2)(?!\d)|(?:\d+(?:[.,]\d+)?|[★*]+)\s*(?:[¼½¾]|[13]\/4|1\/2)?))/gi))addWon(m[1].trim());
+  for(const m of clean.matchAll(/(?:\bWON(?:\s+rating)?|\bMeltzer(?:\s+star)?\s+rating)\s*[:–—|]?\s*(?:\*\*(?=\d+[.,]\d+))?\s*(DUD|[+−-]?\s*(?:(?:[13]\/4|1\/2)(?!\d)|(?:\d+(?:[.,]\d+)?|[★*]+)\s*(?:[¼½¾]|[13]\/4|1\/2)?))/gi))addWon(m[1].trim());
   // Avoid treating Markdown ** as stars; if explicit parenthetic numeric equivalent exists use it.
   for(const m of clean.matchAll(/(?:WON(?:\s+rating)?|Meltzer(?:\s+star)?\s+rating)[^\n]{0,30}?\(\s*([+−-]?\d+(?:[.,]\d+)?)\s*\)/gi))addWon(m[1]);
   for(const m of clean.matchAll(/(?:\bWON|\bMeltzer|\bWrestling Observer Newsletter)[^\n.]{0,45}?\b([+−-]?\d+[.,]\d+)\s*(?:[- ]?star|estrelas?|★)/gi))addWon(m[1]);
   for(const m of clean.matchAll(/\b([+−-]?\d+[.,]\d+)\s*[- ]?star(?:s| rating)?\s*(?:\([^)]{0,30}\)\s*)?(?:Wrestling Observer Newsletter|WON|Meltzer)/gi))addWon(m[1]);
  }
  let weighted=[],labelled=[];const add=(a,s)=>{let n=numeric(s);if(Number.isFinite(n)&&n>=0&&n<=10)a.push(n)};
- for(const m of clean.matchAll(/\bCurrent Total Rating\s*(?:\(\?\))?\s*[:–—]\s*((?:10|[0-9])[.,]\d{1,2})\b/gi))add(weighted,m[1]);
- if(!weighted.length)for(const m of clean.matchAll(/(?<![\d.,])((?:10|[0-9])[.,]\d{1,2})\s*[.;]?\s+Current Total Rating\b(?!\s*[:–—])/gi))add(weighted,m[1]);
+ for(const m of clean.matchAll(/(?:\bCurrent Total Rating\s*(?:\(\?\))?\s*[:–—]\s*((?:10|[0-9])[.,]\d{1,2})\b|(?<![\d.,])((?:10|[0-9])[.,]\d{1,2})\s*[.;]?\s+Current Total Rating\b)/gi))add(weighted,m[1]||m[2]);
  for(const m of clean.matchAll(/\bCAGEMATCH(?:\s+(?:Matchguide|event|show|overall|rating|score|nota|evaluation))*\s*[:–—|]?\s*((?:10|[0-9])(?:[.,]\d{1,2})?)\s*\/\s*10\b/gi))add(labelled,m[1]);
  for(const m of clean.matchAll(/\b((?:10|[0-9])(?:[.,]\d{1,2})?)\s*\/\s*10\s+CAGEMATCH\b/gi))add(labelled,m[1]);
- for(const m of clean.matchAll(/\b(?:Average rating|CAGEMATCH current average rating(?: is)?|CAGEMATCH current total rating(?: is)?)\s*[:–—|]?\s*((?:10|[0-9])[.,]\d{1,2})\b/gi))add(labelled,m[1]);
  // On a mixed result the show score needs an explicit event context, not a match score.
  if(kind==='show'&&(/\bMatchguide rating\b|\bMatch type:|\bFixture:|\bWON rating:/i.test(clean))){labelled=[];weighted=[];}
  return {won:uniq(won),cage:uniq(weighted.length?weighted:labelled),refs};
@@ -50,8 +47,8 @@ export function ratingImportBox({event,label='',kind='match',stars,source,cage,c
  const currentLabel=()=>typeof label==='function'?label():label;const identity=()=>[event.title,event.date,currentLabel()].join('|');
  const E=(t,v='')=>{let n=document.createElement(t);n.textContent=v;return n};const b=E('section');b.className='jc-panel cage37-import';
  const h=E('strong','Importar pesquisa local · sem créditos'),tip=E('p','Abra a pesquisa, copie o resultado com os links (ou use a extensão JOJO Capturar Notas) e cole abaixo. As notas ficam como proposta até sua confirmação.');tip.className='jc-note';
- const a=E('a','🔎 Abrir pesquisa Google ↗');a.className='act secondary';a.target='_blank';a.rel='noopener noreferrer';a.href='https://www.google.com/search?q='+encodeURIComponent(ratingQuery(event,currentLabel(),kind));
- a.addEventListener('click',()=>{a.href='https://www.google.com/search?q='+encodeURIComponent(ratingQuery(event,currentLabel(),kind));});
+ const a=E('a','🔎 Abrir pesquisa Google ↗');a.className='act secondary';a.target='_blank';a.rel='noopener noreferrer';a.href='https://www.google.com/search?q='+encodeURIComponent('site:cagematch.net '+event.title+' '+event.date+' '+currentLabel()+' '+(kind==='show'?'event Current Total Rating':'WON rating Current Total Rating'));
+ a.addEventListener('click',()=>{a.href='https://www.google.com/search?q='+encodeURIComponent('site:cagematch.net '+event.title+' '+event.date+' '+currentLabel()+' '+(kind==='show'?'event Current Total Rating':'WON rating Current Total Rating'));});
  const t=E('textarea');t.rows=3;t.placeholder='Ctrl+V · resultado copiado, página CAGEMATCH ou captura JOJO';t.setAttribute('aria-label','Resultado da pesquisa copiado');t.style.width='100%';
  let markup='',parsed=null;const output=E('div'),info=E('p','Nenhum dado importado.');info.className='jc-note';info.setAttribute('role','status');const controls=E('div');controls.className='jl32-actions';
  function button(name,fn){const n=E('button',name);n.type='button';n.className='act secondary';n.onclick=fn;return n}
@@ -61,5 +58,5 @@ export function ratingImportBox({event,label='',kind='match',stars,source,cage,c
   info.textContent=`${parsed.won.length} possível(is) WON · ${parsed.cage.length} possível(is) CAGEMATCH · ${refs.length} referência(s) exata(s). `+(refs.length?'Escolha em caso de divergência.':'A cópia não trouxe referência exata.');
  }
  t.addEventListener('paste',ev=>{markup=ev.clipboardData?.getData('text/html')||'';const plain=ev.clipboardData?.getData('text/plain');if(plain){ev.preventDefault();t.value=plain;inspect();}});t.addEventListener('input',()=>{markup='';});
- controls.append(button('📋 Colar captura da extensão',async()=>{try{t.value=await navigator.clipboard.readText();markup='';inspect();}catch{info.textContent='Use Ctrl+V no campo acima (permissão de leitura da área de transferência indisponível).';t.focus();}}),button('Interpretar texto colado',inspect));b.append(h,tip,a,t,controls,info,output);return b;
+ controls.append(button('Interpretar texto colado',inspect));b.append(h,tip,a,t,controls,info,output);return b;
 }
