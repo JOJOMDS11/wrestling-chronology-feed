@@ -930,12 +930,42 @@
       "updatedAt": "2026-11-29T00:42:55Z"
     },
     "reference:aew:2026-11-14:aew-full-gear-2026": {
-      "revision": 1,
-      "removed": [],
-      "added": [],
-      "sourceThumbnails": {},
+      "revision": 2,
+      "removed": [
+        "bilibili|4801631968172544",
+        "okru|17022650223353"
+      ],
+      "added": [
+        {
+          "type": "okru",
+          "videoId": "17022650223353",
+          "url": "https://ok.ru/video/17022650223353",
+          "label": "Adição manual · okru",
+          "part": 0,
+          "partTotal": 0,
+          "thumbnail": "https://pic.bstarstatic.com/ugc/19740558e762a3808972db7148ad7ae7.jpg@720w_405h_1e_1c_90q"
+        },
+        {
+          "type": "bilibili",
+          "videoId": "4801631968172544",
+          "url": "https://www.bilibili.tv/en/video/4801631968172544",
+          "label": "Adição manual · bilibili",
+          "part": 0,
+          "partTotal": 0
+        }
+      ],
+      "sourceThumbnails": {
+        "okru|16428225137230": "https://iv.okcdn.ru/videoPreview?id=18968704387662&type=37&idx=1&scl=4&tkn=NBXgZyAwzC83U0YD54oEPA5X7zs&fn=external_8"
+      },
+      "sourceParts": {
+        "okru|16428225137230": {
+          "part": 0,
+          "partTotal": 0
+        }
+      },
+      "sourceEmbeds": {},
       "thumbnailUrl": "https://pic.bstarstatic.com/ugc/19740558e762a3808972db7148ad7ae7.jpg@720w_405h_1e_1c_90q",
-      "updatedAt": "2026-11-28T17:22:01Z"
+      "updatedAt": "2026-12-02T20:35:19Z"
     },
     "auto:aew:2026-11-14:collision": {
       "revision": 1,

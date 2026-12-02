@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T19:00:00.232059Z",
+  "generatedAt": "2026-12-02T21:35:37.511154Z",
   "events": [
     {
       "id": "aew:2025-10-22:dynamite",
@@ -2247,10 +2247,24 @@
           "url": "https://ok.ru/video/18301469919840",
           "label": "OK.ru · Revisão administrativa",
           "thumbnail": "https://iv.okcdn.ru/videoPreview?id=22999296313952&type=37&idx=3&scl=4&tkn=5faFZe6Da4KveIZNZ_H3JlAkD_c&fn=external_8"
+        },
+        {
+          "type": "bilibili",
+          "videoId": "4801713544763904",
+          "url": "https://www.bilibili.tv/en/video/4801713544763904",
+          "label": "Bilibili · Revisão administrativa",
+          "thumbnail": "https://pic.bstarstatic.com/ugc/d5209a34f3daa3b917c93e81a58e07e1.jpg@720w_405h_1e_1c_90q"
+        },
+        {
+          "type": "okru",
+          "videoId": "16515499428430",
+          "url": "https://ok.ru/video/16515499428430",
+          "label": "OK.ru · Revisão administrativa",
+          "thumbnail": "https://iv.okcdn.ru/videoPreview?id=19106448542286&type=37&idx=3&scl=4&tkn=UqZDaHu3335yGnrONm4iPC6nKS8&fn=external_8"
         }
       ],
       "description": "Previsão semanal automática para data futura; não confirma que a emissora realizará o show nesta data. Confirme a programação oficial antes de vincular vídeo.",
-      "approvedAt": "2026-11-28T23:48:13Z",
+      "approvedAt": "2026-12-02T20:00:28Z",
       "thumbnail": "https://pic.bstarstatic.com/ugc/ded113ae8332955e5411d50a7981203c.jpg@720w_405h_1e_1c_90q"
     },
     {
@@ -2387,9 +2401,16 @@
           "url": "https://ok.ru/video/16582354078286",
           "label": "OK.ru · Revisão administrativa",
           "thumbnail": "https://iv.okcdn.ru/videoPreview?id=19211023157838&type=37&idx=1&scl=4&tkn=IK6av7CAIik71-1M06hVAmMjzjg&fn=external_8"
+        },
+        {
+          "type": "bilibili",
+          "videoId": "4801782406716416",
+          "url": "https://www.bilibili.tv/en/video/4801782406716416",
+          "label": "Bilibili · Revisão administrativa",
+          "thumbnail": "https://pic.bstarstatic.com/ugc/2e1d336e96799f34bc976e1f504ee02a.jpg@720w_405h_1e_1c_90q"
         }
       ],
-      "approvedAt": "2026-11-28T18:23:11Z",
+      "approvedAt": "2026-12-02T19:00:23Z",
       "thumbnail": "https://pic.bstarstatic.com/ugc/aa1a3a1e1bcdeaf7c637dbcafbac2afd.jpg@720w_405h_1e_1c_90q"
     },
     {
