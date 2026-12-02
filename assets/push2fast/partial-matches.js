@@ -1,19 +1,22 @@
+import {youkuSpec,youkuSource,biliSpec,biliSource,normalizedVideo,mountVideoSelector} from './video38.js?v=2026120239';
+import {ratingImportBox} from './cage37.js?v=2026120238';
+import {refreshLocal} from './web-notes-rc112.js?v=2026120238';
 import {candidateHints,resolveCandidates,referenceCandidates,coverCandidates,eventKey,candidateEventReference} from './smart-match35.js?v=2026120236';
-import {linkGroup,searchOptions} from './free-search.js?v=20261201auth17';
-import {syncEventNotes,syncEventText} from './cards-admin-rc7.js?v=2026120230';
+import {linkGroup,searchOptions,ratingQuery} from './free-search.js?v=2026120238';
+import {syncEventNotes,syncEventText} from './cards-admin-rc7.js?v=2026120238';
 import {cageReference} from './cage2001.js?v=20261201auth17';
 import {numericDates,eventName,stage,suggestEventKind,eventCompanies} from './identity1940.js?v=20116';
 import {requestCage,cageJobText,watchCageJob} from './cage2001.js?v=20261201auth17';
-import {renderEventRegistry} from './event-view1933.js?v=2026120230';
+import {renderEventRegistry} from './event-view1933.js?v=2026120238';
 import {refreshAfterPartial} from './partial-index.js?v=20116';
-import {ratingsFor,matchLabel,matchIdentity,openSync,suggestMatchRatings,rememberManualEvent} from './legend-sync.js?v=2026120236';
+import {ratingsFor,matchLabel,matchIdentity,openSync,suggestMatchRatings,rememberManualEvent} from './legend-sync.js?v=2026120238';
 import {dmPlayback,dmShared,dmSaveShared,dailymotionSpec} from './dailymotion.js?v=20116';
 const PREFIX='community_critic_partial_';
 const el=(tag,text='',cls='')=>{let x=document.createElement(tag);if(text)x.textContent=text;if(cls)x.className=cls;return x};
 const button=(text,fn,cls='act secondary')=>{let b=el('button',text,cls);b.type='button';b.onclick=fn;return b};
 const field=(box,label,node)=>{let l=el('label',label);node.setAttribute('aria-label',label);l.append(node);box.append(l);return node};
 const link=(text,url)=>{let a=el('a',text,'act secondary');a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a};
-export function publicVideo(raw){try{let u=new URL(raw);if(u.protocol!=='https:'||u.username||u.password||u.port||u.hash)return '';let h=u.hostname,p=u.pathname;
+export function publicVideo(raw){raw=normalizedVideo(raw);const youku=youkuSpec(raw);if(youku)return youku.canonical;const bili=biliSpec(raw);if(bili)return bili.canonical;try{let u=new URL(raw);if(u.protocol!=='https:'||u.username||u.password||u.port||u.hash)return '';let h=u.hostname,p=u.pathname;
  if(['dailymotion.com','www.dailymotion.com'].includes(h)&&/^\/video\/[a-zA-Z0-9]+\/?$/.test(p)&&!u.search)return u.href;
  if(h==='dai.ly'&&/^\/[a-zA-Z0-9]+\/?$/.test(p)&&!u.search)return u.href;
  if(h==='geo.dailymotion.com'&&/^\/player\/[a-zA-Z0-9]+\.html$/.test(p)&&/^[a-zA-Z0-9]+$/.test(u.searchParams.get('video')||'')&&[...u.searchParams.keys()].join()==='video')return u.href;
@@ -38,7 +41,9 @@ export async function previewDmCandidate(R,c){if(!R.jojoIsAdmin()||!dmVideoId(c.
 
 export async function partialSpec(R,raw){
  const url=publicVideo(raw);if(!url)return null;let u=new URL(url),spec=null;const dm=dailymotionSpec(url);
- if(dm){spec=await dmPlayback(R,url);if(spec?.page)spec={needsDailymotion:true,publicUrl:spec.publicUrl};}
+ if(youkuSpec(url))spec={embed:youkuSpec(url).embed};
+ else if(biliSpec(url))spec={embed:biliSpec(url).embed};
+ else if(dm){spec=await dmPlayback(R,url);if(spec?.page)spec={needsDailymotion:true,publicUrl:spec.publicUrl};}
  else if(u.hostname==='ok.ru')spec={embed:'https://ok.ru/videoembed/'+u.pathname.split('/').filter(Boolean).pop()};
  else if(u.hostname==='archive.org'&&u.pathname.startsWith('/download/'))spec={native:url};
  else if(u.hostname==='archive.org')spec={embed:'https://archive.org/embed/'+u.pathname.split('/').filter(Boolean).pop()};
@@ -49,7 +54,7 @@ export async function partialSpec(R,raw){
 export function partialWatchRecord(R,m,r){return {...m,id:m.critic?m.id:'p'+m.id,company:r._company||r.company,date:r.date,title:r.title,event_id:R.watchId(r),video_scope:'match',video_url:publicVideo(m.url),catalogue_partial:!m.critic,from_event:true};}
 export async function play(R,m,r){
  const url=publicVideo(m.url),token=R.jojoMemberSession?.token;if(!url||!token||R.state.current!==r)return;
- const spec=await partialSpec(R,url),mod=await import('./watch-room.js?v=2026120236');if(R.state.current!==r||token!==R.jojoMemberSession?.token)return;
+ const spec=await partialSpec(R,url),mod=await import('./watch-room.js?v=2026120239');if(R.state.current!==r||token!==R.jojoMemberSession?.token)return;
  const match=partialWatchRecord(R,m,r);R.close();mod.openWatch(R,match,spec,async()=>r);
 }
 export async function openPartialEditor(R,c={},event=null,after=()=>{}){
@@ -57,7 +62,7 @@ export async function openPartialEditor(R,c={},event=null,after=()=>{}){
  const eventRef=el('input');eventRef.type='url';eventRef.value=safePhoto(c.eventReference)||'';field(body,'Referência do evento (HTTPS)',eventRef);const eventRefStatus=el('p','','jc-note');let autoEventRef='',candidateRef='';const refCheck=el('input');refCheck.type='checkbox';field(body,'Conferi a referência do candidato e a data do novo evento',refCheck);refCheck.parentElement.hidden=true;const setEventRef=(value,source)=>{const u=safePhoto(value);if(!u||eventRef.value&&eventRef.value!==autoEventRef)return;if(eventRef.value===u&&autoEventRef===u&&!!candidateRef===(source==='candidate'))return;eventRef.value=u;autoEventRef=u;candidateRef=source==='candidate'?u:'';refCheck.checked=false;refCheck.parentElement.hidden=!candidateRef||!!choice.value;eventRefStatus.textContent=candidateRef?'Referência preenchida com a página do candidato (não é fonte oficial independente). Confira a data e o evento antes de salvar.':'Referência preenchida pelo catálogo/base de notas. Confira a fonte.';};eventRef.addEventListener('input',()=>{autoEventRef='';candidateRef='';refCheck.checked=false;refCheck.parentElement.hidden=true;eventRefStatus.textContent='Referência informada manualmente; confira a identidade.';});
  eventTitle.parentElement.after(kind.parentElement,eventRef.parentElement);
  const pendingEvent=()=>eventTitle.value.trim()&&company.value&&date.value?{title:eventTitle.value.trim(),_company:company.value,date:date.value}:null;url.value=c.url||'';ref.value=c.reference||'';historic.checked=c.historic===true;if(!event){company.value=hints.company;date.value=hints.date;}if(event){company.value=event._company||event.company;date.value=event.date;if(c.editable){company.disabled=true;date.disabled=true;choice.disabled=true;}}let rows=[],rated=[],generation=0,loading=false;
- const valid=()=>d.open&&d._smartRun===runId&&R.jojoIsAdmin()&&token===R.jojoMemberSession?.token;const dmArea=el('div');url.parentElement.after(dmArea);mountDmTools(R,dmArea,url,embed=>previewDmCandidate(R,{url:embed,title:label.value}));
+ const valid=()=>d.open&&d._smartRun===runId&&R.jojoIsAdmin()&&token===R.jojoMemberSession?.token;const dmArea=el('div');url.parentElement.after(dmArea);mountVideoSelector(R,dmArea,url);mountDmTools(R,dmArea,url,embed=>previewDmCandidate(R,{url:embed,title:label.value}));
  async function loadRated(){ratingInfo.textContent='Consultando notas da base disponível…';critic.replaceChildren(new Option('Sem nota externa',''));rated=[];let k=choice.value,identity=label.value,version=webVersion,r=rows.find(x=>R.watchId(x)===k)||pendingEvent();if(!r){ratingInfo.textContent='Selecione o evento para buscar notas.';return;}try{let found=await ratingsFor(R,r);if(k){try{const card=await R.jojoAccount('community_rc5_web_card_list',{id:k});const hits=(card.rows||[]).filter(x=>matchLabel(identity,x.label,r));if(hits.length===1){const x=hits[0],v=x.local||{};const hit={id:'card:'+x.id,label:x.label,date:r.date,title:r.title,company:r._company||r.company,event_id:k,externalOnly:true,stars:v.stars,source:v.source,cage:v.cage,cageSource:v.cageSource};const same=found.filter(y=>matchLabel(identity,y.label,r));if(!same.length&&(Number.isFinite(hit.stars)||Number.isFinite(hit.cage)))found.push(hit);else if(same.length===1){const y=same[0];if(!Number.isFinite(y.stars)&&Number.isFinite(hit.stars)&&safePhoto(hit.source)){y.stars=hit.stars;y.source=hit.source;}if(!Number.isFinite(y.cage)&&Number.isFinite(hit.cage)&&safePhoto(hit.cageSource)){y.cage=hit.cage;y.cageSource=hit.cageSource;}}}}catch{}}if(!valid()||version!==webVersion)return;if(!k&&!found.some(x=>matchLabel(label.value,x.label,r))){const matches=(await suggestMatchRatings(R,{company:company.value,date:date.value,label:label.value,event:null})).filter(m=>eventName(m.title)===eventName(eventTitle.value)&&stage(m.title)===stage(eventTitle.value));if(matches.length===1){suggestedTitle=matches[0].title;eventTitle.value=suggestedTitle;r=pendingEvent();found=matches;}}if(!valid()||choice.value!==k||label.value!==identity||version!==webVersion)return;rated=found.filter(x=>matchLabel(label.value,x.label,rows.find(z=>R.watchId(z)===choice.value)||pendingEvent()||{}));for(let x of rated)critic.add(new Option(x.date+' · '+x.title+' · '+x.label+' · '+[Number.isFinite(x.stars)?x.stars+'★ WON':'',Number.isFinite(x.cage)?x.cage+'/10 CAGEMATCH':''].filter(Boolean).join(' · '),x.id));const hits=rated.filter(x=>matchLabel(label.value,x.label,rows.find(z=>R.watchId(z)===choice.value)||pendingEvent()||{}));if(hits.length===1){critic.value=hits[0].id;applyRating(hits[0]);}else ratingInfo.textContent=hits.length?'Mais de uma correspondência; selecione a nota correta.':'Nenhuma nota exata encontrada na base disponível.';}catch(e){if(valid())ratingInfo.textContent='Notas indisponíveis: '+e.message}}
  function applyRating(x){if(!x||!matchLabel(label.value,x.label,rows.find(z=>R.watchId(z)===choice.value)||pendingEvent()||{})){critic.value='';ratingInfo.textContent='Nota incompatível com os participantes.';return;}if(!officialWON&&Number.isFinite(x.stars)&&safePhoto(x.source)&&(manualStars.value===''||Number(manualStars.value)===x.stars&&manualSource.value.trim()===x.source)){officialWON={label:x.label,stars:x.stars,source:x.source};manualStars.value=x.stars;manualSource.value=x.source;}const reference=safePhoto(x.source)||safePhoto(x.cageSource);if(x.eventReference)setEventRef(x.eventReference,'rating');if(reference&&!ref.value){ref.value=reference;historic.checked=Number(x.stars)>=4.5||Number(x.cage)>=8}if(Number.isFinite(x.cage)&&safePhoto(x.cageSource)&&(cage.value===''||Number(cage.value)===x.cage&&cageRef.value.trim()===x.cageSource)){cage.value=x.cage;cageRef.value=x.cageSource;officialCage={value:x.cage,source:x.cageSource}}ratingInfo.textContent=[Number.isFinite(x.stars)?x.stars+'★ WON':'',Number.isFinite(x.cage)?x.cage+'/10 CAGEMATCH':''].filter(Boolean).join(' · ');msg.textContent=historic.checked?'Nota e referência preenchidas. Luta qualificada como histórica. Confira as autorizações.':'Nota e referência preenchidas. Não atinge WON 4,5★ ou CAGEMATCH 8/10; histórico só com justificativa e referência.';}
  const ratingInfo=el('p','','jc-note');critic.parentElement.after(ratingInfo);let officialWON=null,officialCage=null,polls=[];
@@ -75,10 +80,10 @@ export async function openPartialEditor(R,c={},event=null,after=()=>{}){
  const communityInfo=el('p','JOJO · clique em Buscar notas para consultar as avaliações da galera.','jc-note');
  const webInfo=el('p','','jc-note'),webLinks=el('div','','jl32-actions');webInfo.setAttribute('role','status');
  let webVersion=0;
- const searchWeb=button('🔎 Consultar base local + pesquisar grátis',async()=>{const r=rows.find(z=>R.watchId(z)===choice.value)||pendingEvent();if(!r||!label.value.trim()){webInfo.textContent='Informe evento, data e participantes.';return;}webLinks.replaceChildren(linkGroup(r,label.value,'notes'));manual.open=true;communityInfo.textContent='JOJO · avaliações preservadas; consulte no card do evento.';webInfo.textContent='Consultando notas já registradas, sem Serper…';await loadRated();if(valid())webInfo.textContent='Base consultada. Para notas ausentes, use os atalhos e confirme as referências manualmente.';});
+ const searchWeb=button('🔎 Buscar notas agora · base + web',()=>priorityNotes(false));
  const autoWonMatches=()=>officialWON&&manualStars.value!==''&&Number(manualStars.value)===officialWON.stars&&manualSource.value.trim()===officialWON.source;
  ratingInfo.after(manualStars.parentElement,manualSource.parentElement,communityInfo,searchWeb,webInfo,webLinks);
- const external=button('Consultar CAGEMATCH / Matchguide ↗',()=>window.open('https://www.google.com/search?q='+encodeURIComponent('site:cagematch.net '+label.value+' '+date.value+' '+(rows.find(x=>R.watchId(x)===choice.value)?.title||eventTitle.value)),'_blank','noopener,noreferrer'));
+ const external=button('Consultar CAGEMATCH / Matchguide ↗',()=>window.open('https://www.google.com/search?q='+encodeURIComponent(ratingQuery({title:rows.find(x=>R.watchId(x)===choice.value)?.title||eventTitle.value,date:date.value},label.value)),'_blank','noopener,noreferrer'));
  manual.append(external);ratingInfo.after(wonStatus,cageStatus,choices,manual);
  d.onclose=()=>{for(const stop of polls)stop();};
  const coverPreview=el('img','','smart34-cover');coverPreview.alt='Prévia da capa da luta';coverPreview.hidden=true;coverPreview.referrerPolicy='no-referrer';const coverStatus=el('p','','jc-note');function showCover(){const u=safePhoto(photo.value);coverPreview.hidden=!u;if(u){coverPreview.src=u;coverStatus.textContent='Confira se a imagem corresponde à luta e confirme a autorização.';}else{coverPreview.removeAttribute('src');coverStatus.textContent='Sem capa selecionada.';}}coverPreview.onerror=()=>{coverPreview.hidden=true;coverStatus.textContent='Não foi possível carregar a imagem. Use outro endereço ou faça upload.';};photo.addEventListener('input',()=>{photoRights.checked=false;showCover()});showCover();
@@ -127,13 +132,42 @@ export async function openPartialEditor(R,c={},event=null,after=()=>{}){
  if(hits.length===1&&lists.every(x=>x.status==='fulfilled'))await apply(hits[0]);else if(hits.length){identityStatus.textContent='Possíveis eventos: escolha a data/noite correta.';for(const r of hits.slice(0,30))matchesBox.append(button(r.title+' · '+r.date+' · '+r._company,()=>apply(r)));}else{identityStatus.textContent=lists.some(x=>x.status==='rejected')?'Catálogo parcialmente indisponível; confira manualmente.':h.date&&h.company&&h.title?'Empresa, data e nome extraídos do candidato. Evento não cadastrado: confira uma referência antes de salvar.':'Evento não identificado no catálogo ou auditoria. Confira os dados sugeridos.';if(h.date&&h.company){await load();if(!valid()||seq!==identifySeq)return;if(!choice.value&&h.title&&eventKey(eventTitle.value)===eventKey(currentHints.title)&&company.value===currentHints.company&&date.value===currentHints.date)setEventRef(candidateEventReference({...c,url:c.url||url.value},currentHints),'candidate');}const e={title:eventTitle.value,_company:company.value,date:date.value};if(e.title)matchesBox.append(linkGroup(e,'','card'));}
  }catch(e){if(valid()&&seq===identifySeq)identityStatus.textContent=e.message;}finally{if(seq===identifySeq)identifying=false;}}
  let priorityBusy=false;
- async function priorityNotes(auto=false){if(!valid()||priorityBusy)return;const k=choice.value,identity=label.value;if(!k){await loadRated();manual.open=true;webInfo.textContent='Base local consultada. Evento sem card cadastrado: se não houver nota, use os botões WON/CAGEMATCH manuais.';return;}priorityBusy=true;webInfo.textContent='Consultando notas registradas e priorizando fontes locais…';try{await loadRated();if(!valid()||choice.value!==k||label.value!==identity)return;if(manualStars.value!==''&&cage.value!==''){webInfo.textContent='Notas encontradas na base.';return;}let result=await R.jojoAccount('community_rc5_mass_cards_detail',{id:k,priority_notes:true,priority_mode:'matches'});const deadline=Date.now()+150000;while(valid()&&choice.value===k&&label.value===identity&&result.scan?.state==='working'&&result.scan?.job&&Date.now()<deadline){webInfo.textContent='Pesquisa prioritária em andamento…';await new Promise(ok=>setTimeout(ok,1500));if(!valid()||choice.value!==k||label.value!==identity)return;result=await R.jojoAccount('community_rc5_mass_cards_detail',{id:k,priority_job:result.scan.job});}if(!valid()||choice.value!==k||label.value!==identity)return;await loadRated();if(valid())webInfo.textContent=(result.scan?.state==='queued'?'Consulta priorizada na fila local. ':'Consulta local concluída. ')+(manualStars.value===''?'WON ausente: use a busca manual. ':'WON preenchido. ')+(cage.value===''?'CAGEMATCH ausente: use a busca manual.':'CAGEMATCH preenchido.');}catch(e){if(valid())webInfo.textContent='Consulta indisponível: '+e.message;}finally{priorityBusy=false;}}
+ async function priorityNotes(auto=false){
+  if(!valid()||priorityBusy)return;
+  const k=choice.value,identity=label.value,version=webVersion;
+  const active=()=>valid()&&choice.value===k&&label.value===identity&&webVersion===version;
+  priorityBusy=true;searchWeb.disabled=true;webInfo.textContent='Consultando notas registradas…';
+  try{
+   await loadRated();if(!active())return;
+   if(manualStars.value!==''&&cage.value!==''){webInfo.textContent='Notas encontradas na base.';return;}
+   const r=rows.find(z=>R.watchId(z)===k)||pendingEvent();
+   if(!r||!identity.trim()){webInfo.textContent='Confirme evento, data e participantes.';return;}
+   if(auto){webInfo.textContent='Base local consultada. Clique em Buscar notas agora para pesquisar na web, ou importe um resultado local.';return;}
+   const draft={company:r._company||r.company||company.value,date:r.date,title:r.title,kind:kind.value};
+   let mid='';if(k){try{const card=await R.jojoAccount('community_rc5_web_card_list',{id:k});const hits=(card.rows||[]).filter(x=>matchLabel(identity,x.label,r));if(hits.length===1)mid=hits[0].id;}catch{}}
+   if(!active())return;
+   const id=mid?k:'preview:'+String(Date.now())+':'+Math.random().toString(36).slice(2);
+   const data=await refreshLocal(R,id,'',msg=>{if(active())webInfo.textContent=msg;},mid?'matches':'preview',mid?{priority_match:mid}:{priority_match:identity,draft});
+   if(!active())return;await loadRated();if(!active())return;
+   const v=data.scan?.candidate||{};let n=0;
+   if(manualStars.value===''&&Number.isFinite(v.stars?.value)&&safePhoto(v.stars.reference)){manualStars.value=v.stars.value;manualSource.value=v.stars.reference;n++;}
+   if(cage.value===''&&Number.isFinite(v.cage?.value)&&safePhoto(v.cage.reference)){cage.value=v.cage.value;cageRef.value=v.cage.reference;n++;}
+   if(n){manual.open=true;manualConfirm.checked=false;}
+   webInfo.textContent=(data.scan?.message||data.scan?.state||'Consulta sem confirmação.')+' · '+(n?'Confira e confirme as propostas. ':'')+(manualStars.value===''?'WON ausente. ':'WON preenchido. ')+(cage.value===''?'CAGEMATCH ausente; use a captura local.':'CAGEMATCH preenchido.');
+  }catch(e){if(active())webInfo.textContent='Consulta indisponível: '+e.message;}finally{priorityBusy=false;searchWeb.disabled=false;}
+ }
+ const localImport=el('div');
+ function rebuildImport(){localImport.replaceChildren(ratingImportBox({event:{get title(){return eventTitle.value},get date(){return date.value}},label:()=>label.value,stars:manualStars,source:manualSource,cage,cageSource:cageRef,status:webInfo,valid,onFill:()=>{manual.open=true;manualConfirm.checked=false;officialWON=null;officialCage=null;}}));}
+ rebuildImport();for(const x of [label,eventTitle,date,company,choice])x.addEventListener('change',rebuildImport);
+ // The query link is rebuilt after automatic identity resolution too.
+ localImport.addEventListener('pointerenter',()=>{const a=localImport.querySelector('a');if(a)a.href='https://www.google.com/search?q='+encodeURIComponent(ratingQuery({title:eventTitle.value,date:date.value},label.value));});
+
  const group=(title,items)=>{const section=el('section','','smart34-section');section.append(el('h3',title));for(const item of items)if(item)section.append(item);body.append(section);return section;};
  const photoUpload=[...body.children].find(x=>x.tagName==='BUTTON'&&x.textContent==='Hospedar capa no ImgBB');
  group('1 · Identidade da luta',[company.parentElement,date.parentElement,choice.parentElement,eventTitle.parentElement,kind.parentElement,eventRef.parentElement,eventRefStatus,refCheck.parentElement,label.parentElement]);
  group('2 · Vídeo individual',[url.parentElement,dmArea]);
  group('3 · Capa da luta',[photo.parentElement,dmCover,searchPhoto,coverPreview,coverStatus,coverResults,previews,file.parentElement,photoRights.parentElement,photoUpload]);
- group('4 · Notas e referências',[critic.parentElement,ratingInfo,wonStatus,cageStatus,choices,manualStars.parentElement,manualSource.parentElement,manual,communityInfo,searchWeb,webInfo,webLinks,cage.parentElement,cageRef.parentElement,ref.parentElement,historic.parentElement]);
+ group('4 · Notas e referências',[critic.parentElement,ratingInfo,wonStatus,cageStatus,choices,manualStars.parentElement,manualSource.parentElement,manual,communityInfo,searchWeb,webInfo,webLinks,localImport,cage.parentElement,cageRef.parentElement,ref.parentElement,historic.parentElement]);
  group('5 · Confirmar vínculo',[verified.parentElement,msg]);
  const save=button('Confirmar e salvar luta',async()=>{
   if(!valid())return;save.disabled=true;

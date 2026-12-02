@@ -1,9 +1,11 @@
-import {linkGroup,searchOptions} from './free-search.js?v=20261201auth17';
+import {youkuSpec,youkuSource,biliSpec,normalizedVideo} from './video38.js?v=2026120239';
+import {dailymotionSpec as manualDm38} from './dailymotion.js?v=20116';
+import {linkGroup,searchOptions} from './free-search.js?v=2026120238';
 import {cageControls} from './cage2001.js?v=20261201auth17';
 import {detectPart} from './multipart1943.js?v=20116';
 import {chooseEvent,namedMatch,stage,eventName,numericDates,displayEventTitle,normalized} from './identity1940.js?v=20116';
-import {openPartialEditor} from './partial-matches.js?v=2026120236';
-import {mountDmMonitor,isDmUrl} from './dm-monitor.js?v=2026120236';
+import {openPartialEditor} from './partial-matches.js?v=2026120239';
+import {mountDmMonitor,isDmUrl} from './dm-monitor.js?v=2026120239';
 import {mountAdminTools} from './admin-tools.js?v=20116';
 // JOJO PUSH 2 FAST — admin-panels
 // Shared state is passed explicitly through the runtime; no globals or eval.
@@ -720,7 +722,7 @@ function initReviewPanel(){
  setInterval(function(){if(!document.hidden&&(0,__jojoRuntime.jojoIsAdmin)()&&panel.open)load(true)},AUTO_MS);
  document.addEventListener('visibilitychange',function(){if(!document.hidden&&(0,__jojoRuntime.jojoIsAdmin)()&&panel.open)load(true)});
  (0,__jojoRuntime.$)('reviewManualAdd').addEventListener('click',function(){
-   var url=String((0,__jojoRuntime.$)('reviewManualUrl').value||'').trim();var ok=url.match(/^https:\/\/(?:www\.)?ok\.ru\/video\/([0-9]{8,20})\/?(?:\?.*)?$/i);
+   var url=normalizedVideo((0,__jojoRuntime.$)('reviewManualUrl').value);if(youkuSpec(url)||biliSpec(url)||manualDm38(url)){setMsg('Para Youku, Bilibili.com ou Dailymotion: abra o evento exato na Biblioteca e use Editar / + Adicionar URL. O editor aceita link e iframe oficial.');return;}var ok=url.match(/^https:\/\/(?:www\.)?ok\.ru\/video\/([0-9]{8,20})\/?(?:\?.*)?$/i);
    var bili=url.match(/^https:\/\/(?:www\.)?bilibili\.tv\/en\/video\/([0-9]{8,20})\/?(?:\?.*)?$/i);
    var arc=url.match(/^https:\/\/archive\.org\/download\/([a-zA-Z0-9_.-]{3,120})\/([^?#]{1,300}\.(?:mp4|m4v|webm|ogv))$/i);
    if(arc){var clean=url.replace(/ /g,'%20');crypto.subtle.digest('SHA-256',new TextEncoder().encode(clean)).then(function(b){var id='a'+Array.from(new Uint8Array(b)).map(function(x){return ('0'+x.toString(16)).slice(-2)}).join('').slice(0,32);openCandidate({videoId:id,platform:'archive',title:'Link do Internet Archive informado manualmente'},clean)});return}
