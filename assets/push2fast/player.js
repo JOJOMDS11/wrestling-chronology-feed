@@ -1,9 +1,8 @@
-import {biliSpec,biliSource,normalizedVideo,mountVideoSelector} from './video38.js?v=2026120238';
 import {mountShowSeen} from './seen22.js?v=2026120222';
 import {queueWatchSample} from './watch-samples.js?v=20116';
 import {dmEmbedConfig,startDmPoint} from './dm-sync-point.js?v=20116';
 import {partNumber,partTotal,coverage,choosePart,initialSource,sourceIdentity} from './multipart1943.js?v=20116';
-import {renderPartial} from './partial-matches.js?v=2026120238';
+import {renderPartial} from './partial-matches.js?v=2026120236';
 import {configureCardButton} from './card-button.js?v=20116';
 import {dailymotionSpec,dmPlayback} from './dailymotion.js?v=20116';
 // JOJO PUSH 2 FAST — player
@@ -34,7 +33,7 @@ function updateSourceDebug(){var r=__jojoRuntime.state.current,s=__jojoRuntime.s
  'Duração (segundos): '+String(s.duration||'(não informada)'),
  'URL: '+url,'Player: '+(s.type==='okru'&&(0,__jojoRuntime.okruVideoId)(s)?'https://ok.ru/videoembed/'+(0,__jojoRuntime.okruVideoId)(s):'(conforme fonte)'),
  'Situação: '+(flag?flag.status+' · relato '+flag.reportedAt:'Reprodução não verificada; HTTP 200 não é garantia'),
- s.type==='bilibili'?'Bilibili: player oficial quando disponível; reprodução depende do provedor.':'' ];
+ s.type==='bilibili'?'Bilibili.tv: tentativa experimental no iframe da página original; não é player oficial incorporável confirmado.':'' ];
  (0,__jojoRuntime.txt)(info,parts.join('\n'));a.href=(0,__jojoRuntime.archivedetail)(s)||url||'#';a.hidden=!url;
 }
 
@@ -43,10 +42,10 @@ function loadBrokenSources(){fetch('./config/broken_sources.json?t='+Date.now(),
 
 function okruVideoId(s){if(!s)return '';var id=String(s.videoId||'');if(/^\d{5,25}$/.test(id))return id;try{var u=new URL(String(s.url||''));if(!/(^|\.)ok\.ru$/.test(u.hostname))return '';var m=u.pathname.match(/^\/video(?:embed)?\/(\d{5,25})(?:\/|$)/);return m?m[1]:''}catch(e){return ''}}
 
-function sourceUrl(s){if(!s)return '';if(s.type==='bilibili'&&biliSource(s))return biliSource(s).publicUrl;if(s.type==='archive')return (0,__jojoRuntime.https)((Array.isArray(s.urls)&&s.urls.length?s.urls[__jojoRuntime.state.partIndex]||s.urls[0]:s.url));if(s.type==='youtube'&&/^[A-Za-z0-9_-]{11}$/.test(s.videoId||''))return 'https://www.youtube.com/watch?v='+s.videoId;if(s.type==='dailymotion'&&/^[A-Za-z0-9]+$/.test(s.videoId||''))return 'https://www.dailymotion.com/video/'+s.videoId;if(s.type==='okru'&&/^[0-9]+$/.test(s.videoId||''))return 'https://ok.ru/video/'+s.videoId;if(s.type==='bilibili'&&/^[0-9]{8,20}$/.test(String(s.videoId||'')))return 'https://www.bilibili.tv/en/video/'+s.videoId;return (0,__jojoRuntime.https)(s.url)}
+function sourceUrl(s){if(!s)return '';if(s.type==='archive')return (0,__jojoRuntime.https)((Array.isArray(s.urls)&&s.urls.length?s.urls[__jojoRuntime.state.partIndex]||s.urls[0]:s.url));if(s.type==='youtube'&&/^[A-Za-z0-9_-]{11}$/.test(s.videoId||''))return 'https://www.youtube.com/watch?v='+s.videoId;if(s.type==='dailymotion'&&/^[A-Za-z0-9]+$/.test(s.videoId||''))return 'https://www.dailymotion.com/video/'+s.videoId;if(s.type==='okru'&&/^[0-9]+$/.test(s.videoId||''))return 'https://ok.ru/video/'+s.videoId;if(s.type==='bilibili'&&/^[0-9]{8,20}$/.test(String(s.videoId||'')))return 'https://www.bilibili.tv/en/video/'+s.videoId;return (0,__jojoRuntime.https)(s.url)}
 
 function bilibiliEmbedUrl(s){
- if(!s||s.type!=='bilibili')return '';const spec=biliSource(s);if(spec)return spec.embed;
+ if(!s||s.type!=='bilibili')return '';
  var id=String(s.videoId||'');
  if(!/^[0-9]{8,20}$/.test(id))return '';
  return 'https://www.bilibili.tv/en/video/'+id;
@@ -55,7 +54,7 @@ function bilibiliEmbedUrl(s){
 function bilibiliNotice(s){
  var box=(0,__jojoRuntime.$)('bilibiliNotice'),a=(0,__jojoRuntime.$)('bilibiliExternal'),url=(0,__jojoRuntime.bilibiliEmbedUrl)(s);
  box.hidden=!url;
- if(url){a.href=biliSource(s)?.publicUrl||url;a.setAttribute('aria-label','Assistir ao vídeo no Bilibili (abre outra aba)')}
+ if(url){a.href=url;a.setAttribute('aria-label','Assistir ao vídeo no Bilibili (abre outra aba)')}
  else a.removeAttribute('href');
 }
 
@@ -98,7 +97,7 @@ function connectExternal(source,embed,href,generation){
  let disposed=false,close=()=>{};
  stopExternal=()=>{disposed=true;close()};
  if(source.type==='youtube'){
-  import('./watch-room.js?v=2026120238').then(mod=>mod.youtubeAPI()).then(YT=>{
+  import('./watch-room.js?v=2026120236').then(mod=>mod.youtubeAPI()).then(YT=>{
    if(disposed||!valid())return;
     const instance=new YT.Player(embed,{events:{onReady:()=>{
     if(!valid())return;
@@ -126,7 +125,7 @@ function connectExternal(source,embed,href,generation){
   close=dispose;
  }
 }
-async function playEmbed(){clearExternal();const gen=dmPlayGeneration;var s=__jojoRuntime.state.source,video=(0,__jojoRuntime.$)('video'),embed=(0,__jojoRuntime.$)('embed');if(!s)return;video.pause();video.removeAttribute('src');video.load();video.style.display='none';embed.style.display='block';var u=(0,__jojoRuntime.sourceUrl)(s),id=(0,__jojoRuntime.archiveId)(u),src='';if(s.type==='archive'&&id){src='https://archive.org/embed/'+encodeURIComponent(id)}else if(s.type==='okru'&&(0,__jojoRuntime.okruVideoId)(s)){src='https://ok.ru/videoembed/'+(0,__jojoRuntime.okruVideoId)(s)}else if(s.type==='youtube'&&/^[A-Za-z0-9_-]{11}$/.test(s.videoId||'')){src='https://www.youtube-nocookie.com/embed/'+s.videoId+'?enablejsapi=1&origin='+encodeURIComponent(location.origin)+'&playsinline=1'}else if(s.type==='dailymotion'){const dm=await dmPlayback(__jojoRuntime,s.embedUrl||(dailymotionSpec(s.url)?s.url:u));if(gen!==dmPlayGeneration||__jojoRuntime.state.source!==s||!__jojoRuntime.state.current)return;src=dm&&!dm.page?dm.embed:''}else if(s.type==='bilibili'){src=(0,__jojoRuntime.bilibiliEmbedUrl)(s)}if(!src){embed.style.display='none';video.style.display='block';(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('videoInfo'),'Sem player incorporado para esta fonte. Use Abrir fonte.');return}embed.src=src;connectExternal(s,embed,src,gen);(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('videoInfo'),s.type==='dailymotion'?'Tentando abrir o Dailymotion dentro do JOJO. A página ou o embed podem ser bloqueados pelo fornecedor.':s.type==='bilibili'?'Tentando abrir Bilibili dentro do JOJO. Se o fornecedor bloquear a incorporação, use Assistir no Bilibili.':s.type==='okru'?'Abrindo o OK.ru. Se aparecer “Video has not been found”, use “Vídeo não abre? Ajuda” — a fonte pode ter sido removida.':'Tentando o player incorporado do provedor…');(0,__jojoRuntime.saveWatch)()}
+async function playEmbed(){clearExternal();const gen=dmPlayGeneration;var s=__jojoRuntime.state.source,video=(0,__jojoRuntime.$)('video'),embed=(0,__jojoRuntime.$)('embed');if(!s)return;video.pause();video.removeAttribute('src');video.load();video.style.display='none';embed.style.display='block';var u=(0,__jojoRuntime.sourceUrl)(s),id=(0,__jojoRuntime.archiveId)(u),src='';if(s.type==='archive'&&id){src='https://archive.org/embed/'+encodeURIComponent(id)}else if(s.type==='okru'&&(0,__jojoRuntime.okruVideoId)(s)){src='https://ok.ru/videoembed/'+(0,__jojoRuntime.okruVideoId)(s)}else if(s.type==='youtube'&&/^[A-Za-z0-9_-]{11}$/.test(s.videoId||'')){src='https://www.youtube-nocookie.com/embed/'+s.videoId+'?enablejsapi=1&origin='+encodeURIComponent(location.origin)+'&playsinline=1'}else if(s.type==='dailymotion'){const dm=await dmPlayback(__jojoRuntime,s.embedUrl||(dailymotionSpec(s.url)?s.url:u));if(gen!==dmPlayGeneration||__jojoRuntime.state.source!==s||!__jojoRuntime.state.current)return;src=dm&&!dm.page?dm.embed:''}else if(s.type==='bilibili'){src=(0,__jojoRuntime.bilibiliEmbedUrl)(s)}if(!src){embed.style.display='none';video.style.display='block';(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('videoInfo'),'Sem player incorporado para esta fonte. Use Abrir fonte.');return}embed.src=src;connectExternal(s,embed,src,gen);(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('videoInfo'),s.type==='dailymotion'?'Tentando abrir o Dailymotion dentro do JOJO. A página ou o embed podem ser bloqueados pelo fornecedor.':s.type==='bilibili'?'Tentando abrir o Bilibili.tv dentro do JOJO. Esta é uma tentativa experimental: se a imagem não aparecer, o vídeo exigir Premium ou não tocar, é melhor assistir pelo botão Assistir no Bilibili.':s.type==='okru'?'Abrindo o OK.ru. Se aparecer “Video has not been found”, use “Vídeo não abre? Ajuda” — a fonte pode ter sido removida.':'Tentando o player incorporado do provedor…');(0,__jojoRuntime.saveWatch)()}
 
 function selectPartSource(i,resume){if(i<0)return;const R=__jojoRuntime;if(R.state.current&&R.state.source)saveWatch();changeSource(i,resume);st11PlayerChips();st11SyncControls()}
 function renderEventParts(){const R=__jojoRuntime,r=R.state.current,s=R.state.source,box=R.$('jojoEventParts1943');if(!box)return;box.replaceChildren();box.hidden=true;if(!r||!s)return;const c=coverage(r.sources),archiveParts=Array.isArray(s.urls)?s.urls:[];if(!c.numbers.length&&archiveParts.length<2)return;box.hidden=false;const title=R.el('strong','','Partes do evento'),row=R.el('div','jojo-parts-row');box.append(title,row);const current=partNumber(s);function button(label,active,disabled,fn){const b=R.el('button','',label);b.type='button';b.disabled=disabled;b.setAttribute('aria-pressed',String(active));b.onclick=fn;row.append(b)}if(c.numbers.length){if(c.hasFull)button('Show inteiro',current===0,false,()=>selectPartSource(choosePart(r.sources,0,s.type,reportedBroken)));for(let n=1;n<=c.total;n++){const i=choosePart(r.sources,n,s.type,reportedBroken);button('Parte '+n+(i<0?' · faltando':''),current===n,i<0,()=>selectPartSource(i))}const msg=c.missing.length?'Partes faltando: '+c.missing.join(', ')+'. ':'';box.append(R.el('small','muted',msg+(c.declared?'Total informado: '+c.total+'. ':'Total de partes não confirmado. ')+'Nos players externos, avance manualmente quando a reprodução terminar.'));if(current&&c.groups.has(current+1)){const b=R.el('button','primary','Próxima parte ▶');b.type='button';b.onclick=()=>selectPartSource(choosePart(r.sources,current+1,s.type,reportedBroken));box.append(b)}}if(archiveParts.length>1){const arow=R.el('div','jojo-parts-row');box.append(arow);archiveParts.forEach((url,i)=>{const b=R.el('button','','Arquivo '+(i+1));b.type='button';b.setAttribute('aria-pressed',String(i===R.state.partIndex));b.onclick=()=>selectPartSource(r.sources.indexOf(s),{partIndex:i,seconds:0});arow.append(b)})}}

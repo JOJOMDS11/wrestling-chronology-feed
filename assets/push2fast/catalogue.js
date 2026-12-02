@@ -1,9 +1,8 @@
-import {biliSpec,biliSource,normalizedVideo,mountVideoSelector} from './video38.js?v=2026120238';
 import {addCoverStatus} from './cover-status21.js?v=2026120122';
 import {multipartLabel} from './multipart1943.js?v=20116';
 import {displayEventTitle,stage,eventName} from './identity1940.js?v=20116';
 import {loadPartialIndex,enrichPreview,partialInfo,hasContent,contentFits,partialText} from './partial-index.js?v=20116';
-import {loadManualEvents} from './legend-sync.js?v=2026120238';
+import {loadManualEvents} from './legend-sync.js?v=2026120236';
 // JOJO PUSH 2 FAST — catalogue
 // Shared state is passed explicitly through the runtime; no globals or eval.
 export function create_catalogue(__jojoRuntime){
@@ -133,7 +132,7 @@ function jlVideoKey(code){return (0,__jojoRuntime.jojoPrivateKey)('jl_video_only
 
 function jlVideoOnly(code){if(!code)return false;var k=(0,__jojoRuntime.jlVideoKey)(code);try{var saved=localStorage.getItem(k);if(saved!==null)return saved==='1'}catch(e){}return __jojoRuntime.jlVideoPrefs[k]!==false}
 
-function jlHasVideo(r){return Array.isArray(r.sources)&&r.sources.some(function(s){if(!s||typeof s!=='object')return false;var id=String(s.videoId||'');if(s.type==='okru'&&/^\d+$/.test(id))return true;if(s.type==='bilibili'&&(/^\d{8,20}$/.test(id)||biliSource(s)))return true;if(s.type==='youtube'&&/^[A-Za-z0-9_-]{11}$/.test(id))return true;if(s.type==='dailymotion'&&/^[A-Za-z0-9]+$/.test(id))return true;return [s.url].concat(Array.isArray(s.urls)?s.urls:[]).some(function(u){return typeof u==='string'&&/^https?:\/\//i.test(u)&&!!(0,__jojoRuntime.https)(u)})})}
+function jlHasVideo(r){return Array.isArray(r.sources)&&r.sources.some(function(s){if(!s||typeof s!=='object')return false;var id=String(s.videoId||'');if(s.type==='okru'&&/^\d+$/.test(id))return true;if(s.type==='bilibili'&&/^\d{8,20}$/.test(id))return true;if(s.type==='youtube'&&/^[A-Za-z0-9_-]{11}$/.test(id))return true;if(s.type==='dailymotion'&&/^[A-Za-z0-9]+$/.test(id))return true;return [s.url].concat(Array.isArray(s.urls)?s.urls:[]).some(function(u){return typeof u==='string'&&/^https?:\/\//i.test(u)&&!!(0,__jojoRuntime.https)(u)})})}
 
 function jlSyncVideoOnly(){var b=(0,__jojoRuntime.$)('jlVideoOnly'),active=(0,__jojoRuntime.jlVideoOnly)(__jojoRuntime.state.company);b.setAttribute('aria-pressed',String(active));(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('jlVideoOnlyState'),active?'Ativado':'Desativado')}
 
