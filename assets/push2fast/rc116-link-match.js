@@ -1,4 +1,4 @@
-import {openPartialEditor,publicVideo} from './partial-matches.js?v=2026120230';
+import {openPartialEditor,publicVideo} from './partial-matches.js?v=2026120234';
 import {matchLabel} from './legend-sync.js?v=2026120230';
 const E=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;return n;};
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
