@@ -1,6 +1,7 @@
-import {ratingImportBox} from './cage37.js?v=2026120237';
-import {matchIdentity} from './legend-sync.js?v=2026120237';
-import {linkGroup,searchOptions} from './free-search.js?v=20261201auth17';
+import {mountCardCapture} from './card-capture38.js?v=2026120238';
+import {ratingImportBox} from './cage37.js?v=2026120238';
+import {matchIdentity} from './legend-sync.js?v=2026120238';
+import {linkGroup,searchOptions} from './free-search.js?v=2026120238';
 // This is a dedicated immediate admin job, not the background notes queue.
 export const refreshLocal=async(R,id,reference='',notify=()=>{},mode='matches',extra={})=>{
  let data=await R.jojoAccount('community_rc5_mass_cards_detail',{id,priority_notes:true,priority_mode:mode,reference,...extra});
@@ -82,5 +83,5 @@ export async function searchCardNotes(R,id,host,valid,onSaved,reference=''){
    save.onclick=async()=>{if(!valid()||save.disabled)return;const chosen=selected.filter(x=>x.c.checked).map(x=>({match_id:x.row.match_id,type:x.row.type}));if(!preview.preview_token){status.textContent='Atualização da Oracle pendente. Atualize o site após instalar o Hotfix 1.7.';return;}if(!check.checked||!chosen.length){status.textContent='Selecione as notas e confirme as fontes.';return;}save.disabled=true;try{const result=await R.jojoAccount('community_rc5_mass_cards_batch_approve',{id,preview_token:preview.preview_token,selected:chosen,verified:true,authorized:true});if(!valid())return;status.textContent=`Salvas: ${result.won||0} WON e ${result.cage||0} CAGEMATCH (snapshots confirmados).`;R.jcRefreshSummaries?.(true);await onSaved();}catch(e){if(valid())status.textContent=e.message;}finally{save.disabled=false;}};
   }
  }catch(e){if(valid())batch.append(E('p',e.message,'jc-note'));}
- host.append(list,manualLinks(event,'','notes'));
+ host.append(list,manualLinks(event,'','notes'));mountCardCapture(R,host,event,rows,{valid,onSaved});
 }
