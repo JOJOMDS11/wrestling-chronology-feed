@@ -40,6 +40,9 @@ export function mountNotesLibrary(R,host){
       history.append(E('p',['Tavily',quota.dayReservations+'/'+quota.dayLimit+' reservas em 24 h',
         quota.monthReservations+'/'+quota.monthLimit+' reservas no mês',
         (data.completed||0)+' respostas · '+(data.failed||0)+' falhas',
+        (quota.attemptsStarted||0)+' inícios observados',
+        (quota.legacyReservations||0)+' reservas antigas sem telemetria',
+        ((data.orphan_reserved||0)+(data.unknown_after_start||0))+' sem desfecho observável',
         quota.state==='waiting'?'Liberação '+date(quota.nextAt):'',quota.state==='unavailable'?'Histórico indisponível':'',
         'Unidades do provedor não informadas'].filter(Boolean).join(' · '),'jc-note'));
     }
@@ -113,8 +116,38 @@ function mountRatingsFree(R,host){
     const t=d.won.totals||{};
     stat.textContent=[d.paused?'Pausa global ativa':'', 'WON '+(d.won.enabled?'ativo':'desativado'), 'Shows consultados '+(t.processed||0),'Notas citadas '+(t.found||0),'Novas vinculadas '+(t.linked||0),'Revisão '+(t.review||0),'Chamadas Wikimedia '+(t.calls||0),'Tavily 0 · Serper 0','Próxima elegibilidade '+date(d.won.nextAt),'Última rodada '+date(d.won.lastAt),d.won.last?.state||'Ainda sem rodada','Aprovações locais '+d.local.approvals,'Vínculos locais '+dict(d.local.linked),'Shows CAGEMATCH: '+d.show.totalSaved+' cadastrados; '+d.show.inbox+' na base de importação'].filter(Boolean).join(' · ');
     recent.replaceChildren();for(const r of d.won.recent||[]){const a=r.detail||{};recent.append(E('p',[r.event_id,r.state,(a.mentions||0)+' citadas',(a.linked||0)+' novas',(a.review||0)+' revisão',a.page?'Wikipédia: '+a.page:''].filter(Boolean).join(' · '),'jc-note'));}
+    for(const receipt of d.receipts||[]){
+      const row=E('p',[date(receipt.checked),receipt.title,receipt.label,receipt.score+'★',receipt.provider,receipt.match_id].join(' · '),'jc-note');
+      row.dataset.ratingValue='';
+      const link=E('a','Fonte ↗');link.href=receipt.source;link.target='_blank';link.rel='noopener noreferrer';
+      row.append(' ',link,' ',B('Ver card',()=>R.jcOpenEvent(receipt.event_id)));recent.append(row);
+    }
   }catch(e){stat.textContent=e.message;}}
   async function config(kind,enabled){try{await api(R,'ratings_config',{kind,enabled});await load();}catch(e){stat.textContent=e.message;}}
+  const duplicates=E('details','','jc-panel'),summary=E('summary','Prévia de possíveis eventos duplicados'),dupeRows=E('div');
+  let dupeOffset=0;
+  async function audit(target){
+    try{
+      const out=await R.jojoAccount('community_mega30_event_duplicates',{offset:target});
+      dupeOffset=out.offset;
+      dupeRows.replaceChildren(E('p',out.total+' grupos no catálogo atual.'));
+      for(const item of out.rows){
+        const group=E('details');
+        group.append(E('summary',item.date+' · '+item.title));
+        for(const event of item.events){
+          group.append(E('p',[event.title,event.id,event.alias?'Alias comprovado para '+event.alias:'Revisão',
+            ...Object.entries(event.dependencies||{}).map(([name,count])=>name+' '+count)].join(' · '),'jc-note'));
+        }
+        dupeRows.append(group);
+      }
+      next.disabled=out.offset+15>=out.total;prev.disabled=out.offset===0;
+    }catch(error){dupeRows.textContent=error.message;}
+  }
+  const prev=B('Anterior',()=>audit(Math.max(0,dupeOffset-15))),next=B('Próxima',()=>audit(dupeOffset+15));
+  prev.disabled=true;next.disabled=true;
+  duplicates.append(summary,dupeRows,prev,next);
+  duplicates.addEventListener('toggle',()=>{if(duplicates.open)audit(dupeOffset)});
+  host.append(duplicates);
   controls.append(B('Salvar WON',()=>config('won',won.checked)),B('Salvar bases locais',()=>config('local',local.checked)),B('Atualizar progresso',load));
   const source=E('select'),field=E('select');for(const x of ['wrestlingbi','historical_won','extra_csv','cache','authorized_export'])source.add(new Option(x,x));for(const [x,y] of [['won','WON'],['cage','CAGEMATCH lutas']])field.add(new Option(y,x));
   const doc=E('input');doc.type='text';doc.maxLength=800;doc.placeholder='Referência da autorização/licença dos dados';doc.setAttribute('aria-label','Documento de permissão de reuso');

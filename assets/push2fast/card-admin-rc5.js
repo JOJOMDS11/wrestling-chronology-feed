@@ -1,5 +1,5 @@
 import {linkGroup,searchOptions} from './free-search.js?v=20261201auth17';
-import {searchCardNotes,bindShowSearch} from './web-notes-rc112.js?v=2026120122';
+import {searchCardNotes,bindShowSearch} from './web-notes-rc112.js?v=2026120230';
 import {requestCage,cageJobText,watchCageJob} from './cage2001.js?v=20261201auth17';
 
 const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n;};
@@ -47,8 +47,9 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
    const list=el('ol');
    for(const m of data.changes){
     const rating=[Number.isFinite(m.ratings?.stars)?'WON '+m.ratings.stars+'★':'',Number.isFinite(m.ratings?.cage)?'CAGEMATCH '+m.ratings.cage+'/10':''].filter(Boolean).join(' · ');
-    list.append(el('li',m.label+' · '+(m.existing?(m.fillStipulation?'completar estipulação':'preservar linha existente'):'adicionar')+(rating?' · '+rating:'')));
+    list.append(el('li',m.label+' · '+(m.existing?(m.fillStipulation?'completar estipulação':'preservar linha existente'):'adicionar')+(m.reorder?' · mover para posição '+(m.position+1):'')+(rating?' · '+rating:'')));
    }
+   for(const item of data.duplicates||[])list.append(el('li','Consolidar '+item.alias+' → '+item.canonical+' · '+item.references+' referência(s) a preservar'));
    const save=button('Confirmar e salvar importação',async()=>{
     if(!active()||save.disabled)return;
     save.disabled=true;

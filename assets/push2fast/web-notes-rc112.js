@@ -1,4 +1,4 @@
-import {matchIdentity} from './legend-sync.js?v=2026120122';
+import {matchIdentity} from './legend-sync.js?v=2026120230';
 import {linkGroup,searchOptions} from './free-search.js?v=20261201auth17';
 // This is a dedicated immediate admin job, not the background notes queue.
 const refreshLocal=async(R,id,reference='',notify=()=>{},mode='matches')=>{
@@ -48,6 +48,23 @@ export async function searchCardNotes(R,id,host,valid,onSaved,reference=''){
  const rows=data.rows||[],event=data.event,list=E('ol');const proposals=scan.notes||[];let won=0,cage=0,proposed=0;
  for(const m of rows){const key=matchIdentity(m.label,event),repeated=!key||rows.filter(x=>matchIdentity(x.label,event)===key).length!==1,v=repeated?{}:(m.local||{});if(Number.isFinite(v.stars))won++;if(Number.isFinite(v.cage))cage++;const li=E('li',m.label+' · WON '+(Number.isFinite(v.stars)?v.stars+'★':'—')+' · CAGEMATCH '+(Number.isFinite(v.cage)?v.cage+'/10':'—')+(repeated?' · participantes repetidos: revisão manual':''));const proposal=proposals.find(x=>x.match_id===m.id);if(proposal&&!repeated&&proposalText(proposal)){proposed++;li.append(E('p','Evidência encontrada: '+proposalText(proposal)+' · valores pendentes não são gravados','jc-note'),evidenceBox(proposal));}li.append(manualLinks(event,m.label,'notes'));const b=E('button','Conferir / salvar manualmente','act secondary');b.type='button';b.onclick=()=>openWebNotes(R,event,{...m,...v},{matchId:m.id,onSaved});li.append(b);list.append(li);}
  const x=scan.scan||{};status.textContent=rows.length?`${stateText(x.state)} · ${rows.length} lutas · ${won} WON · ${cage} CAGEMATCH disponíveis na base oficial · ${x.linked_won||0} novas WON vinculadas · ${x.linked_cage||0} novas CAGEMATCH vinculadas · ${proposed} lutas com evidências · ${x.http_calls??0} consultas externas (${x.tavily_calls??0} de pesquisa web) · 0 Serper · ${x.message||''}`:'Sem lutas cadastradas. Busque o card primeiro.';
+ const checks=x.matches||[];
+ if(checks.length){
+  const detail=E('details'),header=E('summary',checks.length+' lutas consultadas'),list=E('ul');
+  detail.append(header,list);
+  for(const row of checks){
+   const item=E('li',row.label+' · '+Object.entries(row.fields).map(([key,f])=>
+    key.toUpperCase()+' '+({available:'disponível',unavailable:'sem evidência',conflict:'em revisão'}[f.state]||f.state)).join(' · '));
+   list.append(item);
+   for(const source of [...new Set(Object.values(row.fields).flatMap(f=>f.references||[]))]){
+    try{
+     const url=new URL(source);if(url.protocol!=='https:'||url.username||url.password)continue;
+     const link=E('a',' Fonte ↗');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';item.append(link);
+    }catch{}
+   }
+  }
+  host.append(detail);
+ }
  if(['working','busy','expired','error','changed'].includes(x.state)){const retry=E('button','↻ Consultar novamente','act secondary');retry.type='button';retry.onclick=()=>searchCardNotes(R,id,host,valid,onSaved,reference).catch(e=>{status.textContent=e.message;});host.append(retry);}
  if((x.linked_won||0)+(x.linked_cage||0)+(x.linked_show||0)>0){R.jcRefreshSummaries?.(true);const reload=E('button','Atualizar card com as notas salvas','act secondary');reload.type='button';reload.onclick=onSaved;host.append(reload);}
  const batch=E('section','','jc-panel');batch.append(E('h3','Confirmar notas encontradas em lote'));host.append(batch);
