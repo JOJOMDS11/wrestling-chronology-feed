@@ -1,3 +1,4 @@
+import {loadPartialIndex} from './partial-index.js?v=20116';
 import {scoreBadge} from './ratings30.js?v=2026120230';
 import {ratingButton} from './ratings-preference-rc9.js?v=20116';
 function make(tag,text='',cls=''){
@@ -26,6 +27,7 @@ export function mountShowRank(R,root){
   let offset=0,seq=0;
   const blocked=()=>['hidden','pending'].includes(document.documentElement.dataset.ratings);
   const catalogue=new Map();
+  let partial=new Map();
   const show=e=>{
     if(!catalogue.has(e.company)){
       catalogue.set(e.company,Promise.resolve(R.jl162Rows(e.company)).catch(error=>{catalogue.delete(e.company);throw error}));
@@ -37,26 +39,38 @@ export function mountShowRank(R,root){
     const position=make('span',String(index+1)+'.','show-rank31-position');
     const image=make('img','','show-rank31-poster');image.width=64;image.height=88;image.alt='';image.loading='lazy';image.referrerPolicy='no-referrer';
     R.jojoSetPoster(image,[],item.title,item.company);
-    show(item).then(event=>{if(event&&card.isConnected)R.jojoSetPoster(image,R.eventImage(event),item.title,item.company);}).catch(()=>{});
+
     const text=make('div');
     text.append(make('h3',item.title),make('p',R.names[item.company]+' · '+R.cardDateBR(item.date)),
       scoreBadge(source.value,item.score));
     if(Number.isInteger(item.votes))text.append(make('small',' · '+item.votes+' voto(s)'));
     if(item.reference){
       const link=make('a','Ver fonte ↗');
-      link.href=item.reference;link.target='_blank';link.rel='noopener noreferrer';
+      link.href=item.reference;link.dataset.spoilerReference='';link.target='_blank';link.rel='noopener noreferrer';
       text.append(document.createTextNode(' · '),link);
     }
     const actions=make('div','','show-rank31-actions');
     card.append(position,image,text,actions);
-    if(item.hasVideo)actions.append(button('Assistir show',async()=>{
+    const details=button('Ver card',()=>R.jcOpenEvent(item.id));actions.append(details);rows.append(card);
+    const play=button('Assistir show',async()=>{
       try{
         const event=await show(item);
-        if(!event||!R.jlHasVideo(event))throw Error('Vídeo indisponível na Biblioteca');
+        if(!event)throw Error('Evento indisponível na Biblioteca');
+        if(!R.jlHasVideo(event)&&!partial.get(item.id)?.count&&!item.hasMatches)throw Error('Nenhuma fonte atual vinculada');
         R.open(event);
       }catch(e){message.textContent=e.message;}
-    }));
-    actions.append(button('Ver card',()=>R.jcOpenEvent(item.id)));rows.append(card);
+    });
+    const update=(full,matches)=>{
+      play.textContent=full?'Assistir show':'Assistir lutas';
+      if(full||matches){if(!play.isConnected)actions.insertBefore(play,details);}
+      else play.remove();
+    };
+    update(item.hasVideo,item.hasMatches||partial.get(item.id)?.count);
+    show(item).then(event=>{
+      if(!event||!card.isConnected)return;
+      R.jojoSetPoster(image,R.eventImage(event),item.title,item.company);
+      update(R.jlHasVideo(event),item.hasMatches||partial.get(item.id)?.count);
+    }).catch(()=>{});
   }
   async function load(target=0){
     const serial=++seq,token=R.jojoMemberSession?.token;
@@ -66,6 +80,7 @@ export function mountShowRank(R,root){
     }
     message.textContent='Consultando avaliações de shows…';
     try{
+      catalogue.clear();
       const result=await R.jojoAccount('community_mega30_show_rank',{
         source:source.value,year:year.value,company:company.value,kind:type.value,videoOnly:video.checked,offset:Math.max(0,target)});
       if(seq!==serial||root.hidden||!root.isConnected||token!==R.jojoMemberSession?.token||blocked())return;
@@ -73,6 +88,8 @@ export function mountShowRank(R,root){
       const chosen=year.value;
       year.replaceChildren(new Option('All Time',''),...(result.years||[]).map(n=>new Option(n,n)));
       if([...year.options].some(o=>o.value===chosen))year.value=chosen;
+      partial=await loadPartialIndex(R);
+      if(seq!==serial||root.hidden||!root.isConnected||token!==R.jojoMemberSession?.token||blocked())return;
       offset=result.offset;
       rows.replaceChildren();
       result.rows.forEach((row,i)=>paint(row,offset+i));
