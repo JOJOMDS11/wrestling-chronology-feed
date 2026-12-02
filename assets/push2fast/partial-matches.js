@@ -1,15 +1,15 @@
 import {youkuSpec,youkuSource,biliSpec,biliSource,normalizedVideo,mountVideoSelector} from './video38.js?v=2026120239';
-import {ratingImportBox} from './cage37.js?v=2026120238';
-import {refreshLocal} from './web-notes-rc112.js?v=2026120238';
+import {ratingImportBox} from './cage37.js?v=2026120240';
+import {refreshLocal} from './web-notes-rc112.js?v=2026120240';
 import {candidateHints,resolveCandidates,referenceCandidates,coverCandidates,eventKey,candidateEventReference} from './smart-match35.js?v=2026120236';
 import {linkGroup,searchOptions,ratingQuery} from './free-search.js?v=2026120238';
-import {syncEventNotes,syncEventText} from './cards-admin-rc7.js?v=2026120238';
+import {syncEventNotes,syncEventText} from './cards-admin-rc7.js?v=2026120240';
 import {cageReference} from './cage2001.js?v=20261201auth17';
 import {numericDates,eventName,stage,suggestEventKind,eventCompanies} from './identity1940.js?v=20116';
 import {requestCage,cageJobText,watchCageJob} from './cage2001.js?v=20261201auth17';
-import {renderEventRegistry} from './event-view1933.js?v=2026120238';
+import {renderEventRegistry} from './event-view1933.js?v=2026120240';
 import {refreshAfterPartial} from './partial-index.js?v=20116';
-import {ratingsFor,matchLabel,matchIdentity,openSync,suggestMatchRatings,rememberManualEvent} from './legend-sync.js?v=2026120238';
+import {ratingsFor,matchLabel,matchIdentity,openSync,suggestMatchRatings,rememberManualEvent} from './legend-sync.js?v=2026120240';
 import {dmPlayback,dmShared,dmSaveShared,dailymotionSpec} from './dailymotion.js?v=20116';
 const PREFIX='community_critic_partial_';
 const el=(tag,text='',cls='')=>{let x=document.createElement(tag);if(text)x.textContent=text;if(cls)x.className=cls;return x};
@@ -54,7 +54,7 @@ export async function partialSpec(R,raw){
 export function partialWatchRecord(R,m,r){return {...m,id:m.critic?m.id:'p'+m.id,company:r._company||r.company,date:r.date,title:r.title,event_id:R.watchId(r),video_scope:'match',video_url:publicVideo(m.url),catalogue_partial:!m.critic,from_event:true};}
 export async function play(R,m,r){
  const url=publicVideo(m.url),token=R.jojoMemberSession?.token;if(!url||!token||R.state.current!==r)return;
- const spec=await partialSpec(R,url),mod=await import('./watch-room.js?v=2026120239');if(R.state.current!==r||token!==R.jojoMemberSession?.token)return;
+ const spec=await partialSpec(R,url),mod=await import('./watch-room.js?v=2026120240');if(R.state.current!==r||token!==R.jojoMemberSession?.token)return;
  const match=partialWatchRecord(R,m,r);R.close();mod.openWatch(R,match,spec,async()=>r);
 }
 export async function openPartialEditor(R,c={},event=null,after=()=>{}){

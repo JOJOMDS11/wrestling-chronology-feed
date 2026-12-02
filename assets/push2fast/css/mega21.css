@@ -15,7 +15,7 @@
   object-fit:cover;object-position:center 44%;display:block;background:#221a30;
 }
 button[data-company] .j20-company-logo{
-  width:clamp(44px,8vw,70px);height:34px;object-fit:contain;padding:4px 6px;background:#f2eff6;
+  box-sizing:border-box;width:clamp(58px,9vw,88px);height:40px;object-fit:contain;padding:4px 6px;background:#f2eff6;border-radius:5px;
 }
 button[data-company=lucha] .j20-company-logo,
 button[data-company=aew] .j20-company-logo{background:#fff;padding:2px}

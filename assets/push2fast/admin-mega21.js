@@ -68,6 +68,63 @@ export function mountNotesLibrary(R,host){
   mountRatingsFree(R,host);
 }
 
+function mountTrustedSources(R,box){
+ const details=E('details'),form=E('form'),status=E('p','','jc-note'),select=E('select');
+ status.setAttribute('role','status');select.setAttribute('aria-label','Fonte cadastrada');
+ const fields={};
+ details.append(E('summary','Fontes confiáveis da Biblioteca'),select,form,status);
+ for(const [name,label,type] of [['url','Endereço HTTPS','url'],['label','Nome','text'],
+                                  ['description','Descrição','text']]){
+  const field=E('input'),caption=E('label',label+' ');field.type=type;
+  field.required=name!=='description';field.maxLength={url:600,label:100,description:300}[name];
+  caption.append(field);form.append(caption);fields[name]=field;
+ }
+ const mode=E('select'),modeLabel=E('label','Modo ');
+ mode.append(new Option('Manual','manual'),new Option('Automático','automatic'),new Option('Desativado','disabled'));
+ modeLabel.append(mode);form.append(modeLabel);
+ const rights=E('input'),complete=E('input'),flags=E('div');
+ for(const [input,label] of [[rights,'Direitos de distribuição confirmados'],[complete,'Shows completos confirmados']]){
+  input.type='checkbox';const caption=E('label',label);caption.prepend(input);flags.append(caption);
+ }
+ const save=E('button','Salvar fonte','act');save.type='submit';
+ form.append(flags,save);mode.onchange=()=>{flags.hidden=mode.value!=='automatic';};
+ let entries=new Map();
+ select.onchange=()=>{
+  const row=entries.get(select.value)||{};
+  for(const name of Object.keys(fields))fields[name].value=row[name]||'';
+  mode.value=row.mode||'manual';rights.checked=complete.checked=false;mode.onchange();
+ };
+ async function refresh(){
+  const state=await R.jojoAccount('community_mega40_sources');
+  let published={links:[]};
+  try{published=await R.pfReadJson('./config/sites_confiaveis.json');}catch{}
+  entries=new Map((published.links||[]).filter(row=>row.url&&!row.arquivo).map(row=>
+   [row.url,{url:row.url,label:row.nome,description:row.descricao,mode:row.ativo===false?'disabled':'manual'}]));
+  for(const row of [...(state.rows||[])].reverse()){
+   if(row.previous&&row.previous!==row.url)entries.delete(row.previous);
+   entries.set(row.url,row);
+  }
+  select.replaceChildren(new Option('Nova fonte',''));
+  for(const [url,row] of entries)select.add(new Option(row.label+' · '+row.mode,url));
+  select.onchange();
+ }
+ form.onsubmit=async event=>{
+  event.preventDefault();save.disabled=true;
+  try{
+   await R.jojoAccount('community_mega40_source_save',{
+    previous:select.value,url:fields.url.value,label:fields.label.value,description:fields.description.value,
+    mode:mode.value,rightsConfirmed:rights.checked,fullShowsConfirmed:complete.checked
+   });
+   status.textContent='Fonte registrada na Oracle. A próxima sincronização atualiza a configuração do GitHub.';
+   await refresh();
+  }catch(error){status.textContent=error.message;}
+  finally{save.disabled=false;}
+ };
+ mode.onchange();
+ details.addEventListener('toggle',()=>{if(details.open)refresh().catch(error=>{status.textContent=error.message;});});
+ box.append(details);
+}
+
 export function mountSourceReview(R,host){
   const box=E('details','','jc-panel'),status=E('p','','jc-note'),listing=E('div'),kind=E('select');
   box.append(E('summary','Descoberta e revisão de fontes'));
@@ -96,7 +153,7 @@ export function mountSourceReview(R,host){
     return async()=>{try{paint(await api(R,action,{...data,kind:kind.value}));}catch(error){status.textContent=error.message;}};
   }
   controls.append(B('Salvar configuração',()=>run('sources_config',{enabled:toggle.checked})()),B('Solicitar rodada',run('sources_scan')),B('Atualizar',run('sources_status')));
-  kind.onchange=run('sources_status');box.append(controls,status,listing);
+  kind.onchange=run('sources_status');box.append(controls,status,listing);mountTrustedSources(R,box);
   box.addEventListener('toggle',()=>{if(box.open)run('sources_status')()});
   host.after(box);
 }

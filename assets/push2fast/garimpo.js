@@ -2,10 +2,10 @@ import {dailymotionSpec} from './dailymotion.js?v=20116';
 import {numericDates,stage,eventName,suggestEventKind} from './identity1940.js?v=20116';
 import {cageControls} from './cage2001.js?v=20261201auth17';
 import {detectPart,coverage,partNumber} from './multipart1943.js?v=20116';
-import {openSync,openSyncPicker,createMissing} from './legend-sync.js?v=2026120238';
-import {dmApi} from './dm-monitor.js?v=2026120239';
-import {openPartialEditor,publicVideo,previewDmCandidate,mountDmTools} from './partial-matches.js?v=2026120239';
-const P='community_critic_partial_garimpo_',names={youtube:'YouTube · canais oficiais',okru:'OK.ru',bilibili:'Bilibili',dailymotion:'Dailymotion',archive:'Internet Archive',nv:'Wrestling NV · metadados'};
+import {openSync,openSyncPicker,createMissing} from './legend-sync.js?v=2026120240';
+import {dmApi} from './dm-monitor.js?v=2026120240';
+import {openPartialEditor,publicVideo,previewDmCandidate,mountDmTools} from './partial-matches.js?v=2026120240';
+const P='community_critic_partial_garimpo_',names={youtube:'YouTube · canais oficiais',okru:'OK.ru',bilibili:'Bilibili',youku:'Youku · referências autorizadas',dailymotion:'Dailymotion',archive:'Internet Archive',nv:'Wrestling NV · metadados'};
 const E=(tag,t='',cls='')=>{const x=document.createElement(tag);x.textContent=t;if(cls)x.className=cls;return x};
 const B=(t,fn,primary=false)=>{const b=E('button',t,'act '+(primary?'primary':'secondary'));b.type='button';b.onclick=fn;return b};
 const select=(items)=>{const s=E('select');for(const [v,t] of items)s.add(new Option(t,v));return s};
@@ -38,7 +38,21 @@ export function installGarimpo(R){
   }
  }
  function restoreScroll(){if(dlg.open){if(dlg.classList.contains('ja38-inline'))window.scrollTo(0,scrollByTab[modeTab]||0);else dlg.scrollTop=scrollByTab[modeTab]||0;}restoring=false} dlg.addEventListener('scroll',()=>{if(dlg.open&&!restoring)scrollByTab[modeTab]=dlg.classList.contains('ja38-inline')?window.scrollY:dlg.scrollTop},{passive:true});
- const manual=E('details');manual.append(E('summary','Adicionar referência autorizada (OK.ru / Bilibili)'));const mf=E('div','','jg1922-form'),mc=label(mf,'Empresa',select(R.codes.map(c=>[c,R.names[c]||c]))),mt=label(mf,'Evento',E('input')),md=label(mf,'Data do evento',E('input')),mv=label(mf,'Título da referência',E('input')),mu=label(mf,'URL da referência',E('input')),ms=E('p','','jc-note');md.type='date';mu.type='url';manual.append(mf,B('Adicionar para revisão',async()=>{if(!confirm('Confirma que esta referência pode ser fornecida? Ela não será publicada como vídeo.'))return;try{const d=await api('reference_add',{target:{company:mc.value,title:mt.value,date:md.value},title:mv.value,url:mu.value,authorized:true});ms.textContent=d.existing?'Referência já cadastrada.':'Referência adicionada para revisão, sem publicação.';await refresh()}catch(e){ms.textContent=e.message}}),ms);control.append(manual);
+ const manual=E('details');manual.append(E('summary','Adicionar referência autorizada (OK.ru / Bilibili / Youku)'));const mf=E('div','','jg1922-form'),mc=label(mf,'Empresa',select(R.codes.map(c=>[c,R.names[c]||c]))),mt=label(mf,'Evento',E('input')),md=label(mf,'Data do evento',E('input')),mv=label(mf,'Título da referência',E('input')),mu=label(mf,'URL da referência',E('input')),ms=E('p','','jc-note');md.type='date';mu.type='url';
+ const youkuSearch=E('div','','mega21-party-row');
+ const queryLinks=[['Inglês','wrestling'],['Chinês','职业摔角'],['Japonês','プロレス']].map(([language,term])=>{
+   const anchor=E('a','Buscar Youku · '+language,'act secondary');
+   anchor.target='_blank';anchor.rel='noopener noreferrer';youkuSearch.append(anchor);return [anchor,term];
+ });
+ const updateYouku=()=>{
+   youkuSearch.hidden=!mt.value.trim();
+   for(const [anchor,term] of queryLinks){
+     const query=['site:v.youku.com/v_show',R.names[mc.value]||mc.value,mt.value.trim(),md.value,mv.value.trim(),term].filter(Boolean);
+     const url=new URL('https://www.google.com/search');url.searchParams.set('q',query.join(' '));anchor.href=url.href;
+   }
+ };
+ for(const control of [mc,mt,md,mv])control.addEventListener('input',updateYouku);
+ updateYouku();manual.append(mf,youkuSearch,B('Adicionar para revisão',async()=>{if(!confirm('Confirma que esta referência pode ser fornecida? Ela não será publicada como vídeo.'))return;try{const d=await api('reference_add',{target:{company:mc.value,title:mt.value,date:md.value},title:mv.value,url:mu.value,authorized:true});ms.textContent=d.existing?'Referência já cadastrada.':'Referência adicionada para revisão, sem publicação.';await refresh()}catch(e){ms.textContent=e.message}}),ms);control.append(manual);
  const reconciliation=E('details'),reconcileList=E('div'),reconcileStatus=E('p','','jc-note');
  reconciliation.append(E('summary','Conferir pendências já vinculadas'));
  const reconcile=async(confirmLink)=>{

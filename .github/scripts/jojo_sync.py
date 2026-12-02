@@ -260,7 +260,7 @@ def consume_approvals(updates, data, edits=None):
             continue
         key = source_key(source)
         if (key in used or is_removed(eid, source) or
-                sum(not is_removed(eid, src) for src in event.get('sources', [])) >= 3):
+                sum(not is_removed(eid, src) for src in event.get('sources', [])) >= 5):
             continue
         event.setdefault('sources', []).append(source)
         event['status'] = 'video_available'
@@ -313,12 +313,54 @@ def refresh_event_edits():
         print('Edições Oracle temporariamente indisponíveis:',type(ex).__name__)
     return 0
 
+
+def merge_trusted(current,overlay):
+    if not isinstance(overlay,dict) or overlay.get('schemaVersion')!=1 or not isinstance(overlay.get('operations'),list):
+        raise ValueError('Formato Oracle inválido')
+    rows=current.get('links',[])
+    if not isinstance(rows,list):raise ValueError('Formato do catálogo inválido')
+    def key(url):
+        u=urlsplit(str(url))
+        return (u.hostname,u.path.rstrip('/') or '/',u.query.replace('%3D','='))
+    result=list(rows)
+    for op in overlay['operations']:
+        if not isinstance(op,dict) or type(op.get('ativo')) is not bool:raise ValueError('Operação inválida')
+        url=op['url'];u=urlsplit(url)
+        if u.scheme!='https' or not u.hostname or u.username or u.password or u.fragment or u.port or len(url)>600:
+            raise ValueError('Endereço público inválido')
+        previous=key(op['previous']);current_key=key(url)
+        indexes=[i for i,row in enumerate(result) if isinstance(row,dict) and row.get('url') and key(row['url']) in (previous,current_key)]
+        entry=dict(result[indexes[0]]) if indexes else {'arquivo':''}
+        entry.update(nome=op['nome'],url=url,descricao=op['descricao'],ativo=op['ativo'])
+        at=indexes[0] if indexes else len(result)
+        result=[row for i,row in enumerate(result) if i not in indexes]
+        result.insert(at,entry)
+    return dict(current,links=result)
+
+
+def refresh_trusted_sources():
+    path='config/sites_confiaveis.json'
+    try:
+        endpoint=EDIT_API.rsplit('/',1)[0]+'/trusted-sources'
+        req=urllib.request.Request(endpoint,headers={'User-Agent':'JOJO-GitHub-Action/4.0'})
+        with urllib.request.urlopen(req,timeout=12) as response:
+            content=response.read(2_000_001)
+        if len(content)>2_000_000:raise ValueError('Sobreposição acima do limite')
+        old=read(path)
+        new=merge_trusted(old,json.loads(content.decode('utf-8')))
+        if new!=old:save(path,new)
+        return new!=old
+    except (OSError,ValueError,TypeError,KeyError) as ex:
+        print('Fontes confiáveis temporariamente indisponíveis:',type(ex).__name__)
+        return False
+
 def main():
     updates = read('updates.json')
     nraw = add_weekly_raw(updates)
     curated = add_curated_events(updates)
     weeklies = add_missing_weeklies(updates)
     edits_mirrored = refresh_event_edits()
+    refresh_trusted_sources()
     approved = 0
     try:
         req = urllib.request.Request(API, headers={'User-Agent':'JOJO-GitHub-Action/2.0'})

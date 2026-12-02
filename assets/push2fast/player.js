@@ -3,7 +3,7 @@ import {mountShowSeen} from './seen22.js?v=2026120222';
 import {queueWatchSample} from './watch-samples.js?v=20116';
 import {dmEmbedConfig,startDmPoint} from './dm-sync-point.js?v=20116';
 import {partNumber,partTotal,coverage,choosePart,initialSource,sourceIdentity} from './multipart1943.js?v=20116';
-import {renderPartial} from './partial-matches.js?v=2026120239';
+import {renderPartial} from './partial-matches.js?v=2026120240';
 import {configureCardButton} from './card-button.js?v=20116';
 import {dailymotionSpec,dmPlayback} from './dailymotion.js?v=20116';
 // JOJO PUSH 2 FAST — player
@@ -52,6 +52,20 @@ function bilibiliEmbedUrl(s){
  return 'https://www.bilibili.tv/en/video/'+id;
 }
 
+function mountLanguageHelp(source){
+ const info=__jojoRuntime.$('videoInfo');
+ let help=__jojoRuntime.$('jojo40PlayerHelp');
+ if(!help){
+  help=document.createElement('details');help.id='jojo40PlayerHelp';
+  const title=document.createElement('summary');title.textContent='Controles do player em português';
+  const text=document.createElement('p');
+  text.textContent='播放 Reproduzir · 暂停 Pausar · 倍速 Velocidade · 清晰度 Qualidade · 全屏 Tela cheia';
+  help.append(title,text);info.after(help);
+ }
+ help.hidden=!biliSource(source)&&!youkuSource(source);
+ if(help.hidden)help.open=false;
+}
+
 function bilibiliNotice(s){
  var box=(0,__jojoRuntime.$)('bilibiliNotice'),a=(0,__jojoRuntime.$)('bilibiliExternal'),url=(0,__jojoRuntime.bilibiliEmbedUrl)(s);
  box.hidden=!url;
@@ -98,7 +112,7 @@ function connectExternal(source,embed,href,generation){
  let disposed=false,close=()=>{};
  stopExternal=()=>{disposed=true;close()};
  if(source.type==='youtube'){
-  import('./watch-room.js?v=2026120239').then(mod=>mod.youtubeAPI()).then(YT=>{
+  import('./watch-room.js?v=2026120240').then(mod=>mod.youtubeAPI()).then(YT=>{
    if(disposed||!valid())return;
     const instance=new YT.Player(embed,{events:{onReady:()=>{
     if(!valid())return;
@@ -131,7 +145,7 @@ async function playEmbed(){clearExternal();const gen=dmPlayGeneration;var s=__jo
 function selectPartSource(i,resume){if(i<0)return;const R=__jojoRuntime;if(R.state.current&&R.state.source)saveWatch();changeSource(i,resume);st11PlayerChips();st11SyncControls()}
 function renderEventParts(){const R=__jojoRuntime,r=R.state.current,s=R.state.source,box=R.$('jojoEventParts1943');if(!box)return;box.replaceChildren();box.hidden=true;if(!r||!s)return;const c=coverage(r.sources),archiveParts=Array.isArray(s.urls)?s.urls:[];if(!c.numbers.length&&archiveParts.length<2)return;box.hidden=false;const title=R.el('strong','','Partes do evento'),row=R.el('div','jojo-parts-row');box.append(title,row);const current=partNumber(s);function button(label,active,disabled,fn){const b=R.el('button','',label);b.type='button';b.disabled=disabled;b.setAttribute('aria-pressed',String(active));b.onclick=fn;row.append(b)}if(c.numbers.length){if(c.hasFull)button('Show inteiro',current===0,false,()=>selectPartSource(choosePart(r.sources,0,s.type,reportedBroken)));for(let n=1;n<=c.total;n++){const i=choosePart(r.sources,n,s.type,reportedBroken);button('Parte '+n+(i<0?' · faltando':''),current===n,i<0,()=>selectPartSource(i))}const msg=c.missing.length?'Partes faltando: '+c.missing.join(', ')+'. ':'';box.append(R.el('small','muted',msg+(c.declared?'Total informado: '+c.total+'. ':'Total de partes não confirmado. ')+'Nos players externos, avance manualmente quando a reprodução terminar.'));if(current&&c.groups.has(current+1)){const b=R.el('button','primary','Próxima parte ▶');b.type='button';b.onclick=()=>selectPartSource(choosePart(r.sources,current+1,s.type,reportedBroken));box.append(b)}}if(archiveParts.length>1){const arow=R.el('div','jojo-parts-row');box.append(arow);archiveParts.forEach((url,i)=>{const b=R.el('button','','Arquivo '+(i+1));b.type='button';b.setAttribute('aria-pressed',String(i===R.state.partIndex));b.onclick=()=>selectPartSource(r.sources.indexOf(s),{partIndex:i,seconds:0});arow.append(b)})}}
 function changeSource(index,resume){dmPlayGeneration++;var list=__jojoRuntime.state.current&&__jojoRuntime.state.current.sources||[],s=list[Number(index)];if(!s)return;const video=__jojoRuntime.$('video');__jojoRuntime.state.source=null;video.pause();video.removeAttribute('src');video.load();__jojoRuntime.$('embed').src='about:blank';__jojoRuntime.state.source=s;__jojoRuntime.state.partIndex=resume&&s.type==='archive'?Math.max(0,Math.min(Math.max(0,(s.urls||[]).length-1),Number(resume.partIndex)||0)):0;const opt=__jojoRuntime.$('sourceChoice');opt.replaceChildren();const group=coverage(list).groups.get(partNumber(s))||[];for(const i of group)opt.add(new Option(__jojoRuntime.sourceName(list[i])+(list[i].label?' — '+list[i].label:''),String(i)));opt.value=String(index);renderEventParts();__jojoRuntime.state.resumeSeconds=resume&&s.type==='archive'?Math.max(0,Number(resume.seconds)||0):0;
- var url=(0,__jojoRuntime.sourceUrl)(s),a=(0,__jojoRuntime.$)('sourceLink');a.href=(0,__jojoRuntime.archivedetail)(s)||url||'#';a.style.display=url?'inline-flex':'none';(0,__jojoRuntime.txt)(a,s.type==='okru'?'↗ Abrir no OK.ru':s.type==='youku'?'▶ Abrir no Youku':s.type==='bilibili'?'▶ Assistir no Bilibili':s.type==='dailymotion'?'▶ Abrir no Dailymotion':s.type==='archive'?'↗ Abrir no Internet Archive':s.type==='youtube'?'↗ Abrir no YouTube':'↗ Abrir fonte');a.classList.toggle('primary',['bilibili','dailymotion','youku'].includes(s.type));a.classList.toggle('secondary',!['bilibili','dailymotion','youku'].includes(s.type));(0,__jojoRuntime.bilibiliNotice)(s);(0,__jojoRuntime.$)('playEmbed').textContent=['bilibili','dailymotion','youku'].includes(s.type)?'▣ Tentar no JOJO':'▣ Player incorporado';var directArchive=s.type==='archive'&&/\/download\/[^?#]+\.(?:mp4|m4v|webm|ogv)$/i.test(url);(0,__jojoRuntime.$)('playDirect').style.display=directArchive?'inline-flex':'none';(0,__jojoRuntime.$)('playEmbed').style.display=['archive','youtube','okru','bilibili','dailymotion','youku'].indexOf(s.type)>=0?'inline-flex':'none';(0,__jojoRuntime.$)('vlcBtn').style.display=directArchive?'inline-flex':'none';
+ var url=(0,__jojoRuntime.sourceUrl)(s),a=(0,__jojoRuntime.$)('sourceLink');a.href=(0,__jojoRuntime.archivedetail)(s)||url||'#';a.style.display=url?'inline-flex':'none';(0,__jojoRuntime.txt)(a,s.type==='okru'?'↗ Abrir no OK.ru':s.type==='youku'?'▶ Abrir no Youku':s.type==='bilibili'?'▶ Assistir no Bilibili':s.type==='dailymotion'?'▶ Abrir no Dailymotion':s.type==='archive'?'↗ Abrir no Internet Archive':s.type==='youtube'?'↗ Abrir no YouTube':'↗ Abrir fonte');a.classList.toggle('primary',['bilibili','dailymotion','youku'].includes(s.type));a.classList.toggle('secondary',!['bilibili','dailymotion','youku'].includes(s.type));(0,__jojoRuntime.bilibiliNotice)(s);mountLanguageHelp(s);(0,__jojoRuntime.$)('playEmbed').textContent=['bilibili','dailymotion','youku'].includes(s.type)?'▣ Tentar no JOJO':'▣ Player incorporado';var directArchive=s.type==='archive'&&/\/download\/[^?#]+\.(?:mp4|m4v|webm|ogv)$/i.test(url);(0,__jojoRuntime.$)('playDirect').style.display=directArchive?'inline-flex':'none';(0,__jojoRuntime.$)('playEmbed').style.display=['archive','youtube','okru','bilibili','dailymotion','youku'].indexOf(s.type)>=0?'inline-flex':'none';(0,__jojoRuntime.$)('vlcBtn').style.display=directArchive?'inline-flex':'none';
  (0,__jojoRuntime.updateSourceDebug)();if(s.type!=='archive')saveWatch();if(s.type==='archive')(/\/download\/[^?#]+\.(?:mp4|m4v|webm|ogv)$/i.test(url)?(0,__jojoRuntime.playDirect)():(0,__jojoRuntime.playEmbed)());else if((0,__jojoRuntime.reportedBroken)(s)){var v=(0,__jojoRuntime.$)('video'),e=(0,__jojoRuntime.$)('embed');v.pause();v.removeAttribute('src');v.load();v.style.display='block';e.src='about:blank';e.style.display='none';(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('videoInfo'),'⚠ Fonte sinalizada como indisponível: '+(0,__jojoRuntime.reportedBroken)(s).status+'. Use a ajuda de reprodução ou teste outra fonte cadastrada. O botão Player incorporado permite tentar manualmente.')}else if(['youtube','okru','bilibili','dailymotion','youku'].indexOf(s.type)>=0)(0,__jojoRuntime.playEmbed)();else{var v=(0,__jojoRuntime.$)('video');v.pause();v.removeAttribute('src');v.load();(0,__jojoRuntime.$)('embed').src='about:blank';v.style.display='block';(0,__jojoRuntime.$)('embed').style.display='none';if(s.type==='dailymotion')v.style.display='none';(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('videoInfo'),s.type==='dailymotion'?'Assista pelo botão Abrir no Dailymotion.':'Use Abrir fonte para tentar reproduzir no site original.');(0,__jojoRuntime.saveWatch)()}}
 
 function queueIndex(){if(!__jojoRuntime.state.current)return -1;return __jojoRuntime.state.queue.indexOf(__jojoRuntime.state.current)}

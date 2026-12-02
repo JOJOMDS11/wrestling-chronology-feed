@@ -55,16 +55,39 @@ def stardom_rows(html,url):
             if len(dates)>1 or not parent.parent:break
             parent=parent.parent
     return list(out.values())
+def stable_official(r):
+    raw=r.get('official_url','')
+    u=urlsplit(raw)
+    h=(u.hostname or '').lower()
+    if h.startswith('www.'):h=h[4:]
+    if u.scheme!='https' or h not in ('wwe.com','allelitewrestling.com','wwr-stardom.com','njpw.co.jp','njpw1972.com','tnawrestling.com','rohwrestling.com'):
+        return None
+    path=u.path.rstrip('/')
+    if u.query or not path or path.endswith(('/archive','/schedule','/results','/events','/shows')):
+        return None
+    return (h,path)
+
+
 def merge_rows(old,new):
     idx={r['id']:r for r in old}
     for r in new:
-        key=r['id'];same=[k for k,v in idx.items() if v.get('date')==r['date'] and v.get('company')==r['company'] and (v.get('title','').lower()==r['title'].lower() or (r['company']=='stardom' and v.get('official_url')==r.get('official_url') and '?' not in r['official_url']))]
-        # Do not duplicate a single seed row with a translated official title.
-        if r['company']=='stardom' and not same:
-            same=[k for k,v in idx.items() if v.get('date')==r['date'] and v.get('show')==r['show'] and v.get('company')=='stardom' and '?' in str(v.get('official_url',''))]
-        if key not in idx and len(same)==1:key=same[0]
+        key=r['id']
+        previous=stable_official(r)
+        peers=[k for k,v in idx.items() if previous and stable_official(v)==previous
+               and v.get('company')==r.get('company') and v.get('show')==r.get('show')]
+        same=[k for k,v in idx.items() if v.get('date')==r['date'] and v.get('company')==r['company']
+              and v.get('show')==r.get('show') and v.get('title','').casefold()==r['title'].casefold()]
+        if key not in idx:
+            if len(peers)==1:key=peers[0]
+            elif len(peers)>1 or len(same)>1:continue
+            elif len(same)==1:key=same[0]
         if key in idx:
-            prev=idx[key];idx[key]={**prev,**{k:v for k,v in r.items() if k not in ('id','sources')},'sources':prev.get('sources',[]),'provisional':False}
+            prev=idx[key]
+            data={k:v for k,v in r.items() if k not in ('id','sources')}
+            if prev.get('date')!=r['date']:
+                if not previous or stable_official(prev)!=previous:continue
+                data['previousBroadcastDate']=prev['date']
+            idx[key]={**prev,**data,'sources':prev.get('sources',[]),'provisional':False}
         else:idx[key]=r
     return sorted(idx.values(),key=lambda r:(r['date'],r['id']))
 def run(today=None):
