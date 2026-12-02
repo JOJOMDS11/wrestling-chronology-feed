@@ -1,3 +1,4 @@
+import {seenButton} from './seen22.js?v=2026120222';
 function node(tag,text='',className=''){
   const element=document.createElement(tag);
   element.textContent=text;
@@ -15,7 +16,9 @@ export function mountWrestlerSearch(R,host,playMatch){
   const form=node('form','','jc-panel mega21-search');
   const name=node('input'), year=node('input'), company=node('select'), order=node('select'), videos=node('input');
   name.type='search';name.minLength=2;name.maxLength=80;name.required=true;name.placeholder='Ex.: Will Ospreay';
-  const options=node('datalist');options.id='mega21Wrestlers';name.setAttribute('list',options.id);
+  const options=node('select');options.setAttribute('aria-label','Selecione o lutador');options.hidden=true;
+  let selected='',suggestSeq=0;
+  const clearSelection=()=>{selected='';submit.disabled=true;};
   year.inputMode='numeric';year.pattern='[0-9]{4}';year.maxLength=4;
   videos.type='checkbox';videos.checked=true;
   const localKey=R.jojoPrivateKey('mega21_explore_video');
@@ -28,7 +31,7 @@ export function mountWrestlerSearch(R,host,playMatch){
     label.append(input);form.append(label);
   }
   const submit=node('button','Buscar lutas','act primary');submit.type='submit';
-  form.append(submit,options);
+  form.append(options,submit);submit.disabled=true;
   const status=node('p','','jc-note'),rows=node('div','','jc-rank');
   status.setAttribute('role','status');
   const nav=node('nav','','rc6-pagination');
@@ -50,13 +53,16 @@ export function mountWrestlerSearch(R,host,playMatch){
   }
   function paint(row){
     const entry=node('article','','jc-rankrow mega21-bout');
-    const body=node('div');
+    const body=node('div','','mega22-bout-body');
+    const img=node('img','','mega22-poster');img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';
+    R.jojoSetPoster(img,[],row.title,row.company);entry.append(img);
+    Promise.resolve(R.jl162Rows(row.company)).then(events=>{if(!entry.isConnected)return;const event=events.find(e=>R.watchId(e)===row.event_id);if(event)R.jojoSetPoster(img,R.eventImage(event),row.title,row.company);}).catch(()=>{});
     body.append(node('h3',row.label),node('p',[row.title,R.names[row.company],R.cardDateBR(row.date)].filter(Boolean).join(' · ')));
     if(row.stipulation)body.append(node('small',row.stipulation,'jc-note'));
     const score=node('p',[['WON',row.stars,'★'],['CAGEMATCH',row.cage,'/10'],['JOJO',row.jojo,'/5']]
-      .filter(([,value])=>Number.isFinite(value)).map(([label,value,suffix])=>label+' '+Number(value).toLocaleString('pt-BR',{maximumFractionDigits:8})+suffix).join(' · '),'jc-gold');
+      .map(([label,value,suffix])=>label+' '+(Number.isFinite(value)?Number(value).toLocaleString('pt-BR',{maximumFractionDigits:8})+suffix:'—')).join(' · '),'jc-gold');
     score.dataset.ratingValue='';
-    body.append(score,node('small',row.watched?'Luta assistida':row.watchedShow?'Show assistido':'Luta não marcada como assistida'));
+    body.append(score);if(row.watched&&!row.manualWatched)body.append(node('small','Luta marcada no histórico anterior'));if(row.watchedShow)body.append(node('small','Show marcado como assistido'));if(row.match_id)body.append(seenButton(R,row.event_id,row.match_id,!!row.manualWatched));
     entry.append(body);
     if(row.play||row.hasShow){
       entry.append(button(row.play?'Assistir luta':'Assistir show',async()=>{
@@ -67,15 +73,15 @@ export function mountWrestlerSearch(R,host,playMatch){
     rows.append(entry);
   }
   async function fetchRows(target=0){
-    if(!form.reportValidity())return;
+    if(!selected||!form.reportValidity())return;
     const id=++request,token=R.jojoMemberSession?.token;
     status.textContent='Consultando cards e lutas da biblioteca…';
     try{
-      const data=await R.jojoAccount('community_mega21_explore',{q:name.value.trim(),year:year.value,company:company.value,
+      const data=await R.jojoAccount('community_mega21_explore',{q:selected,exact:true,year:year.value,company:company.value,
         sort:scoresHidden()&&['won','cage','jojo'].includes(order.value)?'recent':order.value,videoOnly:videos.checked,offset:target});
       if(id!==request||token!==R.jojoMemberSession?.token||!host.isConnected)return;
       offset=target;
-      options.replaceChildren(...(data.suggestions||[]).map(x=>new Option(x,x)));
+
       rows.replaceChildren();for(const row of data.rows||[])paint(row);
       status.textContent=data.total
         ?data.total+' lutas encontradas · página '+(Math.floor(offset/25)+1)
@@ -85,17 +91,25 @@ export function mountWrestlerSearch(R,host,playMatch){
   }
   form.onsubmit=event=>{event.preventDefault();fetchRows()};
   name.oninput=()=>{
-    clearTimeout(timer);
-    if(name.value.trim().length>=2)timer=setTimeout(()=>fetchRows(),450);
+    clearTimeout(timer);clearSelection();++request;rows.replaceChildren();nav.hidden=true;
+    const seq=++suggestSeq,query=name.value.trim();options.hidden=true;options.replaceChildren();
+    if(query.length<2)return;
+    timer=setTimeout(async()=>{try{
+      const d=await R.jojoAccount('community_mega21_explore_suggest',{q:query});
+      if(seq!==suggestSeq||!host.isConnected)return;
+      options.replaceChildren(new Option('Selecione o lutador…',''),...(d.suggestions||[]).map(x=>new Option(x.name,x.key)));
+      options.hidden=false;status.textContent=d.suggestions?.length?'Selecione o nome completo na lista.':'Nenhum lutador nos cards atuais.';
+    }catch(e){if(seq===suggestSeq)status.textContent=e.message;}},350);
   };
-  videos.onchange=()=>{try{localStorage.setItem(localKey,String(videos.checked));}catch{};if(name.value.trim().length>=2)fetchRows()};
-  for(const input of [year,company,order])input.onchange=()=>{if(name.value.trim().length>=2)fetchRows()};
+  options.onchange=()=>{selected=options.value;submit.disabled=!selected;};
+  videos.onchange=()=>{try{localStorage.setItem(localKey,String(videos.checked));}catch{};if(selected)fetchRows()};
+  for(const input of [year,company,order])input.onchange=()=>{if(selected)fetchRows()};
   const apply=()=>{
     const hidden=scoresHidden();
     for(const option of order.options)if(['won','cage','jojo'].includes(option.value))option.disabled=hidden;
     if(hidden&&order.selectedOptions[0]?.disabled){
       order.value='recent';rows.replaceChildren();nav.hidden=true;
-      if(name.value.trim().length>=2)fetchRows();
+      if(selected)fetchRows();
     }
   };
   const observer=new MutationObserver(()=>{

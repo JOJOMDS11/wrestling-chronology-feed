@@ -30,3 +30,11 @@ button[data-company=aew] .j20-company-logo{background:#fff;padding:2px}
   .mega21-party-dialog{width:94vw}
   .mega21-cover-status{font-size:.68rem}
 }
+
+/* 2.2 — compact result artwork and explicit watched state */
+.mega21-bout .mega22-poster{width:112px;height:76px;object-fit:cover;border-radius:6px;flex:none;align-self:center;background:#211e2a}
+.mega21-bout .mega22-bout-body{flex:1;min-width:0}
+.mega22-seen[aria-pressed="true"]{border-color:#89bc90;color:#a9e1b0}
+.mega22-seen{min-height:32px;max-width:100%;white-space:normal}
+.mega21-search select[aria-label="Selecione o lutador"]{min-width:180px;max-width:100%;}
+@media(max-width:600px){.mega21-bout .mega22-poster{width:88px;height:58px}.mega21-bout{flex-wrap:wrap}}

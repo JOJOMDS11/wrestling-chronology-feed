@@ -1,16 +1,16 @@
-import {mountAdmin1937} from './admin1937.js?v=2026120122';
+import {mountAdmin1937} from './admin1937.js?v=2026120222';
 import {installShare,incomingLink} from './share.js?v=20116';
 import {installGarimpo} from './garimpo.js?v=2026120122';
 import {installPartial} from './partial-matches.js?v=2026120122';
 import {installCompleteness,installAuditFilters} from './completeness.js?v=20116';
 import {install20} from './jojo20.js?v=20116';
 import {create_home} from './home.js?v=2026120122';
-import {create_player} from './player.js?v=2026120122';
+import {create_player} from './player.js?v=2026120222';
 import {create_catalogue} from './catalogue.js?v=2026120122';
 import {create_editor_audit} from './editor-audit.js?v=2026120122';
 import {create_live} from './live.js?v=2026120122';
 import {create_account} from './account.js?v=20261201auth17';
-import {create_community} from './community.js?v=2026120122';
+import {create_community} from './community.js?v=2026120222';
 
 (function(){'use strict';
 const __jojoRuntime={

@@ -57,6 +57,11 @@ export function mountNotesLibrary(R,host){
   box.append(heading,config,status,history);
   box.addEventListener('toggle',()=>{if(box.open)run('notes_status')()});
   host.append(box);
+  const show=E('details','','jc-panel'),info=E('p','','jc-note'),check=E('input');check.type='checkbox';
+  const label=E('label','Ativar prioridade CAGEMATCH dos shows (até 2 eventos/hora)');label.prepend(check);
+  const load=async(action='show_status',body={})=>{try{const d=await api(R,action,body);check.checked=d.enabled;info.textContent=[d.enabled?'Ativo':'Desativado',d.authorizedDirect?'Acesso direto autorizado na configuração':'Somente bases locais autorizadas; acesso direto desativado','Notas gerais cadastradas: '+d.totalSaved,'Próxima: '+date(d.nextAt),...Object.entries(d.counts||{}).map(([k,v])=>k+': '+v)].join(' · ');}catch(e){info.textContent=e.message;}};
+  show.append(E('summary','Operação notas gerais · CAGEMATCH FREE'),label,B('Salvar configuração',()=>load('show_config',{enabled:check.checked})),B('Atualizar progresso',()=>load()),info);
+  show.addEventListener('toggle',()=>{if(show.open)load();});host.append(show);
 }
 
 export function mountSourceReview(R,host){
