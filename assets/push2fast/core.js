@@ -10,7 +10,7 @@ import {create_catalogue} from './catalogue.js?v=2026120230';
 import {create_editor_audit} from './editor-audit.js?v=2026120230';
 import {create_live} from './live.js?v=2026120230';
 import {create_account} from './account.js?v=20261201auth17';
-import {create_community} from './community.js?v=2026120230';
+import {create_community} from './community.js?v=2026120231';
 
 (function(){'use strict';
 const __jojoRuntime={

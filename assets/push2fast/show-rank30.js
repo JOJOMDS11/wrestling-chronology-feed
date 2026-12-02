@@ -32,9 +32,10 @@ export function mountShowRank(R,root){
     }
     return catalogue.get(e.company).then(all=>all.find(r=>R.watchId(r)===e.id));
   };
-  function paint(item){
+  function paint(item,index){
     const card=make('article','','jc-rankrow show-rank30');
-    const image=make('img','','mega22-poster');image.alt='';image.loading='lazy';image.referrerPolicy='no-referrer';
+    const position=make('span',String(index+1)+'.','show-rank31-position');
+    const image=make('img','','show-rank31-poster');image.width=64;image.height=88;image.alt='';image.loading='lazy';image.referrerPolicy='no-referrer';
     R.jojoSetPoster(image,[],item.title,item.company);
     show(item).then(event=>{if(event&&card.isConnected)R.jojoSetPoster(image,R.eventImage(event),item.title,item.company);}).catch(()=>{});
     const text=make('div');
@@ -46,15 +47,16 @@ export function mountShowRank(R,root){
       link.href=item.reference;link.target='_blank';link.rel='noopener noreferrer';
       text.append(document.createTextNode(' · '),link);
     }
-    card.append(image,text);
-    if(item.hasVideo)card.append(button('Assistir show',async()=>{
+    const actions=make('div','','show-rank31-actions');
+    card.append(position,image,text,actions);
+    if(item.hasVideo)actions.append(button('Assistir show',async()=>{
       try{
         const event=await show(item);
         if(!event||!R.jlHasVideo(event))throw Error('Vídeo indisponível na Biblioteca');
         R.open(event);
       }catch(e){message.textContent=e.message;}
     }));
-    card.append(button('Ver card',()=>R.jcOpenEvent(item.id)));rows.append(card);
+    actions.append(button('Ver card',()=>R.jcOpenEvent(item.id)));rows.append(card);
   }
   async function load(target=0){
     const serial=++seq,token=R.jojoMemberSession?.token;
@@ -73,7 +75,7 @@ export function mountShowRank(R,root){
       if([...year.options].some(o=>o.value===chosen))year.value=chosen;
       offset=result.offset;
       rows.replaceChildren();
-      for(const row of result.rows)paint(row);
+      result.rows.forEach((row,i)=>paint(row,offset+i));
       message.textContent=result.total
         ?result.total+' shows neste filtro · página '+(offset/15+1)+' · '+result.rated+' com nota desta fonte no catálogo'
         :'Nenhuma nota geral encontrada para estes filtros.';

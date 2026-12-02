@@ -122,7 +122,7 @@ export function mountWrestlerSearch(R,host,playMatch){
       timer=null;
       const d=await R.jojoAccount('community_mega21_explore_suggest',{q:query});
       if(seq!==suggestSeq||!host.isConnected||host.hidden||token!==R.jojoMemberSession?.token)return;
-      choices=d.suggestions||[];
+      choices=(d.suggestions||[]).filter(item=>typeof item.name==='string'&&typeof item.key==='string'&&item.name.trim()).map(item=>({...item,name:item.name.replace(/^(?:(?:and|&)\s+)+/i,'').trim()})).filter(item=>item.name);
       options.replaceChildren(...choices.map((item,i)=>{
         const option=node('li',item.name);option.id=options.id+'-'+i;
         option.setAttribute('role','option');option.setAttribute('aria-selected','false');
