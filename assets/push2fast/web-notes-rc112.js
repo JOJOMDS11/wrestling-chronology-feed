@@ -1,4 +1,4 @@
-import {matchIdentity} from './legend-sync.js?v=2026120230';
+import {matchIdentity} from './legend-sync.js?v=2026120236';
 import {linkGroup,searchOptions} from './free-search.js?v=20261201auth17';
 // This is a dedicated immediate admin job, not the background notes queue.
 const refreshLocal=async(R,id,reference='',notify=()=>{},mode='matches')=>{
