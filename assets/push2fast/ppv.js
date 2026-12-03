@@ -1,133 +1,203 @@
-// JOJO Library — PAY-PER-VIEWS integration (frontend only).
-// The JOJO member token is sent only to the JojoVendas backend over HTTPS;
-// the backend validates it against Oracle and issues a one-time entry ticket.
+// JOJO Library — public PPV catalogue, owned access state and Watch entry.
 (() => {
   'use strict';
   const VENDAS = 'https://jojovendas.vercel.app';
-  const $ = (id) => document.getElementById(id);
-  const panel = $('jojoPpvPanel');
-  const content = $('jojoPpvContent');
-  const tab = $('jojoPpvTab');
+  const $ = id => document.getElementById(id);
+  const panel = $('jojoPpvPanel'), content = $('jojoPpvContent'), tab = $('jojoPpvTab');
   if (!panel || !content || !tab) return;
+  const PAGE_SIZE = 5;
   const requestedProductId = new URLSearchParams(location.search).get('ppv_product') || '';
+  let products = [], accesses = [], page = 1, view = 'cards', timer = null;
 
-  const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[ch]));
-  const money = (cents) => (Number(cents) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-  const sessionToken = () => {
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const money = cents => (Number(cents || 0) / 100).toLocaleString('pt-BR', {style:'currency',currency:'BRL'});
+  function memberToken() {
     try {
-      const session = JSON.parse(localStorage.getItem('jojo_member_session_v2') || 'null');
-      return session && session.expiresAt > Date.now() && /^jm1_[A-Za-z0-9_-]{43}$/.test(session.token || '') ? session.token : '';
+      const s = JSON.parse(localStorage.getItem('jojo_member_session_v2') || 'null');
+      return s && s.expiresAt > Date.now() && /^jm1_[A-Za-z0-9_-]{43}$/.test(s.token || '') ? s.token : '';
     } catch (_) { return ''; }
-  };
-
-  function activate() {
-    for (const id of ['jojoLivePanel', 'jojoLibraryPanel', 'j20Community', 'j20Profile', 'j20Info', 'stAdminPage']) {
-      const element = $(id);
-      if (element) element.hidden = true;
+  }
+  function localDateOnly(value) {
+    const m = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return null;
+    return new Date(Number(m[1]), Number(m[2])-1, Number(m[3]), 12, 0, 0);
+  }
+  function eventDate(product) {
+    if (product.event_starts_at) {
+      const d = new Date(product.event_starts_at);
+      return Number.isNaN(d.getTime()) ? '' : d.toLocaleString('pt-BR', {dateStyle:'medium',timeStyle:'short',timeZone:'America/Sao_Paulo'});
     }
-    panel.hidden = false;
-    tab.setAttribute('aria-pressed', 'true');
-    document.querySelectorAll('.jojoTabs button').forEach((button) => {
-      if (button !== tab) button.setAttribute('aria-pressed', 'false');
-    });
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    const d = localDateOnly(product.event_date);
+    return d ? d.toLocaleDateString('pt-BR') : '';
+  }
+  function accessFor(product) {
+    const eventId = String(product.event_id || '');
+    const scopeKey = String(product.scope_key || '').trim().toLowerCase();
+    return accesses.find(a => {
+      if (eventId && String(a.event_id || '') === eventId) return true;
+      return String(a.scope_type || '') === String(product.scope_type || '') &&
+        String(a.scope_key || '').trim().toLowerCase() === scopeKey;
+    }) || null;
+  }
+  function opensAt(product) { return product.access_open_at || product.event_starts_at || null; }
+  function stateFor(product) {
+    const grant = accessFor(product);
+    if (!grant) return { owned:false, state:'buy', grant:null };
+    const open = opensAt(product), close = product.access_close_at || grant.valid_until || null;
+    const now = Date.now();
+    if (close && now > new Date(close).getTime()) return {owned:true,state:'closed',grant};
+    if (open && now < new Date(open).getTime()) return {owned:true,state:'waiting',grant,opensAt:open};
+    if (product.watch_enabled) return {owned:true,state:'watch',grant};
+    return {owned:true,state:'owned',grant};
+  }
+  function countdown(value) {
+    if (!value) return '';
+    const ms = new Date(value).getTime() - Date.now();
+    if (!Number.isFinite(ms) || ms <= 0) return 'Liberando…';
+    const sec = Math.floor(ms/1000), days=Math.floor(sec/86400), hours=Math.floor(sec%86400/3600), mins=Math.floor(sec%3600/60), secs=sec%60;
+    return `${days ? `${days}d ` : ''}${String(hours).padStart(2,'0')}:${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+  }
+  function activate() {
+    for (const id of ['jojoLivePanel','jojoLibraryPanel','j20Community','j20Profile','j20Info','stAdminPage']) {
+      const el=$(id); if(el) el.hidden=true;
+    }
+    panel.hidden=false;
+    tab.setAttribute('aria-pressed','true');
+    document.querySelectorAll('.jojoTabs button').forEach(b=>{if(b!==tab)b.setAttribute('aria-pressed','false')});
+    window.scrollTo({top:0,behavior:'instant'});
     loadCatalog();
   }
-  tab.addEventListener('click', activate);
-
-  // Deixa a navegação original da JOJO assumir o controle e fecha o painel PPV.
-  for (const id of ['stHomeTab', 'jojoLibraryTab', 'jojoLiveTab', 'stListTab', 'j20CommunityTab', 'stTrustedTab', 'stAdminTab', 'j20InfoTab']) {
-    $(id)?.addEventListener('click', () => {
-      panel.hidden = true;
-      tab.setAttribute('aria-pressed', 'false');
-    }, { capture: true });
+  tab.addEventListener('click',activate);
+  for (const id of ['stHomeTab','jojoLibraryTab','jojoLiveTab','stListTab','j20CommunityTab','stTrustedTab','stAdminTab','j20InfoTab']) {
+    $(id)?.addEventListener('click',()=>{panel.hidden=true;tab.setAttribute('aria-pressed','false')},{capture:true});
   }
-
+  async function request(path, options={}) {
+    const response=await fetch(`${VENDAS}${path}`,{...options,mode:'cors',cache:'no-store',headers:{...(options.headers||{})}});
+    const data=await response.json().catch(()=>({success:false,message:'Resposta inválida da JOJOVendas.'}));
+    if(!response.ok||!data.success)throw new Error(data.message||`Erro HTTP ${response.status}`);
+    return data;
+  }
   async function loadCatalog() {
-    content.innerHTML = '<p class="jojo-ppv-status">Carregando ofertas disponíveis...</p>';
-    try {
-      const response = await fetch(`${VENDAS}/api/ppv/catalog`, { cache: 'no-store', mode: 'cors' });
-      const data = await response.json();
-      if (!response.ok || !data.success) throw new Error(data.message || 'Catálogo indisponível.');
-      renderProducts(data.products || []);
-    } catch (error) {
-      content.innerHTML = `<div class="jojo-ppv-empty">Não foi possível carregar as ofertas agora.<br><small>${esc(error.message)}</small><button type="button" id="jojoPpvRetry">Tentar novamente</button></div>`;
-      $('jojoPpvRetry')?.addEventListener('click', loadCatalog);
-    }
-  }
-
-  function renderProducts(products) {
-    content.replaceChildren();
-    if (!products.length) {
-      content.innerHTML = '<div class="jojo-ppv-empty">Ainda não há eventos ou assinaturas publicados para venda.</div>';
+    if (!memberToken()) {
+      content.innerHTML='<div class="jojo-ppv-empty">Entre na sua conta JOJO Library para consultar ofertas e acessos PPV.</div>';
       return;
     }
-    const grid = document.createElement('div');
-    grid.className = 'jojo-ppv-grid';
-    for (const product of products) {
-      const card = document.createElement('article');
-      card.className = 'jojo-ppv-card';
-      card.dataset.productId = String(product.id || '');
-      if (requestedProductId && String(product.id) === requestedProductId) card.classList.add('jojo-ppv-card--featured');
-      const cover = document.createElement('div');
-      cover.className = 'jojo-ppv-cover';
-      if (product.poster_url) {
-        const image = document.createElement('img');
-        image.src = product.poster_url; image.alt = ''; image.loading = 'lazy';
-        image.onerror = () => { image.remove(); cover.textContent = 'JOJO PPV'; };
-        cover.append(image);
-      } else cover.textContent = 'JOJO PPV';
-      const body = document.createElement('div'); body.className = 'jojo-ppv-card-body';
-      const title = document.createElement('h3'); title.textContent = product.name;
-      const details = document.createElement('p'); details.className = 'jojo-ppv-meta';
-      details.textContent = [product.event_title, product.event_date, product.billing_type === 'subscription' ? 'Assinatura' : 'Compra única'].filter(Boolean).join(' · ');
-      const description = document.createElement('p'); description.className = 'jojo-ppv-description'; description.textContent = product.description || 'Acesso digital vinculado à sua conta JOJO.';
-      const footer = document.createElement('div'); footer.className = 'jojo-ppv-footer';
-      const price = document.createElement('strong'); price.textContent = money(product.price_cents);
-      const buy = document.createElement('button'); buy.type = 'button'; buy.textContent = 'Comprar acesso';
-      buy.addEventListener('click', () => beginCheckout(product, buy));
-      footer.append(price, buy); body.append(title, details, description, footer); card.append(cover, body); grid.append(card);
-    }
-    content.append(grid);
-    if (requestedProductId) {
-      const selected = grid.querySelector(`[data-product-id="${CSS.escape(requestedProductId)}"]`);
-      if (selected) {
-        const notice = document.createElement('p');
-        notice.className = 'jojo-ppv-selected-note';
-        notice.textContent = 'Você escolheu este evento na JOJOVendas. Confira a oferta destacada e clique em “Comprar acesso” para continuar.';
-        content.insertBefore(notice, grid);
-        selected.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    content.innerHTML='<p class="jojo-ppv-status">Carregando eventos e conferindo suas compras…</p>';
+    try {
+      const token=memberToken();
+      const headers={Authorization:`Bearer ${token}`};
+      const [catalog, mine]=await Promise.all([
+        request('/api/ppv/catalog'),
+        request('/api/ppv/library/my-access',{headers})
+      ]);
+      products=catalog.products||[]; accesses=mine.access||[];
+      // Keep purchased events visible even after an offer is paused or removed from the sale catalog.
+      for(const access of accesses){
+        if(!access.event_id || products.some(p=>String(p.event_id||'')===String(access.event_id)))continue;
+        products.push({
+          id:`owned-${access.id}`,event_id:access.event_id,name:access.product_name||access.event_title||'Acesso PPV',
+          event_title:access.event_title||access.product_name||'Acesso PPV',description:access.product_description||access.note||'Acesso adquirido e vinculado à sua conta JOJO.',
+          billing_type:access.billing_type||'single',scope_type:access.scope_type,scope_key:access.scope_key,
+          price_cents:access.price_cents,poster_url:access.poster_url,event_date:access.event_date,
+          event_starts_at:access.event_starts_at,access_open_at:access.access_open_at,access_close_at:access.access_close_at,
+          watch_enabled:access.watch_enabled,featured:access.featured,isOwnedHistory:true
+        });
       }
-    }
-    const note = document.createElement('p'); note.className = 'jojo-ppv-legal';
-    note.textContent = 'O pagamento é processado pela JojoVendas. Acesso liberado somente após confirmação do Mercado Pago. A reprodução será conectada ao player PPV em uma etapa própria.';
-    content.append(note);
-  }
-
-  async function beginCheckout(product, button) {
-    const token = sessionToken();
-    if (!token) {
-      alert('Sua sessão JOJO Library não está válida. Saia e entre novamente para comprar.');
-      return;
-    }
-    const old = button.textContent; button.disabled = true; button.textContent = 'Validando conta...';
-    try {
-      const response = await fetch(`${VENDAS}/api/ppv/session/exchange`, {
-        method: 'POST', mode: 'cors', cache: 'no-store',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token, product_id: product.id })
-      });
-      const data = await response.json();
-      if (!response.ok || !data.success || !data.checkout_url) throw new Error(data.message || 'Não foi possível validar a conta.');
-      location.href = data.checkout_url;
-    } catch (error) {
-      alert(error.message || 'Falha ao conectar com a JojoVendas.');
-      button.disabled = false; button.textContent = old;
+      page=1;
+      render();
+      if(requestedProductId){
+        const selected=content.querySelector(`[data-product-id="${CSS.escape(requestedProductId)}"]`);
+        selected?.scrollIntoView({behavior:'smooth',block:'center'});
+      }
+    } catch(error) {
+      content.innerHTML=`<div class="jojo-ppv-empty">Não foi possível carregar PPVs e compras.<br><small>${esc(error.message)}</small><button type="button" id="jojoPpvRetry">Tentar novamente</button></div>`;
+      $('jojoPpvRetry')?.addEventListener('click',loadCatalog);
     }
   }
-  // Link vindo da vitrine principal da JOJOVendas: abrir direto a aba PPVs.
-  if (requestedProductId) activate();
-
+  function render() {
+    clearInterval(timer); content.replaceChildren();
+    const toolbar=document.createElement('div'); toolbar.className='jojo-ppv-toolbar';
+    const count=document.createElement('span'); count.textContent=`${products.length} oferta(s) disponível(is)`;
+    const toggles=document.createElement('div'); toggles.className='jojo-ppv-view-toggle';
+    for(const [value,label] of [['cards','▦ Capas'],['list','☷ Lista']]){
+      const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',String(view===value));b.addEventListener('click',()=>{view=value;try{localStorage.setItem('jojo_ppv_view',view)}catch(_){}render()});toggles.append(b);
+    }
+    toolbar.append(count,toggles); content.append(toolbar);
+    if(!products.length){const empty=document.createElement('div');empty.className='jojo-ppv-empty';empty.textContent='Ainda não há eventos ou assinaturas publicados.';content.append(empty);return;}
+    const max=Math.max(1,Math.ceil(products.length/PAGE_SIZE)); page=Math.min(page,max);
+    const slice=products.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE);
+    const grid=document.createElement('div');grid.className=view==='cards'?'jojo-ppv-grid':'jojo-ppv-list';
+    slice.forEach(product=>grid.append(makeCard(product)));
+    content.append(grid);
+    const pager=document.createElement('nav');pager.className='jojo-ppv-pager';pager.setAttribute('aria-label','Paginação dos PPVs');
+    const prev=document.createElement('button');prev.type='button';prev.textContent='← Anterior';prev.disabled=page<=1;prev.addEventListener('click',()=>{page--;render()});
+    const label=document.createElement('span');label.textContent=`Página ${page} de ${max}`;
+    const next=document.createElement('button');next.type='button';next.textContent='Próxima →';next.disabled=page>=max;next.addEventListener('click',()=>{page++;render()});
+    pager.append(prev,label,next);content.append(pager);
+    const note=document.createElement('p');note.className='jojo-ppv-legal';note.textContent='O pagamento é processado pela JOJOVendas. O acesso é vinculado à sua conta JOJO Library e liberado somente após a confirmação do Mercado Pago.';content.append(note);
+    timer=setInterval(updateCountdowns,1000);
+  }
+  function makeCard(product) {
+    const state=stateFor(product), card=document.createElement('article');
+    card.className=`jojo-ppv-card ${state.owned?'is-owned':''} ${product.featured?'is-featured':''}`;
+    card.dataset.productId=String(product.id||''); card.dataset.accessState=state.state;
+    const cover=document.createElement('div');cover.className='jojo-ppv-cover';
+    if(product.poster_url){const img=document.createElement('img');img.src=product.poster_url;img.alt=`Capa de ${product.event_title||product.name}`;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>{img.remove();cover.textContent='JOJO PPV'};cover.append(img)}else cover.textContent='JOJO PPV';
+    if(product.featured){const tag=document.createElement('span');tag.className='jojo-ppv-featured';tag.textContent='⭐ EM DESTAQUE';cover.append(tag)}
+    const body=document.createElement('div');body.className='jojo-ppv-card-body';
+    const title=document.createElement('h3');title.textContent=product.event_title||product.name;
+    const details=document.createElement('p');details.className='jojo-ppv-meta';
+    details.textContent=[product.company?String(product.company).toUpperCase():'',eventDate(product),product.billing_type==='subscription'?'Assinatura':'Compra única'].filter(Boolean).join(' · ');
+    const description=document.createElement('p');description.className='jojo-ppv-description';description.textContent=product.description||'Acesso digital vinculado à sua conta JOJO.';
+    const footer=document.createElement('div');footer.className='jojo-ppv-footer';
+    const price=document.createElement('strong');price.className='jojo-ppv-price';price.textContent=product.isOwnedHistory?'Acesso ativo':money(product.price_cents);
+    const action=document.createElement('button');action.type='button';action.className='jojo-ppv-action';action.dataset.action=state.state;
+    if(state.state==='buy'){action.textContent='Comprar acesso';action.addEventListener('click',()=>beginCheckout(product,action));}
+    else if(state.state==='waiting'){action.textContent='Acesso adquirido';action.disabled=true;}
+    else if(state.state==='watch'){action.textContent='▶ Assistir agora';action.addEventListener('click',()=>openWatch(product,action));}
+    else if(state.state==='closed'){action.textContent='Acesso encerrado';action.disabled=true;}
+    else {action.textContent='Acesso adquirido';action.disabled=true;}
+    footer.append(price,action);body.append(title,details,description);
+    const status=document.createElement('div');status.className='jojo-ppv-access-state';
+    if(state.state==='waiting'){status.innerHTML=`<span class="jojo-ppv-owned-badge">✓ Compra confirmada</span><span class="jojo-ppv-timer" data-countdown="${esc(state.opensAt)}">${esc(countdown(state.opensAt))}</span><small>Até a abertura do acesso</small>`;}
+    else if(state.state==='watch')status.innerHTML='<span class="jojo-ppv-owned-badge">✓ Acesso adquirido</span>';
+    else if(state.state==='closed')status.innerHTML='<span class="jojo-ppv-closed-badge">Período de acesso encerrado</span>';
+    else if(state.state==='owned')status.innerHTML='<span class="jojo-ppv-owned-badge">✓ Compra confirmada</span><small>O JOJO WATCH deste evento ainda está sendo configurado.</small>';
+    body.append(status,footer);
+    if(view==='cards')card.append(cover,body);else card.append(body);
+    return card;
+  }
+  function updateCountdowns(){
+    const now=Date.now();
+    let transition=false;
+    content.querySelectorAll('[data-countdown]').forEach(el=>{
+      const end=new Date(el.dataset.countdown).getTime();
+      el.textContent=countdown(el.dataset.countdown);
+      if(Number.isFinite(end)&&end<=now)transition=true;
+    });
+    content.querySelectorAll('.jojo-ppv-card').forEach(card=>{
+      const product=products.find(p=>String(p.id)===card.dataset.productId);
+      if(product && card.dataset.accessState!==stateFor(product).state)transition=true;
+    });
+    if(transition)render();
+  }
+  async function beginCheckout(product,button){
+    const token=memberToken();if(!token){alert('Sua sessão JOJO Library não está válida. Saia e entre novamente.');return;}
+    const old=button.textContent;button.disabled=true;button.textContent='Validando conta…';
+    try{
+      const response=await fetch(`${VENDAS}/api/ppv/session/exchange`,{method:'POST',mode:'cors',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,product_id:product.id})});
+      const data=await response.json();if(!response.ok||!data.success||!data.checkout_url)throw new Error(data.message||'Não foi possível validar a conta.');
+      location.href=data.checkout_url;
+    }catch(error){alert(error.message||'Falha ao conectar com a JOJOVendas.');button.disabled=false;button.textContent=old;}
+  }
+  async function openWatch(product,button){
+    const token=memberToken();if(!token){alert('Entre novamente na JOJO Library.');return;}
+    button.disabled=true;const old=button.textContent;button.textContent='Validando acesso…';
+    try{
+      const data=await request('/api/ppv/library/watch-ticket',{method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify({event_id:product.event_id})});
+      if(!data.url)throw new Error('Link de transmissão indisponível.');location.href=data.url;
+    }catch(error){alert(error.message||'Não foi possível abrir o JOJO WATCH.');button.disabled=false;button.textContent=old;}
+  }
+  try{view=localStorage.getItem('jojo_ppv_view')==='list'?'list':'cards'}catch(_){}
+  if(requestedProductId)activate();
 })();
