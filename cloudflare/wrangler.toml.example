@@ -1,0 +1,12 @@
+name = "jojo-watch-edge"
+main = "jojo-watch-worker.js"
+compatibility_date = "2026-12-03"
+
+[vars]
+# Use a ROOT domain or a dedicated domain so random.<domain> is one subdomain level.
+JOJO_WATCH_DOMAIN = "seudominio.com.br"
+JOJO_WATCH_SHELL_URL = "https://jojomds11.github.io/wrestling-chronology-feed/jojo-watch.html"
+
+[[routes]]
+pattern = "*.seudominio.com.br/*"
+zone_name = "seudominio.com.br"
