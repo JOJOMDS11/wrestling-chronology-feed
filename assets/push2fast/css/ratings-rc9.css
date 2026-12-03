@@ -3,7 +3,7 @@
 html:is([data-ratings="hidden"], [data-ratings="pending"]) :is(
   [data-rating-value], [data-jc-event].jc-badge, [data-jc-event].jc-cage-photo,
   .rc5-match-scores, .jl35-community, .jl35-event-cage .jl33-rating
-) { display: none !important; }
+):not(.rc9-ratings-area.rc9-revealed *) { display: none !important; }
 
 html:is([data-ratings="hidden"], [data-ratings="pending"])
   .rc9-ratings-area:not(.rc9-revealed) > :not(.rc9-ratings-notice) {

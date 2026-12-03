@@ -1,0 +1,6 @@
+#companies button.choice{position:relative;overflow:visible}
+#companies button.choice.jojo-favorite-new{border-color:#e18b4c!important;box-shadow:0 0 0 1px #e18b4c66,0 0 14px #e18b4c44!important;color:#ffe0bd!important}
+#companies button.choice.jojo-favorite-new::after{content:'NOVO';position:absolute;top:-7px;right:-7px;z-index:4;padding:2px 5px;border:1px solid #ffd0a5;border-radius:999px;background:#9b4522;color:#fff;font-size:9px;font-weight:900;letter-spacing:.04em;line-height:1.2;box-shadow:0 2px 6px #0008}
+.jojoTabs #jojoPpvQuickCreate{border:1px solid #a98245;background:#342919;color:#ffe3a4;font-weight:800}
+.jojoTabs #jojoPpvQuickCreate:hover,.jojoTabs #jojoPpvQuickCreate:focus-visible{background:#533c20;border-color:#efc66d}
+@media(max-width:760px){#companies button.choice.jojo-favorite-new::after{font-size:8px;right:-4px}}

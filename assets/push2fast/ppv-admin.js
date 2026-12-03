@@ -32,6 +32,17 @@
     root.hidden=false; root.scrollIntoView({behavior:'smooth',block:'start'}); load();
   }, true);
   document.querySelectorAll('[data-st-admin]:not(#jojoPpvAdminNav)').forEach(button=>button.addEventListener('click',()=>{root.hidden=true;},true));
+  $('jojoPpvQuickCreate')?.addEventListener('click',()=>{
+    if(document.body.classList.contains('jojo-member-not-admin')) return;
+    $('stAdminTab')?.click();
+    requestAnimationFrame(()=>{
+      nav.click();
+      requestAnimationFrame(()=>{
+        $('jojoPpvProductForm')?.scrollIntoView({behavior:'smooth',block:'center'});
+        $('jojoPpvProductName')?.focus({preventScroll:true});
+      });
+    });
+  });
   $('jojoPpvAdminRefresh')?.addEventListener('click',load);
   $('jojoPpvAdminSync')?.addEventListener('click',async()=>{
     const b=$('jojoPpvAdminSync');b.disabled=true;status('Importando eventos da JOJO Library…');
@@ -45,7 +56,7 @@
     event.preventDefault();const b=event.submitter;b.disabled=true;
     try{
       const payload={event_id:editEventId||null,company:$('jojoPpvCompany').value,show_name:$('jojoPpvShow').value,
-        title:$('jojoPpvTitle').value,event_date:$('jojoPpvDate').value,event_starts_at:fromInput($('jojoPpvStarts').value),
+        title:$('jojoPpvEventTitle').value,event_date:$('jojoPpvDate').value,event_starts_at:fromInput($('jojoPpvStarts').value),
         poster_url:$('jojoPpvPoster').value,official_url:$('jojoPpvOfficial').value,publish_at:fromInput($('jojoPpvPublish').value),
         access_open_at:fromInput($('jojoPpvOpen').value),access_close_at:fromInput($('jojoPpvClose').value),
         featured:$('jojoPpvFeatured').checked,display_order:Number($('jojoPpvOrder').value||0)};
@@ -105,7 +116,7 @@
 
   function openEventDialog(item){
     editEventId=item?.event_id||'';$('jojoPpvEventDialogTitle').textContent=item?'Editar evento':'Cadastrar evento';
-    $('jojoPpvCompany').value=item?.company||'aew';$('jojoPpvShow').value=item?.show_name||'';$('jojoPpvTitle').value=item?.title||'';
+    $('jojoPpvCompany').value=item?.company||'aew';$('jojoPpvShow').value=item?.show_name||'';$('jojoPpvEventTitle').value=item?.title||'';
     $('jojoPpvDate').value=item?.event_date?String(item.event_date).slice(0,10):'';$('jojoPpvStarts').value=toInput(item?.event_starts_at);
     $('jojoPpvPoster').value=item?.poster_url||'';$('jojoPpvOfficial').value=item?.official_url||'';
     $('jojoPpvPublish').value=toInput(item?.publish_at);$('jojoPpvOpen').value=toInput(item?.access_open_at);

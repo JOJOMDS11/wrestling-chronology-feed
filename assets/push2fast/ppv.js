@@ -43,12 +43,15 @@
   function stateFor(product) {
     const grant = accessFor(product);
     if (!grant) return { owned:false, state:'buy', grant:null };
-    const open = opensAt(product), close = product.access_close_at || grant.valid_until || null;
+    const open = opensAt(product);
+    const closes = [product.access_close_at, grant.valid_until].filter(Boolean)
+      .map(value=>({value,stamp:new Date(value).getTime()})).filter(item=>Number.isFinite(item.stamp)).sort((a,b)=>a.stamp-b.stamp);
+    const close = closes[0]?.value || null;
     const now = Date.now();
-    if (close && now > new Date(close).getTime()) return {owned:true,state:'closed',grant};
-    if (open && now < new Date(open).getTime()) return {owned:true,state:'waiting',grant,opensAt:open};
-    if (product.watch_enabled) return {owned:true,state:'watch',grant};
-    return {owned:true,state:'owned',grant};
+    if (close && now >= new Date(close).getTime()) return {owned:true,state:'closed',grant,closesAt:close};
+    if (open && now < new Date(open).getTime()) return {owned:true,state:'waiting',grant,opensAt:open,closesAt:close};
+    if (product.watch_enabled) return {owned:true,state:'watch',grant,closesAt:close};
+    return {owned:true,state:'owned',grant,closesAt:close};
   }
   function countdown(value) {
     if (!value) return '';
@@ -160,9 +163,9 @@
     footer.append(price,action);body.append(title,details,description);
     const status=document.createElement('div');status.className='jojo-ppv-access-state';
     if(state.state==='waiting'){status.innerHTML=`<span class="jojo-ppv-owned-badge">✓ Compra confirmada</span><span class="jojo-ppv-timer" data-countdown="${esc(state.opensAt)}">${esc(countdown(state.opensAt))}</span><small>Até a abertura do acesso</small>`;}
-    else if(state.state==='watch')status.innerHTML='<span class="jojo-ppv-owned-badge">✓ Acesso adquirido</span>';
+    else if(state.state==='watch')status.innerHTML=`<span class="jojo-ppv-owned-badge">✓ Acesso adquirido</span>${state.closesAt?`<span class="jojo-ppv-timer" data-access-countdown="${esc(state.closesAt)}">${esc(countdown(state.closesAt))}</span><small>Tempo restante do acesso</small>`:''}`;
     else if(state.state==='closed')status.innerHTML='<span class="jojo-ppv-closed-badge">Período de acesso encerrado</span>';
-    else if(state.state==='owned')status.innerHTML='<span class="jojo-ppv-owned-badge">✓ Compra confirmada</span><small>O JOJO WATCH deste evento ainda está sendo configurado.</small>';
+    else if(state.state==='owned')status.innerHTML=`<span class="jojo-ppv-owned-badge">✓ Compra confirmada</span>${state.closesAt?`<span class="jojo-ppv-timer" data-access-countdown="${esc(state.closesAt)}">${esc(countdown(state.closesAt))}</span><small>Tempo restante do acesso</small>`:''}<small>O JOJO WATCH deste evento ainda está sendo configurado.</small>`;
     body.append(status,footer);
     if(view==='cards')card.append(cover,body);else card.append(body);
     return card;
@@ -170,9 +173,10 @@
   function updateCountdowns(){
     const now=Date.now();
     let transition=false;
-    content.querySelectorAll('[data-countdown]').forEach(el=>{
-      const end=new Date(el.dataset.countdown).getTime();
-      el.textContent=countdown(el.dataset.countdown);
+    content.querySelectorAll('[data-countdown],[data-access-countdown]').forEach(el=>{
+      const value=el.dataset.countdown||el.dataset.accessCountdown;
+      const end=new Date(value).getTime();
+      el.textContent=countdown(value);
       if(Number.isFinite(end)&&end<=now)transition=true;
     });
     content.querySelectorAll('.jojo-ppv-card').forEach(card=>{

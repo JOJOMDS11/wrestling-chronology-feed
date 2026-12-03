@@ -11,7 +11,7 @@ export function install20(R){
  const filterSaved=()=>{const q=$('j20ListSearch').value.trim().toLocaleLowerCase('pt-BR');for(const card of $('stListRows').querySelectorAll('.jojoCardWrap'))card.hidden=!!q&&!card.textContent.toLocaleLowerCase('pt-BR').includes(q)};
  $('j20ListSearch').oninput=filterSaved;document.addEventListener('jojo20:list',filterSaved);$('j20ListHistory').onclick=()=>{nav('home');$('continuePanel').scrollIntoView({block:'start'});};
  // The global navigation keeps its original administration and session logic. 
- const tabs=$('stHomeTab').parentElement,order=['stHomeTab','jojoLibraryTab','jojoLiveTab','jcRankNav','j20CommunityTab','stListTab','stAdminTab','stTrustedTab','j20InfoTab'];order.forEach(id=>{if($(id))tabs.append($(id))});
+ const tabs=$('stHomeTab').parentElement,order=['stHomeTab','jojoLibraryTab','jojoPpvTab','jojoLiveTab','jcRankNav','j20CommunityTab','stListTab','stAdminTab','jojoPpvQuickCreate','stTrustedTab','j20InfoTab'];order.forEach(id=>{if($(id))tabs.append($(id))});
  $('j20InfoTab').textContent='Dicas e ajuda';$('j20InfoTab').title='Central de informações: gratuidade, uBlock Origin e reprodução';const help=$('j20InfoTab');const right=document.querySelector('.st-header-right');if(right)right.append(help);$('stTrustedTab').classList.add('st-admin-only');$('jojoAccountOpen').onclick=()=>R.jcProfileOpen();
  // A real photo from the authenticated account; refreshed by account.js after any profile save.
  // No password/code retrieval; current-code field is supplied by the member when changing it.

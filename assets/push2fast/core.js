@@ -5,12 +5,12 @@ import {installShare,incomingLink} from './share.js?v=20116';
 import {installGarimpo} from './garimpo.js?v=2026120242';
 import {installPartial} from './partial-matches.js?v=2026120242';
 import {installCompleteness,installAuditFilters} from './completeness.js?v=20116';
-import {install20} from './jojo20.js?v=20116';
+import {install20} from './jojo20.js?v=2026120303';
 import {create_home} from './home.js?v=2026120122';
 import {create_player} from './player.js?v=2026120242';
 import {create_catalogue} from './catalogue.js?v=2026120242';
 import {create_editor_audit} from './editor-audit.js?v=2026120242';
-import {create_live} from './live.js?v=2026120302';
+import {create_live} from './live.js?v=2026120303';
 import {create_account} from './account.js?v=20261201auth17';
 import {create_community} from './community.js?v=2026120242';
 
@@ -777,7 +777,7 @@ function pfDrain(){while(pfNetworkActive<3&&pfNetworkQueue.length){let j=pfNetwo
 function pfReadJson(url,options={}){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),options.timeout||15000);return fetch(url,{cache:options.cache||'no-cache',credentials:options.credentials||'same-origin',signal:ctl.signal}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).finally(()=>clearTimeout(t))}
 var pfConfig=null,pfConfigJob=null,pfConfigAt=0;
 function pfMonitorConfig(){if(pfConfig&&Date.now()-pfConfigAt<60000)return Promise.resolve(pfConfig);if(!pfConfigJob)pfConfigJob=pfReadJson('./config/monitor_api.json',{timeout:10000}).then(d=>{pfConfig=d;pfConfigAt=Date.now();return d}).finally(()=>{pfConfigJob=null});return pfConfigJob}
-function pfLoadHomeIndex(){if(pfHomeIndex)return Promise.resolve(pfHomeIndex);if(!pfHomeIndexJob)pfHomeIndexJob=pfReadJson('./assets/fast-home.json').then(d=>{if(d.schema!==1||!mainCodes.filter(c=>c!=='stardom').every(c=>Array.isArray(d.companies?.[c])))throw Error('Índice rápido incompatível');pfHomeIndex={...d.companies,stardom:d.companies.stardom||[],...Object.fromEntries(Object.keys(selectiveCompanies).map(c=>[c,[]]))};return pfHomeIndex}).finally(()=>{pfHomeIndexJob=null});return pfHomeIndexJob}
+function pfLoadHomeIndex(){if(pfHomeIndex)return Promise.resolve(pfHomeIndex);if(!pfHomeIndexJob)pfHomeIndexJob=pfReadJson('./assets/fast-home.json').then(d=>{if(d.schema!==1||!mainCodes.filter(c=>c!=='stardom').every(c=>Array.isArray(d.companies?.[c])))throw Error('Índice rápido incompatível');pfHomeIndex={...d.companies,stardom:d.companies.stardom||[],...Object.fromEntries(Object.keys(selectiveCompanies).map(c=>[c,[]]))};jojoUpdateFavoriteCompanyBadges(pfHomeIndex);return pfHomeIndex}).finally(()=>{pfHomeIndexJob=null});return pfHomeIndexJob}
 function pfHome(){if(stView!=='home')return Promise.resolve();if(state.company==='all'&&state.rows.length){stRenderHome();renderUpcoming();return Promise.resolve(state.rows)}if(pfHomeLoading&&pfHomeLoading.generation===pfPickGeneration)return pfHomeLoading;let job=pick('all',!pfFullHome);job.generation=pfPickGeneration;pfHomeLoading=job;return job.finally(()=>{if(pfHomeLoading===job)pfHomeLoading=null})}
 let refreshing1940=false;
 async function refresh1940(){if(refreshing1940||!jojoIsAdmin())return;const b=$('jojoRefresh1940');refreshing1940=true;b.disabled=true;b.textContent='Atualizando…';const token=jojoMemberSession?.token;const prevEdits=state.eventEdits,prevManual=state.manualPpvs,prevApproved=state.approvedSources;try{await Promise.all([loadEventEdits(),fetchUpdates(),jojoLoadMirrors()]);if(token!==jojoMemberSession?.token)return;if(!state.jl182EditsFresh){state.eventEdits=prevEdits;state.manualPpvs=prevManual;state.approvedSources=prevApproved;throw Error('Oracle indisponível; dados anteriores preservados.')}await Promise.allSettled([...pfCatalogueJobs.values()]);state.cache={};pfHomeIndex=null;pfHomeIndexJob=null;pfFullHome=false;for(const r of [...state.rows,...stAllRows,...state.updates])applyEventEditRow(r);if(stView==='library'||stView==='home'){const view=stView,co=state.company||'all',filters=['year','search','showFilter','order'].map(id=>[id,$(id)?.value]);await pick(view==='home'?'all':co,view==='home');if(token!==jojoMemberSession?.token)return;if(stView===view){for(const [id,value] of filters)if($(id)&&value!=null)$(id).value=value;apply()}}else if(stView==='admin'){await loadMonitorStatus();if(pfAdminRefresh)await pfAdminRefresh();stAdminStats();document.dispatchEvent(new Event('jojo1940-refresh'));if($('jl17AdminDialog')?.open)await jojoLiveFetch();}else if(stView==='live'){await jojoLiveFetch()}b.textContent='✓ Atualizado';}catch(e){b.textContent='Falha ao atualizar';b.title=e.message;}finally{refreshing1940=false;b.disabled=false;setTimeout(()=>{if(!refreshing1940)b.textContent='↻ Atualizar site'},2500)}}
@@ -787,7 +787,7 @@ function pfAdminInit(){if(!jojoIsAdmin())return Promise.resolve();if(pfAdminStar
 function pfAdminEnter(){if(!jojoIsAdmin())return;loadTrustedSites();pfAdminInit().then(()=>{if(!jojoIsAdmin()||stView!=='admin')return;loadMonitorStatus();if(pfAdminRefresh)pfAdminRefresh();stAdminStats()}).catch(e=>txt($('monitorMeta'),'Falha ao carregar Admin: '+e.message))}
 function pfFullCatalogues(){return Promise.all(codes.map(fetchCompany))}
 function pfLibraryChoice(){try{let v=localStorage.getItem(jojoPrivateKey('pf_library_company_v190'));if(v==='all'||v==='other'||codes.includes(v))return v;let old=localStorage.getItem(jojoPrivateKey('wc_company'));if(codes.includes(old))return old}catch(e){}return jojoPrefs.companies.length===1?jojoPrefs.companies[0]:'wwe'}
-function pfChooseLibrary(code){try{localStorage.setItem(jojoPrivateKey('pf_library_company_v190'),code)}catch(e){}return pick(code,false)}
+function pfChooseLibrary(code){try{localStorage.setItem(jojoPrivateKey('pf_library_company_v190'),code)}catch(e){}const job=pick(code,false);if(code!=='all')job.then(()=>{if(pfHomeIndex)jojoUpdateFavoriteCompanyBadges(pfHomeIndex,code)}).catch(()=>{});return job}
 
 
 function txt(el,value){el.textContent=String(value==null?'':value);return el}
@@ -1051,7 +1051,20 @@ var jojoShows=['RAW','SmackDown','NXT','Main Event','Dynamite','Collision','Hono
 var jojoPrefs={companies:[],shows:[],priority:true,recent:true,saved:false};
 try{var pref=JSON.parse(localStorage.getItem(jojoPrivateKey('jojo_viewer_prefs_v1'))||'null');if(pref){jojoPrefs={companies:(Array.isArray(pref.companies)?pref.companies:[]).filter(x=>codes.includes(x)),shows:(Array.isArray(pref.shows)?pref.shows:[]).filter(x=>jojoShows.includes(x)),priority:pref.priority!==false,recent:pref.recent!==false,saved:pref.saved===true}}}catch(e){}
 function jojoHasSavedCompany(){try{return !!localStorage.getItem(jojoPrivateKey('wc_company'))}catch(e){return false}}
-function jojoSavePrefs(){try{localStorage.setItem(jojoPrivateKey('jojo_viewer_prefs_v1'),JSON.stringify(jojoPrefs))}catch(e){}}
+function jojoFavoriteIndexSignature(rows){let hash=2166136261,count=0;for(const row of (Array.isArray(rows)?rows:[])){const key=String(row.id||[row.date,row.show,row.title].join('|'));count++;for(let i=0;i<key.length;i++)hash=Math.imul(hash^key.charCodeAt(i),16777619)}return count+':'+(hash>>>0).toString(16)}
+function jojoUpdateFavoriteCompanyBadges(index,clearCode=''){
+ if(!index||typeof index!=='object')return;
+ const key=jojoPrivateKey('jojo_fav_company_seen_v1');let seen={};try{seen=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){}
+ let changed=false;
+ for(const code of codes){const rows=index[code];if(!Array.isArray(rows))continue;const signature=jojoFavoriteIndexSignature(rows),button=$companies.querySelector(`[data-company="${code}"]`),favorite=jojoPrefs.companies.includes(code);
+  if(!seen[code]){seen[code]=signature;changed=true;}
+  else if(clearCode===code){if(seen[code]!==signature){seen[code]=signature;changed=true;}}
+  const isNew=favorite&&seen[code]!==signature;
+  if(button){button.classList.toggle('jojo-favorite-new',isNew);if(isNew)button.title=(names[code]||code.toUpperCase())+' · há conteúdo novo desde a última visita';else button.title=names[code]||code.toUpperCase();}
+ }
+ if(changed){try{localStorage.setItem(key,JSON.stringify(seen))}catch(e){}}
+}
+function jojoSavePrefs(){try{localStorage.setItem(jojoPrivateKey('jojo_viewer_prefs_v1'),JSON.stringify(jojoPrefs))}catch(e){}if(pfHomeIndex)jojoUpdateFavoriteCompanyBadges(pfHomeIndex)}
 function jojoFavoriteRank(r){return Number(jojoPrefs.companies.includes(r._company||r.company))+2*Number(jojoPrefs.shows.includes(showBucket(r)))}
 function jojoOpenPrefs(){function fill(id,items,selected,label){var node=$(id);node.replaceChildren();items.forEach(function(v){var l=el('label'),input=el('input');input.type='checkbox';input.value=v;input.checked=selected.includes(v);l.append(input,document.createTextNode(label(v)));node.append(l)})}fill('jojoPrefCompanies',codes,jojoPrefs.companies,v=>names[v]);fill('jojoPrefShows',jojoShows,jojoPrefs.shows,v=>v);$('jojoPrefPriority').checked=jojoPrefs.priority;$('jojoPrefRecent').checked=jojoPrefs.recent;$('jojoPrefs').showModal()}
 /* jojoSeedAgenda → catalogue.js */
