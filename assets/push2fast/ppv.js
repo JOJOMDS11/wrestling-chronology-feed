@@ -9,6 +9,7 @@
   const content = $('jojoPpvContent');
   const tab = $('jojoPpvTab');
   if (!panel || !content || !tab) return;
+  const requestedProductId = new URLSearchParams(location.search).get('ppv_product') || '';
 
   const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -68,6 +69,8 @@
     for (const product of products) {
       const card = document.createElement('article');
       card.className = 'jojo-ppv-card';
+      card.dataset.productId = String(product.id || '');
+      if (requestedProductId && String(product.id) === requestedProductId) card.classList.add('jojo-ppv-card--featured');
       const cover = document.createElement('div');
       cover.className = 'jojo-ppv-cover';
       if (product.poster_url) {
@@ -88,6 +91,16 @@
       footer.append(price, buy); body.append(title, details, description, footer); card.append(cover, body); grid.append(card);
     }
     content.append(grid);
+    if (requestedProductId) {
+      const selected = grid.querySelector(`[data-product-id="${CSS.escape(requestedProductId)}"]`);
+      if (selected) {
+        const notice = document.createElement('p');
+        notice.className = 'jojo-ppv-selected-note';
+        notice.textContent = 'Você escolheu este evento na JOJOVendas. Confira a oferta destacada e clique em “Comprar acesso” para continuar.';
+        content.insertBefore(notice, grid);
+        selected.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
     const note = document.createElement('p'); note.className = 'jojo-ppv-legal';
     note.textContent = 'O pagamento é processado pela JojoVendas. Acesso liberado somente após confirmação do Mercado Pago. A reprodução será conectada ao player PPV em uma etapa própria.';
     content.append(note);
@@ -114,4 +127,7 @@
       button.disabled = false; button.textContent = old;
     }
   }
+  // Link vindo da vitrine principal da JOJOVendas: abrir direto a aba PPVs.
+  if (requestedProductId) activate();
+
 })();
