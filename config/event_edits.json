@@ -1792,6 +1792,37 @@
       "sourceEmbeds": {},
       "thumbnailUrl": "https://i.pinimg.com/736x/13/50/c9/1350c9c2250aabc48c38e36e353ad4b0.jpg",
       "updatedAt": "2026-12-02T18:53:55Z"
+    },
+    "manual:roh:2017-12-15:5488ff56e432a771": {
+      "revision": 1,
+      "removed": [
+        "okru|18318429522528"
+      ],
+      "added": [
+        {
+          "type": "bilibili",
+          "videoId": "BV1tW41157w7",
+          "url": "https://player.bilibili.com/player.html?isOutside=true&bvid=BV1tW41157w7&aid=22411818&cid=37127956&p=1&autoplay=0",
+          "label": "Adição manual · bilibili",
+          "part": 0,
+          "partTotal": 0
+        }
+      ],
+      "sourceThumbnails": {},
+      "sourceParts": {},
+      "sourceEmbeds": {},
+      "thumbnailUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAa61oBWersvNFcsXz1Kpn_STYZWys686S5X-wuVl6H9fXrMADzBnAVRLX&s=10",
+      "updatedAt": "2026-12-02T21:37:43Z"
+    },
+    "manual1928:12caf22640172f07759e03e8": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "sourceParts": {},
+      "sourceEmbeds": {},
+      "thumbnailUrl": "https://s1.dmcdn.net/v/hFbes1h1tzD_mtbU_/x720",
+      "updatedAt": "2026-12-02T23:42:55Z"
     }
   },
   "manualEvents": {
@@ -1834,6 +1865,26 @@
       "scheduled": false,
       "manual": true,
       "createdAt": "2026-11-29T13:20:56Z"
+    },
+    "manual:roh:2017-12-15:5488ff56e432a771": {
+      "id": "manual:roh:2017-12-15:5488ff56e432a771",
+      "company": "roh",
+      "date": "2017-12-15",
+      "year": 2017,
+      "title": "Final Battle",
+      "show": "PPV",
+      "sources": [
+        {
+          "type": "okru",
+          "videoId": "18318429522528",
+          "url": "https://ok.ru/video/18318429522528",
+          "label": "Adição manual · okru"
+        }
+      ],
+      "thumbnail": "",
+      "scheduled": false,
+      "manual": true,
+      "createdAt": "2026-12-02T21:36:32Z"
     }
   }
 }

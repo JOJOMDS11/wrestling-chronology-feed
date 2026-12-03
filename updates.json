@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T11:41:04Z",
+  "generatedAt": "2026-12-03T13:22:10.983603Z",
   "events": [
     {
       "id": "aew:2025-10-22:dynamite",
@@ -2809,6 +2809,30 @@
       "year": 2026,
       "title": "AEW Dynamite",
       "show": "Dynamite",
+      "status": "awaiting_video",
+      "provisional": true,
+      "sources": [],
+      "description": "Previsão semanal automática para data futura; não confirma que a emissora realizará o show nesta data. Confirme a programação oficial antes de vincular vídeo."
+    },
+    {
+      "id": "auto:roh:2026-12-17:honorclub",
+      "company": "roh",
+      "date": "2026-12-17",
+      "year": 2026,
+      "title": "ROH on HonorClub",
+      "show": "HonorClub",
+      "status": "awaiting_video",
+      "provisional": true,
+      "sources": [],
+      "description": "Previsão semanal automática para data futura; não confirma que a emissora realizará o show nesta data. Confirme a programação oficial antes de vincular vídeo."
+    },
+    {
+      "id": "auto:tna:2026-12-17:impact",
+      "company": "tna",
+      "date": "2026-12-17",
+      "year": 2026,
+      "title": "TNA Impact",
+      "show": "Impact",
       "status": "awaiting_video",
       "provisional": true,
       "sources": [],
