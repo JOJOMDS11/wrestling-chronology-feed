@@ -21,5 +21,14 @@ export async function dmSaveShared(rt,player){
  player=String(player||'').trim();if(player&&!/^[A-Za-z0-9]{1,40}$/.test(player))throw Error('Player ID inválido.');
  const d=await rt.jojoAccount('community_critic_dm_save',{player,authorized:true});if(rt.jojoMemberSession?.token!==token)throw Error('Sessão alterada.');cached={token,id:d.player||'',at:Date.now()};return cached.id;
 }
-export async function dmPlayback(rt,raw){const d=dailymotionSpec(raw);if(!d||!d.page)return d;const id=await dmShared(rt);return id?dailymotionSpec('https://geo.dailymotion.com/player/'+id+'.html?video='+new URL(d.publicUrl).pathname.split('/').pop()):d;}
+export async function dmPlayback(rt,raw){
+ const d=dailymotionSpec(raw);
+ if(!d||!d.page)return d;
+ const videoId=new URL(d.publicUrl).pathname.split('/').filter(Boolean).pop();
+ const id=await dmShared(rt);
+ // Prefer the site's configured Geo player, but keep ordinary Dailymotion
+ // links inside the site's player when no shared player ID is configured.
+ if(id)return dailymotionSpec('https://geo.dailymotion.com/player/'+id+'.html?video='+videoId);
+ return {embed:'https://www.dailymotion.com/embed/video/'+videoId,dailymotion:true,page:false,publicUrl:d.publicUrl};
+}
 export function roomCode(raw){const s=String(raw||'').trim();if(/^[a-f0-9]{16}$/i.test(s))return s.toLowerCase();try{const u=new URL(s);if(u.origin!==location.origin||u.pathname!==location.pathname)return '';const code=new URLSearchParams(u.hash.slice(1)).get('jojoRoom')||u.searchParams.get('jojoRoom')||'';return /^[a-f0-9]{16}$/i.test(code)?code.toLowerCase():''}catch{return ''}}

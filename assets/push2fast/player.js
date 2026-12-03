@@ -5,7 +5,7 @@ import {dmEmbedConfig,startDmPoint} from './dm-sync-point.js?v=20116';
 import {partNumber,partTotal,coverage,choosePart,initialSource,sourceIdentity} from './multipart1943.js?v=20116';
 import {renderPartial} from './partial-matches.js?v=2026120242';
 import {configureCardButton} from './card-button.js?v=20116';
-import {dailymotionSpec,dmPlayback} from './dailymotion.js?v=20116';
+import {dailymotionSpec,dmPlayback} from './dailymotion.js?v=20117';
 // JOJO PUSH 2 FAST — player
 // Shared state is passed explicitly through the runtime; no globals or eval.
 export function create_player(__jojoRuntime){
