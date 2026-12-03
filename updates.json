@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T21:35:37.511154Z",
+  "generatedAt": "2026-12-03T11:41:04Z",
   "events": [
     {
       "id": "aew:2025-10-22:dynamite",
@@ -2588,6 +2588,28 @@
       "provisional": true,
       "sources": [],
       "description": "Previsão semanal automática para data futura; não confirma que a emissora realizará o show nesta data. Confirme a programação oficial antes de vincular vídeo."
+    },
+    {
+      "id": "official:aew:2026-12-02:collision",
+      "company": "aew",
+      "date": "2026-12-02",
+      "year": 2026,
+      "title": "Collision",
+      "show": "Collision",
+      "official_url": "https://www.allelitewrestling.com/news/aew-dynamite-collision-results-december-2-2026",
+      "status": "awaiting_video",
+      "sources": []
+    },
+    {
+      "id": "official:aew:2026-12-02:dynamite",
+      "company": "aew",
+      "date": "2026-12-02",
+      "year": 2026,
+      "title": "Dynamite",
+      "show": "Dynamite",
+      "official_url": "https://www.allelitewrestling.com/news/aew-dynamite-collision-results-december-2-2026",
+      "status": "awaiting_video",
+      "sources": []
     },
     {
       "id": "auto:roh:2026-12-03:honorclub",
