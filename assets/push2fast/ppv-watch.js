@@ -12,7 +12,8 @@
   const hostToken = String(workersRoute ? routeParts[1] : (location.hostname.split('.')[0] || '')).toLowerCase();
   const pathToken = String(workersRoute ? routeParts[2] : (routeParts[0] || ''));
   const sessionKey = `jojo_watch_session:${hostToken}:${pathToken}`;
-  let sessionToken = '', eventInfo = null, isAdmin = false, activeHls = null, activeDash = null, pollTimer = null, countdownTimer = null, chatTimer = null, roomTimer = null, activeRoomId = '', activePlayers = [], activePlayerId = '', mountedPlayerKey = '';
+  let sessionToken = '', eventInfo = null, isAdmin = false, activeHls = null, activeDash = null, pollTimer = null, countdownTimer = null, chatTimer = null, roomTimer = null, fallbackWatchTimer = null, activeRoomId = '', activePlayers = [], activePlayerId = '', mountedPlayerKey = '', playerLoadEpoch = 0, autoFallbackEnabled = true, fallbackPending = false, chatHidden = false, theaterEnabled = false;
+  const fallbackTried = new Set();
   const playerKey = p => p ? `${String(p.id||'')}|${String(p.type||'')}|${String(p.url||'')}` : '';
   const deviceStorageKey = 'jojo_watch_device_v1';
   function getDeviceId() {
@@ -68,6 +69,7 @@
     if(!m)throw new Error('Horário de encerramento inválido.');return new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:00-03:00`).toISOString();
   }
   function stopPlayer() {
+    clearInterval(fallbackWatchTimer); fallbackWatchTimer = null;
     mountedPlayerKey = '';
     const stage = $('jwStage'); if (stage) stage.classList.remove('jlPlaying');
     if (activeHls) { try { activeHls.destroy(); } catch (_) {} activeHls = null; }
@@ -116,7 +118,37 @@
       document.head.append(script);
     });
   }
-  async function mountPlayer(player) {
+  function tryAutoFallback(failedPlayer, reason, loadId) {
+    if (!autoFallbackEnabled || fallbackPending || loadId !== playerLoadEpoch) return false;
+    const next = activePlayers.find(player => player.id !== failedPlayer.id && !fallbackTried.has(player.id));
+    if (!next) {
+      showPlayerMessage('A fonte ' + (failedPlayer.label || 'selecionada') + ' falhou (' + reason + '). Não há outra alternativa disponível; escolha outro servidor.');
+      setState('FALHA NA FONTE', 'closed');
+      return false;
+    }
+    fallbackPending = true;
+    showPlayerMessage('Falha em ' + failedPlayer.label + ' (' + reason + '). Tentando automaticamente ' + next.label + '…');
+    setState('ALTERNANDO FONTE');
+    activePlayerId = next.id;
+    drawPlayerChoices();
+    window.setTimeout(() => {
+      if (loadId !== playerLoadEpoch) return;
+      mountPlayer(next, { fallback: true }).catch(error => {
+        if (loadId === playerLoadEpoch) {
+          if (!tryAutoFallback(next, error.message, loadId)) {
+            showPlayerMessage(error.message || 'A fonte alternativa também falhou.');
+            setState('FALHA NA FONTE', 'closed');
+          }
+        }
+      });
+    }, 900);
+    return true;
+  }
+  async function mountPlayer(player, options = {}) {
+    const loadId = ++playerLoadEpoch;
+    fallbackPending = false;
+    if (!options.fallback) fallbackTried.clear();
+    fallbackTried.add(player.id);
     stopPlayer(); clearInterval(countdownTimer);
     $('jwPlaceholder').hidden = true;
     $('jwCountdown').textContent = '';
@@ -128,72 +160,162 @@
       const frame = $('jwFrame'); frame.hidden = false; frame.title = eventInfo?.title || 'JOJO WATCH player';
       frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation');
       frame.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
-      frame.referrerPolicy = ['player.vimeo.com','geo.dailymotion.com','rumble.com','www.rumble.com'].includes(parsed.hostname) ? 'strict-origin-when-cross-origin' : 'no-referrer';
+      frame.referrerPolicy = ['player.vimeo.com','geo.dailymotion.com','rumble.com','www.rumble.com','vk.ru','vkvideo.ru'].includes(parsed.hostname) ? 'strict-origin-when-cross-origin' : 'no-referrer';
       frame.src = url;
       mountedPlayerKey = playerKey(player); $('jwStage').classList.add('jlPlaying');
-      showPlayerMessage('Player incorporado carregado.'); setState('PLAYER CARREGADO', 'live'); return;
+      showPlayerMessage('Player incorporado carregado. A maioria dos iframes não permite detectar falhas internas automaticamente; use os servidores alternativos se necessário.');
+      setState('PLAYER CARREGADO', 'live'); return;
     }
     if (!['mp4','hls','dash'].includes(type)) throw new Error('Tipo de player não suportado nesta tela.');
     const video = $('jwVideo'); video.hidden = false; video.controls = true; video.playsInline = true; video.preload = 'metadata';
     if (type !== 'mp4') video.crossOrigin = 'anonymous';
-    video.onerror = () => showPlayerMessage('Falha na fonte. Confira CORS, disponibilidade e permissões no provedor.');
-    video.onplaying = () => { showPlayerMessage('Reproduzindo diretamente da fonte autorizada.'); setState('REPRODUZINDO', 'live'); };
-    if (type === 'mp4') { video.src = url; mountedPlayerKey = playerKey(player); $('jwStage').classList.add('jlPlaying'); setState('MP4 PRONTO', 'live'); showPlayerMessage('Clique em Play para iniciar.'); return; }
+    const fail = reason => {
+      if (loadId !== playerLoadEpoch) return;
+      if (!tryAutoFallback(player, reason, loadId)) showPlayerMessage('Falha na fonte: ' + reason + '. Confira CORS, disponibilidade e permissões.');
+    };
+    video.onerror = () => fail('erro de reprodução');
+    video.onplaying = () => {
+      if (loadId !== playerLoadEpoch) return;
+      showPlayerMessage('Reproduzindo diretamente da fonte autorizada.');
+      setState('REPRODUZINDO', 'live');
+      clearInterval(fallbackWatchTimer);
+      let lastTime = video.currentTime, lastAdvanceAt = Date.now();
+      fallbackWatchTimer = setInterval(() => {
+        if (loadId !== playerLoadEpoch) { clearInterval(fallbackWatchTimer); fallbackWatchTimer = null; return; }
+        if (video.paused || video.seeking || video.ended) { lastTime = video.currentTime; lastAdvanceAt = Date.now(); return; }
+        if (video.currentTime > lastTime + 0.08) { lastTime = video.currentTime; lastAdvanceAt = Date.now(); }
+        else if (Date.now() - lastAdvanceAt > 25000) {
+          clearInterval(fallbackWatchTimer); fallbackWatchTimer = null;
+          fail('vídeo sem avanço por 25 segundos');
+        }
+      }, 5000);
+    };
+    if (type === 'mp4') {
+      video.src = url; mountedPlayerKey = playerKey(player); $('jwStage').classList.add('jlPlaying');
+      setState('MP4 PRONTO', 'live'); showPlayerMessage('Clique em Play para iniciar.'); return;
+    }
     if (type === 'hls') {
-      if (video.canPlayType('application/vnd.apple.mpegurl')) { video.src = url; mountedPlayerKey = playerKey(player); $('jwStage').classList.add('jlPlaying'); setState('HLS PRONTO', 'live'); showPlayerMessage('HLS nativo pronto. Clique em Play.'); return; }
+      if (video.canPlayType('application/vnd.apple.mpegurl')) {
+        video.src = url; mountedPlayerKey = playerKey(player); $('jwStage').classList.add('jlPlaying');
+        setState('HLS PRONTO', 'live'); showPlayerMessage('HLS nativo pronto. Clique em Play.'); return;
+      }
       const Hls = await loadScript('https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.min.js', 'Hls', () => !!window.Hls);
+      if (loadId !== playerLoadEpoch) return;
       if (!Hls.isSupported()) throw new Error('Este navegador não oferece suporte a HLS.');
       const hls = new Hls({ enableWorker: true }); activeHls = hls;
-      hls.on(Hls.Events.ERROR, (_event, data) => { if (data.fatal) showPlayerMessage(`Falha HLS: ${data.details || 'erro de reprodução'}.`); });
+      hls.on(Hls.Events.ERROR, (_event, data) => {
+        if (loadId !== playerLoadEpoch || !data.fatal) return;
+        fail('falha HLS: ' + String(data.details || 'erro de reprodução'));
+      });
       const quality = document.createElement('select');
       quality.className = 'jw-quality'; quality.setAttribute('aria-label', 'Qualidade do vídeo');
       quality.append(new Option('Qualidade automática', '-1')); quality.disabled = true;
       $('jwPlayerTools').append(quality);
       hls.on(Hls.Events.MANIFEST_PARSED, () => {
+        if (loadId !== playerLoadEpoch) return;
         hls.levels.forEach((level, index) => quality.append(new Option(
-          level.height ? `${level.height}p` : `${Math.round(level.bitrate / 1000)} kbps`, String(index)
+          level.height ? String(level.height) + 'p' : String(Math.round(level.bitrate / 1000)) + ' kbps', String(index)
         )));
         quality.disabled = false; setState('HLS PRONTO', 'live'); showPlayerMessage('Fonte HLS pronta. Clique em Play.');
       });
       quality.addEventListener('change', () => { hls.currentLevel = Number(quality.value); });
-      hls.loadSource(url); hls.attachMedia(video); mountedPlayerKey = playerKey(player); $('jwStage').classList.add('jlPlaying'); return;
+      hls.loadSource(url); hls.attachMedia(video);
+      mountedPlayerKey = playerKey(player); $('jwStage').classList.add('jlPlaying'); return;
     }
-    const dashUrl = `${LIBRARY}/assets/vendor/dashjs-5.2.1/dash.mediaplayer.min.js`;
+    const dashUrl = LIBRARY + '/assets/vendor/dashjs-5.2.1/dash.mediaplayer.min.js';
     const dashjs = await loadScript(dashUrl, 'dashjs', () => !!window.dashjs?.MediaPlayer);
+    if (loadId !== playerLoadEpoch) return;
     if (!window.MediaSource) throw new Error('DASH indisponível neste navegador.');
     const dash = dashjs.MediaPlayer().create(); activeDash = dash;
     dash.updateSettings({ streaming: { retryAttempts: { MPD: 1, MediaSegment: 1, InitializationSegment: 1 } } });
-    dash.on(dashjs.MediaPlayer.events.STREAM_INITIALIZED, () => { setState('DASH PRONTO', 'live'); showPlayerMessage('Fonte DASH pronta. Clique em Play.'); });
-    dash.on(dashjs.MediaPlayer.events.ERROR, () => showPlayerMessage('Falha na fonte DASH. Confira disponibilidade, CORS e autorização.'));
+    dash.on(dashjs.MediaPlayer.events.STREAM_INITIALIZED, () => {
+      if (loadId !== playerLoadEpoch) return;
+      setState('DASH PRONTO', 'live'); showPlayerMessage('Fonte DASH pronta. Clique em Play.');
+    });
+    dash.on(dashjs.MediaPlayer.events.ERROR, () => {
+      if (loadId === playerLoadEpoch) fail('falha DASH');
+    });
     dash.initialize(video, url, false); mountedPlayerKey = playerKey(player); $('jwStage').classList.add('jlPlaying');
   }
   function normalizePlayers(rows, fallback) {
     const list = Array.isArray(rows) ? rows : [];
     const clean = list.map((p, i) => ({
-      id: String(p.id || `player-${i+1}`),
-      label: String(p.label || p.name || `Servidor ${i+1}`).slice(0, 80),
+      id: String(p.id || ('player-' + (i+1))),
+      label: String(p.label || p.name || ('Servidor ' + (i+1))).slice(0, 80),
       type: String(p.type || p.player || 'iframe').toLowerCase(),
-      url: String(p.url || '').trim()
+      url: String(p.url || '').trim(),
+      primary: p.primary === true,
+      auto_fallback: p.auto_fallback !== false
     })).filter(p => ['iframe','hls','mp4','dash'].includes(p.type) && /^https:\/\//i.test(p.url));
-    if (clean.length) return clean;
-    if (fallback && fallback.url) return [{ id:'default', label:'Servidor principal', type:fallback.type || 'iframe', url:fallback.url }];
-    return [];
+    if (!clean.length && fallback && fallback.url) clean.push({ id:'default', label:'Servidor principal', type:fallback.type || 'iframe', url:fallback.url, primary:true, auto_fallback:true });
+    if (clean.length) {
+      if (!clean.some(p => p.primary)) clean[0].primary = true;
+      clean.sort((a,b) => Number(b.primary) - Number(a.primary));
+    }
+    return clean;
   }
   function drawPlayerChoices() {
     const box = $('jwPlayerChoices'); if (!box) return;
     box.replaceChildren();
     box.hidden = activePlayers.length < 2;
-    activePlayers.forEach((player, index) => {
+    activePlayers.forEach(player => {
       const button = document.createElement('button'); button.type='button';
       button.className='jw-player-choice' + (player.id === activePlayerId ? ' is-active' : '');
-      button.textContent=player.label; button.setAttribute('aria-pressed',String(player.id===activePlayerId));
+      button.textContent=(player.primary ? '★ Principal · ' : 'Alternativa · ') + player.label;
+      button.setAttribute('aria-pressed',String(player.id===activePlayerId));
       button.addEventListener('click', async () => {
         if (player.id === activePlayerId) return;
         activePlayerId=player.id; drawPlayerChoices();
-        try { await mountPlayer(player); } catch (error) { showPlayerMessage(error.message); setState('FALHA NA FONTE','closed'); }
+        try { await mountPlayer(player); }
+        catch (error) { if(!tryAutoFallback(player,error.message,playerLoadEpoch)){showPlayerMessage(error.message);setState('FALHA NA FONTE','closed');} }
       });
       box.append(button);
     });
+  }
+  function makeAdminSourceRow(source = {}, index = 0) {
+    const row=document.createElement('div');row.className='jw-admin-source-row';
+    const label=document.createElement('input');label.type='text';label.maxLength=80;label.placeholder='Nome da fonte alternativa';label.value=source.label||('Alternativa ' + (index+1));label.dataset.sourceField='label';label.setAttribute('aria-label','Nome da fonte alternativa');
+    const type=document.createElement('select');type.dataset.sourceField='type';type.setAttribute('aria-label','Tipo da fonte alternativa');
+    for(const [value,text] of [['iframe','Iframe'],['hls','HLS'],['mp4','MP4'],['dash','DASH']])type.add(new Option(text,value));
+    type.value=source.type||'iframe';
+    const url=document.createElement('input');url.type='url';url.maxLength=1500;url.placeholder='https://…';url.value=source.url||'';url.dataset.sourceField='url';url.setAttribute('aria-label','URL HTTPS da fonte alternativa');
+    const remove=document.createElement('button');remove.type='button';remove.className='jw-admin-remove-source';remove.textContent='Remover';remove.addEventListener('click',()=>row.remove());
+    row.append(label,type,url,remove);return row;
+  }
+  function drawAdminSources(rows = []) {
+    const box=$('jwAdminPlayers');if(!box)return;box.replaceChildren();
+    rows.filter(p=>!p.primary).forEach((p,i)=>box.append(makeAdminSourceRow(p,i)));
+  }
+  function collectAdminPlayers() {
+    const mainUrl=$('jwAdminUrl').value.trim();
+    const alternatives=[...$('jwAdminPlayers').querySelectorAll('.jw-admin-source-row')].map(row=>({
+      label:row.querySelector('[data-source-field="label"]').value.trim(),
+      type:row.querySelector('[data-source-field="type"]').value,
+      url:row.querySelector('[data-source-field="url"]').value.trim(),
+      primary:false
+    })).filter(p=>p.url);
+    if(alternatives.length&&!mainUrl)throw new Error('Preencha a Fonte autorizada HTTPS principal antes de adicionar alternativas.');
+    const autoFallback=$('jwAdminAutoFallback')?.checked!==false;
+    const players=[];
+    if(mainUrl)players.push({id:'player-1',label:$('jwAdminPrimaryLabel').value.trim()||'Principal',type:$('jwAdminType').value,url:mainUrl,primary:true,auto_fallback:autoFallback});
+    alternatives.forEach((p,i)=>players.push({...p,id:'player-'+(i+2),auto_fallback:autoFallback}));
+    return players;
+  }
+  function setChatVisibility(hidden) {
+    chatHidden=!!hidden;
+    const column=$('jwChatColumn'),button=$('jwChatToggle');
+    column.hidden=chatHidden;
+    $('jwLiveGrid').classList.toggle('jw-chat-hidden',chatHidden);
+    button.textContent=chatHidden?'Mostrar chat':'Esconder chat';
+    button.setAttribute('aria-expanded',String(!chatHidden));
+    if(!chatHidden&&eventInfo?.access_state!=='closed')loadChat();
+  }
+  function setTheaterMode(enabled) {
+    theaterEnabled=!!enabled;
+    document.body.classList.toggle('jw-theater',theaterEnabled);
+    const button=$('jwTheater');
+    button.textContent=theaterEnabled?'Sair do modo teatro':'Modo teatro';
+    button.setAttribute('aria-pressed',String(theaterEnabled));
   }
   async function paintEvent(data) {
     eventInfo = data.event;
@@ -208,25 +330,39 @@
     else { poster.removeAttribute('src'); poster.hidden = true; }
     $('jwAccount').textContent = data.is_admin ? 'Administrador JOJO' : 'Conta JOJO validada';
     $('jwAdminOpen').hidden = !isAdmin;
-    if (isAdmin && data.admin_config) {
-      const c=data.admin_config;$('jwAdminTitle').value=c.title||'';$('jwAdminDescription').value=c.description||'';$('jwAdminPoster').value=c.poster_url||'';$('jwAdminType').value=c.source_type||'iframe';$('jwAdminUrl').value=c.source_url||'';$('jwAdminAutoEnd').value=toBrasiliaInput(c.auto_end_at);$('jwAdminChat').checked=c.chat_enabled!==false;$('jwAdminEnabled').checked=c.watch_enabled===true;
-      if ($('jwAdminPlayers')) $('jwAdminPlayers').value=(Array.isArray(c.players)?c.players:[]).map(p=>`${p.label||p.name||''} | ${p.type||'iframe'} | ${p.url||''}`).join('\n');
-    }
     const previouslySelectedId = activePlayerId;
     const previousMountedKey = mountedPlayerKey;
-    activePlayers = normalizePlayers(data.players || eventInfo.watch_players || data.admin_config?.players, data.player);
-    const selectedPlayer = activePlayers.find(p => p.id === previouslySelectedId) || activePlayers[0] || null;
+    const sourceRows = Array.isArray(data.players) && data.players.length ? data.players : (eventInfo.watch_players || []);
+    activePlayers = normalizePlayers(sourceRows, data.player);
+    const primaryPlayer = activePlayers.find(p=>p.primary) || activePlayers[0] || null;
+    const selectedPlayer = activePlayers.find(p => p.id === previouslySelectedId) || primaryPlayer || null;
     activePlayerId = selectedPlayer?.id || '';
-    if (isAdmin && $('jwAdminPlayers') && !$('jwAdminPlayers').value) {
-      $('jwAdminPlayers').value=activePlayers.map(p=>`${p.label} | ${p.type} | ${p.url}`).join('\n');
+    autoFallbackEnabled = primaryPlayer?.auto_fallback !== false;
+    if (isAdmin && data.admin_config) {
+      const c=data.admin_config;
+      $('jwAdminTitle').value=c.title||'';
+      $('jwAdminDescription').value=c.description||'';
+      $('jwAdminPoster').value=c.poster_url||'';
+      $('jwAdminPrimaryLabel').value=primaryPlayer?.label||'Principal';
+      $('jwAdminType').value=primaryPlayer?.type||c.source_type||'iframe';
+      $('jwAdminUrl').value=primaryPlayer?.url||c.source_url||'';
+      $('jwAdminAutoEnd').value=toBrasiliaInput(c.auto_end_at);
+      $('jwAdminChat').checked=c.chat_enabled!==false;
+      $('jwAdminEnabled').checked=c.watch_enabled===true;
+      $('jwAdminAutoFallback').checked=autoFallbackEnabled;
+      drawAdminSources(activePlayers.filter(p=>!p.primary));
     }
     drawPlayerChoices();
     if (eventInfo.access_state === 'closed') { if (previousMountedKey || $('jwState').textContent !== 'ENCERRADO') showClosed(); }
     else if (eventInfo.access_state === 'waiting') { if (previousMountedKey || $('jwState').textContent !== 'AGUARDANDO') showWaiting(eventInfo); }
-    else if (selectedPlayer) { if (previousMountedKey !== playerKey(selectedPlayer)) await mountPlayer(selectedPlayer); }
-    else if (data.player) { if (previousMountedKey !== playerKey(data.player)) await mountPlayer(data.player); }
+    else if (selectedPlayer) { if (previousMountedKey !== playerKey(selectedPlayer)) { try { await mountPlayer(selectedPlayer); } catch(error) { if(!tryAutoFallback(selectedPlayer,error.message,playerLoadEpoch)){showPlayerMessage(error.message);setState('FALHA NA FONTE','closed');} } } }
+    else if (data.player) { if (previousMountedKey !== playerKey(data.player)) { try { await mountPlayer(data.player); } catch(error) { showPlayerMessage(error.message);setState('FALHA NA FONTE','closed'); } } }
     else { if (previousMountedKey) stopPlayer(); $('jwStatusTitle').textContent = 'Player em configuração'; $('jwStatusText').textContent = 'O administrador ainda não vinculou uma fonte autorizada.'; setState('EM CONFIGURAÇÃO'); }
-    if(data.chat_enabled){$('jwChatColumn').hidden=false;loadChat();clearInterval(chatTimer);chatTimer=setInterval(loadChat,5000);}else{$('jwChatColumn').hidden=true;$('jwChatStatus').textContent='Chat desativado';}
+    if(data.chat_enabled){
+      $('jwChatToggle').hidden=false;$('jwChatColumn').hidden=chatHidden;$('jwLiveGrid').classList.toggle('jw-chat-hidden',chatHidden);
+      $('jwChatToggle').textContent=chatHidden?'Mostrar chat':'Esconder chat';$('jwChatToggle').setAttribute('aria-expanded',String(!chatHidden));
+      if(!chatHidden)loadChat();clearInterval(chatTimer);chatTimer=setInterval(()=>{if(!document.hidden)loadChat();},5000);
+    }else{chatHidden=true;$('jwChatColumn').hidden=true;$('jwChatToggle').hidden=true;$('jwChatStatus').textContent='Chat desativado pelo administrador.';$('jwLiveGrid').classList.add('jw-chat-hidden');}
     loadReactions();loadRooms();
   }
   function chatText(value) {
@@ -336,8 +472,28 @@
   $('jwRoomJoin').addEventListener('submit',async e=>{e.preventDefault();const invite_code=$('jwRoomCode').value.trim();if(!invite_code)return;const b=e.submitter;b.disabled=true;try{const d=await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/rooms/join`,{method:'POST',body:JSON.stringify({invite_code})});activeRoomId=d.room.id;$('jwRoomCode').value='';$('jwRoomPanel').hidden=false;$('jwRoomTitle').textContent=d.room.room_name;await loadRooms();await loadRoomMessages();clearInterval(roomTimer);roomTimer=setInterval(loadRoomMessages,4000);}catch(err){$('jwRoomNotice').textContent=err.message;}finally{b.disabled=false;}});
   $('jwRoomList').addEventListener('click',async e=>{const b=e.target.closest('[data-room-id]');if(!b)return;activeRoomId=b.dataset.roomId;$('jwRoomPanel').hidden=false;$('jwRoomTitle').textContent=b.textContent;await loadRooms();await loadRoomMessages();clearInterval(roomTimer);roomTimer=setInterval(loadRoomMessages,4000);});
   $('jwRoomChat').addEventListener('submit',async e=>{e.preventDefault();const message=$('jwRoomInput').value.trim();if(!message||!activeRoomId)return;const b=e.submitter;b.disabled=true;try{await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/rooms/${encodeURIComponent(activeRoomId)}/messages`,{method:'POST',body:JSON.stringify({message})});$('jwRoomInput').value='';await loadRoomMessages();}catch(err){$('jwRoomNotice').textContent=err.message;}finally{b.disabled=false;}});
-  $('jwAdminOpen').addEventListener('click',()=>$('jwAdminDialog').showModal());$('jwAdminClose').addEventListener('click',()=>$('jwAdminDialog').close());
-  $('jwAdminForm').addEventListener('submit',async e=>{e.preventDefault();$('jwAdminFeedback').textContent='Salvando players…';try{const lines=String($('jwAdminPlayers')?.value||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);const first=lines[0]?lines[0].split('|').map(x=>x.trim()):[];const primaryType=$('jwAdminUrl').value.trim()?$('jwAdminType').value:(first[1]||'iframe');const primaryUrl=$('jwAdminUrl').value.trim()||(first.slice(2).join('|').trim());await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/admin`,{method:'POST',body:JSON.stringify({title:$('jwAdminTitle').value,description:$('jwAdminDescription').value,poster_url:$('jwAdminPoster').value,source_type:primaryType,source_url:primaryUrl,rights_confirmed:$('jwAdminRights').checked,chat_enabled:$('jwAdminChat').checked,watch_enabled:$('jwAdminEnabled').checked,auto_end_at:fromBrasiliaInput($('jwAdminAutoEnd').value)})});if(lines.length){const players=lines.map((line,i)=>{const parts=line.split('|').map(x=>x.trim());return {label:parts[0]||`Servidor ${i+1}`,type:(parts[1]||'iframe').toLowerCase(),url:parts.slice(2).join('|').trim()};});await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/players`,{method:'POST',body:JSON.stringify({players,rights_confirmed:$('jwAdminRights').checked})});}else{await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/players`,{method:'POST',body:JSON.stringify({players:[],rights_confirmed:$('jwAdminRights').checked})});}$('jwAdminFeedback').textContent='Configurações salvas.';$('jwAdminRights').checked=false;await loadEvent();}catch(err){$('jwAdminFeedback').textContent=err.message;}});
+  $('jwAdminOpen').addEventListener('click',()=>$('jwAdminDialog').showModal());
+  $('jwAdminClose').addEventListener('click',()=>$('jwAdminDialog').close());
+  $('jwChatToggle').addEventListener('click',()=>setChatVisibility(!chatHidden));
+  $('jwTheater').addEventListener('click',()=>setTheaterMode(!theaterEnabled));
+  $('jwAdminAddPlayer').addEventListener('click',()=>{const box=$('jwAdminPlayers');box.append(makeAdminSourceRow({},box.querySelectorAll('.jw-admin-source-row').length));});
+  $('jwAdminForm').addEventListener('submit',async e=>{
+    e.preventDefault();const button=e.submitter;button.disabled=true;$('jwAdminFeedback').textContent='Validando e salvando as fontes no PostgreSQL…';
+    try{
+      const players=collectAdminPlayers(),primary=players.find(p=>p.primary)||null;
+      if($('jwAdminEnabled').checked&&!primary)throw new Error('Cadastre a fonte principal antes de ativar a transmissão.');
+      if(players.length&&!$('jwAdminRights').checked)throw new Error('Confirme que possui autorização para distribuir/incorporar todas as fontes.');
+      const payload={title:$('jwAdminTitle').value,description:$('jwAdminDescription').value,poster_url:$('jwAdminPoster').value,
+        source_type:primary?.type||$('jwAdminType').value,source_url:primary?.url||'',players,auto_fallback:$('jwAdminAutoFallback').checked,
+        rights_confirmed:$('jwAdminRights').checked,chat_enabled:$('jwAdminChat').checked,watch_enabled:$('jwAdminEnabled').checked,
+        auto_end_at:fromBrasiliaInput($('jwAdminAutoEnd').value)};
+      await api('/api/ppv/watch/'+encodeURIComponent(hostToken)+'/'+encodeURIComponent(pathToken)+'/admin',{method:'POST',body:JSON.stringify(payload)});
+      autoFallbackEnabled=$('jwAdminAutoFallback').checked;
+      $('jwAdminFeedback').textContent='Configurações e '+players.length+' fonte(s) salvas no backend.';
+      $('jwAdminRights').checked=false;await loadEvent();
+    }catch(err){$('jwAdminFeedback').textContent=err.message||'Não foi possível salvar as configurações.';}
+    finally{button.disabled=false;}
+  });
   $('jwAdminEnd').addEventListener('click',async()=>{if(!confirm('Encerrar o evento agora para todos os espectadores?'))return;try{await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/end`,{method:'POST',body:'{}'});$('jwAdminFeedback').textContent='Evento encerrado.';await loadEvent();}catch(err){$('jwAdminFeedback').textContent=err.message;}});
   async function loadEvent() {
     const data = await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}`);
@@ -375,7 +531,7 @@
       const mode=new URLSearchParams(location.search).get('configure');
       if(isAdmin && mode==='edit') $('jwAdminDialog').showModal();
       if(isAdmin && mode==='start') {
-        if($('jwAdminUrl').value.trim() || activePlayers.length) { await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/start`,{method:'POST',body:'{}'});history.replaceState(null,'',location.pathname);await loadEvent(); }
+        if($('jwAdminUrl').value.trim() || activePlayers.some(p=>p.primary)) { await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/start`,{method:'POST',body:'{}'});history.replaceState(null,'',location.pathname);await loadEvent(); }
         else { $('jwAdminEnabled').checked=true; $('jwAdminDialog').showModal(); $('jwAdminFeedback').textContent='Adicione e salve a fonte autorizada para iniciar a transmissão.'; }
       }
     } catch (error) { if(error.status===409){$('jwAdminDialog').showModal();$('jwAdminFeedback').textContent=error.message;}else handleError(error); }
@@ -407,6 +563,6 @@
     }catch(error){showPlayerMessage(error.message||'Não foi possível voltar à Library.');button.disabled=false;}
   });
   $('jwStop').addEventListener('click', () => { stopPlayer(); showPlayerMessage('Reprodução parada neste dispositivo.'); setState('PARADO'); });
-  window.addEventListener('pagehide', event => { clearInterval(pollTimer); clearInterval(countdownTimer); clearInterval(chatTimer); clearInterval(roomTimer); if (!event.persisted) stopPlayer(); });
+  window.addEventListener('pagehide', event => { clearInterval(pollTimer); clearInterval(countdownTimer); clearInterval(chatTimer); clearInterval(roomTimer); clearInterval(fallbackWatchTimer); if (!event.persisted) stopPlayer(); });
   start();
 })();
