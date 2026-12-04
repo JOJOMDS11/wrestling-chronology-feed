@@ -130,6 +130,7 @@ function showBucket(r){let key=[r._company,r.company,r.show,r.title,r.season].jo
 
 function pfShowBucketRaw(r){
  if(r._company==='lucha'||r.company==='lucha')return 'Season '+r.season;
+ if(r._company==='cmll'||r.company==='cmll')return r.show||'Outros / Especiais';
  if(r._company==='stardom'||r.company==='stardom')return /^(PPV|PLE)$/i.test(r.show||'')?'PPVs / PLEs':r.show||'Outros / Especiais';
  var n=(0,__jojoRuntime.clean)([r.show,r.title].join(' '));
  if((0,__jojoRuntime.isPpv)(r))return 'PPVs / PLEs';
