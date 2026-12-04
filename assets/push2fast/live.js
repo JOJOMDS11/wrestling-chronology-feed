@@ -45,7 +45,7 @@ function jlV5Show(x){let t=(0,__jojoRuntime.jlV5Norm)(x);return /^(?:wwe )?(?:mo
 
 function jlV5Matching(s,e){if(!s||!e||!s.category)return false;if((0,__jojoRuntime.jl171IsScoped)(s))return (0,__jojoRuntime.jl171Matches)(s,e);let c=(0,__jojoRuntime.jlV5Norm)(s.category),t=(0,__jojoRuntime.jlV5Norm)(e.title),w=(0,__jojoRuntime.jlV5Show)(e.title);return c===t||!!(w&&(0,__jojoRuntime.jlV5Show)(c)===w)}
 
-function jlV5Available(d){if(!d||!Array.isArray(d.sources))return [];let e=(0,__jojoRuntime.jlV5Selected)(),test=d.admin&&Number(d.testUntil)>Number(d.serverTime)?d.sources.filter(s=>/^TESTE(?:\\s+LIVE)?$/i.test(String(s.category||'').trim())):[],scoped=d.active?(0,__jojoRuntime.jl171CurrentSources)(d,e):[];return [...scoped,...test].filter(s=>['hls','iframe','mp4','dash'].includes(s.player)&&(0,__jojoRuntime.jlPlayerURL)(s.url,s.player))}
+function jlV5Available(d){if(!d||!Array.isArray(d.sources))return [];let e=(0,__jojoRuntime.jlV5Selected)(),test=d.admin&&Number(d.testUntil)>Number(d.serverTime)?d.sources.filter(s=>/^TESTE(?:\s+LIVE)?$/i.test(String(s.category||'').trim())):[],scoped=d.active?(0,__jojoRuntime.jl171CurrentSources)(d,e):[];return [...scoped,...test].filter(s=>['hls','iframe','mp4','dash'].includes(s.player)&&(0,__jojoRuntime.jlPlayerURL)(s.url,s.player))}
 
 function jlV5Current(e,d){return !!e&&!e.manualOff195&&!!d&&d.active&&(d.mode==='on'||(d.current||[]).some(x=>x.id===e.id&&!x.test))&&Date.now()/1000>=e.start&&Date.now()/1000<e.end}
 
