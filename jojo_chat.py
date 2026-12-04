@@ -169,6 +169,18 @@ def jl194_windows(data,now):
         if ident in data.get('noBroadcastIds1940',[]) or live_key1940(w.get('title'),agenda.date_at(w['start']).isoformat()) in data.get('noBroadcast1940',[]):w['manualOff195']=True;w['noBroadcast1940']=True
     from jojo_sessions21 import merge_manual
     merge_manual(data,rows,now,jl175_event_tag)
+    # JOJO_EVENT_EDIT_V1 — metadata overrides keep the original event ID and source tag.
+    overrides=data.get('eventOverrides194',{})
+    for ident,patch in overrides.items():
+        event=rows.get(ident)
+        if not event or not isinstance(patch,dict): continue
+        if isinstance(patch.get('title'),str): event['title']=patch['title']
+        if isinstance(patch.get('company'),str): event['company']=patch['company']
+        if type(patch.get('start')) is int and type(patch.get('end')) is int:
+            event['start']=patch['start']; event['end']=patch['end']
+            event['eventDate']=agenda.date_at(patch['start']).isoformat()
+            event['date']=event['eventDate']
+        if isinstance(patch.get('show'),str): event['show']=patch['show']
     return sorted(rows.values(),key=lambda w:w['start'])
 
 def jl194_save_archive(data,windows):
@@ -258,6 +270,23 @@ def live_request(db,body,admin,now):
             if ident in data.get('manualOff195',[]):data['manualOff195'].remove(ident)
             # Retain metadata for an extension even when the automatic cache rolls forward.
             data.setdefault('eventArchive194',{})[ident]=dict(w,end=end,extended194=True)
+        elif action=='live_event_update':
+            ident=body.get('id')
+            if not isinstance(ident,str) or not 1<=len(ident)<=220: raise ValueError('ID do evento inválido')
+            title=textval('title',120)
+            company=body.get('company','')
+            if not isinstance(company,str) or len(company.strip())>60 or any(ord(ch)<32 for ch in company): raise ValueError('Companhia inválida')
+            start=body.get('start'); end=body.get('end')
+            if type(start) is not int or type(end) is not int or not (now-366*86400<=start<end<=now+366*86400) or end-start>24*3600: raise ValueError('Data ou horário inválido; a duração máxima é 24 horas')
+            windows=jl194_windows(data,now)
+            event=next((w for w in windows if str(w.get('id'))==ident),None)
+            if event is None: raise ValueError('Evento não encontrado na Agenda. Atualize a grade e tente novamente.')
+            patch={'title':title,'company':company.strip(),'start':start,'end':end}
+            data.setdefault('eventOverrides194',{})[ident]=patch
+            for item in data.get('windows',[]):
+                if str(item.get('id'))==ident: item.update(title=title,start=start,end=end)
+            archive=data.setdefault('eventArchive194',{})
+            if ident in archive: archive[ident].update(patch)
         elif action=='live_window':
             start=body.get('start'); end=body.get('end'); title=textval('title',120)
             if type(start) is not int or type(end) is not int or not (now-86400<=start<end<=now+366*86400) or end-start>24*3600: raise ValueError('Horário inválido')
