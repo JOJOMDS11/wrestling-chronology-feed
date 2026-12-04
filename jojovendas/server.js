@@ -2267,7 +2267,7 @@ app.post('/api/ppv/watch/:hostToken/:pathToken/players', async (req, res) => {
         if (!isAdmin) return res.status(403).json({ success:false, message:'Apenas administradores podem gerenciar os players.' });
         if (req.body?.rights_confirmed !== true) return res.status(400).json({ success:false, message:'Confirme a autorização das fontes.' });
         const input = req.body?.players;
-        if (!Array.isArray(input) || input.length > 12) return res.status(400).json({ success:false, message:'Informe até 12 servidores.' });
+        if (!Array.isArray(input) || input.length > 24) return res.status(400).json({ success:false, message:'Informe até 24 fontes por evento.' });
         const primaryCount = input.filter(p => p && p.primary === true).length;
         if (primaryCount > 1) return res.status(400).json({ success:false, message:'Defina somente uma fonte principal.' });
         const players = [];
@@ -2396,7 +2396,7 @@ app.post('/api/ppv/watch/:hostToken/:pathToken/admin', async (req, res) => {
         let playersJson = null;
         if (Array.isArray(req.body?.players)) {
             const input = req.body.players;
-            if (input.length > 12) return res.status(400).json({ success:false, message:'Informe até 12 servidores.' });
+            if (input.length > 24) return res.status(400).json({ success:false, message:'Informe até 24 fontes por evento.' });
             const primaryCount = input.filter(p => p && p.primary === true).length;
             if (primaryCount > 1) return res.status(400).json({ success:false, message:'Defina somente uma fonte principal.' });
             const players = [];
