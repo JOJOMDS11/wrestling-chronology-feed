@@ -10,7 +10,7 @@ import {create_home} from './home.js?v=2026120122';
 import {create_player} from './player.js?v=2026120242';
 import {create_catalogue} from './catalogue.js?v=2026120242';
 import {create_editor_audit} from './editor-audit.js?v=2026120242';
-import {create_live} from './live.js?v=2026120302';
+import {create_live} from './live.js?v=20261204sessionfix1';
 import {create_account} from './account.js?v=20261204membermega1';
 import {create_community} from './community.js?v=2026120242';
 
@@ -1363,6 +1363,6 @@ $('gateShowRegister').addEventListener('click',function(){$('gateForm').hidden=t
 $('gateBackLogin').addEventListener('click',function(){$('gateRegisterForm').hidden=true;$('gateForm').hidden=false;$('gatePassword').focus()});
 $('gateRegisterForm').addEventListener('submit',async function(e){e.preventDefault();var name=$('gateRegisterName').value.trim(),referralCode=$('gateReferralCode').value.trim(),code=$('gateRegisterPassword').value,confirmCode=$('gateRegisterConfirm').value,button=$('gateRegisterSubmit');if(code!==confirmCode){txt($('gateRegisterError'),'Os dois códigos individuais não conferem.');$('gateRegisterConfirm').focus();return}button.disabled=true;txt($('gateRegisterError'),'Validando o convite na Oracle…');try{var d=await jojoAccount('register',{name:name,referralCode:referralCode,code:code});$('gateRegisterForm').reset();await jojoStartAccount(d)}catch(err){txt($('gateRegisterError'),err.message||'Não foi possível criar sua conta')}finally{button.disabled=false}});
 
-(async function(){document.body.style.overflow='hidden';try{var saved=JSON.parse(localStorage.getItem(jojoSessionKey)||'null');if(saved&&/^jm1_[A-Za-z0-9_-]{43}$/.test(saved.token)&&saved.expiresAt>Date.now()){jojoMemberSession=saved;var d=await jojoAccount('me');await jojoStartAccount(d);return}}catch(e){txt($('gateError'),e.status===403?'Sessão expirada ou revogada. Entre novamente.':'Não foi possível verificar a sessão na Oracle. Tente novamente.')}jojoMemberSession=null;$('gatePassword').focus()})();
+(async function(){document.body.style.overflow='hidden';try{var saved=JSON.parse(sessionStorage.getItem(jojoSessionKey)||localStorage.getItem(jojoSessionKey)||'null');if(saved&&/^jm1_[A-Za-z0-9_-]{43}$/.test(saved.token)&&saved.expiresAt>Date.now()){jojoMemberSession=saved;var d=await jojoAccount('me');await jojoStartAccount(d);return}}catch(e){txt($('gateError'),e.status===403?'Sessão expirada ou revogada. Entre novamente.':'Não foi possível verificar a sessão na Oracle. Tente novamente.')}jojoMemberSession=null;$('gatePassword').focus()})();
 
 })();

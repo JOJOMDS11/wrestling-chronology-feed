@@ -12,10 +12,13 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const money = cents => (Number(cents || 0) / 100).toLocaleString('pt-BR', {style:'currency',currency:'BRL'});
   function memberToken() {
-    try {
-      const s = JSON.parse(localStorage.getItem('jojo_member_session_v2') || 'null');
-      return s && s.expiresAt > Date.now() && /^jm1_[A-Za-z0-9_-]{43}$/.test(s.token || '') ? s.token : '';
-    } catch (_) { return ''; }
+    for (const store of [window.sessionStorage, window.localStorage]) {
+      try {
+        const s = JSON.parse(store.getItem('jojo_member_session_v2') || 'null');
+        if (s && s.expiresAt > Date.now() && /^jm1_[A-Za-z0-9_-]{43}$/.test(s.token || '')) return s.token;
+      } catch (_) {}
+    }
+    return '';
   }
   function localDateOnly(value) {
     const m = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
