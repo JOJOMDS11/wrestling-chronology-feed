@@ -16,7 +16,7 @@ function selectYear(year){(0,__jojoRuntime.$)('year').value=year;(0,__jojoRuntim
 
 function jojoScheduleSuppressed(r){return !!(r&&r.provisional&&!(r.sources||[]).length&&!((__jojoRuntime.state.approvedSources||{})[r.id]||[]).length&&!(((__jojoRuntime.state.eventEdits||{})[r.id]||{}).added||[]).length&&__jojoRuntime.jojoScheduleFix.suppressedForecasts.some(x=>(x.company===(r.company||r._company)||(['wwe','nxt'].includes(x.company)&&['wwe','nxt'].includes(r.company||r._company)&&String(x.show).toLowerCase()==='nxt'))&&x.date===r.date&&x.show.toLowerCase()===String(r.show||'').toLowerCase()))}
 
-function jojoReconcileSchedule(rows){var out=(rows||[]).slice();__jojoRuntime.jojoScheduleFix.events.forEach(function(e){var old=out.find(r=>r.id===e.id)||out.find(r=>r.company===e.company&&r.date===e.date&&r.show===e.show);if(old){var i=out.indexOf(old);out[i]=Object.assign({},old,{title:e.title,official_url:e.official_url,provisional:false});}else out.push(Object.assign({},e));});return out}
+function jojoReconcileSchedule(rows){var out=(rows||[]).slice();__jojoRuntime.jojoScheduleFix.events.forEach(function(e){var old=out.find(r=>r.id===e.id)||out.find(r=>r.company===e.company&&r.date===e.date&&r.show===e.show);if(old){var i=out.indexOf(old),sources=[...(old.sources||[]),...(e.sources||[])],seen=new Set();sources=sources.filter(function(s){var k=(s.type||'')+'|'+(s.videoId||s.url||'');if(seen.has(k))return false;seen.add(k);return true});out[i]=Object.assign({},old,e,{sources:sources});}else out.push(Object.assign({},e));});return out}
 
 async function jojoFetchSchedule(){const get=async path=>{try{let r=await fetch(path,{cache:'no-store'});return r.ok?await r.json():null}catch{return null}};let [d,seed]=await Promise.all([get('./config/schedule_exceptions.json'),get('./config/stardom_confirmed.json')]);if(d&&Array.isArray(d.events)&&Array.isArray(d.suppressedForecasts))__jojoRuntime.jojoScheduleFix=d;if(Array.isArray(seed?.events)){let events=__jojoRuntime.jojoScheduleFix.events;for(let e of seed.events){if(e.company==='stardom'&&!events.some(r=>r.id===e.id))events.push(e)}}}
 
@@ -45,7 +45,21 @@ function mergeUpdates(code,rows){var all=rows.filter(r=>!(0,__jojoRuntime.jojoSc
   var available=Array.isArray(r.sources)&&r.sources.length>0;
   var o=Object.assign({},r,{_company:code,show:r.show||'PPV',sources:available?r.sources:[],year:Number(r.date.slice(0,4)),scheduled:!available});
   o._needle=(0,__jojoRuntime.clean)([o.title,o.show,o.date].join(' '));all.push(o);seen[k]=o;let bucket=byDate.get(o.date)||[];bucket.push(o);byDate.set(o.date,bucket)
- });return all}
+ });
+ var combinedEvents=__jojoRuntime.state.updates.filter(function(e){return e.company===code&&Array.isArray(e.merge_event_ids)&&e.merge_event_ids.length});
+ combinedEvents.forEach(function(master){
+   var ids=new Set([String(master.id),...master.merge_event_ids.map(String)]);
+   var members=all.filter(function(r){return ids.has(String(r.id))});
+   if(!members.length)return;
+   var base=members.find(function(r){return String(r.id)===String(master.id)})||Object.assign({},master);
+   var sources=[],sourceSeen=new Set();
+   members.forEach(function(r){(r.sources||[]).forEach(function(src){var key=sourceKey(src);if(!sourceSeen.has(key)){sourceSeen.add(key);sources.push(src)}})});
+   base=Object.assign({},base,master,{_company:code,sources:sources,scheduled:!sources.length});
+   base._needle=(0,__jojoRuntime.clean)([base.title,base.show,base.description,base.date].join(' '));
+   all=all.filter(function(r){return !ids.has(String(r.id))});
+   all.push(base);
+ });
+ return all}
 
 function mergeManualPpvs(code,rows){
  var all=rows.slice(),seen=new Map();
