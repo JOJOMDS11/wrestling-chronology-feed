@@ -1199,7 +1199,7 @@ def create_review_event(now, body, ip):
             raise ValueError('Nome do evento inválido')
         title = title.strip()
         date = body.get('date')
-        if not isinstance(date, str) or not re.fullmatch(r'\\d{4}-\\d{2}-\\d{2}', date):
+        if not isinstance(date, str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', date):
             raise ValueError('Data do evento pendente ou inválida')
         parsed_date = dt.datetime.strptime(date, '%Y-%m-%d').date()
         if parsed_date.isoformat() != date:
@@ -1275,7 +1275,7 @@ def create_review_event(now, body, ip):
         with os.fdopen(fd, 'a', encoding='utf-8') as f:
             f.write(json.dumps({'at': iso_utc(now), 'action': 'review_event_create',
                                 'eventId': event_id, 'company': company, 'date': date,
-                                'source': source_meta}, ensure_ascii=False) + '\\n')
+                                'source': source_meta}, ensure_ascii=False) + '\n')
         return 201, {'message': 'Evento criado na cronologia da Oracle; a fonte ainda precisa de aprovação separada', 'event': record}
     except (ValueError, TypeError, OSError) as exc:
         if isinstance(exc, OSError):
