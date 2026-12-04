@@ -8,6 +8,7 @@
   const PAGE_SIZE = 5;
   const requestedProductId = new URLSearchParams(location.search).get('ppv_product') || '';
   let products = [], accesses = [], page = 1, view = 'cards', timer = null, refreshTimer = null;
+  let favoriteCompanyState = window.__jojoFavoriteCompanies || {memberId:'',codes:[],labels:[]};
 
   const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const money = cents => (Number(cents || 0) / 100).toLocaleString('pt-BR', {style:'currency',currency:'BRL'});
@@ -17,6 +18,46 @@
       return s && s.expiresAt > Date.now() && /^jm1_[A-Za-z0-9_-]{43}$/.test(s.token || '') ? s.token : '';
     } catch (_) { return ''; }
   }
+
+  function normCompany(value) {
+    return String(value||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  }
+  function eventKey(product) {
+    return String(product.event_id || [product.company,product.event_title||product.name,product.event_date||product.event_starts_at].join('|')).trim();
+  }
+  function favoriteCompanyMatch(product) {
+    const company=normCompany(product.company||product.company_name||product.company_code||'');
+    if(!company)return false;
+    const codes=Array.isArray(favoriteCompanyState.codes)?favoriteCompanyState.codes:[];
+    const labels=Array.isArray(favoriteCompanyState.labels)?favoriteCompanyState.labels:[];
+    return codes.some(code=>company===normCompany(code)||company.includes(normCompany(code))) ||
+      labels.some(label=>{const name=normCompany(label);return name&&(company===name||company.includes(name)||name.includes(company));});
+  }
+  function updatePpvNavIndicator(markSeen=false) {
+    const ids=[...new Set(products.filter(p=>p&&p.event_id).map(eventKey).filter(Boolean))];
+    const favoriteIds=[...new Set(products.filter(p=>p&&p.event_id&&favoriteCompanyMatch(p)).map(eventKey).filter(Boolean))];
+    const memberId=String(favoriteCompanyState.memberId||'');
+    const key=memberId?'jojo_person_'+memberId+'_jojo_ppv_seen_v1':'';
+    let seen={};
+    if(key){
+      try{seen=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(_){seen={}}
+      if(!Object.keys(seen).length){ids.forEach(id=>seen[id]=true);try{localStorage.setItem(key,JSON.stringify(seen))}catch(_){}}
+      else if(markSeen){ids.forEach(id=>seen[id]=true);try{localStorage.setItem(key,JSON.stringify(seen))}catch(_){}}
+    }
+    const count=key?favoriteIds.filter(id=>!seen[id]).length:0;
+    const live=products.some(isLiveNow);
+    tab.classList.toggle('jojo-ppv-tab-live',live);
+    let badge=tab.querySelector('.jojo-ppv-nav-count');
+    if(count>0){
+      if(!badge){badge=document.createElement('span');badge.className='jojo-ppv-nav-count';tab.append(badge);}
+      badge.textContent=' ('+count+')';badge.hidden=false;
+      tab.setAttribute('aria-label','PPVs · '+count+' novo(s) evento(s) das suas companhias favoritas'+(live?' · há transmissão ao vivo':''));
+    }else{
+      if(badge)badge.remove();
+      tab.setAttribute('aria-label',live?'PPVs · há transmissão ao vivo':'PPVs');
+    }
+  }
+
   function localDateOnly(value) {
     const m = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
     if (!m) return null;
@@ -93,10 +134,11 @@
   }
   async function loadCatalog() {
     if (!memberToken()) {
+      updatePpvNavIndicator(false);
       content.innerHTML='<div class="jojo-ppv-empty">Entre na sua conta JOJO Library para consultar ofertas e acessos PPV.</div>';
       return;
     }
-    content.innerHTML='<p class="jojo-ppv-status">Carregando eventos e conferindo suas compras…</p>';
+    if(!panel.hidden)content.innerHTML='<p class="jojo-ppv-status">Carregando eventos e conferindo suas compras…</p>';
     try {
       const token=memberToken();
       const headers={Authorization:`Bearer ${token}`};
@@ -118,9 +160,10 @@
         });
       }
       page=1;
-      render();
+      updatePpvNavIndicator(!panel.hidden);
+      if(!panel.hidden)render();
       clearInterval(refreshTimer);
-      refreshTimer=setInterval(()=>{if(!panel.hidden && !document.hidden)loadCatalog();},30000);
+      refreshTimer=setInterval(()=>{if(!document.hidden)loadCatalog();},60000);
       if(requestedProductId){
         const selected=content.querySelector(`[data-product-id="${CSS.escape(requestedProductId)}"]`);
         selected?.scrollIntoView({behavior:'smooth',block:'center'});
@@ -190,6 +233,7 @@
     return card;
   }
   function updateCountdowns(){
+    updatePpvNavIndicator(false);
     const now=Date.now();
     let transition=false;
     content.querySelectorAll('[data-countdown],[data-access-countdown]').forEach(el=>{
@@ -222,6 +266,12 @@
       if(!data.url)throw new Error('Link de transmissão indisponível.');location.href=data.url;
     }catch(error){alert(error.message||'Não foi possível abrir o JOJO WATCH.');button.disabled=false;button.textContent=old;}
   }
+  window.addEventListener('jojo:favorite-companies',event=>{
+    favoriteCompanyState=event.detail||{memberId:'',codes:[],labels:[]};
+    updatePpvNavIndicator(false);
+    if(memberToken()&&!products.length)loadCatalog();
+  });
   try{view=localStorage.getItem('jojo_ppv_view')==='list'?'list':'cards'}catch(_){}
   if(requestedProductId)activate();
+  else if(memberToken())loadCatalog();
 })();
