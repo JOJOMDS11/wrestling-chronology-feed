@@ -42,7 +42,8 @@ test('recognizes the requested date formats', () => {
     'Show 2026-10-17',
     'Show 17 Oct 2026',
     'Show October 17, 2026',
-    'Show 17/10/26'
+    'Show 17/10/26',
+    'Show 10-17-2026'
   ]) assert.equal(parseEventDate1946(title), '2026-10-17', title);
 });
 
