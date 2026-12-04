@@ -263,11 +263,11 @@
   }
   async function openWatch(product,button){
     const token=memberToken();if(!token){alert('Entre novamente na JOJO Library.');return;}
-    button.disabled=true;const old=button.textContent;button.textContent='Validando acesso…';
+    const watchTab=window.open('about:blank','_blank');if(!watchTab){alert('Permita pop-ups para abrir o JOJO WATCH em outra aba.');return;}button.disabled=true;const old=button.textContent;button.textContent='Validando acesso…';
     try{
       const data=await request('/api/ppv/library/watch-ticket',{method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify({event_id:product.event_id})});
-      if(!data.url)throw new Error('Link de transmissão indisponível.');location.href=data.url;
-    }catch(error){alert(error.message||'Não foi possível abrir o JOJO WATCH.');button.disabled=false;button.textContent=old;}
+      if(!data.url)throw new Error('Link de transmissão indisponível.');watchTab.location=data.url;
+    }catch(error){try{watchTab.close()}catch(_){}alert(error.message||'Não foi possível abrir o JOJO WATCH.');button.disabled=false;button.textContent=old;}
   }
   window.addEventListener('jojo:favorite-companies',event=>{
     favoriteCompanyState=event.detail||{memberId:'',codes:[],labels:[],shows:[]};
