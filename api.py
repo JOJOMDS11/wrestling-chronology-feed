@@ -1238,7 +1238,11 @@ def create_review_event(now, body, ip):
             'platform': str(source_meta.get('platform') or '')[:30],
             'videoId': str(source_meta.get('videoId') or '')[:80],
             'url': str(source_meta.get('url') or '')[:650],
-            'title': str(source_meta.get('title') or '')[:220]
+            'title': str(source_meta.get('title') or '')[:220],
+            'profile': str(source_meta.get('profile') or '')[:180],
+            'publishedAt': str(source_meta.get('publishedAt') or '')[:80],
+            'duration': str(source_meta.get('duration') or '')[:40],
+            'description': str(source_meta.get('description') or '')[:1200]
         }
         canonical_title = re.sub(r'[^a-z0-9]+', '-', title.casefold()).strip('-')
         canonical = (company + '|' + date + '|' + canonical_title).encode('utf-8')
