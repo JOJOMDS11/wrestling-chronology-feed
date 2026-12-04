@@ -5,14 +5,14 @@ on:
     paths:
       - 'api.py'
       - 'assets/push2fast/admin-panels.js'
-      - 'assets/push2fast/video-review-matching1946.js'
+      - 'assets/push2fast/video-review-matching1946.mjs'
       - 'tests/test-1946-video-review.mjs'
       - '.github/workflows/video-review-tests.yml'
   pull_request:
     paths:
       - 'api.py'
       - 'assets/push2fast/admin-panels.js'
-      - 'assets/push2fast/video-review-matching1946.js'
+      - 'assets/push2fast/video-review-matching1946.mjs'
       - 'tests/test-1946-video-review.mjs'
 
 jobs:
@@ -28,7 +28,7 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --input-type=module --check < assets/push2fast/admin-panels.js
-          node --input-type=module --check < assets/push2fast/video-review-matching1946.js
+          node --input-type=module --check < assets/push2fast/video-review-matching1946.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
