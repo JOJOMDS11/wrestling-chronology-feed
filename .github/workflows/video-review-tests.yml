@@ -1,0 +1,36 @@
+name: JOJO video review checks
+
+on:
+  push:
+    paths:
+      - 'api.py'
+      - 'assets/push2fast/admin-panels.js'
+      - 'assets/push2fast/video-review-matching1946.js'
+      - 'tests/test-1946-video-review.mjs'
+      - '.github/workflows/video-review-tests.yml'
+  pull_request:
+    paths:
+      - 'api.py'
+      - 'assets/push2fast/admin-panels.js'
+      - 'assets/push2fast/video-review-matching1946.js'
+      - 'tests/test-1946-video-review.mjs'
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Test real-video metadata fixtures and date parsing
+        run: node --test tests/test-1946-video-review.mjs
+      - name: Check JavaScript syntax
+        run: |
+          node --input-type=module --check < assets/push2fast/admin-panels.js
+          node --input-type=module --check < assets/push2fast/video-review-matching1946.js
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check Oracle API Python syntax
+        run: python -m py_compile api.py
