@@ -127,7 +127,7 @@
     if (type === 'iframe') {
       const frame = $('jwFrame'); frame.hidden = false; frame.title = eventInfo?.title || 'JOJO WATCH player';
       frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation');
-      frame.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture'; frame.allowFullscreen = true;
+      frame.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
       frame.referrerPolicy = ['player.vimeo.com','geo.dailymotion.com','rumble.com','www.rumble.com'].includes(parsed.hostname) ? 'strict-origin-when-cross-origin' : 'no-referrer';
       frame.src = url;
       mountedPlayerKey = playerKey(player); $('jwStage').classList.add('jlPlaying');
