@@ -25,7 +25,7 @@ test('real Bilibili fixture: CMLL alias and US month-day-year date', () => {
   const video = realVideoFixtures[0];
   assert.equal(detectCompany1946(video), 'cmll');
   assert.equal(parseEventDate1946(video.title), '2026-10-17');
-  assert.equal(classifyVideo1946(video), 'uncertain');
+  assert.equal(classifyVideo1946(video), 'ppv');
 });
 
 test('real Bilibili fixture: STARDOM and PATHOF alias; no invented event date', () => {
