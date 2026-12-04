@@ -153,7 +153,19 @@ async function ppvSyncCatalogFromOfficial() {
         if (!old) byId.set(id, { ...ev });
         else byId.set(id, { ...old, ...ev, sources: [...(old.sources || []), ...(ev.sources || [])] });
     }
-    const feed = [...byId.values()];
+    let feed = [...byId.values()];
+    for (const master of curatedEvents.filter(ev => Array.isArray(ev.merge_event_ids) && ev.merge_event_ids.length)) {
+        const ids = new Set([String(master.id), ...master.merge_event_ids.map(String)]);
+        const members = feed.filter(ev => ids.has(String(ev.id)));
+        if (!members.length) continue;
+        const sources = [], seenSources = new Set();
+        for (const member of members) for (const source of (member.sources || [])) {
+            const key = String(source.type || '') + '|' + String(source.videoId || source.url || '');
+            if (!seenSources.has(key)) { seenSources.add(key); sources.push(source); }
+        }
+        feed = feed.filter(ev => !ids.has(String(ev.id)));
+        feed.push({ ...members.find(ev => String(ev.id) === String(master.id)), ...master, sources });
+    }
     let imported = 0;
     for (const ev of feed) {
         const eventId = ppvSafeText(ev.id, 220), title = ppvSafeText(ev.title || ev.show, 255);
