@@ -8,6 +8,7 @@ import {chooseEvent,namedMatch,stage,eventName,numericDates,displayEventTitle,no
 import {openPartialEditor} from './partial-matches.js?v=2026120242';
 import {mountDmMonitor,isDmUrl} from './dm-monitor.js?v=2026120242';
 import {mountAdminTools} from './admin-tools.js?v=20116';
+import {detectCompany1946,parseEventDate1946,normalizeVideoTitle1946,classifyVideo1946} from './video-review-matching1946.js?v=20261204match1';
 // JOJO PUSH 2 FAST — admin-panels
 // Shared state is passed explicitly through the runtime; no globals or eval.
 export function create_admin_panels(__jojoRuntime){
@@ -262,19 +263,8 @@ function am191Organize(panel){
 }
 
 
- function reviewClassify1946(c){
-  const t=normalized([c?.title,c?.description].filter(Boolean).join(' '));
-  if(/\b(full match|vs|versus|single match|match)\b/.test(t))return 'match';
-  if(/\b(interview|press conference)\b/.test(t))return 'interview';
-  if(/\b(highlights?|best moments|recap)\b/.test(t))return 'highlights';
-  if(/\b(compilation|collection of matches|match collection)\b/.test(t))return 'match_compilation';
-  if(/\btournament|cup|league\b/.test(t))return 'tournament';
-  if(/\bppv|pay per view\b/.test(t))return 'ppv';
-  if(/\bspecial|supershow\b/.test(t))return 'special';
-  if(/\b(full show|complete show|entire show)\b/.test(t))return 'full_show';
-  return 'uncertain';
- }
- function installReviewCreate1946(){
+ function reviewClassify1946(c){return classifyVideo1946(c)}
+ function installReviewCreate1946 function installReviewCreate1946(){
   const R=__jojoRuntime,help=R.$('reviewEventHelp');if(!help||R.$('reviewCreateEvent'))return;
   const button=document.createElement('button');button.id='reviewCreateEvent';button.type='button';button.className='act secondary';button.textContent='+ Criar evento na cronologia usando estes dados';button.hidden=true;help.after(button);
   const dlg=document.createElement('dialog');dlg.id='reviewCreateEventDialog';dlg.className='reviewDialog';
@@ -704,54 +694,10 @@ function initReviewPanel(){
  }
  function openTrash(on){trashMode=!!on;render();var top=panel.querySelector('.reviewHead');if(top&&top.scrollIntoView)top.scrollIntoView({block:'start'})}
  var selectedCandidate=null,reviewEvents=[],allReviewCandidates=[],reviewRequest=0,reviewLoading=false;
- function detectedCompany(c){
-  var name=(0,__jojoRuntime.clean)([c.title,c.description,c.profileName,c.author,c.origin,c.platform].filter(Boolean).join(' ')).replace(/[._-]+/g,' ');
-  if(/\bcmll\b|consejo mundial de lucha libre/.test(name))return 'cmll';
-  if(/world wonder ring stardom|\bstardom\b|スターダム/.test(name))return 'stardom';
-  if(/all elite wrestling|\baew\b/.test(name))return 'aew';
-  if(/ring of honor|\broh\b|honorclub/.test(name))return 'roh';
-  if(/new japan pro.?wrestling|\bnjpw\b/.test(name))return 'njpw';
-  if(/\bwcw\b|world championship wrestling/.test(name))return 'wcw';
-  if(/\becw\b|extreme championship wrestling/.test(name))return 'ecw';
-  if(/lucha underground/.test(name))return 'lucha';
-  if(/\btna\b|impact wrestling/.test(name))return 'tna';
-  if(/\bnxt\b/.test(name))return 'nxt';
-  if(/\bwwe\b|\bwwf\b|world wrestling entertainment|smackdown|smack down|\braw\b|wrestlemania|crown jewel/.test(name))return 'wwe';
-  if(/\bnoah\b|pro wrestling noah/.test(name))return 'noah';
-  if(/\bajpw\b|all japan pro wrestling/.test(name))return 'ajpw';
-  if(/\bddt\b|dramatic dream team/.test(name))return 'ddt';
-  if(/dragon gate/.test(name))return 'dragongate';
-  if(/\btjpw\b|tokyo joshi/.test(name))return 'tjpw';
-  if(/sendai girls/.test(name))return 'sendaigirls';
-  if(/seadlinnng/.test(name))return 'seadlinnng';
-  if(/\bbjw\b|big japan/.test(name))return 'bjw';
-  if(/\bgleat\b/.test(name))return 'gleat';
-  if(/marvelous/.test(name))return 'marvelous';
-  if(/\bbasara\b/.test(name))return 'basara';
-  if(/ganbare/.test(name))return 'ganbare';
-  if(/marigold/.test(name))return 'marigold';
-  return '';
-}
- // V7: // V7: título e DATA DO EPISÓDIO são a referência do vínculo; data da gravação ou upload pode diferir.
- function reviewDateFromTitle(title){
-  var t=String(title||'').replace(/_/g,' ');
-  function valid(y,m,d){y=Number(y);m=Number(m);d=Number(d);if(y<1970||y>2100||m<1||m>12||d<1||d>31)return '';var z=new Date(Date.UTC(y,m-1,d));return z.getUTCFullYear()===y&&z.getUTCMonth()===m-1&&z.getUTCDate()===d?String(y)+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0'):''}
-  var m=t.match(/\b(20\d{2}|19\d{2})[.\/-](0?[1-9]|1[0-2])[.\/-](0?[1-9]|[12]\d|3[01])\b/);
-  if(m)return valid(m[1],m[2],m[3]);
-  m=t.match(/\b(0?[1-9]|[12]\d|3[01])[.\/-](0?[1-9]|1[0-2])[.\/-](20\d{2}|19\d{2})\b/);
-  if(m)return valid(m[3],m[2],m[1]);
-  m=t.match(/\b(0?[1-9]|1[0-2])[-.\/](0?[1-9]|[12]\d|3[01])[-.\/](\d{2})\b/);
-  if(m){var a=Number(m[1]),b=Number(m[2]),y=Number(m[3]);if(a<=12&&b>12)return valid(y>=70?1900+y:2000+y,a,b);if(a>12&&b<=12)return valid(y>=70?1900+y:2000+y,b,a);return '';}
-  m=t.match(/\b(0?[1-9]|[12]\d|3[01])[-.\/](0?[1-9]|1[0-2])[-.\/](\d{2})\b/);
-  if(m){var d=Number(m[1]),mo=Number(m[2]),yy=Number(m[3]);if(d>12)return valid(yy>=70?1900+yy:2000+yy,mo,d);return '';}
-  var months={january:1,february:2,march:3,april:4,may:5,june:6,july:7,august:8,september:9,october:10,november:11,december:12};
-  m=t.match(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})(?:st|nd|rd|th)?[,]?\s+(19\d{2}|20\d{2})\b/i);
-  if(m)return valid(m[3],months[m[1].toLowerCase()],m[2]);
-  m=t.match(/\b(\d{1,2})\s+(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+(19\d{2}|20\d{2})\b/i);
-  if(m){var map={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};return valid(m[3],map[m[2].toLowerCase().slice(0,3)],m[1]);}
-  return '';
-}
- function reviewSuggestedProgramme function reviewSuggestedProgramme(c,company){
+ function detectedCompany(c){return detectCompany1946(c)}
+ // V7: // V7: // V7: título e DATA DO EPISÓDIO são a referência do vínculo; data da gravação ou upload pode diferir.
+ function reviewDateFromTitle(title){return parseEventDate1946(title)}
+ function reviewSuggestedProgramme function reviewSuggestedProgramme function reviewSuggestedProgramme(c,company){
   var t=(0,__jojoRuntime.clean)(c.title||'').replace(/[._-]+/g,' ');
   if(/\bxplosion\b/.test(t)&&company==='tna')return 'Xplosion';
   if(/\brampage\b/.test(t)&&company==='aew')return 'Rampage';
@@ -801,7 +747,7 @@ function initReviewPanel(){
   return Array.from(unique.values()).filter(function(e){return includeFull||detectPart(selectedCandidate?.title)||(e.sources||[]).length<3}).sort(function(a,b){return String(b.date).localeCompare(String(a.date))});
  }
  // Matching is only a suggestion. Never infer an event from upload date or auto-publish.
- function reviewTitle1945(title){return String(title||'').replace(/['’]([0-9]{2})(?![0-9])/g,(_,n)=>' '+(Number(n)>=70?'19':'20')+n).replace(/[_]+/g,' ').replace(/\bpathof\b/ig,'path of')}
+ function reviewTitle1945(title){return normalizeVideoTitle1946(title)}
  function reviewFind1945(c,rows,company){
   if(!c)return null;
   const title=reviewTitle1945(c.title),t=normalized(title),date=reviewDateFromTitle(c.title),year=t.match(/\b((?:19|20)\d{2})\b/)?.[1]||'',programme=reviewSuggestedProgramme(c,company);
