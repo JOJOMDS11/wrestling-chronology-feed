@@ -285,7 +285,7 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     const select=$('jojoPpvEditEvent');
     const entries=[...futureEvents()];const linked=state.events.find(e=>e.event_id===p.event_id);
     if(linked&&!entries.some(e=>e.event_id===linked.event_id))entries.unshift(linked);
-    prepareEventSearch('jojoPpvEditEvent','jojoPpvEditEventSearch',()=>{const list=[...futureEvents()];const current=state.events.find(e=>e.event_id===p.event_id);if(current&&!list.some(x=>x.event_id===current.event_id))list.unshift(current);return list;},()=>{const chosen=state.events.find(e=>e.event_id===select.value);$('jojoPpvEditEventDate').value=chosen?dateTime(chosen.event_starts_at||chosen.event_date):'';});
+    prepareEventSearch('jojoPpvEditEvent','jojoPpvEditEventSearch',()=>{const list=[...futureEvents()];const current=state.events.find(e=>e.event_id===select.value);if(current&&!list.some(x=>x.event_id===current.event_id))list.unshift(current);return list;},()=>{const chosen=state.events.find(e=>e.event_id===select.value);$('jojoPpvEditEventDate').value=chosen?dateTime(chosen.event_starts_at||chosen.event_date):'';});
     fillEventSelect(select,'jojoPpvEditEventSearch',entries,p.event_id||'');
     fillGroupSelect($('jojoPpvEditScopeKey'),p.scope_key||'');
     $('jojoPpvEditPrice').value=(Number(p.price_cents||0)/100).toFixed(2);
@@ -358,7 +358,7 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     editEventId=item?.event_id||'';$('jojoPpvEventDialogTitle').textContent=item?'Editar evento':'Cadastrar evento';
     $('jojoPpvCompany').value=item?.company||'aew';$('jojoPpvShow').value=item?.show_name||'';$('jojoPpvTitle').value=item?.title||'';
     $('jojoPpvDate').value=item?.event_date?String(item.event_date).slice(0,10):'';$('jojoPpvStarts').value=toInput(item?.event_starts_at);
-    $('jojoPpvPoster').value=item?.poster_url||'';$('jojoPpvWikipedia').value=item?.wikipedia_url||'';$('jojoPpvOfficial').value=item?.official_url||'';updateEventCoverPreview();$('jojoPpvCoverResults')?.replaceChildren();
+    $('jojoPpvPoster').value=item?.poster_url||'';$('jojoPpvWikipedia').value=item?.wikipedia_url||'';$('jojoPpvOfficial').value=item?.official_url||'';$('jojoPpvCoverResults')?.replaceChildren();updateEventCoverPreview();
     $('jojoPpvPublish').value=toInput(item?.publish_at);$('jojoPpvOpen').value=toInput(item?.access_open_at);
     $('jojoPpvClose').value=toInput(item?.access_close_at);$('jojoPpvFeatured').checked=item?.featured===true;
     $('jojoPpvOrder').value=item?.display_order??0;$('jojoPpvEventFeedback').textContent='';$('jojoPpvEventDialog').showModal();
@@ -381,7 +381,7 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     ));
     const grant=$('jojoPpvGrantEvent');
     if(grant){
-      prepareEventSearch('jojoPpvGrantEvent','jojoPpvGrantEventSearch',()=>grantEntries,()=>{});
+      prepareEventSearch('jojoPpvGrantEvent','jojoPpvGrantEventSearch',()=>{const now=Date.now(),active=state.products.filter(p=>p.active===true&&!p.deleted_at);return state.events.filter(e=>(!e.access_close_at||new Date(e.access_close_at).getTime()>now)&&active.some(p=>String(p.event_id||'')===String(e.event_id)||( ['show','team'].includes(p.scope_type)&&String(p.scope_key||'').trim().toLowerCase()===groupKey(e))));},()=>{});
       const oldGrant=grant.value;
       fillEventSelect(grant,'jojoPpvGrantEventSearch',grantEntries,oldGrant);
     }
