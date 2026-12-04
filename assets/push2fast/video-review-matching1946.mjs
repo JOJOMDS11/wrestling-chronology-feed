@@ -103,6 +103,7 @@ export function classifyVideo1946(candidate = {}) {
   if (/\b(highlights?|best moments|recap)\b/.test(text)) return 'highlights';
   if (/\b(compilation|collection of matches|match collection)\b/.test(text)) return 'match_compilation';
   if (/\btournament|cup|league\b/.test(text)) return 'tournament';
+  if (/\bpathbof\s+thunder\b|\bpathof\s+thunder\b|\bpath of thunder\b/.test(text) && /\bstardom\b/.test(text)) return 'ppv';
   if (/\bppv|pay per view\b/.test(text)) return 'ppv';
   if (/\bspecial|supershow\b/.test(text)) return 'special';
   if (/\b(full show|complete show|entire show)\b/.test(text)) return 'full_show';
