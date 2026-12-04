@@ -5,8 +5,10 @@
   const API = 'https://jojovendas.vercel.app';
   const LIBRARY = 'https://jojomds11.github.io/wrestling-chronology-feed';
   const $ = id => document.getElementById(id);
-  const hostToken = String(location.hostname.split('.')[0] || '').toLowerCase();
-  const pathToken = String(location.pathname.replace(/^\/+/, '').split('/')[0] || '');
+  const routeParts = location.pathname.split('/').filter(Boolean);
+  const freeWorkersRoute = routeParts.length === 3 && routeParts[0] === 'e';
+  const hostToken = String(freeWorkersRoute ? routeParts[1] : (location.hostname.split('.')[0] || '')).toLowerCase();
+  const pathToken = String(freeWorkersRoute ? routeParts[2] : (routeParts[0] || ''));
   const sessionKey = `jojo_watch_session:${hostToken}:${pathToken}`;
   let sessionToken = '', eventInfo = null, activeHls = null, activeDash = null, pollTimer = null, countdownTimer = null;
   try { sessionToken = sessionStorage.getItem(sessionKey) || ''; } catch (_) {}
