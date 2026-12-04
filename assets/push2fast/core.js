@@ -10,7 +10,7 @@ import {create_home} from './home.js?v=2026120122';
 import {create_player} from './player.js?v=2026120401';
 import {create_catalogue} from './catalogue.js?v=2026120401';
 import {create_editor_audit} from './editor-audit.js?v=2026120401';
-import {create_live} from './live.js?v=20261204watchsync1';
+import {create_live} from './live.js?v=20261204testfix2';
 import {create_account} from './account.js?v=20261204ppvnav1';
 import {create_community} from './community.js?v=2026120242';
 
