@@ -860,9 +860,10 @@ async function ppvWatchContext(req, res, hostToken, pathToken) {
         return null;
     }
     const isAdmin = ['owner', 'admin'].includes(String(session.member_role || '').trim().toLowerCase()) || session.is_admin === true;
-    // Todo espectador, inclusive owner/admin, precisa de entitlement ativo (compra ou liberação manual).
-    const grant = await ppvMemberHasEventAccess(session.member_id, event);
-    if (!grant) {
+    // Owner/admin pode configurar e testar o evento sem comprar acesso.
+    // Espectadores comuns continuam obrigados a possuir compra ou cortesia ativa.
+    const grant = isAdmin ? null : await ppvMemberHasEventAccess(session.member_id, event);
+    if (!isAdmin && !grant) {
         res.status(403).json({ success: false, message: 'Sua conta não possui compra ou liberação ativa para este evento.' });
         return null;
     }
@@ -1859,8 +1860,10 @@ app.post('/api/library/ppv-admin/watch-ticket', ppvLibraryAuth(true), async (req
         if (!event || !event.watch_host_token || !event.watch_path_token) {
             return res.status(404).json({ success: false, message: 'Gere o link privado deste evento primeiro.' });
         }
-        const grant = await ppvMemberHasEventAccess(req.ppvLibraryMember.id, event);
-        if (!grant) return res.status(403).json({ success: false, message: 'Conceda uma compra ou liberação ativa para sua conta antes de abrir o Watch.' });
+        const adminRole = String(req.ppvLibraryMember.role || '').trim().toLowerCase();
+        const isAdmin = ['owner', 'admin'].includes(adminRole) || req.ppvLibraryMember.is_admin === true;
+        const grant = isAdmin ? null : await ppvMemberHasEventAccess(req.ppvLibraryMember.id, event);
+        if (!isAdmin && !grant) return res.status(403).json({ success: false, message: 'Conceda uma compra ou liberação ativa para sua conta antes de abrir o Watch.' });
         const ticket = ppvRandomToken();
         await db.rows(`INSERT INTO public.ppv_watch_tickets
             (ticket_hash, member_id, member_name, event_id, oracle_token_ciphertext, expires_at)
@@ -1927,9 +1930,9 @@ app.post('/api/ppv/watch/login', async (req, res) => {
             return res.status(404).json({ success: false, message: 'Esta transmissão ainda não está disponível.' });
         }
 
-        // Purchases and manual grants are mandatory for every member, including admins.
-        const grant = await ppvMemberHasEventAccess(member.id, event);
-        if (!grant) {
+        // Owner/admin can configure and test without entitlement; regular viewers cannot.
+        const grant = isAdmin ? null : await ppvMemberHasEventAccess(member.id, event);
+        if (!isAdmin && !grant) {
             return res.status(403).json({ success: false, message: 'Sua conta não possui compra ou cortesia ativa para este evento.' });
         }
         const openAt = event.access_open_at || event.event_starts_at;
@@ -1979,8 +1982,8 @@ app.post('/api/ppv/watch/redeem', async (req, res) => {
         }
         const isAdmin = ['owner', 'admin'].includes(String(member.role || '').trim().toLowerCase()) || member.is_admin === true;
         if (!event.watch_enabled && !isAdmin) return res.status(404).json({ success: false, message: 'Transmissão não encontrada.' });
-        const grant = await ppvMemberHasEventAccess(found.member_id, event);
-        if (!grant) return res.status(403).json({ success: false, message: 'A compra ou liberação não está mais autorizada.' });
+        const grant = isAdmin ? null : await ppvMemberHasEventAccess(found.member_id, event);
+        if (!isAdmin && !grant) return res.status(403).json({ success: false, message: 'A compra ou liberação não está mais autorizada.' });
         const openAt = event.access_open_at || event.event_starts_at;
         if (!isAdmin && openAt && Date.now() < new Date(openAt).getTime()) {
             return res.status(409).json({ success: false, opens_at: openAt, message: 'A transmissão ainda não foi liberada.' });
@@ -2361,42 +2364,6 @@ app.post('/api/ppv/watch/:hostToken/:pathToken/chat', async (req, res) => {
     } catch (err) {
         console.error('[PPV WATCH] shared chat send:', err.response?.status || err.message);
         return res.status(err.response?.status === 403 ? 403 : 503).json({ success:false, message:err.response?.data?.message || 'Não foi possível enviar ao chat compartilhado.' });
-    }
-});
-
-// JOJO WATCH SSO SHARED CHAT + ADMIN SESSION FIX 2026-12-04 INSTALLED
-app.get('/api/ppv/watch/:hostToken/:pathToken/chat', async (req, res) => {
-    try {
-        const context = await ppvWatchContext(req, res, req.params.hostToken, req.params.pathToken);
-        if (!context) return;
-        if (!context.event.watch_chat_enabled) return res.json({ success: true, messages: [] });
-        const rows = await db.rows(`SELECT id,member_id,member_name,message,created_at
-            FROM public.ppv_watch_messages WHERE event_id=$1 ORDER BY created_at DESC LIMIT 50`, [context.event.event_id]);
-        res.set('Cache-Control', 'no-store');
-        res.json({ success: true, messages: rows.reverse() });
-    } catch (err) {
-        console.error('[PPV WATCH] chat read:', err.message);
-        res.status(503).json({ success: false, message: 'Chat temporariamente indisponível.' });
-    }
-});
-app.post('/api/ppv/watch/:hostToken/:pathToken/chat', async (req, res) => {
-    try {
-        const context = await ppvWatchContext(req, res, req.params.hostToken, req.params.pathToken);
-        if (!context) return;
-        if (!context.event.watch_chat_enabled) return res.status(403).json({ success: false, message: 'Chat desativado pelo administrador.' });
-        const message = ppvSafeText(req.body?.message, 500);
-        if (!message) return res.status(400).json({ success: false, message: 'Escreva uma mensagem.' });
-        const recent = await db.one(`SELECT COUNT(*)::int AS total FROM public.ppv_watch_messages
-            WHERE member_id=$1 AND event_id=$2 AND created_at>NOW()-INTERVAL '60 seconds'`,
-            [context.session.member_id, context.event.event_id]);
-        if (Number(recent?.total || 0) >= 12) return res.status(429).json({ success: false, message: 'Você está enviando mensagens muito rápido.' });
-        const row = await db.one(`INSERT INTO public.ppv_watch_messages(event_id,member_id,member_name,message)
-            VALUES($1,$2,$3,$4) RETURNING id,member_id,member_name,message,created_at`,
-            [context.event.event_id, context.session.member_id, context.session.member_name, message]);
-        res.json({ success: true, message: row });
-    } catch (err) {
-        console.error('[PPV WATCH] chat send:', err.message);
-        res.status(503).json({ success: false, message: 'Não foi possível enviar a mensagem.' });
     }
 });
 
