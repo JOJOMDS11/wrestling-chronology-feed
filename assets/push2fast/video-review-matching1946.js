@@ -56,8 +56,18 @@ export function parseEventDate1946(title = '') {
   }
   let m = text.match(/\b(20\d{2}|19\d{2})[.\/-](0?[1-9]|1[0-2])[.\/-](0?[1-9]|[12]\d|3[01])\b/);
   if (m) return valid(m[1], m[2], m[3]);
+  m = text.match(/\b(0?[1-9]|1[0-2])[.\/-](0?[1-9]|[12]\d|3[01])[.\/-](20\d{2}|19\d{2})\b/);
+  if (m) {
+    const month = Number(m[1]), day = Number(m[2]);
+    if (day > 12) return valid(m[3], month, day);
+    if (month > 12) return valid(m[3], day, month);
+    return '';
+  }
   m = text.match(/\b(0?[1-9]|[12]\d|3[01])[.\/-](0?[1-9]|1[0-2])[.\/-](20\d{2}|19\d{2})\b/);
-  if (m) return valid(m[3], m[2], m[1]);
+  if (m) {
+    const day = Number(m[1]), month = Number(m[2]);
+    return day > 12 ? valid(m[3], month, day) : '';
+  }
   // Two-digit US month-day-year is accepted only when day > 12; the
   // reverse day-month-year is accepted only when day > 12. Otherwise ambiguous.
   m = text.match(/\b(0?[1-9]|1[0-2])[-.\/](0?[1-9]|[12]\d|3[01])[-.\/](\d{2})\b/);
