@@ -31,6 +31,24 @@
     return data;
   }
   function dateTime(v) { if(!v)return '—';const m=String(v).match(/^(\d{4})-(\d{2})-(\d{2})$/);const d=m?new Date(Number(m[1]),Number(m[2])-1,Number(m[3]),12):new Date(v);return Number.isNaN(d.getTime())?'—':(m?d.toLocaleDateString('pt-BR'):d.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'})); }
+  function eventSearchText(e){return [e.title,e.company,e.show_name,e.event_date,e.event_type,e.official_url].join(' ').toLocaleLowerCase('pt-BR');}
+  function fillEventSelect(select,searchId,entries,selected=''){
+    if(!select)return;const q=($(searchId)?.value||'').trim().toLocaleLowerCase('pt-BR');
+    let rows=entries.filter(e=>!q||eventSearchText(e).includes(q));
+    const current=entries.find(e=>String(e.event_id)===String(selected));
+    if(current&&!rows.some(e=>e.event_id===current.event_id))rows=[current,...rows];
+    select.replaceChildren(new Option(rows.length?'Selecione o evento':'Nenhum evento corresponde à pesquisa',''));
+    rows.forEach(e=>select.add(new Option(eventScheduleText(e),e.event_id)));
+    if(rows.some(e=>String(e.event_id)===String(selected)))select.value=selected;
+  }
+  function prepareEventSearch(selectId,searchId,entriesFn,after){
+    const select=$(selectId);if(!select)return null;let input=$(searchId);
+    if(!input){input=document.createElement('input');input.id=searchId;input.type='search';input.className='jojo-ppv-event-search';input.placeholder='Pesquisar por nome, companhia, marca ou data…';input.setAttribute('aria-label',input.placeholder);input.autocomplete='off';input.style.cssText='width:100%;margin:0 0 7px;padding:9px;border:1px solid #665477;border-radius:7px;background:#211b2b;color:#fff';select.parentElement.insertBefore(input,select);}
+    if(input.dataset.bound!=='1'){input.dataset.bound='1';input.addEventListener('input',()=>{const keep=select.value;fillEventSelect(select,searchId,entriesFn(),keep);after?.();});}
+    return input;
+  }
+  function httpsUrl(value){try{const u=new URL(String(value||''));return u.protocol==='https:'?u.href:''}catch(_){return ''}}
+
   function toInput(v) { if(!v)return '';const d=new Date(v);if(Number.isNaN(d.getTime()))return '';const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d);const x=Object.fromEntries(parts.map(p=>[p.type,p.value]));return `${x.year}-${x.month}-${x.day}T${x.hour}:${x.minute}`; }
   function fromInput(v) { if(!v)return null;const m=String(v).match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/);if(!m)throw Error('Data/hora inválida.');return new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:00-03:00`).toISOString(); }
   function status(message, bad=false) { const el=$('jojoPpvAdminStatus'); if(el){el.textContent=message;el.dataset.error=bad?'true':'false';} }
@@ -48,6 +66,10 @@
     catch(e){status(e.message,true)}finally{b.disabled=false}
   });
   $('jojoPpvNewEvent')?.addEventListener('click',()=>openEventDialog(null));
+  $('jojoPpvCoverSearch')?.addEventListener('click',searchEventCovers);
+  $('jojoPpvPoster')?.addEventListener('input',updateEventCoverPreview);
+  $('jojoPpvWikipedia')?.addEventListener('change',()=>{const url=httpsUrl($('jojoPpvWikipedia').value);if(url)$('jojoPpvWikipedia').value=url;});
+
   $('jojoPpvEventCancel')?.addEventListener('click',()=> $('jojoPpvEventDialog').close());
   $('jojoPpvEventDialog')?.addEventListener('close',()=>{editEventId='';$('jojoPpvEventForm').reset()});
   $('jojoPpvEventForm')?.addEventListener('submit',async event=>{
@@ -56,7 +78,7 @@
       if(!$('jojoPpvDate').value||!$('jojoPpvStarts').value)throw Error('Informe a data e o horário do evento.');
       const payload={event_id:editEventId||null,company:$('jojoPpvCompany').value,show_name:$('jojoPpvShow').value,
         title:$('jojoPpvTitle').value,event_date:$('jojoPpvDate').value,event_starts_at:fromInput($('jojoPpvStarts').value),
-        poster_url:$('jojoPpvPoster').value,official_url:$('jojoPpvOfficial').value,publish_at:fromInput($('jojoPpvPublish').value),
+        poster_url:$('jojoPpvPoster').value,official_url:$('jojoPpvOfficial').value,wikipedia_url:$('jojoPpvWikipedia')?.value||'',publish_at:fromInput($('jojoPpvPublish').value),
         access_open_at:fromInput($('jojoPpvOpen').value),access_close_at:fromInput($('jojoPpvClose').value),
         featured:$('jojoPpvFeatured').checked,display_order:Number($('jojoPpvOrder').value||0)};
       const d=await request('/api/library/ppv-admin/events/save',{method:'POST',body:JSON.stringify(payload)});
@@ -218,6 +240,7 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     $('jojoPpvPreviewTarget').textContent=target;
     $('jojoPpvPreviewPrice').textContent=Number.isFinite(price)?price.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'R$ 0,00';
     $('jojoPpvPreviewValidity').textContent=billing==='subscription'?`Duração: ${months} mês(es) · ${Number(months)*30} dias`:(days?`Validade: ${days} dia(s)`:'Sem expiração');
+    const poster=$('jojoPpvPreviewPoster');if(poster){const url=httpsUrl(event?.poster_url||event?.event_poster_url||'');poster.hidden=!url;poster.style.display=url?'block':'none';if(url){poster.src=url;poster.onerror=()=>{poster.hidden=true;poster.style.display='none';};}else poster.removeAttribute('src');}
     const schedule=$('jojoPpvPreviewSchedule');
     if(schedule){
       if(!groupEvents.length)schedule.textContent='Nenhum evento futuro encontrado para este grupo.';
@@ -259,11 +282,11 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     $('jojoPpvEditBilling').value=p.billing_type||'single';
     $('jojoPpvEditScope').value=p.scope_type||'event';
     if(p.billing_type==='subscription'&&$('jojoPpvEditScope').value==='event')$('jojoPpvEditScope').value='show';
-    const select=$('jojoPpvEditEvent');select.replaceChildren(new Option('Selecione o evento',''));
+    const select=$('jojoPpvEditEvent');
     const entries=[...futureEvents()];const linked=state.events.find(e=>e.event_id===p.event_id);
     if(linked&&!entries.some(e=>e.event_id===linked.event_id))entries.unshift(linked);
-    entries.forEach(e=>select.add(new Option(`${eventScheduleText(e)}${futureEvents().some(x=>x.event_id===e.event_id)?'':' · passado (vínculo atual)'}`,e.event_id)));
-    select.value=p.event_id||'';
+    prepareEventSearch('jojoPpvEditEvent','jojoPpvEditEventSearch',()=>{const list=[...futureEvents()];const current=state.events.find(e=>e.event_id===p.event_id);if(current&&!list.some(x=>x.event_id===current.event_id))list.unshift(current);return list;},()=>{const chosen=state.events.find(e=>e.event_id===select.value);$('jojoPpvEditEventDate').value=chosen?dateTime(chosen.event_starts_at||chosen.event_date):'';});
+    fillEventSelect(select,'jojoPpvEditEventSearch',entries,p.event_id||'');
     fillGroupSelect($('jojoPpvEditScopeKey'),p.scope_key||'');
     $('jojoPpvEditPrice').value=(Number(p.price_cents||0)/100).toFixed(2);
     $('jojoPpvEditDays').value=p.billing_type==='subscription'?'':(p.access_days||'');
@@ -282,11 +305,60 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
   }
   async function loadMembers(){const label=$('jojoPpvMembersStatus');if(label)label.textContent='Carregando membros JOJO Library…';const button=$('jojoPpvMembersRefresh');if(button)button.disabled=true;try{const d=await request('/api/library/ppv-admin/members');members=Array.isArray(d.members)?d.members:[];memberPage=1;renderMembers();if(label)label.textContent=`${members.length} membro(s) disponível(is) para concessão de acesso.`;}catch(e){if(label)label.textContent=e.message;}finally{if(button)button.disabled=false}}
 
+  function updateEventCoverPreview(){
+    const input=$('jojoPpvPoster'),results=$('jojoPpvCoverResults');if(!input||!results)return;
+    const url=httpsUrl(input.value);let preview=results.querySelector('[data-cover-preview]');
+    if(!url){preview?.remove();return;}
+    if(!preview){preview=document.createElement('img');preview.dataset.coverPreview='1';preview.alt='Prévia da capa selecionada';preview.style.cssText='display:block;max-width:240px;max-height:150px;object-fit:contain;margin:8px 0;border-radius:8px';results.prepend(preview);}
+    preview.src=url;preview.onerror=()=>{preview.remove();};
+  }
+  function renderCoverResults(items,message){
+    const root=$('jojoPpvCoverResults');if(!root)return;root.replaceChildren();
+    if(message){const p=document.createElement('p');p.textContent=message;root.append(p);}
+    for(const item of items){
+      const card=document.createElement('article');card.style.cssText='display:grid;grid-template-columns:100px minmax(0,1fr);gap:10px;align-items:center;padding:9px;margin:8px 0;border:1px solid #59476d;border-radius:8px;background:#211b2b';
+      const img=document.createElement('img');img.src=item.preview||item.url;img.alt='';img.loading='lazy';img.style.cssText='width:100px;height:76px;object-fit:contain;background:#100d18;border-radius:5px';
+      const info=document.createElement('div'),title=document.createElement('strong'),meta=document.createElement('small'),source=document.createElement('a'),choose=document.createElement('button');
+      title.textContent=item.title||'Imagem';meta.textContent=[item.author,item.license].filter(Boolean).join(' · ')||'Licença/autoria não identificada; confira a página de origem.';
+      source.textContent='Origem da imagem ↗';source.href=item.source||item.url;source.target='_blank';source.rel='noopener noreferrer';source.style.display='block';
+      choose.type='button';choose.textContent='Usar esta capa';choose.addEventListener('click',()=>{$('jojoPpvPoster').value=item.url;updateEventCoverPreview();});
+      info.append(title,meta,source,choose);card.append(img,info);root.append(card);
+    }
+  }
+  async function searchEventCovers(){
+    const button=$('jojoPpvCoverSearch'),title=$('jojoPpvTitle')?.value.trim(),wiki=httpsUrl($('jojoPpvWikipedia')?.value);
+    if(!title&&!wiki)return renderCoverResults([],'Informe o nome do evento ou uma página da Wikipedia.');
+    if(button)button.disabled=true;renderCoverResults([],'Buscando imagens na Wikimedia Commons…');
+    const items=[];
+    try{
+      if(wiki){
+        try{
+          const u=new URL(wiki);if(!/^[a-z]{2,3}\.wikipedia\.org$/i.test(u.hostname)||!u.pathname.startsWith('/wiki/'))throw Error('URL Wikipedia inválida.');
+          const page=decodeURIComponent(u.pathname.slice(6).replace(/_/g,' '));
+          const api='https://'+u.hostname+'/w/api.php?action=query&titles='+encodeURIComponent(page)+'&prop=pageimages&format=json&pithumbsize=900&origin=*';
+          const response=await fetch(api,{cache:'no-store'}),data=await response.json(),pages=Object.values(data.query?.pages||{});
+          const image=pages.find(x=>x.thumbnail?.source)?.thumbnail?.source;
+          if(image)items.push({url:image,preview:image,title:'Imagem principal da Wikipedia',source:wiki,author:'Wikipedia',license:'Verifique a licença na página de origem.'});
+        }catch(e){console.warn('[PPV cover] Wikipedia:',e.message);}
+      }
+      const query=title||decodeURIComponent(new URL(wiki).pathname.slice(6).replace(/_/g,' '));
+      const api='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(query+' filetype:bitmap')+'&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=640&format=json&origin=*';
+      const response=await fetch(api,{cache:'no-store'});if(!response.ok)throw Error('Wikimedia Commons indisponível.');const data=await response.json();
+      for(const page of Object.values(data.query?.pages||{})){
+        const info=page.imageinfo?.[0];if(!info?.url)continue;
+        const meta=info.extmetadata||{},artist=String(meta.Artist?.value||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+        const license=String(meta.LicenseShortName?.value||meta.UsageTerms?.value||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+        items.push({url:info.url,preview:info.thumburl||info.url,title:page.title.replace(/^File:/,''),source:'https://commons.wikimedia.org/wiki/'+encodeURIComponent(page.title.replace(/ /g,'_')),author:artist,license});
+      }
+      renderCoverResults(items,items.length?'Selecione uma imagem. Confira autoria e licença antes de salvar.':'Nenhuma imagem encontrada. Tente outro nome ou informe uma URL HTTPS.');
+    }catch(e){renderCoverResults(items,'Busca indisponível: '+e.message);}
+    finally{if(button)button.disabled=false;}
+  }
   function openEventDialog(item){
     editEventId=item?.event_id||'';$('jojoPpvEventDialogTitle').textContent=item?'Editar evento':'Cadastrar evento';
     $('jojoPpvCompany').value=item?.company||'aew';$('jojoPpvShow').value=item?.show_name||'';$('jojoPpvTitle').value=item?.title||'';
     $('jojoPpvDate').value=item?.event_date?String(item.event_date).slice(0,10):'';$('jojoPpvStarts').value=toInput(item?.event_starts_at);
-    $('jojoPpvPoster').value=item?.poster_url||'';$('jojoPpvOfficial').value=item?.official_url||'';
+    $('jojoPpvPoster').value=item?.poster_url||'';$('jojoPpvWikipedia').value=item?.wikipedia_url||'';$('jojoPpvOfficial').value=item?.official_url||'';updateEventCoverPreview();$('jojoPpvCoverResults')?.replaceChildren();
     $('jojoPpvPublish').value=toInput(item?.publish_at);$('jojoPpvOpen').value=toInput(item?.access_open_at);
     $('jojoPpvClose').value=toInput(item?.access_close_at);$('jojoPpvFeatured').checked=item?.featured===true;
     $('jojoPpvOrder').value=item?.display_order??0;$('jojoPpvEventFeedback').textContent='';$('jojoPpvEventDialog').showModal();
@@ -294,10 +366,9 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
   function futureEvents(){const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const now=Date.now();return state.events.filter(e=>{if(e.event_starts_at){const t=new Date(e.event_starts_at).getTime();return Number.isFinite(t)&&t>=now;}const day=String(e.event_date||'').slice(0,10);return /^\d{4}-\d{2}-\d{2}$/.test(day)&&day>=today;});}
   function fillSelects(){
     const entries=futureEvents();
+    prepareEventSearch('jojoPpvProductEvent','jojoPpvProductEventSearch',futureEvents,()=>{const chosen=state.events.find(e=>e.event_id===$('jojoPpvProductEvent').value);$('jojoPpvProductEventDate').value=chosen?dateTime(chosen.event_starts_at||chosen.event_date):'';updateProductPreview();});
     const select=$('jojoPpvProductEvent'),old=select.value;
-    select.replaceChildren(new Option('Selecione o evento',''));
-    entries.forEach(e=>select.add(new Option(eventScheduleText(e),e.event_id)));
-    if(entries.some(e=>e.event_id===old))select.value=old;
+    fillEventSelect(select,'jojoPpvProductEventSearch',entries,old);
     const chosen=state.events.find(e=>e.event_id===select.value);
     $('jojoPpvProductEventDate').value=chosen?dateTime(chosen.event_starts_at||chosen.event_date):'';
     fillGroupSelect($('jojoPpvScopeKey'),$('jojoPpvScopeKey').value);
@@ -310,10 +381,9 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     ));
     const grant=$('jojoPpvGrantEvent');
     if(grant){
+      prepareEventSearch('jojoPpvGrantEvent','jojoPpvGrantEventSearch',()=>grantEntries,()=>{});
       const oldGrant=grant.value;
-      grant.replaceChildren(new Option(grantEntries.length?'Selecione um PPV à venda':'Nenhum PPV ativo cobre eventos futuros',''));
-      grantEntries.forEach(e=>grant.add(new Option(eventScheduleText(e),e.event_id)));
-      if(grantEntries.some(e=>e.event_id===oldGrant))grant.value=oldGrant;
+      fillEventSelect(grant,'jojoPpvGrantEventSearch',grantEntries,oldGrant);
     }
     updateProductPreview();
   }
