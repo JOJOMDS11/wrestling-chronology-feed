@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T13:22:10.983603Z",
+  "generatedAt": "2026-12-04T08:35:46.790786Z",
   "events": [
     {
       "id": "aew:2025-10-22:dynamite",
@@ -2584,10 +2584,27 @@
       "year": 2026,
       "title": "AEW Dynamite",
       "show": "Dynamite",
-      "status": "awaiting_video",
-      "provisional": true,
-      "sources": [],
-      "description": "Previsão semanal automática para data futura; não confirma que a emissora realizará o show nesta data. Confirme a programação oficial antes de vincular vídeo."
+      "status": "video_available",
+      "provisional": false,
+      "sources": [
+        {
+          "type": "okru",
+          "videoId": "16662520859214",
+          "url": "https://ok.ru/video/16662520859214",
+          "label": "OK.ru · Revisão administrativa",
+          "thumbnail": "https://iv.okcdn.ru/videoPreview?id=19341539478094&type=37&idx=3&scl=4&tkn=bvqGsasg8oEwKMbbxkANiLwAr6k&fn=external_8"
+        },
+        {
+          "type": "bilibili",
+          "videoId": "4801835305277952",
+          "url": "https://www.bilibili.tv/en/video/4801835305277952",
+          "label": "Bilibili · Revisão administrativa",
+          "thumbnail": "https://pic.bstarstatic.com/ugc/ec7c50994f5db301bb972b7360d8117e.jpg@720w_405h_1e_1c_90q"
+        }
+      ],
+      "description": "Previsão semanal automática para data futura; não confirma que a emissora realizará o show nesta data. Confirme a programação oficial antes de vincular vídeo.",
+      "approvedAt": "2026-12-03T15:26:25Z",
+      "thumbnail": "https://iv.okcdn.ru/videoPreview?id=19341539478094&type=37&idx=3&scl=4&tkn=bvqGsasg8oEwKMbbxkANiLwAr6k&fn=external_8"
     },
     {
       "id": "official:aew:2026-12-02:collision",
@@ -2597,8 +2614,19 @@
       "title": "Collision",
       "show": "Collision",
       "official_url": "https://www.allelitewrestling.com/news/aew-dynamite-collision-results-december-2-2026",
-      "status": "awaiting_video",
-      "sources": []
+      "status": "video_available",
+      "sources": [
+        {
+          "type": "bilibili",
+          "videoId": "4801838120573952",
+          "url": "https://www.bilibili.tv/en/video/4801838120573952",
+          "label": "Bilibili · Revisão administrativa",
+          "thumbnail": "https://pic.bstarstatic.com/ugc/a5c63c5fdcbde2ae8214f3bcabb8545a.jpg@720w_405h_1e_1c_90q"
+        }
+      ],
+      "provisional": false,
+      "approvedAt": "2026-12-03T15:26:56Z",
+      "thumbnail": "https://pic.bstarstatic.com/ugc/a5c63c5fdcbde2ae8214f3bcabb8545a.jpg@720w_405h_1e_1c_90q"
     },
     {
       "id": "official:aew:2026-12-02:dynamite",
@@ -2833,6 +2861,30 @@
       "year": 2026,
       "title": "TNA Impact",
       "show": "Impact",
+      "status": "awaiting_video",
+      "provisional": true,
+      "sources": [],
+      "description": "Previsão semanal automática para data futura; não confirma que a emissora realizará o show nesta data. Confirme a programação oficial antes de vincular vídeo."
+    },
+    {
+      "id": "auto:wwe:2026-12-18:smackdown",
+      "company": "wwe",
+      "date": "2026-12-18",
+      "year": 2026,
+      "title": "Friday Night SmackDown",
+      "show": "SmackDown",
+      "status": "awaiting_video",
+      "provisional": true,
+      "sources": [],
+      "description": "Previsão semanal automática para data futura; não confirma que a emissora realizará o show nesta data. Confirme a programação oficial antes de vincular vídeo."
+    },
+    {
+      "id": "auto:tna:2026-12-18:xplosion",
+      "company": "tna",
+      "date": "2026-12-18",
+      "year": 2026,
+      "title": "TNA Xplosion",
+      "show": "Xplosion",
       "status": "awaiting_video",
       "provisional": true,
       "sources": [],
