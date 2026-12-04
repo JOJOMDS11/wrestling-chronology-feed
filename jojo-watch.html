@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <title>JOJO WATCH</title>
-  <link rel="stylesheet" href="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch.css?v=20261204livecopy1">
+  <link rel="stylesheet" href="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch.css?v=20261204livecopy2">
   <link rel="stylesheet" href="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/css/community.css?v=20261204livecopy1">
 </head>
 <body>
@@ -51,7 +51,7 @@
             <iframe id="jwFrame" title="JOJO WATCH player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
           </div>
           <div class="jw-live-status-row"><span id="jwState" class="jw-state">VERIFICANDO</span><span id="jwSessionLabel">Sessão vinculada à sua conta JOJO</span></div>
-          <div class="jw-player-tools" id="jwPlayerTools"><button id="jwRefresh" type="button">↻ Atualizar informações</button><button id="jwStop" type="button">■ Parar neste aparelho</button><span id="jwPlayerMessage" role="status"></span></div>
+          <div class="jw-player-tools" id="jwPlayerTools"><button id="jwRefresh" type="button">↻ Atualizar informações</button><button id="jwStop" type="button">■ Parar neste aparelho</button><button id="jwChatToggle" type="button" aria-expanded="true">Esconder chat</button><button id="jwTheater" type="button" aria-pressed="false">Modo teatro</button><span id="jwPlayerMessage" role="status"></span></div>
         </section>
         <aside id="jwChatColumn" class="jojoLiveChat" aria-label="Chat da transmissão">
           <h2>💬 Chat da transmissão</h2><p id="jwChatStatus" class="jw-chat-status">Conectando…</p>
@@ -69,9 +69,11 @@
         <label>Título<input id="jwAdminTitle" maxlength="255"></label>
         <label>Descrição<textarea id="jwAdminDescription" maxlength="3000"></textarea></label>
         <label>Capa HTTPS<input id="jwAdminPoster" type="url"></label>
+        <label>Nome da fonte principal<input id="jwAdminPrimaryLabel" maxlength="80" value="Principal" placeholder="Ex.: Fonte principal"></label>
         <label>Tipo de player<select id="jwAdminType"><option value="iframe">Player incorporado</option><option value="hls">HLS</option><option value="mp4">MP4</option><option value="dash">DASH</option></select></label>
         <label>Fonte autorizada HTTPS<input id="jwAdminUrl" type="url" placeholder="https://…"></label>
-        <label>Servidores adicionais (um por linha: Nome | tipo | URL)<textarea id="jwAdminPlayers" rows="5" placeholder="Principal | hls | https://…/index.m3u8&#10;Reserva | iframe | https://…"></textarea></label>
+        <section class="jw-admin-sources"><strong>Servidores adicionais</strong><p>Adicione quantas fontes alternativas forem necessárias. Cada uma será salva no backend.</p><div id="jwAdminPlayers" class="jw-admin-source-list"></div><button type="button" id="jwAdminAddPlayer">＋ Adicionar fonte alternativa</button></section>
+        <label class="jw-admin-inline-check"><input id="jwAdminAutoFallback" type="checkbox" checked> Tentar automaticamente outra fonte se HLS, MP4 ou DASH falhar</label>
         <label>Encerrar automaticamente em (Brasília)<input id="jwAdminAutoEnd" type="datetime-local"></label>
         <label><input id="jwAdminRights" type="checkbox"> Confirmo que tenho autorização para distribuir/incorporar esta fonte.</label>
         <label><input id="jwAdminChat" type="checkbox" checked> Ativar chat</label>
@@ -96,8 +98,31 @@
     .jw-live-status-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:#bdb0cb;font-size:12px}.jw-chat-status{font-size:11px;color:#c5b6d5;overflow-wrap:anywhere}.jw-player-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0}.jw-player-tools button{border:1px solid #5a3d70;border-radius:8px;padding:7px 10px;background:#21152d;color:#f4eef8;font-weight:700;cursor:pointer}
     .jw-reactions,.jw-rooms{margin-top:14px;padding:12px;border:1px solid #51465d;border-radius:10px;display:flex;gap:8px;flex-wrap:wrap}.jw-reactions strong,.jw-rooms h3{width:100%;margin:0}.jw-reactions small{width:100%}.jw-reactions button.is-selected{background:#513b70;border-color:#a98be0}.jw-rooms{display:block}.jw-rooms form{display:flex;gap:8px;margin-top:8px}.jw-rooms form input{min-width:0;width:100%;background:#15101d;color:#fff;border:1px solid #78579f;border-radius:6px;padding:9px}#jwRoomList{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}#jwRoomList button{background:#241b30;color:#fff;border:1px solid #725993;border-radius:8px;padding:8px}#jwRoomPanel{margin-top:10px}#jwRoomPanel .jojoChatMessages{height:180px}.jw-description,.jw-meta{margin:6px 0 0;color:#bdb0cb;overflow-wrap:anywhere}.jw-security{margin:14px 4px;color:#9f8fa8;font-size:12px;text-align:center}
     @media(max-width:760px){.jojoLiveGrid{grid-template-columns:1fr}.jojoLiveScreen.jlPlaying iframe{min-height:210px}.jojoChatMessages{height:300px;max-height:45vh}}@media(max-width:620px){.jojoChatForm,.jw-rooms form{flex-direction:column}.jojoLivePlayer,.jojoLiveChat{padding:12px}}
+      /* JOJO WATCH wide player, chat controls and structured source editor */
+    .jw-shell{width:min(1600px,calc(100% - 32px));max-width:1600px;margin:26px auto 54px}
+    #jwLiveGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,360px);gap:18px;align-items:start}
+    #jwLiveGrid .jojoLivePlayer{min-width:0}
+    #jwStage{position:relative;width:100%;aspect-ratio:16/9;min-height:clamp(360px,52vw,760px);max-height:calc(100vh - 190px);overflow:hidden;background:#030205}
+    #jwStage video,#jwStage iframe{position:absolute;inset:0;width:100%;height:100%;min-height:0;object-fit:contain;background:#030205}
+    #jwStage .jw-placeholder{min-height:100%;height:100%}
+    #jwLiveGrid.jw-chat-hidden{grid-template-columns:minmax(0,1fr)}
+    #jwLiveGrid.jw-chat-hidden #jwStage{min-height:clamp(420px,60vw,900px)}
+    .jw-admin-sources{display:grid;gap:8px;padding:12px;border:1px solid #40344f;border-radius:10px;background:#100c17}
+    .jw-admin-sources p{margin:0;color:#b9adc7;font-size:12px}
+    .jw-admin-source-list{display:grid;gap:8px}
+    .jw-admin-source-row{display:grid;grid-template-columns:minmax(120px,.8fr) 110px minmax(180px,1.5fr) auto;gap:7px;align-items:center}
+    .jw-admin-source-row input,.jw-admin-source-row select{box-sizing:border-box;width:100%;min-width:0;background:#0d0b12;border:1px solid #59476e;border-radius:7px;padding:9px;color:#fff;font:inherit}
+    .jw-admin-source-row button{border:1px solid #8a3e52;border-radius:7px;background:#3a1a28;color:#ffdbe2;padding:8px;cursor:pointer}
+    .jw-admin-inline-check{display:flex!important;align-items:center;gap:8px}
+    .jw-admin-inline-check input{flex:none!important}
+    body.jw-theater .jw-shell{width:min(1840px,calc(100% - 24px));max-width:1840px}
+    body.jw-theater #jwLiveGrid{grid-template-columns:minmax(0,1fr) minmax(280px,330px)}
+    body.jw-theater #jwStage{min-height:min(72vw,calc(100vh - 150px));max-height:calc(100vh - 150px)}
+    body.jw-theater #jwLiveGrid.jw-chat-hidden{grid-template-columns:minmax(0,1fr)}
+    @media(max-width:900px){#jwLiveGrid{grid-template-columns:minmax(0,1fr) minmax(260px,310px);gap:12px}#jwStage{min-height:clamp(300px,48vw,560px)}}
+    @media(max-width:760px){#jwLiveGrid,#jwLiveGrid.jw-chat-hidden,body.jw-theater #jwLiveGrid{grid-template-columns:minmax(0,1fr)}#jwStage,#jwLiveGrid.jw-chat-hidden #jwStage,body.jw-theater #jwStage{aspect-ratio:16/9;min-height:0;max-height:none}#jwChatColumn{max-height:none}.jw-admin-source-row{grid-template-columns:minmax(0,1fr) 100px}.jw-admin-source-row input[data-source-field="url"]{grid-column:1/-1}.jw-admin-source-row button{grid-column:1/-1}.jw-player-tools{gap:6px}.jw-player-tools button{flex:1 1 calc(50% - 6px)}}
   </style>
   <script defer src="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch-login.js?v=20261204ssofix4"></script>
-  <script defer src="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch.js?v=20261204ssofix4"></script>
+  <script defer src="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch.js?v=20261204livecopy2"></script>
 </body>
 </html>
