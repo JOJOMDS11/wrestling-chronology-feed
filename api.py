@@ -2231,9 +2231,14 @@ class Handler(BaseHTTPRequestHandler):
                 approved = old.get('approved', [])
                 if not isinstance(approved, list):
                     raise ValueError('Fila inválida')
-                if any(platform_of(x) == platform and str(x.get('videoId')) == video_id
-                       for x in approved if isinstance(x, dict)):
-                    return self.respond(409, {'message': 'Esta fonte já tem aprovação registrada'})
+                duplicate = next((x for x in approved if isinstance(x, dict)
+                                  and platform_of(x) == platform and str(x.get('videoId')) == video_id), None)
+                if duplicate:
+                    if str(duplicate.get('eventId') or '') == event_id:
+                        return self.respond(200, {'message': 'Esta fonte já está vinculada a este evento; nenhuma duplicação foi criada.',
+                                                  'alreadyApproved': True, 'eventId': event_id})
+                    return self.respond(409, {'message': 'Esta fonte já tem aprovação registrada em outro evento',
+                                              'alreadyApproved': True, 'eventId': duplicate.get('eventId')})
                 # The editor keeps tombstones separately from the approval ledger.
                 # Count only approvals still active on this exact event. Never erase
                 # the ledger: daily quota, duplicate checks and history depend on it.
