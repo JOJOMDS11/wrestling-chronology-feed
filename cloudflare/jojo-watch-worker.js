@@ -4,7 +4,7 @@
  * Custom wildcard domain (optional): <host-token>.<base-domain>/<path-token>
  * The Worker serves only the static shell; it never proxies API or video bytes.
  */
-const DEFAULT_SHELL_URL = 'https://jojomds11.github.io/wrestling-chronology-feed/jojo-watch.html';
+const DEFAULT_SHELL_URL = 'https://jojomds11.github.io/wrestling-chronology-feed/jojo-watch.html?v=20261204multichat1';
 const TOKEN_HOST = /^[a-f0-9]{16}$/;
 const TOKEN_PATH = /^[A-Za-z0-9_-]{20,64}$/;
 
@@ -47,7 +47,7 @@ export default {
     try {
       shell = await fetch(shellUrl, {
         headers: { 'Accept': 'text/html' },
-        cf: { cacheEverything: true, cacheTtl: 300 }
+        cf: { cacheEverything: false, cacheTtl: 0 }
       });
     } catch (_) {
       return new Response('JOJO WATCH indisponível no momento.', {
@@ -63,7 +63,7 @@ export default {
     }
     const headers = new Headers(shell.headers);
     headers.set('Content-Type', 'text/html; charset=utf-8');
-    headers.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+    headers.set('Cache-Control', 'no-store, no-cache, must-revalidate');
     headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
     headers.set('Referrer-Policy', 'no-referrer');
     headers.set('X-Content-Type-Options', 'nosniff');
