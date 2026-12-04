@@ -276,7 +276,7 @@ function am191Organize(panel){
    R.$('reviewCreateTitle').value=title||'Evento a identificar';R.$('reviewCreateDate').value=date;
    R.$('reviewCreateShow').value=reviewSuggestedProgramme(c,company)||title||'Outros / Especiais';
    R.$('reviewCreateType').value=reviewClassify1946(c);
-   R.$('reviewCreateAliases').value=/path of thunder/i.test(title)?'PATHOF THUNDER|Path of Thunder 2026':(/arena coliseo/i.test(title)?'Arena Coliseo CMLL':'');
+   R.$('reviewCreateAliases').value=/path of thunder/i.test(title)?'PATHOF THUNDER|Path of Thunder 2026':(/arena coliseo/i.test(title)?'Sábado de Coliseo|Sábado de Arena Coliseo':'');
    R.$('reviewCreateCategory').value='unclassified';R.$('reviewCreateDescription').value=String(c.description||'').slice(0,2000);R.$('reviewCreateThumb').value=String(c.thumbnailUrl||'');
    R.$('reviewCreateFeedback').textContent=date?'Data extraída do título; confirme antes de salvar.':'Data do evento não foi confirmada. Informe-a manualmente.';
    dlg.showModal();
@@ -287,6 +287,7 @@ function am191Organize(panel){
    if(!key||!company){R.$('reviewCreateFeedback').textContent='Informe a Master Key na janela principal e selecione a companhia.';return;}
    if(reviewClassify1946(c)==='match'||R.$('reviewCreateType').value==='match'){R.$('reviewCreateFeedback').textContent='Luta individual: não será criada como evento completo.';return;}
    if(!R.$('reviewCreateDate').value){R.$('reviewCreateFeedback').textContent='A data precisa ser revisada antes da criação.';return;}
+   if(!cfg){R.$('reviewCreateFeedback').textContent='API Oracle não configurada; o evento não foi salvo.';return;}
    const url=selectedManualUrl||R.jl164Url(c)||'';
    const body={key:key,identificationReviewed:true,company:company,title:R.$('reviewCreateTitle').value.trim(),date:R.$('reviewCreateDate').value,show:R.$('reviewCreateShow').value.trim(),eventType:R.$('reviewCreateType').value,aliases:R.$('reviewCreateAliases').value.split('|').map(x=>x.trim()).filter(Boolean),category:R.$('reviewCreateCategory').value.trim(),description:R.$('reviewCreateDescription').value,sourceThumbnail:R.$('reviewCreateThumb').value.trim(),sourceMetadata:{platform:selectedPlatform,videoId:selectedId,url:url,title:c.title||'',profile:c.profileName||c.author||c.uploader||c.origin||'',publishedAt:c.publishedAt||c.uploadDate||c.publicationDate||'',duration:c.duration||c.durationText||'',description:c.description||''}};
    save.disabled=true;R.$('reviewCreateFeedback').textContent='Salvando cadastro na Oracle…';
@@ -712,6 +713,7 @@ function initReviewPanel(){
   if(/arena mexico|arena méxico/.test(t)&&company==='cmll')return 'Arena México';
   if(/new blood/.test(t)&&company==='stardom')return 'New Blood';
   if(/final battle/.test(t)&&company==='roh')return 'Final Battle';
+  if(/path of thunder/.test(reviewTitle1945(t))&&company==='stardom')return 'PPVs / Eventos especiais';
   if(company==='aew'&&/\b(full gear|revolution|double or nothing|all out|all in|worlds end|wrestledream|forbidden door|dynasty|all in london)\b/.test(t))return 'PPVs / PLEs';
   if(/grand slam/.test(t)&&company==='aew')return 'Outros / Especiais';
   return '';
@@ -861,7 +863,7 @@ function initReviewPanel(){
   if(/^https:\/\//i.test(c.thumbnailUrl||'')){var preview=document.createElement('img');preview.src=c.thumbnailUrl;preview.alt='Miniatura original do vídeo';preview.loading='lazy';preview.referrerPolicy='no-referrer';preview.style.cssText='display:block;max-width:180px;max-height:100px;object-fit:cover;border-radius:8px;margin-top:8px';autoInfo.append(preview)}
   var olderLabel=(0,__jojoRuntime.$)('reviewOlder')?.closest('label');if(olderLabel)olderLabel.hidden=true;
   var sel=(0,__jojoRuntime.$)('reviewCompany');sel.replaceChildren();__jojoRuntime.codes.forEach(function(k){sel.add(new Option(__jojoRuntime.names[k],k))});
-  sel.value=targetEvent?(targetEvent._company||targetEvent.company||detectedCompany(c)):detectedCompany(c);(0,__jojoRuntime.$)('reviewShow').value='';(0,__jojoRuntime.$)('reviewEventSearch').value=targetEvent?targetEvent.date:reviewDateFromTitle(c.title);(0,__jojoRuntime.$)('reviewOlder').checked=(sel.value==='roh'||(!reviewDateFromTitle(c.title)&&(numericDates(c.title).length||/\b(?:19|20)\d{2}\b/.test(c.title||''))));
+  sel.value=targetEvent?(targetEvent._company||targetEvent.company||detectedCompany(c)):detectedCompany(c);(0,__jojoRuntime.$)('reviewShow').value='';(0,__jojoRuntime.$)('reviewEventSearch').value=targetEvent?targetEvent.date:reviewCandidateDate1946(c);(0,__jojoRuntime.$)('reviewOlder').checked=(sel.value==='roh'||(!reviewDateFromTitle(c.title)&&(numericDates(c.title).length||/\b(?:19|20)\d{2}\b/.test(c.title||''))));
   (0,__jojoRuntime.$)('reviewKey').value='';(0,__jojoRuntime.$)('reviewThumbUrl').value=/^https:\/\//.test(c.thumbnailUrl||'')?c.thumbnailUrl:'';(0,__jojoRuntime.$)('reviewRights').checked=false;(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('reviewFeedback'),'');
   if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
   if(sel.value)changeReviewCompany(sel.value,targetEvent?(0,__jojoRuntime.showBucket)(targetEvent):reviewSuggestedProgramme(c,sel.value),targetEvent,true);else{reviewLoading=false;(0,__jojoRuntime.$)('reviewEvent').replaceChildren(new Option('Selecione uma companhia primeiro',''));(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('reviewEventHelp'),'Companhia não identificada com segurança. Escolha a empresa correta; o sistema não presumirá WWE.');}
