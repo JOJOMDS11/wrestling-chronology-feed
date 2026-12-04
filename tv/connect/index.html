@@ -21,19 +21,27 @@
     <div class="brand">JOJO <b>TV</b></div>
     <p class="eyebrow">PAREAMENTO DE TELEVISÃO</p>
     <h1 id="heading">Conectar esta TV à sua conta</h1>
-    <p>Digite seu código individual da JOJO Library para vincular esta televisão. A TV receberá uma sessão própria; seu código individual não será enviado à televisão.</p>
-    <div class="device">
-      <small>CÓDIGO DESTA TV</small>
-      <strong id="deviceCode">LENDO QR…</strong>
-    </div>
-    <form id="pairForm" autocomplete="off">
-      <label for="memberCode">Código individual JOJO Library</label>
-      <input id="memberCode" name="member_code" type="password" inputmode="text" autocapitalize="off" spellcheck="false" autocomplete="off" maxlength="128" placeholder="Cole seu código individual" required>
-      <button id="approveButton" type="submit">VINCULAR ESTA TV</button>
+    <p>Leia o QR Code exibido na televisão ou digite abaixo o código de conexão mostrado ao lado dele. Depois, informe seu código individual da JOJO Library.</p>
+    <form id="qrForm" autocomplete="off">
+      <label for="tvCodeInput">Código exibido na televisão</label>
+      <input id="tvCodeInput" name="tv_code" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" autocomplete="off" maxlength="9" placeholder="Ex.: PMZ8-MNPQ" aria-describedby="qrHelp" required>
+      <small id="qrHelp" class="fine">Digite os 8 caracteres do código ao lado do QR Code. O hífen é opcional.</small>
+      <button id="continueButton" type="submit">CONTINUAR</button>
     </form>
-    <p id="status" class="status" role="status" aria-live="polite">Este pareamento expira em poucos minutos. Confira se o código exibido na TV corresponde a este pedido.</p>
+    <div id="pairStep" class="hidden">
+      <div class="device">
+        <small>CÓDIGO DESTA TV</small>
+        <strong id="deviceCode">—</strong>
+      </div>
+      <form id="pairForm" autocomplete="off">
+        <label for="memberCode">Código individual JOJO Library</label>
+        <input id="memberCode" name="member_code" type="password" inputmode="text" autocapitalize="off" spellcheck="false" autocomplete="off" maxlength="128" placeholder="Digite o mesmo código usado no login da Library" required>
+        <button id="approveButton" type="submit">VINCULAR ESTA TV</button>
+      </form>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite">O código da televisão expira em poucos minutos. Não confunda o código da TV com seu código individual da Library.</p>
     <p class="fine">Por segurança, não compartilhe o código individual. A JOJOVendas validará a conta antes de aprovar o dispositivo. A compra e a reprodução continuam sendo verificadas separadamente no servidor.</p>
   </main>
-  <script defer src="/assets/push2fast/tv-connect.js?v=20261204"></script>
+  <script defer src="/assets/push2fast/tv-connect.js?v=20261204b"></script>
 </body>
 </html>
