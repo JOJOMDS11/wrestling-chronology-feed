@@ -264,7 +264,7 @@ function am191Organize(panel){
 
 
  function reviewClassify1946(c){return classifyVideo1946(c)}
- function installReviewCreate1946 function installReviewCreate1946(){
+ function installReviewCreate1946(){
   const R=__jojoRuntime,help=R.$('reviewEventHelp');if(!help||R.$('reviewCreateEvent'))return;
   const button=document.createElement('button');button.id='reviewCreateEvent';button.type='button';button.className='act secondary';button.textContent='+ Criar evento na cronologia usando estes dados';button.hidden=true;help.after(button);
   const dlg=document.createElement('dialog');dlg.id='reviewCreateEventDialog';dlg.className='reviewDialog';
