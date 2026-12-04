@@ -282,7 +282,7 @@ function am191Organize(panel){
   document.body.append(dlg);
   button.addEventListener('click',function(){
    const c=selectedCandidate||{},company=R.$('reviewCompany').value,date=reviewDateFromTitle(c.title)||'';
-   let title=reviewTitle1945(c.title||'').replace(/\b(?:cmll|stardom|aew|njpw|roh|wwe|wcw|ecw|tna)\b/ig,' ').replace(/\b(?:19|20)\d{2}\b/g,' ').replace(/[:|]+/g,' ').replace(/[._]+/g,' ').replace(/\s+/g,' ').trim();
+   let title=reviewTitle1945(c.title||'').replace(/\b(?:cmll|stardom|aew|njpw|roh|wwe|wcw|ecw|tna)\b/ig,' ').replace(/\b\d{1,2}[-/.]\d{1,2}[-/.](?:\d{2}|\d{4})\b/g,' ').replace(/\b(?:19|20)\d{2}\b/g,' ').replace(/[:|]+/g,' ').replace(/[._]+/g,' ').replace(/\s+/g,' ').trim();
    R.$('reviewCreateTitle').value=title||'Evento a identificar';R.$('reviewCreateDate').value=date;
    R.$('reviewCreateShow').value=reviewSuggestedProgramme(c,company)||title||'Outros / Especiais';
    R.$('reviewCreateType').value=reviewClassify1946(c);
@@ -806,7 +806,8 @@ function initReviewPanel(){
   if(!c)return null;
   const title=reviewTitle1945(c.title),t=normalized(title),date=reviewDateFromTitle(c.title),year=t.match(/\b((?:19|20)\d{2})\b/)?.[1]||'',programme=reviewSuggestedProgramme(c,company);
   const options={date,dates:date?[date]:[],programme,bucket:__jojoRuntime.showBucket,hints:c.possibleEventIds||[]};
-  const exact=chooseEvent(title,rows,options);if(exact)return exact;
+  const eligible=(!date&&year)?rows.filter(e=>String(e.date||'').startsWith(year+'-')):rows;
+  const exact=chooseEvent(title,eligible,options);if(exact)return exact;
   const rawName=eventName(title),target=normalized(rawName||title).split(/\s+/).filter(x=>x.length>2);
   if(!target.length)return null;
   const scored=rows.map(function(e){
@@ -899,7 +900,10 @@ function initReviewPanel(){
  }
  function openCandidate(c,manualUrl,targetEvent){
   selectedCandidate=c;selectedId=String(c.videoId);selectedPlatform=c.platform||'okru';selectedManualUrl=manualUrl||__jojoRuntime.jl164Url(c)||'';
-  (0,__jojoRuntime.txt)((0,__jojoRuntime.$)('reviewSummary'),(selectedPlatform==='archive'?'Internet Archive':selectedPlatform==='bilibili'?'Bilibili':'OK.ru')+' · Vídeo '+selectedId+' · '+(c.title||'Sem título identificado'));
+  (0,__jojoRuntime.txt)((0,__jojoRuntime.$)('reviewSummary'),(selectedPlatform==='archive'?'Internet Archive':selectedPlatform==='bilibili'?'Bilibili':selectedPlatform.toUpperCase())+' · Vídeo '+selectedId+' · '+(c.title||'Sem título identificado'));
+  var autoInfo=document.getElementById('reviewAutoIdentification');if(!autoInfo){autoInfo=document.createElement('div');autoInfo.id='reviewAutoIdentification';autoInfo.className='reviewHint';(0,__jojoRuntime.$)('reviewSummary').after(autoInfo)}
+  var autoCompany=detectedCompany(c),autoDate=reviewDateFromTitle(c.title),autoType=reviewClassify1946(c);
+  autoInfo.textContent='Identificação automática · Companhia: '+(autoCompany?(__jojoRuntime.names[autoCompany]||autoCompany.toUpperCase()):'pendente')+' · Data do evento: '+(autoDate||'pendente / ambígua')+' · Tipo: '+autoType.replace(/_/g,' ')+' · '+reviewEvents.length+' eventos locais serão consultados';
   var sel=(0,__jojoRuntime.$)('reviewCompany');sel.replaceChildren();__jojoRuntime.codes.forEach(function(k){sel.add(new Option(__jojoRuntime.names[k],k))});
   sel.value=targetEvent?(targetEvent._company||targetEvent.company||detectedCompany(c)):detectedCompany(c);(0,__jojoRuntime.$)('reviewShow').value='';(0,__jojoRuntime.$)('reviewEventSearch').value=targetEvent?targetEvent.date:reviewDateFromTitle(c.title);(0,__jojoRuntime.$)('reviewOlder').checked=(sel.value==='roh'||(!reviewDateFromTitle(c.title)&&(numericDates(c.title).length||/\b(?:19|20)\d{2}\b/.test(c.title||''))));
   (0,__jojoRuntime.$)('reviewKey').value='';(0,__jojoRuntime.$)('reviewThumbUrl').value=/^https:\/\//.test(c.thumbnailUrl||'')?c.thumbnailUrl:'';(0,__jojoRuntime.$)('reviewRights').checked=false;(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('reviewFeedback'),'');
