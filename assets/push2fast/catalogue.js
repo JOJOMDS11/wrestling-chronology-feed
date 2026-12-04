@@ -20,7 +20,21 @@ function jojoReconcileSchedule(rows){var out=(rows||[]).slice();__jojoRuntime.jo
 
 async function jojoFetchSchedule(){const get=async path=>{try{let r=await fetch(path,{cache:'no-store'});return r.ok?await r.json():null}catch{return null}};let [d,seed]=await Promise.all([get('./config/schedule_exceptions.json'),get('./config/stardom_confirmed.json')]);if(d&&Array.isArray(d.events)&&Array.isArray(d.suppressedForecasts))__jojoRuntime.jojoScheduleFix=d;if(Array.isArray(seed?.events)){let events=__jojoRuntime.jojoScheduleFix.events;for(let e of seed.events){if(e.company==='stardom'&&!events.some(r=>r.id===e.id))events.push(e)}}}
 
-function fetchUpdates(){__jojoRuntime.state.jl182UpdatesFresh=false;return (0,__jojoRuntime.jojoFetchSchedule)().then(()=>fetch('./updates.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('Sem arquivo de atualizações');return r.json()}).then(function(p){__jojoRuntime.state.jl182UpdatesFresh=Array.isArray(p.events);__jojoRuntime.state.updates=Array.isArray(p.events)?p.events.filter(function(x){return __jojoRuntime.codes.indexOf(x.company)>=0&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||'')}):[]}).catch(function(){if(!Array.isArray(__jojoRuntime.state.updates))__jojoRuntime.state.updates=[]})).then(()=>{__jojoRuntime.state.updates=(0,__jojoRuntime.jojoReconcileSchedule)(__jojoRuntime.state.updates);(0,__jojoRuntime.jojo12ConfirmNxt)(__jojoRuntime.state.updates);(0,__jojoRuntime.jojoSeedAgenda)()})}
+async function jojoFetchCentralEvents(){
+ try{
+  const response=await fetch('https://jojovendas.vercel.app/api/library/events/catalog',{cache:'no-store'});
+  if(!response.ok)return;const data=await response.json();if(!Array.isArray(data.events))return;
+  for(const e of data.events){
+   const id=String(e.event_id||''),date=String(e.event_date||'').slice(0,10),company=String(e.company||'').toLowerCase(),title=String(e.title||'').trim();
+   if(!id||!title||!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)||!__jojoRuntime.codes.includes(company))continue;
+   const row={id,company,date,year:Number(date.slice(0,4)),title,show:e.show_name||'PPV',event_starts_at:e.event_starts_at||null,poster:e.poster_url||'',official_url:e.official_url||'',status:e.source_status==='video_available'?'video_found_unvalidated':(e.source_status||'reference'),provisional:false,sources:[]};
+   const old=__jojoRuntime.state.updates.find(x=>String(x.id||'')===id);
+   if(old){Object.assign(old,row,{poster:row.poster||old.poster||old.thumbnail||'',sources:old.sources||[]});}
+   else __jojoRuntime.state.updates.push(row);
+  }
+ }catch(e){console.warn('[JOJO central events] API indisponível:',e.message);}
+}
+function fetchUpdates(){__jojoRuntime.state.jl182UpdatesFresh=false;return (0,__jojoRuntime.jojoFetchSchedule)().then(()=>fetch('./updates.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('Sem arquivo de atualizações');return r.json()}).then(function(p){__jojoRuntime.state.jl182UpdatesFresh=Array.isArray(p.events);__jojoRuntime.state.updates=Array.isArray(p.events)?p.events.filter(function(x){return __jojoRuntime.codes.indexOf(x.company)>=0&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x.date||'')}):[]}).catch(function(){if(!Array.isArray(__jojoRuntime.state.updates))__jojoRuntime.state.updates=[]})).then(async()=>{__jojoRuntime.state.updates=(0,__jojoRuntime.jojoReconcileSchedule)(__jojoRuntime.state.updates);(0,__jojoRuntime.jojo12ConfirmNxt)(__jojoRuntime.state.updates);(0,__jojoRuntime.jojoSeedAgenda)();await jojoFetchCentralEvents()})}
 
 function jojo12ConfirmNxt(rows){
  var date='2026-11-24',url='https://www.wwe.com/shows/wwenxt/2026-11-24';
