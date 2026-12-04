@@ -261,3 +261,43 @@
   #jojoPpvAdminManager .jojo-ppv-admin-pager { justify-content: space-between; }
   #jojoPpvAdminManager .jojo-ppv-admin-pager span { min-width: 0; order: -1; width: 100%; }
 }
+
+.jojo-ppv-live-state{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.78rem;color:#a1a1aa;padding:5px 9px;border-radius:999px;background:#27272a}.jojo-ppv-live-state.is-live{color:#fff;background:#b91c1c;box-shadow:0 0 0 1px #ef4444 inset}
+
+/* JOJO PPV Admin 2026-12-04: compact event rows and useful schedule preview */
+#jojoPpvAdminManager #jojoPpvEventsRows { overflow-x: auto; }
+#jojoPpvAdminManager .jojo-ppv-admin-event {
+  grid-template-columns: 48px minmax(500px,1fr) auto minmax(520px,auto);
+  gap: 9px; padding: 9px 11px; min-width: 1150px;
+}
+#jojoPpvAdminManager .jojo-ppv-admin-event-image { width: 48px; height: 48px; }
+#jojoPpvAdminManager .jojo-ppv-admin-event-main {
+  display: flex; align-items: center; flex-wrap: nowrap; gap: 3px 10px; min-width: 0; overflow: hidden;
+}
+#jojoPpvAdminManager .jojo-ppv-admin-event-main strong { flex: 0 1 auto; display: inline; max-width: 210px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#jojoPpvAdminManager .jojo-ppv-admin-event-main small { display: inline; flex: 0 0 auto; margin: 0; line-height: 1.35; white-space: nowrap; }
+#jojoPpvAdminManager .jojo-ppv-admin-event > .jojo-ppv-admin-actions {
+  display: flex; flex-wrap: nowrap; justify-content: flex-end; gap: 5px;
+}
+#jojoPpvAdminManager .jojo-ppv-admin-event > .jojo-ppv-admin-actions button {
+  min-height: 32px; padding: 6px 8px; white-space: nowrap; font-size: .74rem;
+}
+#jojoPpvAdminManager #jojoPpvProductForm { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 11px; }
+#jojoPpvAdminManager #jojoPpvProductForm label { gap: 5px; }
+#jojoPpvAdminManager #jojoPpvProductForm input,
+#jojoPpvAdminManager #jojoPpvProductForm select,
+#jojoPpvAdminManager #jojoPpvProductForm textarea { min-height: 38px; padding: 8px 10px; }
+#jojoPpvAdminManager .jojo-ppv-preview-schedule { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--ppv-line); color: var(--ppv-muted); font-size: .82rem; }
+#jojoPpvAdminManager .jojo-ppv-preview-schedule strong { color: #d9d2ff; }
+#jojoPpvAdminManager .jojo-ppv-preview-schedule ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px 18px; margin: 8px 0 0; padding-left: 18px; }
+#jojoPpvAdminManager .jojo-ppv-preview-schedule li { overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  #jojoPpvAdminManager #jojoPpvProductForm { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #jojoPpvAdminManager .jojo-ppv-admin-event { min-width: 1150px; }
+}
+@media (max-width: 620px) {
+  #jojoPpvAdminManager #jojoPpvProductForm { grid-template-columns: minmax(0,1fr); }
+  #jojoPpvAdminManager #jojoPpvProductForm label.wide,
+  #jojoPpvAdminManager #jojoPpvProductForm .wide { grid-column: auto; }
+  #jojoPpvAdminManager .jojo-ppv-preview-schedule ul { grid-template-columns: minmax(0,1fr); }
+}
