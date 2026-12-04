@@ -274,14 +274,14 @@
         primary = clean.find(p => p.url === fallback.url && p.type === String(fallback.type || 'iframe').toLowerCase());
         if (primary) primary.primary = true;
         else {
-          primary = { id:'legacy-primary', label:'Fonte principal', type:fallback.type || 'iframe', url:fallback.url, primary:true, auto_fallback:true };
+          primary = { id:'legacy-primary', label:'Fonte principal', type:detectPlayerType(fallback.type || 'auto', fallback.url), url:fallback.url, primary:true, auto_fallback:true };
           clean.unshift(primary);
         }
       }
       if (!primary) clean[0].primary = true;
       clean.sort((a,b) => Number(b.primary) - Number(a.primary));
     } else if (fallback && fallback.url) {
-      clean.push({ id:'default', label:'Servidor principal', type:fallback.type || 'iframe', url:fallback.url, primary:true, auto_fallback:true });
+      clean.push({ id:'default', label:'Servidor principal', type:detectPlayerType(fallback.type || 'auto', fallback.url), url:fallback.url, primary:true, auto_fallback:true });
     }
     return clean;
   }
