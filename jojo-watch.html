@@ -7,21 +7,25 @@
   <meta name="color-scheme" content="dark">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <title>JOJO WATCH</title>
-  <link rel="stylesheet" href="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch.css?v=20261204workersdev1">
+  <link rel="stylesheet" href="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch.css?v=2026120302">
 </head>
 <body>
   <header class="jw-topbar">
-    <a class="jw-brand" href="https://jojomds11.github.io/wrestling-chronology-feed/">JOJO <b>WATCH</b></a>
-    <div class="jw-top-meta"><span id="jwAccount">Sessão protegida</span><a href="https://jojomds11.github.io/wrestling-chronology-feed/">← JOJO Library</a></div>
+    <span class="jw-brand">JOJO <b>WATCH</b></span>
+    <div class="jw-top-meta"><span id="jwAccount">Acesso privado</span></div>
   </header>
   <main class="jw-shell">
     <section id="jwGate" class="jw-gate" hidden>
       <div class="jw-lock">▣</div>
       <p class="jw-kicker">JOJO WATCH · ACESSO PRIVADO</p>
       <h1>Entre pela sua conta JOJO Library</h1>
-      <p>Este endereço identifica o evento, mas não libera a transmissão. Entre na JOJO Library e abra o evento pela aba PPVs. A compra ou cortesia será verificada antes da reprodução.</p>
-      <a class="jw-primary" href="https://jojomds11.github.io/wrestling-chronology-feed/">Abrir JOJO Library</a>
-      <p id="jwGateMessage" class="jw-status" role="status"></p>
+      <p>Faça login aqui mesmo com seu código individual da JOJO Library. Sua compra ou cortesia será conferida no servidor antes de liberar a transmissão.</p>
+      <form id="jwLoginForm" class="jw-login-form" autocomplete="on">
+        <label for="jwLoginCode">Código individual</label>
+        <input id="jwLoginCode" name="code" type="password" autocomplete="current-password" minlength="1" maxlength="128" required placeholder="Digite seu código JOJO" />
+        <button id="jwLoginSubmit" class="jw-primary" type="submit">Entrar e abrir transmissão</button>
+      </form>
+      <p id="jwGateMessage" class="jw-status" role="status" aria-live="polite">Sua senha é enviada somente à JOJOVendas para validação pela Oracle. Ela não fica salva neste navegador.</p>
     </section>
 
     <section id="jwApp" hidden>
@@ -59,6 +63,16 @@
       <p class="jw-security">O endereço aleatório não substitui login nem compra. Não compartilhe sua conta ou sessão. A transmissão é carregada diretamente da fonte autorizada, sem passar pelo servidor Oracle.</p>
     </section>
   </main>
-  <script defer src="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch.js?v=20261204workersdev1"></script>
+  <style>
+    .jw-login-form{display:grid;gap:10px;margin:22px 0 8px;max-width:440px}
+    .jw-login-form label{font-size:13px;font-weight:700;color:#c9bddb}
+    .jw-login-form input{box-sizing:border-box;width:100%;min-height:48px;padding:12px 14px;border:1px solid #54466c;border-radius:10px;background:#17121f;color:#fff;font:inherit;outline:none}
+    .jw-login-form input:focus{border-color:#b99aff;box-shadow:0 0 0 3px #9870cc33}
+    .jw-login-form button{width:100%;cursor:pointer}
+    .jw-login-form button:disabled{opacity:.6;cursor:wait}
+    #jwGateMessage{overflow-wrap:anywhere}
+  </style>
+  <script defer src="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch.js?v=2026120302"></script>
+  <script defer src="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch-login.js?v=2026120401"></script>
 </body>
 </html>
