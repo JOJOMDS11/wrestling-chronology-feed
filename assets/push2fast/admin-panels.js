@@ -8,7 +8,7 @@ import {chooseEvent,namedMatch,stage,eventName,numericDates,displayEventTitle,no
 import {openPartialEditor} from './partial-matches.js?v=2026120242';
 import {mountDmMonitor,isDmUrl} from './dm-monitor.js?v=2026120242';
 import {mountAdminTools} from './admin-tools.js?v=20116';
-import {detectCompany1946,parseEventDate1946,normalizeVideoTitle1946,classifyVideo1946} from './video-review-matching1946.js?v=20261204match1';
+import {detectCompany1946,parseEventDate1946,normalizeVideoTitle1946,classifyVideo1946} from './video-review-matching1946.js?v=20261204match2';
 // JOJO PUSH 2 FAST — admin-panels
 // Shared state is passed explicitly through the runtime; no globals or eval.
 export function create_admin_panels(__jojoRuntime){
