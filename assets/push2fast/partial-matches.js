@@ -1,4 +1,4 @@
-import {youkuSpec,youkuSource,biliSpec,biliSource,normalizedVideo,mountVideoSelector} from './video38.js?v=2026120239';
+import {youkuSpec,youkuSource,biliSpec,biliSource,normalizedVideo,mountVideoSelector} from './video38.js?v=2026120401';
 import {ratingImportBox} from './cage37.js?v=2026120242';
 import {refreshLocal} from './web-notes-rc112.js?v=2026120242';
 import {candidateHints,resolveCandidates,referenceCandidates,coverCandidates,eventKey,candidateEventReference} from './smart-match35.js?v=2026120236';

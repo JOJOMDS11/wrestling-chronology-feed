@@ -145,7 +145,9 @@
     card.className=`jojo-ppv-card ${state.owned?'is-owned':''} ${product.featured?'is-featured':''}`;
     card.dataset.productId=String(product.id||''); card.dataset.accessState=state.state;
     const cover=document.createElement('div');cover.className='jojo-ppv-cover';
-    if(product.poster_url){const img=document.createElement('img');img.src=product.poster_url;img.alt=`Capa de ${product.event_title||product.name}`;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>{img.remove();cover.textContent='JOJO PPV'};cover.append(img)}else cover.textContent='JOJO PPV';
+    const isWorldsEnd=/worlds\s*end/i.test(`${product.event_title||''} ${product.name||''}`);
+    const posterUrl=isWorldsEnd?'https://upload.wikimedia.org/wikipedia/pt/f/f9/AEW_Worlds_End_2026_Poster.jpeg?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=original':(product.poster_url||'');
+    if(posterUrl){const img=document.createElement('img');img.src=posterUrl;img.alt=`Capa de ${product.event_title||product.name}`;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>{img.remove();cover.textContent='JOJO PPV'};cover.append(img)}else cover.textContent='JOJO PPV';
     if(product.featured){const tag=document.createElement('span');tag.className='jojo-ppv-featured';tag.textContent='⭐ EM DESTAQUE';cover.append(tag)}
     const body=document.createElement('div');body.className='jojo-ppv-card-body';
     const title=document.createElement('h3');title.textContent=product.event_title||product.name;
@@ -160,12 +162,13 @@
     else if(state.state==='watch'){action.textContent='▶ Assistir agora';action.addEventListener('click',()=>openWatch(product,action));}
     else if(state.state==='closed'){action.textContent='Acesso encerrado';action.disabled=true;}
     else {action.textContent='Acesso adquirido';action.disabled=true;}
+    if(product.event_id||isWorldsEnd){const cardLink=document.createElement('button');cardLink.type='button';cardLink.className='jojo-ppv-card-link';cardLink.textContent='🥊 Ver card';cardLink.addEventListener('click',()=>document.dispatchEvent(new CustomEvent('jojo:ppv-view-card',{detail:{title:product.event_title||product.name||'',company:product.company|| (isWorldsEnd?'aew':''),event_date:product.event_date||'',event_starts_at:product.event_starts_at||''}})));footer.append(cardLink);}
     footer.append(price,action);body.append(title,details,description);
     const status=document.createElement('div');status.className='jojo-ppv-access-state';
     if(state.state==='waiting'){status.innerHTML=`<span class="jojo-ppv-owned-badge">✓ Compra confirmada</span><span class="jojo-ppv-timer" data-countdown="${esc(state.opensAt)}">${esc(countdown(state.opensAt))}</span><small>Até a abertura do acesso</small>`;}
     else if(state.state==='watch')status.innerHTML=`<span class="jojo-ppv-owned-badge">✓ Acesso adquirido</span>${state.closesAt?`<span class="jojo-ppv-timer" data-access-countdown="${esc(state.closesAt)}">${esc(countdown(state.closesAt))}</span><small>Tempo restante do acesso</small>`:''}`;
     else if(state.state==='closed')status.innerHTML='<span class="jojo-ppv-closed-badge">Período de acesso encerrado</span>';
-    else if(state.state==='owned')status.innerHTML=`<span class="jojo-ppv-owned-badge">✓ Compra confirmada</span>${state.closesAt?`<span class="jojo-ppv-timer" data-access-countdown="${esc(state.closesAt)}">${esc(countdown(state.closesAt))}</span><small>Tempo restante do acesso</small>`:''}<small>O JOJO WATCH deste evento ainda está sendo configurado.</small>`;
+    else if(state.state==='owned')status.innerHTML=`<span class="jojo-ppv-owned-badge">✓ Compra confirmada</span>${state.closesAt?`<span class="jojo-ppv-timer" data-access-countdown="${esc(state.closesAt)}">${esc(countdown(state.closesAt))}</span><small>Tempo restante do acesso</small>`:'<small>A oferta está sem expiração configurada; não há contagem regressiva de término.</small>'}<small>O JOJO WATCH deste evento ainda está sendo configurado.</small>`;
     body.append(status,footer);
     if(view==='cards')card.append(cover,body);else card.append(body);
     return card;

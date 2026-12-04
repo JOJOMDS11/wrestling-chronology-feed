@@ -4,8 +4,7 @@
   const $ = id => document.getElementById(id);
   const VENDAS = 'https://jojovendas.vercel.app';
   const root = $('jojoPpvAdminManager');
-  const nav = $('jojoPpvAdminNav');
-  if (!root || !nav) return;
+  if (!root) return;
   const PAGE_SIZE = 5;
   let state = { events: [], products: [], grants: [], sessions: [] }, page = 1, editEventId = '';
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -26,22 +25,14 @@
   function toInput(v) { if(!v)return '';const d=new Date(v);if(Number.isNaN(d.getTime()))return '';return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}T${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; }
   function fromInput(v) { return v ? new Date(v).toISOString() : null; }
   function status(message, bad=false) { const el=$('jojoPpvAdminStatus'); if(el){el.textContent=message;el.dataset.error=bad?'true':'false';} }
-  nav.addEventListener('click', event => {
-    event.preventDefault(); event.stopImmediatePropagation();
+  document.addEventListener('jojo:admin-ppv-open', () => {
     if (!token()) { status('Entre novamente na JOJO Library para administrar PPVs.',true); return; }
-    root.hidden=false; root.scrollIntoView({behavior:'smooth',block:'start'}); load();
-  }, true);
-  document.querySelectorAll('[data-st-admin]:not(#jojoPpvAdminNav)').forEach(button=>button.addEventListener('click',()=>{root.hidden=true;},true));
+    root.hidden=false;
+    load();
+  });
   $('jojoPpvQuickCreate')?.addEventListener('click',()=>{
     if(document.body.classList.contains('jojo-member-not-admin')) return;
-    $('stAdminTab')?.click();
-    requestAnimationFrame(()=>{
-      nav.click();
-      requestAnimationFrame(()=>{
-        $('jojoPpvProductForm')?.scrollIntoView({behavior:'smooth',block:'center'});
-        $('jojoPpvProductName')?.focus({preventScroll:true});
-      });
-    });
+    document.dispatchEvent(new Event('jojo:admin-ppv-quick-create'));
   });
   $('jojoPpvAdminRefresh')?.addEventListener('click',load);
   $('jojoPpvAdminSync')?.addEventListener('click',async()=>{

@@ -5,7 +5,18 @@ export function install20(R){
  const mounted=document.getElementById('stHeroImg');if(!mounted||mounted.dataset.rc7Mounted)return;mounted.dataset.rc7Mounted='1';
  const $=id=>document.getElementById(id), E=(tag,cls='',text='')=>{let e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}, B=(text,fn,cls='act secondary')=>{let b=E('button',cls,text);b.type='button';b.onclick=fn;return b};
  const nav=(view)=>{if(R.state.current)R.close();R.stNavigate(view)};
- $('j20CommunityTab').onclick=()=>nav('community');$('j20InfoTab').onclick=$('j20FooterInfo').onclick=()=>nav('info');$('j20OwnProfile').onclick=()=>R.jcProfileOpen();$('j20Prefs').onclick=()=>$('jojoPrefsOpen').click();
+ $('j20CommunityTab').onclick=()=>nav('community');$('j20InfoTab').onclick=$('j20FooterInfo').onclick=()=>nav('info');
+ document.addEventListener('jojo:ppv-view-card',async event=>{
+  const meta=event.detail||{},company=String(meta.company||'').trim().toLowerCase(),title=String(meta.title||'').trim();let date=String(meta.event_date||'').slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(date)&&meta.event_starts_at){const d=new Date(meta.event_starts_at);if(!Number.isNaN(d.getTime()))date=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);}
+  if(!R.codes.includes(company)||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!title){alert('Não foi possível localizar o card: confira a empresa, a data e o nome cadastrados no PPV.');return;}
+  const norm=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\b(?:aew|wwe|njpw|tna|roh|2026|2025|2027)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim();
+  const tokens=norm(title).split(' ').filter(x=>x.length>2);if(!tokens.length){alert('Nome do evento insuficiente para localizar o card.');return;}
+  try{
+   const rows=await R.jl162Rows(company),ranked=(rows||[]).filter(row=>String(row.date||'')===date).map(row=>({row,score:tokens.filter(token=>norm(row.title).includes(token)).length})).filter(x=>x.score>=Math.min(2,tokens.length)).sort((a,b)=>b.score-a.score);
+   if(!ranked.length||ranked.length>1&&ranked[0].score===ranked[1].score){alert('O evento PPV ainda não está associado a um card único na Biblioteca. Confira o nome/data do evento no cadastro e tente novamente.');return;}
+   R.stNavigate('library',true);await R.stOpenRow({...ranked[0].row,_company:company});
+  }catch(error){alert('Não foi possível abrir o card na Biblioteca: '+(error.message||'falha ao consultar o catálogo.'));}
+ });$('j20OwnProfile').onclick=()=>R.jcProfileOpen();$('j20Prefs').onclick=()=>$('jojoPrefsOpen').click();
  $('j20ProfileNav').append(B('← Comunidade',()=>nav('community')),B('Meu perfil',()=>R.jcProfileOpen()),B('Minhas configurações',()=>R.jojoShowProfile()));
  $('j20Surprise').onclick=()=>{let pool=R.state.filtered.filter(r=>hasContent(R,r));if(!pool.length){R.status('Nenhum evento com vídeo nos filtros selecionados.');return}R.stOpenRow(pool[Math.floor(Math.random()*pool.length)])};
  const filterSaved=()=>{const q=$('j20ListSearch').value.trim().toLocaleLowerCase('pt-BR');for(const card of $('stListRows').querySelectorAll('.jojoCardWrap'))card.hidden=!!q&&!card.textContent.toLocaleLowerCase('pt-BR').includes(q)};
