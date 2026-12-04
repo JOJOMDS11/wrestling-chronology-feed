@@ -2415,10 +2415,10 @@ app.post('/api/ppv/watch/:hostToken/:pathToken/admin', async (req, res) => {
             const players = [];
             for (let i=0; i<input.length; i++) {
                 const p=input[i] || {}, label=ppvSafeText(p.label || p.name || ('Servidor ' + (i+1)),80);
-                const type=String(p.type || '').toLowerCase(), raw=String(p.url || '').trim();
+                const raw=String(p.url || '').trim(), type=ppvWatchDetectSourceType(p.type,raw);
                 let url;
                 try { url=new URL(raw); } catch (_) { return res.status(400).json({ success:false, message:'URL inválida no servidor ' + (i+1) + '.' }); }
-                if (!label || !['iframe','hls','mp4','dash'].includes(type) || url.protocol!=='https:' || url.username || url.password || url.hash) {
+                if (!label || !['iframe','youtube','hls','mp4','dash'].includes(type) || url.protocol!=='https:' || url.username || url.password || url.hash) {
                     return res.status(400).json({ success:false, message:'Servidor ' + (i+1) + ': use nome, tipo suportado e URL HTTPS válida.' });
                 }
                 players.push({
@@ -2436,6 +2436,7 @@ app.post('/api/ppv/watch/:hostToken/:pathToken/admin', async (req, res) => {
         }
         if (autoEndAt && autoEndAt <= new Date().toISOString()) return res.status(400).json({success:false,message:'O encerramento automático precisa estar no futuro.'});
         if (poster && !/^https:\/\//i.test(poster)) return res.status(400).json({ success: false, message: 'A capa precisa usar HTTPS.' });
+        if (sourceUrl && sourceType === 'auto') sourceType = ppvWatchDetectSourceType('auto', sourceUrl);
         if (sourceUrl && (!/^https:\/\//i.test(sourceUrl) || !sourceType || req.body?.rights_confirmed !== true)) {
             return res.status(400).json({ success: false, message: 'Informe uma fonte HTTPS, o tipo e confirme que tem autorização de distribuição.' });
         }
