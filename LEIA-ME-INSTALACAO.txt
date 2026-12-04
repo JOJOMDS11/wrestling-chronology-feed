@@ -1,0 +1,24 @@
+JOJO LIBRARY — CORREÇÃO DO LOGIN E CÓDIGO DE REFERÊNCIA
+Data: 04/12/2026
+
+CONTEÚDO
+- index.html: parte do index do patch administrativo PPV mais recente e recupera o cadastro por referência, os controles de convites e a área Pedidos. Os novos IDs do painel PPV foram preservados.
+- assets/push2fast/account.js: módulo de conta publicado, com guarda para IDs de interface ausentes e proteção ao exibir o código de referência recém-criado.
+- assets/push2fast/css/member-mega.css: estilos do cadastro, convites e pedidos.
+- patches/core.js.patch: pequena alteração sobre o core.js publicado; NÃO substitui o core.js inteiro.
+
+INSTALAÇÃO
+1. Faça backup do repositório.
+2. Extraia este ZIP na raiz do repositório, permitindo substituir index.html e assets/push2fast/account.js e adicionar assets/push2fast/css/member-mega.css.
+3. Na raiz do repositório, execute: git apply patches/core.js.patch
+4. Faça commit e push para a branch publicada no GitHub Pages.
+5. Depois do deploy, teste em janela anônima e com uma conta que já tenha sessão.
+
+O core.js.patch foi preparado para o core.js atualmente publicado (import de account.js com versão 20261204membermega1 e import de live.js com versão 20261204sessionfix1). Se o seu core.js local for de outra revisão, não force a aplicação: confira o contexto do patch antes.
+
+CADASTRO E AUTENTICAÇÃO
+A tela envia à Oracle a ação POST `register`, com `name`, `referralCode` e `code`. O backend Oracle precisa ter a rota `register`, a tabela `member_referral_codes` e o consumo de vagas instalados. Se a tela voltar mas a Oracle responder que a ação é inválida/não existe, falta implantar o patch de backend de membros/referral de 04/12/2026.
+
+O código de referência só permite solicitar o cadastro com vagas autorizadas no backend. Cada membro continua criando seu próprio código individual; o login e a sessão individual de 7 dias continuam validados pela Oracle. O link de referência não substitui a autenticação.
+
+Este pacote não faz push nem altera o site publicado sozinho.
