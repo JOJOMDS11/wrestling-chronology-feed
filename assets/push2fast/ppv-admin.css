@@ -1,1 +1,263 @@
-.jojo-ppv-live-state{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.78rem;color:#a1a1aa;padding:5px 9px;border-radius:999px;background:#27272a}.jojo-ppv-live-state.is-live{color:#fff;background:#b91c1c;box-shadow:0 0 0 1px #ef4444 inset}
+/* JOJO Library — PPV Admin visual refresh (scoped, responsive) */
+#jojoPpvAdminManager {
+  --ppv-bg: #10111b;
+  --ppv-panel: #191b29;
+  --ppv-panel-2: #202337;
+  --ppv-line: rgba(255,255,255,.10);
+  --ppv-text: #f5f6ff;
+  --ppv-muted: #a9aec4;
+  --ppv-accent: #a78bfa;
+  --ppv-accent-2: #7c5ce0;
+  --ppv-green: #42d6a4;
+  --ppv-red: #ff7185;
+  color: var(--ppv-text);
+  width: min(100%, 1500px);
+  margin: 0 auto;
+  padding: clamp(14px, 2.2vw, 30px);
+  box-sizing: border-box;
+  color-scheme: dark;
+}
+#jojoPpvAdminManager *,
+#jojoPpvAdminManager *::before,
+#jojoPpvAdminManager *::after { box-sizing: border-box; }
+#jojoPpvAdminManager[hidden] { display: none !important; }
+
+#jojoPpvAdminManager .jojo-ppv-admin-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 22px; padding: clamp(20px, 3vw, 34px);
+  border: 1px solid var(--ppv-line); border-radius: 22px;
+  background: radial-gradient(circle at 90% 0%, rgba(167,139,250,.20), transparent 38%),
+              linear-gradient(135deg, #22243a, #151724 72%);
+  box-shadow: 0 18px 48px rgba(0,0,0,.22);
+}
+#jojoPpvAdminManager .jojo-ppv-admin-head > div:first-child { min-width: 0; }
+#jojoPpvAdminManager .eyebrow {
+  margin: 0 0 9px; color: #c4b5fd; font-size: .72rem;
+  font-weight: 800; letter-spacing: .14em;
+}
+#jojoPpvAdminManager .jojo-ppv-admin-head h2 {
+  margin: 0 0 10px; color: var(--ppv-text);
+  font-size: clamp(1.35rem, 2.4vw, 2rem); line-height: 1.2;
+}
+#jojoPpvAdminManager .jojo-ppv-admin-head p:not(.eyebrow) {
+  max-width: 760px; margin: 0; color: var(--ppv-muted); line-height: 1.6;
+}
+#jojoPpvAdminManager .jojo-ppv-admin-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+}
+#jojoPpvAdminManager .jojo-ppv-admin-head > .jojo-ppv-admin-actions {
+  justify-content: flex-end; flex: 0 0 auto;
+}
+#jojoPpvAdminManager button {
+  min-height: 39px; border: 1px solid rgba(196,181,253,.24);
+  border-radius: 11px; padding: 9px 13px;
+  color: #f8f7ff; background: #292b40; font: inherit;
+  font-size: .88rem; font-weight: 700; cursor: pointer;
+  transition: background .16s ease, border-color .16s ease, transform .16s ease;
+}
+#jojoPpvAdminManager button:hover:not(:disabled) {
+  background: #393451; border-color: rgba(196,181,253,.65); transform: translateY(-1px);
+}
+#jojoPpvAdminManager button:disabled { opacity: .42; cursor: not-allowed; transform: none; }
+#jojoPpvAdminManager button[type="submit"],
+#jojoPpvAdminManager #jojoPpvNewEvent {
+  background: linear-gradient(135deg, #8b6be8, #6848c8);
+  border-color: transparent; color: white;
+}
+#jojoPpvAdminManager .jojo-ppv-admin-metrics {
+  display: grid; grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 14px; margin: 18px 0;
+}
+#jojoPpvAdminManager .jojo-ppv-admin-metrics > div {
+  min-width: 0; padding: 18px 20px; border-radius: 17px;
+  border: 1px solid var(--ppv-line); background: linear-gradient(145deg, #202337, #171925);
+  box-shadow: 0 10px 28px rgba(0,0,0,.15);
+}
+#jojoPpvAdminManager .jojo-ppv-admin-metrics small {
+  display: block; color: var(--ppv-muted); font-size: .82rem; font-weight: 700;
+}
+#jojoPpvAdminManager .jojo-ppv-admin-metrics strong {
+  display: block; margin-top: 5px; color: #fff;
+  font-size: clamp(1.6rem, 3vw, 2.25rem); line-height: 1.1;
+}
+#jojoPpvAdminManager .jojo-ppv-admin-status,
+#jojoPpvAdminManager .jojo-ppv-members-status {
+  margin: 12px 0 18px; padding: 12px 15px; border: 1px solid var(--ppv-line);
+  border-radius: 12px; background: rgba(255,255,255,.035);
+  color: var(--ppv-muted); font-size: .88rem; line-height: 1.5;
+}
+#jojoPpvAdminManager .jojo-ppv-admin-status[data-error="true"] { color: #ffc0c9; border-color: rgba(255,113,133,.4); }
+#jojoPpvAdminManager .jojo-ppv-admin-block {
+  min-width: 0; margin: 18px 0; padding: clamp(16px, 2vw, 24px);
+  border: 1px solid var(--ppv-line); border-radius: 19px;
+  background: linear-gradient(160deg, rgba(32,35,55,.96), rgba(22,24,36,.98));
+  box-shadow: 0 12px 34px rgba(0,0,0,.16);
+}
+#jojoPpvAdminManager .jojo-ppv-admin-block > h3 {
+  display: flex; align-items: center; gap: 9px; margin: 0 0 18px;
+  color: #f4f1ff; font-size: 1.08rem; line-height: 1.35;
+}
+#jojoPpvAdminManager .jojo-ppv-admin-help { color: var(--ppv-muted); line-height: 1.55; }
+#jojoPpvAdminManager #jojoPpvEventsRows,
+#jojoPpvAdminManager #jojoPpvProductsRows,
+#jojoPpvAdminManager #jojoPpvGrantsRows,
+#jojoPpvAdminManager #jojoPpvSessionsRows,
+#jojoPpvAdminManager #jojoPpvMembersRows {
+  display: grid; grid-template-columns: minmax(0,1fr); gap: 11px; min-width: 0;
+}
+#jojoPpvAdminManager .jojo-ppv-admin-event,
+#jojoPpvAdminManager .jojo-ppv-admin-row,
+#jojoPpvAdminManager .jojo-ppv-member-row {
+  display: grid; grid-template-columns: minmax(0,1fr) auto;
+  align-items: center; gap: 12px 16px; min-width: 0;
+  padding: 15px; border: 1px solid var(--ppv-line); border-radius: 15px;
+  background: rgba(255,255,255,.035);
+}
+#jojoPpvAdminManager .jojo-ppv-admin-event {
+  grid-template-columns: 76px minmax(0,1fr) auto;
+  background: linear-gradient(100deg, rgba(255,255,255,.055), rgba(255,255,255,.02));
+}
+#jojoPpvAdminManager .jojo-ppv-admin-event-image {
+  width: 76px; height: 76px; display: grid; place-items: center;
+  overflow: hidden; border-radius: 12px; background: #2a2d43;
+  color: #d9d2ff; font-size: 1.8rem;
+}
+#jojoPpvAdminManager .jojo-ppv-admin-event-image img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+#jojoPpvAdminManager .jojo-ppv-admin-event-main,
+#jojoPpvAdminManager .jojo-ppv-admin-row > div:first-child,
+#jojoPpvAdminManager .jojo-ppv-member-main { min-width: 0; }
+#jojoPpvAdminManager .jojo-ppv-admin-event-main strong,
+#jojoPpvAdminManager .jojo-ppv-admin-row strong,
+#jojoPpvAdminManager .jojo-ppv-member-main strong {
+  display: block; color: #fff; font-size: .98rem; line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+#jojoPpvAdminManager .jojo-ppv-admin-event-main small,
+#jojoPpvAdminManager .jojo-ppv-admin-row small,
+#jojoPpvAdminManager .jojo-ppv-member-main small {
+  display: block; margin-top: 4px; color: var(--ppv-muted);
+  font-size: .8rem; line-height: 1.5; overflow-wrap: anywhere;
+}
+#jojoPpvAdminManager .jojo-ppv-admin-row > span {
+  justify-self: end; white-space: nowrap; border-radius: 999px;
+  padding: 5px 10px; font-size: .75rem; font-weight: 800;
+}
+#jojoPpvAdminManager .is-active { color: #8df0c8; background: rgba(66,214,164,.12); }
+#jojoPpvAdminManager .is-paused { color: #ffc0c9; background: rgba(255,113,133,.12); }
+#jojoPpvAdminManager .jojo-ppv-admin-pager {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+  gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--ppv-line);
+}
+#jojoPpvAdminManager .jojo-ppv-admin-pager span {
+  min-width: 150px; text-align: center; color: var(--ppv-muted); font-size: .85rem;
+}
+#jojoPpvAdminManager #jojoPpvProductForm,
+#jojoPpvAdminManager #jojoPpvEventForm,
+#jojoPpvAdminManager #jojoPpvProductEditForm,
+#jojoPpvAdminManager #jojoPpvGrantForm {
+  display: grid; grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 14px; min-width: 0;
+}
+#jojoPpvAdminManager label {
+  display: flex; flex-direction: column; gap: 7px; min-width: 0;
+  color: #d9dced; font-size: .84rem; font-weight: 700;
+}
+#jojoPpvAdminManager label.wide,
+#jojoPpvAdminManager .wide { grid-column: 1 / -1; }
+#jojoPpvAdminManager input:not([type="checkbox"]),
+#jojoPpvAdminManager select,
+#jojoPpvAdminManager textarea {
+  width: 100%; min-width: 0; min-height: 43px; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.14); padding: 10px 12px;
+  color: #f7f7ff; background: #111321; font: inherit; font-size: .9rem;
+}
+#jojoPpvAdminManager input::placeholder,
+#jojoPpvAdminManager textarea::placeholder { color: #858ba4; }
+#jojoPpvAdminManager input:focus,
+#jojoPpvAdminManager select:focus,
+#jojoPpvAdminManager textarea:focus {
+  outline: 2px solid rgba(167,139,250,.45); border-color: #a78bfa;
+}
+#jojoPpvAdminManager input[type="checkbox"] { width: 18px; height: 18px; accent-color: #a78bfa; }
+#jojoPpvAdminManager .checklabel { flex-direction: row; align-items: center; }
+#jojoPpvAdminManager .jojo-ppv-preview {
+  padding: 14px; border: 1px solid rgba(167,139,250,.25);
+  border-radius: 15px; background: rgba(167,139,250,.06);
+}
+#jojoPpvAdminManager .jojo-ppv-preview-head,
+#jojoPpvAdminManager .jojo-ppv-preview-top,
+#jojoPpvAdminManager .jojo-ppv-preview-bottom {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+}
+#jojoPpvAdminManager .jojo-ppv-preview-head { margin-bottom: 10px; color: #c4b5fd; font-size: .74rem; font-weight: 800; letter-spacing: .08em; }
+#jojoPpvAdminManager .jojo-ppv-preview-head small,
+#jojoPpvAdminManager .jojo-ppv-preview-card > small { color: var(--ppv-muted); font-size: .78rem; }
+#jojoPpvAdminManager .jojo-ppv-preview-card {
+  padding: 16px; border-radius: 12px; background: #17192a; border: 1px solid var(--ppv-line);
+}
+#jojoPpvAdminManager .jojo-ppv-preview-top span {
+  color: #d8ccff; background: rgba(167,139,250,.13);
+  border-radius: 999px; padding: 5px 9px; font-size: .7rem; font-weight: 800;
+}
+#jojoPpvAdminManager .jojo-ppv-preview-card > strong { display: block; margin: 12px 0 5px; font-size: 1.1rem; }
+#jojoPpvAdminManager .jojo-ppv-preview-card p { margin: 0 0 14px; color: var(--ppv-muted); }
+#jojoPpvAdminManager .jojo-ppv-preview-bottom { padding-top: 12px; border-top: 1px solid var(--ppv-line); }
+#jojoPpvAdminManager .jojo-ppv-preview-bottom strong { color: #a7f3d0; font-size: 1.2rem; }
+#jojoPpvAdminManager .jojo-ppv-members-toolbar { display: flex; gap: 10px; margin: 14px 0; }
+#jojoPpvAdminManager .jojo-ppv-members-toolbar input { flex: 1; }
+#jojoPpvAdminManager .jojo-ppv-member-row { grid-template-columns: 42px minmax(0,1fr) auto; }
+#jojoPpvAdminManager .jojo-ppv-member-avatar {
+  width: 42px; height: 42px; overflow: hidden; border-radius: 50%;
+  display: grid; place-items: center; background: #34304d; color: #e9ddff; font-weight: 800;
+}
+#jojoPpvAdminManager .jojo-ppv-member-avatar img { width: 100%; height: 100%; object-fit: cover; }
+#jojoPpvAdminManager .jojo-ppv-member-initial { font-size: 1rem; }
+#jojoPpvAdminManager .jojo-ppv-admin-empty {
+  margin: 0; padding: 20px; text-align: center; border: 1px dashed var(--ppv-line);
+  border-radius: 13px; color: var(--ppv-muted); background: rgba(255,255,255,.02);
+}
+#jojoPpvAdminManager dialog {
+  width: min(680px, calc(100% - 24px)); max-width: 680px; max-height: 90vh;
+  overflow: auto; padding: 22px; border: 1px solid rgba(196,181,253,.28);
+  border-radius: 19px; color: var(--ppv-text); background: #191b29;
+  box-shadow: 0 28px 90px rgba(0,0,0,.55);
+}
+#jojoPpvAdminManager dialog::backdrop { background: rgba(5,6,12,.78); backdrop-filter: blur(5px); }
+#jojoPpvAdminManager dialog h2 { margin: 0 0 18px; }
+#jojoPpvAdminManager .dialog-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 9px; grid-column: 1 / -1; }
+#jojoPpvAdminManager [hidden] { display: none !important; }
+
+@media (max-width: 900px) {
+  #jojoPpvAdminManager .jojo-ppv-admin-head { flex-direction: column; }
+  #jojoPpvAdminManager .jojo-ppv-admin-head > .jojo-ppv-admin-actions { justify-content: flex-start; }
+  #jojoPpvAdminManager .jojo-ppv-admin-event { grid-template-columns: 64px minmax(0,1fr); }
+  #jojoPpvAdminManager .jojo-ppv-admin-event > .jojo-ppv-admin-actions { grid-column: 1 / -1; justify-content: flex-start; }
+  #jojoPpvAdminManager .jojo-ppv-admin-event-image { width: 64px; height: 64px; }
+}
+@media (max-width: 620px) {
+  #jojoPpvAdminManager { padding: 10px; }
+  #jojoPpvAdminManager .jojo-ppv-admin-metrics { gap: 8px; }
+  #jojoPpvAdminManager .jojo-ppv-admin-metrics > div { padding: 12px; }
+  #jojoPpvAdminManager .jojo-ppv-admin-metrics small { font-size: .72rem; }
+  #jojoPpvAdminManager .jojo-ppv-admin-block { padding: 13px; }
+  #jojoPpvAdminManager #jojoPpvProductForm,
+  #jojoPpvAdminManager #jojoPpvEventForm,
+  #jojoPpvAdminManager #jojoPpvProductEditForm,
+  #jojoPpvAdminManager #jojoPpvGrantForm { grid-template-columns: minmax(0,1fr); }
+  #jojoPpvAdminManager label.wide,
+  #jojoPpvAdminManager .wide { grid-column: auto; }
+  #jojoPpvAdminManager .jojo-ppv-admin-event,
+  #jojoPpvAdminManager .jojo-ppv-admin-row,
+  #jojoPpvAdminManager .jojo-ppv-member-row { padding: 12px; }
+  #jojoPpvAdminManager .jojo-ppv-admin-event { grid-template-columns: 52px minmax(0,1fr); }
+  #jojoPpvAdminManager .jojo-ppv-admin-event-image { width: 52px; height: 62px; }
+  #jojoPpvAdminManager .jojo-ppv-admin-event-main { grid-column: 2; }
+  #jojoPpvAdminManager .jojo-ppv-admin-event > .jojo-ppv-admin-actions { grid-column: 1 / -1; }
+  #jojoPpvAdminManager .jojo-ppv-admin-actions { gap: 6px; }
+  #jojoPpvAdminManager .jojo-ppv-admin-actions button { flex: 1 1 auto; }
+  #jojoPpvAdminManager .jojo-ppv-members-toolbar { flex-direction: column; }
+  #jojoPpvAdminManager .jojo-ppv-admin-pager { justify-content: space-between; }
+  #jojoPpvAdminManager .jojo-ppv-admin-pager span { min-width: 0; order: -1; width: 100%; }
+}
