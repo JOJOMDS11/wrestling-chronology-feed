@@ -40,6 +40,7 @@ export function normalizeVideoTitle1946(title = '') {
   return String(title)
     .replace(/['’]([0-9]{2})(?![0-9])/g, (_, n) => ' ' + (Number(n) >= 70 ? '19' : '20') + n)
     .replace(/[_]+/g, ' ')
+    .replace(/\bpathbof\b/ig, 'path of')
     .replace(/\bpathof\b/ig, 'path of')
     .replace(/\s+/g, ' ')
     .trim();
