@@ -6,17 +6,12 @@
   const root = $('jojoPpvAdminManager');
   const nav = $('jojoPpvAdminNav');
   if (!root || !nav) return;
-  const PAGE_SIZE = 5;
-  let state = { events: [], products: [], grants: [], sessions: [] }, page = 1, editEventId = '';
+  const PAGE_SIZE = 5, MEMBER_PAGE_SIZE = 10;
+  let state = { events: [], products: [], grants: [], sessions: [] }, page = 1, editEventId = '', editProductId = '', members = [], memberPage = 1, selectedGrantMember = null;
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function token() {
-    for (const store of [window.sessionStorage, window.localStorage]) {
-      try {
-        const s=JSON.parse(store.getItem('jojo_member_session_v2')||'null');
-        if(s&&s.expiresAt>Date.now()&&/^jm1_[A-Za-z0-9_-]{43}$/.test(s.token||''))return s.token;
-      } catch (_) {}
-    }
-    return '';
+    try { const s=JSON.parse(localStorage.getItem('jojo_member_session_v2')||'null'); return s&&s.expiresAt>Date.now()&&/^jm1_[A-Za-z0-9_-]{43}$/.test(s.token||'')?s.token:''; }
+    catch (_) { return ''; }
   }
   async function request(path, options={}) {
     const value=token(); if(!value) throw Error('Sua sessão JOJO Library expirou. Entre novamente.');
@@ -31,11 +26,12 @@
   function toInput(v) { if(!v)return '';const d=new Date(v);if(Number.isNaN(d.getTime()))return '';return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}T${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; }
   function fromInput(v) { return v ? new Date(v).toISOString() : null; }
   function status(message, bad=false) { const el=$('jojoPpvAdminStatus'); if(el){el.textContent=message;el.dataset.error=bad?'true':'false';} }
-  nav.addEventListener('click', event => {
-    event.preventDefault(); event.stopImmediatePropagation();
+  function openAdmin(){
     if (!token()) { status('Entre novamente na JOJO Library para administrar PPVs.',true); return; }
     root.hidden=false; root.scrollIntoView({behavior:'smooth',block:'start'}); load();
-  }, true);
+  }
+  nav.addEventListener('click', event => { event.preventDefault(); event.stopImmediatePropagation(); openAdmin(); }, true);
+  document.addEventListener('jojo:admin-ppv-open', openAdmin);
   document.querySelectorAll('[data-st-admin]:not(#jojoPpvAdminNav)').forEach(button=>button.addEventListener('click',()=>{root.hidden=true;},true));
   $('jojoPpvAdminRefresh')?.addEventListener('click',load);
   $('jojoPpvAdminSync')?.addEventListener('click',async()=>{
@@ -59,15 +55,27 @@
       status(d.event?.watch_url?`Evento salvo. Link reservado: ${d.event.watch_url}`:'Evento salvo. Configure JOJO_WATCH_DOMAIN para gerar o endereço do Watch.');
     }catch(e){$('jojoPpvEventFeedback').textContent=e.message}finally{b.disabled=false}
   });
+  $('jojoPpvGrantCancel')?.addEventListener('click',()=> $('jojoPpvGrantDialog').close());
   $('jojoPpvGrantForm')?.addEventListener('submit',async event=>{
     event.preventDefault();const b=event.submitter;b.disabled=true;
     try{
+      if(!selectedGrantMember)throw Error('Selecione um membro da lista.');
       await request('/api/library/ppv-admin/grants/create',{method:'POST',body:JSON.stringify({
-        member_id:$('jojoPpvGrantMemberId').value.trim(),member_name:$('jojoPpvGrantMemberName').value.trim(),
-        event_id:$('jojoPpvGrantEvent').value,valid_until:fromInput($('jojoPpvGrantUntil').value),note:$('jojoPpvGrantNote').value.trim()
+        member_id:selectedGrantMember.id,member_name:selectedGrantMember.name,
+        event_id:$('jojoPpvGrantEvent').value,valid_until:null,note:'Cortesia administrativa concedida pelo painel JOJO Library'
       })});
-      $('jojoPpvGrantForm').reset();await load();status('Acesso manual concedido e registrado.');
-    }catch(e){status(e.message,true)}finally{b.disabled=false}
+      $('jojoPpvGrantDialog').close();await load();status(`Acesso concedido a ${selectedGrantMember.name}.`);
+    }catch(e){$('jojoPpvGrantFeedback').textContent=e.message}finally{b.disabled=false}
+  });
+  $('jojoPpvMembersRefresh')?.addEventListener('click',loadMembers);
+  $('jojoPpvMemberSearch')?.addEventListener('input',()=>{memberPage=1;renderMembers()});
+  $('jojoPpvMemberPrev')?.addEventListener('click',()=>{memberPage=Math.max(1,memberPage-1);renderMembers()});
+  $('jojoPpvMemberNext')?.addEventListener('click',()=>{memberPage=Math.min(Math.ceil(filteredMembers().length/MEMBER_PAGE_SIZE),memberPage+1);renderMembers()});
+  $('jojoPpvMembersRows')?.addEventListener('click',event=>{
+    const b=event.target.closest('[data-grant-member]');if(!b)return;
+    selectedGrantMember=members.find(m=>String(m.id)===b.dataset.grantMember);if(!selectedGrantMember)return;
+    $('jojoPpvGrantMemberLabel').textContent=`${selectedGrantMember.name} · ${selectedGrantMember.id}`;
+    $('jojoPpvGrantFeedback').textContent='';$('jojoPpvGrantEvent').value='';$('jojoPpvGrantDialog').showModal();
   });
   $('jojoPpvProductForm')?.addEventListener('submit',async event=>{
     event.preventDefault();const b=event.submitter;b.disabled=true;
@@ -82,9 +90,12 @@
       event.target.reset();$('jojoPpvScope').dispatchEvent(new Event('change'));await load();status('Oferta criada. Configure a publicação e confirme a vitrine.');
     }catch(e){status(e.message,true)}finally{b.disabled=false}
   });
+  ['jojoPpvProductName','jojoPpvBilling','jojoPpvScope','jojoPpvProductEvent','jojoPpvScopeKey','jojoPpvPrice','jojoPpvDays','jojoPpvProductDescription'].forEach(id=>{
+    $(id)?.addEventListener('input',updateProductPreview);$(id)?.addEventListener('change',updateProductPreview);
+  });
   $('jojoPpvScope')?.addEventListener('change',()=>{
     const eventMode=$('jojoPpvScope').value==='event';$('jojoPpvEventWrap').hidden=!eventMode;$('jojoPpvScopeKeyWrap').hidden=eventMode;
-    $('jojoPpvProductEvent').required=eventMode;$('jojoPpvScopeKey').required=!eventMode;
+    $('jojoPpvProductEvent').required=eventMode;$('jojoPpvScopeKey').required=!eventMode;updateProductPreview();
   });
   $('jojoPpvEventsRows')?.addEventListener('click',async event=>{
     const edit=event.target.closest('[data-edit-event]');if(edit){openEventDialog(state.events.find(x=>x.event_id===edit.dataset.editEvent));return;}
@@ -94,19 +105,62 @@
   });
   $('jojoPpvProductsRows')?.addEventListener('click',async event=>{
     const toggle=event.target.closest('[data-toggle-product]');if(toggle){toggle.disabled=true;try{await request('/api/library/ppv-admin/products/toggle',{method:'POST',body:JSON.stringify({product_id:toggle.dataset.toggleProduct})});await load()}catch(e){status(e.message,true)}finally{toggle.disabled=false}return;}
-    const edit=event.target.closest('[data-edit-product]');if(edit){const p=state.products.find(x=>x.id===edit.dataset.editProduct);if(!p)return;
-      const name=prompt('Nome da oferta:',p.name);if(name===null)return;
-      const description=prompt('Descrição:',p.description||'');if(description===null)return;
-      const price=prompt('Preço em reais (ex.: 1.00):',(Number(p.price_cents)/100).toFixed(2));if(price===null)return;
-      const days=prompt('Validade em dias (vazio = sem expiração):',p.access_days||'');if(days===null)return;
-      const scopeType=p.scope_type;
-      try{await request('/api/library/ppv-admin/products/save',{method:'POST',body:JSON.stringify({product_id:p.id,name,description,billing_type:p.billing_type,scope_type:scopeType,event_id:p.event_id,scope_key:p.scope_key,price_brl:price,access_days:days||null})});await load();status('Oferta atualizada.')}catch(e){status(e.message,true)}
-    }
+    const edit=event.target.closest('[data-edit-product]');if(edit){const p=state.products.find(x=>x.id===edit.dataset.editProduct);if(p)openProductDialog(p)}
   });
+  $('jojoPpvProductEditCancel')?.addEventListener('click',()=> $('jojoPpvProductDialog').close());
+  $('jojoPpvEditScope')?.addEventListener('change',syncEditScope);
+  $('jojoPpvProductEditForm')?.addEventListener('submit',async event=>{
+    event.preventDefault();const b=event.submitter;b.disabled=true;
+    try{
+      const scope=$('jojoPpvEditScope').value;
+      await request('/api/library/ppv-admin/products/save',{method:'POST',body:JSON.stringify({
+        product_id:editProductId,name:$('jojoPpvEditName').value.trim(),description:$('jojoPpvEditDescription').value.trim(),
+        billing_type:$('jojoPpvEditBilling').value,scope_type:scope,event_id:scope==='event'?$('jojoPpvEditEvent').value:null,
+        scope_key:scope==='event'?null:$('jojoPpvEditScopeKey').value.trim(),price_brl:$('jojoPpvEditPrice').value,
+        access_days:$('jojoPpvEditDays').value||null
+      })});
+      $('jojoPpvProductDialog').close();await load();status('Oferta atualizada.');
+    }catch(e){$('jojoPpvProductEditFeedback').textContent=e.message}finally{b.disabled=false}
+  });
+  $('jojoPpvProductDialog')?.addEventListener('close',()=>{editProductId='';$('jojoPpvProductEditForm').reset()});
+
   $('jojoPpvGrantsRows')?.addEventListener('click',async event=>{const b=event.target.closest('[data-revoke-grant]');if(!b)return;if(!confirm('Revogar este acesso PPV? O histórico será preservado.'))return;try{await request('/api/library/ppv-admin/grants/revoke',{method:'POST',body:JSON.stringify({grant_id:b.dataset.revokeGrant})});await load();status('Acesso revogado.')}catch(e){status(e.message,true)}});
   $('jojoPpvSessionsRows')?.addEventListener('click',async event=>{const b=event.target.closest('[data-revoke-session]');if(!b)return;if(!confirm('Encerrar esta sessão JOJO WATCH? O usuário precisará abrir o evento novamente.'))return;b.disabled=true;try{await request('/api/library/ppv-admin/sessions/revoke',{method:'POST',body:JSON.stringify({session_id:b.dataset.revokeSession})});await load();status('Sessão encerrada.')}catch(e){status(e.message,true);b.disabled=false}});
   $('jojoPpvEventPrev')?.addEventListener('click',()=>{page=Math.max(1,page-1);renderEvents()});
-  $('jojoPpvEventNext')?.addEventListener('click',()=>{page=Math.min(Math.ceil(state.events.length/PAGE_SIZE),page+1);renderEvents()});
+  $('jojoPpvEventNext')?.addEventListener('click',()=>{page=Math.min(Math.ceil(futureEvents().length/PAGE_SIZE),page+1);renderEvents()});
+
+  function updateProductPreview(){
+    if(!$('jojoPpvPreviewName'))return;
+    const scope=$('jojoPpvScope')?.value||'event',billing=$('jojoPpvBilling')?.value||'single';
+    const event=state.events.find(e=>e.event_id===$('jojoPpvProductEvent')?.value);
+    const target=scope==='event'?(event?`${String(event.event_date||'').slice(0,10)} · ${event.title}`:'Selecione um evento'):($('jojoPpvScopeKey')?.value.trim()||'Informe o show ou time');
+    const price=Number($('jojoPpvPrice')?.value||0),days=$('jojoPpvDays')?.value;
+    $('jojoPpvPreviewName').textContent=$('jojoPpvProductName').value.trim()||'Nome da oferta';
+    $('jojoPpvPreviewDescription').textContent=$('jojoPpvProductDescription').value.trim()||'A descrição aparecerá aqui.';
+    $('jojoPpvPreviewBilling').textContent=billing==='subscription'?'ASSINATURA':'COMPRA ÚNICA';
+    $('jojoPpvPreviewScope').textContent=scope==='event'?'EVENTO INDIVIDUAL':scope==='show'?'SHOW / MARCA':'TIME';
+    $('jojoPpvPreviewTarget').textContent=target;
+    $('jojoPpvPreviewPrice').textContent=Number.isFinite(price)?price.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'R$ 0,00';
+    $('jojoPpvPreviewValidity').textContent=days?`Validade: ${days} dia(s)`:'Sem expiração';
+  }
+  function syncEditScope(){const eventMode=$('jojoPpvEditScope').value==='event';$('jojoPpvEditEventWrap').hidden=!eventMode;$('jojoPpvEditScopeKeyWrap').hidden=eventMode;$('jojoPpvEditEvent').required=eventMode;$('jojoPpvEditScopeKey').required=!eventMode;}
+  function openProductDialog(p){
+    editProductId=p.id;$('jojoPpvEditName').value=p.name||'';$('jojoPpvEditBilling').value=p.billing_type||'single';$('jojoPpvEditScope').value=p.scope_type||'event';
+    const select=$('jojoPpvEditEvent');select.replaceChildren(new Option('Selecione o evento',''));
+    const entries=[...futureEvents()];const linked=state.events.find(e=>e.event_id===p.event_id);
+    if(linked&&!entries.some(e=>e.event_id===linked.event_id))entries.unshift(linked);
+    entries.forEach(e=>select.add(new Option(`${String(e.event_date||'').slice(0,10)} · ${e.title}${futureEvents().some(x=>x.event_id===e.event_id)?'':' · passado (vínculo atual)'}`,e.event_id)));
+    select.value=p.event_id||'';$('jojoPpvEditScopeKey').value=p.scope_key||'';$('jojoPpvEditPrice').value=(Number(p.price_cents||0)/100).toFixed(2);$('jojoPpvEditDays').value=p.access_days||'';$('jojoPpvEditDescription').value=p.description||'';
+    $('jojoPpvProductEditFeedback').textContent='';syncEditScope();$('jojoPpvProductDialog').showModal();
+  }
+  function filteredMembers(){const q=$('jojoPpvMemberSearch')?.value.trim().toLocaleLowerCase('pt-BR')||'';return members.filter(m=>!q||String(m.name||'').toLocaleLowerCase('pt-BR').includes(q)||String(m.id||'').toLocaleLowerCase('pt-BR').includes(q));}
+  function renderMembers(){
+    const rows=$('jojoPpvMembersRows');if(!rows)return;const list=filteredMembers(),max=Math.max(1,Math.ceil(list.length/MEMBER_PAGE_SIZE));memberPage=Math.min(memberPage,max);const part=list.slice((memberPage-1)*MEMBER_PAGE_SIZE,memberPage*MEMBER_PAGE_SIZE);rows.replaceChildren();
+    if(!part.length){rows.innerHTML='<p class="jojo-ppv-admin-empty">Nenhum membro encontrado.</p>';}
+    part.forEach(m=>{const item=document.createElement('article');item.className='jojo-ppv-member-row';const avatar=m.avatar&&/^https:\/\//i.test(m.avatar)?`<img src="${esc(m.avatar)}" alt="" loading="lazy">`:'<span class="jojo-ppv-member-initial">'+esc(String(m.name||'?').slice(0,1).toUpperCase())+'</span>';item.innerHTML=`<div class="jojo-ppv-member-avatar">${avatar}</div><div class="jojo-ppv-member-main"><strong>${esc(m.name||'Membro')}</strong><small>${esc(m.id)} · ${esc(m.role||'member')}${m.online?' · Online':''}</small></div><button type="button" data-grant-member="${esc(m.id)}">Conceder acesso</button>`;rows.append(item)});
+    $('jojoPpvMemberPageLabel').textContent=`Página ${memberPage} de ${max} · ${list.length} membros`;$('jojoPpvMemberPrev').disabled=memberPage<=1;$('jojoPpvMemberNext').disabled=memberPage>=max;
+  }
+  async function loadMembers(){const label=$('jojoPpvMembersStatus');if(label)label.textContent='Carregando membros JOJO Library…';const button=$('jojoPpvMembersRefresh');if(button)button.disabled=true;try{const d=await request('/api/library/ppv-admin/members');members=Array.isArray(d.members)?d.members:[];memberPage=1;renderMembers();if(label)label.textContent=`${members.length} membro(s) disponível(is) para concessão de acesso.`;}catch(e){if(label)label.textContent=e.message;}finally{if(button)button.disabled=false}}
 
   function openEventDialog(item){
     editEventId=item?.event_id||'';$('jojoPpvEventDialogTitle').textContent=item?'Editar evento':'Cadastrar evento';
@@ -117,23 +171,25 @@
     $('jojoPpvClose').value=toInput(item?.access_close_at);$('jojoPpvFeatured').checked=item?.featured===true;
     $('jojoPpvOrder').value=item?.display_order??0;$('jojoPpvEventFeedback').textContent='';$('jojoPpvEventDialog').showModal();
   }
+  function futureEvents(){const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const now=Date.now();return state.events.filter(e=>{if(e.event_starts_at){const t=new Date(e.event_starts_at).getTime();return Number.isFinite(t)&&t>=now;}const day=String(e.event_date||'').slice(0,10);return /^\d{4}-\d{2}-\d{2}$/.test(day)&&day>=today;});}
   function fillSelects(){
-    const entries=state.events;
+    const entries=futureEvents();
     const select=$('jojoPpvProductEvent'),old=select.value;select.replaceChildren(new Option('Selecione o evento',''));
     entries.forEach(e=>select.add(new Option(`${String(e.event_date||'').slice(0,10)} · ${e.title}`,e.event_id)));
     if(entries.some(e=>e.event_id===old))select.value=old;
-    const grant=$('jojoPpvGrantEvent');if(grant){const oldGrant=grant.value;grant.replaceChildren(new Option('Selecione o evento',''));entries.forEach(e=>grant.add(new Option(`${String(e.event_date||'').slice(0,10)} · ${e.title}`,e.event_id)));if(entries.some(e=>e.event_id===oldGrant))grant.value=oldGrant;}
+    const grant=$('jojoPpvGrantEvent');if(grant){grant.replaceChildren(new Option('Selecione o evento',''));entries.forEach(e=>grant.add(new Option(`${String(e.event_date||'').slice(0,10)} · ${e.title}`,e.event_id)));}
+    updateProductPreview();
   }
   function renderEvents(){
-    const rows=$('jojoPpvEventsRows'),max=Math.max(1,Math.ceil(state.events.length/PAGE_SIZE));page=Math.min(page,max);
-    const part=state.events.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE);
-    rows.innerHTML=part.length?'':'<p class="jojo-ppv-admin-empty">Nenhum evento cadastrado. Importe novidades ou cadastre manualmente.</p>';
+    const future=futureEvents();const rows=$('jojoPpvEventsRows'),max=Math.max(1,Math.ceil(future.length/PAGE_SIZE));page=Math.min(page,max);
+    const part=future.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE);
+    rows.innerHTML=part.length?'':'<p class="jojo-ppv-admin-empty">Nenhum evento futuro cadastrado. Importe novidades ou cadastre manualmente.</p>';
     part.forEach(e=>{
       const article=document.createElement('article');article.className='jojo-ppv-admin-event';
       article.innerHTML=`<div class="jojo-ppv-admin-event-image">${e.poster_url?`<img src="${esc(e.poster_url)}" alt="" loading="lazy">`:'🎟️'}</div><div class="jojo-ppv-admin-event-main"><strong>${esc(e.title)}</strong><small>${esc(e.company)} · ${esc(dateTime(e.event_starts_at||e.event_date))} · ${e.featured?'⭐ Destaque':'Sem destaque'}</small><small>Publicação: ${e.publish_at?esc(dateTime(e.publish_at)):'Imediata'} · Venda: ${e.sale_enabled?'Publicada':'Rascunho'} · ${Number(e.product_count)||0} oferta(s)</small><small>${e.watch_url?'Link Watch: '+esc(e.watch_url):'Link Watch pendente de domínio-base'}</small></div><div class="jojo-ppv-admin-actions"><button type="button" data-edit-event="${esc(e.event_id)}">Editar</button><button type="button" data-copy-watch="${esc(e.event_id)}" ${e.watch_url?'':'disabled'}>Copiar link</button><button type="button" data-open-watch="${esc(e.event_id)}" ${e.watch_url?'':'disabled'}>Abrir controles</button><button type="button" data-rotate-watch="${esc(e.event_id)}">Gerar / renovar link</button></div>`;
       rows.append(article);
     });
-    $('jojoPpvEventPageLabel').textContent=`Página ${page} de ${max} · ${state.events.length} eventos`;
+    $('jojoPpvEventPageLabel').textContent=`Página ${page} de ${max} · ${future.length} eventos futuros`;
     $('jojoPpvEventPrev').disabled=page<=1;$('jojoPpvEventNext').disabled=page>=max;
   }
   function renderProducts(){
@@ -159,8 +215,8 @@
   async function load(){
     status('Carregando administração PPV…');
     try{const data=await request('/api/library/ppv-admin/dashboard');state={events:data.events||[],products:data.products||[],grants:data.grants||[],sessions:data.sessions||[]};
-      $('jojoPpvMetricEvents').textContent=state.events.length;$('jojoPpvMetricProducts').textContent=state.products.length;$('jojoPpvMetricAccess').textContent=state.grants.filter(x=>x.status==='active').length;
-      renderEvents();renderProducts();renderGrants();renderSessions();fillSelects();status(`Administração carregada · ${state.events.length} evento(s), ${state.products.length} oferta(s), ${state.sessions.length} sessão(ões) ativa(s).`);
+      $('jojoPpvMetricEvents').textContent=futureEvents().length;$('jojoPpvMetricProducts').textContent=state.products.length;$('jojoPpvMetricAccess').textContent=state.grants.filter(x=>x.status==='active').length;
+      renderEvents();renderProducts();renderGrants();renderSessions();fillSelects();status(`Administração carregada · ${futureEvents().length} evento(s) futuro(s), ${state.products.length} oferta(s), ${state.sessions.length} sessão(ões) ativa(s).`);loadMembers();
     }catch(e){status(e.message,true);$('jojoPpvEventsRows').innerHTML=`<p class="jojo-ppv-admin-error">${esc(e.message)}</p>`}
   }
 })();
