@@ -40,6 +40,7 @@ const PPV_MAX_SESSIONS_PER_MEMBER = 2;
 const PPV_ORACLE_API = process.env.JOJO_ORACLE_API_URL || 'https://jojo-wrestling.tail90c651.ts.net/api/jojo-monitor/live/chat';
 const PPV_SITE_URL = String(process.env.BASE_URL || '').replace(/\/$/, '');
 const PPV_CATALOG_URL = process.env.JOJO_CATALOG_URL || 'https://jojomds11.github.io/wrestling-chronology-feed/updates.json';
+const PPV_SCHEDULE_URL = process.env.JOJO_SCHEDULE_URL || 'https://raw.githubusercontent.com/JOJOMDS11/wrestling-chronology-feed/main/config/schedule_exceptions.json';
 
 function ppvOracleServiceHeaders() {
     const secret = require('fs').readFileSync('/etc/jojo-ppv-service.key', 'utf8').trim();
@@ -136,30 +137,50 @@ function ppvSafeText(v, max = 255) { return String(v || '').trim().slice(0, max)
 function ppvValidEmail(v) { return typeof v === 'string' && v.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
 
 async function ppvSyncCatalogFromOfficial() {
-    const response = await axios.get(PPV_CATALOG_URL, { timeout: 20000, responseType: 'json' });
-    const feed = Array.isArray(response.data?.events) ? response.data.events : [];
+    const [catalogResult, scheduleResult] = await Promise.allSettled([
+        axios.get(PPV_CATALOG_URL, { timeout: 20000, responseType: 'json' }),
+        axios.get(PPV_SCHEDULE_URL, { timeout: 20000, responseType: 'json' })
+    ]);
+    if (catalogResult.status !== 'fulfilled') throw catalogResult.reason;
+    const catalogEvents = Array.isArray(catalogResult.value.data?.events) ? catalogResult.value.data.events : [];
+    const curatedEvents = scheduleResult.status === 'fulfilled' && Array.isArray(scheduleResult.value.data?.events)
+        ? scheduleResult.value.data.events : [];
+    const byId = new Map();
+    for (const ev of [...catalogEvents, ...curatedEvents]) {
+        const id = ppvSafeText(ev.id, 220);
+        if (!id) continue;
+        const old = byId.get(id);
+        if (!old) byId.set(id, { ...ev });
+        else byId.set(id, { ...old, ...ev, sources: [...(old.sources || []), ...(ev.sources || [])] });
+    }
+    const feed = [...byId.values()];
     let imported = 0;
     for (const ev of feed) {
         const eventId = ppvSafeText(ev.id, 220), title = ppvSafeText(ev.title || ev.show, 255);
         const date = String(ev.date || '').slice(0, 10);
-        if (!eventId || !title || !/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+        if (!eventId || !title || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) continue;
         const company = ppvSafeText(ev.company || 'other', 60).toLowerCase();
         const showName = ppvSafeText(ev.show || '', 160);
-        const poster = String(ev.poster || ev.thumbnail || '').startsWith('https://') ? String(ev.poster || ev.thumbnail).slice(0, 2000) : null;
+        const posterValue = ev.poster || ev.thumbnail || ev.cover_url || ev.card_url || '';
+        const poster = String(posterValue).startsWith('https://') ? String(posterValue).slice(0, 2000) : null;
         const official = String(ev.official_url || '').startsWith('https://') ? String(ev.official_url).slice(0, 2000) : null;
+        const startsRaw = ev.event_starts_at || ev.start_at || null;
+        const startsAt = startsRaw && Number.isFinite(new Date(startsRaw).getTime()) ? new Date(startsRaw).toISOString() : null;
         await db.rows(`INSERT INTO public.ppv_events
-            (event_id, company, show_name, title, event_date, poster_url, official_url, source_status, imported_from, imported_at)
-            VALUES ($1,$2,$3,$4,$5::date,$6,$7,$8,'jojo_library_updates',NOW())
+            (event_id, company, show_name, title, event_date, event_starts_at, poster_url, official_url, source_status, imported_from, imported_at)
+            VALUES ($1,$2,$3,$4,$5::date,$6::timestamptz,$7,$8,$9,'jojo_library_catalog',NOW())
             ON CONFLICT (event_id) DO UPDATE SET company=EXCLUDED.company, show_name=EXCLUDED.show_name,
                 title=EXCLUDED.title, event_date=EXCLUDED.event_date,
+                event_starts_at=COALESCE(EXCLUDED.event_starts_at, ppv_events.event_starts_at),
                 poster_url=COALESCE(EXCLUDED.poster_url, ppv_events.poster_url),
                 official_url=COALESCE(EXCLUDED.official_url, ppv_events.official_url),
                 source_status=EXCLUDED.source_status, imported_at=NOW(), updated_at=NOW()`,
-            [eventId, company, showName, title, date, poster, official,
+            [eventId, company, showName, title, date, startsAt, poster, official,
                 ppvSafeText(ev.status || (Array.isArray(ev.sources) && ev.sources.length ? 'video_available' : 'reference'), 80)]);
         imported++;
     }
-    return { imported, seen: feed.length };
+    return { imported, seen: feed.length, curated: curatedEvents.length,
+        schedule_source: scheduleResult.status === 'fulfilled' ? 'available' : 'unavailable' };
 }
 
 // ================== PRODUTOS ==================
