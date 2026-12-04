@@ -14,7 +14,8 @@ function jojoSetMember(d){if(d.token){try{var channel=new BroadcastChannel('jojo
 
 function jojoPublishFavoriteCompanies(){
  var member=__jojoRuntime.jojoMember||{},codes=Array.isArray(__jojoRuntime.jojoPrefs?.companies)?__jojoRuntime.jojoPrefs.companies.slice():[];
- var detail={memberId:String(member.id??''),codes,labels:codes.map(code=>__jojoRuntime.names[code]||code)};
+ var shows=Array.isArray(__jojoRuntime.jojoPrefs?.shows)?__jojoRuntime.jojoPrefs.shows.slice():[];
+ var detail={memberId:String(member.id??''),codes,labels:codes.map(code=>__jojoRuntime.names[code]||code),shows};
  try{window.__jojoFavoriteCompanies=detail;window.dispatchEvent(new CustomEvent('jojo:favorite-companies',{detail}));}catch(e){}
 }
 window.__jojoPublishFavoriteCompanies=jojoPublishFavoriteCompanies;
