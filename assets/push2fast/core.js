@@ -1379,7 +1379,7 @@ function start(){if(!started){let restore='';try{restore=sessionStorage.getItem(
 function lock(){jojoLogout()}
 $('gateForm').addEventListener('submit',async function(e){e.preventDefault();var input=$('gatePassword'),button=$('gateSubmit');button.disabled=true;txt($('gateError'),'Verificando na Oracle…');try{var d=await jojoAccount('login',{code:input.value.trim()});input.value='';await jojoStartAccount(d)}catch(err){txt($('gateError'),err.message||'Não foi possível entrar')}finally{button.disabled=false}});
 $('gateShowRegister').addEventListener('click',function(){$('gateForm').hidden=true;$('gateRegisterForm').hidden=false;$('gateError').textContent='';$('gateRegisterName').focus()});$('gateShowLogin').addEventListener('click',function(){$('gateRegisterForm').hidden=true;$('gateForm').hidden=false;$('gateError').textContent='';$('gatePassword').focus()});$('gateRegisterForm').addEventListener('submit',async function(e){e.preventDefault();var button=$('gateRegisterSubmit');button.disabled=true;txt($('gateError'),'Validando convite e criando sua conta na Oracle…');try{var d=await jojoAccount('register',{name:$('gateRegisterName').value,referralCode:$('gateRegisterReferral').value.trim(),code:$('gateRegisterPassword').value});$('gateRegisterForm').reset();await jojoStartAccount(d)}catch(err){txt($('gateError'),err.message||'Não foi possível criar a conta')}finally{button.disabled=false}});
-try{localStorage.removeItem(jojoSessionKey)}catch(e){}
+// Preserve the Library session across JOJO WATCH round-trips.
 async function jojoCompleteWatchLogin(){
   let pending=null;
   try{pending=JSON.parse(sessionStorage.getItem('jojo_watch_login_pending_v1')||'null')}catch(e){}
