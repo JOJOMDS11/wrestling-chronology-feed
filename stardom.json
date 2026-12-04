@@ -2521,6 +2521,27 @@
         "sources": []
       },
       {
+        "id": "stardom:2026-10-18:path-of-thunder-2026",
+        "company": "stardom",
+        "date": "2026-10-18",
+        "year": 2026,
+        "title": "STARDOM Path of Thunder 2026",
+        "aliases": [
+          "Path of Thunder",
+          "PATH OF THUNDER",
+          "PATHOF THUNDER",
+          "PATHBOF THUNDER"
+        ],
+        "show": "PPVs / Eventos especiais",
+        "eventType": "ppv",
+        "cagematchId": "465612",
+        "cagematchUrl": "https://www.cagematch.net/?id=1&nr=465612",
+        "official_url": "https://wwr-stardom.com/en/schedule/20261018-utsunomiya/",
+        "provisional": false,
+        "sources": [],
+        "status": "awaiting_video"
+      },
+      {
         "id": "stardom:2026-11-01:16th-goddesses-of-stardom-tag-league-opening-night",
         "company": "stardom",
         "date": "2026-11-01",
