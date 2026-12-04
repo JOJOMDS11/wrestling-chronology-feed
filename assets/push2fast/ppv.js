@@ -145,7 +145,7 @@
     card.className=`jojo-ppv-card ${state.owned?'is-owned':''} ${product.featured?'is-featured':''}`;
     card.dataset.productId=String(product.id||''); card.dataset.accessState=state.state;
     const cover=document.createElement('div');cover.className='jojo-ppv-cover';
-    if(product.poster_url){const img=document.createElement('img');img.src=product.poster_url;img.alt=`Capa de ${product.event_title||product.name}`;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>{img.remove();cover.textContent='JOJO PPV'};cover.append(img)}else cover.textContent='JOJO PPV';
+    const coverUrl=product.product_image_url||product.poster_url;if(coverUrl){const img=document.createElement('img');img.src=coverUrl;img.alt=`Capa de ${product.event_title||product.name}`;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>{img.remove();cover.textContent='JOJO PPV'};cover.append(img)}else cover.textContent='JOJO PPV';
     if(product.featured){const tag=document.createElement('span');tag.className='jojo-ppv-featured';tag.textContent='⭐ EM DESTAQUE';cover.append(tag)}
     const body=document.createElement('div');body.className='jojo-ppv-card-body';
     const title=document.createElement('h3');title.textContent=product.event_title||product.name;

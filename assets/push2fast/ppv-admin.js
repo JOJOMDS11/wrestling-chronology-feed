@@ -10,15 +10,8 @@
   let state = { events: [], products: [], grants: [], sessions: [] }, page = 1, editEventId = '', editProductId = '', members = [], memberPage = 1, selectedGrantMember = null;
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function token() {
-    // JOJO Library stores the member session in sessionStorage. localStorage is
-    // checked only as a legacy fallback for older sessions.
-    for (const store of [window.sessionStorage, window.localStorage]) {
-      try {
-        const s = JSON.parse(store.getItem('jojo_member_session_v2') || 'null');
-        if (s && Number(s.expiresAt) > Date.now() && /^jm1_[A-Za-z0-9_-]{43}$/.test(s.token || '')) return s.token;
-      } catch (_) {}
-    }
-    return '';
+    try { const s=JSON.parse(localStorage.getItem('jojo_member_session_v2')||'null'); return s&&s.expiresAt>Date.now()&&/^jm1_[A-Za-z0-9_-]{43}$/.test(s.token||'')?s.token:''; }
+    catch (_) { return ''; }
   }
   async function request(path, options={}) {
     const value=token(); if(!value) throw Error('Sua sessão JOJO Library expirou. Entre novamente.');
@@ -92,18 +85,23 @@
         name:$('jojoPpvProductName').value,description:$('jojoPpvProductDescription').value,
         billing_type:$('jojoPpvBilling').value,scope_type:scope,event_id:scope==='event'?$('jojoPpvProductEvent').value:null,
         scope_key:scope==='event'?null:$('jojoPpvScopeKey').value,price_brl:$('jojoPpvPrice').value,
-        access_days:$('jojoPpvDays').value||null
+        access_days:$('jojoPpvBilling').value==='single'?($('jojoPpvDays').value||null):null,
+        access_months:$('jojoPpvBilling').value==='subscription'?$('jojoPpvMonths').value:null,
+        image_url:$('jojoPpvImage').value.trim(),event_date:$('jojoPpvScope').value==='event'?$('jojoPpvProductEventDate').value:null
       })});
       event.target.reset();$('jojoPpvScope').dispatchEvent(new Event('change'));await load();status('Oferta criada. Configure a publicação e confirme a vitrine.');
     }catch(e){status(e.message,true)}finally{b.disabled=false}
   });
-  ['jojoPpvProductName','jojoPpvBilling','jojoPpvScope','jojoPpvProductEvent','jojoPpvScopeKey','jojoPpvPrice','jojoPpvDays','jojoPpvProductDescription'].forEach(id=>{
+  ['jojoPpvProductName','jojoPpvBilling','jojoPpvScope','jojoPpvProductEvent','jojoPpvProductEventDate','jojoPpvScopeKey','jojoPpvPrice','jojoPpvDays','jojoPpvMonths','jojoPpvImage','jojoPpvProductDescription'].forEach(id=>{
     $(id)?.addEventListener('input',updateProductPreview);$(id)?.addEventListener('change',updateProductPreview);
   });
   $('jojoPpvScope')?.addEventListener('change',()=>{
-    const eventMode=$('jojoPpvScope').value==='event';$('jojoPpvEventWrap').hidden=!eventMode;$('jojoPpvScopeKeyWrap').hidden=eventMode;
-    $('jojoPpvProductEvent').required=eventMode;$('jojoPpvScopeKey').required=!eventMode;updateProductPreview();
+    const eventMode=$('jojoPpvScope').value==='event';$('jojoPpvEventWrap').hidden=!eventMode;$('jojoPpvEventDateWrap').hidden=!eventMode;$('jojoPpvScopeKeyWrap').hidden=eventMode;
+    $('jojoPpvProductEvent').required=eventMode;$('jojoPpvProductEventDate').required=eventMode;$('jojoPpvScopeKey').required=!eventMode;updateProductPreview();
   });
+  $('jojoPpvBilling')?.addEventListener('change',()=>{const sub=$('jojoPpvBilling').value==='subscription';$('jojoPpvDaysWrap').hidden=sub;$('jojoPpvMonthsWrap').hidden=!sub;$('jojoPpvMonths').required=sub;if(sub&&$('jojoPpvScope').value==='event'){$('jojoPpvScope').value='show';$('jojoPpvScope').dispatchEvent(new Event('change'));}else if(!sub&&$('jojoPpvScope').value!=='event'){$('jojoPpvScope').value='event';$('jojoPpvScope').dispatchEvent(new Event('change'));}updateProductPreview();});
+  $('jojoPpvProductEvent')?.addEventListener('change',()=>{const e=state.events.find(x=>x.event_id===$('jojoPpvProductEvent').value);if(e)$('jojoPpvProductEventDate').value=String(e.event_date||'').slice(0,10);});
+  $('jojoPpvEditEvent')?.addEventListener('change',()=>{const e=state.events.find(x=>x.event_id===$('jojoPpvEditEvent').value);if(e)$('jojoPpvEditEventDate').value=String(e.event_date||'').slice(0,10);});
   $('jojoPpvEventsRows')?.addEventListener('click',async event=>{
     const edit=event.target.closest('[data-edit-event]');if(edit){openEventDialog(state.events.find(x=>x.event_id===edit.dataset.editEvent));return;}
     const copy=event.target.closest('[data-copy-watch]');if(copy){const item=state.events.find(x=>x.event_id===copy.dataset.copyWatch);if(!item?.watch_url)return status('Configure JOJO_WATCH_DOMAIN no backend para gerar o link.',true);try{await navigator.clipboard.writeText(item.watch_url);status('Link privado copiado. O endereço não substitui a autenticação.')}catch(_){status(item.watch_url)}return;}
@@ -115,7 +113,7 @@
     const edit=event.target.closest('[data-edit-product]');if(edit){const p=state.products.find(x=>x.id===edit.dataset.editProduct);if(p)openProductDialog(p)}
   });
   $('jojoPpvProductEditCancel')?.addEventListener('click',()=> $('jojoPpvProductDialog').close());
-  $('jojoPpvEditScope')?.addEventListener('change',syncEditScope);
+  $('jojoPpvEditScope')?.addEventListener('change',syncEditScope);$('jojoPpvEditBilling')?.addEventListener('change',syncEditBilling);
   $('jojoPpvProductEditForm')?.addEventListener('submit',async event=>{
     event.preventDefault();const b=event.submitter;b.disabled=true;
     try{
@@ -124,7 +122,9 @@
         product_id:editProductId,name:$('jojoPpvEditName').value.trim(),description:$('jojoPpvEditDescription').value.trim(),
         billing_type:$('jojoPpvEditBilling').value,scope_type:scope,event_id:scope==='event'?$('jojoPpvEditEvent').value:null,
         scope_key:scope==='event'?null:$('jojoPpvEditScopeKey').value.trim(),price_brl:$('jojoPpvEditPrice').value,
-        access_days:$('jojoPpvEditDays').value||null
+        access_days:$('jojoPpvEditBilling').value==='single'?($('jojoPpvEditDays').value||null):null,
+        access_months:$('jojoPpvEditBilling').value==='subscription'?$('jojoPpvEditMonths').value:null,
+        image_url:$('jojoPpvEditImage').value.trim(),event_date:$('jojoPpvEditScope').value==='event'?$('jojoPpvEditEventDate').value:null
       })});
       $('jojoPpvProductDialog').close();await load();status('Oferta atualizada.');
     }catch(e){$('jojoPpvProductEditFeedback').textContent=e.message}finally{b.disabled=false}
@@ -141,23 +141,24 @@
     const scope=$('jojoPpvScope')?.value||'event',billing=$('jojoPpvBilling')?.value||'single';
     const event=state.events.find(e=>e.event_id===$('jojoPpvProductEvent')?.value);
     const target=scope==='event'?(event?`${String(event.event_date||'').slice(0,10)} · ${event.title}`:'Selecione um evento'):($('jojoPpvScopeKey')?.value.trim()||'Informe o show ou time');
-    const price=Number($('jojoPpvPrice')?.value||0),days=$('jojoPpvDays')?.value;
+    const price=Number($('jojoPpvPrice')?.value||0),days=$('jojoPpvDays')?.value,months=$('jojoPpvMonths')?.value;
     $('jojoPpvPreviewName').textContent=$('jojoPpvProductName').value.trim()||'Nome da oferta';
     $('jojoPpvPreviewDescription').textContent=$('jojoPpvProductDescription').value.trim()||'A descrição aparecerá aqui.';
     $('jojoPpvPreviewBilling').textContent=billing==='subscription'?'ASSINATURA':'COMPRA ÚNICA';
     $('jojoPpvPreviewScope').textContent=scope==='event'?'EVENTO INDIVIDUAL':scope==='show'?'SHOW / MARCA':'TIME';
     $('jojoPpvPreviewTarget').textContent=target;
     $('jojoPpvPreviewPrice').textContent=Number.isFinite(price)?price.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'R$ 0,00';
-    $('jojoPpvPreviewValidity').textContent=days?`Validade: ${days} dia(s)`:'Sem expiração';
+    $('jojoPpvPreviewValidity').textContent=billing==='subscription'?`Assinatura: ${months||1} mês(es)`:days?`Validade: ${days} dia(s)`:'Sem expiração';
   }
-  function syncEditScope(){const eventMode=$('jojoPpvEditScope').value==='event';$('jojoPpvEditEventWrap').hidden=!eventMode;$('jojoPpvEditScopeKeyWrap').hidden=eventMode;$('jojoPpvEditEvent').required=eventMode;$('jojoPpvEditScopeKey').required=!eventMode;}
+  function syncEditScope(){const eventMode=$('jojoPpvEditScope').value==='event';$('jojoPpvEditEventWrap').hidden=!eventMode;$('jojoPpvEditEventDateWrap').hidden=!eventMode;$('jojoPpvEditScopeKeyWrap').hidden=eventMode;$('jojoPpvEditEvent').required=eventMode;$('jojoPpvEditEventDate').required=eventMode;$('jojoPpvEditScopeKey').required=!eventMode;syncEditBilling();}
+  function syncEditBilling(){const sub=$('jojoPpvEditBilling').value==='subscription';$('jojoPpvEditDaysWrap').hidden=sub;$('jojoPpvEditMonthsWrap').hidden=!sub;$('jojoPpvEditDays').required=false;$('jojoPpvEditMonths').required=sub;if(sub&&$('jojoPpvEditScope').value==='event'){$('jojoPpvEditScope').value='show';syncEditScope();}else if(!sub&&$('jojoPpvEditScope').value!=='event'){$('jojoPpvEditScope').value='event';syncEditScope();}}
   function openProductDialog(p){
-    editProductId=p.id;$('jojoPpvEditName').value=p.name||'';$('jojoPpvEditBilling').value=p.billing_type||'single';$('jojoPpvEditScope').value=p.scope_type||'event';
+    editProductId=p.id;$('jojoPpvEditName').value=p.name||'';$('jojoPpvEditBilling').value=p.billing_type||'single';$('jojoPpvEditScope').value=p.scope_type||'event';if(p.billing_type==='subscription'&&$('jojoPpvEditScope').value==='event')$('jojoPpvEditScope').value='show';
     const select=$('jojoPpvEditEvent');select.replaceChildren(new Option('Selecione o evento',''));
     const entries=[...futureEvents()];const linked=state.events.find(e=>e.event_id===p.event_id);
     if(linked&&!entries.some(e=>e.event_id===linked.event_id))entries.unshift(linked);
     entries.forEach(e=>select.add(new Option(`${String(e.event_date||'').slice(0,10)} · ${e.title}${futureEvents().some(x=>x.event_id===e.event_id)?'':' · passado (vínculo atual)'}`,e.event_id)));
-    select.value=p.event_id||'';$('jojoPpvEditScopeKey').value=p.scope_key||'';$('jojoPpvEditPrice').value=(Number(p.price_cents||0)/100).toFixed(2);$('jojoPpvEditDays').value=p.access_days||'';$('jojoPpvEditDescription').value=p.description||'';
+    select.value=p.event_id||'';$('jojoPpvEditScopeKey').value=p.scope_key||'';$('jojoPpvEditPrice').value=(Number(p.price_cents||0)/100).toFixed(2);$('jojoPpvEditDays').value=p.access_days||'';$('jojoPpvEditMonths').value=p.access_months||1;$('jojoPpvEditImage').value=p.image_url||'';$('jojoPpvEditEventDate').value=String(linked?.event_date||p.event_date||'').slice(0,10);$('jojoPpvEditDescription').value=p.description||'';
     $('jojoPpvProductEditFeedback').textContent='';syncEditScope();$('jojoPpvProductDialog').showModal();
   }
   function filteredMembers(){const q=$('jojoPpvMemberSearch')?.value.trim().toLocaleLowerCase('pt-BR')||'';return members.filter(m=>!q||String(m.name||'').toLocaleLowerCase('pt-BR').includes(q)||String(m.id||'').toLocaleLowerCase('pt-BR').includes(q));}
@@ -201,7 +202,7 @@
   }
   function renderProducts(){
     const rows=$('jojoPpvProductsRows');rows.innerHTML=state.products.length?'':'<p class="jojo-ppv-admin-empty">Nenhuma oferta criada.</p>';
-    state.products.forEach(p=>{const article=document.createElement('article');article.className='jojo-ppv-admin-row';article.innerHTML=`<div><strong>${esc(p.name)}</strong><small>${esc(p.event_title||p.scope_type+': '+p.scope_key)} · ${(Number(p.price_cents)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})} · ${p.access_days?esc(p.access_days)+' dias':'Sem expiração'}</small></div><span class="${p.active?'is-active':'is-paused'}">${p.active?'Ativa':'Pausada'}</span><div class="jojo-ppv-admin-actions"><button type="button" data-edit-product="${esc(p.id)}">Editar</button><button type="button" data-toggle-product="${esc(p.id)}">${p.active?'Pausar':'Ativar'}</button></div>`;rows.append(article)});
+    state.products.forEach(p=>{const article=document.createElement('article');article.className='jojo-ppv-admin-row';article.innerHTML=`<div>${p.image_url?`<img src="${esc(p.image_url)}" alt="" style="width:64px;height:42px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-right:8px">`:''}<strong>${esc(p.name)}</strong><small>${esc(p.event_title||p.scope_type+': '+p.scope_key)} · ${(Number(p.price_cents)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})} · ${p.billing_type==='subscription'?esc(p.access_months||1)+' mês(es)':p.access_days?esc(p.access_days)+' dias':'Sem expiração'}</small></div><span class="${p.active?'is-active':'is-paused'}">${p.active?'Ativa':'Pausada'}</span><div class="jojo-ppv-admin-actions"><button type="button" data-edit-product="${esc(p.id)}">Editar</button><button type="button" data-toggle-product="${esc(p.id)}">${p.active?'Pausar':'Ativar'}</button></div>`;rows.append(article)});
   }
   function renderGrants(){
     const rows=$('jojoPpvGrantsRows');rows.innerHTML=state.grants.length?'':'<p class="jojo-ppv-admin-empty">Nenhum acesso registrado.</p>';
