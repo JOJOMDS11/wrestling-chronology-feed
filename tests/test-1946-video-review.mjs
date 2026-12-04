@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   detectCompany1946, parseEventDate1946, normalizeVideoTitle1946, classifyVideo1946
-} from '../assets/push2fast/video-review-matching1946.js';
+} from '../assets/push2fast/video-review-matching1946.mjs';
 
 const realVideoFixtures = [
   {
