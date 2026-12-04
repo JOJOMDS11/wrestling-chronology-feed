@@ -2126,7 +2126,7 @@ app.post('/api/ppv/library/watch/login-ticket', ppvLibraryAuth(false), async (re
             (ticket_hash,member_id,member_name,event_id,oracle_token_ciphertext,expires_at)
             VALUES($1,$2,$3,$4,$5,NOW()+INTERVAL '90 seconds')`,
             [ppvHash(ticket), String(member.id), ppvSafeText(member.name,120), event.event_id,
-             ppvEncryptOracleToken(String(req.headers.authorization || '').replace(/^Bearer\s+/i,''))]);
+             ppvEncryptOracleToken(ppvRequestSessionToken(req))]);
         const url = ppvWatchUrl(event);
         if (!url) return res.status(503).json({ success:false, message:'Endereço JOJO WATCH não configurado.' });
         res.set('Cache-Control','no-store');
@@ -2218,17 +2218,17 @@ async function ppvWatchEnforceDevice(req, context) {
     const ip=String(req.ip || req.socket?.remoteAddress || 'unknown').trim();
     if (!raw || raw.length < 40) throw new Error('Sessão JOJO WATCH não identificada. Entre novamente pela JOJO Library.');
     const sessionHash=ppvHash(raw), deviceHash=ppvHash(/^[a-f0-9]{64}$/i.test(deviceId) ? deviceId : ('session-device:'+context.session.member_id)), ipHash=ppvHash(ip);
-    await db.rows(\`INSERT INTO public.ppv_watch_device_bindings (session_hash,member_id,device_hash,ip_hash)
-        VALUES($1,$2,$3,$4) ON CONFLICT (session_hash) DO NOTHING\`,
+    await db.rows(`INSERT INTO public.ppv_watch_device_bindings (session_hash,member_id,device_hash,ip_hash)
+        VALUES($1,$2,$3,$4) ON CONFLICT (session_hash) DO NOTHING`,
         [sessionHash,String(context.session.member_id),deviceHash,ipHash]);
-    const binding=await db.one(\`SELECT member_id FROM public.ppv_watch_device_bindings WHERE session_hash=$1\`,[sessionHash]);
+    const binding=await db.one(`SELECT member_id FROM public.ppv_watch_device_bindings WHERE session_hash=$1`,[sessionHash]);
     if (!binding || String(binding.member_id)!==String(context.session.member_id)) {
         throw new Error('A sessão JOJO WATCH não corresponde à conta autenticada.');
     }
     // IP is audit metadata, not an authorization factor: mobile networks and VPNs can change it.
     // Valid session token, Oracle identity and event entitlement remain mandatory.
-    await db.rows(\`UPDATE public.ppv_watch_device_bindings
-        SET device_hash=$2,ip_hash=$3,last_seen_at=NOW() WHERE session_hash=$1\`,
+    await db.rows(`UPDATE public.ppv_watch_device_bindings
+        SET device_hash=$2,ip_hash=$3,last_seen_at=NOW() WHERE session_hash=$1`,
         [sessionHash,deviceHash,ipHash]);
 }
 const ppvWatchContextBeforeDeviceBinding=ppvWatchContext;
