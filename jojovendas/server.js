@@ -2268,18 +2268,26 @@ app.post('/api/ppv/watch/:hostToken/:pathToken/players', async (req, res) => {
         if (req.body?.rights_confirmed !== true) return res.status(400).json({ success:false, message:'Confirme a autorização das fontes.' });
         const input = req.body?.players;
         if (!Array.isArray(input) || input.length > 12) return res.status(400).json({ success:false, message:'Informe até 12 servidores.' });
+        const primaryCount = input.filter(p => p && p.primary === true).length;
+        if (primaryCount > 1) return res.status(400).json({ success:false, message:'Defina somente uma fonte principal.' });
         const players = [];
         for (let i=0; i<input.length; i++) {
-            const p=input[i] || {}, label=ppvSafeText(p.label || p.name || `Servidor ${i+1}`,80);
+            const p=input[i] || {}, label=ppvSafeText(p.label || p.name || ('Servidor ' + (i+1)),80);
             const type=String(p.type || '').toLowerCase(), raw=String(p.url || '').trim();
             let url;
-            try { url=new URL(raw); } catch (_) { return res.status(400).json({ success:false, message:`URL inválida no servidor ${i+1}.` }); }
+            try { url=new URL(raw); } catch (_) { return res.status(400).json({ success:false, message:'URL inválida no servidor ' + (i+1) + '.' }); }
             if (!label || !['iframe','hls','mp4','dash'].includes(type) || url.protocol!=='https:' || url.username || url.password || url.hash) {
-                return res.status(400).json({ success:false, message:`Servidor ${i+1}: use nome, tipo suportado e URL HTTPS válida.` });
+                return res.status(400).json({ success:false, message:'Servidor ' + (i+1) + ': use nome, tipo suportado e URL HTTPS válida.' });
             }
-            players.push({ id:`player-${i+1}`, label, type, url:url.toString() });
+            players.push({
+                id:ppvSafeText(p.id,64) || ('player-' + (i+1)),
+                label, type, url:url.toString(),
+                primary:p.primary === true || (primaryCount === 0 && i === 0),
+                auto_fallback:req.body?.auto_fallback !== false && p.auto_fallback !== false
+            });
         }
-        await db.rows(`UPDATE public.ppv_events SET watch_players=$1::jsonb WHERE event_id=$2`,
+        players.sort((a,b) => Number(b.primary) - Number(a.primary));
+        await db.rows('UPDATE public.ppv_events SET watch_players=$1::jsonb WHERE event_id=$2',
             [JSON.stringify(players), context.event.event_id]);
         res.set('Cache-Control','no-store');
         return res.json({ success:true, players });
@@ -2380,26 +2388,63 @@ app.post('/api/ppv/watch/:hostToken/:pathToken/admin', async (req, res) => {
         const title = ppvSafeText(req.body?.title, 255);
         const description = ppvSafeText(req.body?.description, 3000);
         const poster = String(req.body?.poster_url || '').trim();
-        const sourceUrl = String(req.body?.source_url || '').trim();
-        const sourceType = ['iframe','mp4','hls','dash'].includes(req.body?.source_type) ? req.body.source_type : '';
+        let sourceUrl = String(req.body?.source_url || '').trim();
+        let sourceType = ['iframe','mp4','hls','dash'].includes(req.body?.source_type) ? req.body.source_type : '';
         const chatEnabled = req.body?.chat_enabled === true;
         const watchEnabled = req.body?.watch_enabled === true;
         const autoEndAt = ppvDateValue(req.body?.auto_end_at, 'encerramento automático');
+        let playersJson = null;
+        if (Array.isArray(req.body?.players)) {
+            const input = req.body.players;
+            if (input.length > 12) return res.status(400).json({ success:false, message:'Informe até 12 servidores.' });
+            const primaryCount = input.filter(p => p && p.primary === true).length;
+            if (primaryCount > 1) return res.status(400).json({ success:false, message:'Defina somente uma fonte principal.' });
+            const players = [];
+            for (let i=0; i<input.length; i++) {
+                const p=input[i] || {}, label=ppvSafeText(p.label || p.name || ('Servidor ' + (i+1)),80);
+                const type=String(p.type || '').toLowerCase(), raw=String(p.url || '').trim();
+                let url;
+                try { url=new URL(raw); } catch (_) { return res.status(400).json({ success:false, message:'URL inválida no servidor ' + (i+1) + '.' }); }
+                if (!label || !['iframe','hls','mp4','dash'].includes(type) || url.protocol!=='https:' || url.username || url.password || url.hash) {
+                    return res.status(400).json({ success:false, message:'Servidor ' + (i+1) + ': use nome, tipo suportado e URL HTTPS válida.' });
+                }
+                players.push({
+                    id:ppvSafeText(p.id,64) || ('player-' + (i+1)),
+                    label, type, url:url.toString(),
+                    primary:p.primary === true || (primaryCount === 0 && i === 0),
+                    auto_fallback:req.body?.auto_fallback !== false && p.auto_fallback !== false
+                });
+            }
+            players.sort((a,b) => Number(b.primary) - Number(a.primary));
+            const primary = players.find(p => p.primary) || null;
+            sourceUrl = primary?.url || '';
+            sourceType = primary?.type || '';
+            playersJson = JSON.stringify(players);
+        }
         if (autoEndAt && autoEndAt <= new Date().toISOString()) return res.status(400).json({success:false,message:'O encerramento automático precisa estar no futuro.'});
         if (poster && !/^https:\/\//i.test(poster)) return res.status(400).json({ success: false, message: 'A capa precisa usar HTTPS.' });
         if (sourceUrl && (!/^https:\/\//i.test(sourceUrl) || !sourceType || req.body?.rights_confirmed !== true)) {
             return res.status(400).json({ success: false, message: 'Informe uma fonte HTTPS, o tipo e confirme que tem autorização de distribuição.' });
         }
-        if (watchEnabled && !sourceUrl) return res.status(400).json({ success: false, message: 'Configure uma fonte autorizada antes de ativar o player.' });
-        const row = await db.one(`UPDATE public.ppv_events SET watch_title=$2, watch_description=$3,
-            watch_poster_url=$4, watch_source_type=$5, watch_source_url=$6,
-            watch_chat_enabled=$7, watch_enabled=$8, access_close_at=$9,
-            watch_ended_at=CASE WHEN $8 THEN NULL ELSE watch_ended_at END, updated_at=NOW()
-            WHERE event_id=$1 RETURNING *`,
+        if (playersJson !== null && sourceUrl && req.body?.rights_confirmed !== true) {
+            return res.status(400).json({ success:false, message:'Confirme a autorização para todas as fontes cadastradas.' });
+        }
+        if (watchEnabled && !sourceUrl) return res.status(400).json({ success: false, message: 'Configure uma fonte principal autorizada antes de ativar o player.' });
+        const updateSql = [
+            'UPDATE public.ppv_events SET watch_title=$2, watch_description=$3,',
+            'watch_poster_url=$4, watch_source_type=$5, watch_source_url=$6,',
+            'watch_chat_enabled=$7, watch_enabled=$8, access_close_at=$9,',
+            'watch_players=COALESCE($10::jsonb,watch_players),',
+            'watch_ended_at=CASE WHEN $8 THEN NULL ELSE watch_ended_at END, updated_at=NOW()',
+            'WHERE event_id=$1 RETURNING *'
+        ].join(' ');
+        const row = await db.one(updateSql,
             [context.event.event_id, title || null, description, poster || null,
-             sourceType || null, sourceUrl || null, chatEnabled, watchEnabled, autoEndAt]);
+             sourceType || null, sourceUrl || null, chatEnabled, watchEnabled, autoEndAt, playersJson]);
+        res.set('Cache-Control','no-store');
         res.json({ success: true, event: { title: row.watch_title || row.title,
-            watch_enabled: row.watch_enabled, chat_enabled: row.watch_chat_enabled } });
+            watch_enabled: row.watch_enabled, chat_enabled: row.watch_chat_enabled,
+            players: Array.isArray(row.watch_players) ? row.watch_players : [] } });
     } catch (err) {
         console.error('[PPV WATCH] admin update:', err.message);
         res.status(500).json({ success: false, message: 'Não foi possível salvar os controles do player.' });
