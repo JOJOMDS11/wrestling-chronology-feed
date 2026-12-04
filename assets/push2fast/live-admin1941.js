@@ -1,5 +1,6 @@
 // Stitch: Transmissões — Gestão de Transmissões e Agenda. Admin-only view.
 // Reuses the actual 1.9.40 form, state and permission-checked mutations.
+function vkWatchSource(raw){try{let value=String(raw||'').trim();if(/^<iframe\b/i.test(value)){const match=value.match(/^<iframe\b[^>]*?\bsrc\s*=\s*([\"'])([^\"']+)\1[^>]*>\s*<\/iframe>$/i);if(!match)return null;value=match[2].replace(/&amp;/gi,'&')}const u=new URL(value);if(u.protocol!=='https:'||u.username||u.password||u.port||u.hash)return null;const host=u.hostname.toLowerCase();if(!['vkvideo.ru','www.vkvideo.ru','vk.ru','www.vk.ru'].includes(host))return null;let oid='',id='',time='',autoplay=false;const one=k=>{const values=u.searchParams.getAll(k);if(values.length>1)throw Error('duplicado');return values[0]||''};let m=u.pathname.match(/^\/video(-?\d+)_(\d+)\/?$/);if(m){oid=m[1];id=m[2];time=one('t');autoplay=one('autoplay')==='1'}else if(host.endsWith('vk.ru')&&u.pathname==='/video_ext.php'){oid=one('oid');id=one('id');time=one('t');autoplay=one('autoplay')==='1'}else return null;if(!/^-?\d{1,15}$/.test(oid)||!/^\d{1,20}$/.test(id)||time&&!/^(?=.{1,20}$)(?:\d{1,4}h)?(?:\d{1,2}m)?(?:\d{1,3}s)?$/.test(time)||time&&!/[hms]/.test(time))return null;const params=new URLSearchParams({oid,id,hd:'4'});if(time)params.set('t',time);if(autoplay)params.set('autoplay','1');return {id:oid+'_'+id,embed:'https://vk.ru/video_ext.php?'+params.toString()}}catch(_){return null}}
 export function createLiveAdmin1941(R, helpers) {
   // The runtime assigns R.$ after create_live; resolve it only at call time.
   const $=id=>R.$(id), node=(tag,cls='',text='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=text;return e};
@@ -10,18 +11,15 @@ export function createLiveAdmin1941(R, helpers) {
   const co=e=>String(R.jl13Company(e)||e.company||e.promotion||'').toUpperCase()||'—';
   const kind=e=>helpers.off(e,state)?'off':e.archived194||e.end&&e.end<=state.serverTime?'ended':e.start&&e.start<=state.serverTime&&state.serverTime<e.end&&state.active&&(state.current||[]).some(w=>w.id===e.id&&!w.test)?'live':'scheduled';
   const sources=e=>R.jl171Sources(e,state);
-  const available=e=>sources(e).filter(s=>R.jlPlayerURL(s.url,s.player));
+  const available=e=>sources(e).filter(s=>R.jlPlayerURL(s.url,s.player)||!!vkSpec(s.url));
   const labels={off:'Não transmitir',ended:'Encerrado previsto',live:'Em horário de transmissão',scheduled:'Agendado'};
   const VENDAS_API='https://jojovendas.vercel.app';
   const ppvSourceTypes=new Set(['iframe','mp4','hls','dash']);
-  const ppvSources=e=>available(e).filter(source=>ppvSourceTypes.has(String(source.player||'').toLowerCase())&&source.url);
+  const ppvSources=e=>available(e).filter(source=>ppvSourceTypes.has(String(source.player||'').toLowerCase())||!!vkWatchSource(source.url)).filter(source=>source.url).map(source=>{const vk=vkWatchSource(source.url);return vk?{...source,player:'iframe',url:vk.embed,label:source.label||'VK Video'}:source});
   function ppvMemberToken(){
-    const liveToken=R.jojoMemberSession?.token;
-    if(liveToken&&/^jm1_[A-Za-z0-9_-]{43}$/.test(liveToken))return liveToken;
-    for(const store of [window.sessionStorage,window.localStorage]){
-      try{const session=JSON.parse(store.getItem('jojo_member_session_v2')||'null');if(session&&session.expiresAt>Date.now()&&/^jm1_[A-Za-z0-9_-]{43}$/.test(session.token||''))return session.token}catch(_){}
-    }
-    return '';
+    const token=R.jojoMemberSession?.token;
+    if(token&&/^jm1_[A-Za-z0-9_-]{43}$/.test(token))return token;
+    try{const session=JSON.parse(sessionStorage.getItem('jojo_member_session_v2')||'null');return session&&session.expiresAt>Date.now()&&/^jm1_[A-Za-z0-9_-]{43}$/.test(session.token||'')?session.token:''}catch(_){return ''}
   }
   async function ppvAdminApi(path,body){
     const token=ppvMemberToken();
@@ -37,15 +35,15 @@ export function createLiveAdmin1941(R, helpers) {
   function createPpvLink(e){
     if(!R.jojoIsAdmin())return;
     const sources=ppvSources(e);
-    if(!sources.length){alert('Este evento ainda não tem uma fonte incorporável autorizada. Abra “Editar / links” e cadastre primeiro uma fonte HLS, DASH, MP4 ou iframe.');return;}
-    if(!e.start||!e.end||!date(e)){alert('Agende data, início e fim do evento antes de gerar o link PPV.');return;}
+    if(!sources.length){alert('Este evento ainda não tem uma fonte incorporável. Primeiro abra “Editar / links”, adicione a URL HTTPS da fonte e escolha “Iframe autorizado” (para players incorporáveis) ou o formato direto correto. Depois volte aqui para gerar o link PPV. O endereço privado pode ser criado antes do início do evento.');return;}
+    if(!e.start||!date(e)){alert('Informe a data e o horário previsto de início antes de gerar o link PPV.');return;}
     const dialog=node('dialog','jc-dialog la41-ppv-dialog');
     const form=node('form','jc-body');
     const heading=node('div','la41-ppv-heading');
     heading.append(node('small','la41-gold-text','JOJO LIBRARY · CENTRAL DE TRANSMISSÃO'),node('h2','','Criar link privado PPV'),node('p','muted',e.title));
     const source=node('select','la41-ppv-control');
     sources.forEach(item=>source.add(new Option(`${item.label} · ${String(item.player).toUpperCase()}`,item.id)));
-    const before=ppvInput('number',15,0,240),after=ppvInput('number',120,0,1440),price=ppvInput('number','1.00',1,10000);price.step='0.01';
+    const before=ppvInput('number',15,0,240),after=ppvInput('number',120,0,1440),duration=ppvInput('number',Number(e.durationMinutes||e.runtimeMinutes||240),30,720),price=ppvInput('number','1.00',1,10000);before.step='5';after.step='15';duration.step='15';price.step='0.01';
     const createOffer=node('input');createOffer.type='checkbox';createOffer.checked=true;
     const rights=node('input');rights.type='checkbox';rights.required=true;
     const rightsLabel=node('label','la41-ppv-rights');rightsLabel.append(rights,node('span','','Confirmo que tenho autorização para distribuir ou incorporar esta fonte neste evento.'));
@@ -65,17 +63,17 @@ export function createLiveAdmin1941(R, helpers) {
     resultActions.append(copy,preview,rotate);result.append(link,resultActions);
     const submit=btn('Gerar link PPV',()=>{},'la41-gold');submit.type='submit';
     const close=btn('Fechar',()=>dialog.close());
-    form.append(heading,ppvField('Player / fonte vinculada',source),ppvField('Liberar antes do início (minutos)',before),ppvField('Manter acesso após o fim previsto (minutos)',after),offerLabel,ppvField('Preço da oferta nova (R$)',price),rightsLabel,status,result,node('div','la41-ppv-footer', 'A URL é aleatória, mas não autoriza acesso sozinha. Cada espectador ainda precisa entrar na Library e ter uma compra/cortesia válida.'),node('div','la41-ppv-actions'));
+    form.append(heading,ppvField('Player / fonte vinculada',source),ppvField('Liberar antes do início (minutos)',before),ppvField('Manter acesso após o fim previsto (minutos)',after),ppvField('Duração estimada do evento (minutos, se não houver término publicado)',duration),offerLabel,ppvField('Preço da oferta nova (R$)',price),rightsLabel,status,result,node('div','la41-ppv-footer', 'A URL é aleatória, mas não autoriza acesso sozinha. Cada espectador ainda precisa entrar na Library e ter uma compra/cortesia válida.'),node('div','la41-ppv-actions'));
     form.lastElementChild.append(submit,close);
     form.addEventListener('submit',async ev=>{
       ev.preventDefault();if(submit.disabled)return;
       const chosen=sources.find(item=>item.id===source.value);
       if(!chosen||!rights.checked){status.textContent='Selecione uma fonte e confirme a autorização.';return}
-      const openMinutes=Number(before.value),closeMinutes=Number(after.value),priceValue=Number(price.value);
-      if(!Number.isInteger(openMinutes)||openMinutes<0||openMinutes>240||!Number.isInteger(closeMinutes)||closeMinutes<0||closeMinutes>1440||!Number.isFinite(priceValue)||priceValue<1||priceValue>10000){status.textContent='Confira a janela de acesso e o preço.';return}
+      const openMinutes=Number(before.value),closeMinutes=Number(after.value),durationMinutes=Number(duration.value),priceValue=Number(price.value);
+      if(!Number.isInteger(openMinutes)||openMinutes<0||openMinutes>240||!Number.isInteger(closeMinutes)||closeMinutes<0||closeMinutes>1440||!Number.isInteger(durationMinutes)||durationMinutes<30||durationMinutes>720||!Number.isFinite(priceValue)||priceValue<1||priceValue>10000){status.textContent='Confira a janela de acesso, duração estimada e preço.';return}
       submit.disabled=true;status.textContent='Vinculando o player e gerando o endereço aleatório…';
       try{
-        const start=Number(e.start),end=Number(e.end),eventDate=date(e);
+        const start=Number(e.start),publishedEnd=Number(e.end),end=Number.isFinite(publishedEnd)&&publishedEnd>start?publishedEnd:start+durationMinutes*60,eventDate=date(e);
         const payload={
           live_event_id:String(e.id||''),live_source_id:String(chosen.id||''),source_label:String(chosen.label||'Player'),
           source_type:String(chosen.player||''),source_url:String(chosen.url||''),rights_confirmed:true,
@@ -86,7 +84,7 @@ export function createLiveAdmin1941(R, helpers) {
         };
         const data=await ppvAdminApi('/api/library/ppv-admin/live-link/create',payload);
         result.hidden=false;result.dataset.eventId=data.event_id||'';link.value=data.watch_url||'';
-        if(!link.value)throw Error('Evento configurado, mas a URL não foi gerada. Confira JOJO_WATCH_URL na Vendas.');
+        if(!link.value)throw Error('Evento configurado, mas a URL não foi gerada. Confira JOJO_WATCH_DOMAIN na Vendas.');
         status.textContent=data.offer_created?'Link criado, player vinculado e oferta PIX criada.':data.active_offer?'Link criado e fonte vinculada. A oferta ativa existente foi preservada.':'Link criado e player vinculado. Crie uma oferta em Administração → Gerenciar PPVs para permitir compras.';
         submit.textContent='Link gerado';
       }catch(err){status.textContent=err.message||'Falha ao criar o link PPV.'}
@@ -141,10 +139,10 @@ export function createLiveAdmin1941(R, helpers) {
     const windows=(d.windows||[]).filter(e=>!e.test);const keys=new Set(windows.map(e=>helpers.key(e.title,date(e))));const untimed=helpers.agenda(true).filter(e=>!e.start&&!keys.has(helpers.key(e.title,e.date)));const all=[...windows,...untimed];
     const now=d.serverTime,live=all.filter(e=>kind(e)==='live'),future=all.filter(e=>kind(e)==='scheduled'&&(!e.start||e.start>now));controls.summary.textContent=`${live.length} evento(s) em horário de transmissão · ${future.length} próximos eventos na grade · reprodução não verificada`;
     const filters=controls.filters;filters.replaceChildren();const group=node('div','la41-segment');for(const [k,name] of [['all','Todas'],['live','Em transmissão agora'],['scheduled','Agendadas'],['ended','Encerradas'],['off','Não transmitir']]){const b=btn(name,()=>{status=k;render(state)});b.setAttribute('aria-pressed',String(status===k));group.append(b)}filters.append(group,select('Companhia',[['all','Todas'],...[...new Set(all.map(co))].sort().map(x=>[x,x])],company,v=>{company=v;render(state)}),select('Período',[['all','Toda a grade'],['today','Hoje'],['week','Próximos 7 dias'],['month','Mês atual']],period,v=>{period=v;render(state)}));
-    const hl=controls.highlight;hl.replaceChildren();hl.hidden=!live.length;for(const e of live){const r=node('div','la41-live-card');const info=node('div','la41-live-info');info.append(node('span','la41-live-label','EM HORÁRIO DE TRANSMISSÃO'),node('h3','',e.title),node('small','',`${R.jojoLiveDateTime(e.start)} — ${R.jojoLiveDateTime(e.end)} · ${sources(e).length} fontes cadastradas`));const ppv=btn('🔗 Link PPV',()=>createPpvLink(e),'la41-purple');ppv.disabled=!ppvSources(e).length||!e.start||!e.end;r.append(info,btn('◉ Monitorar player',()=>testSource(e)),btn('Editar parâmetros',()=>edit(e),'la41-purple'),helpers.broadcast(e,d),ppv);hl.append(r)}
+    const hl=controls.highlight;hl.replaceChildren();hl.hidden=!live.length;for(const e of live){const r=node('div','la41-live-card');const info=node('div','la41-live-info');info.append(node('span','la41-live-label','EM HORÁRIO DE TRANSMISSÃO'),node('h3','',e.title),node('small','',`${R.jojoLiveDateTime(e.start)} — ${R.jojoLiveDateTime(e.end)} · ${sources(e).length} fontes cadastradas`));const ppv=btn('🔗 Link PPV',()=>createPpvLink(e),'la41-purple');ppv.disabled=!e.start||!date(e);ppv.title=ppvSources(e).length?'Gerar link privado para este evento, inclusive antes do início.':'Clique para ver como cadastrar primeiro uma fonte incorporável autorizada.';r.append(info,btn('◉ Monitorar player',()=>testSource(e)),btn('Editar parâmetros',()=>edit(e),'la41-purple'),helpers.broadcast(e,d),ppv);hl.append(r)}
     const today=R.jojoLiveDate(0),week=R.jojoLiveDate(7);const selected=all.filter(e=>(status==='all'||kind(e)===status)&&(company==='all'||co(e)===company)&&(period==='all'||period==='today'&&date(e)===today||period==='week'&&date(e)>=today&&date(e)<=week||period==='month'&&date(e).slice(0,7)===today.slice(0,7))).sort((a,b)=>date(a).localeCompare(date(b))||(a.start||0)-(b.start||0));
     controls.body.replaceChildren();controls.empty.textContent=selected.length?'':'Nenhum evento corresponde aos filtros.';controls.empty.hidden=!!selected.length;
-    for(const e of selected){const tr=node('tr'),td=()=>node('td'),tim=td();tim.append(node('strong','',e.start?fmt(e.start,{weekday:'short',day:'2-digit',month:'2-digit'}):date(e).split('-').reverse().join('/')),node('small','la41-gold-text',e.start?fmt(e.start,{hour:'2-digit',minute:'2-digit'})+' BRT':'A confirmar'));const companyCell=td();companyCell.append(node('span','la41-company',co(e)));const eventCell=td();eventCell.append(node('strong','',e.title));if(e.end)eventCell.append(node('small','', 'Até '+R.jojoLiveDateTime(e.end)));const type=td();type.append(node('span','la41-purple-text',e.automatic?'● Automática':e.start?'● Manual':'● Horário a confirmar'));if(e.estimated||e.provisional)type.append(node('small','','Horário estimado'));if(e.publishedStart)type.append(node('small','','Início publicado'));const source=td(),ss=sources(e);source.append(node('strong','',ss.length?`${ss.length} fonte(s)`:'Sem link'),node('small','',ss.length?[...new Set(ss.map(s=>String(s.player||'externo').toUpperCase()))].join(' / '):'Pendente'));const stat=td(),k=kind(e);stat.append(node('span','la41-state la41-'+k,labels[k]));const actions=td(),wrap=node('div','la41-row-actions');if(e.start){wrap.append(btn('↗ Links',()=>edit(e)),btn('▶ Testar',()=>testSource(e)));if(!available(e).length)wrap.lastChild.disabled=true;}wrap.append(helpers.broadcast(e,d),override(e));const ppv=btn('🔗 Link PPV',()=>createPpvLink(e),'la41-purple');ppv.disabled=!ppvSources(e).length||!e.start||!e.end;wrap.append(ppv);if(e.start){wrap.append(btn(e.automatic?'Ignorar':'Remover',()=>{if(confirm('Remover este item da grade?'))R.jojoLiveAct('live_delete',{kind:'windows',id:e.id})}));}actions.append(wrap);tr.append(tim,companyCell,eventCell,type,source,stat,actions);controls.body.append(tr)}
+    for(const e of selected){const tr=node('tr'),td=()=>node('td'),tim=td();tim.append(node('strong','',e.start?fmt(e.start,{weekday:'short',day:'2-digit',month:'2-digit'}):date(e).split('-').reverse().join('/')),node('small','la41-gold-text',e.start?fmt(e.start,{hour:'2-digit',minute:'2-digit'})+' BRT':'A confirmar'));const companyCell=td();companyCell.append(node('span','la41-company',co(e)));const eventCell=td();eventCell.append(node('strong','',e.title));if(e.end)eventCell.append(node('small','', 'Até '+R.jojoLiveDateTime(e.end)));const type=td();type.append(node('span','la41-purple-text',e.automatic?'● Automática':e.start?'● Manual':'● Horário a confirmar'));if(e.estimated||e.provisional)type.append(node('small','','Horário estimado'));if(e.publishedStart)type.append(node('small','','Início publicado'));const source=td(),ss=sources(e);source.append(node('strong','',ss.length?`${ss.length} fonte(s)`:'Sem link'),node('small','',ss.length?[...new Set(ss.map(s=>String(s.player||'externo').toUpperCase()))].join(' / '):'Pendente'));const stat=td(),k=kind(e);stat.append(node('span','la41-state la41-'+k,labels[k]));const actions=td(),wrap=node('div','la41-row-actions');wrap.append(btn('↗ Links',()=>edit(e)));const test=btn('▶ Testar',()=>testSource(e));test.disabled=!available(e).length;wrap.append(test,helpers.broadcast(e,d),override(e));const ppv=btn('🔗 Link PPV',()=>createPpvLink(e),'la41-purple');ppv.disabled=!e.start||!date(e);ppv.title=ppvSources(e).length?'Gerar link privado para este evento, inclusive antes do início.':'Cadastre primeiro uma fonte incorporável autorizada em Links; clique para ver a orientação.';wrap.append(ppv);if(e.start){wrap.append(btn(e.automatic?'Ignorar':'Remover',()=>{if(confirm('Remover este item da grade?'))R.jojoLiveAct('live_delete',{kind:'windows',id:e.id})}));}actions.append(wrap);tr.append(tim,companyCell,eventCell,type,source,stat,actions);controls.body.append(tr)}
     syncVisibility();
   }
   return {setTab,render};
