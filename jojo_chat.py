@@ -348,6 +348,15 @@ def live_request(db,body,admin,now):
         tags={s.get('category','').lower() for s in data['sources']}
         # Archived rows are visible to administrators only, never active by archive alone.
         windows=windows+[dict(w,archived194=True) for ident,w in data.get('eventArchive194',{}).items() if ident not in known and jl175_event_tag(ident).lower() in tags]
+        # Apply the same metadata overrides to archived rows exposed only to admins.
+        for event in windows:
+            patch=data.get('eventOverrides194',{}).get(str(event.get('id')),{})
+            if not isinstance(patch,dict): continue
+            if isinstance(patch.get('title'),str): event['title']=patch['title']
+            if isinstance(patch.get('company'),str): event['company']=patch['company']
+            if type(patch.get('start')) is int and type(patch.get('end')) is int:
+                event['start']=patch['start']; event['end']=patch['end']
+                event['eventDate']=agenda.date_at(patch['start']).isoformat(); event['date']=event['eventDate']
 
     sources=[dict(s) if active or admin else {k:v for k,v in s.items() if k!='url'} for s in data['sources']]
     try:
