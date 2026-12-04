@@ -29,7 +29,7 @@ async function jojoFetchCentralEvents(){
    if(!id||!title||!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)||!__jojoRuntime.codes.includes(company))continue;
    const row={id,company,date,year:Number(date.slice(0,4)),title,show:e.show_name||'PPV',event_starts_at:e.event_starts_at||null,poster:e.poster_url||'',official_url:e.official_url||'',status:e.source_status==='video_available'?'video_found_unvalidated':(e.source_status||'reference'),provisional:false,sources:[]};
    const old=__jojoRuntime.state.updates.find(x=>String(x.id||'')===id);
-   if(old){Object.assign(old,row,{poster:row.poster||old.poster||old.thumbnail||'',sources:old.sources||[]});}
+   if(old){const status=(e.source_status==='video_available'&&(old.sources||[]).length)?'video_available':row.status;Object.assign(old,row,{status,poster:row.poster||old.poster||old.thumbnail||'',sources:old.sources||[]});}
    else __jojoRuntime.state.updates.push(row);
   }
  }catch(e){console.warn('[JOJO central events] API indisponível:',e.message);}
