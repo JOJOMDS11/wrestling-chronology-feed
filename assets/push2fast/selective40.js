@@ -2,7 +2,7 @@
 export const selectiveCompanies=Object.freeze({
   noah:'NOAH',ajpw:'AJPW',marigold:'Marigold',ddt:'DDT',dragongate:'Dragon Gate',
   tjpw:'TJPW',sendaigirls:'Sendai Girls',seadlinnng:'SEAdLINNNG',bjw:'BJW',
-  gleat:'GLEAT',marvelous:'Marvelous',basara:'BASARA',ganbare:'Ganbare'
+  gleat:'GLEAT',marvelous:'Marvelous',basara:'BASARA',ganbare:'Ganbare',cmll:'CMLL'
 });
 export const isSelective=code=>Object.hasOwn(selectiveCompanies,code);
 
