@@ -156,7 +156,7 @@
     let parsed;
     try { parsed = new URL(url); } catch (_) { throw new Error('A fonte cadastrada possui uma URL inválida.'); }
     if (parsed.protocol !== 'https:' || parsed.username || parsed.password || parsed.hash) throw new Error('A fonte não passou pela validação HTTPS.');
-    if (type === 'iframe') {
+    if (type === 'youtube') { player = {...player, type:'iframe', url:youtubeEmbedUrl(url)}; parsed = new URL(player.url); }\n    if (type === 'iframe' || type === 'youtube') {
       const frame = $('jwFrame'); frame.hidden = false; frame.title = eventInfo?.title || 'JOJO WATCH player';
       frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation');
       frame.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
@@ -237,16 +237,37 @@
     });
     dash.initialize(video, url, false); mountedPlayerKey = playerKey(player); $('jwStage').classList.add('jlPlaying');
   }
+  function detectPlayerType(rawType, rawUrl) {
+    const type=String(rawType||'auto').toLowerCase(), url=String(rawUrl||'').trim();
+    if(type!=='auto') return type;
+    try {
+      const u=new URL(url), host=u.hostname.toLowerCase(), path=u.pathname.toLowerCase();
+      if(host==='youtu.be'||host.endsWith('youtube.com')||host.endsWith('youtube-nocookie.com')) return 'youtube';
+      if(/\\.m3u8$/i.test(path)) return 'hls';
+      if(/\\.(mp4|m4v|webm|mov)$/i.test(path)) return 'mp4';
+      if(/\\.(mpd)$/i.test(path)) return 'dash';
+      return 'iframe';
+    } catch (_) { return 'iframe'; }
+  }
+  function youtubeEmbedUrl(raw) {
+    const u=new URL(raw); let id='';
+    if(u.hostname==='youtu.be') id=u.pathname.split('/').filter(Boolean)[0]||'';
+    else if(u.pathname.startsWith('/embed/')) id=u.pathname.split('/')[2]||'';
+    else if(u.pathname.startsWith('/shorts/')) id=u.pathname.split('/')[2]||'';
+    else id=u.searchParams.get('v')||'';
+    if(!/^[A-Za-z0-9_-]{11}$/.test(id)) throw new Error('URL do YouTube inválida. Informe um vídeo público que permita incorporação.');
+    return 'https://www.youtube-nocookie.com/embed/'+id+'?enablejsapi=1&playsinline=1';
+  }
   function normalizePlayers(rows, fallback) {
     const list = Array.isArray(rows) ? rows : [];
     const clean = list.map((p, i) => ({
       id: String(p.id || ('player-' + (i+1))),
       label: String(p.label || p.name || ('Servidor ' + (i+1))).slice(0, 80),
-      type: String(p.type || p.player || 'iframe').toLowerCase(),
+      type: detectPlayerType(p.type || p.player || 'auto', p.url),
       url: String(p.url || '').trim(),
       primary: p.primary === true,
       auto_fallback: p.auto_fallback !== false
-    })).filter(p => ['iframe','hls','mp4','dash'].includes(p.type) && /^https:\/\//i.test(p.url));
+    })).filter(p => ['iframe','youtube','hls','mp4','dash'].includes(p.type) && /^https:\/\//i.test(p.url));
     if (clean.length) {
       let primary = clean.find(p => p.primary);
       if (!primary && fallback && fallback.url) {
@@ -286,8 +307,8 @@
     const row=document.createElement('div');row.className='jw-admin-source-row';
     const label=document.createElement('input');label.type='text';label.maxLength=80;label.placeholder='Nome da fonte alternativa';label.value=source.label||('Alternativa ' + (index+1));label.dataset.sourceField='label';label.setAttribute('aria-label','Nome da fonte alternativa');
     const type=document.createElement('select');type.dataset.sourceField='type';type.setAttribute('aria-label','Tipo da fonte alternativa');
-    for(const [value,text] of [['iframe','Iframe'],['hls','HLS'],['mp4','MP4'],['dash','DASH']])type.add(new Option(text,value));
-    type.value=source.type||'iframe';
+    for(const [value,text] of [['auto','Detecção automática'],['youtube','YouTube'],['iframe','Iframe'],['hls','HLS'],['mp4','MP4'],['dash','DASH']])type.add(new Option(text,value));
+    type.value=source.type||'auto';
     const url=document.createElement('input');url.type='url';url.maxLength=1500;url.placeholder='https://…';url.value=source.url||'';url.dataset.sourceField='url';url.setAttribute('aria-label','URL HTTPS da fonte alternativa');
     const remove=document.createElement('button');remove.type='button';remove.className='jw-admin-remove-source';remove.textContent='Remover';remove.addEventListener('click',()=>row.remove());
     row.append(label,type,url,remove);return row;
@@ -307,7 +328,7 @@
     if(alternatives.length&&!mainUrl)throw new Error('Preencha a Fonte autorizada HTTPS principal antes de adicionar alternativas.');
     const autoFallback=$('jwAdminAutoFallback')?.checked!==false;
     const players=[];
-    if(mainUrl)players.push({id:'player-1',label:$('jwAdminPrimaryLabel').value.trim()||'Principal',type:$('jwAdminType').value,url:mainUrl,primary:true,auto_fallback:autoFallback});
+    if(mainUrl)players.push({id:'player-1',label:$('jwAdminPrimaryLabel').value.trim()||'Principal',type:$('jwAdminType').value||'auto',url:mainUrl,primary:true,auto_fallback:autoFallback});
     alternatives.forEach((p,i)=>players.push({...p,id:'player-'+(i+2),auto_fallback:autoFallback}));
     if(players.length>24)throw new Error('O limite é de 24 fontes por evento.');
     return players;
