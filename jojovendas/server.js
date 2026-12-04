@@ -1387,6 +1387,23 @@ app.get('/api/ppv/library/my-access', ppvLibraryAuth(false), async (req, res) =>
     }
 });
 
+// Public event catalog used by JOJO Library cards. Never expose Watch tokens or private admin fields.
+app.get('/api/library/events/catalog', async (_req, res) => {
+    try {
+        const events = await db.rows(`SELECT event_id, company, show_name, title, event_date, event_starts_at,
+                poster_url, official_url, source_status, imported_from
+            FROM public.ppv_events
+            WHERE archived_at IS NULL AND (publish_at IS NULL OR publish_at <= NOW())
+            ORDER BY event_date ASC NULLS LAST, event_starts_at ASC NULLS LAST, title ASC
+            LIMIT 1000`);
+        res.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+        res.json({ success: true, events });
+    } catch (err) {
+        console.error('[PUBLIC EVENT CATALOG] list:', err.message);
+        res.status(503).json({ success: false, message: 'Catálogo de eventos temporariamente indisponível.' });
+    }
+});
+
 // Library Admin: dashboard, event scheduling, offers, access history and random Watch links.
 app.get('/api/library/ppv-admin/dashboard', ppvLibraryAuth(true), async (_req, res) => {
     try {
