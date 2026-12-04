@@ -3,7 +3,7 @@
  * URL format: /e/<16-char-hex-host-token>/<20-64-char-path-token>
  * Serves only the static player shell; never proxies video or API traffic.
  */
-const SHELL_URL = 'https://jojomds11.github.io/wrestling-chronology-feed/jojo-watch.html';
+const SHELL_URL = 'https://jojomds11.github.io/wrestling-chronology-feed/jojo-watch.html?v=20261204multichat1';
 function notFound() {
   return new Response('JOJO WATCH: endereço inválido.', {
     status: 404,
@@ -25,7 +25,7 @@ export default {
     try {
       shell = await fetch(SHELL_URL, {
         headers: { 'Accept': 'text/html' },
-        cf: { cacheEverything: true, cacheTtl: 300 }
+        cf: { cacheEverything: false, cacheTtl: 0 }
       });
     } catch (_) {
       return new Response('JOJO WATCH indisponível no momento.', {
@@ -41,7 +41,7 @@ export default {
     }
     const headers = new Headers(shell.headers);
     headers.set('Content-Type', 'text/html; charset=utf-8');
-    headers.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+    headers.set('Cache-Control', 'no-store, no-cache, must-revalidate');
     headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
     headers.set('Referrer-Policy', 'no-referrer');
     headers.set('X-Content-Type-Options', 'nosniff');
