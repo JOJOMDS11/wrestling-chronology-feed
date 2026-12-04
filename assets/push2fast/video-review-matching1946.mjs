@@ -1,0 +1,109 @@
+// Pure metadata interpretation for the Confirmar fonte de vídeo workflow.
+// Publication timestamps are intentionally not used as event dates.
+const COMPANY_PATTERNS = [
+  ['cmll', /\bcmll\b|consejo mundial de lucha libre/],
+  ['stardom', /world wonder ring stardom|\bstardom\b|スターダム/],
+  ['aew', /all elite wrestling|\baew\b/],
+  ['roh', /ring of honor|\broh\b|honorclub/],
+  ['njpw', /new japan pro.?wrestling|\bnjpw\b/],
+  ['wcw', /\bwcw\b|world championship wrestling/],
+  ['ecw', /\becw\b|extreme championship wrestling/],
+  ['lucha', /lucha underground/],
+  ['tna', /\btna\b|impact wrestling/],
+  ['nxt', /\bnxt\b/],
+  ['wwe', /\bwwe\b|\bwwf\b|world wrestling entertainment|smackdown|smack down|\braw\b|wrestlemania|crown jewel/],
+  ['noah', /\bnoah\b|pro wrestling noah/],
+  ['ajpw', /\bajpw\b|all japan pro wrestling/],
+  ['ddt', /\bddt\b|dramatic dream team/],
+  ['dragongate', /dragon gate/],
+  ['tjpw', /\btjpw\b|tokyo joshi/],
+  ['sendaigirls', /sendai girls/],
+  ['seadlinnng', /seadlinnng/],
+  ['bjw', /\bbjw\b|big japan/],
+  ['gleat', /\bgleat\b/],
+  ['marvelous', /marvelous/],
+  ['basara', /\bbasara\b/],
+  ['ganbare', /ganbare/],
+  ['marigold', /marigold/]
+];
+
+export function detectCompany1946(candidate = {}) {
+  const text = [candidate.title, candidate.description, candidate.profileName,
+    candidate.author, candidate.uploader, candidate.origin, candidate.platform]
+    .filter(Boolean).join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[._-]+/g, ' ');
+  for (const [code, pattern] of COMPANY_PATTERNS) if (pattern.test(text)) return code;
+  return '';
+}
+
+export function normalizeVideoTitle1946(title = '') {
+  return String(title)
+    .replace(/['’]([0-9]{2})(?![0-9])/g, (_, n) => ' ' + (Number(n) >= 70 ? '19' : '20') + n)
+    .replace(/[_]+/g, ' ')
+    .replace(/\bpathof\b/ig, 'path of')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function parseEventDate1946(title = '') {
+  const text = String(title || '').replace(/_/g, ' ');
+  function valid(y, m, d) {
+    y = Number(y); m = Number(m); d = Number(d);
+    if (y < 1970 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) return '';
+    const value = new Date(Date.UTC(y, m - 1, d));
+    return value.getUTCFullYear() === y && value.getUTCMonth() === m - 1 && value.getUTCDate() === d
+      ? String(y) + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0') : '';
+  }
+  let m = text.match(/\b(20\d{2}|19\d{2})[.\/-](0?[1-9]|1[0-2])[.\/-](0?[1-9]|[12]\d|3[01])\b/);
+  if (m) return valid(m[1], m[2], m[3]);
+  m = text.match(/\b(0?[1-9]|1[0-2])[.\/-](0?[1-9]|[12]\d|3[01])[.\/-](20\d{2}|19\d{2})\b/);
+  if (m) {
+    const month = Number(m[1]), day = Number(m[2]);
+    if (day > 12) return valid(m[3], month, day);
+    if (month > 12) return valid(m[3], day, month);
+    return '';
+  }
+  m = text.match(/\b(0?[1-9]|[12]\d|3[01])[.\/-](0?[1-9]|1[0-2])[.\/-](20\d{2}|19\d{2})\b/);
+  if (m) {
+    const day = Number(m[1]), month = Number(m[2]);
+    return day > 12 ? valid(m[3], month, day) : '';
+  }
+  // Two-digit US month-day-year is accepted only when day > 12; the
+  // reverse day-month-year is accepted only when day > 12. Otherwise ambiguous.
+  m = text.match(/\b(0?[1-9]|1[0-2])[-.\/](0?[1-9]|[12]\d|3[01])[-.\/](\d{2})\b/);
+  if (m) {
+    const a = Number(m[1]), b = Number(m[2]), y = Number(m[3]);
+    if (a <= 12 && b > 12) return valid(y >= 70 ? 1900 + y : 2000 + y, a, b);
+    if (a > 12 && b <= 12) return valid(y >= 70 ? 1900 + y : 2000 + y, b, a);
+    return '';
+  }
+  m = text.match(/\b(0?[1-9]|[12]\d|3[01])[-.\/](0?[1-9]|1[0-2])[-.\/](\d{2})\b/);
+  if (m) {
+    const day = Number(m[1]), month = Number(m[2]), year = Number(m[3]);
+    return day > 12 ? valid(year >= 70 ? 1900 + year : 2000 + year, month, day) : '';
+  }
+  const months = { january: 1, february: 2, march: 3, april: 4, may: 5, june: 6,
+    july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
+  m = text.match(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})(?:st|nd|rd|th)?[,]?\s+(19\d{2}|20\d{2})\b/i);
+  if (m) return valid(m[3], months[m[1].toLowerCase()], m[2]);
+  m = text.match(/\b(\d{1,2})\s+(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+(19\d{2}|20\d{2})\b/i);
+  if (m) {
+    const map = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+    return valid(m[3], map[m[2].toLowerCase().slice(0, 3)], m[1]);
+  }
+  return '';
+}
+
+export function classifyVideo1946(candidate = {}) {
+  const text = [candidate.title, candidate.description].filter(Boolean).join(' ')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  if (/\b(full match|vs|versus|single match|match)\b/.test(text)) return 'match';
+  if (/\b(interview|press conference)\b/.test(text)) return 'interview';
+  if (/\b(highlights?|best moments|recap)\b/.test(text)) return 'highlights';
+  if (/\b(compilation|collection of matches|match collection)\b/.test(text)) return 'match_compilation';
+  if (/\btournament|cup|league\b/.test(text)) return 'tournament';
+  if (/\bppv|pay per view\b/.test(text)) return 'ppv';
+  if (/\bspecial|supershow\b/.test(text)) return 'special';
+  if (/\b(full show|complete show|entire show)\b/.test(text)) return 'full_show';
+  return 'uncertain';
+}
