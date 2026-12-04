@@ -15,7 +15,7 @@ const realVideoFixtures = [
   {
     platform: 'bilibili',
     videoId: '4801338788813312',
-    title: "PATHOF THUNDER '26 : STARDOM",
+    title: "PATHBOF THUNDER '26 : STARDOM",
     company: 'stardom',
     eventDate: ''
   }
@@ -32,6 +32,7 @@ test('real Bilibili fixture: STARDOM and PATHOF alias; no invented event date', 
   const video = realVideoFixtures[1];
   assert.equal(detectCompany1946(video), 'stardom');
   assert.match(normalizeVideoTitle1946(video.title), /PATH OF THUNDER 2026/i);
+  assert.match(normalizeVideoTitle1946("PATHOF THUNDER '26"), /PATH OF THUNDER 2026/i);
   assert.equal(parseEventDate1946(video.title), '');
 });
 
