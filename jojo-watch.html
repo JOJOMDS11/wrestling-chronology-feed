@@ -70,7 +70,7 @@
         <label>Descrição<textarea id="jwAdminDescription" maxlength="3000"></textarea></label>
         <label>Capa HTTPS<input id="jwAdminPoster" type="url"></label>
         <label>Nome da fonte principal<input id="jwAdminPrimaryLabel" maxlength="80" value="Principal" placeholder="Ex.: Fonte principal"></label>
-        <label>Tipo de player<select id="jwAdminType"><option value="iframe">Player incorporado</option><option value="hls">HLS</option><option value="mp4">MP4</option><option value="dash">DASH</option></select></label>
+        <label>Tipo de player<select id="jwAdminType"><option value="auto">Detecção automática</option><option value="youtube">YouTube</option><option value="iframe">Iframe</option><option value="hls">HLS</option><option value="mp4">MP4</option><option value="dash">DASH</option></select></label>
         <label>Fonte autorizada HTTPS<input id="jwAdminUrl" type="url" placeholder="https://…"></label>
         <section class="jw-admin-sources"><strong>Servidores adicionais</strong><p>Adicione quantas fontes alternativas forem necessárias. Cada uma será salva no backend.</p><div id="jwAdminPlayers" class="jw-admin-source-list"></div><button type="button" id="jwAdminAddPlayer">＋ Adicionar fonte alternativa</button></section>
         <label class="jw-admin-inline-check"><input id="jwAdminAutoFallback" type="checkbox" checked> Tentar automaticamente outra fonte se HLS, MP4 ou DASH falhar</label>
