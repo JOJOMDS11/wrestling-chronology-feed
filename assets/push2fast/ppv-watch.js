@@ -12,7 +12,8 @@
   const hostToken = String(workersRoute ? routeParts[1] : (location.hostname.split('.')[0] || '')).toLowerCase();
   const pathToken = String(workersRoute ? routeParts[2] : (routeParts[0] || ''));
   const sessionKey = `jojo_watch_session:${hostToken}:${pathToken}`;
-  let sessionToken = '', eventInfo = null, isAdmin = false, activeHls = null, activeDash = null, pollTimer = null, countdownTimer = null, chatTimer = null, roomTimer = null, activeRoomId = '', activePlayers = [], activePlayerId = '';
+  let sessionToken = '', eventInfo = null, isAdmin = false, activeHls = null, activeDash = null, pollTimer = null, countdownTimer = null, chatTimer = null, roomTimer = null, activeRoomId = '', activePlayers = [], activePlayerId = '', mountedPlayerKey = '';
+  const playerKey = p => p ? `${String(p.id||'')}|${String(p.type||'')}|${String(p.url||'')}` : '';
   const deviceStorageKey = 'jojo_watch_device_v1';
   function getDeviceId() {
     try {
@@ -67,6 +68,8 @@
     if(!m)throw new Error('Horário de encerramento inválido.');return new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:00-03:00`).toISOString();
   }
   function stopPlayer() {
+    mountedPlayerKey = '';
+    const stage = $('jwStage'); if (stage) stage.classList.remove('jlPlaying');
     if (activeHls) { try { activeHls.destroy(); } catch (_) {} activeHls = null; }
     if (activeDash) { try { activeDash.reset(); } catch (_) {} activeDash = null; }
     const video = $('jwVideo');
@@ -127,6 +130,7 @@
       frame.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture'; frame.allowFullscreen = true;
       frame.referrerPolicy = ['player.vimeo.com','geo.dailymotion.com','rumble.com','www.rumble.com'].includes(parsed.hostname) ? 'strict-origin-when-cross-origin' : 'no-referrer';
       frame.src = url;
+      mountedPlayerKey = playerKey(player); $('jwStage').classList.add('jlPlaying');
       showPlayerMessage('Player incorporado carregado.'); setState('PLAYER CARREGADO', 'live'); return;
     }
     if (!['mp4','hls','dash'].includes(type)) throw new Error('Tipo de player não suportado nesta tela.');
@@ -134,9 +138,9 @@
     if (type !== 'mp4') video.crossOrigin = 'anonymous';
     video.onerror = () => showPlayerMessage('Falha na fonte. Confira CORS, disponibilidade e permissões no provedor.');
     video.onplaying = () => { showPlayerMessage('Reproduzindo diretamente da fonte autorizada.'); setState('REPRODUZINDO', 'live'); };
-    if (type === 'mp4') { video.src = url; setState('MP4 PRONTO', 'live'); showPlayerMessage('Clique em Play para iniciar.'); return; }
+    if (type === 'mp4') { video.src = url; mountedPlayerKey = playerKey(player); $('jwStage').classList.add('jlPlaying'); setState('MP4 PRONTO', 'live'); showPlayerMessage('Clique em Play para iniciar.'); return; }
     if (type === 'hls') {
-      if (video.canPlayType('application/vnd.apple.mpegurl')) { video.src = url; setState('HLS PRONTO', 'live'); showPlayerMessage('HLS nativo pronto. Clique em Play.'); return; }
+      if (video.canPlayType('application/vnd.apple.mpegurl')) { video.src = url; mountedPlayerKey = playerKey(player); $('jwStage').classList.add('jlPlaying'); setState('HLS PRONTO', 'live'); showPlayerMessage('HLS nativo pronto. Clique em Play.'); return; }
       const Hls = await loadScript('https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.min.js', 'Hls', () => !!window.Hls);
       if (!Hls.isSupported()) throw new Error('Este navegador não oferece suporte a HLS.');
       const hls = new Hls({ enableWorker: true }); activeHls = hls;
@@ -152,7 +156,7 @@
         quality.disabled = false; setState('HLS PRONTO', 'live'); showPlayerMessage('Fonte HLS pronta. Clique em Play.');
       });
       quality.addEventListener('change', () => { hls.currentLevel = Number(quality.value); });
-      hls.loadSource(url); hls.attachMedia(video); return;
+      hls.loadSource(url); hls.attachMedia(video); mountedPlayerKey = playerKey(player); $('jwStage').classList.add('jlPlaying'); return;
     }
     const dashUrl = `${LIBRARY}/assets/vendor/dashjs-5.2.1/dash.mediaplayer.min.js`;
     const dashjs = await loadScript(dashUrl, 'dashjs', () => !!window.dashjs?.MediaPlayer);
@@ -161,7 +165,7 @@
     dash.updateSettings({ streaming: { retryAttempts: { MPD: 1, MediaSegment: 1, InitializationSegment: 1 } } });
     dash.on(dashjs.MediaPlayer.events.STREAM_INITIALIZED, () => { setState('DASH PRONTO', 'live'); showPlayerMessage('Fonte DASH pronta. Clique em Play.'); });
     dash.on(dashjs.MediaPlayer.events.ERROR, () => showPlayerMessage('Falha na fonte DASH. Confira disponibilidade, CORS e autorização.'));
-    dash.initialize(video, url, false);
+    dash.initialize(video, url, false); mountedPlayerKey = playerKey(player); $('jwStage').classList.add('jlPlaying');
   }
   function normalizePlayers(rows, fallback) {
     const list = Array.isArray(rows) ? rows : [];
@@ -196,6 +200,7 @@
     isAdmin = data.is_admin === true;
     $('jwApp').hidden = false; $('jwGate').hidden = true;
     $('jwTitle').textContent = eventInfo.title || 'JOJO WATCH';
+    if ($('jwTitleLive')) $('jwTitleLive').textContent = eventInfo.title || 'JOJO WATCH';
     $('jwDescription').textContent = eventInfo.description || '';
     $('jwMeta').textContent = eventInfo.event_starts_at ? `Evento: ${formatDate(eventInfo.event_starts_at)}` : '';
     const poster = $('jwPoster');
@@ -207,17 +212,20 @@
       const c=data.admin_config;$('jwAdminTitle').value=c.title||'';$('jwAdminDescription').value=c.description||'';$('jwAdminPoster').value=c.poster_url||'';$('jwAdminType').value=c.source_type||'iframe';$('jwAdminUrl').value=c.source_url||'';$('jwAdminAutoEnd').value=toBrasiliaInput(c.auto_end_at);$('jwAdminChat').checked=c.chat_enabled!==false;$('jwAdminEnabled').checked=c.watch_enabled===true;
       if ($('jwAdminPlayers')) $('jwAdminPlayers').value=(Array.isArray(c.players)?c.players:[]).map(p=>`${p.label||p.name||''} | ${p.type||'iframe'} | ${p.url||''}`).join('\n');
     }
+    const previouslySelectedId = activePlayerId;
+    const previousMountedKey = mountedPlayerKey;
     activePlayers = normalizePlayers(data.players || eventInfo.watch_players || data.admin_config?.players, data.player);
-    activePlayerId = activePlayers[0]?.id || '';
+    const selectedPlayer = activePlayers.find(p => p.id === previouslySelectedId) || activePlayers[0] || null;
+    activePlayerId = selectedPlayer?.id || '';
     if (isAdmin && $('jwAdminPlayers') && !$('jwAdminPlayers').value) {
       $('jwAdminPlayers').value=activePlayers.map(p=>`${p.label} | ${p.type} | ${p.url}`).join('\n');
     }
     drawPlayerChoices();
-    if (eventInfo.access_state === 'closed') { showClosed(); }
-    else if (eventInfo.access_state === 'waiting') showWaiting(eventInfo);
-    else if (activePlayers.length) await mountPlayer(activePlayers[0]);
-    else if (data.player) await mountPlayer(data.player);
-    else { stopPlayer(); $('jwStatusTitle').textContent = 'Player em configuração'; $('jwStatusText').textContent = 'O administrador ainda não vinculou uma fonte autorizada.'; setState('EM CONFIGURAÇÃO'); }
+    if (eventInfo.access_state === 'closed') { if (previousMountedKey || $('jwState').textContent !== 'ENCERRADO') showClosed(); }
+    else if (eventInfo.access_state === 'waiting') { if (previousMountedKey || $('jwState').textContent !== 'AGUARDANDO') showWaiting(eventInfo); }
+    else if (selectedPlayer) { if (previousMountedKey !== playerKey(selectedPlayer)) await mountPlayer(selectedPlayer); }
+    else if (data.player) { if (previousMountedKey !== playerKey(data.player)) await mountPlayer(data.player); }
+    else { if (previousMountedKey) stopPlayer(); $('jwStatusTitle').textContent = 'Player em configuração'; $('jwStatusText').textContent = 'O administrador ainda não vinculou uma fonte autorizada.'; setState('EM CONFIGURAÇÃO'); }
     if(data.chat_enabled){$('jwChatColumn').hidden=false;loadChat();clearInterval(chatTimer);chatTimer=setInterval(loadChat,5000);}else{$('jwChatColumn').hidden=true;$('jwChatStatus').textContent='Chat desativado';}
     loadReactions();loadRooms();
   }
@@ -400,6 +408,6 @@
     }catch(error){showPlayerMessage(error.message||'Não foi possível voltar à Library.');button.disabled=false;}
   });
   $('jwStop').addEventListener('click', () => { stopPlayer(); showPlayerMessage('Reprodução parada neste dispositivo.'); setState('PARADO'); });
-  window.addEventListener('pagehide', () => { clearInterval(pollTimer); clearInterval(countdownTimer); clearInterval(chatTimer); clearInterval(roomTimer); stopPlayer(); });
+  window.addEventListener('pagehide', event => { clearInterval(pollTimer); clearInterval(countdownTimer); clearInterval(chatTimer); clearInterval(roomTimer); if (!event.persisted) stopPlayer(); });
   start();
 })();

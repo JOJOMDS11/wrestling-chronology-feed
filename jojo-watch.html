@@ -7,8 +7,8 @@
   <meta name="color-scheme" content="dark">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <title>JOJO WATCH</title>
-  <link rel="stylesheet" href="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch.css?v=20261204mp1">
-  <link rel="stylesheet" href="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/css/community.css?v=20261204mp1">
+  <link rel="stylesheet" href="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch.css?v=20261204livecopy1">
+  <link rel="stylesheet" href="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/css/community.css?v=20261204livecopy1">
 </head>
 <body>
   <header class="jw-topbar">
@@ -41,35 +41,25 @@
         </div>
       </div>
 
-      <section class="jw-player-card">
-        <div class="jw-player-stage" id="jwStage">
-          <div id="jwPlaceholder" class="jw-placeholder">
-            <div class="jw-play-mark">▶</div>
-            <h2 id="jwStatusTitle">Validando seu acesso</h2>
-            <p id="jwStatusText">Conferindo sua conta JOJO Library…</p>
-            <strong id="jwCountdown" class="jw-countdown"></strong>
+      <div class="jojoLiveGrid" id="jwLiveGrid">
+        <section class="jojoLivePlayer" aria-label="Player da transmissão">
+          <h2 id="jwTitleLive"></h2>
+          <div id="jwPlayerChoices" class="jl17-server-list" hidden aria-label="Servidores de transmissão"></div>
+          <div class="jojoLiveScreen" id="jwStage">
+            <div id="jwPlaceholder" class="jw-placeholder"><div class="jw-play-mark">▶</div><h2 id="jwStatusTitle">Validando seu acesso</h2><p id="jwStatusText">Conferindo sua conta JOJO Library…</p><strong id="jwCountdown" class="jw-countdown"></strong></div>
+            <video id="jwVideo" controls playsinline preload="metadata" hidden></video>
+            <iframe id="jwFrame" title="JOJO WATCH player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
           </div>
-          <video id="jwVideo" controls playsinline preload="metadata" hidden></video>
-          <iframe id="jwFrame" title="JOJO WATCH player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
-        </div>
-        <div id="jwPlayerChoices" class="jw-player-choices" hidden aria-label="Servidores de transmissão"></div>
-        <div class="jw-player-footer">
-          <span id="jwState" class="jw-state">VERIFICANDO</span>
-          <span id="jwSessionLabel">Sessão vinculada à sua conta JOJO</span>
-        </div>
-        <div class="jw-player-tools" id="jwPlayerTools">
-          <button id="jwRefresh" type="button">↻ Atualizar player</button>
-          <button id="jwStop" type="button">■ Parar reprodução</button>
-          <span id="jwPlayerMessage" role="status"></span>
-        </div>
-      </section>
-      <div class="jw-social-grid">
-        <aside id="jwChatColumn" class="jw-social-card">
-          <div class="jw-social-head"><div><small>AO VIVO</small><h2>💬 Chat da transmissão</h2></div><span id="jwChatStatus">Conectando…</span></div>
-          <div id="jwChatMessages" class="jw-chat-messages jojoChatMessages" aria-live="polite"></div>
-          <form id="jwChatForm" class="jw-chat-form jojoChatForm"><input id="jwChatInput" maxlength="500" placeholder="Escreva no chat…" required><button type="button" id="jwGifOpen" class="act jc-gif-button" aria-label="GIF" aria-expanded="false">GIF</button><button type="submit" aria-label="Enviar mensagem">➤</button></form>
+          <div class="jw-live-status-row"><span id="jwState" class="jw-state">VERIFICANDO</span><span id="jwSessionLabel">Sessão vinculada à sua conta JOJO</span></div>
+          <div class="jw-player-tools" id="jwPlayerTools"><button id="jwRefresh" type="button">↻ Atualizar informações</button><button id="jwStop" type="button">■ Parar neste aparelho</button><span id="jwPlayerMessage" role="status"></span></div>
+          <p id="jwDescription" class="jw-description"></p><p id="jwMeta" class="jw-meta"></p>
+        </section>
+        <aside id="jwChatColumn" class="jojoLiveChat" aria-label="Chat da transmissão">
+          <h2>💬 Chat da transmissão</h2><p id="jwChatStatus" class="jw-chat-status">Conectando…</p>
+          <div id="jwChatMessages" class="jojoChatMessages" aria-live="polite"></div>
+          <form id="jwChatForm" class="jojoChatForm"><input id="jwChatInput" maxlength="500" placeholder="Escreva no chat…" required><button type="button" id="jwGifOpen" class="act jc-gif-button" aria-label="GIF" aria-expanded="false">GIF</button><button type="submit" aria-label="Enviar mensagem">➤</button></form>
           <section class="jw-reactions"><strong>Como está a transmissão?</strong><button id="jwReactionGood" type="button">👍 Boa <b id="jwReactionGoodCount">0</b></button><button id="jwReactionLag" type="button">🐢 Travando <b id="jwReactionLagCount">0</b></button><small id="jwReactionStatus">Um voto por conta; você pode trocar.</small></section>
-          <section class="jw-rooms"><h3>🔒 Salas privadas</h3><form id="jwRoomCreate"><input id="jwRoomName" maxlength="60" placeholder="Nome da sala dos amigos" required><button type="submit">Criar sala</button></form><form id="jwRoomJoin"><input id="jwRoomCode" maxlength="64" placeholder="Código de convite"><button type="submit">Entrar</button></form><p id="jwRoomNotice"></p><div id="jwRoomList"></div><section id="jwRoomPanel" hidden><h4 id="jwRoomTitle"></h4><div id="jwRoomMessages" class="jw-chat-messages"></div><form id="jwRoomChat"><input id="jwRoomInput" maxlength="500" placeholder="Mensagem para seus amigos…" required><button type="submit">➤</button></form></section></section>
+          <section class="jw-rooms"><h3>🔒 Salas privadas</h3><form id="jwRoomCreate"><input id="jwRoomName" maxlength="60" placeholder="Nome da sala dos amigos" required><button type="submit">Criar sala</button></form><form id="jwRoomJoin"><input id="jwRoomCode" maxlength="64" placeholder="Código de convite"><button type="submit">Entrar</button></form><p id="jwRoomNotice"></p><div id="jwRoomList"></div><section id="jwRoomPanel" hidden><h4 id="jwRoomTitle"></h4><div id="jwRoomMessages" class="jojoChatMessages"></div><form id="jwRoomChat"><input id="jwRoomInput" maxlength="500" placeholder="Mensagem para seus amigos…" required><button type="submit">➤</button></form></section></section>
         </aside>
       </div>
       <p class="jw-security">O endereço aleatório não substitui login nem compra. Não compartilhe sua conta ou sessão. A transmissão é carregada diretamente da fonte autorizada, sem passar pelo servidor Oracle.</p>
@@ -93,9 +83,22 @@
     </dialog>
   </main>
   <style>
-    .jw-top-meta button{cursor:pointer;border:1px solid #59476e;border-radius:8px;background:#241b30;color:#fff;padding:8px 11px;font:inherit}#jwLibraryLogin{width:100%;max-width:440px;min-height:46px;margin:14px 0 4px;cursor:pointer}.jw-login-form{display:grid;gap:10px;margin:18px 0 8px;max-width:440px}.jw-login-form label{font-size:13px;font-weight:700;color:#c9bddb}.jw-login-form input{box-sizing:border-box;width:100%;min-height:48px;padding:12px 14px;border:1px solid #54466c;border-radius:10px;background:#17121f;color:#fff;font:inherit}.jw-login-form button{width:100%;cursor:pointer}.jw-login-form button:disabled{opacity:.6;cursor:wait}#jwGateMessage{overflow-wrap:anywhere}.jw-social-grid{display:grid;grid-template-columns:minmax(0,1fr);margin-top:14px}.jw-social-card,.jw-admin-dialog{background:#171321;border:1px solid #40344f;border-radius:12px;padding:14px;color:#f4edf9}.jw-social-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.jw-social-head h2{margin:3px 0}.jw-social-head small,.jw-social-head span,.jw-reactions small{color:#b9adc7;font-size:11px}.jw-chat-messages{max-height:280px;overflow:auto;display:grid;gap:8px;padding:8px;background:#0d0b12;border-radius:8px}.jw-chat-message{padding:8px;border-bottom:1px solid #382c46}.jw-chat-message strong{color:#d8c2ff}.jw-chat-avatar{width:26px;height:26px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px}.jw-chat-gif{display:block;max-width:min(280px,100%);max-height:220px;object-fit:contain;border-radius:8px;margin-top:5px}.jw-chat-message p{margin:4px 0;overflow-wrap:anywhere}.jw-chat-message time{font-size:10px;color:#9d90aa}.jw-chat-form,.jw-rooms form{display:flex;gap:8px;margin-top:8px}.jw-chat-form input,.jw-rooms input,.jw-admin-dialog input,.jw-admin-dialog textarea,.jw-admin-dialog select{min-width:0;flex:1;background:#0d0b12;border:1px solid #59476e;border-radius:7px;padding:9px;color:#fff;font:inherit}.jw-chat-form button,.jw-rooms button,.jw-reactions button,.jw-admin-actions button{border:1px solid #725993;border-radius:8px;background:#39294d;color:#fff;padding:8px 11px;font-weight:700}.jw-reactions,.jw-rooms{margin-top:14px;padding:12px;border:1px solid #40344f;border-radius:10px;display:flex;gap:8px;flex-wrap:wrap}.jw-reactions strong,.jw-rooms h3{width:100%;margin:0}.jw-reactions small{width:100%}.jw-reactions button.is-selected{background:#513b70;border-color:#a98be0}.jw-rooms{display:block}.jw-rooms form{margin-top:8px}.jw-rooms form input{width:100%}#jwRoomList{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}#jwRoomList button{background:#241b30}.jw-admin-dialog{width:min(620px,94vw);max-height:90vh;overflow:auto}.jw-admin-dialog::backdrop{background:#05030acc}.jw-admin-dialog form{display:grid;gap:10px}.jw-admin-dialog label{display:grid;gap:5px;font-size:12px}.jw-admin-dialog label input[type=checkbox]{width:auto;flex:none}.jw-admin-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end} .jw-player-choices{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--jw-line);background:#100b17}.jw-player-choice{border:1px solid #59476e;border-radius:999px;padding:8px 13px;background:#21152d;color:#fff;cursor:pointer;font-weight:700}.jw-player-choice.is-active{background:#6d3d91;border-color:#e9c875;box-shadow:0 0 0 1px #e9c875 inset}.jw-chat-form #jwGifOpen{flex:0 0 auto}.jw-chat-form button{cursor:pointer} @media(max-width:620px){.jw-chat-form,.jw-rooms form{flex-direction:column}}
+    .jw-top-meta button{cursor:pointer;border:1px solid #59476e;border-radius:8px;background:#241b30;color:#fff;padding:8px 11px;font:inherit}#jwLibraryLogin{width:100%;max-width:440px;min-height:46px;margin:14px 0 4px;cursor:pointer}.jw-login-form{display:grid;gap:10px;margin:18px 0 8px;max-width:440px}.jw-login-form label{font-size:13px;font-weight:700;color:#c9bddb}.jw-login-form input{box-sizing:border-box;width:100%;min-height:48px;padding:12px 14px;border:1px solid #54466c;border-radius:10px;background:#17121f;color:#fff;font:inherit}.jw-login-form button{width:100%;cursor:pointer}.jw-login-form button:disabled{opacity:.6;cursor:wait}#jwGateMessage{overflow-wrap:anywhere}.jw-admin-dialog{background:#171321;border:1px solid #40344f;border-radius:12px;padding:14px;color:#f4edf9}.jw-reactions small{color:#b9adc7;font-size:11px}.jw-rooms form{display:flex;gap:8px;margin-top:8px}.jw-rooms input,.jw-admin-dialog input,.jw-admin-dialog textarea,.jw-admin-dialog select{min-width:0;flex:1;background:#0d0b12;border:1px solid #59476e;border-radius:7px;padding:9px;color:#fff;font:inherit}.jw-rooms button,.jw-reactions button,.jw-admin-actions button{border:1px solid #725993;border-radius:8px;background:#39294d;color:#fff;padding:8px 11px;font-weight:700}.jw-reactions,.jw-rooms{margin-top:14px;padding:12px;border:1px solid #40344f;border-radius:10px;display:flex;gap:8px;flex-wrap:wrap}.jw-reactions strong,.jw-rooms h3{width:100%;margin:0}.jw-reactions small{width:100%}.jw-reactions button.is-selected{background:#513b70;border-color:#a98be0}.jw-rooms{display:block}.jw-rooms form{margin-top:8px}.jw-rooms form input{width:100%}#jwRoomList{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}#jwRoomList button{background:#241b30}.jw-admin-dialog{width:min(620px,94vw);max-height:90vh;overflow:auto}.jw-admin-dialog::backdrop{background:#05030acc}.jw-admin-dialog form{display:grid;gap:10px}.jw-admin-dialog label{display:grid;gap:5px;font-size:12px}.jw-admin-dialog label input[type=checkbox]{width:auto;flex:none}.jw-admin-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end} .jw-player-choices{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--jw-line);background:#100b17}.jw-player-choice{border:1px solid #59476e;border-radius:999px;padding:8px 13px;background:#21152d;color:#fff;cursor:pointer;font-weight:700}.jw-player-choice.is-active{background:#6d3d91;border-color:#e9c875;box-shadow:0 0 0 1px #e9c875 inset}.jw-chat-form #jwGifOpen{flex:0 0 auto}.jw-chat-form button{cursor:pointer}
+
+    [hidden]{display:none!important}
+    /* JOJO Library AO VIVO — classes e dimensões originais de base.css/interface.css. */
+    .jojoLiveGrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:16px;align-items:start;margin-top:14px}
+    .jojoLivePlayer,.jojoLiveChat{padding:16px;background:#21192b;border:1px solid #564169;border-radius:15px;min-width:0;color:#f4eef8}
+    .jojoLivePlayer h2,.jojoLiveChat h2{margin:0 0 10px;font-size:18px}
+    .jl17-server-list{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0 15px}.jl17-server-list button{background:#29242f;border:1px solid #58466d;border-radius:8px;padding:11px 16px;color:#fff;cursor:pointer}.jl17-server-list button[aria-pressed=true]{background:#a078ff;color:#23005c;border-color:#d0bcff}
+    .jojoLiveScreen{width:100%;aspect-ratio:16/9;background:#100d15;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;margin:12px 0;border-radius:10px;overflow:hidden}.jojoLiveScreen strong{font-size:clamp(22px,4vw,34px)}.jojoLiveScreen iframe{width:100%;height:100%;border:0}.jojoLiveScreen:not(.jlPlaying){aspect-ratio:auto;min-height:150px}.jojoLiveScreen.jlPlaying{padding:0;aspect-ratio:auto;gap:8px;overflow:hidden}.jojoLiveScreen.jlPlaying video,.jojoLiveScreen.jlPlaying iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;min-height:0;max-height:75vh;object-fit:contain;background:#000}.jojoLiveScreen.jlPlaying iframe{height:auto;min-height:240px}
+    .jojoChatMessages{height:340px;max-height:52vh;overflow:auto;overscroll-behavior:contain;background:#15101d;border-radius:8px;padding:8px;color:#f3eaff}.jojoChatLine{padding:8px;border-bottom:1px solid #392a48;overflow-wrap:anywhere}.jojoChatLine small{color:#bd9ce7}.jojoChatLine p{white-space:pre-wrap;margin:3px 0;color:#f3eaff}.jojoChatLine a{color:#c7a0ff;overflow-wrap:anywhere}.jojoChatAvatar{width:30px;height:30px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px}
+    .jojoChatForm{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.jojoChatForm input{min-width:0;flex:1 1 130px;background:#15101d;border:1px solid #74568e;color:#fff;padding:10px;border-radius:8px}.jojoChatForm button{border:1px solid #725993;border-radius:8px;background:#39294d;color:#fff;padding:8px 11px;font-weight:700;cursor:pointer}
+    .jw-live-status-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:#bdb0cb;font-size:12px}.jw-chat-status{font-size:11px;color:#c5b6d5;overflow-wrap:anywhere}.jw-player-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0}.jw-player-tools button{border:1px solid #5a3d70;border-radius:8px;padding:7px 10px;background:#21152d;color:#f4eef8;font-weight:700;cursor:pointer}
+    .jw-reactions,.jw-rooms{margin-top:14px;padding:12px;border:1px solid #51465d;border-radius:10px;display:flex;gap:8px;flex-wrap:wrap}.jw-reactions strong,.jw-rooms h3{width:100%;margin:0}.jw-reactions small{width:100%}.jw-reactions button.is-selected{background:#513b70;border-color:#a98be0}.jw-rooms{display:block}.jw-rooms form{display:flex;gap:8px;margin-top:8px}.jw-rooms form input{min-width:0;width:100%;background:#15101d;color:#fff;border:1px solid #78579f;border-radius:6px;padding:9px}#jwRoomList{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}#jwRoomList button{background:#241b30;color:#fff;border:1px solid #725993;border-radius:8px;padding:8px}#jwRoomPanel{margin-top:10px}#jwRoomPanel .jojoChatMessages{height:180px}.jw-description,.jw-meta{margin:6px 0 0;color:#bdb0cb;overflow-wrap:anywhere}.jw-security{margin:14px 4px;color:#9f8fa8;font-size:12px;text-align:center}
+    @media(max-width:760px){.jojoLiveGrid{grid-template-columns:1fr}.jojoLiveScreen.jlPlaying iframe{min-height:210px}.jojoChatMessages{height:300px;max-height:45vh}}@media(max-width:620px){.jojoChatForm,.jw-rooms form{flex-direction:column}.jojoLivePlayer,.jojoLiveChat{padding:12px}}
   </style>
-  <script defer src="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch.js?v=20261204mp1"></script>
-  <script defer src="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch-login.js?v=20261204mp1"></script>
+  <script defer src="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch.js?v=20261204livecopy1"></script>
+  <script defer src="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch-login.js?v=20261204livecopy1"></script>
 </body>
 </html>
