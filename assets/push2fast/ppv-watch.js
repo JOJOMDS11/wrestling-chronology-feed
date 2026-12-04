@@ -3,7 +3,7 @@
 (() => {
   'use strict';
   const API = 'https://jojovendas.vercel.app';
-  const LIBRARY = 'https://jojomds11.github.io/wrestling-chronology-feed';
+  const LIBRARY = 'https://wrestling-collection.pwlover.workers.dev';
   const $ = id => document.getElementById(id);
   // workers.dev serves /e/<host-token>/<path-token>; its hostname is fixed
   // and must never be mistaken for the per-event host token.
@@ -395,8 +395,7 @@
   $('jwRefresh').addEventListener('click', async () => { $('jwRefresh').disabled = true; try { await loadEvent(); if(eventInfo && new URLSearchParams(location.search).get('configure')==='start' && $('jwAdminOpen') && !$('jwAdminOpen').hidden){await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/start`,{method:'POST',body:'{}'});history.replaceState(null,'',location.pathname);await loadEvent();} } catch (error) { handleError(error); } finally { $('jwRefresh').disabled = false; } });
   $('jwLibraryLogin').addEventListener('click',()=>{
     if(!/^[a-f0-9]{16}$/.test(hostToken)||!/^[A-Za-z0-9_-]{20,64}$/.test(pathToken))return showGate('Endereço do evento inválido.');
-    const payload=`${hostToken}.${pathToken}`;
-    location.href=`https://wrestling-collection.pwlover.workers.dev/#jojo-watch-login=${encodeURIComponent(payload)}`;
+    location.href='https://wrestling-collection.pwlover.workers.dev/';
   });
   $('jwLibraryReturn').addEventListener('click',async()=>{
     const button=$('jwLibraryReturn');button.disabled=true;
