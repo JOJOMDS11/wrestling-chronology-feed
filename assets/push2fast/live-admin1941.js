@@ -19,7 +19,7 @@ export function createLiveAdmin1941(R, helpers) {
   function ppvMemberToken(){
     const token=R.jojoMemberSession?.token;
     if(token&&/^jm1_[A-Za-z0-9_-]{43}$/.test(token))return token;
-    try{const session=JSON.parse(localStorage.getItem('jojo_member_session_v2')||'null');return session&&session.expiresAt>Date.now()&&/^jm1_[A-Za-z0-9_-]{43}$/.test(session.token||'')?session.token:''}catch(_){return ''}
+    try{const session=JSON.parse(sessionStorage.getItem('jojo_member_session_v2')||'null');return session&&session.expiresAt>Date.now()&&/^jm1_[A-Za-z0-9_-]{43}$/.test(session.token||'')?session.token:''}catch(_){return ''}
   }
   async function ppvAdminApi(path,body){
     const token=ppvMemberToken();

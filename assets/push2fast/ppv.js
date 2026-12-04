@@ -13,7 +13,7 @@
   const money = cents => (Number(cents || 0) / 100).toLocaleString('pt-BR', {style:'currency',currency:'BRL'});
   function memberToken() {
     try {
-      const s = JSON.parse(localStorage.getItem('jojo_member_session_v2') || 'null');
+      const s = JSON.parse(sessionStorage.getItem('jojo_member_session_v2') || 'null');
       return s && s.expiresAt > Date.now() && /^jm1_[A-Za-z0-9_-]{43}$/.test(s.token || '') ? s.token : '';
     } catch (_) { return ''; }
   }

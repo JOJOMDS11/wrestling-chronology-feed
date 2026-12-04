@@ -1,0 +1,28 @@
+/* JOJO membership mega patch — additions only */
+.jojo-admin-check{display:flex;align-items:center;gap:9px;margin:.55rem 0;color:var(--text,#eee)}
+.jojo-admin-check input{width:auto;min-width:18px;accent-color:#b994ff}
+#jojoMemberReferralSlots{max-width:180px}
+#jojoAdminReferralInvite{border:1px solid rgba(185,148,255,.35);border-radius:12px;padding:12px;margin-top:12px;background:rgba(120,74,190,.09)}
+.jojo-referral-panel{margin:16px 0;padding:16px;border:1px solid rgba(185,148,255,.35);border-radius:14px;background:rgba(120,74,190,.09)}
+.jojo-referral-panel h3{margin:0 0 8px}
+.jojo-referral-panel label{display:grid;gap:6px;margin:10px 0}
+.jojo-referral-panel input{width:100%;max-width:100%;box-sizing:border-box}
+.jojo-referral-actions{display:flex;gap:8px;flex-wrap:wrap}
+.st-library-request-cta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;margin:10px 0;border:1px solid rgba(185,148,255,.3);border-radius:13px;background:rgba(100,66,150,.08)}
+.st-library-request-cta span{color:var(--muted,#aaa);font-size:.92em}
+.st-library-request-cta button{margin-left:auto}
+.jojo-request-dialog{width:min(720px,calc(100vw - 24px));max-height:88vh;overflow:auto}
+.jojo-request-dialog>header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.jojo-request-dialog>header h2{margin:3px 0 10px}
+.jojo-request-dialog form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.jojo-request-dialog form label{display:grid;gap:6px;min-width:0}
+.jojo-request-dialog form label.wide{grid-column:1/-1}
+.jojo-request-dialog form input,.jojo-request-dialog form select,.jojo-request-dialog form textarea{width:100%;min-width:0;box-sizing:border-box}
+.jojo-request-row,.jojo-admin-request{padding:12px;margin:9px 0;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.025)}
+.jojo-request-row strong,.jojo-request-row small{display:block}
+.jojo-request-row small{margin-top:5px;color:var(--muted,#aaa)}
+.jojo-admin-request textarea{width:100%;box-sizing:border-box;margin-top:9px}
+.jojo-admin-request .ja38-actions{align-items:center}
+.jojo-admin-request select{min-width:145px}
+.gate-secondary{margin-top:10px;background:transparent!important;border:1px solid rgba(185,148,255,.45)!important;color:#d9c8ff!important}
+@media(max-width:640px){.jojo-request-dialog form{grid-template-columns:1fr}.jojo-request-dialog form label.wide{grid-column:auto}.st-library-request-cta button{margin-left:0}.st-library-request-cta{align-items:flex-start;flex-direction:column}}

@@ -1,6 +1,6 @@
 import {selectiveCompanies} from './selective40.js?v=2026120240';
 import {installSpoilerGuard} from './spoiler32.js?v=2026120232';
-import {mountAdmin1937} from './admin1937.js?v=2026120401';
+import {mountAdmin1937} from './admin1937.js?v=2026120402';
 import {installShare,incomingLink} from './share.js?v=20116';
 import {installGarimpo} from './garimpo.js?v=2026120242';
 import {installPartial} from './partial-matches.js?v=2026120242';
@@ -10,8 +10,8 @@ import {create_home} from './home.js?v=2026120122';
 import {create_player} from './player.js?v=2026120401';
 import {create_catalogue} from './catalogue.js?v=2026120401';
 import {create_editor_audit} from './editor-audit.js?v=2026120401';
-import {create_live} from './live.js?v=2026120401';
-import {create_account} from './account.js?v=20261201auth17';
+import {create_live} from './live.js?v=2026120402';
+import {create_account} from './account.js?v=2026120402';
 import {create_community} from './community.js?v=2026120242';
 
 installSpoilerGuard();
@@ -344,6 +344,9 @@ get jojoSessionKey(){return jojoSessionKey}, set jojoSessionKey(v){jojoSessionKe
 get jojoSetMember(){return jojoSetMember}, set jojoSetMember(v){jojoSetMember=v},
 get jojoSetPoster(){return jojoSetPoster}, set jojoSetPoster(v){jojoSetPoster=v},
 get jojoShowProfile(){return jojoShowProfile}, set jojoShowProfile(v){jojoShowProfile=v},
+get jojoLoadReferralInfo(){return jojoLoadReferralInfo}, set jojoLoadReferralInfo(v){jojoLoadReferralInfo=v},
+get jojoLoadMyRequests(){return jojoLoadMyRequests}, set jojoLoadMyRequests(v){jojoLoadMyRequests=v},
+get jojoOpenRequests(){return jojoOpenRequests}, set jojoOpenRequests(v){jojoOpenRequests=v},
 get jojoShows(){return jojoShows}, set jojoShows(v){jojoShows=v},
 get loadEventEdits(){return loadEventEdits}, set loadEventEdits(v){loadEventEdits=v},
 get loadMonitorStatus(){return loadMonitorStatus}, set loadMonitorStatus(v){loadMonitorStatus=v},
@@ -713,6 +716,9 @@ jojoAvatarImage=__jojo_account.jojoAvatarImage,
 jojoChatText=__jojo_account.jojoChatText,
 jojoPreviewAvatar=__jojo_account.jojoPreviewAvatar,
 jojoShowProfile=__jojo_account.jojoShowProfile,
+jojoLoadReferralInfo=__jojo_account.jojoLoadReferralInfo,
+jojoLoadMyRequests=__jojo_account.jojoLoadMyRequests,
+jojoOpenRequests=__jojo_account.jojoOpenRequests,
 jojoResizeAvatar=__jojo_account.jojoResizeAvatar,
 jojoMemberLine=__jojo_account.jojoMemberLine,
 jojoRefreshMembers=__jojo_account.jojoRefreshMembers,
@@ -1372,6 +1378,7 @@ let share1927=null;
 function start(){if(!started){let restore='';try{restore=sessionStorage.getItem(jojoPrivateKey('jc197_last_view'))||''}catch{};started=true;init();jojoInitMembers();stInit();share1927=installShare(__jojoRuntime,__jojo_community.jc193OpenVideo);mountAdmin1937(__jojoRuntime);if(restore==='ranking'&&!incomingLink())stNavigate('ranking')}$('gate').hidden=true;document.body.style.overflow='';$('search').focus();let roomResume=false;try{roomResume=!!sessionStorage.getItem(jojoPrivateKey('rc11_room_resume'))}catch{};if(incomingLink()||roomResume)share1927?.openIncoming();else if(!jojoPrefs.saved&&!$('jojoPrefs').open)jojoOpenPrefs()}
 function lock(){jojoLogout()}
 $('gateForm').addEventListener('submit',async function(e){e.preventDefault();var input=$('gatePassword'),button=$('gateSubmit');button.disabled=true;txt($('gateError'),'Verificando na Oracle…');try{var d=await jojoAccount('login',{code:input.value.trim()});input.value='';await jojoStartAccount(d)}catch(err){txt($('gateError'),err.message||'Não foi possível entrar')}finally{button.disabled=false}});
-(async function(){document.body.style.overflow='hidden';try{var saved=JSON.parse(localStorage.getItem(jojoSessionKey)||'null');if(saved&&/^jm1_[A-Za-z0-9_-]{43}$/.test(saved.token)&&saved.expiresAt>Date.now()){jojoMemberSession=saved;var d=await jojoAccount('me');await jojoStartAccount(d);return}}catch(e){txt($('gateError'),e.status===403?'Sessão expirada ou revogada. Entre novamente.':'Não foi possível verificar a sessão na Oracle. Tente novamente.')}jojoMemberSession=null;$('gatePassword').focus()})();
+$('gateShowRegister').addEventListener('click',function(){$('gateForm').hidden=true;$('gateRegisterForm').hidden=false;$('gateError').textContent='';$('gateRegisterName').focus()});$('gateShowLogin').addEventListener('click',function(){$('gateRegisterForm').hidden=true;$('gateForm').hidden=false;$('gateError').textContent='';$('gatePassword').focus()});$('gateRegisterForm').addEventListener('submit',async function(e){e.preventDefault();var button=$('gateRegisterSubmit');button.disabled=true;txt($('gateError'),'Validando convite e criando sua conta na Oracle…');try{var d=await jojoAccount('register',{name:$('gateRegisterName').value,referralCode:$('gateRegisterReferral').value.trim(),code:$('gateRegisterPassword').value});$('gateRegisterForm').reset();await jojoStartAccount(d)}catch(err){txt($('gateError'),err.message||'Não foi possível criar a conta')}finally{button.disabled=false}});
+try{localStorage.removeItem(jojoSessionKey)}catch(e){};(async function(){document.body.style.overflow='hidden';try{var saved=JSON.parse(sessionStorage.getItem(jojoSessionKey)||'null');if(saved&&/^jm1_[A-Za-z0-9_-]{43}$/.test(saved.token)&&saved.expiresAt>Date.now()){jojoMemberSession=saved;var d=await jojoAccount('me');await jojoStartAccount(d);return}}catch(e){txt($('gateError'),e.status===403?'Sessão expirada ou revogada. Entre novamente.':'Não foi possível verificar a sessão na Oracle. Tente novamente.')}jojoMemberSession=null;$('gatePassword').focus()})();
 
 })();
