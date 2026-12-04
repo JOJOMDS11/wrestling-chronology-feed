@@ -22,7 +22,12 @@
       <h1>Entre pela sua conta JOJO Library</h1>
       <p>Para entrar com segurança, faça login no site oficial e abra este evento pela aba PPVs. O acesso é validado pela sua sessão JOJO e pela autorização deste evento.</p>
       <button id="jwLibraryLogin" class="jw-primary" type="button">Abrir JOJO Library oficial</button>
-      <p id="jwGateMessage" class="jw-status" role="status" aria-live="polite">Abra a JOJO Library oficial, entre na sua conta e selecione Assistir agora no evento autorizado.</p>
+      <form id="jwLoginForm" class="jw-login-form">
+        <label for="jwLoginCode">Ou entre com seu código individual JOJO</label>
+        <input id="jwLoginCode" type="password" autocomplete="current-password" maxlength="128" placeholder="Código individual da Library" required>
+        <button id="jwLoginSubmit" class="jw-primary" type="submit">Entrar no JOJO WATCH</button>
+      </form>
+      <p id="jwGateMessage" class="jw-status" role="status" aria-live="polite">Entre pela Library ou informe seu código individual para validar o acesso.</p>
     </section>
 
     <section id="jwApp" hidden>
@@ -93,6 +98,7 @@
     .jw-reactions,.jw-rooms{margin-top:14px;padding:12px;border:1px solid #51465d;border-radius:10px;display:flex;gap:8px;flex-wrap:wrap}.jw-reactions strong,.jw-rooms h3{width:100%;margin:0}.jw-reactions small{width:100%}.jw-reactions button.is-selected{background:#513b70;border-color:#a98be0}.jw-rooms{display:block}.jw-rooms form{display:flex;gap:8px;margin-top:8px}.jw-rooms form input{min-width:0;width:100%;background:#15101d;color:#fff;border:1px solid #78579f;border-radius:6px;padding:9px}#jwRoomList{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}#jwRoomList button{background:#241b30;color:#fff;border:1px solid #725993;border-radius:8px;padding:8px}#jwRoomPanel{margin-top:10px}#jwRoomPanel .jojoChatMessages{height:180px}.jw-description,.jw-meta{margin:6px 0 0;color:#bdb0cb;overflow-wrap:anywhere}.jw-security{margin:14px 4px;color:#9f8fa8;font-size:12px;text-align:center}
     @media(max-width:760px){.jojoLiveGrid{grid-template-columns:1fr}.jojoLiveScreen.jlPlaying iframe{min-height:210px}.jojoChatMessages{height:300px;max-height:45vh}}@media(max-width:620px){.jojoChatForm,.jw-rooms form{flex-direction:column}.jojoLivePlayer,.jojoLiveChat{padding:12px}}
   </style>
-  <script defer src="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch.js?v=20261204ssofix2"></script>
+  <script defer src="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch-login.js?v=20261204ssofix3"></script>
+  <script defer src="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch.js?v=20261204ssofix3"></script>
 </body>
 </html>
