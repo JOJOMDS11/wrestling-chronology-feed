@@ -7,7 +7,7 @@
   if (!panel || !content || !tab) return;
   const PAGE_SIZE = 5;
   const requestedProductId = new URLSearchParams(location.search).get('ppv_product') || '';
-  let products = [], accesses = [], page = 1, view = 'cards', timer = null;
+  let products = [], accesses = [], page = 1, view = 'cards', timer = null, refreshTimer = null;
 
   const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const money = cents => (Number(cents || 0) / 100).toLocaleString('pt-BR', {style:'currency',currency:'BRL'});
@@ -40,6 +40,13 @@
     }) || null;
   }
   function opensAt(product) { return product.access_open_at || product.event_starts_at || null; }
+  function isLiveNow(product) {
+    if (product.watch_enabled !== true) return false;
+    const now=Date.now(), open=opensAt(product), close=product.access_close_at;
+    if (open && Number.isFinite(new Date(open).getTime()) && now < new Date(open).getTime()) return false;
+    if (close && Number.isFinite(new Date(close).getTime()) && now >= new Date(close).getTime()) return false;
+    return true;
+  }
   function stateFor(product) {
     const grant = accessFor(product);
     if (!grant) return { owned:false, state:'buy', grant:null };
@@ -112,6 +119,8 @@
       }
       page=1;
       render();
+      clearInterval(refreshTimer);
+      refreshTimer=setInterval(()=>{if(!panel.hidden && !document.hidden)loadCatalog();},30000);
       if(requestedProductId){
         const selected=content.querySelector(`[data-product-id="${CSS.escape(requestedProductId)}"]`);
         selected?.scrollIntoView({behavior:'smooth',block:'center'});
@@ -146,13 +155,14 @@
   }
   function makeCard(product) {
     const state=stateFor(product), card=document.createElement('article');
-    card.className=`jojo-ppv-card ${state.owned?'is-owned':''} ${product.featured?'is-featured':''}`;
+    card.className=`jojo-ppv-card ${state.owned?'is-owned':''} ${product.featured?'is-featured':''} ${isLiveNow(product)?'is-live':''}`;
     card.dataset.productId=String(product.id||''); card.dataset.accessState=state.state;
     const cover=document.createElement('div');cover.className='jojo-ppv-cover';
     const isWorldsEnd=/worlds\s*end/i.test(`${product.event_title||''} ${product.name||''}`);
     const posterUrl=product.poster_url||product.event_poster_url||'';
     if(posterUrl){const img=document.createElement('img');img.src=posterUrl;img.alt=`Capa de ${product.event_title||product.name}`;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>{img.remove();cover.textContent='JOJO PPV'};cover.append(img)}else cover.textContent='JOJO PPV';
     if(product.featured){const tag=document.createElement('span');tag.className='jojo-ppv-featured';tag.textContent='⭐ EM DESTAQUE';cover.append(tag)}
+    if(isLiveNow(product)){const live=document.createElement('span');live.className='jojo-ppv-live-badge';live.textContent='● AO VIVO';cover.append(live)}
     const body=document.createElement('div');body.className='jojo-ppv-card-body';
     const title=document.createElement('h3');title.textContent=product.event_title||product.name;
     const details=document.createElement('p');details.className='jojo-ppv-meta';
@@ -170,6 +180,7 @@
     if(product.event_id||isWorldsEnd){const cardLink=document.createElement('button');cardLink.type='button';cardLink.className='jojo-ppv-card-link';cardLink.textContent='🥊 Ver card';cardLink.addEventListener('click',()=>document.dispatchEvent(new CustomEvent('jojo:ppv-view-card',{detail:{title:product.event_title||product.name||'',company:product.company|| (isWorldsEnd?'aew':''),event_date:product.event_date||'',event_starts_at:product.event_starts_at||'',library_card_id:product.library_card_id||''}})));footer.append(cardLink);}
     footer.append(price,action);body.append(title,details,description);
     const status=document.createElement('div');status.className='jojo-ppv-access-state';
+    if(isLiveNow(product)){const live=document.createElement('span');live.className='jojo-ppv-live-inline';live.textContent='● TRANSMISSÃO AO VIVO AGORA';status.append(live);}
     if(state.state==='waiting'){status.innerHTML=`<span class="jojo-ppv-owned-badge">✓ Compra confirmada</span><span class="jojo-ppv-timer" data-countdown="${esc(state.opensAt)}">${esc(countdown(state.opensAt))}</span><small>Até a abertura do acesso</small>`;}
     else if(state.state==='watch')status.innerHTML=`<span class="jojo-ppv-owned-badge">✓ Acesso adquirido</span>${state.closesAt?`<span class="jojo-ppv-timer" data-access-countdown="${esc(state.closesAt)}">${esc(countdown(state.closesAt))}</span><small>Tempo restante do acesso</small>`:''}`;
     else if(state.state==='closed')status.innerHTML='<span class="jojo-ppv-closed-badge">Período de acesso encerrado</span>';
@@ -190,7 +201,7 @@
     content.querySelectorAll('[data-event-countdown]').forEach(el=>{const product=products.find(p=>String(p.id||'')===el.dataset.eventCountdown);if(product)el.textContent='⏳ '+eventCountdown(product);});
     content.querySelectorAll('.jojo-ppv-card').forEach(card=>{
       const product=products.find(p=>String(p.id)===card.dataset.productId);
-      if(product && card.dataset.accessState!==stateFor(product).state)transition=true;
+      if(product && (card.dataset.accessState!==stateFor(product).state || card.classList.contains('is-live')!==isLiveNow(product)))transition=true;
     });
     if(transition)render();
   }

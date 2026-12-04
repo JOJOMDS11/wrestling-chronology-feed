@@ -2,3 +2,9 @@
 
 .jojo-ppv-card-link{border:1px solid rgba(186,144,230,.55);background:rgba(105,66,143,.18);color:var(--jojo-text,#f4ecff);border-radius:9px;padding:9px 12px;font-weight:700;cursor:pointer}.jojo-ppv-card-link:hover{background:rgba(126,83,171,.3)}.jojo-ppv-card-link:focus-visible{outline:3px solid #d7b6ff;outline-offset:3px}
 .jojo-ppv-event-countdown{margin:0;color:#f0d36e;font-size:13px;font-weight:800;letter-spacing:.01em}.jojo-ppv-event-countdown::selection{background:#60447d;color:#fff}
+
+/* JOJO PPV live broadcast emphasis */
+.jojo-ppv-card.is-live{border:2px solid #ef4444!important;box-shadow:0 0 0 2px rgba(239,68,68,.18),0 12px 36px rgba(185,28,28,.24);background:linear-gradient(145deg,rgba(127,29,29,.18),rgba(20,20,30,.98))}
+.jojo-ppv-live-badge{position:absolute;z-index:3;top:12px;left:12px;padding:7px 11px;border-radius:999px;background:#b91c1c;color:#fff;font-size:.76rem;font-weight:900;letter-spacing:.04em;box-shadow:0 0 0 1px #fca5a5 inset,0 4px 16px #7f1d1d99;animation:jojoPpvLivePulse 1.8s ease-in-out infinite}
+.jojo-ppv-live-inline{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#7f1d1d;color:#fff;font-weight:900;font-size:.78rem}
+@keyframes jojoPpvLivePulse{50%{filter:brightness(1.25);transform:scale(1.025)}}

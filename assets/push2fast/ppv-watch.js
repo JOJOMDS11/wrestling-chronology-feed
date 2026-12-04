@@ -12,8 +12,21 @@
   const hostToken = String(workersRoute ? routeParts[1] : (location.hostname.split('.')[0] || '')).toLowerCase();
   const pathToken = String(workersRoute ? routeParts[2] : (routeParts[0] || ''));
   const sessionKey = `jojo_watch_session:${hostToken}:${pathToken}`;
-  let sessionToken = '', eventInfo = null, activeHls = null, activeDash = null, pollTimer = null, countdownTimer = null, chatTimer = null, roomTimer = null, activeRoomId = ''; 
-  try { sessionToken = sessionStorage.getItem(sessionKey) || ''; } catch (_) {}
+  let sessionToken = '', eventInfo = null, isAdmin = false, activeHls = null, activeDash = null, pollTimer = null, countdownTimer = null, chatTimer = null, roomTimer = null, activeRoomId = '', activePlayers = [], activePlayerId = '';
+  const deviceStorageKey = 'jojo_watch_device_v1';
+  function getDeviceId() {
+    try {
+      let id=localStorage.getItem(deviceStorageKey);
+      if (!/^[a-f0-9]{64}$/i.test(id||'')) {
+        const bytes=new Uint8Array(32); crypto.getRandomValues(bytes);
+        id=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+        localStorage.setItem(deviceStorageKey,id);
+      }
+      return id;
+    } catch (_) { return ''; }
+  }
+  const deviceId=getDeviceId();
+  try { sessionToken = localStorage.getItem(sessionKey) || sessionStorage.getItem(sessionKey) || ''; } catch (_) {}
 
   function showGate(message) {
     stopPlayer();
@@ -25,6 +38,7 @@
   function api(path, options = {}) {
     const headers = { ...(options.headers || {}) };
     if (sessionToken) headers.Authorization = `Bearer ${sessionToken}`;
+    if (deviceId) headers['X-JOJO-Device-ID'] = deviceId;
     if (options.body) headers['Content-Type'] = 'application/json';
     return fetch(`${API}${path}`, { ...options, headers, mode: 'cors', cache: 'no-store' }).then(async response => {
       const data = await response.json().catch(() => ({ success: false, message: 'Resposta inválida da JOJOVendas.' }));
@@ -32,6 +46,7 @@
         const error = new Error(data.message || `Erro HTTP ${response.status}`);
         error.status = response.status;
         error.data = data;
+        if (data.code === 'DEVICE_BINDING') handleError(error);
         throw error;
       }
       return data;
@@ -148,8 +163,37 @@
     dash.on(dashjs.MediaPlayer.events.ERROR, () => showPlayerMessage('Falha na fonte DASH. Confira disponibilidade, CORS e autorização.'));
     dash.initialize(video, url, false);
   }
+  function normalizePlayers(rows, fallback) {
+    const list = Array.isArray(rows) ? rows : [];
+    const clean = list.map((p, i) => ({
+      id: String(p.id || `player-${i+1}`),
+      label: String(p.label || p.name || `Servidor ${i+1}`).slice(0, 80),
+      type: String(p.type || p.player || 'iframe').toLowerCase(),
+      url: String(p.url || '').trim()
+    })).filter(p => ['iframe','hls','mp4','dash'].includes(p.type) && /^https:\/\//i.test(p.url));
+    if (clean.length) return clean;
+    if (fallback && fallback.url) return [{ id:'default', label:'Servidor principal', type:fallback.type || 'iframe', url:fallback.url }];
+    return [];
+  }
+  function drawPlayerChoices() {
+    const box = $('jwPlayerChoices'); if (!box) return;
+    box.replaceChildren();
+    box.hidden = activePlayers.length < 2;
+    activePlayers.forEach((player, index) => {
+      const button = document.createElement('button'); button.type='button';
+      button.className='jw-player-choice' + (player.id === activePlayerId ? ' is-active' : '');
+      button.textContent=player.label; button.setAttribute('aria-pressed',String(player.id===activePlayerId));
+      button.addEventListener('click', async () => {
+        if (player.id === activePlayerId) return;
+        activePlayerId=player.id; drawPlayerChoices();
+        try { await mountPlayer(player); } catch (error) { showPlayerMessage(error.message); setState('FALHA NA FONTE','closed'); }
+      });
+      box.append(button);
+    });
+  }
   async function paintEvent(data) {
     eventInfo = data.event;
+    isAdmin = data.is_admin === true;
     $('jwApp').hidden = false; $('jwGate').hidden = true;
     $('jwTitle').textContent = eventInfo.title || 'JOJO WATCH';
     $('jwDescription').textContent = eventInfo.description || '';
@@ -158,44 +202,143 @@
     if (eventInfo.poster_url) { poster.src = eventInfo.poster_url; poster.hidden = false; poster.onerror = () => { poster.hidden = true; }; }
     else { poster.removeAttribute('src'); poster.hidden = true; }
     $('jwAccount').textContent = data.is_admin ? 'Administrador JOJO' : 'Conta JOJO validada';
-    $('jwAdminOpen').hidden = !data.is_admin;
-    if (data.is_admin && data.admin_config) {
+    $('jwAdminOpen').hidden = !isAdmin;
+    if (isAdmin && data.admin_config) {
       const c=data.admin_config;$('jwAdminTitle').value=c.title||'';$('jwAdminDescription').value=c.description||'';$('jwAdminPoster').value=c.poster_url||'';$('jwAdminType').value=c.source_type||'iframe';$('jwAdminUrl').value=c.source_url||'';$('jwAdminAutoEnd').value=toBrasiliaInput(c.auto_end_at);$('jwAdminChat').checked=c.chat_enabled!==false;$('jwAdminEnabled').checked=c.watch_enabled===true;
+      if ($('jwAdminPlayers')) $('jwAdminPlayers').value=(Array.isArray(c.players)?c.players:[]).map(p=>`${p.label||p.name||''} | ${p.type||'iframe'} | ${p.url||''}`).join('\n');
     }
+    activePlayers = normalizePlayers(data.players || eventInfo.watch_players || data.admin_config?.players, data.player);
+    activePlayerId = activePlayers[0]?.id || '';
+    if (isAdmin && $('jwAdminPlayers') && !$('jwAdminPlayers').value) {
+      $('jwAdminPlayers').value=activePlayers.map(p=>`${p.label} | ${p.type} | ${p.url}`).join('\n');
+    }
+    drawPlayerChoices();
     if (eventInfo.access_state === 'closed') { showClosed(); }
     else if (eventInfo.access_state === 'waiting') showWaiting(eventInfo);
+    else if (activePlayers.length) await mountPlayer(activePlayers[0]);
     else if (data.player) await mountPlayer(data.player);
     else { stopPlayer(); $('jwStatusTitle').textContent = 'Player em configuração'; $('jwStatusText').textContent = 'O administrador ainda não vinculou uma fonte autorizada.'; setState('EM CONFIGURAÇÃO'); }
     if(data.chat_enabled){$('jwChatColumn').hidden=false;loadChat();clearInterval(chatTimer);chatTimer=setInterval(loadChat,5000);}else{$('jwChatColumn').hidden=true;$('jwChatStatus').textContent='Chat desativado';}
     loadReactions();loadRooms();
   }
-  async function loadChat() {
+  function chatText(value) {
+    const p=document.createElement('p'), text=String(value||''), re=/https?:\/\/[^\s<>"']+/gi;
+    let last=0, match;
+    while((match=re.exec(text))!==null){
+      p.append(document.createTextNode(text.slice(last,match.index)));
+      const raw=match[0];
+      try { const u=new URL(raw); if(!['http:','https:'].includes(u.protocol)||u.username||u.password)throw Error(); const a=document.createElement('a');a.href=u.href;a.textContent=raw;a.target='_blank';a.rel='noopener noreferrer';a.referrerPolicy='no-referrer';p.append(a); }
+      catch(_){p.append(document.createTextNode(raw));}
+      last=match.index+raw.length;
+    }
+    p.append(document.createTextNode(text.slice(last)));return p;
+  }
+  function renderChatGif(g) {
+    const box=document.createElement('div');box.className='jc-chatgif';
+    const autoplay=localStorage.getItem('jojo_watch_gif_autoplay')!=='off';
+    const show=()=>{
+      const img=document.createElement('img');img.alt=g.label||'GIF';img.loading='lazy';img.referrerPolicy='no-referrer';
+      img.onerror=()=>img.replaceWith(document.createTextNode('GIF indisponível'));
+      img.src=g.url;
+      const fav=document.createElement('button');fav.type='button';fav.className='act';fav.textContent='♡';
+      fav.addEventListener('click',async()=>{fav.disabled=true;try{await communityAction('gif_favorite',{id:g.id,enabled:true});fav.textContent='♥';}catch(e){$('jwChatStatus').textContent=e.message;}finally{fav.disabled=false;}});
+      box.replaceChildren(img,fav);
+    };
+    if(autoplay)show();else{const b=document.createElement('button');b.type='button';b.className='act';b.textContent='▶ Mostrar GIF · '+(g.label||'GIF');b.addEventListener('click',show);box.append(b);}
+    return box;
+  }
+  async function loadChat(forceScroll=false) {
     try {
-      const d=await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/chat`);const box=$('jwChatMessages');box.replaceChildren();
-      (d.messages||[]).forEach(item=>{const row=document.createElement('article');row.className='jw-chat-message';const name=document.createElement('strong');name.textContent=item.member_name||item.name||'Membro JOJO';const msg=document.createElement('p');msg.textContent=item.message||item.text||'';const time=document.createElement('time');const stamp=item.created_at||item.at;time.textContent=stamp?(typeof stamp==='number'?new Date(stamp*1000):new Date(stamp)).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'}):'';const avatarUrl=item.avatar||(d.avatars||{})[item.avatarKey];if(avatarUrl){const avatar=document.createElement('img');avatar.alt='';avatar.loading='lazy';avatar.referrerPolicy='no-referrer';avatar.src=avatarUrl;avatar.className='jw-chat-avatar';row.append(avatar);}if(item.gif&&item.gif.url){const gif=document.createElement('img');gif.alt=item.gif.label||'GIF';gif.loading='lazy';gif.referrerPolicy='no-referrer';gif.src=item.gif.url;gif.className='jw-chat-gif';row.append(name,gif,time);}else row.append(name,msg,time);box.append(row);});
-      if(!d.messages?.length){const empty=document.createElement('p');empty.textContent='Seja o primeiro a conversar.';box.append(empty);}box.scrollTop=box.scrollHeight;$('jwChatStatus').textContent='Conectado';
+      const d=await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/chat`),box=$('jwChatMessages');
+      const bottom=box.scrollHeight-box.scrollTop-box.clientHeight<40;
+      const signature=JSON.stringify([d.messages||[],d.avatars||{}]);
+      if(box.dataset.signature!==signature){
+        box.replaceChildren();
+        (d.messages||[]).forEach(item=>{
+          const row=document.createElement('div');row.className='jojoChatLine';
+          const stamp=item.at??item.created_at,when=stamp?(typeof stamp==='number'?new Date(stamp*1000):new Date(stamp)).toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'}):'';
+          const meta=document.createElement('small');meta.textContent=(item.name||item.member_name||'Membro JOJO')+(when?' · '+when:'');row.append(meta);
+          if(item.gif?.url)row.append(renderChatGif(item.gif));else row.append(chatText(item.text||item.message||''));
+          const avatarUrl=item.avatar||(d.avatars||{})[item.avatarKey];
+          if(avatarUrl){const avatar=document.createElement('img');avatar.alt='';avatar.loading='lazy';avatar.referrerPolicy='no-referrer';avatar.src=avatarUrl;avatar.className='jojoChatAvatar';row.prepend(avatar);}
+          if(isAdmin && item.id){const del=document.createElement('button');del.type='button';del.className='act';del.textContent='Excluir';del.addEventListener('click',async()=>{if(!confirm('Excluir mensagem?'))return;del.disabled=true;try{await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/chat`,{method:'POST',body:JSON.stringify({delete_id:item.id})});await loadChat();}catch(err){$('jwChatStatus').textContent=err.message;}finally{del.disabled=false;}});row.append(del);}
+          box.append(row);
+        });
+        box.dataset.signature=signature;
+        if(bottom||forceScroll)box.scrollTop=box.scrollHeight;
+      }
+      if(!d.messages?.length && !box.childElementCount){const empty=document.createElement('p');empty.textContent='Seja o primeiro a conversar.';box.append(empty);}
+      $('jwChatStatus').textContent='Conectado como '+(d.name||'membro JOJO')+' · Online: '+(d.online||[]).map(m=>m.name).join(', ');
     }catch(e){$('jwChatStatus').textContent=e.message;}
+  }
+  async function communityAction(action,payload={}) {
+    const d=await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/community`,{method:'POST',body:JSON.stringify({action,payload})});
+    return d.result||d;
+  }
+  async function sendChat(message) {
+    const value=String(message||'').trim();if(!value)return;
+    await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/chat`,{method:'POST',body:JSON.stringify({message:value})});
+    await loadChat(true);
+  }
+  async function sendChatGifId(id) {
+    if(!id)throw new Error('GIF inválido.');
+    await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/chat`,{method:'POST',body:JSON.stringify({action:'send_gif',id})});
+    await loadChat(true);
+  }
+  function closeGifPicker(){const panel=document.getElementById('jc193Gif');if(panel)panel.remove();$('jwGifOpen')?.setAttribute('aria-expanded','false');}
+  async function renderGiphyPicker(root) {
+    const pane=document.createElement('section');pane.className='jc-panel jc191-giphy';
+    const credit=document.createElement('a');credit.href='https://giphy.com/';credit.target='_blank';credit.rel='noopener noreferrer';credit.textContent='Powered by GIPHY';pane.append(credit);root.prepend(pane);
+    try {
+      const {key}=await communityAction('giphy_status');
+      if(!key){const note=document.createElement('p');note.className='jc-note';note.textContent='Busca online aguardando configuração gratuita pelo Admin. Catálogo local abaixo.';pane.append(note);return;}
+      const bar=document.createElement('form');bar.className='jc191-giphy-search';const input=document.createElement('input');input.placeholder='Procurar GIFs…';input.setAttribute('aria-label','Procurar GIFs no GIPHY');const submit=document.createElement('button');submit.type='submit';submit.className='act primary';submit.textContent='Buscar';bar.append(input,submit);
+      const tags=document.createElement('div');tags.className='jl182-audit-actions';const grid=document.createElement('div');grid.className='jc-gifs jc191-giphy-grid';const preview=document.createElement('div');preview.className='jc193-gif-preview';preview.hidden=true;const msg=document.createElement('p');msg.className='jc-note';const more=document.createElement('button');more.type='button';more.className='act';more.textContent='Mais resultados';more.hidden=true;pane.append(bar,tags,msg,grid,more,preview);
+      let gen=0,query='',offset=0;
+      const search=async(q,start=0)=>{const n=++gen;query=String(q||'').trim().slice(0,100)||'wrestling reactions';offset=start;input.value=query;submit.disabled=true;more.hidden=true;msg.textContent='Buscando…';if(!start)grid.replaceChildren();try{const params=new URLSearchParams({api_key:key,q:query,limit:'24',offset:String(offset),rating:'pg-13',lang:'en'});const response=await fetch('https://api.giphy.com/v1/gifs/search?'+params,{credentials:'omit',referrerPolicy:'no-referrer'});if(!response.ok)throw Error(response.status===429?'Limite gratuito atingido. Tente novamente mais tarde.':'GIPHY indisponível (HTTP '+response.status+').');const data=await response.json();if(n!==gen||!root.isConnected)return;const rows=data.data||[];for(const gif of rows){const url=gif.images?.fixed_height?.url||gif.images?.original?.url,still=gif.images?.fixed_height_still?.url;if(!url||!gif.id)continue;const tile=document.createElement('button');tile.type='button';tile.className='jc191-gif-tile';const img=document.createElement('img');img.loading='lazy';img.referrerPolicy='no-referrer';img.alt=gif.title||'GIF';img.src=localStorage.getItem('jojo_watch_gif_autoplay')==='off'&&still?still:url;tile.append(img);tile.addEventListener('click',async()=>{preview.replaceChildren();preview.hidden=false;const title=document.createElement('strong');title.textContent=gif.title||'GIF';const big=document.createElement('img');big.src=url;big.alt=gif.title||'GIF';big.referrerPolicy='no-referrer';const send=document.createElement('button');send.type='button';send.className='act primary';send.textContent='Enviar GIF';send.addEventListener('click',async()=>{send.disabled=true;try{const registered=await communityAction('giphy_register',{gif_id:gif.id,label:(gif.title||'GIF').slice(0,75),url});await sendChatGifId(registered.id);rememberGif(registered.id);closeGifPicker();}catch(e){msg.textContent=e.message;}finally{send.disabled=false;}});preview.append(title,big,send);});grid.append(tile);}msg.textContent=rows.length?'Escolha um GIF para pré-visualizar.':'Nenhum GIF encontrado.';more.hidden=!(rows.length&&offset+rows.length<(data.pagination?.total_count||0));}catch(e){if(n===gen)msg.textContent=e.message;}finally{if(n===gen)submit.disabled=false;}};
+      bar.addEventListener('submit',e=>{e.preventDefault();search(input.value);});more.addEventListener('click',()=>search(query,offset+24));
+      for(const tag of ['WWE','AEW','TNA','NJPW','WCW','ECW','Reações','Memes']){const b=document.createElement('button');b.type='button';b.className='act';b.textContent='#'+tag;b.addEventListener('click',()=>search(tag==='Reações'?'wrestling reaction':tag==='Memes'?'wrestling meme':tag+' wrestling'));tags.append(b);}
+      await search('wrestling reactions');
+    }catch(e){const note=document.createElement('p');note.className='jc-note';note.textContent=e.message;pane.append(note);}
+  }
+  function rememberGif(id){const key='jojo_watch_gif_recent_'+hostToken;let rows=[];try{rows=JSON.parse(localStorage.getItem(key)||'[]');}catch(_){}localStorage.setItem(key,JSON.stringify([id,...rows.filter(x=>x!==id)].slice(0,30)));}
+  async function openGifPicker(){
+    const form=$('jwChatForm');if(!form)return;if(document.getElementById('jc193Gif')){closeGifPicker();return;}
+    const panel=document.createElement('div');panel.className='jc193-gif-panel';panel.id='jc193Gif';const head=document.createElement('div');head.className='jc193-gif-head';const title=document.createElement('strong');title.textContent='GIFs';const close=document.createElement('button');close.type='button';close.className='act';close.textContent='✕';close.addEventListener('click',closeGifPicker);head.append(title,close);const root=document.createElement('div');root.className='jc193-gif-content';panel.append(head,root);form.before(panel);panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();closeGifPicker();$('jwGifOpen')?.focus();}});$('jwGifOpen').setAttribute('aria-expanded','true');const loading=document.createElement('p');loading.textContent='Carregando catálogo…';root.append(loading);
+    try {
+      const data=await communityAction('gifs');if(!root.isConnected)return;root.replaceChildren();
+      const controls=document.createElement('div');controls.className='jc-filters';
+      const qLabel=document.createElement('label');qLabel.className='jc-field';qLabel.textContent='Procurar GIFs';const q=document.createElement('input');qLabel.append(q);
+      const catLabel=document.createElement('label');catLabel.className='jc-field';catLabel.textContent='Categoria';const cat=document.createElement('select');for(const [value,label] of [['','Todos'],['fav','Favoritos'],['recent','Recentes'],...['WWE','AEW','TNA','NJPW','WCW','ECW','Reações','Memes','Comemorações'].map(x=>[x,x])])cat.add(new Option(label,value));catLabel.append(cat);
+      const autoLabel=document.createElement('label');autoLabel.className='jc-check';const auto=document.createElement('input');auto.type='checkbox';auto.checked=localStorage.getItem('jojo_watch_gif_autoplay')!=='off';autoLabel.append(auto,document.createTextNode('Reproduzir GIFs automaticamente'));auto.addEventListener('change',()=>localStorage.setItem('jojo_watch_gif_autoplay',auto.checked?'on':'off'));controls.append(qLabel,catLabel,autoLabel);
+      const grid=document.createElement('div');grid.className='jc-gifs';const preview=document.createElement('div');preview.className='jc-panel';const local=document.createElement('details');local.className='jc193-local-gif';const summary=document.createElement('summary');summary.textContent='Favoritos, recentes e catálogo local';local.append(summary,controls,grid,preview);root.append(local);
+      const recentKey='jojo_watch_gif_recent_'+hostToken;let recent=[];try{recent=JSON.parse(localStorage.getItem(recentKey)||'[]');}catch(_){}const gifs=Array.isArray(data.gifs)?data.gifs:[],favorites=Array.isArray(data.favorites)?data.favorites:[];
+      const draw=()=>{grid.replaceChildren();const query=q.value.toLowerCase();const rows=gifs.filter(g=>(!cat.value||(cat.value==='fav'&&favorites.includes(g.id))||(cat.value==='recent'&&recent.includes(g.id))||cat.value===g.category)&&[g.label,g.keywords,g.category].join(' ').toLowerCase().includes(query));for(const gif of rows){const card=document.createElement('div');card.className='jc-gif';const send=document.createElement('button');send.type='button';send.className='act';if(auto.checked){const img=document.createElement('img');img.alt=gif.label;img.loading='lazy';img.referrerPolicy='no-referrer';img.src=gif.url;send.append(img);}const label=document.createElement('span');label.textContent=gif.label;send.append(label);send.addEventListener('click',async()=>{send.disabled=true;try{await sendChatGifId(gif.id);recent=[gif.id,...recent.filter(x=>x!==gif.id)].slice(0,30);localStorage.setItem(recentKey,JSON.stringify(recent));closeGifPicker();}catch(e){$('jwChatStatus').textContent=e.message;}finally{send.disabled=false;}});const fav=document.createElement('button');fav.type='button';fav.className='act';fav.textContent=favorites.includes(gif.id)?'♥':'♡';fav.addEventListener('click',async()=>{fav.disabled=true;try{const enabled=!favorites.includes(gif.id);await communityAction('gif_favorite',{id:gif.id,enabled});if(enabled)favorites.push(gif.id);else favorites.splice(favorites.indexOf(gif.id),1);draw();}catch(e){$('jwChatStatus').textContent=e.message;}finally{fav.disabled=false;}});card.append(send,fav);grid.append(card);}if(!rows.length){const empty=document.createElement('p');empty.textContent='Nenhum GIF neste filtro. O administrador pode adicionar GIFs autorizados gratuitamente.';grid.append(empty);}};
+      q.addEventListener('input',draw);cat.addEventListener('change',draw);draw();await renderGiphyPicker(root);
+    }catch(e){root.replaceChildren();const note=document.createElement('p');note.className='jc-note';note.textContent=e.message;root.append(note);}
   }
   async function loadReactions(){try{const d=await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/reactions`);$('jwReactionGoodCount').textContent=d.counts?.good||0;$('jwReactionLagCount').textContent=d.counts?.lag||0;$('jwReactionGood').classList.toggle('is-selected',d.mine==='good');$('jwReactionLag').classList.toggle('is-selected',d.mine==='lag');$('jwReactionStatus').textContent=d.mine?'Seu voto foi registrado.':'Um voto por conta; você pode trocar.';}catch(e){$('jwReactionStatus').textContent=e.message;}}
   async function voteReaction(reaction){try{await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/reactions`,{method:'POST',body:JSON.stringify({reaction})});await loadReactions();}catch(e){$('jwReactionStatus').textContent=e.message;}}
   async function loadRooms(){try{const d=await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/rooms`);const box=$('jwRoomList');box.replaceChildren();(d.rooms||[]).forEach(room=>{const b=document.createElement('button');b.type='button';b.textContent=`${room.room_name} · ${room.member_count}`;b.dataset.roomId=room.id;b.setAttribute('aria-pressed',String(activeRoomId===room.id));box.append(b);});if(!(d.rooms||[]).some(r=>r.id===activeRoomId)){activeRoomId='';$('jwRoomPanel').hidden=true;}}catch(e){$('jwRoomNotice').textContent=e.message;}}
   async function loadRoomMessages(){if(!activeRoomId)return;try{const d=await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/rooms/${encodeURIComponent(activeRoomId)}/messages`);const box=$('jwRoomMessages');box.replaceChildren();(d.messages||[]).forEach(item=>{const row=document.createElement('article');row.className='jw-chat-message';const name=document.createElement('strong');name.textContent=item.member_name||'Membro JOJO';const msg=document.createElement('p');msg.textContent=item.message||'';row.append(name,msg);box.append(row);});box.scrollTop=box.scrollHeight;}catch(e){$('jwRoomNotice').textContent=e.message;}}
-  $('jwChatForm').addEventListener('submit',async e=>{e.preventDefault();const message=$('jwChatInput').value.trim();if(!message)return;const b=e.submitter;b.disabled=true;try{await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/chat`,{method:'POST',body:JSON.stringify({message})});$('jwChatInput').value='';await loadChat();}catch(err){$('jwChatStatus').textContent=err.message;}finally{b.disabled=false;}});
+  $('jwChatForm').addEventListener('submit',async e=>{e.preventDefault();const message=$('jwChatInput').value.trim();if(!message)return;const b=e.submitter;b.disabled=true;try{await sendChat(message);$('jwChatInput').value='';}catch(err){$('jwChatStatus').textContent=err.message;}finally{b.disabled=false;}});
+  $('jwGifOpen')?.addEventListener('click',openGifPicker);
   $('jwReactionGood').addEventListener('click',()=>voteReaction('good'));$('jwReactionLag').addEventListener('click',()=>voteReaction('lag'));
   $('jwRoomCreate').addEventListener('submit',async e=>{e.preventDefault();const name=$('jwRoomName').value.trim();if(!name)return;const b=e.submitter;b.disabled=true;try{const d=await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/rooms`,{method:'POST',body:JSON.stringify({name})});activeRoomId=d.room.id;$('jwRoomName').value='';$('jwRoomNotice').textContent='Convite para seus amigos: '+d.invite_code;try{await navigator.clipboard.writeText(d.invite_code);$('jwRoomNotice').textContent='Código de convite copiado: '+d.invite_code;}catch(_){}$('jwRoomPanel').hidden=false;$('jwRoomTitle').textContent=d.room.room_name;await loadRooms();await loadRoomMessages();clearInterval(roomTimer);roomTimer=setInterval(loadRoomMessages,4000);}catch(err){$('jwRoomNotice').textContent=err.message;}finally{b.disabled=false;}});
   $('jwRoomJoin').addEventListener('submit',async e=>{e.preventDefault();const invite_code=$('jwRoomCode').value.trim();if(!invite_code)return;const b=e.submitter;b.disabled=true;try{const d=await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/rooms/join`,{method:'POST',body:JSON.stringify({invite_code})});activeRoomId=d.room.id;$('jwRoomCode').value='';$('jwRoomPanel').hidden=false;$('jwRoomTitle').textContent=d.room.room_name;await loadRooms();await loadRoomMessages();clearInterval(roomTimer);roomTimer=setInterval(loadRoomMessages,4000);}catch(err){$('jwRoomNotice').textContent=err.message;}finally{b.disabled=false;}});
   $('jwRoomList').addEventListener('click',async e=>{const b=e.target.closest('[data-room-id]');if(!b)return;activeRoomId=b.dataset.roomId;$('jwRoomPanel').hidden=false;$('jwRoomTitle').textContent=b.textContent;await loadRooms();await loadRoomMessages();clearInterval(roomTimer);roomTimer=setInterval(loadRoomMessages,4000);});
   $('jwRoomChat').addEventListener('submit',async e=>{e.preventDefault();const message=$('jwRoomInput').value.trim();if(!message||!activeRoomId)return;const b=e.submitter;b.disabled=true;try{await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/rooms/${encodeURIComponent(activeRoomId)}/messages`,{method:'POST',body:JSON.stringify({message})});$('jwRoomInput').value='';await loadRoomMessages();}catch(err){$('jwRoomNotice').textContent=err.message;}finally{b.disabled=false;}});
   $('jwAdminOpen').addEventListener('click',()=>$('jwAdminDialog').showModal());$('jwAdminClose').addEventListener('click',()=>$('jwAdminDialog').close());
-  $('jwAdminForm').addEventListener('submit',async e=>{e.preventDefault();$('jwAdminFeedback').textContent='Salvando player…';try{await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/admin`,{method:'POST',body:JSON.stringify({title:$('jwAdminTitle').value,description:$('jwAdminDescription').value,poster_url:$('jwAdminPoster').value,source_type:$('jwAdminType').value,source_url:$('jwAdminUrl').value,rights_confirmed:$('jwAdminRights').checked,chat_enabled:$('jwAdminChat').checked,watch_enabled:$('jwAdminEnabled').checked,auto_end_at:fromBrasiliaInput($('jwAdminAutoEnd').value)})});$('jwAdminFeedback').textContent='Configurações salvas.';$('jwAdminRights').checked=false;await loadEvent();}catch(err){$('jwAdminFeedback').textContent=err.message;}});
+  $('jwAdminForm').addEventListener('submit',async e=>{e.preventDefault();$('jwAdminFeedback').textContent='Salvando players…';try{const lines=String($('jwAdminPlayers')?.value||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);const first=lines[0]?lines[0].split('|').map(x=>x.trim()):[];const primaryType=$('jwAdminUrl').value.trim()?$('jwAdminType').value:(first[1]||'iframe');const primaryUrl=$('jwAdminUrl').value.trim()||(first.slice(2).join('|').trim());await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/admin`,{method:'POST',body:JSON.stringify({title:$('jwAdminTitle').value,description:$('jwAdminDescription').value,poster_url:$('jwAdminPoster').value,source_type:primaryType,source_url:primaryUrl,rights_confirmed:$('jwAdminRights').checked,chat_enabled:$('jwAdminChat').checked,watch_enabled:$('jwAdminEnabled').checked,auto_end_at:fromBrasiliaInput($('jwAdminAutoEnd').value)})});if(lines.length){const players=lines.map((line,i)=>{const parts=line.split('|').map(x=>x.trim());return {label:parts[0]||`Servidor ${i+1}`,type:(parts[1]||'iframe').toLowerCase(),url:parts.slice(2).join('|').trim()};});await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/players`,{method:'POST',body:JSON.stringify({players,rights_confirmed:$('jwAdminRights').checked})});}else{await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/players`,{method:'POST',body:JSON.stringify({players:[],rights_confirmed:$('jwAdminRights').checked})});}$('jwAdminFeedback').textContent='Configurações salvas.';$('jwAdminRights').checked=false;await loadEvent();}catch(err){$('jwAdminFeedback').textContent=err.message;}});
   $('jwAdminEnd').addEventListener('click',async()=>{if(!confirm('Encerrar o evento agora para todos os espectadores?'))return;try{await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/end`,{method:'POST',body:'{}'});$('jwAdminFeedback').textContent='Evento encerrado.';await loadEvent();}catch(err){$('jwAdminFeedback').textContent=err.message;}});
   async function loadEvent() {
     const data = await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}`);
+    try { const playerData=await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/players`); data.players=playerData.players||[]; } catch (_) {}
     await paintEvent(data);
   }
   function handleError(error) {
     if ([401,403,410].includes(error?.status)) {
-      try { sessionStorage.removeItem(sessionKey); } catch (_) {}
+      try { localStorage.removeItem(sessionKey); sessionStorage.removeItem(sessionKey); } catch (_) {}
       sessionToken = ''; showGate(error.message || 'Sua sessão ou autorização expirou. Volte à JOJO Library.'); return;
     }
     showGate(error?.message || 'Não foi possível abrir esta transmissão.');
@@ -208,7 +351,7 @@
     const data = await response.json().catch(() => ({ success: false, message: 'Resposta inválida da JOJOVendas.' }));
     if (!response.ok || !data.success) { const error = new Error(data.message || 'Não foi possível abrir a sessão.'); error.status = response.status; throw error; }
     sessionToken = data.session_token;
-    try { sessionStorage.setItem(sessionKey, sessionToken); } catch (_) {}
+    try { localStorage.setItem(sessionKey, sessionToken); sessionStorage.removeItem(sessionKey); } catch (_) {}
   }
   async function start() {
     if (!/^[a-f0-9]{16}$/.test(hostToken) || !/^[A-Za-z0-9_-]{20,64}$/.test(pathToken)) return showGate('Endereço do evento inválido.');
@@ -224,7 +367,7 @@
       const mode=new URLSearchParams(location.search).get('configure');
       if(isAdmin && mode==='edit') $('jwAdminDialog').showModal();
       if(isAdmin && mode==='start') {
-        if($('jwAdminUrl').value.trim()) { await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/start`,{method:'POST',body:'{}'});history.replaceState(null,'',location.pathname);await loadEvent(); }
+        if($('jwAdminUrl').value.trim() || activePlayers.length) { await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/start`,{method:'POST',body:'{}'});history.replaceState(null,'',location.pathname);await loadEvent(); }
         else { $('jwAdminEnabled').checked=true; $('jwAdminDialog').showModal(); $('jwAdminFeedback').textContent='Adicione e salve a fonte autorizada para iniciar a transmissão.'; }
       }
     } catch (error) { if(error.status===409){$('jwAdminDialog').showModal();$('jwAdminFeedback').textContent=error.message;}else handleError(error); }
