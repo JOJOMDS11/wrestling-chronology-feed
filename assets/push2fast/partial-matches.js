@@ -237,8 +237,8 @@ async function detectAlreadyLinkedCandidates(R,candidates,token){
   try{
    const eventId=R.watchId(group.event),known=[];
    for(const source of group.event.sources||[]){const url=source.url||R.jl164Url(source);if(url)known.push(url);}
-   const partial=await R.jojoAccount('community_critic_partial_list',{event_id:eventId});
-   for(const item of partial.rows||[]){if(item.url)known.push(item.url);}
+   let partialRows=[];try{const partial=await R.jojoAccount('community_critic_partial_list',{event_id:eventId});partialRows=partial.rows||[];}catch(_){}
+   for(const item of partialRows){if(item.url)known.push(item.url);}
    const keys=new Set(known.map(publicVideo).filter(Boolean));
    for(const c of group.candidates){const url=publicVideo(c.url);if(url&&keys.has(url))linked.add(c._jojoCandidateKey);}
   }catch(_){}
