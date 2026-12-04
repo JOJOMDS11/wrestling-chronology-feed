@@ -8,7 +8,7 @@
   const PAGE_SIZE = 5;
   const requestedProductId = new URLSearchParams(location.search).get('ppv_product') || '';
   let products = [], accesses = [], page = 1, view = 'cards', timer = null, refreshTimer = null;
-  let favoriteCompanyState = window.__jojoFavoriteCompanies || {memberId:'',codes:[],labels:[]};
+  let favoriteCompanyState = window.__jojoFavoriteCompanies || {memberId:'',codes:[],labels:[],shows:[]};
 
   const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const money = cents => (Number(cents || 0) / 100).toLocaleString('pt-BR', {style:'currency',currency:'BRL'});
@@ -27,11 +27,14 @@
   }
   function favoriteCompanyMatch(product) {
     const company=normCompany(product.company||product.company_name||product.company_code||'');
-    if(!company)return false;
+    const show=normCompany(product.show_name||product.show||product.scope_key||'');
     const codes=Array.isArray(favoriteCompanyState.codes)?favoriteCompanyState.codes:[];
     const labels=Array.isArray(favoriteCompanyState.labels)?favoriteCompanyState.labels:[];
-    return codes.some(code=>company===normCompany(code)||company.includes(normCompany(code))) ||
-      labels.some(label=>{const name=normCompany(label);return name&&(company===name||company.includes(name)||name.includes(company));});
+    const shows=Array.isArray(favoriteCompanyState.shows)?favoriteCompanyState.shows:[];
+    const companyMatch=company&&(codes.some(code=>company===normCompany(code)||company.includes(normCompany(code))) ||
+      labels.some(label=>{const name=normCompany(label);return name&&(company===name||company.includes(name)||name.includes(company));}));
+    const showMatch=show&&shows.some(value=>{const name=normCompany(value);return name&&(show===name||show.includes(name)||name.includes(show));});
+    return !!(companyMatch||showMatch);
   }
   function updatePpvNavIndicator(markSeen=false) {
     const ids=[...new Set(products.filter(p=>p&&p.event_id).map(eventKey).filter(Boolean))];
@@ -267,7 +270,7 @@
     }catch(error){alert(error.message||'Não foi possível abrir o JOJO WATCH.');button.disabled=false;button.textContent=old;}
   }
   window.addEventListener('jojo:favorite-companies',event=>{
-    favoriteCompanyState=event.detail||{memberId:'',codes:[],labels:[]};
+    favoriteCompanyState=event.detail||{memberId:'',codes:[],labels:[],shows:[]};
     updatePpvNavIndicator(false);
     if(memberToken()&&!products.length)loadCatalog();
   });
