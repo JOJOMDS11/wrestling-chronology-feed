@@ -25,7 +25,7 @@ test('real Bilibili fixture: CMLL alias and US month-day-year date', () => {
   const video = realVideoFixtures[0];
   assert.equal(detectCompany1946(video), 'cmll');
   assert.equal(parseEventDate1946(video.title), '2026-10-17');
-  assert.equal(classifyVideo1946(video), 'ppv');
+  assert.equal(classifyVideo1946(video), 'uncertain');
 });
 
 test('real Bilibili fixture: STARDOM and PATHOF alias; no invented event date', () => {
@@ -34,6 +34,7 @@ test('real Bilibili fixture: STARDOM and PATHOF alias; no invented event date', 
   assert.match(normalizeVideoTitle1946(video.title), /PATH OF THUNDER 2026/i);
   assert.match(normalizeVideoTitle1946("PATHOF THUNDER '26"), /PATH OF THUNDER 2026/i);
   assert.equal(parseEventDate1946(video.title), '');
+  assert.equal(classifyVideo1946(video), 'ppv');
 });
 
 test('recognizes the requested date formats', () => {
