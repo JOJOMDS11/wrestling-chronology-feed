@@ -2243,6 +2243,19 @@ ppvWatchContext=async function(req,res,hostToken,pathToken) {
     }
 };
 
+function ppvWatchDetectSourceType(rawType, rawUrl) {
+    const type=String(rawType||'auto').toLowerCase(), raw=String(rawUrl||'').trim();
+    if(type!=='auto') return type;
+    try {
+        const u=new URL(raw), host=u.hostname.toLowerCase(), path=u.pathname.toLowerCase();
+        if(host==='youtu.be'||host.endsWith('youtube.com')||host.endsWith('youtube-nocookie.com')) return 'youtube';
+        if(/\\.m3u8$/i.test(path)) return 'hls';
+        if(/\\.(mp4|m4v|webm|mov)$/i.test(path)) return 'mp4';
+        if(/\\.mpd$/i.test(path)) return 'dash';
+        return 'iframe';
+    } catch (_) { return 'iframe'; }
+}
+
 // JOJO WATCH — players múltiplos por evento (PostgreSQL JOJOVENDAS)
 app.get('/api/ppv/watch/:hostToken/:pathToken/players', async (req, res) => {
     try {
@@ -2273,10 +2286,10 @@ app.post('/api/ppv/watch/:hostToken/:pathToken/players', async (req, res) => {
         const players = [];
         for (let i=0; i<input.length; i++) {
             const p=input[i] || {}, label=ppvSafeText(p.label || p.name || ('Servidor ' + (i+1)),80);
-            const type=String(p.type || '').toLowerCase(), raw=String(p.url || '').trim();
+            const raw=String(p.url || '').trim(), type=ppvWatchDetectSourceType(p.type,raw);
             let url;
             try { url=new URL(raw); } catch (_) { return res.status(400).json({ success:false, message:'URL inválida no servidor ' + (i+1) + '.' }); }
-            if (!label || !['iframe','hls','mp4','dash'].includes(type) || url.protocol!=='https:' || url.username || url.password || url.hash) {
+            if (!label || !['iframe','youtube','hls','mp4','dash'].includes(type) || url.protocol!=='https:' || url.username || url.password || url.hash) {
                 return res.status(400).json({ success:false, message:'Servidor ' + (i+1) + ': use nome, tipo suportado e URL HTTPS válida.' });
             }
             players.push({
@@ -2389,7 +2402,7 @@ app.post('/api/ppv/watch/:hostToken/:pathToken/admin', async (req, res) => {
         const description = ppvSafeText(req.body?.description, 3000);
         const poster = String(req.body?.poster_url || '').trim();
         let sourceUrl = String(req.body?.source_url || '').trim();
-        let sourceType = ['iframe','mp4','hls','dash'].includes(req.body?.source_type) ? req.body.source_type : '';
+        let sourceType = ['auto','youtube','iframe','mp4','hls','dash'].includes(req.body?.source_type) ? req.body.source_type : '';
         const chatEnabled = req.body?.chat_enabled === true;
         const watchEnabled = req.body?.watch_enabled === true;
         const autoEndAt = ppvDateValue(req.body?.auto_end_at, 'encerramento automático');
