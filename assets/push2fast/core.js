@@ -11,7 +11,7 @@ import {create_player} from './player.js?v=2026120401';
 import {create_catalogue} from './catalogue.js?v=2026120401';
 import {create_editor_audit} from './editor-audit.js?v=2026120401';
 import {create_live} from './live.js?v=20261204watchsync1';
-import {create_account} from './account.js?v=20261204watchsso1';
+import {create_account} from './account.js?v=20261204ppvnav1';
 import {create_community} from './community.js?v=2026120242';
 
 installSpoilerGuard();
@@ -1070,7 +1070,7 @@ function jojoUpdateFavoriteCompanyBadges(index,clearCode=''){
  }
  if(changed){try{localStorage.setItem(key,JSON.stringify(seen))}catch(e){}}
 }
-function jojoSavePrefs(){try{localStorage.setItem(jojoPrivateKey('jojo_viewer_prefs_v1'),JSON.stringify(jojoPrefs))}catch(e){}if(pfHomeIndex)jojoUpdateFavoriteCompanyBadges(pfHomeIndex)}
+function jojoSavePrefs(){try{localStorage.setItem(jojoPrivateKey('jojo_viewer_prefs_v1'),JSON.stringify(jojoPrefs))}catch(e){}window.__jojoPublishFavoriteCompanies?.();if(pfHomeIndex)jojoUpdateFavoriteCompanyBadges(pfHomeIndex)}
 function jojoFavoriteRank(r){return Number(jojoPrefs.companies.includes(r._company||r.company))+2*Number(jojoPrefs.shows.includes(showBucket(r)))}
 function jojoOpenPrefs(){function fill(id,items,selected,label){var node=$(id);node.replaceChildren();items.forEach(function(v){var l=el('label'),input=el('input');input.type='checkbox';input.value=v;input.checked=selected.includes(v);l.append(input,document.createTextNode(label(v)));node.append(l)})}fill('jojoPrefCompanies',codes,jojoPrefs.companies,v=>names[v]);fill('jojoPrefShows',jojoShows,jojoPrefs.shows,v=>v);$('jojoPrefPriority').checked=jojoPrefs.priority;$('jojoPrefRecent').checked=jojoPrefs.recent;$('jojoPrefs').showModal()}
 /* jojoSeedAgenda → catalogue.js */
