@@ -156,7 +156,7 @@
     let parsed;
     try { parsed = new URL(url); } catch (_) { throw new Error('A fonte cadastrada possui uma URL inválida.'); }
     if (parsed.protocol !== 'https:' || parsed.username || parsed.password || parsed.hash) throw new Error('A fonte não passou pela validação HTTPS.');
-    if (type === 'youtube') { player = {...player, type:'iframe', url:youtubeEmbedUrl(url)}; parsed = new URL(player.url); }\n    if (type === 'iframe' || type === 'youtube') {
+    if (type === 'iframe' || type === 'youtube') {
       const frame = $('jwFrame'); frame.hidden = false; frame.title = eventInfo?.title || 'JOJO WATCH player';
       frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation');
       frame.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
