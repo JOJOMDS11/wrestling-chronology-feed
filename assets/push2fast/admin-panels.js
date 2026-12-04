@@ -1,4 +1,4 @@
-import {isSelective} from './selective40.js?v=2026120240';
+import {isSelective} from './selective40.js?v=20261204cmll1';
 import {youkuSpec,youkuSource,biliSpec,vkSpec,normalizedVideo} from './video38.js?v=2026120401';
 import {dailymotionSpec as manualDm38} from './dailymotion.js?v=20116';
 import {linkGroup,searchOptions} from './free-search.js?v=2026120238';
