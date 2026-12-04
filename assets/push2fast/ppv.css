@@ -8,3 +8,6 @@
 .jojo-ppv-live-badge{position:absolute;z-index:3;top:12px;left:12px;padding:7px 11px;border-radius:999px;background:#b91c1c;color:#fff;font-size:.76rem;font-weight:900;letter-spacing:.04em;box-shadow:0 0 0 1px #fca5a5 inset,0 4px 16px #7f1d1d99;animation:jojoPpvLivePulse 1.8s ease-in-out infinite}
 .jojo-ppv-live-inline{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#7f1d1d;color:#fff;font-weight:900;font-size:.78rem}
 @keyframes jojoPpvLivePulse{50%{filter:brightness(1.25);transform:scale(1.025)}}
+
+/* PPV navigation: live pulse every five seconds and personal favorite counter */
+#jojoPpvTab.jojo-ppv-tab-live{color:#fff;border-color:#dc2626;animation:jojoPpvNavPulse 5s ease-in-out infinite;box-shadow:0 0 0 1px rgba(239,68,68,.22)}#jojoPpvTab .jojo-ppv-nav-count{display:inline-block;margin-left:2px;color:#f7d98a;font-weight:900;font-variant-numeric:tabular-nums}#jojoPpvTab.jojo-ppv-tab-live .jojo-ppv-nav-count{color:#fff}@keyframes jojoPpvNavPulse{0%,100%{background-color:#7f1d1d;border-color:#991b1b;box-shadow:0 0 0 1px rgba(248,113,113,.25),0 0 10px rgba(185,28,28,.18)}50%{background-color:#dc2626;border-color:#f87171;box-shadow:0 0 0 2px rgba(252,165,165,.3),0 0 20px rgba(220,38,38,.38)}}
