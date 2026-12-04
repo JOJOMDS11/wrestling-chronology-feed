@@ -1172,6 +1172,118 @@ def fill_thumbnails(now, body, ip):
     return 200, {'filled': filled}
 
 
+
+REVIEW_EVENT_COMPANIES = frozenset((
+    'wwe', 'wcw', 'ecw', 'tna', 'roh', 'njpw', 'nxt', 'aew', 'lucha',
+    'stardom', 'noah', 'ajpw', 'marigold', 'ddt', 'dragongate', 'tjpw',
+    'sendaigirls', 'seadlinnng', 'bjw', 'gleat', 'marvelous', 'basara',
+    'ganbare', 'cmll'
+))
+
+
+def create_review_event(now, body, ip):
+    """Create a normal chronology row in the existing manualEvents overlay.
+    No video is approved here; source approval remains a separate operation.
+    """
+    error = _authenticated_edit(now, body, ip)
+    if error:
+        return error
+    if body.get('identificationReviewed') is not True:
+        return 400, {'message': 'Revise os dados identificados antes de criar o evento'}
+    try:
+        company = str(body.get('company') or '').strip().lower()
+        if company not in REVIEW_EVENT_COMPANIES:
+            raise ValueError('Companhia inválida ou não cadastrada')
+        title = body.get('title')
+        if not isinstance(title, str) or not 2 <= len(title.strip()) <= 180 or any(ord(c) < 32 for c in title):
+            raise ValueError('Nome do evento inválido')
+        title = title.strip()
+        date = body.get('date')
+        if not isinstance(date, str) or not re.fullmatch(r'\\d{4}-\\d{2}-\\d{2}', date):
+            raise ValueError('Data do evento pendente ou inválida')
+        parsed_date = dt.datetime.strptime(date, '%Y-%m-%d').date()
+        if parsed_date.isoformat() != date:
+            raise ValueError('Data do evento inválida')
+        show = body.get('show', 'Outros / Especiais')
+        if not isinstance(show, str) or not 1 <= len(show.strip()) <= 80 or any(ord(c) < 32 for c in show):
+            raise ValueError('Programa inválido')
+        show = show.strip()
+        event_type = str(body.get('eventType') or 'uncertain')
+        allowed_types = {'full_show', 'ppv', 'special', 'tournament', 'match', 'match_compilation', 'highlights', 'interview', 'uncertain'}
+        if event_type not in allowed_types:
+            raise ValueError('Tipo de conteúdo inválido')
+        if event_type == 'match':
+            raise ValueError('Luta individual não pode ser cadastrada como evento completo')
+        category = str(body.get('category') or 'unclassified')[:60]
+        description = body.get('description') or ''
+        if not isinstance(description, str) or len(description) > 2000:
+            raise ValueError('Descrição inválida')
+        aliases = body.get('aliases') or []
+        if not isinstance(aliases, list) or len(aliases) > 12:
+            raise ValueError('Lista de aliases inválida')
+        clean_aliases = []
+        for alias in aliases:
+            if not isinstance(alias, str) or not 2 <= len(alias.strip()) <= 120 or any(ord(c) < 32 for c in alias):
+                raise ValueError('Alias inválido')
+            value = alias.strip()
+            if value.casefold() != title.casefold() and value.casefold() not in [x.casefold() for x in clean_aliases]:
+                clean_aliases.append(value)
+        thumb = editor_thumbnail(body.get('sourceThumbnail') or '')
+        if not thumb:
+            thumb = ''
+        source_meta = body.get('sourceMetadata') or {}
+        if not isinstance(source_meta, dict):
+            raise ValueError('Metadados da fonte inválidos')
+        source_meta = {
+            'platform': str(source_meta.get('platform') or '')[:30],
+            'videoId': str(source_meta.get('videoId') or '')[:80],
+            'url': str(source_meta.get('url') or '')[:650],
+            'title': str(source_meta.get('title') or '')[:220]
+        }
+        canonical_title = re.sub(r'[^a-z0-9]+', '-', title.casefold()).strip('-')
+        canonical = (company + '|' + date + '|' + canonical_title).encode('utf-8')
+        event_id = 'manual:' + company + ':' + date + ':' + hashlib.sha256(canonical).hexdigest()[:16]
+        doc = editor_entries()
+        manual = doc.setdefault('manualEvents', {})
+        if not isinstance(manual, dict):
+            raise ValueError('Cadastro manual inválido')
+        existing = manual.get(event_id)
+        if existing:
+            return 200, {'message': 'Evento já estava cadastrado; nenhum duplicado foi criado', 'event': existing, 'duplicate': True}
+        alias_set = {x.casefold() for x in clean_aliases + [title]}
+        for row in manual.values():
+            if not isinstance(row, dict) or row.get('company') != company or row.get('date') != date:
+                continue
+            names = {str(row.get('title') or '').casefold()}
+            names.update(str(x).casefold() for x in row.get('aliases', []) if isinstance(x, str))
+            if alias_set & names:
+                return 409, {'message': 'Já existe um evento manual com este nome ou alias nesta data', 'event': row}
+        if len(manual) >= 2500:
+            raise ValueError('Limite de eventos manuais atingido')
+        record = {
+            'id': event_id, 'company': company, 'date': date, 'year': parsed_date.year,
+            'title': title, 'aliases': clean_aliases, 'show': show, 'category': category,
+            'eventType': event_type, 'description': description, 'sources': [],
+            'thumbnail': thumb, 'sourceThumbnail': thumb,
+            'thumbnailSource': 'video_source' if thumb else '',
+            'scheduled': False, 'manual': True, 'identificationStatus': 'pending_review',
+            'sourceMetadata': source_meta, 'createdAt': iso_utc(now)
+        }
+        manual[event_id] = record
+        write_json(EVENT_EDITS_FILE, doc)
+        fd = os.open(str(EVENT_EDITS_AUDIT), os.O_CREAT | os.O_WRONLY | os.O_APPEND, 0o600)
+        with os.fdopen(fd, 'a', encoding='utf-8') as f:
+            f.write(json.dumps({'at': iso_utc(now), 'action': 'review_event_create',
+                                'eventId': event_id, 'company': company, 'date': date,
+                                'source': source_meta}, ensure_ascii=False) + '\\n')
+        return 201, {'message': 'Evento criado na cronologia da Oracle; a fonte ainda precisa de aprovação separada', 'event': record}
+    except (ValueError, TypeError, OSError) as exc:
+        if isinstance(exc, OSError):
+            return 503, {'message': 'Não foi possível gravar o evento na Oracle'}
+        return 400, {'message': str(exc)[:180]}
+
+
+
 def create_missing_ppv(now, body, ip):
     error = _authenticated_edit(now, body, ip)
     if error:
@@ -1603,7 +1715,7 @@ class Handler(BaseHTTPRequestHandler):
         # JOJO_PRIVATE_CHAT_V1
         if self.path == "/api/jojo-monitor/live/chat":
             return self.respond(200 if self.origin_ok() else 403, {})
-        if self.path not in ('/api/jojo-monitor/request', '/api/jojo-monitor/approve', '/api/jojo-monitor/sync/request', '/api/jojo-monitor/links/request', '/api/jojo-monitor/review/action', '/api/jojo-monitor/event/edit', '/api/jojo-monitor/ppvs/request', '/api/jojo-monitor/links/resolve', '/api/jojo-monitor/review/metadata', '/api/jojo-monitor/ppvs/resolve', '/api/jojo-monitor/auth/session', '/api/jojo-monitor/auth/logout', '/api/jojo-monitor/ppvs/create', '/api/jojo-monitor/thumbnails/fill', '/api/jojo-monitor/thumbnails/upload', '/api/jojo-monitor/sources/add', '/api/jojo-monitor/sources/manage') or not self.origin_ok():
+        if self.path not in ('/api/jojo-monitor/request', '/api/jojo-monitor/approve', '/api/jojo-monitor/sync/request', '/api/jojo-monitor/links/request', '/api/jojo-monitor/review/action', '/api/jojo-monitor/event/edit', '/api/jojo-monitor/ppvs/request', '/api/jojo-monitor/links/resolve', '/api/jojo-monitor/review/metadata', '/api/jojo-monitor/ppvs/resolve', '/api/jojo-monitor/auth/session', '/api/jojo-monitor/auth/logout', '/api/jojo-monitor/ppvs/create', '/api/jojo-monitor/events/create', '/api/jojo-monitor/thumbnails/fill', '/api/jojo-monitor/thumbnails/upload', '/api/jojo-monitor/sources/add', '/api/jojo-monitor/sources/manage') or not self.origin_ok():
             return self.respond(403, {'message': 'Origem não autorizada'})
         self.respond(200, {})
 
@@ -1913,6 +2025,20 @@ class Handler(BaseHTTPRequestHandler):
                 code, result = change_ppv_resolution(now_ms(), body, self.client_ip())
             else:
                 code, result = change_review_metadata(now_ms(), body, self.client_ip())
+            return self.respond(code, result)
+        if self.path == '/api/jojo-monitor/events/create':
+            if not self.origin_ok():
+                return self.respond(403, {'message': 'Origem não autorizada'})
+            try:
+                length = int(self.headers.get('Content-Length', '-1'))
+                if not 1 <= length <= 12000 or self.headers.get('Content-Type', '').split(';')[0].strip().lower() != 'application/json':
+                    raise ValueError()
+                body = json.loads(self.rfile.read(length).decode('utf-8'))
+                if not isinstance(body, dict):
+                    raise ValueError()
+            except (ValueError, TypeError, AttributeError, UnicodeError):
+                return self.respond(400, {'message': 'Pedido inválido'})
+            code, result = create_review_event(now_ms(), body, self.client_ip())
             return self.respond(code, result)
         if self.path == '/api/jojo-monitor/ppvs/create':
             if not self.origin_ok():
