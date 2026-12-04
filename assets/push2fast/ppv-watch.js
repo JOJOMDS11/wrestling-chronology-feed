@@ -485,8 +485,8 @@
   $('jwRoomChat').addEventListener('submit',async e=>{e.preventDefault();const message=$('jwRoomInput').value.trim();if(!message||!activeRoomId)return;const b=e.submitter;b.disabled=true;try{await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/rooms/${encodeURIComponent(activeRoomId)}/messages`,{method:'POST',body:JSON.stringify({message})});$('jwRoomInput').value='';await loadRoomMessages();}catch(err){$('jwRoomNotice').textContent=err.message;}finally{b.disabled=false;}});
   $('jwAdminOpen').addEventListener('click',()=>$('jwAdminDialog').showModal());
   $('jwAdminClose').addEventListener('click',()=>$('jwAdminDialog').close());
-  $('jwChatToggle').addEventListener('click',()=>setChatVisibility(!chatHidden));
-  $('jwTheater').addEventListener('click',()=>setTheaterMode(!theaterEnabled));
+  $('jwChatToggle')?.addEventListener('click',()=>setChatVisibility(!chatHidden));
+  $('jwTheater')?.addEventListener('click',()=>setTheaterMode(!theaterEnabled));
   $('jwAdminAddPlayer').addEventListener('click',()=>{const box=$('jwAdminPlayers');if(box.querySelectorAll('.jw-admin-source-row').length>=23){$('jwAdminFeedback').textContent='O limite é de 24 fontes por evento.';return;}box.append(makeAdminSourceRow({},box.querySelectorAll('.jw-admin-source-row').length));});
   $('jwAdminForm').addEventListener('submit',async e=>{
     e.preventDefault();const button=e.submitter;button.disabled=true;$('jwAdminFeedback').textContent='Validando e salvando as fontes no PostgreSQL…';
