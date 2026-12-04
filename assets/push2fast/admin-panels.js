@@ -697,7 +697,7 @@ function initReviewPanel(){
  function detectedCompany(c){return detectCompany1946(c)}
  // V7: // V7: // V7: título e DATA DO EPISÓDIO são a referência do vínculo; data da gravação ou upload pode diferir.
  function reviewDateFromTitle(title){return parseEventDate1946(title)}
- function reviewSuggestedProgramme function reviewSuggestedProgramme function reviewSuggestedProgramme(c,company){
+ function reviewSuggestedProgramme(c,company){
   var t=(0,__jojoRuntime.clean)(c.title||'').replace(/[._-]+/g,' ');
   if(/\bxplosion\b/.test(t)&&company==='tna')return 'Xplosion';
   if(/\brampage\b/.test(t)&&company==='aew')return 'Rampage';
@@ -785,7 +785,7 @@ function initReviewPanel(){
   if(scored[0].score>=90&&(scored.length===1||scored[0].score-scored[1].score>=12))return scored[0].event;
   return null;
 }
- function reviewMatchSearch1945 function reviewMatchSearch1945(e,search){
+ function reviewMatchSearch1945(e,search){
   if(!search)return true;
   const ds=numericDates(search);if(ds.length&&/^[\d.\/-]+$/.test(search.trim()))return ds.includes(e.date);
   const n=normalized([e.title,e.show,e.date].join(' '));return normalized(search).split(' ').every(w=>n.includes(w));
@@ -827,7 +827,7 @@ function initReviewPanel(){
   R.$('reviewEventHelp').dataset.base=help;reviewSelection1945();
   var create=R.$('reviewCreateEvent');if(create)create.hidden=!!sel.value||!selectedCandidate;
 }
- function updateReviewShows() function updateReviewShows(){
+ function updateReviewShows(){
   var R=__jojoRuntime,v=R.$('reviewShow').value,sel=R.$('reviewShow'),counts={};
   reviewEvents.forEach(function(e){var k=R.showBucket(e);counts[k]=(counts[k]||0)+1});
   var presets={wwe:['RAW','SmackDown','NXT','Main Event','PPVs / PLEs','Outros / Especiais'],stardom:['Especial','New Blood','PPVs / Eventos especiais','Torneio','Turnê','Outros / Especiais'],aew:['Dynamite','Collision','Rampage','PPVs / PLEs','Outros / Especiais'],roh:['ROH on HonorClub','Final Battle','PPVs / PLEs','Outros / Especiais'],cmll:['Arena México','Arena Coliseo','Programação especial','Torneios','PPVs / Eventos especiais','Outros / Especiais']};
@@ -835,7 +835,7 @@ function initReviewPanel(){
   [...new Set([...(presets[R.$('reviewCompany').value]||[]),...Object.keys(counts).sort()])].forEach(function(k){sel.add(new Option(k+(counts[k]?' ('+counts[k]+')':''),k))});
   if([...sel.options].some(x=>x.value===v))sel.value=v;
 }
- function changeReviewCompany function changeReviewCompany(code,autoProgramme,targetEvent,initial=false){
+ function changeReviewCompany(code,autoProgramme,targetEvent,initial=false){
   const R=__jojoRuntime,request=++reviewRequest,candidate=selectedCandidate;reviewLoading=true;reviewEvents=[];
   R.$('reviewApprove').disabled=true;R.$('reviewEvent').replaceChildren(new Option('Atualizando calendário de '+(R.names[code]||code)+'…',''));
   R.$('reviewEventHelp').textContent='Carregando catálogo e atualizações…';
