@@ -10,8 +10,16 @@
   let state = { events: [], products: [], grants: [], sessions: [] }, page = 1, editEventId = '', editProductId = '', members = [], memberPage = 1, selectedGrantMember = null;
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function token() {
-    try { const s=JSON.parse(localStorage.getItem('jojo_member_session_v2')||'null'); return s&&s.expiresAt>Date.now()&&/^jm1_[A-Za-z0-9_-]{43}$/.test(s.token||'')?s.token:''; }
-    catch (_) { return ''; }
+    // account.js writes the authenticated member session to sessionStorage
+    // and deliberately removes the localStorage copy. Keep localStorage only
+    // as a compatibility fallback for older sessions.
+    for (const store of [window.sessionStorage, window.localStorage]) {
+      try {
+        const s = JSON.parse(store.getItem('jojo_member_session_v2') || 'null');
+        if (s && Number(s.expiresAt) > Date.now() && /^jm1_[A-Za-z0-9_-]{43}$/.test(s.token || '')) return s.token;
+      } catch (_) {}
+    }
+    return '';
   }
   async function request(path, options={}) {
     const value=token(); if(!value) throw Error('Sua sessão JOJO Library expirou. Entre novamente.');
