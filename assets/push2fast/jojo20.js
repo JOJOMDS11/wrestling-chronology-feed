@@ -6,15 +6,24 @@ export function install20(R){
  const $=id=>document.getElementById(id), E=(tag,cls='',text='')=>{let e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}, B=(text,fn,cls='act secondary')=>{let b=E('button',cls,text);b.type='button';b.onclick=fn;return b};
  const nav=(view)=>{if(R.state.current)R.close();R.stNavigate(view)};
  $('j20CommunityTab').onclick=()=>nav('community');$('j20InfoTab').onclick=$('j20FooterInfo').onclick=()=>nav('info');
+ window.jojoGetPpvLibraryCards=async function(company,date){
+  company=String(company||'').trim().toLowerCase();date=String(date||'').slice(0,10);
+  if(!R.codes.includes(company)||!/^\d{4}-\d{2}-\d{2}$/.test(date))return [];
+  const rows=await R.jl162Rows(company);
+  return (rows||[]).filter(row=>String(row.date||'').slice(0,10)===date&&!R.jojoScheduleSuppressed(row))
+    .map(row=>({id:String(row.id||''),title:String(row.title||''),date:String(row.date||''),company}))
+    .filter(row=>row.id&&row.title);
+ };
  document.addEventListener('jojo:ppv-view-card',async event=>{
-  const meta=event.detail||{},company=String(meta.company||'').trim().toLowerCase(),title=String(meta.title||'').trim();let date=String(meta.event_date||'').slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(date)&&meta.event_starts_at){const d=new Date(meta.event_starts_at);if(!Number.isNaN(d.getTime()))date=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);}
-  if(!R.codes.includes(company)||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!title){alert('Não foi possível localizar o card: confira a empresa, a data e o nome cadastrados no PPV.');return;}
-  const norm=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\b(?:aew|wwe|njpw|tna|roh|2026|2025|2027)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim();
-  const tokens=norm(title).split(' ').filter(x=>x.length>2);if(!tokens.length){alert('Nome do evento insuficiente para localizar o card.');return;}
+  const meta=event.detail||{},company=String(meta.company||'').trim().toLowerCase(),title=String(meta.title||'').trim();let date=String(meta.event_date||'').slice(0,10);
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)&&meta.event_starts_at){const d=new Date(meta.event_starts_at);if(!Number.isNaN(d.getTime()))date=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);}
+  if(!R.codes.includes(company)||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!title){alert('O cadastro deste PPV precisa ter empresa, data e um card selecionado na Biblioteca.');return;}
   try{
-   const rows=await R.jl162Rows(company),ranked=(rows||[]).filter(row=>String(row.date||'')===date).map(row=>({row,score:tokens.filter(token=>norm(row.title).includes(token)).length})).filter(x=>x.score>=Math.min(2,tokens.length)).sort((a,b)=>b.score-a.score);
-   if(!ranked.length||ranked.length>1&&ranked[0].score===ranked[1].score){alert('O evento PPV ainda não está associado a um card único na Biblioteca. Confira o nome/data do evento no cadastro e tente novamente.');return;}
-   R.stNavigate('library',true);await R.stOpenRow({...ranked[0].row,_company:company});
+   const rows=await R.jl162Rows(company);let target=null;
+   if(meta.library_card_id){const exact=(rows||[]).filter(row=>String(row.id||'')===String(meta.library_card_id)&&String(row.date||'').slice(0,10)===date);if(exact.length===1)target=exact[0];}
+   if(!target){const norm=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\b(?:aew|wwe|njpw|tna|roh|2026|2025|2027)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim();const tokens=norm(title).split(' ').filter(x=>x.length>2);const ranked=(rows||[]).filter(row=>String(row.date||'')===date).map(row=>({row,score:tokens.filter(token=>norm(row.title).includes(token)).length})).filter(x=>x.score>=Math.min(2,tokens.length)).sort((a,b)=>b.score-a.score);if(ranked.length===1||(ranked.length>1&&ranked[0].score>ranked[1].score))target=ranked[0].row;}
+   if(!target){alert('O card não foi associado de forma única. Abra Administração → Gerenciar PPVs, busque na Wikipédia e selecione o card correto.');return;}
+   R.stNavigate('library',true);await R.stOpenRow({...target,_company:company});
   }catch(error){alert('Não foi possível abrir o card na Biblioteca: '+(error.message||'falha ao consultar o catálogo.'));}
  });$('j20OwnProfile').onclick=()=>R.jcProfileOpen();$('j20Prefs').onclick=()=>$('jojoPrefsOpen').click();
  $('j20ProfileNav').append(B('← Comunidade',()=>nav('community')),B('Meu perfil',()=>R.jcProfileOpen()),B('Minhas configurações',()=>R.jojoShowProfile()));
@@ -22,7 +31,7 @@ export function install20(R){
  const filterSaved=()=>{const q=$('j20ListSearch').value.trim().toLocaleLowerCase('pt-BR');for(const card of $('stListRows').querySelectorAll('.jojoCardWrap'))card.hidden=!!q&&!card.textContent.toLocaleLowerCase('pt-BR').includes(q)};
  $('j20ListSearch').oninput=filterSaved;document.addEventListener('jojo20:list',filterSaved);$('j20ListHistory').onclick=()=>{nav('home');$('continuePanel').scrollIntoView({block:'start'});};
  // The global navigation keeps its original administration and session logic. 
- const tabs=$('stHomeTab').parentElement,order=['stHomeTab','jojoLibraryTab','jojoPpvTab','jojoLiveTab','jcRankNav','j20CommunityTab','stListTab','stAdminTab','jojoPpvQuickCreate','stTrustedTab','j20InfoTab'];order.forEach(id=>{if($(id))tabs.append($(id))});
+ const tabs=$('stHomeTab').parentElement,order=['stHomeTab','jojoLibraryTab','jojoPpvTab','jojoLiveTab','jcRankNav','j20CommunityTab','stListTab','jojoRequestTab','stAdminTab','jojoPpvQuickCreate','stTrustedTab','j20InfoTab'];order.forEach(id=>{if($(id))tabs.append($(id))});
  $('j20InfoTab').textContent='Dicas e ajuda';$('j20InfoTab').title='Central de informações: gratuidade, uBlock Origin e reprodução';const help=$('j20InfoTab');const right=document.querySelector('.st-header-right');if(right)right.append(help);$('stTrustedTab').classList.add('st-admin-only');$('jojoAccountOpen').onclick=()=>R.jcProfileOpen();
  // A real photo from the authenticated account; refreshed by account.js after any profile save.
  // No password/code retrieval; current-code field is supplied by the member when changing it.

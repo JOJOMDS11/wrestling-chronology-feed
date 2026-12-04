@@ -53,6 +53,10 @@
     if (product.watch_enabled) return {owned:true,state:'watch',grant,closesAt:close};
     return {owned:true,state:'owned',grant,closesAt:close};
   }
+  function eventCountdown(product){
+    if(product.event_starts_at){const stamp=new Date(product.event_starts_at).getTime();if(!Number.isFinite(stamp))return '';const diff=stamp-Date.now();if(diff<=0)return 'Evento iniciado';const days=Math.ceil(diff/86400000);return days===1?'Falta 1 dia para o evento':`Faltam ${days} dias para o evento`;}
+    const d=localDateOnly(product.event_date);if(!d)return '';const today=new Date();today.setHours(0,0,0,0);const eventDay=new Date(d.getFullYear(),d.getMonth(),d.getDate());eventDay.setHours(0,0,0,0);const days=Math.round((eventDay-today)/86400000);return days>1?`Faltam ${days} dias para o evento`:days===1?'Falta 1 dia para o evento':days===0?'É hoje!':'Evento já realizado';
+  }
   function countdown(value) {
     if (!value) return '';
     const ms = new Date(value).getTime() - Date.now();
@@ -99,11 +103,11 @@
         if(!access.event_id || products.some(p=>String(p.event_id||'')===String(access.event_id)))continue;
         products.push({
           id:`owned-${access.id}`,event_id:access.event_id,name:access.product_name||access.event_title||'Acesso PPV',
-          event_title:access.event_title||access.product_name||'Acesso PPV',description:access.product_description||access.note||'Acesso adquirido e vinculado à sua conta JOJO.',
+          company:access.company||'',event_title:access.event_title||access.product_name||'Acesso PPV',description:access.product_description||access.note||'Acesso adquirido e vinculado à sua conta JOJO.',
           billing_type:access.billing_type||'single',scope_type:access.scope_type,scope_key:access.scope_key,
           price_cents:access.price_cents,poster_url:access.poster_url,event_date:access.event_date,
           event_starts_at:access.event_starts_at,access_open_at:access.access_open_at,access_close_at:access.access_close_at,
-          watch_enabled:access.watch_enabled,featured:access.featured,isOwnedHistory:true
+          watch_enabled:access.watch_enabled,featured:access.featured,library_card_id:access.library_card_id||'',wikipedia_url:access.wikipedia_url||'',isOwnedHistory:true
         });
       }
       page=1;
@@ -146,7 +150,7 @@
     card.dataset.productId=String(product.id||''); card.dataset.accessState=state.state;
     const cover=document.createElement('div');cover.className='jojo-ppv-cover';
     const isWorldsEnd=/worlds\s*end/i.test(`${product.event_title||''} ${product.name||''}`);
-    const posterUrl=isWorldsEnd?'https://upload.wikimedia.org/wikipedia/pt/f/f9/AEW_Worlds_End_2026_Poster.jpeg?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=original':(product.poster_url||'');
+    const posterUrl=product.poster_url||product.event_poster_url||'';
     if(posterUrl){const img=document.createElement('img');img.src=posterUrl;img.alt=`Capa de ${product.event_title||product.name}`;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>{img.remove();cover.textContent='JOJO PPV'};cover.append(img)}else cover.textContent='JOJO PPV';
     if(product.featured){const tag=document.createElement('span');tag.className='jojo-ppv-featured';tag.textContent='⭐ EM DESTAQUE';cover.append(tag)}
     const body=document.createElement('div');body.className='jojo-ppv-card-body';
@@ -154,6 +158,7 @@
     const details=document.createElement('p');details.className='jojo-ppv-meta';
     details.textContent=[product.company?String(product.company).toUpperCase():'',eventDate(product),product.billing_type==='subscription'?'Assinatura':'Compra única'].filter(Boolean).join(' · ');
     const description=document.createElement('p');description.className='jojo-ppv-description';description.textContent=product.description||'Acesso digital vinculado à sua conta JOJO.';
+    const eventTimer=eventCountdown(product);if(eventTimer){const eventCountdownEl=document.createElement('p');eventCountdownEl.className='jojo-ppv-event-countdown';eventCountdownEl.dataset.eventCountdown=String(product.id||'');eventCountdownEl.textContent='⏳ '+eventTimer;body.append(eventCountdownEl);}
     const footer=document.createElement('div');footer.className='jojo-ppv-footer';
     const price=document.createElement('strong');price.className='jojo-ppv-price';price.textContent=product.isOwnedHistory?'Acesso ativo':money(product.price_cents);
     const action=document.createElement('button');action.type='button';action.className='jojo-ppv-action';action.dataset.action=state.state;
@@ -162,7 +167,7 @@
     else if(state.state==='watch'){action.textContent='▶ Assistir agora';action.addEventListener('click',()=>openWatch(product,action));}
     else if(state.state==='closed'){action.textContent='Acesso encerrado';action.disabled=true;}
     else {action.textContent='Acesso adquirido';action.disabled=true;}
-    if(product.event_id||isWorldsEnd){const cardLink=document.createElement('button');cardLink.type='button';cardLink.className='jojo-ppv-card-link';cardLink.textContent='🥊 Ver card';cardLink.addEventListener('click',()=>document.dispatchEvent(new CustomEvent('jojo:ppv-view-card',{detail:{title:product.event_title||product.name||'',company:product.company|| (isWorldsEnd?'aew':''),event_date:product.event_date||'',event_starts_at:product.event_starts_at||''}})));footer.append(cardLink);}
+    if(product.event_id||isWorldsEnd){const cardLink=document.createElement('button');cardLink.type='button';cardLink.className='jojo-ppv-card-link';cardLink.textContent='🥊 Ver card';cardLink.addEventListener('click',()=>document.dispatchEvent(new CustomEvent('jojo:ppv-view-card',{detail:{title:product.event_title||product.name||'',company:product.company|| (isWorldsEnd?'aew':''),event_date:product.event_date||'',event_starts_at:product.event_starts_at||'',library_card_id:product.library_card_id||''}})));footer.append(cardLink);}
     footer.append(price,action);body.append(title,details,description);
     const status=document.createElement('div');status.className='jojo-ppv-access-state';
     if(state.state==='waiting'){status.innerHTML=`<span class="jojo-ppv-owned-badge">✓ Compra confirmada</span><span class="jojo-ppv-timer" data-countdown="${esc(state.opensAt)}">${esc(countdown(state.opensAt))}</span><small>Até a abertura do acesso</small>`;}
@@ -182,6 +187,7 @@
       el.textContent=countdown(value);
       if(Number.isFinite(end)&&end<=now)transition=true;
     });
+    content.querySelectorAll('[data-event-countdown]').forEach(el=>{const product=products.find(p=>String(p.id||'')===el.dataset.eventCountdown);if(product)el.textContent='⏳ '+eventCountdown(product);});
     content.querySelectorAll('.jojo-ppv-card').forEach(card=>{
       const product=products.find(p=>String(p.id)===card.dataset.productId);
       if(product && card.dataset.accessState!==stateFor(product).state)transition=true;

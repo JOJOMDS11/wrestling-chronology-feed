@@ -43,12 +43,40 @@
   $('jojoPpvNewEvent')?.addEventListener('click',()=>openEventDialog(null));
   $('jojoPpvEventCancel')?.addEventListener('click',()=> $('jojoPpvEventDialog').close());
   $('jojoPpvEventDialog')?.addEventListener('close',()=>{editEventId='';$('jojoPpvEventForm').reset()});
+  function parseWikipediaUrl(raw){
+    try{const u=new URL(String(raw||'').trim());if(u.protocol!=='https:'||u.username||u.password||u.port||!/^([a-z]{2,3})\.wikipedia\.org$/i.test(u.hostname)||!u.pathname.startsWith('/wiki/'))return null;const lang=u.hostname.split('.')[0].toLowerCase();const title=decodeURIComponent(u.pathname.slice(6)).replace(/_/g,' ').trim();if(!title||title.length>240)return null;return {lang,title,url:u.href};}catch(_){return null;}
+  }
+  async function loadLibraryCards(preferredId=''){
+    const company=$('jojoPpvCompany').value.trim().toLowerCase(),date=$('jojoPpvDate').value,select=$('jojoPpvLibraryCard'),hint=$('jojoPpvWikiStatus');
+    select.replaceChildren(new Option('Carregando cards da Biblioteca…',''));
+    if(!window.jojoGetPpvLibraryCards){select.replaceChildren(new Option('Consulta da Biblioteca indisponível',''));hint.textContent='Atualize o site e tente novamente.';return;}
+    try{const cards=await window.jojoGetPpvLibraryCards(company,date);select.replaceChildren(new Option(cards.length?'Selecione o card exato':'Nenhum card encontrado para esta empresa e data',''));
+      for(const card of cards)select.add(new Option(`${card.title} · ${card.date}`,card.id));
+      if(preferredId&&cards.some(c=>String(c.id)===String(preferredId)))select.value=String(preferredId);
+      else if(cards.length===1)select.value=String(cards[0].id);
+      hint.textContent=cards.length===1?'Um único card corresponde à empresa e data; ele foi selecionado automaticamente. Confira antes de salvar.':cards.length?`${cards.length} cards encontrados. Selecione o evento correto; nenhum será associado automaticamente quando houver ambiguidade.`:'Nenhum card nesta data. Confira empresa/data ou cadastre o evento na Biblioteca primeiro.';
+    }catch(e){select.replaceChildren(new Option('Falha ao consultar cards',''));hint.textContent='Consulta da Biblioteca: '+e.message;}
+  }
+  $('jojoPpvWikiLookup')?.addEventListener('click',async()=>{
+    const button=$('jojoPpvWikiLookup'),parsed=parseWikipediaUrl($('jojoPpvWikipedia').value);if(!parsed){$('jojoPpvWikiStatus').textContent='Cole um link HTTPS de uma página /wiki/ da Wikipédia.';return;}
+    button.disabled=true;$('jojoPpvWikiStatus').textContent='Consultando a Wikipédia gratuitamente…';
+    try{const endpoint=`https://${parsed.lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(parsed.title)}`;const response=await fetch(endpoint,{mode:'cors',cache:'no-store',headers:{Accept:'application/json'}});if(!response.ok)throw Error(`Wikipédia respondeu HTTP ${response.status}`);const data=await response.json();
+      if(data.title&&!$('jojoPpvEventTitle').value.trim())$('jojoPpvEventTitle').value=data.title;
+      if(data.thumbnail?.source&&!$('jojoPpvPoster').value.trim())$('jojoPpvPoster').value=data.thumbnail.source;
+      if(data.content_urls?.desktop?.page&&!$('jojoPpvOfficial').value.trim())$('jojoPpvOfficial').value=data.content_urls.desktop.page;
+      $('jojoPpvWikipedia').value=data.content_urls?.desktop?.page||parsed.url;
+      await loadLibraryCards();
+      $('jojoPpvWikiStatus').textContent=(data.title?`Wikipédia: ${data.title}. `:'Dados básicos não disponíveis. ')+$('jojoPpvWikiStatus').textContent;
+    }catch(e){$('jojoPpvWikiStatus').textContent='Não foi possível consultar a Wikipédia: '+e.message+' · Você ainda pode selecionar o card manualmente.';await loadLibraryCards().catch(()=>{});}finally{button.disabled=false;}
+  });
+  $('jojoPpvCompany')?.addEventListener('change',()=>loadLibraryCards($('jojoPpvLibraryCard').value));
+  $('jojoPpvDate')?.addEventListener('change',()=>loadLibraryCards($('jojoPpvLibraryCard').value));
   $('jojoPpvEventForm')?.addEventListener('submit',async event=>{
     event.preventDefault();const b=event.submitter;b.disabled=true;
     try{
       const payload={event_id:editEventId||null,company:$('jojoPpvCompany').value,show_name:$('jojoPpvShow').value,
         title:$('jojoPpvEventTitle').value,event_date:$('jojoPpvDate').value,event_starts_at:fromInput($('jojoPpvStarts').value),
-        poster_url:$('jojoPpvPoster').value,official_url:$('jojoPpvOfficial').value,publish_at:fromInput($('jojoPpvPublish').value),
+        poster_url:$('jojoPpvPoster').value,official_url:$('jojoPpvOfficial').value,wikipedia_url:$('jojoPpvWikipedia').value,library_card_id:$('jojoPpvLibraryCard').value||null,publish_at:fromInput($('jojoPpvPublish').value),
         access_open_at:fromInput($('jojoPpvOpen').value),access_close_at:fromInput($('jojoPpvClose').value),
         featured:$('jojoPpvFeatured').checked,display_order:Number($('jojoPpvOrder').value||0)};
       const d=await request('/api/library/ppv-admin/events/save',{method:'POST',body:JSON.stringify(payload)});
@@ -74,9 +102,9 @@
         name:$('jojoPpvProductName').value,description:$('jojoPpvProductDescription').value,
         billing_type:$('jojoPpvBilling').value,scope_type:scope,event_id:scope==='event'?$('jojoPpvProductEvent').value:null,
         scope_key:scope==='event'?null:$('jojoPpvScopeKey').value,price_brl:$('jojoPpvPrice').value,
-        access_days:$('jojoPpvDays').value||null
+        access_days:$('jojoPpvDays').value||null,poster_url:$('jojoPpvProductPoster').value.trim()||null
       })});
-      event.target.reset();$('jojoPpvScope').dispatchEvent(new Event('change'));await load();status('Oferta criada. Configure a publicação e confirme a vitrine.');
+      event.target.reset();$('jojoPpvScope').dispatchEvent(new Event('change'));$('jojoPpvProductFold').open=false;await load();status('Oferta criada. Configure a publicação e confirme a vitrine.');
     }catch(e){status(e.message,true)}finally{b.disabled=false}
   });
   $('jojoPpvScope')?.addEventListener('change',()=>{
@@ -96,8 +124,9 @@
       const description=prompt('Descrição:',p.description||'');if(description===null)return;
       const price=prompt('Preço em reais (ex.: 1.00):',(Number(p.price_cents)/100).toFixed(2));if(price===null)return;
       const days=prompt('Validade em dias (vazio = sem expiração):',p.access_days||'');if(days===null)return;
+      const poster=prompt('Foto da oferta (URL HTTPS; deixe vazio para usar a capa do evento):',p.poster_url||'');if(poster===null)return;
       const scopeType=p.scope_type;
-      try{await request('/api/library/ppv-admin/products/save',{method:'POST',body:JSON.stringify({product_id:p.id,name,description,billing_type:p.billing_type,scope_type:scopeType,event_id:p.event_id,scope_key:p.scope_key,price_brl:price,access_days:days||null})});await load();status('Oferta atualizada.')}catch(e){status(e.message,true)}
+      try{await request('/api/library/ppv-admin/products/save',{method:'POST',body:JSON.stringify({product_id:p.id,name,description,billing_type:p.billing_type,scope_type:scopeType,event_id:p.event_id,scope_key:p.scope_key,price_brl:price,access_days:days||null,poster_url:poster.trim()||null})});await load();status('Oferta atualizada.')}catch(e){status(e.message,true)}
     }
   });
   $('jojoPpvGrantsRows')?.addEventListener('click',async event=>{const b=event.target.closest('[data-revoke-grant]');if(!b)return;if(!confirm('Revogar este acesso PPV? O histórico será preservado.'))return;try{await request('/api/library/ppv-admin/grants/revoke',{method:'POST',body:JSON.stringify({grant_id:b.dataset.revokeGrant})});await load();status('Acesso revogado.')}catch(e){status(e.message,true)}});
@@ -109,7 +138,7 @@
     editEventId=item?.event_id||'';$('jojoPpvEventDialogTitle').textContent=item?'Editar evento':'Cadastrar evento';
     $('jojoPpvCompany').value=item?.company||'aew';$('jojoPpvShow').value=item?.show_name||'';$('jojoPpvEventTitle').value=item?.title||'';
     $('jojoPpvDate').value=item?.event_date?String(item.event_date).slice(0,10):'';$('jojoPpvStarts').value=toInput(item?.event_starts_at);
-    $('jojoPpvPoster').value=item?.poster_url||'';$('jojoPpvOfficial').value=item?.official_url||'';
+    $('jojoPpvPoster').value=item?.poster_url||'';$('jojoPpvOfficial').value=item?.official_url||'';$('jojoPpvWikipedia').value=item?.wikipedia_url||'';$('jojoPpvLibraryCard').replaceChildren(new Option('Carregando card associado…',''));loadLibraryCards(item?.library_card_id||'');
     $('jojoPpvPublish').value=toInput(item?.publish_at);$('jojoPpvOpen').value=toInput(item?.access_open_at);
     $('jojoPpvClose').value=toInput(item?.access_close_at);$('jojoPpvFeatured').checked=item?.featured===true;
     $('jojoPpvOrder').value=item?.display_order??0;$('jojoPpvEventFeedback').textContent='';$('jojoPpvEventDialog').showModal();
