@@ -4,11 +4,39 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,follow">
-  <meta http-equiv="refresh" content="0;url=https://wrestling-collection.pwlover.workers.dev/">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>JOJO Library — novo endereço</title>
-  <script>location.replace('https://wrestling-collection.pwlover.workers.dev/');</script>
+  <link rel="canonical" href="https://wrestling-collection.pwlover.workers.dev/">
+  <style>
+    body{font:16px system-ui,sans-serif;background:#0b0b0d;color:#f5f5f5;display:grid;place-items:center;min-height:100vh;margin:0}
+    main{max-width:560px;padding:32px;text-align:center}
+    a{color:#8ab4ff}
+  </style>
 </head>
 <body>
-  <p>A JOJO Library mudou de endereço. <a href="https://wrestling-collection.pwlover.workers.dev/">Abrir o site oficial novo</a>.</p>
+  <main>
+    <h1>JOJO Library mudou de endereço</h1>
+    <p>Redirecionando para o endereço oficial da JOJO Library…</p>
+    <p><a href="https://wrestling-collection.pwlover.workers.dev/">Clique aqui se o redirecionamento não acontecer.</a></p>
+  </main>
+  <script>
+    (async function () {
+      // Remove service workers/cache antigos que possam continuar servindo
+      // uma página anterior ou um redirecionamento antigo neste domínio.
+      try {
+        if ('serviceWorker' in navigator) {
+          const registrations = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(registrations.map(registration => registration.unregister()));
+        }
+      } catch (_) {}
+      try {
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(key => caches.delete(key)));
+        }
+      } catch (_) {}
+      window.location.replace('https://wrestling-collection.pwlover.workers.dev/');
+    })();
+  </script>
 </body>
 </html>
