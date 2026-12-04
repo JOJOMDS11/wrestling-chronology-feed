@@ -247,10 +247,20 @@
       primary: p.primary === true,
       auto_fallback: p.auto_fallback !== false
     })).filter(p => ['iframe','hls','mp4','dash'].includes(p.type) && /^https:\/\//i.test(p.url));
-    if (!clean.length && fallback && fallback.url) clean.push({ id:'default', label:'Servidor principal', type:fallback.type || 'iframe', url:fallback.url, primary:true, auto_fallback:true });
     if (clean.length) {
-      if (!clean.some(p => p.primary)) clean[0].primary = true;
+      let primary = clean.find(p => p.primary);
+      if (!primary && fallback && fallback.url) {
+        primary = clean.find(p => p.url === fallback.url && p.type === String(fallback.type || 'iframe').toLowerCase());
+        if (primary) primary.primary = true;
+        else {
+          primary = { id:'legacy-primary', label:'Fonte principal', type:fallback.type || 'iframe', url:fallback.url, primary:true, auto_fallback:true };
+          clean.unshift(primary);
+        }
+      }
+      if (!primary) clean[0].primary = true;
       clean.sort((a,b) => Number(b.primary) - Number(a.primary));
+    } else if (fallback && fallback.url) {
+      clean.push({ id:'default', label:'Servidor principal', type:fallback.type || 'iframe', url:fallback.url, primary:true, auto_fallback:true });
     }
     return clean;
   }
@@ -299,6 +309,7 @@
     const players=[];
     if(mainUrl)players.push({id:'player-1',label:$('jwAdminPrimaryLabel').value.trim()||'Principal',type:$('jwAdminType').value,url:mainUrl,primary:true,auto_fallback:autoFallback});
     alternatives.forEach((p,i)=>players.push({...p,id:'player-'+(i+2),auto_fallback:autoFallback}));
+    if(players.length>24)throw new Error('O limite é de 24 fontes por evento.');
     return players;
   }
   function setChatVisibility(hidden) {
@@ -476,7 +487,7 @@
   $('jwAdminClose').addEventListener('click',()=>$('jwAdminDialog').close());
   $('jwChatToggle').addEventListener('click',()=>setChatVisibility(!chatHidden));
   $('jwTheater').addEventListener('click',()=>setTheaterMode(!theaterEnabled));
-  $('jwAdminAddPlayer').addEventListener('click',()=>{const box=$('jwAdminPlayers');box.append(makeAdminSourceRow({},box.querySelectorAll('.jw-admin-source-row').length));});
+  $('jwAdminAddPlayer').addEventListener('click',()=>{const box=$('jwAdminPlayers');if(box.querySelectorAll('.jw-admin-source-row').length>=23){$('jwAdminFeedback').textContent='O limite é de 24 fontes por evento.';return;}box.append(makeAdminSourceRow({},box.querySelectorAll('.jw-admin-source-row').length));});
   $('jwAdminForm').addEventListener('submit',async e=>{
     e.preventDefault();const button=e.submitter;button.disabled=true;$('jwAdminFeedback').textContent='Validando e salvando as fontes no PostgreSQL…';
     try{
