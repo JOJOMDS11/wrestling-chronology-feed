@@ -280,6 +280,10 @@ def live_request(db,body,admin,now):
             if type(start) is not int or type(end) is not int or not (now-366*86400<=start<end<=now+366*86400) or end-start>24*3600: raise ValueError('Data ou horário inválido; a duração máxima é 24 horas')
             windows=jl194_windows(data,now)
             event=next((w for w in windows if str(w.get('id'))==ident),None)
+            if event is None:
+                archived=data.get('eventArchive194',{}).get(ident)
+                tagged={s.get('category','').lower() for s in data.get('sources',[])}
+                if archived and jl175_event_tag(ident).lower() in tagged: event=archived
             if event is None: raise ValueError('Evento não encontrado na Agenda. Atualize a grade e tente novamente.')
             patch={'title':title,'company':company.strip(),'start':start,'end':end}
             data.setdefault('eventOverrides194',{})[ident]=patch
