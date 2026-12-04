@@ -82,11 +82,16 @@ function ppvRandomToken() {
 function ppvCookieValue(req) {
     const raw = String(req.headers.cookie || '');
     const item = raw.split(';').map(x => x.trim()).find(x => x.startsWith(PPV_COOKIE + '='));
-    return item ? decodeURIComponent(item.slice(PPV_COOKIE.length + 1)) : '';
+    if (!item) return '';
+    try { return decodeURIComponent(item.slice(PPV_COOKIE.length + 1)); }
+    catch (_) { return ''; }
+}
+function ppvRequestSessionToken(req) {
+    const bearer = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '').trim();
+    return bearer || ppvCookieValue(req);
 }
 async function ppvGetSession(req) {
-    const bearer = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
-    const raw = bearer || ppvCookieValue(req);
+    const raw = ppvRequestSessionToken(req);
     if (!raw || raw.length < 40) return null;
     const session = await db.one(`SELECT session_hash, member_id, member_name, oracle_token_ciphertext, expires_at FROM public.ppv_sessions
         WHERE session_hash = $1 AND revoked_at IS NULL AND expires_at > NOW()`, [ppvHash(raw)]);
@@ -2080,7 +2085,7 @@ function ppvWatchOracleChatHeaders() {
 }
 
 async function ppvWatchOracleTokenForRequest(req, context) {
-    const raw = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '').trim();
+    const raw = ppvRequestSessionToken(req);
     if (!raw) return null;
     const row = await db.one(`SELECT oracle_token_ciphertext
         FROM public.ppv_sessions
@@ -2106,8 +2111,8 @@ app.post('/api/ppv/library/watch/login-ticket', ppvLibraryAuth(false), async (re
         if (!event) return res.status(404).json({ success:false, message:'Evento não encontrado.' });
         const member = req.ppvLibraryMember;
         const isAdmin = ['owner','admin'].includes(String(member.role || '').trim().toLowerCase()) || member.is_admin === true;
-        const grant = await ppvMemberHasEventAccess(member.id, event);
-        if (!grant) return res.status(403).json({success:false, message:'Sua conta não possui compra ou cortesia ativa para este evento.'});
+        const grant = isAdmin ? null : await ppvMemberHasEventAccess(member.id, event);
+        if (!isAdmin && !grant) return res.status(403).json({success:false, message:'Sua conta não possui compra ou cortesia ativa para este evento.'});
         if (!isAdmin && !event.watch_enabled) return res.status(404).json({ success:false, message:'Esta transmissão ainda não está disponível.' });
         const openAt = event.access_open_at || event.event_starts_at;
         if (!isAdmin && openAt && Date.now() < new Date(openAt).getTime()) {
@@ -2208,24 +2213,23 @@ app.post('/api/ppv/library/return-redeem', async (req, res) => {
 // may continue on another device on the same public IP (including a TV browser).
 // The bearer session, member identity and entitlement checks remain mandatory.
 async function ppvWatchEnforceDevice(req, context) {
-    const raw=String(req.headers.authorization || '').replace(/^Bearer\s+/i,'').trim();
+    const raw=ppvRequestSessionToken(req);
     const deviceId=String(req.headers['x-jojo-device-id'] || '').trim();
-    const ip=String(req.ip || req.socket?.remoteAddress || '').trim();
-    if (!raw || !ip) throw new Error('Sessão JOJO WATCH ou IP não identificado. Entre novamente pela JOJO Library.');
-    const sessionHash=ppvHash(raw), deviceHash=ppvHash(/^[a-f0-9]{64}$/i.test(deviceId) ? deviceId : ('same-ip-device:'+ip)), ipHash=ppvHash(ip);
-    await db.rows(`INSERT INTO public.ppv_watch_device_bindings (session_hash,member_id,device_hash,ip_hash)
-        VALUES($1,$2,$3,$4) ON CONFLICT (session_hash) DO NOTHING`,
+    const ip=String(req.ip || req.socket?.remoteAddress || 'unknown').trim();
+    if (!raw || raw.length < 40) throw new Error('Sessão JOJO WATCH não identificada. Entre novamente pela JOJO Library.');
+    const sessionHash=ppvHash(raw), deviceHash=ppvHash(/^[a-f0-9]{64}$/i.test(deviceId) ? deviceId : ('session-device:'+context.session.member_id)), ipHash=ppvHash(ip);
+    await db.rows(\`INSERT INTO public.ppv_watch_device_bindings (session_hash,member_id,device_hash,ip_hash)
+        VALUES($1,$2,$3,$4) ON CONFLICT (session_hash) DO NOTHING\`,
         [sessionHash,String(context.session.member_id),deviceHash,ipHash]);
-    const binding=await db.one(`SELECT member_id,device_hash,ip_hash FROM public.ppv_watch_device_bindings WHERE session_hash=$1`,[sessionHash]);
-    if (!binding || String(binding.member_id)!==String(context.session.member_id) || binding.ip_hash!==ipHash) {
-        throw new Error('Esta sessão JOJO WATCH está vinculada a outro IP. Entre pela JOJO Library na mesma rede.');
+    const binding=await db.one(\`SELECT member_id FROM public.ppv_watch_device_bindings WHERE session_hash=$1\`,[sessionHash]);
+    if (!binding || String(binding.member_id)!==String(context.session.member_id)) {
+        throw new Error('A sessão JOJO WATCH não corresponde à conta autenticada.');
     }
-    // Device hash is audit metadata only. A different browser/TV on the same IP is valid.
-    if (binding.device_hash!==deviceHash) {
-        await db.rows(`UPDATE public.ppv_watch_device_bindings SET device_hash=$2,last_seen_at=NOW() WHERE session_hash=$1`,[sessionHash,deviceHash]);
-    } else {
-        await db.rows(`UPDATE public.ppv_watch_device_bindings SET last_seen_at=NOW() WHERE session_hash=$1`,[sessionHash]);
-    }
+    // IP is audit metadata, not an authorization factor: mobile networks and VPNs can change it.
+    // Valid session token, Oracle identity and event entitlement remain mandatory.
+    await db.rows(\`UPDATE public.ppv_watch_device_bindings
+        SET device_hash=$2,ip_hash=$3,last_seen_at=NOW() WHERE session_hash=$1\`,
+        [sessionHash,deviceHash,ipHash]);
 }
 const ppvWatchContextBeforeDeviceBinding=ppvWatchContext;
 ppvWatchContext=async function(req,res,hostToken,pathToken) {
