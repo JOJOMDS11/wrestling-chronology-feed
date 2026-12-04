@@ -27,7 +27,7 @@
     } catch (_) { return ''; }
   }
   const deviceId=getDeviceId();
-  try { sessionToken = localStorage.getItem(sessionKey) || sessionStorage.getItem(sessionKey) || ''; } catch (_) {}
+  try { sessionToken = sessionStorage.getItem(sessionKey) || localStorage.getItem(sessionKey) || ''; } catch (_) {}
 
   function showGate(message) {
     stopPlayer();
