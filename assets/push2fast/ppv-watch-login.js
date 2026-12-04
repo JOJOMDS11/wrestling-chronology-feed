@@ -62,8 +62,11 @@
       if (!/^[-A-Za-z0-9_]{40,100}$/.test(String(redeemed.session_token || ''))) {
         throw new Error('A JOJOVendas não retornou uma sessão de reprodução válida.');
       }
-      try { sessionStorage.setItem(sessionKey, redeemed.session_token); }
-      catch (_) { throw new Error('O navegador bloqueou o armazenamento da sessão. Permita o armazenamento nesta página e tente novamente.'); }
+      try {
+        // Remove a sessão antiga do localStorage para ela não ter prioridade sobre o login recém-validado.
+        localStorage.removeItem(sessionKey);
+        sessionStorage.setItem(sessionKey, redeemed.session_token);
+      } catch (_) { throw new Error('O navegador bloqueou o armazenamento da sessão. Permita o armazenamento nesta página e tente novamente.'); }
       codeInput.value = '';
       message('Login confirmado. Abrindo o player…');
       // Reload lets the original player script resume using its established session key.
