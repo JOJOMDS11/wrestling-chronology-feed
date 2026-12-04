@@ -1,12 +1,7 @@
-name = "jojo-watch-edge"
+name = "jojo-watch"
 main = "jojo-watch-worker.js"
-compatibility_date = "2026-12-03"
+compatibility_date = "2026-12-04"
+workers_dev = true
 
-[vars]
-# Use a ROOT domain or a dedicated domain so random.<domain> is one subdomain level.
-JOJO_WATCH_DOMAIN = "seudominio.com.br"
-JOJO_WATCH_SHELL_URL = "https://jojomds11.github.io/wrestling-chronology-feed/jojo-watch.html"
-
-[[routes]]
-pattern = "*.seudominio.com.br/*"
-zone_name = "seudominio.com.br"
+# O Worker usa workers.dev e a rota /e/<hostToken>/<pathToken>.
+# Não configure wildcard nem subdomínios aleatórios no workers.dev.

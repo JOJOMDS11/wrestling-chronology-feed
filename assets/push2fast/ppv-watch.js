@@ -5,10 +5,12 @@
   const API = 'https://jojovendas.vercel.app';
   const LIBRARY = 'https://jojomds11.github.io/wrestling-chronology-feed';
   const $ = id => document.getElementById(id);
-  const hostToken = String(location.hostname.split('.')[0] || '').toLowerCase();
-  const pathToken = String(location.pathname.replace(/^\/+/, '').split('/')[0] || '');
+  const routeParts = location.pathname.split('/').filter(Boolean);
+  const freeWorkersRoute = routeParts.length === 3 && routeParts[0] === 'e';
+  const hostToken = String(freeWorkersRoute ? routeParts[1] : (location.hostname.split('.')[0] || '')).toLowerCase();
+  const pathToken = String(freeWorkersRoute ? routeParts[2] : (routeParts[0] || ''));
   const sessionKey = `jojo_watch_session:${hostToken}:${pathToken}`;
-  let sessionToken = '', eventInfo = null, activeHls = null, activeDash = null, pollTimer = null, countdownTimer = null, chatTimer = null, roomTimer = null, activeRoomId = ''; 
+  let sessionToken = '', eventInfo = null, activeHls = null, activeDash = null, pollTimer = null, countdownTimer = null;
   try { sessionToken = sessionStorage.getItem(sessionKey) || ''; } catch (_) {}
 
   function showGate(message) {
@@ -37,15 +39,6 @@
     if (!value) return '';
     const date = new Date(value);
     return Number.isNaN(date.getTime()) ? '' : date.toLocaleString('pt-BR', { dateStyle: 'long', timeStyle: 'short', timeZone: 'America/Sao_Paulo' });
-  }
-  function toBrasiliaInput(value) {
-    if (!value) return '';
-    const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(value));
-    const x=Object.fromEntries(parts.map(p=>[p.type,p.value]));return `${x.year}-${x.month}-${x.day}T${x.hour}:${x.minute}`;
-  }
-  function fromBrasiliaInput(value) {
-    if(!value)return null;const m=String(value).match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/);
-    if(!m)throw new Error('Horário de encerramento inválido.');return new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:00-03:00`).toISOString();
   }
   function stopPlayer() {
     if (activeHls) { try { activeHls.destroy(); } catch (_) {} activeHls = null; }
@@ -154,37 +147,13 @@
     if (eventInfo.poster_url) { poster.src = eventInfo.poster_url; poster.hidden = false; poster.onerror = () => { poster.hidden = true; }; }
     else { poster.removeAttribute('src'); poster.hidden = true; }
     $('jwAccount').textContent = data.is_admin ? 'Administrador JOJO' : 'Conta JOJO validada';
-    $('jwAdminOpen').hidden = !data.is_admin;
-    if (data.is_admin && data.admin_config) {
-      const c=data.admin_config;$('jwAdminTitle').value=c.title||'';$('jwAdminDescription').value=c.description||'';$('jwAdminPoster').value=c.poster_url||'';$('jwAdminType').value=c.source_type||'iframe';$('jwAdminUrl').value=c.source_url||'';$('jwAdminAutoEnd').value=toBrasiliaInput(c.auto_end_at);$('jwAdminChat').checked=c.chat_enabled!==false;$('jwAdminEnabled').checked=c.watch_enabled===true;
-    }
-    if (eventInfo.access_state === 'closed') { showClosed(); }
-    else if (eventInfo.access_state === 'waiting') showWaiting(eventInfo);
-    else if (data.player) await mountPlayer(data.player);
-    else { stopPlayer(); $('jwStatusTitle').textContent = 'Player em configuração'; $('jwStatusText').textContent = 'O administrador ainda não vinculou uma fonte autorizada.'; setState('EM CONFIGURAÇÃO'); }
-    if(data.chat_enabled){$('jwChatColumn').hidden=false;loadChat();clearInterval(chatTimer);chatTimer=setInterval(loadChat,5000);}else{$('jwChatColumn').hidden=true;$('jwChatStatus').textContent='Chat desativado';}
-    loadReactions();loadRooms();
+    if (eventInfo.access_state === 'closed') return showClosed();
+    if (eventInfo.access_state === 'waiting') return showWaiting(eventInfo);
+    if (data.player) return mountPlayer(data.player);
+    stopPlayer(); $('jwStatusTitle').textContent = 'Player em configuração';
+    $('jwStatusText').textContent = 'O administrador ainda não vinculou uma fonte autorizada.';
+    setState('EM CONFIGURAÇÃO');
   }
-  async function loadChat() {
-    try {
-      const d=await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/chat`);const box=$('jwChatMessages');box.replaceChildren();
-      (d.messages||[]).forEach(item=>{const row=document.createElement('article');row.className='jw-chat-message';const name=document.createElement('strong');name.textContent=item.member_name||'Membro JOJO';const msg=document.createElement('p');msg.textContent=item.message||'';const time=document.createElement('time');time.textContent=item.created_at?new Date(item.created_at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'}):'';row.append(name,msg,time);box.append(row);});
-      if(!d.messages?.length){const empty=document.createElement('p');empty.textContent='Seja o primeiro a conversar.';box.append(empty);}box.scrollTop=box.scrollHeight;$('jwChatStatus').textContent='Conectado';
-    }catch(e){$('jwChatStatus').textContent=e.message;}
-  }
-  async function loadReactions(){try{const d=await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/reactions`);$('jwReactionGoodCount').textContent=d.counts?.good||0;$('jwReactionLagCount').textContent=d.counts?.lag||0;$('jwReactionGood').classList.toggle('is-selected',d.mine==='good');$('jwReactionLag').classList.toggle('is-selected',d.mine==='lag');$('jwReactionStatus').textContent=d.mine?'Seu voto foi registrado.':'Um voto por conta; você pode trocar.';}catch(e){$('jwReactionStatus').textContent=e.message;}}
-  async function voteReaction(reaction){try{await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/reactions`,{method:'POST',body:JSON.stringify({reaction})});await loadReactions();}catch(e){$('jwReactionStatus').textContent=e.message;}}
-  async function loadRooms(){try{const d=await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/rooms`);const box=$('jwRoomList');box.replaceChildren();(d.rooms||[]).forEach(room=>{const b=document.createElement('button');b.type='button';b.textContent=`${room.room_name} · ${room.member_count}`;b.dataset.roomId=room.id;b.setAttribute('aria-pressed',String(activeRoomId===room.id));box.append(b);});if(!(d.rooms||[]).some(r=>r.id===activeRoomId)){activeRoomId='';$('jwRoomPanel').hidden=true;}}catch(e){$('jwRoomNotice').textContent=e.message;}}
-  async function loadRoomMessages(){if(!activeRoomId)return;try{const d=await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/rooms/${encodeURIComponent(activeRoomId)}/messages`);const box=$('jwRoomMessages');box.replaceChildren();(d.messages||[]).forEach(item=>{const row=document.createElement('article');row.className='jw-chat-message';const name=document.createElement('strong');name.textContent=item.member_name||'Membro JOJO';const msg=document.createElement('p');msg.textContent=item.message||'';row.append(name,msg);box.append(row);});box.scrollTop=box.scrollHeight;}catch(e){$('jwRoomNotice').textContent=e.message;}}
-  $('jwChatForm').addEventListener('submit',async e=>{e.preventDefault();const message=$('jwChatInput').value.trim();if(!message)return;const b=e.submitter;b.disabled=true;try{await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/chat`,{method:'POST',body:JSON.stringify({message})});$('jwChatInput').value='';await loadChat();}catch(err){$('jwChatStatus').textContent=err.message;}finally{b.disabled=false;}});
-  $('jwReactionGood').addEventListener('click',()=>voteReaction('good'));$('jwReactionLag').addEventListener('click',()=>voteReaction('lag'));
-  $('jwRoomCreate').addEventListener('submit',async e=>{e.preventDefault();const name=$('jwRoomName').value.trim();if(!name)return;const b=e.submitter;b.disabled=true;try{const d=await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/rooms`,{method:'POST',body:JSON.stringify({name})});activeRoomId=d.room.id;$('jwRoomName').value='';$('jwRoomNotice').textContent='Convite para seus amigos: '+d.invite_code;try{await navigator.clipboard.writeText(d.invite_code);$('jwRoomNotice').textContent='Código de convite copiado: '+d.invite_code;}catch(_){}$('jwRoomPanel').hidden=false;$('jwRoomTitle').textContent=d.room.room_name;await loadRooms();await loadRoomMessages();clearInterval(roomTimer);roomTimer=setInterval(loadRoomMessages,4000);}catch(err){$('jwRoomNotice').textContent=err.message;}finally{b.disabled=false;}});
-  $('jwRoomJoin').addEventListener('submit',async e=>{e.preventDefault();const invite_code=$('jwRoomCode').value.trim();if(!invite_code)return;const b=e.submitter;b.disabled=true;try{const d=await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/rooms/join`,{method:'POST',body:JSON.stringify({invite_code})});activeRoomId=d.room.id;$('jwRoomCode').value='';$('jwRoomPanel').hidden=false;$('jwRoomTitle').textContent=d.room.room_name;await loadRooms();await loadRoomMessages();clearInterval(roomTimer);roomTimer=setInterval(loadRoomMessages,4000);}catch(err){$('jwRoomNotice').textContent=err.message;}finally{b.disabled=false;}});
-  $('jwRoomList').addEventListener('click',async e=>{const b=e.target.closest('[data-room-id]');if(!b)return;activeRoomId=b.dataset.roomId;$('jwRoomPanel').hidden=false;$('jwRoomTitle').textContent=b.textContent;await loadRooms();await loadRoomMessages();clearInterval(roomTimer);roomTimer=setInterval(loadRoomMessages,4000);});
-  $('jwRoomChat').addEventListener('submit',async e=>{e.preventDefault();const message=$('jwRoomInput').value.trim();if(!message||!activeRoomId)return;const b=e.submitter;b.disabled=true;try{await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/rooms/${encodeURIComponent(activeRoomId)}/messages`,{method:'POST',body:JSON.stringify({message})});$('jwRoomInput').value='';await loadRoomMessages();}catch(err){$('jwRoomNotice').textContent=err.message;}finally{b.disabled=false;}});
-  $('jwAdminOpen').addEventListener('click',()=>$('jwAdminDialog').showModal());$('jwAdminClose').addEventListener('click',()=>$('jwAdminDialog').close());
-  $('jwAdminForm').addEventListener('submit',async e=>{e.preventDefault();$('jwAdminFeedback').textContent='Salvando player…';try{await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/admin`,{method:'POST',body:JSON.stringify({title:$('jwAdminTitle').value,description:$('jwAdminDescription').value,poster_url:$('jwAdminPoster').value,source_type:$('jwAdminType').value,source_url:$('jwAdminUrl').value,rights_confirmed:$('jwAdminRights').checked,chat_enabled:$('jwAdminChat').checked,watch_enabled:$('jwAdminEnabled').checked,auto_end_at:fromBrasiliaInput($('jwAdminAutoEnd').value)})});$('jwAdminFeedback').textContent='Configurações salvas.';$('jwAdminRights').checked=false;await loadEvent();}catch(err){$('jwAdminFeedback').textContent=err.message;}});
-  $('jwAdminEnd').addEventListener('click',async()=>{if(!confirm('Encerrar o evento agora para todos os espectadores?'))return;try{await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/end`,{method:'POST',body:'{}'});$('jwAdminFeedback').textContent='Evento encerrado.';await loadEvent();}catch(err){$('jwAdminFeedback').textContent=err.message;}});
   async function loadEvent() {
     const data = await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}`);
     await paintEvent(data);
@@ -215,15 +184,7 @@
       try { await redeemTicket(ticket); } catch (error) { return handleError(error); }
     }
     if (!sessionToken) return showGate('Abra o evento pela aba PPVs da sua conta JOJO Library.');
-    try {
-      await loadEvent();
-      const mode=new URLSearchParams(location.search).get('configure');
-      if(isAdmin && mode==='edit') $('jwAdminDialog').showModal();
-      if(isAdmin && mode==='start') {
-        if($('jwAdminUrl').value.trim()) { await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/start`,{method:'POST',body:'{}'});history.replaceState(null,'',location.pathname);await loadEvent(); }
-        else { $('jwAdminEnabled').checked=true; $('jwAdminDialog').showModal(); $('jwAdminFeedback').textContent='Adicione e salve a fonte autorizada para iniciar a transmissão.'; }
-      }
-    } catch (error) { if(error.status===409){$('jwAdminDialog').showModal();$('jwAdminFeedback').textContent=error.message;}else handleError(error); }
+    try { await loadEvent(); } catch (error) { handleError(error); }
     clearInterval(pollTimer);
     pollTimer = setInterval(async () => {
       if (document.hidden || !sessionToken) return;
@@ -237,8 +198,8 @@
       }
     }, 90000);
   }
-  $('jwRefresh').addEventListener('click', async () => { $('jwRefresh').disabled = true; try { await loadEvent(); if(eventInfo && new URLSearchParams(location.search).get('configure')==='start' && $('jwAdminOpen') && !$('jwAdminOpen').hidden){await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/start`,{method:'POST',body:'{}'});history.replaceState(null,'',location.pathname);await loadEvent();} } catch (error) { handleError(error); } finally { $('jwRefresh').disabled = false; } });
+  $('jwRefresh').addEventListener('click', async () => { $('jwRefresh').disabled = true; try { await loadEvent(); } catch (error) { handleError(error); } finally { $('jwRefresh').disabled = false; } });
   $('jwStop').addEventListener('click', () => { stopPlayer(); showPlayerMessage('Reprodução parada neste dispositivo.'); setState('PARADO'); });
-  window.addEventListener('pagehide', () => { clearInterval(pollTimer); clearInterval(countdownTimer); clearInterval(chatTimer); clearInterval(roomTimer); stopPlayer(); });
+  window.addEventListener('pagehide', () => { clearInterval(pollTimer); clearInterval(countdownTimer); stopPlayer(); });
   start();
 })();
