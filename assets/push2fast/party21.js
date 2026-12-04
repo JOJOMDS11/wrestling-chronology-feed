@@ -59,29 +59,49 @@ export function createParty21(R){
     state.setAttribute('role','status');
     const video=E('video');video.preload='metadata';video.playsInline=true;
     let timer,live=true,consent=false,url='',applying=false,latest=null,anchor=0;
-    const join=B('Ativar reprodução sincronizada',()=>{
+    const join=B('Entrar e sincronizar com o host',()=>{
       consent=true;
-      if(latest)apply(latest,anchor);
+      if(latest)apply(latest,anchor,true);
+      join.hidden=true;
+      syncButton.hidden=false;
     });
+    const syncButton=B('↻ Sincronizar com o host',()=>{
+      if(!latest){state.textContent='Aguardando a posição do host…';return;}
+      consent=true;
+      apply(latest,anchor,true);
+      state.textContent='Posição sincronizada com o host.';
+      syncButton.hidden=false;
+    });
+    syncButton.hidden=true;
     const volume=E('input');volume.type='range';volume.min='0';volume.max='1';volume.step='.05';
     volume.value='1';volume.setAttribute('aria-label','Volume');volume.oninput=()=>{video.volume=Number(volume.value)};
     const controls=E('div','','rc5-card-actions');
-    controls.append(join,volume,B('Sair',()=>d.close()));
-    body.append(title,state,video,controls);
+    controls.append(join,syncButton,volume,B('Sair',()=>d.close()));
+    const chatWrap=E('section','','mega21-party-chat');
+    chatWrap.append(E('h3','Chat compartilhado com JOJO Live'));
+    const sharedChat=R.$('jojoLiveChatBody');
+    const originalChatParent=sharedChat?.parentNode||null;
+    const originalChatNext=sharedChat?.nextSibling||null;
+    if(sharedChat){chatWrap.append(sharedChat);}else{chatWrap.append(E('p','Abra a aba Ao Vivo para carregar o chat da comunidade.'));}
+    body.append(title,state,video,controls,chatWrap);
     d.append(body);document.body.append(d);
     d.addEventListener('close',()=>{
       live=false;clearTimeout(timer);video.pause();video.removeAttribute('src');video.load();
+      if(sharedChat&&originalChatParent){
+        if(originalChatNext&&originalChatNext.parentNode===originalChatParent)originalChatParent.insertBefore(sharedChat,originalChatNext);
+        else originalChatParent.append(sharedChat);
+      }
       d.remove();
     },{once:true});
     d.showModal();
     video.addEventListener('error',()=>{state.textContent='A gravação não abriu neste navegador.';join.hidden=false;});
     video.addEventListener('loadedmetadata',()=>{if(latest)apply(latest,anchor);});
-    function apply(p,sampled){
+    function apply(p,sampled,force=false){
       if(!live)return;
       title.textContent=p.title;
       if(p.state==='ended'){
         state.textContent='Watch Party encerrada.';
-        join.hidden=true;video.pause();return;
+        join.hidden=true;syncButton.hidden=true;video.pause();return;
       }
       const next=safeUrl(p.url);
       if(next!==url){video.pause();url=next;if(url)video.src=url;}
@@ -93,11 +113,11 @@ export function createParty21(R){
       if(!video.readyState)return;
       if(!allowed(video)){
         state.textContent='Esta mídia não disponibiliza avanço sincronizado para o navegador.';
-        join.hidden=true;video.pause();return;
+        join.hidden=true;syncButton.hidden=true;video.pause();return;
       }
       const elapsed=p.state==='playing'?Math.max(0,(performance.now()-sampled)/1000):0;
       const target=Math.min(video.duration-.15,p.position+elapsed);
-      if(!video.seeking&&Math.abs(video.currentTime-target)>(p.state==='playing'?1.6:.3))video.currentTime=target;
+      if(!video.seeking&&(force||Math.abs(video.currentTime-target)>(p.state==='playing'?1.6:.3)))video.currentTime=target;
       if(p.state!=='playing'){video.pause();return;}
       if(consent&&video.paused&&!applying){
         applying=true;

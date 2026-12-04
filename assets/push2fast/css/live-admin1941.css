@@ -34,3 +34,10 @@
 .la41-ppv-dialog button.la41-purple{border-color:#8f66d4;background:#8d62cf;color:#fff}
 .la41-ppv-dialog button:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:650px){.la41-ppv-dialog .jc-body{padding:15px}.la41-ppv-actions{display:grid;grid-template-columns:1fr 1fr}.la41-ppv-actions button{width:100%}}
+
+/* JOJO Watch Party: shared Oracle chat and host resync control */
+.mega21-party-chat{display:grid;gap:10px;margin-top:14px;padding:12px;border:1px solid var(--outline-variant,#51465e);border-radius:12px;background:rgba(18,15,24,.72)}
+.mega21-party-chat h3{margin:0;font-size:14px}
+.mega21-party-chat #jojoLiveChatBody{display:grid;gap:8px;min-width:0}
+.mega21-party-chat .jojoChatMessages{max-height:240px;overflow:auto}
+.mega21-party-dialog video{max-width:100%;width:100%;max-height:56vh}

@@ -7,21 +7,26 @@
   <meta name="color-scheme" content="dark">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <title>JOJO WATCH</title>
-  <link rel="stylesheet" href="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch.css?v=20261204workersdev1">
+  <link rel="stylesheet" href="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch.css?v=20261204sso1">
 </head>
 <body>
   <header class="jw-topbar">
-    <a class="jw-brand" href="https://wrestling-collection.pwlover.workers.dev/">JOJO <b>WATCH</b></a>
-    <div class="jw-top-meta"><span id="jwAccount">Sessão protegida</span><a href="https://wrestling-collection.pwlover.workers.dev/">← JOJO Library</a></div>
+    <a class="jw-brand" href="https://jojomds11.github.io/wrestling-chronology-feed/">JOJO <b>WATCH</b></a>
+    <div class="jw-top-meta"><span id="jwAccount">Sessão protegida</span><button id="jwAdminOpen" type="button" hidden>⚙ Administrar player</button><button id="jwLibraryReturn" type="button">← Voltar à JOJO Library</button></div>
   </header>
   <main class="jw-shell">
     <section id="jwGate" class="jw-gate" hidden>
       <div class="jw-lock">▣</div>
       <p class="jw-kicker">JOJO WATCH · ACESSO PRIVADO</p>
       <h1>Entre pela sua conta JOJO Library</h1>
-      <p>Este endereço identifica o evento, mas não libera a transmissão. Entre na JOJO Library e abra o evento pela aba PPVs. A compra ou cortesia será verificada antes da reprodução.</p>
-      <a class="jw-primary" href="https://wrestling-collection.pwlover.workers.dev/">Abrir JOJO Library</a>
-      <p id="jwGateMessage" class="jw-status" role="status"></p>
+      <p>Entre pela JOJO Library. Depois do login, você volta automaticamente para este evento, sem perder a sessão. Se preferir, também pode usar seu código individual aqui.</p>
+      <button id="jwLibraryLogin" class="jw-primary" type="button">Entrar pela JOJO Library e voltar ao evento</button>
+      <form id="jwLoginForm" class="jw-login-form" autocomplete="on">
+        <label for="jwLoginCode">Código individual</label>
+        <input id="jwLoginCode" name="code" type="password" autocomplete="current-password" minlength="1" maxlength="128" required placeholder="Digite seu código JOJO">
+        <button id="jwLoginSubmit" class="jw-primary" type="submit">Entrar e abrir transmissão</button>
+      </form>
+      <p id="jwGateMessage" class="jw-status" role="status" aria-live="polite">A senha é enviada somente à JOJOVendas para validação pela Oracle; não fica salva no navegador.</p>
     </section>
 
     <section id="jwApp" hidden>
@@ -56,9 +61,38 @@
           <span id="jwPlayerMessage" role="status"></span>
         </div>
       </section>
+      <div class="jw-social-grid">
+        <aside id="jwChatColumn" class="jw-social-card">
+          <div class="jw-social-head"><div><small>AO VIVO</small><h2>💬 Chat da transmissão</h2></div><span id="jwChatStatus">Conectando…</span></div>
+          <div id="jwChatMessages" class="jw-chat-messages" aria-live="polite"></div>
+          <form id="jwChatForm" class="jw-chat-form"><input id="jwChatInput" maxlength="500" placeholder="Escreva no chat…" required><button type="submit">➤</button></form>
+          <section class="jw-reactions"><strong>Como está a transmissão?</strong><button id="jwReactionGood" type="button">👍 Boa <b id="jwReactionGoodCount">0</b></button><button id="jwReactionLag" type="button">🐢 Travando <b id="jwReactionLagCount">0</b></button><small id="jwReactionStatus">Um voto por conta; você pode trocar.</small></section>
+          <section class="jw-rooms"><h3>🔒 Salas privadas</h3><form id="jwRoomCreate"><input id="jwRoomName" maxlength="60" placeholder="Nome da sala dos amigos" required><button type="submit">Criar sala</button></form><form id="jwRoomJoin"><input id="jwRoomCode" maxlength="64" placeholder="Código de convite"><button type="submit">Entrar</button></form><p id="jwRoomNotice"></p><div id="jwRoomList"></div><section id="jwRoomPanel" hidden><h4 id="jwRoomTitle"></h4><div id="jwRoomMessages" class="jw-chat-messages"></div><form id="jwRoomChat"><input id="jwRoomInput" maxlength="500" placeholder="Mensagem para seus amigos…" required><button type="submit">➤</button></form></section></section>
+        </aside>
+      </div>
       <p class="jw-security">O endereço aleatório não substitui login nem compra. Não compartilhe sua conta ou sessão. A transmissão é carregada diretamente da fonte autorizada, sem passar pelo servidor Oracle.</p>
     </section>
+    <dialog id="jwAdminDialog" class="jw-admin-dialog">
+      <form id="jwAdminForm">
+        <h2>⚙ Configurar transmissão</h2>
+        <label>Título<input id="jwAdminTitle" maxlength="255"></label>
+        <label>Descrição<textarea id="jwAdminDescription" maxlength="3000"></textarea></label>
+        <label>Capa HTTPS<input id="jwAdminPoster" type="url"></label>
+        <label>Tipo de player<select id="jwAdminType"><option value="iframe">Player incorporado</option><option value="hls">HLS</option><option value="mp4">MP4</option><option value="dash">DASH</option></select></label>
+        <label>Fonte autorizada HTTPS<input id="jwAdminUrl" type="url" placeholder="https://…"></label>
+        <label>Encerrar automaticamente em (Brasília)<input id="jwAdminAutoEnd" type="datetime-local"></label>
+        <label><input id="jwAdminRights" type="checkbox"> Confirmo que tenho autorização para distribuir/incorporar esta fonte.</label>
+        <label><input id="jwAdminChat" type="checkbox" checked> Ativar chat</label>
+        <label><input id="jwAdminEnabled" type="checkbox"> Ativar transmissão</label>
+        <p id="jwAdminFeedback"></p>
+        <div class="jw-admin-actions"><button type="button" id="jwAdminEnd">■ Encerrar evento agora</button><button type="button" id="jwAdminClose">Fechar</button><button type="submit">Salvar player</button></div>
+      </form>
+    </dialog>
   </main>
-  <script defer src="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch.js?v=20261204workersdev1"></script>
+  <style>
+    .jw-top-meta button{cursor:pointer;border:1px solid #59476e;border-radius:8px;background:#241b30;color:#fff;padding:8px 11px;font:inherit}#jwLibraryLogin{width:100%;max-width:440px;min-height:46px;margin:14px 0 4px;cursor:pointer}.jw-login-form{display:grid;gap:10px;margin:18px 0 8px;max-width:440px}.jw-login-form label{font-size:13px;font-weight:700;color:#c9bddb}.jw-login-form input{box-sizing:border-box;width:100%;min-height:48px;padding:12px 14px;border:1px solid #54466c;border-radius:10px;background:#17121f;color:#fff;font:inherit}.jw-login-form button{width:100%;cursor:pointer}.jw-login-form button:disabled{opacity:.6;cursor:wait}#jwGateMessage{overflow-wrap:anywhere}.jw-social-grid{display:grid;grid-template-columns:minmax(0,1fr);margin-top:14px}.jw-social-card,.jw-admin-dialog{background:#171321;border:1px solid #40344f;border-radius:12px;padding:14px;color:#f4edf9}.jw-social-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.jw-social-head h2{margin:3px 0}.jw-social-head small,.jw-social-head span,.jw-reactions small{color:#b9adc7;font-size:11px}.jw-chat-messages{max-height:280px;overflow:auto;display:grid;gap:8px;padding:8px;background:#0d0b12;border-radius:8px}.jw-chat-message{padding:8px;border-bottom:1px solid #382c46}.jw-chat-message strong{color:#d8c2ff}.jw-chat-avatar{width:26px;height:26px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px}.jw-chat-gif{display:block;max-width:min(280px,100%);max-height:220px;object-fit:contain;border-radius:8px;margin-top:5px}.jw-chat-message p{margin:4px 0;overflow-wrap:anywhere}.jw-chat-message time{font-size:10px;color:#9d90aa}.jw-chat-form,.jw-rooms form{display:flex;gap:8px;margin-top:8px}.jw-chat-form input,.jw-rooms input,.jw-admin-dialog input,.jw-admin-dialog textarea,.jw-admin-dialog select{min-width:0;flex:1;background:#0d0b12;border:1px solid #59476e;border-radius:7px;padding:9px;color:#fff;font:inherit}.jw-chat-form button,.jw-rooms button,.jw-reactions button,.jw-admin-actions button{border:1px solid #725993;border-radius:8px;background:#39294d;color:#fff;padding:8px 11px;font-weight:700}.jw-reactions,.jw-rooms{margin-top:14px;padding:12px;border:1px solid #40344f;border-radius:10px;display:flex;gap:8px;flex-wrap:wrap}.jw-reactions strong,.jw-rooms h3{width:100%;margin:0}.jw-reactions small{width:100%}.jw-reactions button.is-selected{background:#513b70;border-color:#a98be0}.jw-rooms{display:block}.jw-rooms form{margin-top:8px}.jw-rooms form input{width:100%}#jwRoomList{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}#jwRoomList button{background:#241b30}.jw-admin-dialog{width:min(620px,94vw);max-height:90vh;overflow:auto}.jw-admin-dialog::backdrop{background:#05030acc}.jw-admin-dialog form{display:grid;gap:10px}.jw-admin-dialog label{display:grid;gap:5px;font-size:12px}.jw-admin-dialog label input[type=checkbox]{width:auto;flex:none}.jw-admin-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}@media(max-width:620px){.jw-chat-form,.jw-rooms form{flex-direction:column}}
+  </style>
+  <script defer src="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch.js?v=20261204sso1"></script>
+  <script defer src="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch-login.js?v=20261204sso1"></script>
 </body>
 </html>

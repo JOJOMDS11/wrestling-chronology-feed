@@ -18,7 +18,7 @@ function jojoLocalLogout(){clearInterval(__jojoRuntime.jojoAccountTimer);try{ses
 
 async function jojoCheckMember(){if(!__jojoRuntime.jojoMemberSession)return;try{var d=await (0,__jojoRuntime.jojoAccount)('me');(0,__jojoRuntime.jojoSetMember)(d)}catch(e){if(e.status===403||Date.now()>=__jojoRuntime.jojoMemberSession.expiresAt)(0,__jojoRuntime.jojoLocalLogout)();else (0,__jojoRuntime.txt)((0,__jojoRuntime.$)('jojoAccountOpen'),'⚠ Conexão com Oracle')} }
 
-async function jojoStartAccount(d){(0,__jojoRuntime.jojoSetMember)(d);(0,__jojoRuntime.jojoLoadMemberPrefs)();(0,__jojoRuntime.start)();clearInterval(__jojoRuntime.jojoAccountTimer);__jojoRuntime.jojoAccountTimer=setInterval(()=>{if(!document.hidden)(0,__jojoRuntime.jojoCheckMember)()},15000)}
+async function jojoStartAccount(d){(0,__jojoRuntime.jojoSetMember)(d);(0,__jojoRuntime.jojoLoadMemberPrefs)();(0,__jojoRuntime.start)();clearInterval(__jojoRuntime.jojoAccountTimer);__jojoRuntime.jojoAccountTimer=setInterval(()=>{if(!document.hidden)(0,__jojoRuntime.jojoCheckMember)()},15000);if(typeof __jojoRuntime.jojoCompleteWatchLogin==='function'){try{await __jojoRuntime.jojoCompleteWatchLogin()}catch(error){(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('gateError'),error.message||'Não foi possível abrir o JOJO WATCH.')}}}
 
 async function jojoLogout(){if((0,__jojoRuntime.$)('shade').classList.contains('show'))(0,__jojoRuntime.close)();try{await (0,__jojoRuntime.jojoAccount)('logout')}catch(e){}(0,__jojoRuntime.jojoLocalLogout)()}
 

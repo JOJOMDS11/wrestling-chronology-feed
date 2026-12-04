@@ -10,8 +10,8 @@ import {create_home} from './home.js?v=2026120122';
 import {create_player} from './player.js?v=2026120401';
 import {create_catalogue} from './catalogue.js?v=2026120401';
 import {create_editor_audit} from './editor-audit.js?v=2026120401';
-import {create_live} from './live.js?v=2026120402';
-import {create_account} from './account.js?v=2026120402';
+import {create_live} from './live.js?v=20261204watchsync1';
+import {create_account} from './account.js?v=20261204watchsso1';
 import {create_community} from './community.js?v=2026120242';
 
 installSpoilerGuard();
@@ -1379,6 +1379,44 @@ function start(){if(!started){let restore='';try{restore=sessionStorage.getItem(
 function lock(){jojoLogout()}
 $('gateForm').addEventListener('submit',async function(e){e.preventDefault();var input=$('gatePassword'),button=$('gateSubmit');button.disabled=true;txt($('gateError'),'Verificando na Oracle…');try{var d=await jojoAccount('login',{code:input.value.trim()});input.value='';await jojoStartAccount(d)}catch(err){txt($('gateError'),err.message||'Não foi possível entrar')}finally{button.disabled=false}});
 $('gateShowRegister').addEventListener('click',function(){$('gateForm').hidden=true;$('gateRegisterForm').hidden=false;$('gateError').textContent='';$('gateRegisterName').focus()});$('gateShowLogin').addEventListener('click',function(){$('gateRegisterForm').hidden=true;$('gateForm').hidden=false;$('gateError').textContent='';$('gatePassword').focus()});$('gateRegisterForm').addEventListener('submit',async function(e){e.preventDefault();var button=$('gateRegisterSubmit');button.disabled=true;txt($('gateError'),'Validando convite e criando sua conta na Oracle…');try{var d=await jojoAccount('register',{name:$('gateRegisterName').value,referralCode:$('gateRegisterReferral').value.trim(),code:$('gateRegisterPassword').value});$('gateRegisterForm').reset();await jojoStartAccount(d)}catch(err){txt($('gateError'),err.message||'Não foi possível criar a conta')}finally{button.disabled=false}});
-try{localStorage.removeItem(jojoSessionKey)}catch(e){};(async function(){document.body.style.overflow='hidden';try{var saved=JSON.parse(sessionStorage.getItem(jojoSessionKey)||'null');if(saved&&/^jm1_[A-Za-z0-9_-]{43}$/.test(saved.token)&&saved.expiresAt>Date.now()){jojoMemberSession=saved;var d=await jojoAccount('me');await jojoStartAccount(d);return}}catch(e){txt($('gateError'),e.status===403?'Sessão expirada ou revogada. Entre novamente.':'Não foi possível verificar a sessão na Oracle. Tente novamente.')}jojoMemberSession=null;$('gatePassword').focus()})();
+try{localStorage.removeItem(jojoSessionKey)}catch(e){}
+async function jojoCompleteWatchLogin(){
+  let pending=null;
+  try{pending=JSON.parse(sessionStorage.getItem('jojo_watch_login_pending_v1')||'null')}catch(e){}
+  if(!pending||!jojoMemberSession?.token)return false;
+  if(!Number.isFinite(Number(pending.createdAt))||Date.now()-Number(pending.createdAt)>10*60*1000){sessionStorage.removeItem('jojo_watch_login_pending_v1');return false;}
+  const response=await fetch('https://jojovendas.vercel.app/api/ppv/library/watch/login-ticket',{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Authorization':'Bearer '+jojoMemberSession.token,'Content-Type':'application/json'},body:JSON.stringify({event_tokens:pending.tokens})});
+  const data=await response.json().catch(()=>({success:false,message:'Resposta inválida da JOJOVendas.'}));
+  if(!response.ok||!data.success||!data.url)throw Error(data.message||'Não foi possível abrir o JOJO WATCH.');
+  sessionStorage.removeItem('jojo_watch_login_pending_v1');
+  location.replace(data.url);
+  return true;
+}
+__jojoRuntime.jojoCompleteWatchLogin=jojoCompleteWatchLogin;
+async function jojoConsumeWatchLogin(){
+  const params=new URLSearchParams(location.hash.replace(/^#/,''));
+  const raw=params.get('jojo-watch-login');
+  if(!raw)return;
+  history.replaceState(null,'',location.pathname+location.search);
+  const pair=raw.split('.');
+  if(pair.length!==2||! /^[a-f0-9]{16}$/.test(pair[0])||! /^[A-Za-z0-9_-]{20,64}$/.test(pair[1])){txt($('gateError'),'Endereço de retorno do JOJO WATCH inválido.');return;}
+  try{sessionStorage.setItem('jojo_watch_login_pending_v1',JSON.stringify({tokens:raw,createdAt:Date.now()}))}catch(e){txt($('gateError'),'Não foi possível guardar o retorno do JOJO WATCH nesta aba.');}
+}
+async function jojoConsumeWatchReturn(){
+  const params=new URLSearchParams(location.hash.replace(/^#/,''));
+  const ticket=params.get('jojo-watch-return');
+  if(!ticket)return false;
+  history.replaceState(null,'',location.pathname+location.search);
+  try{sessionStorage.removeItem('jojo_watch_login_pending_v1')}catch(e){}
+  txt($('gateError'),'Restaurando sua sessão segura do JOJO WATCH…');
+  try{
+    const response=await fetch('https://jojovendas.vercel.app/api/ppv/library/return-redeem',{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({ticket})});
+    const data=await response.json().catch(()=>({success:false,message:'Resposta inválida da JOJOVendas.'}));
+    if(!response.ok||!data.success||!data.token||!data.member)throw Error(data.message||'O link de retorno expirou. Entre novamente na JOJO Library.');
+    await jojoStartAccount(data);
+    return true;
+  }catch(error){txt($('gateError'),error.message||'Não foi possível restaurar sua sessão. Entre novamente.');return false;}
+}
+;(async function(){document.body.style.overflow='hidden';await jojoConsumeWatchLogin();if(await jojoConsumeWatchReturn())return;try{var saved=JSON.parse(sessionStorage.getItem(jojoSessionKey)||localStorage.getItem(jojoSessionKey)||'null');if(saved&&/^jm1_[A-Za-z0-9_-]{43}$/.test(saved.token)&&saved.expiresAt>Date.now()){jojoMemberSession=saved;var d=await jojoAccount('me');await jojoStartAccount(d);return}}catch(e){txt($('gateError'),e.status===403?'Sessão expirada ou revogada. Entre novamente.':'Não foi possível verificar a sessão na Oracle. Tente novamente.')}jojoMemberSession=null;$('gatePassword').focus()})();
 
 })();
