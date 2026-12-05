@@ -52,34 +52,58 @@
 
       <div class="jojoLiveGrid" id="jwLiveGrid">
         <section class="jojoLivePlayer" aria-label="Player da transmissão">
-          <h2 id="jwTitleLive"></h2>
-          <div id="jwPlayerChoices" class="jl17-server-list" hidden aria-label="Servidores de transmissão"></div>
-          <div class="jojoLiveScreen" id="jwStage">
-            <div id="jwPlaceholder" class="jw-placeholder"><div class="jw-play-mark">▶</div><h2 id="jwStatusTitle">Validando seu acesso</h2><p id="jwStatusText">Conferindo sua conta JOJO Library…</p><strong id="jwCountdown" class="jw-countdown"></strong></div>
-            <video id="jwVideo" controls playsinline preload="metadata" hidden></video>
-            <iframe id="jwFrame" title="JOJO WATCH player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
+          <div class="jw-player-overview jw-pc-only">
+            <div class="jw-player-overview-title">
+              <span id="jwStatePC" class="jw-state">VERIFICANDO</span>
+              <h2 id="jwTitleLive"></h2>
+            </div>
+            <span id="jwSessionLabelPC" class="jw-session-label">Sessão vinculada à sua conta JOJO</span>
           </div>
-          <div class="jw-live-status-row"><span id="jwState" class="jw-state">VERIFICANDO</span><span id="jwSessionLabel">Sessão vinculada à sua conta JOJO</span></div>
+          <div class="jw-player-reaction-strip jw-pc-only" aria-label="Como está a transmissão?">
+            <span>Transmissão:</span>
+            <button id="jwReactionGoodPC" type="button" aria-pressed="false">👍 Boa <b id="jwReactionGoodCountPC">0</b></button>
+            <button id="jwReactionLagPC" type="button" aria-pressed="false">🐢 Travando <b id="jwReactionLagCountPC">0</b></button>
+            <small id="jwReactionStatusPC">Os votos vêm da transmissão atual.</small>
+          </div>
+          <div id="jwPlayerChoices" class="jl17-server-list" hidden aria-label="Servidores de transmissão"></div>
+          <div class="jw-stage-shell">
+            <div class="jw-stage-topbar jw-pc-only"><span id="jwSourceLabel">FONTE AGUARDANDO</span><span id="jwPlaybackTime">--:--</span></div>
+            <div class="jojoLiveScreen" id="jwStage">
+              <div id="jwPlaceholder" class="jw-placeholder"><div class="jw-play-mark">▶</div><h2 id="jwStatusTitle">Validando seu acesso</h2><p id="jwStatusText">Conferindo sua conta JOJO Library…</p><strong id="jwCountdown" class="jw-countdown"></strong></div>
+              <video id="jwVideo" controls playsinline preload="metadata" hidden></video>
+              <iframe id="jwFrame" title="JOJO WATCH player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
+            </div>
+            <div class="jw-stage-bottombar jw-pc-only">
+              <div class="jw-stage-progress-row"><span id="jwPlaybackState">PLAYER AGUARDANDO</span><span id="jwPlaybackKind">FONTE DIRETA</span></div>
+              <progress id="jwPlaybackProgress" max="1" value="0" aria-label="Progresso real do vídeo"></progress>
+            </div>
+          </div>
+          <div class="jw-live-status-row jw-tv-only"><span id="jwState" class="jw-state">VERIFICANDO</span><span id="jwSessionLabel">Sessão vinculada à sua conta JOJO</span></div>
           <div class="jw-player-tools" id="jwPlayerTools"><button id="jwRefresh" type="button">↻ Atualizar informações</button><button id="jwStop" type="button">■ Parar neste aparelho</button><button id="jwChatToggle" type="button" aria-expanded="true">Esconder chat</button><button id="jwTheater" type="button" aria-pressed="false">Modo teatro</button><span id="jwPlayerMessage" role="status"></span><a id="jwPartySourceLink" class="act secondary jw-party-source-link" href="#" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">↗ Abrir fonte da sala</a></div>
         </section>
         <aside id="jwChatColumn" class="jojoLiveChat" aria-label="Chat e salas da transmissão">
-          <h2>💬 JOJO WATCH · COMUNIDADE</h2>
+          <div class="jw-community-heading"><h2>COMUNIDADE</h2><span id="jwCommunityOnline">— online</span></div>
           <nav class="jw-sidebar-tabs" aria-label="Áreas da comunidade">
             <button id="jwTabChat" type="button" class="is-active" aria-pressed="true">CHAT PRINCIPAL</button>
+            <button id="jwTabActiveRoom" type="button" aria-pressed="false">SALA CRIADA</button>
             <button id="jwTabRooms" type="button" aria-pressed="false">SALAS</button>
-            <button id="jwTabStatus" type="button" aria-pressed="false">ESTADO</button>
+            <button id="jwTabStatus" class="jw-tv-only" type="button" aria-pressed="false">ESTADO</button>
           </nav>
           <section id="jwChatPanel" class="jw-sidebar-panel">
             <p id="jwChatStatus" class="jw-chat-status">Conectando…</p>
             <div id="jwChatMessages" class="jojoChatMessages" aria-live="polite"></div>
             <form id="jwChatForm" class="jojoChatForm"><input id="jwChatInput" maxlength="500" placeholder="Escreva no chat…" required><button type="button" id="jwGifOpen" class="act jc-gif-button" aria-label="GIF" aria-expanded="false">GIF</button><button type="submit" aria-label="Enviar mensagem">➤</button></form>
           </section>
+          <section id="jwActiveRoomPanel" class="jw-sidebar-panel jw-active-room-panel" hidden>
+            <p id="jwActiveRoomEmpty" class="jw-chat-status">Você ainda não entrou em uma sala. Vá à aba SALAS para criar uma ou usar o código de um amigo.</p>
+            <div id="jwPartyActiveMount"></div>
+          </section>
           <section id="jwRoomsPanel" class="jw-sidebar-panel jw-rooms" hidden>
             <h3>🎬 SALAS DE EXIBIÇÃO</h3>
             <p>Crie uma sala, entre com o código de um amigo e monte uma fila compartilhada com shows da Biblioteca ou um player externo HTTPS.</p>
             <div id="jwPartyMount"></div>
           </section>
-          <section id="jwStatusPanel" class="jw-sidebar-panel jw-status-panel" hidden>
+          <section id="jwStatusPanel" class="jw-sidebar-panel jw-status-panel jw-tv-only" hidden>
             <h3>Estado da transmissão</h3>
             <p id="jwSidebarEventStatus" class="jw-chat-status">Aguardando estado…</p>
             <section class="jw-reactions"><strong>Como está a transmissão?</strong><button id="jwReactionGood" type="button">👍 Boa <b id="jwReactionGoodCount">0</b></button><button id="jwReactionLag" type="button">🐢 Travando <b id="jwReactionLagCount">0</b></button><small id="jwReactionStatus">Um voto por conta; você pode trocar.</small></section>
