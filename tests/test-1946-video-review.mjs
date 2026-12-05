@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  detectCompany1946, parseEventDate1946, normalizeVideoTitle1946, classifyVideo1946, findVerifiedEventHint1946
+  detectCompany1946, detectCompanies1946, parseEventDate1946, normalizeVideoTitle1946, classifyVideo1946, findVerifiedEventHint1946
 } from '../assets/push2fast/video-review-matching1946.mjs';
 
 const realVideoFixtures = [
@@ -33,6 +33,43 @@ test('real Bilibili fixture: CMLL alias and US month-day-year date', () => {
   assert.equal(hint.cagematchId, '465294');
   assert.equal(hint.show, 'Arena Coliseo');
   assert.equal(classifyVideo1946(video), 'full_show');
+});
+
+
+test('real Bilibili fixture: CMLL x NJPW Lucha Kingdom uses the verified local event date', () => {
+  const video = {
+    platform: 'bilibili',
+    videoId: '4801661830306305',
+    title: "LUCHA KINGDOM '26 : CMLL x NJPW",
+    thumbnailUrl: 'https://pic.bstarstatic.com/ugc/525bd3b1159c320a9ab2fdf297b25657.jpg@720w_405h_1e_1c_90q'
+  };
+  assert.deepEqual(detectCompanies1946(video), ['cmll', 'njpw']);
+  assert.equal(detectCompany1946(video), 'cmll');
+  assert.equal(parseEventDate1946(video.title), '', 'a year alone must not be guessed as a calendar date');
+  const hint = findVerifiedEventHint1946(video);
+  assert.ok(hint);
+  assert.equal(hint.id, 'reference:cmll:2026-11-16:lucha-kingdom');
+  assert.equal(hint.date, '2026-11-16');
+  assert.equal(hint.show, 'PPVs / Eventos especiais');
+  assert.equal(hint.eventType, 'ppv');
+  assert.equal(hint.cagematchId, '456516');
+  assert.equal(classifyVideo1946(video), 'ppv');
+  assert.equal(findVerifiedEventHint1946(video, 'njpw').date, '2026-11-16');
+});
+
+test('Lucha Kingdom is present in the CMLL calendar without auto-approving the video', () => {
+  const updates = JSON.parse(readFileSync(new URL('../updates.json', import.meta.url), 'utf8'));
+  const event = updates.events.find(x => x.id === 'reference:cmll:2026-11-16:lucha-kingdom');
+  assert.ok(event);
+  assert.equal(event.company, 'cmll');
+  assert.equal(event.date, '2026-11-16');
+  assert.equal(event.cagematchId, '456516');
+  assert.equal(event.status, 'awaiting_video');
+  assert.deepEqual(event.sources, []);
+  const panels = readFileSync(new URL('../assets/push2fast/admin-panels.js', import.meta.url), 'utf8');
+  assert.match(panels, /detectCompanies1946\(c\)/);
+  assert.match(panels, /verifiedHint\.id/);
+  assert.match(panels, /verifiedHint\?verifiedHint\.date/);
 });
 
 test('real Bilibili fixture: STARDOM and PATHOF alias; no invented event date', () => {

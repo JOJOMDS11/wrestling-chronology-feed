@@ -2942,6 +2942,33 @@
       "thumbnail": "https://www.allelitewrestling.com/imgproxy/kAlrmXe-irlrKI01hLoQ1KR9DNkW2anlOhr42ndfUwM/rs:fit:3000:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaWV0d3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTAvMTkvODFiZGU5ODUtMzRhYi00NTJjLWIxOGMtNGFmNDNkYWJlNWNiLmpwZw.jpg",
       "poster": "https://www.allelitewrestling.com/imgproxy/kAlrmXe-irlrKI01hLoQ1KR9DNkW2anlOhr42ndfUwM/rs:fit:3000:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaWV0d3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTAvMTkvODFiZGU5ODUtMzRhYi00NTJjLWIxOGMtNGFmNDNkYWJlNWNiLmpwZw.jpg",
       "sources": []
+    },
+    {
+      "id": "reference:cmll:2026-11-16:lucha-kingdom",
+      "company": "cmll",
+      "date": "2026-11-16",
+      "year": 2026,
+      "title": "CMLL/NJPW Lucha Kingdom",
+      "aliases": [
+        "LUCHA KINGDOM",
+        "LUCHA KINGDOM 2026",
+        "LUCHA KINGDOM '26",
+        "CMLL x NJPW Lucha Kingdom",
+        "NJPW x CMLL Lucha Kingdom"
+      ],
+      "show": "PPVs / Eventos especiais",
+      "eventType": "ppv",
+      "category": "CMLL / NJPW",
+      "cagematchId": "456516",
+      "cagematchUrl": "https://www.cagematch.net/?id=1&nr=456516",
+      "official_url": "https://cmll.com/luchas/luchakingdom/",
+      "arena": "Arena México",
+      "location": "Mexico City, Mexico",
+      "description": "Evento conjunto de CMLL e NJPW realizado em 16/11/2026 na Arena México, Cidade do México.",
+      "sources": [],
+      "status": "awaiting_video",
+      "referenceOnly": true,
+      "provisional": false
     }
   ],
   "sources": [
