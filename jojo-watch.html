@@ -166,12 +166,12 @@
     @media(max-width:760px){.jojoLiveGrid{grid-template-columns:1fr}.jojoLiveScreen.jlPlaying iframe{min-height:210px}.jojoChatMessages{height:300px;max-height:45vh}}@media(max-width:620px){.jojoChatForm,.jw-rooms form{flex-direction:column}.jojoLivePlayer,.jojoLiveChat{padding:12px}}
       /* JOJO WATCH wide player, chat controls and structured source editor */
     .jw-shell{width:min(1600px,calc(100% - 32px));max-width:1600px;margin:26px auto 54px}
-    #jwLiveGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,360px);gap:18px;align-items:start}
+    body:not(.jw-tv-runtime) #jwLiveGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,380px);gap:18px;align-items:start}
     #jwLiveGrid .jojoLivePlayer{min-width:0}
     #jwStage{position:relative;width:100%;height:auto;aspect-ratio:16/9;min-height:0;max-height:none;overflow:hidden;background:#030205}
     #jwStage video,#jwStage iframe{position:absolute;inset:0;width:100%;height:100%;min-height:0;object-fit:contain;background:#030205}
     #jwStage .jw-placeholder{min-height:100%;height:100%}
-    #jwLiveGrid.jw-chat-hidden{grid-template-columns:minmax(0,1fr)}
+    body:not(.jw-tv-runtime) #jwLiveGrid.jw-chat-hidden{grid-template-columns:minmax(0,1fr)}
     
     .jw-admin-sources{display:grid;gap:8px;padding:12px;border:1px solid #40344f;border-radius:10px;background:#100c17}
     .jw-admin-sources p{margin:0;color:#b9adc7;font-size:12px}
@@ -186,8 +186,8 @@
     body.jw-theater #jwLiveGrid{grid-template-columns:minmax(0,1fr) minmax(280px,330px)}
     body.jw-theater #jwStage{min-height:0;max-height:none}
     body.jw-theater #jwLiveGrid.jw-chat-hidden{grid-template-columns:minmax(0,1fr)}
-    @media(max-width:900px){#jwLiveGrid{grid-template-columns:minmax(0,1fr) minmax(260px,310px);gap:12px}#jwStage{min-height:0}}
-    @media(max-width:760px){#jwLiveGrid,#jwLiveGrid.jw-chat-hidden,body.jw-theater #jwLiveGrid{grid-template-columns:minmax(0,1fr)}#jwStage,#jwLiveGrid.jw-chat-hidden #jwStage,body.jw-theater #jwStage{aspect-ratio:16/9;min-height:0;max-height:none}#jwChatColumn{max-height:none}.jw-admin-source-row{grid-template-columns:minmax(0,1fr) 100px}.jw-admin-source-row input[data-source-field="url"]{grid-column:1/-1}.jw-admin-source-row button{grid-column:1/-1}.jw-player-tools{gap:6px}.jw-player-tools button{flex:1 1 calc(50% - 6px)}}
+    @media(max-width:1100px) and (min-width:761px){body:not(.jw-tv-runtime) #jwLiveGrid{grid-template-columns:minmax(0,1fr) minmax(300px,340px);gap:12px}#jwStage{min-height:0}}
+    @media(max-width:760px){body:not(.jw-tv-runtime) #jwLiveGrid,body:not(.jw-tv-runtime) #jwLiveGrid.jw-chat-hidden,body:not(.jw-tv-runtime).jw-theater #jwLiveGrid{grid-template-columns:minmax(0,1fr)}#jwStage,#jwLiveGrid.jw-chat-hidden #jwStage,body.jw-theater #jwStage{aspect-ratio:16/9;min-height:0;max-height:none}#jwChatColumn{max-height:none}.jw-admin-source-row{grid-template-columns:minmax(0,1fr) 100px}.jw-admin-source-row input[data-source-field="url"]{grid-column:1/-1}.jw-admin-source-row button{grid-column:1/-1}.jw-player-tools{gap:6px}.jw-player-tools button{flex:1 1 calc(50% - 6px)}}
   </style>
   <script defer src="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch-login.js?v=20261205reference2"></script>
   <script defer src="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/dailymotion-tv.js?v=20261205tvsafe2"></script>
