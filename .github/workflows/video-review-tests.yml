@@ -3,6 +3,9 @@ name: JOJO video review checks
 on:
   push:
     paths:
+      - 'index.html'
+      - 'updates.json'
+      - 'assets/push2fast/core.js'
       - 'api.py'
       - 'assets/push2fast/admin-panels.js'
       - 'assets/push2fast/video-review-matching1946.mjs'
