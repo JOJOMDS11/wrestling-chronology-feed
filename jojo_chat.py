@@ -457,15 +457,56 @@ def create_referral_code(db, member_id, slots, now):
     return code
 
 
+def grant_referral_slots(db, member_id, slots, now):
+    if type(slots) is not int or not 1 <= slots <= 100:
+        raise ValueError('A quantidade de vagas adicionais deve ser de 1 a 100')
+    member = db.execute('SELECT role,member_elite,active FROM members WHERE id=?', (member_id,)).fetchone()
+    if not member:
+        raise ValueError('Membro não encontrado')
+    if member['role'] != 'member' or not bool(member['member_elite']):
+        raise ValueError('Somente membros Elite podem receber convites')
+    if not member['active']:
+        raise ValueError('Reative o membro antes de conceder convites')
+    old = db.execute('SELECT slots_total,slots_used,active FROM member_referral_codes WHERE owner_id=?', (member_id,)).fetchone()
+    if old:
+        total = int(old['slots_total']) + slots
+        if total > 100:
+            raise ValueError('O limite acumulado é de 100 convites por membro')
+        changed = db.execute('UPDATE member_referral_codes SET slots_total=?,active=1 WHERE owner_id=?',
+                             (total, member_id))
+        if changed.rowcount != 1:
+            raise ValueError('Não foi possível atualizar as vagas deste membro')
+    else:
+        create_referral_code(db, member_id, slots, now)
+    info = referral_info(db, member_id)
+    if not info:
+        raise ValueError('Não foi possível ativar o código de referência')
+    return info
+
+
 def admin_public(row, now, db):
     data = public(row, now)
     data['elite'] = bool(row['member_elite'])
     ref = db.execute('SELECT slots_total,slots_used,active FROM member_referral_codes WHERE owner_id=?', (row['id'],)).fetchone()
-    data['referral'] = ({'total': int(ref['slots_total']), 'used': int(ref['slots_used']),
-                         'remaining': max(0, int(ref['slots_total'])-int(ref['slots_used']))}
-                        if ref and ref['active'] else None)
+    if ref:
+        created = db.execute(
+            'SELECT m.id,m.name,m.active,u.created_at FROM member_referral_uses u '
+            'JOIN members m ON m.id=u.member_id WHERE u.owner_id=? ORDER BY u.created_at ASC,u.id ASC',
+            (row['id'],)
+        ).fetchall()
+        data['referral'] = {
+            'total': int(ref['slots_total']),
+            'used': int(ref['slots_used']),
+            'remaining': max(0, int(ref['slots_total'])-int(ref['slots_used'])),
+            'active': bool(ref['active']),
+            'createdAccounts': [
+                {'id': item['id'], 'name': item['name'], 'active': bool(item['active']), 'createdAt': int(item['created_at'])}
+                for item in created
+            ]
+        }
+    else:
+        data['referral'] = None
     return data
-
 
 def register_member(db, body, client_ip, now):
     db.execute('DELETE FROM member_login_failures_ip WHERE at<=?', (now-LOGIN_WINDOW,))
@@ -642,7 +683,7 @@ def request(body,client_ip='local'):
             if action=='profile':
                 db.execute('UPDATE members SET name=?,avatar=? WHERE id=?',(unique_name(db,name_value(body.get('name')),mid),avatar_value(body.get('avatar','')),mid))
                 return 200,{'member':public(db.execute('SELECT * FROM members WHERE id=?',(mid,)).fetchone(),now),'referral':referral_info(db,mid)}
-            if action in ('list','create','edit','revoke','rotate','imgbb_status','imgbb_set'):
+            if action in ('list','create','edit','revoke','rotate','grant_referrals','imgbb_status','imgbb_set'):
                 if not admin: return 403,{'message':'Apenas administradores'}
                 if action=='list': return 200,{'members':[admin_public(r,now,db) for r in db.execute('SELECT * FROM members ORDER BY role DESC,name COLLATE NOCASE')]}
                 if action.startswith('imgbb_'):
@@ -671,6 +712,10 @@ def request(body,client_ip='local'):
                 target=db.execute('SELECT * FROM members WHERE id=?',(body.get('id'),)).fetchone()
                 if not target: return 404,{'message':'Membro não encontrado'}
                 if target['role']=='owner' or target['id']==mid or (target['role']=='admin' and row['role']!='owner'): return 403,{'message':'Conta protegida'}
+                if action=='grant_referrals':
+                    referral=grant_referral_slots(db,target['id'],body.get('slots'),now)
+                    referral.pop('code',None)
+                    return 200,{'message':'Convites adicionados. As vagas utilizadas e as contas criadas foram preservadas.','referral':referral}
                 if action=='edit':
                     role=body.get('role',target['role'])
                     if role not in ('member','admin') or (role=='admin' and row['role']!='owner'): return 403,{'message':'Permissão insuficiente'}
