@@ -344,3 +344,141 @@
     flex: 1 1 auto;
   }
 }
+
+
+/* JOJO WATCH PARTY — new lobby, player/queue left, room chat right. */
+.jwpm-panel .act,
+.jwpm-panel button {
+  border-radius: 9px;
+  font-weight: 800;
+}
+.jwpm-panel .act {
+  color: #e6cb83;
+  background: #2b2234;
+  border: 1px solid #705b37;
+}
+.jwpm-panel .act.primary,
+.jwpm-panel .jwpm-actions .act:first-child,
+.jwpm-panel .jwpm-create-box > .act {
+  color: #241907 !important;
+  background: linear-gradient(135deg,#e0bd60,#b98a28) !important;
+  border: 1px solid #f0d78f !important;
+  box-shadow: 0 5px 14px #0004;
+}
+.jwpm-panel .act:hover { filter: brightness(1.08); }
+.jwpm-panel input,
+.jwpm-panel select {
+  color: #f3e9d3;
+  background: #100d16;
+  border: 1px solid #65553d;
+}
+.jwpm-private-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 1px solid #615034;
+  border-radius: 9px;
+  color: #e3d3a6;
+  background: #17131d;
+  line-height: 1.4;
+}
+.jwpm-private-toggle input { flex: 0 0 auto; accent-color: #c99b38; }
+.jwpm-create-box,.jwpm-join-box { align-content: start; }
+.jwpm-create-box .act,.jwpm-join-box .act { width: 100%; min-height: 46px; }
+.jwpm-page.is-room {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(300px,380px);
+  grid-template-areas:
+    "hero hero"
+    "roomhead roomhead"
+    "status status"
+    "controls controls"
+    "player chat"
+    "queue chat";
+  align-items: start;
+  gap: 16px;
+}
+.jwpm-page.is-room .jwpm-hero { grid-area: hero; }
+.jwpm-page.is-room .jwpm-stage-shell { grid-area: player; min-width: 0; margin: 0; }
+.jwpm-page.is-room .jwpm-root,
+.jwpm-page.is-room .jwpm-panel,
+.jwpm-page.is-room .jwpm-content,
+.jwpm-page.is-room .jwpm-room-views { display: contents; }
+.jwpm-page.is-room .jwpm-head { grid-area: roomhead; min-width: 0; }
+.jwpm-page.is-room .jwpm-head h2 { overflow-wrap: anywhere; }
+.jwpm-page.is-room .jwpm-panel > .jc-note { grid-area: status; margin: 0; }
+.jwpm-page.is-room .jwpm-actions { grid-area: controls; }
+.jwpm-page.is-room .jwpm-chat-view {
+  grid-area: chat;
+  align-self: stretch;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #514365;
+  border-radius: 13px;
+  background: #171321;
+}
+.jwpm-page.is-room .jwpm-queue-view {
+  grid-area: queue;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #514365;
+  border-radius: 13px;
+  background: #171321;
+}
+.jwpm-page.is-room .jwpm-chat-view h3,
+.jwpm-page.is-room .jwpm-queue-view h3 {
+  color: #e8ca7b;
+  margin: 2px 0 8px;
+}
+.jwpm-page.is-room .jwpm-chat-view .jwpm-messages { max-height: 48vh; }
+.jwpm-page.is-room .jwpm-actions .act { min-height: 42px; color: #e6cb83; }
+.jwpm-page.is-room .jwpm-actions .act:first-child {
+  background: linear-gradient(135deg,#e0bd60,#b98a28) !important;
+  border-color: #f0d78f !important;
+  color: #241907 !important;
+}
+.jwpm-people { display: flex; flex-wrap: wrap; gap: 7px; }
+.jwpm-person,.jwpm-message-author { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.jwpm-member-link {
+  border: 0 !important;
+  background: transparent !important;
+  color: #e2c36e !important;
+  padding: 3px 2px !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.jwpm-invite-button { min-height: 29px; padding: 4px 9px !important; font-size: 12px; }
+.jwpm-message-author { justify-content: space-between; }
+.jwpm-message-gif { display: block; max-width: min(100%,360px); max-height: 240px; object-fit: contain; margin-top: 8px; border-radius: 9px; }
+.jwpm-gif-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; max-height: 55vh; overflow: auto; }
+.jwpm-gif-choice { display: grid; gap: 5px; min-width: 0; padding: 6px !important; }
+.jwpm-gif-thumb { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 7px; }
+.jwpm-gif-choice small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jwpm-message-form { display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; }
+.jwpm-message-form input { min-width: 0; width: 100%; }
+.jwpm-gif-button { min-width: 48px; }
+.jwpm-search-pagination { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.jwpm-page-label { color: #d5c296; font: 600 12px/1.4 "Spline Sans Mono",monospace; text-align: center; }
+.jwpm-room-lock { color: #e5c36e; }
+.jwpm-sync-button { color: #e8c76c !important; border-color: #9a7733 !important; }
+@media(max-width:900px) {
+  .jwpm-page.is-room {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas:
+      "hero"
+      "roomhead"
+      "status"
+      "controls"
+      "player"
+      "queue"
+      "chat";
+  }
+  .jwpm-page.is-room .jwpm-chat-view .jwpm-messages { max-height: 420px; }
+}
+@media(max-width:520px) {
+  .jwpm-message-form { grid-template-columns: minmax(0,1fr) auto; }
+  .jwpm-message-form input { grid-column: 1/-1; }
+  .jwpm-gif-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .jwpm-search-pagination .act { flex: 1 1 auto; }
+}
