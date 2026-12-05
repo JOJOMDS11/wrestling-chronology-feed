@@ -307,12 +307,19 @@ export function mountWatchParty(rt, root, options = {}) {
       E('p', 'jc-note', data.sync?.syncable && options.canSync?.()
         ? 'Player compatível com sincronização.'
         : 'Chat e fila funcionam mesmo sem sincronização automática.'));
-    if (data.sync?.syncable && options.canSync?.() && !data.isHost) {
-      chat.append(B(follow ? 'Parar de acompanhar' : 'Acompanhar anfitrião', () => {
+    if (!data.isHost) {
+      const syncAvailable = Boolean(data.sync?.syncable && options.canSync?.());
+      chat.append(B(follow ? 'Parar de acompanhar' : '⏱ Sincronizar com anfitrião', () => {
+        if (!syncAvailable) {
+          say(data.sync?.syncable
+            ? 'Este player incorporado não permite sincronização automática. Use um player direto ou YouTube compatível.'
+            : 'A sincronização do anfitrião ainda não está disponível nesta sala.');
+          return;
+        }
         follow = !follow;
         if (follow && data.sync) applyRemote(data.sync);
         renderParty(party);
-      }, 'act'));
+      }, 'act jwpm-follow-button'));
     }
 
     const pendingInvites = Array.isArray(data.pendingInvites) ? data.pendingInvites : [];
