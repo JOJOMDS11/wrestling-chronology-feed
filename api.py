@@ -152,7 +152,7 @@ def candidate_thumbs():
     return out
 
 
-REVIEW_KEY_PATTERN = re.compile(r'^(?:okru:[0-9]{8,20}|bilibili:[A-Za-z0-9_-]{3,80}|dailymotion:[A-Za-z0-9]{5,30}|archive:a[0-9a-f]{32}|youku:[A-Za-z0-9_=-]{5,80})
+REVIEW_KEY_PATTERN = re.compile(r'^(?:okru:[0-9]{8,20}|bilibili:[A-Za-z0-9_-]{3,80}|dailymotion:[A-Za-z0-9]{5,30}|archive:a[0-9a-f]{32}|youku:[A-Za-z0-9_=-]{5,80})$')
 
 
 def review_state():
