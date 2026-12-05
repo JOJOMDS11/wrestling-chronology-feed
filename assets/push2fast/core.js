@@ -766,7 +766,7 @@ jcReportSource=__jojo_community.jcReportSource,
 jc181CardsAdmin=__jojo_community.jc181CardsAdmin,
 jcInit=__jojo_community.jcInit;
 let pfAdminModuleJob=null;
-function pfLoadAdminModule(){if(!pfAdminModuleJob)pfAdminModuleJob=import('./admin-panels.js?v=20261204review1946i').then(m=>{let a=m.create_admin_panels(__jojoRuntime);initMonitorManual=a.initMonitorManual;initFillPhotos=a.initFillPhotos;initAutoMatchSync=a.initAutoMatchSync;initLinkHealth=a.initLinkHealth;initReviewPanel=a.initReviewPanel;loadMonitorStatus=a.loadMonitorStatus;initPpvAudit=a.initPpvAudit;initRecentLinksAudit=a.initRecentLinksAudit;}).catch(e=>{pfAdminModuleJob=null;throw e});return pfAdminModuleJob}
+function pfLoadAdminModule(){if(!pfAdminModuleJob)pfAdminModuleJob=import('./admin-panels.js?v=20261204review1946j').then(m=>{let a=m.create_admin_panels(__jojoRuntime);initMonitorManual=a.initMonitorManual;initFillPhotos=a.initFillPhotos;initAutoMatchSync=a.initAutoMatchSync;initLinkHealth=a.initLinkHealth;initReviewPanel=a.initReviewPanel;loadMonitorStatus=a.loadMonitorStatus;initPpvAudit=a.initPpvAudit;initRecentLinksAudit=a.initRecentLinksAudit;}).catch(e=>{pfAdminModuleJob=null;throw e});return pfAdminModuleJob}
 
 const mainCodes=['wwe','wcw','ecw','tna','roh','njpw','nxt','aew','lucha','stardom'];
 var codes=[...mainCodes,...Object.keys(selectiveCompanies)];
@@ -804,7 +804,7 @@ function https(url){try{var u=new URL(url,location.href);return u.protocol==='ht
 var JOJO_ADMIN_SESSION_KEY='jojo_master_admin_session_v1';
 var jojoNativeFetch=window.fetch.bind(window);
 var jojoAuthRoutes=new Set(['/request','/approve','/sync/request','/links/request',
- '/review/action','/event/edit','/ppvs/request','/links/resolve','/review/metadata','/ppvs/resolve','/ppvs/create','/thumbnails/fill','/thumbnails/upload','/sources/add','/sources/manage']);
+ '/review/action','/event/edit','/events/create','/ppvs/request','/links/resolve','/review/metadata','/ppvs/resolve','/ppvs/create','/thumbnails/fill','/thumbnails/upload','/sources/add','/sources/manage']);
 function jojoGetMasterSession(){
  if(jojoMemberSession&&jojoIsAdmin()&&jojoMemberSession.expiresAt>Date.now()&&jojoAccountBase)return {token:jojoMemberSession.token,expiresAt:jojoMemberSession.expiresAt,base:jojoAccountBase};
  if(jojoMember)return null;
