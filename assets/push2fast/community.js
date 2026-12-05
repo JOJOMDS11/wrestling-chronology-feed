@@ -475,7 +475,7 @@ function jcOpenWatchPartyPage(opts={}){
    getSyncPoint:async()=>{const v=watchPartyPlayer,p=watchPartyYoutubePlayer;if(v&&v.readyState>=1&&Number.isFinite(v.currentTime))return Math.floor(v.currentTime);if(p&&p.getCurrentTime&&Number.isFinite(Number(p.getCurrentTime())))return Math.floor(p.getCurrentTime());throw Error('Este player não oferece leitura de posição.');},
    applyRemoteSync:async sample=>{const v=watchPartyPlayer,p=watchPartyYoutubePlayer;if(v&&v.readyState>=2){if(Math.abs(v.currentTime-sample.position)>2)v.currentTime=Math.min(sample.position,Number.isFinite(v.duration)?v.duration:sample.position);if(sample.playing&&v.paused)await v.play();else if(!sample.playing&&!v.paused)v.pause();return;}if(p&&p.seekTo){if(Math.abs(Number(p.getCurrentTime())-sample.position)>2)p.seekTo(Math.max(0,sample.position),true);if(sample.playing)p.playVideo();else p.pauseVideo();return;}throw Error('Carregue o vídeo e pressione Play uma vez para liberar a sincronização.');},
    onRoomState:({active})=>{if(watchPartyStageShell)watchPartyStageShell.hidden=!active;if(watchPartyPage)watchPartyPage.classList.toggle('is-room',!!active);if(active)ensureAdminAddLinkButton();},
-   onInviteCount:count=>{const button=R.$('jc1913HeaderJoin')||document.getElementById('jc1913HeaderJoin');if(!button)return;const pending=Math.max(0,Number(count)||0);button.textContent=pending?'Salas ('+pending+')':'Salas';button.classList.toggle('jwpm-has-pending-invites',pending>0);button.setAttribute('aria-label',pending?'Salas, '+pending+' convite(s) pendente(s)':'Salas');},
+   onInviteCount:jc1913SetInviteCount,
    prefillEvent:watchPartyPendingEvent||null
   };
   watchPartyPendingEvent=null;
