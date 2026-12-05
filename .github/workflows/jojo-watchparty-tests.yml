@@ -6,6 +6,13 @@ on:
       - '**'
     paths:
       - 'assets/push2fast/watchparty-ui.js'
+      - 'config/live_channels.json'
+      - 'assets/push2fast/css/jojo20.css'
+      - 'assets/push2fast/legend-ratings.js'
+      - 'assets/push2fast/catalogue.js'
+      - 'assets/push2fast/live.js'
+      - 'assets/push2fast/core.js'
+      - '.assetsignore'
       - 'assets/push2fast/css/watchparty-ui.css'
       - 'assets/push2fast/css/player-readable.css'
       - 'assets/push2fast/community.js'
@@ -67,6 +74,10 @@ jobs:
           for file in \
             assets/push2fast/watchparty-ui.js \
             assets/push2fast/community.js \
+            assets/push2fast/core.js \
+            assets/push2fast/live.js \
+            assets/push2fast/catalogue.js \
+            assets/push2fast/legend-ratings.js \
             assets/push2fast/watch-room.js \
             assets/push2fast/account.js \
             assets/push2fast/home.js \
