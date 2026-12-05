@@ -1,0 +1,25 @@
+# Cloudflare Workers Static Assets: the configured directory is the repository root.
+# Keep public Library pages, runtime assets, catalogue JSON, and the TV pairing page.
+# Exclude source code, private configuration, Git metadata, tests, and build caches.
+
+/.git/
+/.wrangler/
+/.github/
+/cloudflare/
+/config/
+/docs/
+/scripts/
+/tests/
+/jojovendas/
+/node_modules/
+**/__pycache__/
+
+# Server-side source and deployment-only files
+*.py
+*.pyc
+*.md
+*.txt
+*.example
+/.gitignore
+/wrangler.jsonc
+/STITCH_ESCOLHAS.json
