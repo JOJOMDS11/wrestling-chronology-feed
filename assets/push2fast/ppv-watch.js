@@ -405,7 +405,7 @@ import { mountWatchParty } from './watchparty-ui.js?v=20261205wp1';
       jcButton(label,fn,cls='act'){const button=document.createElement('button');button.type='button';button.className=cls;button.textContent=label;button.addEventListener('click',fn);return button;},
       jcCall(action,payload={}){return api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/community`,{method:'POST',body:JSON.stringify({action,payload})}).then(data=>{const result=data.result||{};if(result.success===false)throw new Error(result.message||'A Oracle recusou a ação da Watch Party.');return result;});},
       jojoMemberSession:{token:sessionToken},
-      jojoMember:{id:memberId},
+      jojoMember:{id:/^\\d+$/.test(memberId)?Number(memberId):memberId},
       jojoIsAdmin:()=>isAdmin,
       state:{rows,updates:rows},
       stAllRows:rows,
