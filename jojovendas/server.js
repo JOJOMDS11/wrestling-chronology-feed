@@ -771,8 +771,9 @@ app.get('/api/ppv/access-check/:event_id', ppvRequireSession, async (req, res) =
               AND (valid_until IS NULL OR valid_until > NOW())
               AND ((scope_type = 'event' AND event_id = $2)
                 OR (scope_type = 'show' AND lower(scope_key) = $3)
-                OR (scope_type = 'team' AND lower(scope_key) = $3))
-            LIMIT 1`, [req.ppvSession.member_id, event.event_id, scopeKey]);
+                OR (scope_type = 'team' AND lower(scope_key) = $3)
+                OR (scope_type = 'company' AND lower(scope_key) = lower($4)))
+            LIMIT 1`, [req.ppvSession.member_id, event.event_id, scopeKey, String(event.company||'')]);
         res.json({ success: true, access: !!grant });
     } catch (err) { res.status(503).json({ success: false, access: false, message: 'Falha ao verificar acesso.' }); }
 });
@@ -877,8 +878,9 @@ async function ppvMemberHasEventAccess(memberId, event) {
           AND (valid_until IS NULL OR valid_until > NOW())
           AND ((scope_type = 'event' AND event_id = $2)
             OR (scope_type = 'show' AND lower(scope_key) = lower($3))
-            OR (scope_type = 'team' AND lower(scope_key) = lower($3)))
-        ORDER BY created_at DESC LIMIT 1`, [String(memberId), event.event_id, scopeKey]);
+            OR (scope_type = 'team' AND lower(scope_key) = lower($3))
+            OR (scope_type = 'company' AND lower(scope_key) = lower($4)))
+        ORDER BY created_at DESC LIMIT 1`, [String(memberId), event.event_id, scopeKey, String(event.company||'')]);
 }
 async function ppvFindWatchEvent(_req, hostToken, pathToken) {
     if (!ppvWatchBaseUrl()) return null;
@@ -1673,7 +1675,7 @@ app.post('/api/library/ppv-admin/products/save', ppvLibraryAuth(true), async (re
     const name = ppvSafeText(req.body?.name, 255);
     const description = ppvSafeText(req.body?.description, 2000);
     const billing = req.body?.billing_type === 'subscription' ? 'subscription' : 'single';
-    const scope = ['event','show','team'].includes(req.body?.scope_type) ? req.body.scope_type : '';
+    const scope = ['event','show','team','company'].includes(req.body?.scope_type) ? req.body.scope_type : '';
     const eventId = scope === 'event' ? ppvSafeText(req.body?.event_id, 220) : null;
     const scopeKey = scope === 'event' ? eventId : ppvSafeText(req.body?.scope_key, 255);
     const cents = Math.round(Number(req.body?.price_brl) * 100);
@@ -1689,7 +1691,7 @@ app.post('/api/library/ppv-admin/products/save', ppvLibraryAuth(true), async (re
         (billing === 'subscription' && (scope === 'event' || days != null || !Number.isInteger(months) || months < 1 || months > 120)) ||
         (imageUrl && (!/^https:\/\//i.test(imageUrl) || imageUrl.length > 2000)) ||
         (scope === 'event' && !eventId)) {
-        return res.status(400).json({ success: false, message: 'Dados inválidos. Compra única exige evento; assinatura exige show/time e duração de 1 a 120 meses. Preço mínimo R$ 1,00.' });
+        return res.status(400).json({ success: false, message: 'Dados inválidos. Compra única exige evento; assinatura exige show/empresa/time e duração de 1 a 120 meses. Preço mínimo R$ 1,00.' });
     }
     try {
         if (eventId) {
