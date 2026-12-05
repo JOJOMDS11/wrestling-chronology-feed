@@ -496,6 +496,7 @@ import { mountWatchParty } from './watchparty-ui.js?v=20261205wpfix1';
           if($('jwActiveRoomPanel')&&!$('jwActiveRoomPanel').hidden)setSidebarTab('rooms');
         }
       },
+      onInviteCount:setPpvPartyInviteCount,
       onPlayItem:playPpvPartyItem,
       onClearPlayer:clearPartyPlayback,
       canSync:()=>!$('jwVideo').hidden&&$('jwVideo').readyState>=1&&Number.isFinite($('jwVideo').currentTime),
