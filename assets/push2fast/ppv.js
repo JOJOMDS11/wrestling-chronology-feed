@@ -37,7 +37,7 @@
     return !!(companyMatch||showMatch);
   }
   function updatePpvNavIndicator(markSeen=false) {
-    const ids=[...new Set(products.filter(p=>p&&p.event_id&&!p.isOwnedHistory&&!String(p.id||'').startsWith('owned-')).map(eventKey).filter(Boolean))];
+    const ids=[...new Set(products.filter(p=>p&&!p.isOwnedHistory&&!String(p.id||'').startsWith('owned-')).map(eventKey).filter(Boolean))];
     const memberId=String(favoriteCompanyState.memberId||'');
     const key=memberId?'jojo_person_'+memberId+'_jojo_ppv_seen_v1':'';
     let seen={};
