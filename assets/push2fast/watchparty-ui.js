@@ -6,6 +6,7 @@ export function mountWatchParty(rt, root, options = {}) {
   const schedulePrefix = '[[JOJO_WATCHPARTY_SCHEDULE]]';
   let room = '', party = null, alive = true, busy = false, tab = 'chat', timer = null, listTimer = null;
   let catalog = null, catalogPromise = null, query = '', draft = '', follow = false, hostSyncAt = 0, activeItemKey = '', roomSignal = '', searchRenderGeneration = 0, searchPageState = 1, searchCompany = '', searchYear = '';
+  let autoAdvanceBusy = false;
   const shell = E('section', 'jwpm-panel'), head = E('header', 'jwpm-head');
   shell.classList.toggle('jwpm-chat-only', options.chatOnly === true);
   const status = E('p', 'jc-note', 'Crie uma sala ou entre com o código de um amigo.');
@@ -223,8 +224,31 @@ export function mountWatchParty(rt, root, options = {}) {
     const nextItemKey = currentItem ? String(currentItem.id) + '|' + String(currentItem.source_url || '') : '';
     if (currentItem && nextItemKey !== activeItemKey) {
       activeItemKey = nextItemKey;
-      if (!options.chatOnly) Promise.resolve().then(() => options.onPlayItem?.(currentItem, room)).catch(error => say(error.message));
-    } else if (!currentItem) activeItemKey = '';
+      autoAdvanceBusy = false;
+      const onPlaybackEnded = () => {
+        if (autoAdvanceBusy || !room || room !== String(data.room || room) || (!data.isHost && !rt.jojoIsAdmin())) return;
+        const queueRows = Array.isArray(data.queue) ? data.queue : [];
+        const currentIndex = queueRows.findIndex(item => String(item.id) === String(currentItem.id));
+        const nextItem = currentIndex >= 0
+          ? queueRows.slice(currentIndex + 1).find(item => !item.current)
+          : queueRows.find(item => !item.current);
+        if (!nextItem) {
+          say('Fim da fila da Watch Party.');
+          return;
+        }
+        autoAdvanceBusy = true;
+        Promise.resolve(chooseItem(nextItem))
+          .catch(error => say('Não foi possível avançar para o próximo vídeo: ' + error.message))
+          .finally(() => { autoAdvanceBusy = false; });
+      };
+      if (!options.chatOnly) {
+        Promise.resolve().then(() => options.onPlayItem?.(currentItem, room, { onEnded: onPlaybackEnded }))
+          .catch(error => say(error.message));
+      }
+    } else if (!currentItem) {
+      activeItemKey = '';
+      autoAdvanceBusy = false;
+    }
     if (follow && data.sync?.syncable && !data.isHost) applyRemote(data.sync);
 
     const privacy = data.is_private || data.isPrivate ? 'SALA PRIVADA' : 'SALA PÚBLICA';
