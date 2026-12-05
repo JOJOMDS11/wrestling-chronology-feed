@@ -106,5 +106,5 @@ export function openWatch(rt,m,spec,resolveEvent,invite=""){
   catch(e){if(valid()&&room===r&&epoch===roomEpoch)showErr(e)}finally{pointBusy=false;refreshPointButton()}
  }
  form.onsubmit=async e=>{e.preventDefault();if(!room||sendBusy||pointBusy)return;let value=input.value.trim(),r=room;if(!value)return;sendBusy=true;send.disabled=true;try{let d=await call('room_send',{room:r,text:value,nonce:messageNonce()});if(valid()&&room===r){if(input.value.trim()===value)input.value='';paintState(d)}}catch(e){showErr(e)}finally{sendBusy=false;send.disabled=pointBusy;refreshPointButton()}};
- quick.append(B('🎬 Abrir SALAS',()=>{if(typeof rt.jcOpenWatchPartyPage==='function')rt.jcOpenWatchPartyPage();else rt.stNavigate('watchparty')},'act primary'));refreshPointButton();listMode();if(invite)joinCode(invite);
+ quick.append(B('🎬 Abrir SALAS',()=>{document.dispatchEvent(new Event('jojo:open-watchparty'))},'act primary'));refreshPointButton();listMode();if(invite)joinCode(invite);
 }
