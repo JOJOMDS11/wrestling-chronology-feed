@@ -1,0 +1,54 @@
+name: JOJO Watch Party and Elite invitations
+
+on:
+  push:
+    branches:
+      - '**'
+    paths:
+      - 'assets/push2fast/watchparty-ui.js'
+      - 'assets/push2fast/css/watchparty-ui.css'
+      - 'assets/push2fast/community.js'
+      - 'assets/push2fast/watch-room.js'
+      - 'assets/push2fast/account.js'
+      - 'assets/push2fast/home.js'
+      - 'index.html'
+      - 'tests/test-watchparty-ui.mjs'
+      - '.github/workflows/jojo-watchparty-tests.yml'
+  pull_request:
+    paths:
+      - 'assets/push2fast/watchparty-ui.js'
+      - 'assets/push2fast/css/watchparty-ui.css'
+      - 'assets/push2fast/community.js'
+      - 'assets/push2fast/watch-room.js'
+      - 'assets/push2fast/account.js'
+      - 'assets/push2fast/home.js'
+      - 'index.html'
+      - 'tests/test-watchparty-ui.mjs'
+      - '.github/workflows/jojo-watchparty-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate JavaScript modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in \
+            assets/push2fast/watchparty-ui.js \
+            assets/push2fast/community.js \
+            assets/push2fast/watch-room.js \
+            assets/push2fast/account.js \
+            assets/push2fast/home.js; do
+            node --check --input-type=module < "$file"
+          done
+      - name: Run Watch Party and Elite invitations tests
+        run: node tests/test-watchparty-ui.mjs
