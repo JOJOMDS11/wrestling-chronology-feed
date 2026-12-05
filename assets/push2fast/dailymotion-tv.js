@@ -56,6 +56,10 @@
     return /\bAndroid\b/i.test(ua) && /;\s*wv\)/i.test(ua);
   }
 
+  // A separate marker keeps the original TV layout for every TV runtime,
+  // even when the current source is not a Dailymotion live route.
+  if (document.body) document.body.classList.toggle('jw-tv-runtime', isTvRuntime());
+
   // Exposed for deterministic regression tests and diagnostics only.
   ns.parseRoute = parseRoute;
   ns.isTvRuntime = isTvRuntime;
