@@ -255,6 +255,7 @@ export function mountWatchParty(rt, root, options = {}) {
 
     const roster = E('div', 'jwpm-people');
     const inviteTargets = Array.isArray(data.onlineMembers) ? data.onlineMembers : (data.members || []);
+    if (inviteTargets.length) roster.append(E('strong', 'jwpm-roster-title', 'CONVIDAR MEMBROS · TOQUE NO NOME OU EM CONVIDAR'));
     for (const person of inviteTargets) {
       const memberId = person.id ?? person.member_id;
       const name = String(person.name || person.member_name || 'Membro');
@@ -374,15 +375,16 @@ export function mountWatchParty(rt, root, options = {}) {
         const rows = await getCatalog();
         if (generation !== searchRenderGeneration || !results.isConnected) return;
         const q = search.value.trim().toLowerCase();
-        const dateParts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-        const today = dateParts;
+        const dateParts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+        const part = key => dateParts.find(value => value.type === key)?.value || '';
+        const today = part('year') + '-' + part('month') + '-' + part('day');
         const historical = rows.filter(row => {
           const date = String(row?.date || '');
-          return /^\\d{4}-\\d{2}-\\d{2}$/.test(date) && date < today &&
+          return /^\d{4}-\d{2}-\d{2}$/.test(date) && date < today &&
             Boolean(rt.jlHasVideo?.(row)) && Boolean(sourceOf(row));
         }).sort((a,b) => String(b.date || '').localeCompare(String(a.date || '')) || String(a.title || '').localeCompare(String(b.title || '')));
         const companyCodes = [...new Set(historical.map(row => String(row._company || row.company || '').trim()).filter(Boolean))].sort();
-        const years = [...new Set(historical.map(row => String(row.date || '').slice(0,4)).filter(x => /^\\d{4}$/.test(x)))].sort((a,b) => b.localeCompare(a));
+        const years = [...new Set(historical.map(row => String(row.date || '').slice(0,4)).filter(x => /^\d{4}$/.test(x)))].sort((a,b) => b.localeCompare(a));
         function drawChips(container, values, selected, allLabel, labelOf, setSelected) {
           container.replaceChildren();
           const entries = [{ value: '', label: allLabel }, ...values.map(value => ({ value, label: labelOf(value) }))];
