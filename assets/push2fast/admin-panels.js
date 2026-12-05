@@ -8,7 +8,7 @@ import {chooseEvent,namedMatch,stage,eventName,numericDates,displayEventTitle,no
 import {openPartialEditor} from './partial-matches.js?v=2026120242';
 import {mountDmMonitor,isDmUrl} from './dm-monitor.js?v=2026120242';
 import {mountAdminTools} from './admin-tools.js?v=20116';
-import {detectCompany1946,parseEventDate1946,normalizeVideoTitle1946,classifyVideo1946,findVerifiedEventHint1946} from './video-review-matching1946.mjs?v=20261204match7';
+import {detectCompany1946,detectCompanies1946,parseEventDate1946,normalizeVideoTitle1946,classifyVideo1946,findVerifiedEventHint1946} from './video-review-matching1946.mjs?v=20261205luchakingdom1';
 // JOJO PUSH 2 FAST — admin-panels
 // Shared state is passed explicitly through the runtime; no globals or eval.
 export function create_admin_panels(__jojoRuntime){
@@ -761,8 +761,8 @@ function am191Organize(panel){
      R.$('reviewCreateShow').value=(hint&&hint.show)||reviewSuggestedProgramme(c,company)||title||'Outros / Especiais';
      R.$('reviewCreateType').value=(hint&&hint.eventType)||reviewClassify1946(c);
      R.$('reviewCreateAliases').value=hint?hint.aliases.join('|'):(/path of thunder/i.test(title)?'PATHOF THUNDER|PATHBOF THUNDER|Path of Thunder 2026':(/arena coliseo/i.test(title)?'Sábado de Coliseo|Sábado de Arena Coliseo':''));
-     R.$('reviewCreateCategory').value=(hint&&hint.category)||'unclassified';R.$('reviewCreateCagematch').value=(hint&&hint.cagematchId)||'';R.$('reviewCreateDescription').value=String(c.description||'').slice(0,2000);R.$('reviewCreateThumb').value=String(c.thumbnailUrl||'');
-     R.$('reviewCreateFeedback').textContent=reviewCandidateDateConflict1946(c)?'Conflito entre a data do título e o metadado do evento. Confira a data correta antes de salvar.':(date?'Data extraída do título/metadado do evento; confirme antes de salvar.':'Data do evento não foi confirmada. Informe-a manualmente.');
+     R.$('reviewCreateCategory').value=(hint&&hint.category)||'unclassified';R.$('reviewCreateCagematch').value=(hint&&hint.cagematchId)||'';R.$('reviewCreateDescription').value=String((hint&&hint.description)||c.description||'').slice(0,2000);R.$('reviewCreateThumb').value=String(c.thumbnailUrl||'');
+     R.$('reviewCreateFeedback').textContent=reviewCandidateDateConflict1946(c)?'Conflito entre a data do título e o metadado do evento. Confira a data correta antes de salvar.':(hint?'Evento e data conferidos em fontes de CMLL/NJPW e CAGEMATCH; revise os campos antes de salvar.':(date?'Data extraída do título/metadado do evento; confirme antes de salvar.':'Data do evento não foi confirmada. Informe-a manualmente.'));
      dlg.showModal();
     });
     R.$('reviewCreateCancel').addEventListener('click',()=>dlg.close());
@@ -805,6 +805,7 @@ function am191Organize(panel){
   if(/\braw\b/.test(t))return 'RAW';
   if(/honorclub|ring of honor|\broh\b/.test(t)&&company==='roh')return 'HonorClub / ROH TV';
   if(/impact/.test(t)&&company==='tna')return 'Impact';
+  if(/lucha kingdom/.test(t)&&company==='cmll')return 'PPVs / Eventos especiais';
   if(/arena coliseo/.test(t)&&company==='cmll')return 'Arena Coliseo';
   if(/arena mexico|arena méxico/.test(t)&&company==='cmll')return 'Arena México';
   if(/new blood/.test(t)&&company==='stardom')return 'New Blood';
@@ -856,11 +857,19 @@ function am191Organize(panel){
   if(reviewCandidateDateConflict1946(c))return '';
   const titleDate=reviewDateFromTitle(c.title);if(titleDate)return titleDate;
   const raw=c.eventDate||c.event_date||c.showDate||c.show_date||'';
-  return reviewDateFromTitle(raw);
+  const metadataDate=reviewDateFromTitle(raw);if(metadataDate)return metadataDate;
+  const verifiedHint=findVerifiedEventHint1946(c);
+  return verifiedHint?verifiedHint.date:'';
  }
 
  function reviewFind1945(c,rows,company){
   if(!c||reviewCandidateDateConflict1946(c))return null;
+  const verifiedHint=findVerifiedEventHint1946(c,company);
+  if(verifiedHint){
+   const verified=rows.find(e=>e.id===verifiedHint.id&&e.date===verifiedHint.date)||
+    rows.find(e=>e.date===verifiedHint.date&&[e.title,e.show].concat(Array.isArray(e.aliases)?e.aliases:[]).some(name=>/lucha kingdom/i.test(String(name||''))));
+   if(verified)return Object.assign({},verified,{_reviewMatchConfidence:'Alta',_reviewMatchScore:100,_reviewMatchReason:'Evento e data confirmados por CMLL/NJPW e CAGEMATCH'});
+  }
   const title=reviewTitle1945(c.title),t=normalized(title),date=reviewCandidateDate1946(c),year=t.match(/\b((?:19|20)\d{2})\b/)?.[1]||'',programme=reviewSuggestedProgramme(c,company);
   const options={date,dates:date?[date]:[],programme,bucket:__jojoRuntime.showBucket,hints:c.possibleEventIds||[]};
   const eligible=(!date&&year)?rows.filter(e=>String(e.date||'').startsWith(year+'-')):rows;
@@ -959,9 +968,9 @@ function am191Organize(panel){
   selectedCandidate=c;selectedId=String(c.videoId);selectedPlatform=c.platform||'okru';selectedManualUrl=manualUrl||__jojoRuntime.jl164Url(c)||'';
   (0,__jojoRuntime.txt)((0,__jojoRuntime.$)('reviewSummary'),(selectedPlatform==='archive'?'Internet Archive':selectedPlatform==='bilibili'?'Bilibili':selectedPlatform.toUpperCase())+' · Vídeo '+selectedId+' · '+(c.title||'Sem título identificado'));
   var autoInfo=document.getElementById('reviewAutoIdentification');if(!autoInfo){autoInfo=document.createElement('div');autoInfo.id='reviewAutoIdentification';autoInfo.className='reviewHint';(0,__jojoRuntime.$)('reviewSummary').after(autoInfo)}
-  var autoCompany=detectedCompany(c),dateConflict=reviewCandidateDateConflict1946(c),autoDate=reviewCandidateDate1946(c),autoType=reviewClassify1946(c);
+  var autoCompany=detectedCompany(c),autoCompanies=detectCompanies1946(c),dateConflict=reviewCandidateDateConflict1946(c),autoDate=reviewCandidateDate1946(c),autoType=reviewClassify1946(c);
   var pub=c.publishedAt||c.uploadDate||c.publicationDate||'',profile=c.profileName||c.author||c.uploader||c.origin||'não identificado',duration=c.duration||c.durationText||'não informada';
-  autoInfo.textContent='Identificação automática · Companhia: '+(autoCompany?(__jojoRuntime.names[autoCompany]||autoCompany.toUpperCase()):'pendente')+' · Data do evento: '+(dateConflict?('CONFLITO: título '+dateConflict.titleDate+' × metadado '+dateConflict.metadataDate):(autoDate||'pendente / ambígua'))+' · Tipo: '+autoType.replace(/_/g,' ')+' · Perfil: '+profile+' · Publicação do vídeo: '+(pub||'não informada')+' · Duração: '+duration+' · Cronologia local: '+reviewEvents.length+' eventos';
+  autoInfo.textContent='Identificação automática · Companhias: '+(autoCompanies.length?autoCompanies.map(function(code){return __jojoRuntime.names[code]||code.toUpperCase()}).join(' + '):(autoCompany?(__jojoRuntime.names[autoCompany]||autoCompany.toUpperCase()):'pendente'))+' · Data do evento: '+(dateConflict?('CONFLITO: título '+dateConflict.titleDate+' × metadado '+dateConflict.metadataDate):(autoDate||'pendente / ambígua'))+' · Tipo: '+autoType.replace(/_/g,' ')+' · Perfil: '+profile+' · Publicação do vídeo: '+(pub||'não informada')+' · Duração: '+duration+' · Cronologia local: '+reviewEvents.length+' eventos';
   if(/^https:\/\//i.test(c.thumbnailUrl||'')){var preview=document.createElement('img');preview.src=c.thumbnailUrl;preview.alt='Miniatura original do vídeo';preview.loading='lazy';preview.referrerPolicy='no-referrer';preview.style.cssText='display:block;max-width:180px;max-height:100px;object-fit:cover;border-radius:8px;margin-top:8px';autoInfo.append(preview)}
   var olderLabel=(0,__jojoRuntime.$)('reviewOlder')?.closest('label');if(olderLabel)olderLabel.hidden=true;
   var sel=(0,__jojoRuntime.$)('reviewCompany');sel.replaceChildren();__jojoRuntime.codes.forEach(function(k){sel.add(new Option(__jojoRuntime.names[k],k))});
