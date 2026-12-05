@@ -81,7 +81,7 @@ assert.ok(watchHtml.includes('id="jwTabActiveRoom"') && watchHtml.includes('id="
 assert.ok(watchHtml.includes('id="jwActiveRoomSummary"') && watchHtml.includes('id="jwActiveRoomCode"'), 'active-room tab must show live room details');
 assert.ok(watchHtml.includes('id="jwReactionGoodPC"') && watchHtml.includes('id="jwReactionLagPC"'), 'PC reaction controls must be present above the player');
 assert.ok(watchHtml.includes('id="jwPlaybackProgress"') && watchHtml.includes('id="jwPlaybackTime"'), 'PC playback time and progress must use live video metrics');
-assert.ok(watchHtml.includes('id="jwAdminCloseTop"') && watchHtml.includes('jwAdminSchedule'), 'reference admin screen must preserve real admin control IDs');
+assert.ok(watchHtml.includes('id="jwAdminCloseTop"') && watchHtml.includes('jw-admin-schedule'), 'reference admin screen must preserve real admin control IDs');
 assert.ok(watchHtml.includes('id="jwPurchasePanel"') && watchHtml.includes('id="jwPurchaseOffers"') && watchHtml.includes('id="jwToggleCodeVisibility"'), 'private access gate must include the QR purchase panel and code visibility toggle');
 assert.ok(ppv.includes("onRoomState:({active,room,party})=>") && ppv.includes("activeRoot.append(root)"), 'Watch Party room state must move the actual room component between sidebar tabs');
 assert.ok(ppv.includes("function updatePlaybackMetrics()") && ppv.includes("addEventListener(name,updatePlaybackMetrics)"), 'player status and progress must come from the real video element');
