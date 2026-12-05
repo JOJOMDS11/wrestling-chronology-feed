@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import {
   detectCompany1946, parseEventDate1946, normalizeVideoTitle1946, classifyVideo1946
 } from '../assets/push2fast/video-review-matching1946.mjs';
@@ -10,14 +11,16 @@ const realVideoFixtures = [
     videoId: '4801330102410240',
     title: 'ARENA COLISEO 10-17-26 : CMLL',
     company: 'cmll',
-    eventDate: '2026-10-17'
+    eventDate: '2026-10-17',
+    publishedAt: '2026-10-19'
   },
   {
     platform: 'bilibili',
     videoId: '4801338788813312',
     title: "PATHBOF THUNDER '26 : STARDOM",
     company: 'stardom',
-    eventDate: ''
+    eventDate: '',
+    publishedAt: '2026-10-20'
   }
 ];
 
@@ -67,4 +70,19 @@ test('classifies a clearly individual match separately from a full show', () => 
   assert.equal(classifyVideo1946({title:'Hanan vs. Hina - Full Match'}), 'match');
   assert.equal(classifyVideo1946({title:'Complete Show - Arena Coliseo'}), 'full_show');
   assert.equal(classifyVideo1946({title:'Best Highlights'}), 'highlights');
+});
+
+test('STARDOM chronology includes the independently verified Path of Thunder record', () => {
+  const doc = JSON.parse(readFileSync(new URL('../stardom.json', import.meta.url), 'utf8'));
+  const event = doc.catalogue.episodes.find(x => x.id === 'stardom:2026-10-18:path-of-thunder-2026');
+  assert.ok(event);
+  assert.equal(event.date, '2026-10-18');
+  assert.equal(event.cagematchId, '465612');
+  assert.ok(event.aliases.includes('PATHBOF THUNDER'));
+  assert.ok(event.aliases.includes('PATHOF THUNDER'));
+});
+
+test('CMLL is present in the selective company registry', () => {
+  const source = readFileSync(new URL('../assets/push2fast/selective40.js', import.meta.url), 'utf8');
+  assert.match(source, /cmll\s*:\s*['"]CMLL['"]/);
 });
