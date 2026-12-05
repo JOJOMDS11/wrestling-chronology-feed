@@ -23,3 +23,25 @@
  .j20-player-left .st11-source-strip .autoControl,.j20-player-left .st11-source-strip .sourceChoice{width:100%;justify-content:center}
  .j20-player-left #st11SourceChips>*{font-size:13px!important;min-height:40px}
 }
+
+/* Right-side event details: match the readable controls on the player side. */
+.j20-viewer .j20-player-right #videoTitle{font-size:clamp(23px,2vw,30px)!important;line-height:1.22!important;font-weight:850!important;color:#fff!important}
+.j20-viewer .j20-player-right #videoSubtitle{font-size:14px!important;line-height:1.5!important;color:#d8c9eb!important}
+.j20-viewer .j20-player-right #st11Description{font-size:15px!important;line-height:1.6!important;color:#f0eaf8!important;max-height:150px!important}
+.j20-viewer .j20-player-right .eventEditTop>*,
+.j20-viewer .j20-player-right .st11-primary-actions>*{font-size:14px!important;line-height:1.35!important;min-height:42px!important;padding:10px 12px!important;font-weight:800!important}
+.j20-viewer .j20-player-right .videoInfo{font-size:14px!important;line-height:1.55!important;color:#f0eaf8!important;padding:13px 14px!important}
+.j20-viewer .j20-player-right .sourceDebug summary,
+.j20-viewer .j20-player-right .episodeNav,
+.j20-viewer .j20-player-right .j20-event-ratings,
+.j20-viewer .j20-player-right .j20-archive-note{font-size:14px!important;line-height:1.5!important}
+.j20-viewer .st11-stage-label{font-size:18px!important;line-height:1.35!important;font-weight:850!important}
+.jojoTabs #jc1913HeaderJoin{order:-1;margin-right:5px;border:1px solid #8066a4;border-radius:7px;background:#342744;color:#f5edff;font-weight:850}
+.jojoTabs #jc1913HeaderJoin[aria-pressed="true"]{border-color:#c39bff;background:#66458f;color:#fff}
+@media(max-width:700px){
+ .j20-viewer .j20-player-right #videoTitle{font-size:22px!important}
+ .j20-viewer .j20-player-right #videoSubtitle{font-size:13px!important}
+ .j20-viewer .j20-player-right #st11Description{font-size:14px!important}
+ .j20-viewer .j20-player-right .eventEditTop>*,
+ .j20-viewer .j20-player-right .st11-primary-actions>*{font-size:13px!important}
+}

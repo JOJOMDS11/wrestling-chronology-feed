@@ -3,7 +3,7 @@ export function mountWatchParty(rt, root, options = {}) {
   const B = (label, fn, cls = 'act') => rt.jcButton(label, fn, cls);
   const api = (action, data = {}) => rt.jcCall('jojo_watchparty_' + action, data);
   const token = rt.jojoMemberSession?.token;
-  let room = '', party = null, alive = true, busy = false, tab = 'queue', timer = null, listTimer = null;
+  let room = '', party = null, alive = true, busy = false, tab = 'chat', timer = null, listTimer = null;
   let catalog = null, catalogPromise = null, query = '', draft = '', extTitle = '', extUrl = '', follow = false, hostSyncAt = 0, activeItemKey = '';
   const shell = E('section', 'jwpm-panel'), head = E('header', 'jwpm-head');
   const status = E('p', 'jc-note', 'Crie uma sala ou entre com o código de um amigo.');
@@ -128,12 +128,12 @@ export function mountWatchParty(rt, root, options = {}) {
     say(data.members.length + ' online · Código ' + room.toUpperCase() + (data.isHost ? ' · Você é o anfitrião' : ''));
     const controls = E('div', 'jwpm-actions');
     controls.append(B('Copiar código', async () => { try { await navigator.clipboard.writeText(room); say('Código copiado: ' + room.toUpperCase()); } catch (_) { say('Código da sala: ' + room.toUpperCase()); } }),
-      B('Todas as salas', showList), B('Sair da sala', async () => { const id = room; try { await api('leave', { room: id }); room = ''; party = null; showList(); } catch (error) { say(error.message); } }));
+      B('SALAS', showList), B('Sair da sala', async () => { const id = room; try { await api('leave', { room: id }); room = ''; party = null; showList(); } catch (error) { say(error.message); } }));
     if (data.isHost || rt.jojoIsAdmin()) controls.append(B('Encerrar sala', async () => { if (!confirm('Encerrar esta sala para todos?')) return; try { await api('close', { room }); room = ''; party = null; showList(); } catch (error) { say(error.message); } }));
 
     const tabs = E('nav', 'jwpm-tabs');
-    tabs.append(B('FILA', () => { tab = 'queue'; renderParty(party); }, 'act jwpm-tab' + (tab === 'queue' ? ' is-active' : '')),
-      B('CHAT', () => { tab = 'chat'; renderParty(party); }, 'act jwpm-tab' + (tab === 'chat' ? ' is-active' : '')));
+    tabs.append(B('CHAT', () => { tab = 'chat'; renderParty(party); }, 'act jwpm-tab' + (tab === 'chat' ? ' is-active' : '')),
+      B('FILA', () => { tab = 'queue'; renderParty(party); }, 'act jwpm-tab' + (tab === 'queue' ? ' is-active' : '')));
     const views = E('div', 'jwpm-room-views');
     const chat = E('section', 'jwpm-view'); chat.hidden = tab !== 'chat';
     chat.append(E('p', 'jwpm-people', data.members.map(x => x.name + (x.id === data.hostId ? ' · host' : '')).join(' · ')));
@@ -274,7 +274,7 @@ export function mountWatchParty(rt, root, options = {}) {
     content.append(lobby, roomsHeading, list);
   }
   async function loadList(){if(!valid()||room)return;try{const out=await api('list');if(valid()&&!room)renderList(out.rooms||[]);}catch(error){say(error.message);}if(valid()&&!room)listTimer=setTimeout(loadList,15000);}
-  function enter(next){stop();room=next.room;party=next;follow=false;tab='queue';activeItemKey='';renderParty(next);refresh();}
+  function enter(next){stop();room=next.room;party=next;follow=false;tab='chat';activeItemKey='';renderParty(next);refresh();}
   async function showList({leave=true}={}){stop();const previous=room;if(leave&&previous){try{await api('leave',{room:previous});}catch(error){say(error.message);return;}}room='';party=null;follow=false;activeItemKey='';options.onClearPlayer?.();try{const out=await api('list');renderList(out.rooms||[]);}catch(error){renderList([]);say(error.message);}if(valid()&&!room)listTimer=setTimeout(loadList,15000);}
   async function dispose({leave=true}={}){if(!alive)return;alive=false;stop();if(leave&&room&&token===rt.jojoMemberSession?.token){try{await api('leave',{room});}catch(_){}}}
   if(options.invite)api('join',{room:options.invite}).then(out=>{if(valid())enter(out.party);}).catch(error=>{say(error.message);showList();});else loadList();
