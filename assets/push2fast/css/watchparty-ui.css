@@ -1,0 +1,41 @@
+/* JOJO WATCH PARTY — standalone room, shared queue and player */
+.jwpm-page{display:grid;gap:18px;padding:clamp(12px,2.5vw,28px);max-width:1440px;margin:0 auto}
+.jwpm-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.jwpm-hero h1{margin:4px 0;font-size:clamp(24px,3vw,34px);color:#f4edff}
+.jwpm-hero p{margin:0;color:#bdb0cf}
+.jwpm-stage-shell,.jwpm-panel{min-width:0;border:1px solid #514365;border-radius:14px;background:#171321;color:#eee7f7;padding:14px;box-shadow:0 12px 32px #0003}
+.jwpm-stage-title{margin:0 0 10px;font-size:18px}
+.jwpm-player{aspect-ratio:16/9;min-height:180px;max-height:70vh;background:#08070b;border-radius:10px;overflow:hidden;display:grid;place-items:center}
+.jwpm-player video,.jwpm-player iframe{width:100%;height:100%;min-height:180px;border:0;background:#08070b}
+.jwpm-player video{object-fit:contain}
+.jwpm-stage-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.jwpm-panel{display:grid;gap:12px}
+.jwpm-head h2{margin:4px 0 0;font-size:21px}
+.jwpm-actions,.jwpm-tabs,.jwpm-item-actions{display:flex;gap:8px;flex-wrap:wrap}
+.jwpm-tabs{padding-bottom:8px;border-bottom:1px solid #493d58}
+.jwpm-tab{background:#282033;border:1px solid #594a6d;color:#ded3ed}
+.jwpm-tab.is-active{background:#694894;border-color:#aa83dc;color:white}
+.jwpm-room-views{min-width:0}
+.jwpm-view{display:grid;gap:10px;min-width:0}
+.jwpm-view[hidden]{display:none!important}
+.jwpm-people,.jwpm-current{color:#d4b5ff}
+.jwpm-messages{display:flex;flex-direction:column;gap:8px;max-height:340px;overflow:auto;padding:8px;border:1px solid #3b3148;border-radius:9px;background:#100d17}
+.jwpm-message,.jwpm-queue-item,.jwpm-search-result,.jwpm-room-row{padding:10px;border:1px solid #453852;border-radius:9px;background:#211b2b;min-width:0}
+.jwpm-message p{margin:5px 0 0;overflow-wrap:anywhere}
+.jwpm-message-form{display:flex;gap:8px}
+.jwpm-message-form input,.jwpm-search,.jwpm-external-title,.jwpm-external-url,.jwpm-add-section input{min-width:0;width:100%;background:#0f0c15;color:#f7f1ff;border:1px solid #5d4b72;border-radius:8px;padding:10px;font:inherit}
+.jwpm-queue{display:grid;gap:8px}
+.jwpm-queue-item{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.jwpm-queue-meta{display:grid;gap:4px;min-width:0}
+.jwpm-queue-meta strong{overflow-wrap:anywhere}
+.jwpm-item-actions{align-items:center}
+.jwpm-current{font-size:11px;font-weight:800;letter-spacing:.08em}
+.jwpm-search-results{display:grid;gap:8px}
+.jwpm-search-result{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.jwpm-add-section{display:grid;gap:8px;padding:12px;border:1px solid #453852;border-radius:10px;background:#211b2b}
+.jwpm-add-section h3,.jwpm-view h3{margin:4px 0}
+.jwpm-room-list{display:grid;gap:8px}
+.jwpm-room-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.jwpm-panel button{cursor:pointer}
+.jwpm-panel button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:700px){.jwpm-page{padding:10px}.jwpm-stage-shell,.jwpm-panel{padding:10px}.jwpm-queue-item,.jwpm-search-result{align-items:stretch}.jwpm-queue-item .act,.jwpm-search-result .act{width:100%}.jwpm-message-form{flex-wrap:wrap}.jwpm-message-form input{flex:1 1 100%}}
