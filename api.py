@@ -3744,6 +3744,36 @@ def _safe_source_tags(raw, allowed, field):
     return result
 
 
+# JOJO HISTORICAL SOURCE MANAGER V2 — durable Oracle storage (no GitHub writes).
+MONITORED_SOURCES_FILE = Path(os.environ.get('JOJO_MONITORED_SOURCES_FILE', str(DIR / 'monitored_sources.json')))
+MONITORED_SOURCES_SEED_FILE = Path(os.environ.get('JOJO_MONITORED_SOURCES_SEED_FILE', str(DIR / 'monitored_sources.seed.json')))
+MONITOR_SOURCE_LIMIT = 150
+MONITOR_SOURCE_STATUSES = ('active', 'paused', 'pending_verification', 'problem', 'removed')
+MONITOR_SOURCE_PRIORITIES = ('maximum', 'high', 'medium', 'low')
+MONITOR_SOURCE_COMPANIES = ('WWE', 'WWE Divas', 'NXT', 'Stardom', 'TJPW', 'Joshi Wrestling', 'TNA', 'AEW', 'NJPW', 'WCW', 'ECW', 'Outras companhias')
+MONITOR_SOURCE_CATEGORIES = ('WWE', 'WWE Divas', 'Wrestling feminino', 'Stardom', 'TJPW', 'Joshi Wrestling', 'TNA', 'AEW', 'NJPW', 'WCW', 'ECW', 'Outras companhias', 'Lutas históricas', 'Lutas avulsas', 'Conteúdo misto')
+
+
+def _safe_source_tags(raw, allowed, field):
+    if raw is None or raw == '':
+        return []
+    values = raw if isinstance(raw, list) else re.split(r'[,;\n]', str(raw))
+    if not isinstance(values, list) or len(values) > 20:
+        raise ValueError('Lista de ' + field + ' inválida')
+    result = []
+    lookup = {x.casefold(): x for x in allowed}
+    for value in values:
+        if not isinstance(value, str) or len(value) > 60 or any(ord(c) < 32 for c in value):
+            raise ValueError('Item inválido em ' + field)
+        clean = value.strip()
+        canonical = lookup.get(clean.casefold())
+        if clean and not canonical:
+            raise ValueError('Valor não permitido em ' + field + ': ' + clean[:40])
+        if canonical and canonical not in result:
+            result.append(canonical)
+    return result
+
+
 def _monitor_source_details(raw, platform_hint='auto'):
     if not isinstance(raw, str) or not 1 <= len(raw.strip()) <= 700 or re.search(r'[\s\\]', raw.strip()):
         raise ValueError('Endereço da fonte inválido')
@@ -3839,6 +3869,18 @@ def _monitor_source_details(raw, platform_hint='auto'):
     if hint not in ('', 'auto', platform):
         raise ValueError('A URL pertence à plataforma ' + platform)
     return {'platform': platform, 'url': canonical, 'permanentId': permanent_id or None, 'sourceType': source_type}
+
+
+def _monitor_source_permanent_id(details, supplied):
+    value = str(supplied or '').strip()
+    original = details.get('permanentId')
+    if value:
+        if not re.fullmatch(r'@?[A-Za-z0-9_.-]{3,120}', value):
+            raise ValueError('Identificador permanente inválido')
+        if original and value.lstrip('@') != str(original).lstrip('@'):
+            raise ValueError('O identificador informado não corresponde à URL')
+        return value
+    return original
 
 
 def _monitor_source_url(raw):
@@ -3967,8 +4009,9 @@ def manage_monitor_source(now, body, ip):
                 label = details.get('permanentId') or details['platform'].upper() + ' · fonte'
             if not 3 <= len(label) <= 90 or any(ord(char) < 32 for char in label):
                 raise ValueError('Nome da fonte inválido (3 a 90 caracteres)')
-            status = str(body.get('status') or ('pending_verification' if details['sourceType'] != 'profile' or details['platform'] != 'okru' else 'active'))
-            if details['sourceType'] != 'profile' or details['platform'] == 'other':
+            permanent_id = _monitor_source_permanent_id(details, body.get('permanentId'))
+            status = str(body.get('status') or ('pending_verification' if details['sourceType'] != 'profile' or details['platform'] not in ('okru', 'dailymotion') else 'active'))
+            if details['sourceType'] != 'profile' or details['platform'] not in ('okru', 'dailymotion'):
                 status = 'pending_verification'
             if status not in MONITOR_SOURCE_STATUSES or status == 'removed':
                 raise ValueError('Estado inicial da fonte inválido')
@@ -3984,7 +4027,7 @@ def manage_monitor_source(now, body, ip):
             entry = {
                 'id': 'source-' + hashlib.sha256((details['platform'] + '|' + canonical).encode('utf-8')).hexdigest()[:18],
                 'platform': details['platform'], 'url': details['url'], 'label': label,
-                'permanentId': details.get('permanentId'), 'sourceType': details['sourceType'],
+                'permanentId': permanent_id, 'sourceType': details['sourceType'],
                 'enabled': status == 'active', 'status': status,
                 'companies': _safe_source_tags(body.get('companies'), MONITOR_SOURCE_COMPANIES, 'companhias'),
                 'categories': _safe_source_tags(body.get('categories'), MONITOR_SOURCE_CATEGORIES, 'categorias'),
@@ -4012,7 +4055,7 @@ def manage_monitor_source(now, body, ip):
                 entry['removedAt'] = iso_utc(now)
                 code, message = 200, 'Fonte removida da lista ativa; histórico e candidatos foram preservados.'
             elif action == 'verify':
-                if entry.get('status') != 'active' or entry.get('platform') != 'okru':
+                if entry.get('status') != 'active' or entry.get('platform') not in ('okru', 'dailymotion'):
                     return 409, {'message': 'A verificação automática deste adaptador ainda não está disponível; a fonte continua salva como pendente.'}
                 if running() or TRIGGER_FILE.exists():
                     return 409, {'message': 'O coletor já está em execução ou aguardando na fila.'}
@@ -4029,6 +4072,8 @@ def manage_monitor_source(now, body, ip):
                 enabled = body.get('enabled')
                 if type(enabled) is not bool:
                     raise ValueError('Informe se a fonte ficará ativa')
+                if enabled and entry.get('platform') not in ('okru', 'dailymotion'):
+                    return 409, {'message': 'Este adaptador ainda não coleta esta plataforma. A fonte permanece salva como pendente de verificação.'}
                 entry['enabled'] = enabled
                 entry['status'] = 'active' if enabled else 'paused'
                 code, message = 200, 'Fonte ativada.' if enabled else 'Fonte pausada.'
@@ -4036,6 +4081,8 @@ def manage_monitor_source(now, body, ip):
                 status = str(body.get('status') or '')
                 if status not in MONITOR_SOURCE_STATUSES:
                     raise ValueError('Estado da fonte inválido')
+                if status == 'active' and entry.get('platform') not in ('okru', 'dailymotion'):
+                    return 409, {'message': 'Este adaptador ainda não coleta esta plataforma. Mantenha a fonte pendente.'}
                 entry['status'] = status
                 entry['enabled'] = status == 'active'
                 code, message = 200, 'Estado da fonte atualizado.'
@@ -4044,15 +4091,16 @@ def manage_monitor_source(now, body, ip):
                 label = str(body.get('label') or '').strip()
                 if not 3 <= len(label) <= 90 or any(ord(char) < 32 for char in label):
                     raise ValueError('Nome da fonte inválido (3 a 90 caracteres)')
+                permanent_id = _monitor_source_permanent_id(details, body.get('permanentId'))
                 canonical = details['url'].rstrip('/')
                 for other_index, item in enumerate(sources):
                     if other_index == index or not isinstance(item, dict) or item.get('status') == 'removed':
                         continue
                     other = _monitor_source_details(str(item.get('url') or ''), item.get('platform') or 'auto')
-                    if other['url'].rstrip('/') == canonical or (details.get('permanentId') and other['platform'] == details['platform'] and other.get('permanentId') == details['permanentId']):
+                    if other['url'].rstrip('/') == canonical or (permanent_id and other['platform'] == details['platform'] and str(other.get('permanentId') or '').lstrip('@') == permanent_id.lstrip('@')):
                         return 409, {'message': 'Essa URL/identificador já pertence a outra fonte', 'duplicate': True}
                 entry.update(platform=details['platform'], url=details['url'], label=label,
-                             permanentId=details.get('permanentId'), sourceType=details['sourceType'],
+                             permanentId=permanent_id, sourceType=details['sourceType'],
                              companies=_safe_source_tags(body.get('companies'), MONITOR_SOURCE_COMPANIES, 'companhias'),
                              categories=_safe_source_tags(body.get('categories'), MONITOR_SOURCE_CATEGORIES, 'categorias'),
                              priority=str(body.get('priority') or entry.get('priority') or 'medium'),
@@ -4061,7 +4109,7 @@ def manage_monitor_source(now, body, ip):
                 if entry['priority'] not in MONITOR_SOURCE_PRIORITIES:
                     raise ValueError('Prioridade inválida')
                 status = str(body.get('status') or entry.get('status') or 'pending_verification')
-                if details['sourceType'] != 'profile' or details['platform'] == 'other':
+                if details['sourceType'] != 'profile' or details['platform'] not in ('okru', 'dailymotion'):
                     status = 'pending_verification'
                 if status not in MONITOR_SOURCE_STATUSES or status == 'removed':
                     raise ValueError('Estado da fonte inválido')
@@ -4084,6 +4132,8 @@ def register_monitor_source(now, body, ip):
     payload = dict(body) if isinstance(body, dict) else {}
     payload['action'] = 'add'
     return manage_monitor_source(now, payload, ip)
+
+
 
 
 # Read-only public metadata. The target host is hardcoded, and output is bounded.
