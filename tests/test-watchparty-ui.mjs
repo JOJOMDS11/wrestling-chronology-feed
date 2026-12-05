@@ -9,6 +9,10 @@ const home = read('../assets/push2fast/home.js');
 const index = read('../index.html');
 const watch = read('../assets/push2fast/watch-room.js');
 const css = read('../assets/push2fast/css/watchparty-ui.css');
+const ppv = read('../assets/push2fast/ppv-watch.js');
+const server = read('../jojovendas/server.js');
+const watchHtml = read('../jojo-watch.html');
+
 
 for (const action of ['create','join','list','state','queue_add','queue_select','queue_remove','send','sync','syncpoint','delete_message','leave','close']) {
   assert.ok(ui.includes("api('" + action + "'"), 'Watch Party API action missing: ' + action);
@@ -38,4 +42,20 @@ assert.ok(index.includes('id="jojoInvitesTab"') && index.includes('id="jojoInvit
 assert.ok(home.includes("['jojoInvitesTab','invites']") && home.includes("['jojoWatchPartyPage','watchparty']"), 'Library navigation must handle new pages');
 assert.ok(css.includes('.jwpm-panel') && css.includes('.jwpm-queue-item'), 'Watch Party CSS is incomplete');
 
-console.log('OK: JOJO Watch Party queue/chat, HTTPS source checks, Library SALAS, and Elite CONVITES static tests passed.');
+assert.ok(watchHtml.includes('id="jwTabChat"') && watchHtml.includes('id="jwTabRooms"') && watchHtml.includes('id="jwTabStatus"'), 'PC JOJO WATCH needs CHAT PRINCIPAL, SALAS and ESTADO tabs');
+assert.ok(watchHtml.includes('id="jwPartyMount"'), 'standalone PC Watch needs the Watch Party UI mount');
+assert.ok(watchHtml.includes('id="jwPartySourceLink"'), 'external provider fallback link is required');
+assert.ok(watchHtml.includes('type="module"') && watchHtml.includes('watchparty-ui.css'), 'standalone PC Watch must load the shared module and CSS');
+assert.ok(ppv.includes("import { mountWatchParty } from './watchparty-ui.js?v=20261205wp1'"), 'standalone Watch must import the shared Watch Party module');
+assert.ok(ppv.includes("/community`)"), 'standalone Watch must use the authenticated community proxy');
+assert.ok(ppv.includes("action,payload"), 'standalone Watch proxy must send action and payload');
+assert.ok(ppv.includes('memberId = String(data.member_id'), 'Watch Party identity must come from the authenticated PPV session');
+assert.ok(ppv.includes('onPlayItem:playPpvPartyItem'), 'shared queue must load the selected item into the PPV player');
+assert.ok(ppv.includes('onClearPlayer:clearPartyPlayback'), 'leaving the party must restore the original PPV player');
+assert.ok(server.includes("const watchPartyActions = new Set(["), 'JOJOVENDAS proxy must explicitly allowlist Watch Party actions');
+assert.ok(server.includes("'jojo_watchparty_queue_add'"), 'JOJOVENDAS proxy must forward queue actions');
+assert.ok(server.includes("action:`community_${action}`"), 'JOJOVENDAS proxy must forward only through Oracle dispatcher');
+assert.ok(server.includes('ppvWatchOracleTokenForRequest(req, context)'), 'Watch Party proxy must bridge the authenticated Oracle token server-side');
+assert.ok(server.includes('member_id: String(context.session.member_id)'), 'PPV Watch response must expose the authenticated member id for own-item controls');
+
+console.log('OK: JOJO Watch Party queue/chat, HTTPS source checks, Library SALAS, and Elite CONVITES static and PPV proxy tests passed.');
