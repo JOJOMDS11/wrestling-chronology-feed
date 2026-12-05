@@ -4,7 +4,7 @@ export function mountWatchParty(rt, root, options = {}) {
   const api = (action, data = {}) => rt.jcCall('jojo_watchparty_' + action, data);
   const token = rt.jojoMemberSession?.token;
   let room = '', party = null, alive = true, busy = false, tab = 'chat', timer = null, listTimer = null;
-  let catalog = null, catalogPromise = null, query = '', draft = '', extTitle = '', extUrl = '', follow = false, hostSyncAt = 0, activeItemKey = '', roomSignal = '', searchRenderGeneration = 0, searchPageState = 1;
+  let catalog = null, catalogPromise = null, query = '', draft = '', follow = false, hostSyncAt = 0, activeItemKey = '', roomSignal = '', searchRenderGeneration = 0, searchPageState = 1, searchCompany = '', searchYear = '';
   const shell = E('section', 'jwpm-panel'), head = E('header', 'jwpm-head');
   shell.classList.toggle('jwpm-chat-only', options.chatOnly === true);
   const status = E('p', 'jc-note', 'Crie uma sala ou entre com o código de um amigo.');
@@ -12,6 +12,7 @@ export function mountWatchParty(rt, root, options = {}) {
   status.setAttribute('role', 'status'); shell.append(head, status, content); root.replaceChildren(shell);
   const valid = () => alive && token === rt.jojoMemberSession?.token;
   const say = value => { status.textContent = String(value || ''); };
+  const publishInviteCount = count => { try { options.onInviteCount?.(Math.max(0, Number(count) || 0)); } catch (_) {} };
   function signalRoomState(active, data = null) {
     const key = active ? 'room:' + String(data?.room || room) : 'list';
     if (key === roomSignal) return;
@@ -79,13 +80,40 @@ export function mountWatchParty(rt, root, options = {}) {
   }
 
   async function addExternal(title, input) {
-    if (!room || busy) return; let url;
-    try { url = new URL(input.value.trim()); } catch (_) { say('Cole um link HTTPS válido do player.'); return; }
-    if (url.protocol !== 'https:' || url.username || url.password) { say('Use um link HTTPS público, sem usuário ou senha.'); return; }
+    if (!rt.jojoIsAdmin()) { say('Apenas administradores podem adicionar links externos.'); return false; }
+    if (!room || busy) return false;
+    let url;
+    try { url = new URL(input.value.trim()); } catch (_) { say('Cole um link HTTPS válido do player.'); return false; }
+    if (url.protocol !== 'https:' || url.username || url.password) { say('Use um link HTTPS público, sem usuário ou senha.'); return false; }
     busy = true;
-    try { const out = await api('queue_add', { room, type: 'external', title: (title.value.trim() || url.hostname).slice(0, 180), source_url: url.href });
-      extTitle = title.value; extUrl = input.value; renderParty(out.party); say('Link externo adicionado. Nenhum vídeo foi enviado ao servidor.');
-    } catch (error) { say(error.message); } finally { busy = false; }
+    try {
+      const out = await api('queue_add', { room, type: 'external', title: (title.value.trim() || url.hostname).slice(0, 180), source_url: url.href });
+      renderParty(out.party); say('Link externo adicionado à fila.');
+      return true;
+    } catch (error) { say(error.message); return false; }
+    finally { busy = false; }
+  }
+
+  function openAddLinkDialog() {
+    if (!rt.jojoIsAdmin()) { say('Apenas administradores podem adicionar links externos.'); return; }
+    if (!room) { say('Entre em uma sala antes de adicionar um link.'); return; }
+    const dialog = rt.jcDialog?.('jwpmAddExternalDialog', 'Adicionar link à fila');
+    if (!dialog) { say('O formulário de links não está disponível.'); return; }
+    const form = E('form', 'jwpm-add-section jwpm-external-dialog-form');
+    const title = E('input'); title.maxLength = 180; title.placeholder = 'Nome do conteúdo (opcional)';
+    const input = E('input'); input.type = 'url'; input.required = true; input.placeholder = 'https://site.com/player…';
+    const submit = E('button', 'act primary', '＋ Adicionar link à fila'); submit.type = 'submit';
+    const note = E('p', 'jc-note', 'Somente administradores podem adicionar links externos. O JOJO não hospeda o vídeo.');
+    form.append(note, title, input, submit);
+    form.onsubmit = async event => {
+      event.preventDefault();
+      if (submit.disabled) return;
+      submit.disabled = true;
+      const ok = await addExternal(title, input);
+      if (ok) dialog.close?.();
+      submit.disabled = false;
+    };
+    dialog.replaceChildren(form);
   }
 
   async function chooseItem(item) {
@@ -286,6 +314,7 @@ export function mountWatchParty(rt, root, options = {}) {
     }
 
     const pendingInvites = Array.isArray(data.pendingInvites) ? data.pendingInvites : [];
+    publishInviteCount(pendingInvites.length);
     if (pendingInvites.length) {
       const notice = E('section', 'jwpm-invitation-notice');
       notice.append(E('strong', '', pendingInvites.length === 1 ? 'CONVITE RECEBIDO' : 'CONVITES RECEBIDOS'));
@@ -321,9 +350,15 @@ export function mountWatchParty(rt, root, options = {}) {
     }
     if (!queue.childElementCount) queue.append(E('p', 'jc-note', 'A fila está vazia. Pesquise um show ou cole um link externo.'));
 
-    const searchTitle = E('h3', '', query ? 'Resultados da busca' : 'Mais recentes · últimos 10 adicionados');
+    const searchTitle = E('h3', '', query ? 'Resultados da busca' : 'Mais recentes · últimos 10 shows anteriores com vídeo');
+    const filters = E('div', 'jwpm-catalog-filters');
+    const companyLine = E('div', 'jwpm-filter-line'), companyOptions = E('div', 'jwpm-filter-options');
+    const yearLine = E('div', 'jwpm-filter-line'), yearOptions = E('div', 'jwpm-filter-options');
+    companyLine.append(E('small', 'jwpm-filter-label', 'COMPANHIA'), companyOptions);
+    yearLine.append(E('small', 'jwpm-filter-label', 'ANO'), yearOptions);
+    filters.append(companyLine, yearLine);
     const search = E('input'); search.type = 'search'; search.className = 'jwpm-search';
-    search.value = query; search.placeholder = 'Buscar shows na Biblioteca…';
+    search.value = query; search.placeholder = 'Buscar shows antigos com vídeo…';
     const results = E('div', 'jwpm-search-results');
     let searchPage = searchPageState;
     const searchPagination = E('div', 'jwpm-search-pagination');
@@ -339,16 +374,35 @@ export function mountWatchParty(rt, root, options = {}) {
         const rows = await getCatalog();
         if (generation !== searchRenderGeneration || !results.isConnected) return;
         const q = search.value.trim().toLowerCase();
-        const stamp = row => {
-          for (const key of ['addedAt','added_at','createdAt','created_at','updatedAt','updated_at']) {
-            const value = row?.[key]; if (value == null || value === '') continue;
-            const n = typeof value === 'number' ? (value < 1e12 ? value * 1000 : value) : Date.parse(value);
-            if (Number.isFinite(n)) return n;
+        const dateParts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+        const today = dateParts;
+        const historical = rows.filter(row => {
+          const date = String(row?.date || '');
+          return /^\\d{4}-\\d{2}-\\d{2}$/.test(date) && date < today &&
+            Boolean(rt.jlHasVideo?.(row)) && Boolean(sourceOf(row));
+        }).sort((a,b) => String(b.date || '').localeCompare(String(a.date || '')) || String(a.title || '').localeCompare(String(b.title || '')));
+        const companyCodes = [...new Set(historical.map(row => String(row._company || row.company || '').trim()).filter(Boolean))].sort();
+        const years = [...new Set(historical.map(row => String(row.date || '').slice(0,4)).filter(x => /^\\d{4}$/.test(x)))].sort((a,b) => b.localeCompare(a));
+        function drawChips(container, values, selected, allLabel, labelOf, setSelected) {
+          container.replaceChildren();
+          const entries = [{ value: '', label: allLabel }, ...values.map(value => ({ value, label: labelOf(value) }))];
+          for (const entry of entries) {
+            const active = entry.value === selected;
+            const button = B(entry.label, () => {
+              if (selected === entry.value) return;
+              setSelected(entry.value); searchPage = 1; searchPageState = 1; drawSearch();
+            }, 'act jwpm-filter-chip' + (active ? ' is-active' : ''));
+            button.setAttribute('aria-pressed', String(active));
+            container.append(button);
           }
-          return Date.parse(String(row?.date || '') + 'T12:00:00Z') || 0;
-        };
-        const recent = [...rows].sort((a,b) => stamp(b) - stamp(a));
-        const found = q ? recent.filter(row => [row.title, row._company || row.company, row.date].join(' ').toLowerCase().includes(q)) : recent.slice(0,10);
+        }
+        drawChips(companyOptions, companyCodes, searchCompany, 'Todas', code => rt.names?.[code] || code.toUpperCase(), value => { searchCompany = value; });
+        drawChips(yearOptions, years, searchYear, 'Todos', value => value, value => { searchYear = value; });
+        const filtered = historical.filter(row =>
+          (!searchCompany || String(row._company || row.company || '') === searchCompany) &&
+          (!searchYear || String(row.date || '').startsWith(searchYear))
+        );
+        const found = q ? filtered.filter(row => [row.title, row._company || row.company, row.date].join(' ').toLowerCase().includes(q)) : filtered.slice(0,10);
         const totalPages = q ? Math.max(1, Math.ceil(found.length / 15)) : 1;
         searchPage = Math.max(1, Math.min(searchPage, totalPages)); searchPageState = searchPage;
         const pageRows = q ? found.slice((searchPage - 1) * 15, searchPage * 15) : found;
@@ -363,7 +417,7 @@ export function mountWatchParty(rt, root, options = {}) {
           results.append(item);
         }
         if (!found.length) results.append(E('p', 'jc-note', 'Nenhum show encontrado no catálogo.'));
-        searchTitle.textContent = q ? 'Resultados da busca' : 'Mais recentes · últimos 10 adicionados';
+        searchTitle.textContent = q ? 'Resultados · shows anteriores com vídeo' : 'Mais recentes · últimos 10 shows anteriores com vídeo';
         searchPagination.hidden = !q;
         pageLabel.textContent = 'Página ' + searchPage + ' de ' + totalPages + ' · 15 por página';
         previousPage.disabled = searchPage <= 1;
@@ -374,16 +428,7 @@ export function mountWatchParty(rt, root, options = {}) {
     let debounce = null;
     search.addEventListener('input', () => { query = search.value; searchPage = 1; searchPageState = 1; clearTimeout(debounce); debounce = setTimeout(drawSearch, 250); });
 
-    const title = E('input'); title.className = 'jwpm-external-title'; title.maxLength = 180;
-    title.placeholder = 'Nome do conteúdo (opcional)'; title.value = extTitle;
-    const link = E('input'); link.className = 'jwpm-external-url'; link.type = 'url'; link.required = true;
-    link.placeholder = 'https://site.com/player…'; link.value = extUrl;
-    title.addEventListener('input', () => extTitle = title.value);
-    link.addEventListener('input', () => extUrl = link.value);
-    queueView.append(queue, searchTitle, search, results, searchPagination,
-      E('h3', '', 'Adicionar player externo'),
-      E('p', 'jc-note', 'O player carrega diretamente do site de origem. O JOJO não recebe nem hospeda o vídeo.'),
-      title, link, B('＋ Adicionar link à fila', () => addExternal(title, link), 'act primary'));
+    queueView.append(queue, searchTitle, filters, search, results, searchPagination);
     views.append(queueView, chat);
   } else {
     views.append(chat);
@@ -450,6 +495,7 @@ export function mountWatchParty(rt, root, options = {}) {
     lobby.append(createBox, joinBox);
 
     const incomingInvites = rows.filter(item => item && item.invited);
+    publishInviteCount(incomingInvites.length);
     const publicRooms = rows.filter(item => item && !item.invited);
     let invitationPanel = null;
     if (incomingInvites.length) {
@@ -520,5 +566,5 @@ export function mountWatchParty(rt, root, options = {}) {
   async function showList({leave=true}={}){stop();const previous=room;if(leave&&previous){try{await api('leave',{room:previous});}catch(error){say(error.message);return;}}room='';party=null;follow=false;activeItemKey='';options.onClearPlayer?.();try{const out=await api('list');renderList(out.rooms||[]);}catch(error){renderList([]);say(error.message);}if(valid()&&!room)listTimer=setTimeout(loadList,15000);}
   async function dispose({leave=true}={}){if(!alive)return;alive=false;stop();if(leave&&room&&token===rt.jojoMemberSession?.token){try{await api('leave',{room});}catch(_){}}}
   if(options.invite)api('join',{room:options.invite}).then(out=>{if(valid())enter(out.party);}).catch(error=>{say(error.message);showList();});else loadList();
-  return {dispose,getRoom:()=>room,getParty:()=>party,refresh,showList};
+  return {dispose,getRoom:()=>room,getParty:()=>party,refresh,showList,openAddLink:openAddLinkDialog};
 }
