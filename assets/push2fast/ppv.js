@@ -37,8 +37,7 @@
     return !!(companyMatch||showMatch);
   }
   function updatePpvNavIndicator(markSeen=false) {
-    const ids=[...new Set(products.filter(p=>p&&p.event_id).map(eventKey).filter(Boolean))];
-    const favoriteIds=[...new Set(products.filter(p=>p&&p.event_id&&favoriteCompanyMatch(p)).map(eventKey).filter(Boolean))];
+    const ids=[...new Set(products.filter(p=>p&&p.event_id&&!p.isOwnedHistory&&!String(p.id||'').startsWith('owned-')).map(eventKey).filter(Boolean))];
     const memberId=String(favoriteCompanyState.memberId||'');
     const key=memberId?'jojo_person_'+memberId+'_jojo_ppv_seen_v1':'';
     let seen={};
@@ -47,17 +46,18 @@
       if(!Object.keys(seen).length){ids.forEach(id=>seen[id]=true);try{localStorage.setItem(key,JSON.stringify(seen))}catch(_){}}
       else if(markSeen){ids.forEach(id=>seen[id]=true);try{localStorage.setItem(key,JSON.stringify(seen))}catch(_){}}
     }
-    const count=key?favoriteIds.filter(id=>!seen[id]).length:0;
+    const count=key?ids.filter(id=>!seen[id]).length:0;
     const live=products.some(isLiveNow);
     tab.classList.toggle('jojo-ppv-tab-live',live);
+    tab.classList.toggle('jojo-ppv-tab-new',count>0);
     let badge=tab.querySelector('.jojo-ppv-nav-count');
     if(count>0){
       if(!badge){badge=document.createElement('span');badge.className='jojo-ppv-nav-count';tab.append(badge);}
       badge.textContent=' ('+count+')';badge.hidden=false;
-      tab.setAttribute('aria-label','PPVs · '+count+' novo(s) evento(s) das suas companhias favoritas'+(live?' · há transmissão ao vivo':''));
+      tab.setAttribute('aria-label','Loja · '+count+' item(ns) novo(s)'+(live?' · há transmissão ao vivo':''));
     }else{
       if(badge)badge.remove();
-      tab.setAttribute('aria-label',live?'PPVs · há transmissão ao vivo':'PPVs');
+      tab.setAttribute('aria-label',live?'Loja · há transmissão ao vivo':'Loja');
     }
   }
 
@@ -121,6 +121,7 @@
     }
     panel.hidden=false;
     tab.setAttribute('aria-pressed','true');
+    updatePpvNavIndicator(true);
     document.querySelectorAll('.jojoTabs button').forEach(b=>{if(b!==tab)b.setAttribute('aria-pressed','false')});
     window.scrollTo({top:0,behavior:'instant'});
     loadCatalog();
