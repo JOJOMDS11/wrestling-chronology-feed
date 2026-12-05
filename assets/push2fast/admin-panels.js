@@ -8,7 +8,7 @@ import {chooseEvent,namedMatch,stage,eventName,numericDates,displayEventTitle,no
 import {openPartialEditor} from './partial-matches.js?v=2026120242';
 import {mountDmMonitor,isDmUrl} from './dm-monitor.js?v=2026120242';
 import {mountAdminTools} from './admin-tools.js?v=20116';
-import {detectCompany1946,parseEventDate1946,normalizeVideoTitle1946,classifyVideo1946,findVerifiedEventHint1946} from './video-review-matching1946.mjs?v=20261204match6';
+import {detectCompany1946,parseEventDate1946,normalizeVideoTitle1946,classifyVideo1946,findVerifiedEventHint1946} from './video-review-matching1946.mjs?v=20261204match7';
 // JOJO PUSH 2 FAST — admin-panels
 // Shared state is passed explicitly through the runtime; no globals or eval.
 export function create_admin_panels(__jojoRuntime){
@@ -831,7 +831,7 @@ function initReviewPanel(){
   if(rows.some(e=>e.id===old))sel.value=old;else if(auto)sel.value=auto.id;
   if(old!==sel.value)R.$('reviewRights').checked=false;
   var help=total?total+' evento(s) encontrados na cronologia completa'+(total>500?' · refine a busca para visualizar os primeiros 500':'')+'.':'Nenhum evento correspondente encontrado na cronologia completa.';if(auto)help+=' Melhor correspondência sugerida: '+auto.date+' · '+displayEventTitle(auto)+' (sugestão automática; confira antes de aprovar).';
-  if(!sel.value&&selectedCandidate)help+=' Você pode preparar um novo cadastro, sem aprovar a fonte automaticamente.';
+  if(!sel.value&&selectedCandidate){const hint=findVerifiedEventHint1946(selectedCandidate,company);if(hint)help+=' Evento externo conferido no CAGEMATCH: '+hint.title+' · '+hint.date+' · ID '+hint.cagematchId+'. O cadastro local será criado somente após sua revisão.';help+=' Você pode preparar um novo cadastro, sem aprovar a fonte automaticamente.';}
   R.$('reviewEventHelp').dataset.base=help;reviewSelection1945();
   var create=R.$('reviewCreateEvent');if(create)create.hidden=!!sel.value||!selectedCandidate;
 }
