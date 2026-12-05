@@ -230,6 +230,13 @@
 <label for="reviewProfile">Filtrar vídeos por perfil de origem</label>
 <select aria-label="Filtrar candidatos pelo perfil monitorado" id="reviewProfile"><option value="">Todos os perfis</option></select>
 </details>
+<form autocomplete="off" class="jojoAddSource" id="reviewCandidateAddForm">
+<strong>➕ Enviar candidato histórico para revisão</strong>
+<input id="reviewCandidateUrl" maxlength="1800" placeholder="Cole a URL do vídeo OK.ru, Internet Archive, Bilibili, Dailymotion ou Youku" required="" type="url"/>
+<input id="reviewCandidateTitle" maxlength="240" placeholder="Título do vídeo (não precisa confirmar show ou luta)" required="" type="text"/>
+<div class="jojoSourceActions"><button id="reviewCandidateSubmit" type="submit">Salvar candidato na Oracle</button></div>
+<small aria-live="polite" id="reviewCandidateFeedback" role="status">O candidato fica pendente. Nenhum vínculo com evento é criado automaticamente; lutas individuais continuam exigindo escolha manual do evento exato.</small>
+</form>
 <label class="reviewHint"><input id="reviewShowLinked" type="checkbox"/> Mostrar também candidatos já vinculados (somente consulta)</label>
 <p class="reviewQuota" id="reviewLinkQuota" role="status">Vinculações hoje: consultando limite da Oracle…</p>
 <div aria-label="Sincronização do AutoMatch" class="amSyncBar">
