@@ -165,3 +165,4 @@ console.log('OK: Watch Party, member invitations, JOJO WATCH reference layout, P
 
 assert.ok(community.includes("frame.referrerPolicy='strict-origin-when-cross-origin'") && community.includes("new YT.Player(frame.id"), 'Library YouTube player must send a usable referrer and attach the API to the official embed');
 assert.ok(community.includes("'vimeo.com'") && ppv.includes('normalizePartySource') && ppv.includes("frame.referrerPolicy = 'strict-origin-when-cross-origin'"), 'Watch Party must normalize Vimeo and common providers and preserve embed referrers');
+// Re-run Watch Party regressions after the YouTube/player and scheduled creation update.
