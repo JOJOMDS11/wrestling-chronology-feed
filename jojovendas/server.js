@@ -2506,7 +2506,7 @@ app.post('/api/ppv/watch/:hostToken/:pathToken/community', async (req, res) => {
             }
             if (Object.prototype.hasOwnProperty.call(input,'password')) {
                 const password = String(input.password || '');
-                if (password.length > 128 || /[\\u0000-\\u001f\\u007f]/.test(password)) return res.status(400).json({ success:false, message:'Senha da sala inválida.' });
+                if (password.length > 128 || /[\u0000-\u001f\u007f]/.test(password)) return res.status(400).json({ success:false, message:'Senha da sala inválida.' });
                 payload.password = password;
             }
             if (Object.prototype.hasOwnProperty.call(input,'member_id')) {
