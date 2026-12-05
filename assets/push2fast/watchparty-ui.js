@@ -64,7 +64,16 @@ export function mountWatchParty(rt, root, options = {}) {
       const source = String(sourceOverride || row?._partySourceUrl || sourceOf(row) || '');
       const out = await api('queue_add', { room, type: 'event', event_id: rt.watchId(row), title: String(row.title || 'Show').slice(0, 180),
         company: String(row._company || row.company || '').slice(0, 50), event_date: String(row.date || '').slice(0, 10), source_url: source, cover_url: (rt.eventImage?.(row) || [])[0] || '' });
-      renderParty(out.party); say('Show adicionado à fila.');
+      const state = out.party;
+      const queued = (state?.queue || []).find(item =>
+        String(item.event_id || '') === String(rt.watchId(row)) &&
+        (!source || String(item.source_url || '') === source)
+      );
+      if (state && !(state.queue || []).some(item => item.current) && queued?.id != null) {
+        const selected = await api('queue_select', { room, item_id: queued.id });
+        renderParty(selected.party);
+      } else renderParty(state);
+      say('Show adicionado à fila.');
     } catch (error) { say(error.message); } finally { busy = false; }
   }
 
