@@ -6,7 +6,9 @@
 /.wrangler/
 /.github/
 /cloudflare/
-/config/
+# Keep only the public API endpoint configuration required by the login flow.
+/config/*
+!/config/monitor_api.json
 /docs/
 /scripts/
 /tests/
