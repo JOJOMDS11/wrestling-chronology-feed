@@ -489,8 +489,9 @@ import { mountWatchParty } from './watchparty-ui.js?v=20261205reference1';
     const poster = $('jwPoster');
     if (eventInfo.poster_url) { poster.src = eventInfo.poster_url; poster.hidden = false; poster.onerror = () => { poster.hidden = true; }; }
     else { poster.removeAttribute('src'); poster.hidden = true; }
-    $('jwAccount').textContent = data.is_admin ? 'Administrador JOJO' : 'Conta JOJO validada';
-    $('jwAdminOpen').hidden = !isAdmin;
+    const canAdmin = isAdmin || data.can_admin === true;
+    $('jwAccount').textContent = isAdmin ? 'Administrador JOJO' : canAdmin ? 'Administrador JOJO · controles disponíveis' : 'Conta JOJO validada';
+    $('jwAdminOpen').hidden = !canAdmin;
     const previouslySelectedId = activePlayerId;
     const previousMountedKey = mountedPlayerKey;
     const sourceRows = Array.isArray(data.players) && data.players.length ? data.players : (eventInfo.watch_players || []);
@@ -650,7 +651,25 @@ import { mountWatchParty } from './watchparty-ui.js?v=20261205reference1';
   $('jwGifOpen')?.addEventListener('click',openGifPicker);
   $('jwReactionGood').addEventListener('click',()=>voteReaction('good'));$('jwReactionLag').addEventListener('click',()=>voteReaction('lag'));
   $('jwReactionGoodPC')?.addEventListener('click',()=>voteReaction('good'));$('jwReactionLagPC')?.addEventListener('click',()=>voteReaction('lag'));
-  $('jwAdminOpen').addEventListener('click',()=>$('jwAdminDialog').showModal());
+  $('jwAdminOpen').addEventListener('click',async()=>{
+    const button=$('jwAdminOpen');
+    if(!isAdmin){
+      button.disabled=true;
+      const oldLabel=button.textContent;
+      button.textContent='Validando administrador…';
+      try{
+        await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/admin-activate`,{method:'POST',body:'{}'});
+        await loadEvent();
+      }catch(error){
+        $('jwAdminFeedback').textContent=error.message||'Não foi possível validar os privilégios administrativos.';
+        return;
+      }finally{
+        button.disabled=false;
+        button.textContent=oldLabel;
+      }
+    }
+    $('jwAdminDialog').showModal();
+  });
   window.addEventListener('pagehide',()=>{if(partyMount){partyMount.dispose({leave:true});partyMount=null;}});
   $('jwAdminClose').addEventListener('click',()=>$('jwAdminDialog').close());
   $('jwAdminCloseTop')?.addEventListener('click',()=>$('jwAdminDialog').close());
@@ -678,6 +697,12 @@ import { mountWatchParty } from './watchparty-ui.js?v=20261205reference1';
   async function loadEvent() {
     const data = await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}`);
     try { const playerData=await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/players`); data.players=playerData.players||[]; } catch (_) {}
+    try {
+      const adminStatus=await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/admin-status`);
+      data.can_admin=adminStatus.can_admin===true;
+    } catch (_) {
+      data.can_admin=data.is_admin===true;
+    }
     await paintEvent(data);
   }
   function startSessionHeartbeat() {
