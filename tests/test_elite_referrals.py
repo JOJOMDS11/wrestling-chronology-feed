@@ -32,6 +32,19 @@ class EliteReferralTests(unittest.TestCase):
         self.db.close()
         self.temp.cleanup()
 
+    def test_member_session_public_data_includes_own_elite_flag(self):
+        row = self.db.execute('SELECT * FROM members WHERE id=?', (self.member_id,)).fetchone()
+        member = jojo_chat.public(row, self.now)
+        self.assertIs(member['elite'], True)
+        self.assertNotIn('referral', member)
+        self.assertNotIn('createdAccounts', member)
+
+        self.db.execute('UPDATE members SET member_elite=0 WHERE id=?', (self.member_id,))
+        self.db.commit()
+        row = self.db.execute('SELECT * FROM members WHERE id=?', (self.member_id,)).fetchone()
+        member = jojo_chat.public(row, self.now)
+        self.assertIs(member['elite'], False)
+
     def test_incremental_grants_preserve_code_usage_and_created_accounts(self):
         with self.db:
             initial = jojo_chat.grant_referral_slots(self.db, self.member_id, 2, self.now)
