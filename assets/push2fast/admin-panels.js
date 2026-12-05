@@ -838,7 +838,7 @@ function initReviewPanel(){
  function updateReviewShows(){
   var R=__jojoRuntime,v=R.$('reviewShow').value,sel=R.$('reviewShow'),counts={};
   reviewEvents.forEach(function(e){var k=R.showBucket(e);counts[k]=(counts[k]||0)+1});
-  var presets=companyPrograms||{}
+  var presets=companyPrograms||{};
   sel.replaceChildren(new Option('Todos os programas',''));
   [...new Set([...(presets[R.$('reviewCompany').value]||[]),...Object.keys(counts).sort()])].forEach(function(k){sel.add(new Option(k+(counts[k]?' ('+counts[k]+')':''),k))});
   if([...sel.options].some(x=>x.value===v))sel.value=v;
