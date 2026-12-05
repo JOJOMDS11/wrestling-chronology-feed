@@ -1,4 +1,4 @@
-import { mountWatchParty } from './watchparty-ui.js?v=20261205wp8';
+import { mountWatchParty } from './watchparty-ui.js?v=20261205wpfix1';
 
 // JOJO WATCH static player shell. The page is served at the edge; all video bytes
 // are requested by the viewer's browser directly from the authorized provider.
