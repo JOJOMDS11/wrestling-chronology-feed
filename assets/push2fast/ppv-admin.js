@@ -114,8 +114,8 @@
     if(changedBy==='scope') billing.value=scope.value==='event'?'single':'subscription';
     else if(changedBy==='billing') scope.value=billing.value==='single'?'event':(scope.value==='event'?'show':scope.value);
     else if(scope.value==='event') billing.value='single';
-    fillGroupSelect($('jojoPpvScopeKey'),$('jojoPpvScopeKey').value,scope.value);
     else billing.value='subscription';
+    fillGroupSelect($('jojoPpvScopeKey'),$('jojoPpvScopeKey').value,scope.value);
     const eventMode=scope.value==='event',sub=billing.value==='subscription';
     $('jojoPpvEventWrap').hidden=!eventMode;
     $('jojoPpvEventDateWrap').hidden=!eventMode;
