@@ -28,7 +28,7 @@ function jojoSetPoster(img, url, title, company){
 function loadTrustedSites(){if(!__jojoRuntime.jojoIsAdmin())return Promise.resolve();
  var select=(0,__jojoRuntime.$)('trustedSelect'),link=(0,__jojoRuntime.$)('trustedOpen'),desc=(0,__jojoRuntime.$)('trustedDesc'),count=(0,__jojoRuntime.$)('trustedCount');
  (0,__jojoRuntime.txt)(count,'Carregando');select.replaceChildren(new Option('Carregando links...',''));link.hidden=true;
- return fetch('./config/sites_confiaveis.json?t='+Date.now(),{cache:'no-store'}).then(function(r){
+ return fetch('https://jojomds11.github.io/wrestling-chronology-feed/config/sites_confiaveis.json?t='+Date.now(),{cache:'no-store'}).then(function(r){
   if(!r.ok)throw Error('Arquivo de sites nao encontrado');return r.json();
  }).then(function(data){
   if(!__jojoRuntime.jojoIsAdmin())return;var items=(Array.isArray(data.links)?data.links:[]).filter(function(item){return item&&item.ativo!==false&&typeof item.nome==='string'&&item.nome.trim()&&(0,__jojoRuntime.https)(item.url)});
