@@ -8,11 +8,11 @@ import {installCompleteness,installAuditFilters} from './completeness.js?v=20261
 import {install20} from './jojo20.js?v=2026120401';
 import {create_home} from './home.js?v=20261205configpaths1';
 import {create_player} from './player.js?v=20261205configpaths1';
-import {create_catalogue} from './catalogue.js?v=20261205configpaths1';
+import {create_catalogue} from './catalogue.js?v=20261205eventthumb1';
 import {create_editor_audit} from './editor-audit.js?v=20261205configpaths1';
-import {create_live} from './live.js?v=20261205navbadge1';
-import {create_account} from './account.js?v=20261205referralhub2';
-import {create_community} from './community.js?v=20261205individualsources1';
+import {create_live} from './live.js?v=20261205publicchatagenda1';
+import {create_account} from './account.js?v=20261205referralhub3';
+import {create_community} from './community.js?v=20261205watchpartyyt1';
 
 installSpoilerGuard();
 (function(){'use strict';
@@ -845,10 +845,10 @@ if(window.MutationObserver){var jojoMasterObserver=new MutationObserver(jojoRefr
  })}
 window.fetch=function(resource,opts){
  if(typeof resource==='string'&&String(opts?.method||'GET').toUpperCase()==='GET'){
-  try{const u=new URL(resource,location.href),ms=jojoMemberSession,base=jojoAccountBase;
+  try{const u=new URL(resource,location.href),ms=jojoMemberSession,adminSession=jojoGetMasterSession(),token=ms?.token&&jojoIsAdmin()?ms.token:adminSession?.token,base=adminSession?.base||jojoAccountBase;
    const routes=new Set(['/archive/item','/archive/search','/review/metadata','/review/state','/links/status','/candidates','/report','/ppvs/resolved','/ppvs/status','/sync/status','/status']);
-   if(ms?.token&&base&&u.protocol==='https:'&&u.origin===new URL(base).origin&&routes.has(u.pathname.slice('/api/jojo-monitor'.length))&&u.pathname.startsWith('/api/jojo-monitor/')){
-    const headers=new Headers(opts?.headers||{});headers.set('Authorization','Bearer '+ms.token);return jojoNativeFetch(resource,{...opts,headers,redirect:'error'});
+   if(token&&base&&u.protocol==='https:'&&u.origin===new URL(base).origin&&routes.has(u.pathname.slice('/api/jojo-monitor'.length))&&u.pathname.startsWith('/api/jojo-monitor/')){
+    const headers=new Headers(opts?.headers||{});headers.set('Authorization','Bearer '+token);return jojoNativeFetch(resource,{...opts,headers,redirect:'error'});
    }
   }catch(e){}
  }

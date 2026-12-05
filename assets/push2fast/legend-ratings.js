@@ -42,4 +42,4 @@ export function filterRatings(rows,f={}){return rows.filter(m=>{
  if(f.company&&!String(m.company).toLowerCase().split('/').map(x=>x.trim()).includes(f.company.toLowerCase()))return false;
  return true;
  });}
-export function sortRatings(rows,sort){const metric=(m)=>sort==='cage'?(m.cage??-1):sort==='combined'?(Number.isFinite(m.stars)&&Number.isFinite(m.cage)?(m.stars/5*10+m.cage)/2:-1):(m.stars??-1);return [...rows].sort((a,b)=>metric(b)-metric(a)||String(a.id).localeCompare(String(b.id)));}
+export function sortRatings(rows,sort){if(sort==='random'){const out=[...rows];for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}const metric=(m)=>sort==='cage'?(m.cage??-1):sort==='combined'?(Number.isFinite(m.stars)&&Number.isFinite(m.cage)?(m.stars/5*10+m.cage)/2:-1):(m.stars??-1);return [...rows].sort((a,b)=>metric(b)-metric(a)||String(a.id).localeCompare(String(b.id)));}

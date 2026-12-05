@@ -51,10 +51,17 @@ code.value='';note.textContent='O administrador ainda não habilitou vagas de re
 if(topInfo)topInfo.textContent=note.textContent;if(topCode)topCode.value='';clearCommunity();
 if(__jojoRuntime.stView==='invites')(0,__jojoRuntime.stNavigate)('home');return
 }
-var remaining=Math.max(0,Number(ref.remaining)||0),used=Math.max(0,Number(ref.used)||0),total=Math.max(0,Number(ref.total)||0);
-var summary=ref.remaining+' vaga(s) restante(s) · '+ref.used+' utilizada(s) de '+ref.total+'.';
-code.value=ref.code;note.textContent=summary;if(topInfo)topInfo.textContent=summary;if(topCode)topCode.value=ref.code;
-if(communityBox)communityBox.hidden=false;if(communityCode)communityCode.value=ref.code||'';
+var remaining=Math.max(0,Number(ref.remaining)||0),used=Math.max(0,Number(ref.used)||0),total=Math.max(0,Number(ref.total)||0),hasAvailable=remaining>0;
+var summary=remaining+' vaga(s) restante(s) · '+used+' utilizada(s) de '+total+'.';
+var referralLabel=code?.closest('label'),topLabel=topCode?.closest('label'),communityLabel=communityCode?.closest('label');
+var referralCopy=(0,__jojoRuntime.$)('jojoReferralCopy'),topCopy=(0,__jojoRuntime.$)('jojoInvitesCopy'),communityCopy=(0,__jojoRuntime.$)('jojoCommunityInviteCopy');
+if(code){code.value=hasAvailable?ref.code:'';if(referralLabel)referralLabel.hidden=!hasAvailable;}
+note.textContent=summary;if(topInfo)topInfo.textContent=summary;
+if(topCode){topCode.value=hasAvailable?ref.code:'';if(topLabel)topLabel.hidden=!hasAvailable;}
+if(communityBox)communityBox.hidden=false;
+if(communityCode){communityCode.value=hasAvailable?(ref.code||''):'';if(communityLabel)communityLabel.hidden=!hasAvailable;}
+if(referralCopy)referralCopy.hidden=!hasAvailable;if(topCopy)topCopy.hidden=!hasAvailable;if(communityCopy)communityCopy.hidden=!hasAvailable;
+var referralActions=code?.closest('#jojoReferralPanel')?.querySelector('.jojo-referral-actions');if(referralActions)referralActions.hidden=!hasAvailable;var communityCodeWrap=communityCode?.closest('.jojo-community-invite-code');if(communityCodeWrap)communityCodeWrap.hidden=!hasAvailable;
 if(communityInfo)communityInfo.textContent='Disponíveis: '+remaining+' · Utilizados: '+used+' · Total liberado: '+total+'.';
 if(badge){badge.textContent=String(remaining);badge.hidden=remaining<=0;if(remaining>0)badge.setAttribute('aria-label',remaining+' vagas de convite disponíveis');else badge.removeAttribute('aria-label')}
 if(history){
