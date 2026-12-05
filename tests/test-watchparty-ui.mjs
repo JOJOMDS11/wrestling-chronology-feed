@@ -96,7 +96,7 @@ assert.ok(ppv.includes('memberId = String(data.member_id'), 'Watch Party identit
 assert.ok(ppv.includes('onPlayItem:playPpvPartyItem'), 'shared queue must load the selected item into the PPV player');
 assert.ok(ppv.includes('chatOnly:true'), 'standalone JOJO WATCH must mount chat-only mode');
 assert.ok(ui.includes('if (!options.chatOnly)') && ui.includes('views.append(chat);'), 'standalone chat-only mode must hide queue/catalog/external player while shared Watch Party keeps it');
-assert.ok(ui.includes('if (!options.chatOnly) Promise.resolve()'), 'chat-only JOJO WATCH must not auto-select shared queue items');
+assert.ok(ui.includes('if (!options.chatOnly) {') && ui.includes('options.onPlayItem?.(currentItem, room, { onEnded: onPlaybackEnded })'), 'chat-only JOJO WATCH must not auto-select shared queue items');
 assert.ok(ui.includes('onPlaybackEnded') && ui.includes('chooseItem(nextItem)') && ui.includes('activeItemKey !== nextItemKey'), 'the host must advance the ordered queue once when the current supported player ends');
 assert.ok(community.includes('YT.PlayerState.ENDED') && community.includes("video.addEventListener('ended',onEnded"), 'YouTube and direct video players must report completion to the queue');
 assert.ok(ppv.includes('onClearPlayer:clearPartyPlayback'), 'leaving the party must restore the original PPV player');
