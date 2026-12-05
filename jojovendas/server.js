@@ -1226,7 +1226,7 @@ app.post('/api/tv/pair/poll', ppvTvRateLimit('pair-poll', 180, 15 * 60 * 1000), 
 // The TV gets only currently valid entitlements for the account linked to this device.
 app.get('/api/tv/me/access', ppvTvRequireDevice, async (req, res) => {
     try {
-        const rows = await db.rows(`SELECT a.id, a.event_id, a.scope_type, a.scope_key, a.source,
+        const rows = await db.rows(`SELECT a.id, e.event_id AS event_id, a.scope_type, a.scope_key, a.source,
                 a.valid_from, a.valid_until, a.status, a.note,
                 e.company, e.show_name, e.title AS event_title, e.event_date, e.event_starts_at,
                 COALESCE(p.poster_url, e.poster_url) AS poster_url, e.watch_enabled,
@@ -1384,7 +1384,7 @@ app.post('/api/tv/cleanup-pairings', requireCleanupAuth, async (_req, res) => {
 // Library: the member can see their entitlements without creating a separate PPV cookie.
 app.get('/api/ppv/library/my-access', ppvLibraryAuth(false), async (req, res) => {
     try {
-        const access = await db.rows(`SELECT a.id, a.event_id, a.scope_type, a.scope_key, a.source,
+        const access = await db.rows(`SELECT a.id, e.event_id AS event_id, a.scope_type, a.scope_key, a.source,
                 a.valid_from, a.valid_until, a.status, a.note, a.product_id,
                 e.company, e.show_name, e.title AS event_title, e.event_date, e.event_starts_at,
                 e.access_open_at, e.access_close_at, COALESCE(p.poster_url, e.poster_url) AS poster_url, e.library_card_id, e.wikipedia_url, e.watch_enabled, e.featured,
