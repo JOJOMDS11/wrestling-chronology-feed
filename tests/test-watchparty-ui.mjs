@@ -54,7 +54,7 @@ assert.ok(ui.includes('addThumb(row, item.cover_url'), 'shared queue items must 
 assert.ok(css.includes('.jwpm-lobby-grid') && css.includes('.jwpm-search-result'), 'Watch Party redesign styles are incomplete');
 assert.ok(playerCss.includes('.j20-player-left .actions .act') && playerCss.includes('.st11-source-strip') && playerCss.includes('.j20-player-right #videoSubtitle'), 'player readability stylesheet is incomplete');
 assert.ok(index.includes('player-readable.css?v=20261205r3') && index.includes('base.css?v=192'), 'Library must load the current readability and member-admin stylesheets');
-assert.ok(index.includes('watchparty-ui.css?v=20261205reference2') && index.includes('core.js?v=20261205referralhub2'), 'Library must refresh Watch Party assets and the referral hub');
+assert.ok(index.includes('watchparty-ui.css?v=20261205wp3') && index.includes('core.js?v=20261205referralhub2'), 'Library must keep its current Watch Party assets and referral hub');
 assert.ok(index.includes('id="jojoCommunityInviteCount"') && index.includes('id="jojoCommunityInvites"'), 'Community must show the member invitation counter and section');
 assert.ok(account.includes('jojoCommunityInviteHistory') && account.includes('createdAccounts'), 'member referral view must include the invited-account history');
 assert.ok(account.includes('remaining<=0'), 'the Community invite counter must disappear when no slots remain');
