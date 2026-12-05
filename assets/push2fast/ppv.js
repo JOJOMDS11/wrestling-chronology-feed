@@ -146,10 +146,11 @@
     try {
       const token=memberToken();
       const headers={Authorization:`Bearer ${token}`};
-      const [catalog, mine, feed]=await Promise.all([
+      const [catalog, mine, feed, central]=await Promise.all([
         request('/api/ppv/catalog'),
         request('/api/ppv/library/my-access',{headers}),
-        fetch('./updates.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():({events:[]})).catch(()=>({events:[]}))
+        fetch('./updates.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():({events:[]})).catch(()=>({events:[]})),
+        fetch(VENDAS+'/api/library/events/catalog?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():({events:[]})).catch(()=>({events:[]}))
       ]);
       products=catalog.products||[]; accesses=mine.access||[];
       // Keep purchased events visible even after an offer is paused or removed from the sale catalog.
@@ -165,7 +166,7 @@
         });
       }
       // Recover event artwork from the shared event feed when a PPV product has no saved cover.
-      const eventRows=Array.isArray(feed?.events)?feed.events:[];
+      const eventRows=[...(Array.isArray(central?.events)?central.events:[]),...(Array.isArray(feed?.events)?feed.events:[])];
       for(const product of products){
         const eventId=String(product.event_id||'');
         const direct=eventRows.find(event=>eventId&&String(event.id||event.event_id||'')===eventId);
@@ -178,7 +179,7 @@
           const candidate=normCompany(event.title||event.name||'');
           return !title||!candidate||title===candidate||title.includes(candidate)||candidate.includes(title);
         });
-        const cover=product.poster_url||product.event_poster_url||product.image_url||product.thumbnail||product.cover_url||product.poster||linked?.poster||linked?.thumbnail||linked?.image_url||'';
+        const cover=product.poster_url||product.event_poster_url||product.image_url||product.thumbnail||product.cover_url||product.poster||linked?.poster_url||linked?.event_poster_url||linked?.poster||linked?.thumbnail||linked?.image_url||'';
         if(cover)product.poster_url=cover;
       }
       page=1;
