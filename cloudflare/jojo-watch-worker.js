@@ -15,6 +15,45 @@ function invalid() {
   });
 }
 
+const CONFIG_FILES = new Set(["archive_sources.json","broken_sources.json","event_edits.json","historical_collector.json","historical_source_candidates.json","live_channels.json","monitor_api.json","monitored_sources.json","ppv_reference.json","ppv_wikipedia_reference.json","schedule_exceptions.json","sites_confiaveis.json","stardom_confirmed.json","submitted_candidates.json","thumbnail_cache.json","verified_events.json"]);
+
+async function servePublicConfig(request, url) {
+  const match = url.pathname.match(/^\\/config\\/([a-z0-9_-]+\\.json)$/i);
+  if (!match || !CONFIG_FILES.has(match[1])) return null;
+  const file = match[1];
+  const upstreamUrl = 'https://jojomds11.github.io/wrestling-chronology-feed/config/' + file;
+  let upstream;
+  try {
+    upstream = await fetch(upstreamUrl, {
+      headers: { 'Accept': 'application/json' },
+      cf: { cacheEverything: true, cacheTtl: 60 }
+    });
+  } catch (_) {
+    return new Response(JSON.stringify({ error: 'config_upstream_unavailable', file }), {
+      status: 502,
+      headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }
+    });
+  }
+  if (!upstream.ok) {
+    return new Response(JSON.stringify({ error: 'config_upstream_http_error', file, upstreamStatus: upstream.status }), {
+      status: upstream.status === 404 ? 404 : 502,
+      headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }
+    });
+  }
+  const body = await upstream.text();
+  try { JSON.parse(body); } catch (_) {
+    return new Response(JSON.stringify({ error: 'config_upstream_invalid_json', file }), {
+      status: 502,
+      headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }
+    });
+  }
+  const headers = new Headers(upstream.headers);
+  headers.set('Content-Type', 'application/json; charset=utf-8');
+  headers.set('Cache-Control', 'public, max-age=60');
+  headers.set('X-Content-Type-Options', 'nosniff');
+  return new Response(request.method === 'HEAD' ? null : body, { status: 200, headers });
+}
+
 function isValidEventAddress(url, env) {
   const customDomain = String(env.JOJO_WATCH_DOMAIN || '').trim().toLowerCase()
     .replace(/^https?:\/\//, '').replace(/\/$/, '');
@@ -40,6 +79,8 @@ export default {
       });
     }
     const url = new URL(request.url);
+    const configResponse = await servePublicConfig(request, url);
+    if (configResponse) return configResponse;
     if (!isValidEventAddress(url, env)) return invalid();
 
     const shellUrl = String(env.JOJO_WATCH_SHELL_URL || DEFAULT_SHELL_URL);
