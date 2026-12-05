@@ -70,6 +70,27 @@ def connect():
     # JOJO_AUTOMATCH_ALREADY_ADDED_V1 — anotações de revisão, sem aprovar/publicar candidatos.
     db.execute('CREATE TABLE IF NOT EXISTS historical_candidate_done(candidate_key TEXT PRIMARY KEY CHECK(length(candidate_key)=64), member_id TEXT NOT NULL REFERENCES members(id) ON DELETE CASCADE, created_at INTEGER NOT NULL)')
     db.execute('CREATE INDEX IF NOT EXISTS historical_candidate_done_created_idx ON historical_candidate_done(created_at DESC)')
+    # JOJO_HISTORICAL_SUBMISSIONS_V1 — persistent, admin-only manual submissions.
+    db.execute("""CREATE TABLE IF NOT EXISTS historical_submitted_candidates(
+        candidate_key TEXT PRIMARY KEY,
+        platform TEXT NOT NULL,
+        video_id TEXT NOT NULL,
+        url TEXT NOT NULL,
+        title TEXT NOT NULL,
+        duration TEXT NOT NULL DEFAULT '',
+        thumbnail_url TEXT NOT NULL DEFAULT '',
+        source_profiles TEXT NOT NULL DEFAULT '[]',
+        possible_event_ids TEXT NOT NULL DEFAULT '[]',
+        video_kind TEXT NOT NULL DEFAULT 'unknown',
+        review TEXT NOT NULL DEFAULT 'pendente',
+        note TEXT NOT NULL DEFAULT '',
+        submitted_by TEXT NOT NULL REFERENCES members(id),
+        created_at INTEGER NOT NULL,
+        updated_at INTEGER NOT NULL,
+        UNIQUE(platform,video_id)
+    )""")
+    db.execute('CREATE INDEX IF NOT EXISTS historical_submitted_candidates_updated_idx ON historical_submitted_candidates(updated_at DESC)')
+    db.execute('CREATE TABLE IF NOT EXISTS historical_submitted_seed(id INTEGER PRIMARY KEY CHECK(id=1), seeded_at INTEGER NOT NULL)')
     db.commit(); return db
 
 def public(row,now): return dict(id=row['id'],name=row['name'],role=row['role'],avatar=row['avatar'],active=bool(row['active']),online=bool(row['active'] and row['seen']>=now-90),elite=bool(row['member_elite']))
@@ -630,6 +651,173 @@ def member_request_action(db, body, admin, now, member_id, member_name):
     return 400, {'message': 'Ação de pedidos inválida.'}
 
 
+
+
+def historical_submitted_candidate_validate(item):
+    if not isinstance(item, dict):
+        raise ValueError('Candidato inválido.')
+    platform = item.get('platform')
+    video_id = str(item.get('videoId') or '').strip()
+    url = item.get('url')
+    title = item.get('title')
+    allowed = ('okru', 'archive', 'bilibili', 'dailymotion', 'youku')
+    if platform not in allowed:
+        raise ValueError('Plataforma não suportada.')
+    if not isinstance(video_id, str) or not re.fullmatch(r'[A-Za-z0-9_-]{3,80}', video_id):
+        raise ValueError('ID do vídeo inválido.')
+    if not isinstance(url, str) or len(url) > 1800 or any(ord(c) <= 32 for c in url):
+        raise ValueError('URL inválida.')
+    parsed = urlsplit(url)
+    if parsed.scheme != 'https' or not parsed.hostname or parsed.username is not None or parsed.password is not None or parsed.port not in (None, 443) or parsed.fragment:
+        raise ValueError('Use uma URL HTTPS pública.')
+    host = parsed.hostname.lower().rstrip('.')
+    path = parsed.path or '/'
+    valid_url = False
+    if platform == 'okru':
+        valid_url = host in ('ok.ru', 'www.ok.ru') and path == '/video/' + video_id
+        if not re.fullmatch(r'\d{8,20}', video_id):
+            valid_url = False
+    elif platform == 'archive':
+        valid_url = host in ('archive.org', 'www.archive.org') and path.startswith('/download/') and len(path.split('/')) >= 4
+        if not re.fullmatch(r'[a-z0-9]{20,40}', video_id):
+            valid_url = False
+    elif platform == 'bilibili':
+        valid_url = host in ('bilibili.com', 'www.bilibili.com', 'bilibili.tv', 'www.bilibili.tv') and ('/video/' in path or '/en/video/' in path)
+    elif platform == 'dailymotion':
+        valid_url = host in ('dailymotion.com', 'www.dailymotion.com') and path.startswith('/video/')
+    elif platform == 'youku':
+        valid_url = host in ('youku.com', 'www.youku.com', 'v.youku.com') and ('/v_show/' in path or '/video/' in path)
+    if not valid_url:
+        raise ValueError('A URL não corresponde à plataforma e ao ID informados.')
+    title = ' '.join(title.split()) if isinstance(title, str) else ''
+    if not 3 <= len(title) <= 240 or any(ord(c) < 32 for c in title):
+        raise ValueError('Título deve ter de 3 a 240 caracteres.')
+    duration = item.get('duration', '')
+    if not isinstance(duration, str) or len(duration) > 32 or any(ord(c) < 32 for c in duration):
+        raise ValueError('Duração inválida.')
+    thumbnail = item.get('thumbnailUrl', '')
+    if not isinstance(thumbnail, str) or len(thumbnail) > 1200:
+        raise ValueError('Miniatura inválida.')
+    if thumbnail:
+        thumb = urlsplit(thumbnail)
+        if thumb.scheme != 'https' or not thumb.hostname or thumb.username is not None or thumb.password is not None or thumb.port not in (None,443):
+            raise ValueError('Miniatura precisa usar HTTPS.')
+    profiles = item.get('sourceProfiles', [])
+    event_ids = item.get('possibleEventIds', [])
+    if not isinstance(profiles, list) or len(profiles) > 20 or any(not isinstance(x,str) or len(x)>160 for x in profiles):
+        raise ValueError('Lista de fontes inválida.')
+    if not isinstance(event_ids, list) or len(event_ids) > 20 or any(not isinstance(x,str) or len(x)>220 for x in event_ids):
+        raise ValueError('Lista de eventos sugeridos inválida.')
+    kind = item.get('videoKind', 'unknown')
+    if kind not in ('unknown', 'match_candidate', 'full_show_candidate', 'clip', 'trailer'):
+        kind = 'unknown'
+    note = item.get('note', '')
+    if not isinstance(note, str) or len(note) > 800 or any(ord(c) < 9 for c in note):
+        raise ValueError('Observação inválida.')
+    candidate_key = platform + ':' + video_id
+    return {
+        'candidate_key': candidate_key,
+        'platform': platform,
+        'video_id': video_id,
+        'url': url,
+        'title': title,
+        'duration': duration,
+        'thumbnail_url': thumbnail,
+        'source_profiles': json.dumps(list(dict.fromkeys(profiles)), ensure_ascii=False),
+        'possible_event_ids': json.dumps(list(dict.fromkeys(event_ids)), ensure_ascii=False),
+        'video_kind': kind,
+        'review': 'pendente',
+        'note': note
+    }
+
+
+def historical_submitted_candidate_public(row):
+    return {
+        'candidateKey': row['candidate_key'],
+        'platform': row['platform'],
+        'videoId': row['video_id'],
+        'url': row['url'],
+        'title': row['title'],
+        'duration': row['duration'],
+        'thumbnailUrl': row['thumbnail_url'],
+        'sourceProfiles': json.loads(row['source_profiles'] or '[]'),
+        'possibleEventIds': json.loads(row['possible_event_ids'] or '[]'),
+        'videoKind': row['video_kind'],
+        'review': row['review'],
+        'note': row['note'],
+        'submittedForReview': True,
+        'submittedAt': int(row['created_at'])
+    }
+
+
+def historical_submitted_candidate_action(db, body, admin, now, member_id):
+    action = body.get('action')
+    if not admin:
+        return 403, {'message': 'Apenas administradores.'}
+    if action == 'historical_submitted_candidate_list':
+        rows = db.execute('SELECT * FROM historical_submitted_candidates ORDER BY updated_at DESC, created_at DESC LIMIT 500').fetchall()
+        seeded = db.execute('SELECT 1 FROM historical_submitted_seed WHERE id=1').fetchone() is not None
+        return 200, {'candidates': [historical_submitted_candidate_public(r) for r in rows], 'seeded': seeded}
+    if action == 'historical_submitted_candidate_seed':
+        seeded = db.execute('SELECT 1 FROM historical_submitted_seed WHERE id=1').fetchone()
+        if seeded:
+            return 200, {'seeded': True, 'inserted': 0, 'message': 'Carga inicial já realizada.'}
+        rows = body.get('candidates', [])
+        if not isinstance(rows, list) or len(rows) > 200:
+            return 400, {'message': 'Carga inicial inválida.'}
+        inserted = 0
+        for item in rows:
+            normalized = historical_submitted_candidate_validate(item)
+            changed = db.execute(
+                'INSERT OR IGNORE INTO historical_submitted_candidates(candidate_key,platform,video_id,url,title,duration,thumbnail_url,source_profiles,possible_event_ids,video_kind,review,note,submitted_by,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                (normalized['candidate_key'], normalized['platform'], normalized['video_id'], normalized['url'], normalized['title'], normalized['duration'], normalized['thumbnail_url'], normalized['source_profiles'], normalized['possible_event_ids'], normalized['video_kind'], 'pendente', normalized['note'], member_id, now, now))
+            inserted += changed.rowcount
+        db.execute('INSERT INTO historical_submitted_seed(id,seeded_at) VALUES(1,?)', (now,))
+        return 200, {'seeded': True, 'inserted': inserted, 'message': 'Candidatos antigos migrados para o banco persistente.'}
+    if action == 'historical_submitted_candidate_add':
+        try:
+            normalized = historical_submitted_candidate_validate(body)
+        except ValueError as exc:
+            return 400, {'message': str(exc)}
+        changed = db.execute(
+            'INSERT OR IGNORE INTO historical_submitted_candidates(candidate_key,platform,video_id,url,title,duration,thumbnail_url,source_profiles,possible_event_ids,video_kind,review,note,submitted_by,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+            (normalized['candidate_key'], normalized['platform'], normalized['video_id'], normalized['url'], normalized['title'], normalized['duration'], normalized['thumbnail_url'], normalized['source_profiles'], normalized['possible_event_ids'], normalized['video_kind'], 'pendente', normalized['note'], member_id, now, now))
+        row = db.execute('SELECT * FROM historical_submitted_candidates WHERE candidate_key=?', (normalized['candidate_key'],)).fetchone()
+        return (201 if changed.rowcount else 200), {'candidate': historical_submitted_candidate_public(row), 'duplicate': not bool(changed.rowcount), 'message': 'Candidato salvo.' if changed.rowcount else 'Este vídeo já estava cadastrado.'}
+    if action == 'historical_submitted_candidate_update':
+        key = body.get('candidateKey')
+        if not isinstance(key, str) or not re.fullmatch(r'(okru|archive|bilibili|dailymotion|youku):[A-Za-z0-9_-]{3,80}', key):
+            return 400, {'message': 'Identificador de candidato inválido.'}
+        old = db.execute('SELECT * FROM historical_submitted_candidates WHERE candidate_key=?', (key,)).fetchone()
+        if not old:
+            return 404, {'message': 'Candidato não encontrado.'}
+        payload = {
+            'platform': old['platform'], 'videoId': old['video_id'], 'url': old['url'],
+            'title': body.get('title', old['title']),
+            'duration': body.get('duration', old['duration']),
+            'thumbnailUrl': body.get('thumbnailUrl', old['thumbnail_url']),
+            'sourceProfiles': json.loads(old['source_profiles'] or '[]'),
+            'possibleEventIds': json.loads(old['possible_event_ids'] or '[]'),
+            'videoKind': old['video_kind'], 'note': body.get('note', old['note'])
+        }
+        try:
+            normalized = historical_submitted_candidate_validate(payload)
+        except ValueError as exc:
+            return 400, {'message': str(exc)}
+        db.execute('UPDATE historical_submitted_candidates SET title=?,duration=?,thumbnail_url=?,note=?,updated_at=? WHERE candidate_key=?',
+                   (normalized['title'], normalized['duration'], normalized['thumbnail_url'], normalized['note'], now, key))
+        row = db.execute('SELECT * FROM historical_submitted_candidates WHERE candidate_key=?', (key,)).fetchone()
+        return 200, {'candidate': historical_submitted_candidate_public(row), 'message': 'Candidato atualizado.'}
+    if action == 'historical_submitted_candidate_delete':
+        key = body.get('candidateKey')
+        if not isinstance(key, str) or not re.fullmatch(r'(okru|archive|bilibili|dailymotion|youku):[A-Za-z0-9_-]{3,80}', key):
+            return 400, {'message': 'Identificador de candidato inválido.'}
+        changed = db.execute('DELETE FROM historical_submitted_candidates WHERE candidate_key=?', (key,))
+        if not changed.rowcount:
+            return 404, {'message': 'Candidato não encontrado.'}
+        return 200, {'deleted': True, 'message': 'Candidato excluído.'}
+    return 400, {'message': 'Ação de candidatos enviados inválida.'}
+
 def request(body,client_ip='local'):
     # JOJO NV AUTO 1.4
     if isinstance(body,dict) and body.get("action")=="nv_recent_review":
@@ -675,6 +863,8 @@ def request(body,client_ip='local'):
 
             db.execute('UPDATE members SET seen=? WHERE id=?',(now,mid))
             if isinstance(action,str) and action.startswith('live_'): return jl177_member_live(db,body,admin,now,mid)
+            if isinstance(action, str) and action.startswith('historical_submitted_candidate_'):
+                return historical_submitted_candidate_action(db, body, admin, now, mid)
             # JOJO COMMUNITY 1.8
             if action in ('community_request_create','community_request_mine','community_request_list','community_request_update'):
                 return member_request_action(db,body,admin,now,mid,row['name'])
