@@ -16,7 +16,7 @@
 <body>
   <header class="jw-topbar">
     <a class="jw-brand" href="https://wrestling-collection.pwlover.workers.dev/">JOJO <b>WATCH</b></a>
-    <div class="jw-top-meta"><span id="jwAccount">Sessão protegida</span><button id="jwAdminOpen" type="button" hidden>⚙ Administrar player</button><button id="jwLibraryReturn" type="button">← Voltar à JOJO Library</button></div>
+    <div class="jw-top-meta"><span id="jwAccount">Sessão protegida</span><button id="jwAdminOpen" type="button" hidden>⚙ Configurar transmissão</button><button id="jwLibraryReturn" type="button">← Voltar à JOJO Library</button></div>
   </header>
   <main class="jw-shell">
     <section id="jwGate" class="jw-gate" hidden>
@@ -188,9 +188,71 @@
     body.jw-theater #jwLiveGrid.jw-chat-hidden{grid-template-columns:minmax(0,1fr)}
     @media(max-width:1100px) and (min-width:761px){body:not(.jw-tv-runtime) #jwLiveGrid{grid-template-columns:minmax(0,1fr) minmax(300px,340px);gap:12px}#jwStage{min-height:0}}
     @media(max-width:760px){body:not(.jw-tv-runtime) #jwLiveGrid,body:not(.jw-tv-runtime) #jwLiveGrid.jw-chat-hidden,body:not(.jw-tv-runtime).jw-theater #jwLiveGrid{grid-template-columns:minmax(0,1fr)}#jwStage,#jwLiveGrid.jw-chat-hidden #jwStage,body.jw-theater #jwStage{aspect-ratio:16/9;min-height:0;max-height:none}#jwChatColumn{max-height:none}.jw-admin-source-row{grid-template-columns:minmax(0,1fr) 100px}.jw-admin-source-row input[data-source-field="url"]{grid-column:1/-1}.jw-admin-source-row button{grid-column:1/-1}.jw-player-tools{gap:6px}.jw-player-tools button{flex:1 1 calc(50% - 6px)}}
+
+    /* JOJO WATCH — painel administrativo responsivo, mantendo os campos e IDs do player */
+    .jw-admin-dialog{
+      width:min(768px,calc(100vw - 28px));max-width:none;max-height:calc(100dvh - 32px);
+      margin:auto;padding:24px;border:1px solid #494453;border-radius:16px;
+      background:#211e27;color:#e7e0ec;box-shadow:0 24px 80px rgba(0,0,0,.55);
+      font-family:Ubuntu,system-ui,sans-serif;
+    }
+    .jw-admin-dialog::backdrop{background:rgba(15,13,21,.90);backdrop-filter:blur(3px)}
+    .jw-admin-dialog form{display:grid;gap:16px}
+    .jw-admin-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid #494453}
+    .jw-admin-heading>div{flex:1;min-width:0}
+    .jw-admin-heading h2{margin:0 0 5px;font-size:22px;line-height:1.25;font-weight:800;letter-spacing:-.2px;color:#e7e0ec}
+    .jw-admin-heading p{margin:0;color:#c5bdcc;font-size:12px;line-height:1.55}
+    .jw-admin-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1px solid #494453;border-radius:9px;background:#2c2931;color:#e4c371;font-size:19px}
+    .jw-admin-close-top{width:36px;height:36px;flex:0 0 36px;border:1px solid #494453!important;border-radius:8px;background:#2c2931!important;color:#e7e0ec!important;font-size:21px;cursor:pointer}
+    .jw-admin-section{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:16px;border:1px solid #494453;border-radius:12px;background:#1d1a22}
+    .jw-admin-section h3{margin:0;color:#e7e0ec;font-size:16px;line-height:1.4;font-weight:700}
+    .jw-admin-section label{display:grid;gap:6px;min-width:0;color:#e7e0ec;font-size:13px;font-weight:700;line-height:1.4}
+    .jw-admin-section label input:not([type=checkbox]),.jw-admin-section textarea,.jw-admin-section select{
+      width:100%;min-width:0;min-height:42px;box-sizing:border-box;flex:none;padding:10px 12px;
+      border:1px solid #494453;border-radius:8px;background:#0f0d15;color:#e7e0ec;
+      font:400 13px Ubuntu,system-ui,sans-serif;outline:none;
+    }
+    .jw-admin-section textarea{resize:vertical}
+    .jw-admin-section label input:focus,.jw-admin-section textarea:focus,.jw-admin-section select:focus{border-color:#d0bcff;box-shadow:0 0 0 1px #d0bcff}
+    .jw-admin-metadata{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .jw-admin-metadata .jw-admin-span,.jw-admin-section .jw-admin-span{grid-column:1/-1}
+    .jw-admin-two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .jw-admin-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .jw-admin-section-head>div{flex:1;min-width:200px}
+    .jw-admin-section-head p{margin:5px 0 0;color:#c5bdcc;font-size:12px;line-height:1.55}
+    #jwAdminAddPlayer,.jw-admin-actions button{
+      min-height:40px;padding:9px 14px;border:1px solid #494453;border-radius:8px;
+      background:#2c2931;color:#e7e0ec;font:700 13px Ubuntu,system-ui,sans-serif;cursor:pointer
+    }
+    #jwAdminAddPlayer:hover,.jw-admin-actions button:hover{border-color:#d0bcff}
+    .jw-admin-source-list{display:grid;gap:9px}
+    .jw-admin-source-row{display:grid;grid-template-columns:minmax(120px,160px) minmax(120px,140px) minmax(0,1fr) auto;gap:8px;align-items:center}
+    .jw-admin-source-row button{min-height:40px;padding:8px 10px;border:1px solid #93000a;border-radius:8px;background:#3b1015;color:#ffdada;font-weight:700;cursor:pointer}
+    .jw-admin-options{display:grid;gap:10px;align-content:start}
+    .jw-admin-options .jw-admin-inline-check{display:flex;grid-template-columns:none;align-items:flex-start;gap:9px;font-size:12px;font-weight:400;color:#d4cedb}
+    .jw-admin-inline-check input[type=checkbox]{width:16px;height:16px;flex:0 0 16px;margin:1px 0 0;accent-color:#a078ff}
+    .jw-admin-feedback{margin:0;color:#e4c371;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+    .jw-admin-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding-top:16px;border-top:1px solid #494453}
+    .jw-admin-actions>span{flex:1}
+    #jwAdminEnd{margin-right:auto;border-color:#93000a!important;background:#3b1015!important;color:#ffdada!important}
+    .jw-admin-actions button[type=submit]{border-color:#a078ff;background:#a078ff;color:#24005e}
+    .jw-admin-actions button:disabled,#jwAdminAddPlayer:disabled{opacity:.6;cursor:wait}
+    @media(max-width:640px){
+      .jw-admin-dialog{width:calc(100vw - 18px);max-height:calc(100dvh - 18px);padding:14px;border-radius:12px}
+      .jw-admin-metadata,.jw-admin-two-col,.jw-admin-schedule{grid-template-columns:minmax(0,1fr)}
+      .jw-admin-source-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+      .jw-admin-source-row input[type=url]{grid-column:1/-1}
+      .jw-admin-source-row button{grid-column:1/-1}
+      .jw-admin-actions{display:grid;grid-template-columns:1fr 1fr}
+      .jw-admin-actions>span{display:none}
+      #jwAdminEnd{grid-column:1/-1;margin:0}
+      .jw-admin-actions button[type=submit]{grid-column:1/-1}
+      .jw-admin-close-top{margin-left:auto}
+    }
+
   </style>
   <script defer src="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch-login.js?v=20261205reference2"></script>
   <script defer src="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/dailymotion-tv.js?v=20261205tvsafe2"></script>
-  <script type="module" src="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch.js?v=20261205reference2"></script>
+  <script type="module" src="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch.js?v=20261205watchadmin1"></script>
 </body>
 </html>
