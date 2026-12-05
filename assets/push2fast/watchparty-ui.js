@@ -4,7 +4,7 @@ export function mountWatchParty(rt, root, options = {}) {
   const api = (action, data = {}) => rt.jcCall('jojo_watchparty_' + action, data);
   const token = rt.jojoMemberSession?.token;
   let room = '', party = null, alive = true, busy = false, tab = 'chat', timer = null, listTimer = null;
-  let catalog = null, catalogPromise = null, query = '', draft = '', extTitle = '', extUrl = '', follow = false, hostSyncAt = 0, activeItemKey = '', roomSignal = '';
+  let catalog = null, catalogPromise = null, query = '', draft = '', extTitle = '', extUrl = '', follow = false, hostSyncAt = 0, activeItemKey = '', roomSignal = '', searchRenderGeneration = 0, searchPageState = 1;
   const shell = E('section', 'jwpm-panel'), head = E('header', 'jwpm-head');
   shell.classList.toggle('jwpm-chat-only', options.chatOnly === true);
   const status = E('p', 'jc-note', 'Crie uma sala ou entre com o código de um amigo.');
@@ -180,6 +180,7 @@ export function mountWatchParty(rt, root, options = {}) {
 
   function renderParty(data) {
     if (!data || data.room !== room) return;
+    let drawSearchAfterRender = null;
     const previousInput = content.querySelector('.jwpm-message-form input');
     const previousSearch = content.querySelector('.jwpm-search');
     if (previousInput) draft = previousInput.value;
@@ -269,13 +270,13 @@ export function mountWatchParty(rt, root, options = {}) {
     input.placeholder = 'Converse com a sala…'; input.value = draft;
     const gifButton = B('GIF', openGifPicker, 'act jwpm-gif-button');
     const send = E('button', 'act primary', 'Enviar'); send.type = 'submit';
-    form.append(input, gifButton, send);
+    const syncButton = B('⏱ Sync Point', syncPoint, 'act jwpm-sync-button');
+    form.append(input, gifButton, send, syncButton);
     form.onsubmit = event => { event.preventDefault(); sendMessage(input); };
     chat.append(roster, messages, form,
       E('p', 'jc-note', data.sync?.syncable && options.canSync?.()
         ? 'Player compatível com sincronização.'
-        : 'Chat e fila funcionam mesmo sem sincronização automática.'),
-      B('⏱ Enviar Sync Point', syncPoint, 'act jwpm-sync-button'));
+        : 'Chat e fila funcionam mesmo sem sincronização automática.'));
     if (data.sync?.syncable && options.canSync?.() && !data.isHost) {
       chat.append(B(follow ? 'Parar de acompanhar' : 'Acompanhar anfitrião', () => {
         follow = !follow;
@@ -320,10 +321,11 @@ export function mountWatchParty(rt, root, options = {}) {
     }
     if (!queue.childElementCount) queue.append(E('p', 'jc-note', 'A fila está vazia. Pesquise um show ou cole um link externo.'));
 
+    const searchTitle = E('h3', '', query ? 'Resultados da busca' : 'Mais recentes · últimos 10 adicionados');
     const search = E('input'); search.type = 'search'; search.className = 'jwpm-search';
     search.value = query; search.placeholder = 'Buscar shows na Biblioteca…';
     const results = E('div', 'jwpm-search-results');
-    let searchPage = 1;
+    let searchPage = searchPageState;
     const searchPagination = E('div', 'jwpm-search-pagination');
     const previousPage = B('← Anterior', () => { if (searchPage > 1) { searchPage--; drawSearch(); } }, 'act');
     const pageLabel = E('span', 'jwpm-page-label', 'Página 1');
@@ -331,14 +333,25 @@ export function mountWatchParty(rt, root, options = {}) {
     searchPagination.append(previousPage, pageLabel, nextPage);
 
     async function drawSearch() {
-      results.replaceChildren(E('p', 'jc-note', 'Pesquisando catálogo…'));
+      const generation = ++searchRenderGeneration;
+      results.replaceChildren(E('p', 'jc-note', 'Carregando catálogo…'));
       try {
-        const rows = await getCatalog(), q = search.value.trim().toLowerCase();
-        const found = rows.filter(row => !q || [row.title, row._company || row.company, row.date].join(' ').toLowerCase().includes(q))
-          .sort((a,b) => String(b.date).localeCompare(String(a.date)));
-        const totalPages = Math.max(1, Math.ceil(found.length / 15));
-        searchPage = Math.max(1, Math.min(searchPage, totalPages));
-        const pageRows = found.slice((searchPage - 1) * 15, searchPage * 15);
+        const rows = await getCatalog();
+        if (generation !== searchRenderGeneration || !results.isConnected) return;
+        const q = search.value.trim().toLowerCase();
+        const stamp = row => {
+          for (const key of ['addedAt','added_at','createdAt','created_at','updatedAt','updated_at']) {
+            const value = row?.[key]; if (value == null || value === '') continue;
+            const n = typeof value === 'number' ? (value < 1e12 ? value * 1000 : value) : Date.parse(value);
+            if (Number.isFinite(n)) return n;
+          }
+          return Date.parse(String(row?.date || '') + 'T12:00:00Z') || 0;
+        };
+        const recent = [...rows].sort((a,b) => stamp(b) - stamp(a));
+        const found = q ? recent.filter(row => [row.title, row._company || row.company, row.date].join(' ').toLowerCase().includes(q)) : recent.slice(0,10);
+        const totalPages = q ? Math.max(1, Math.ceil(found.length / 15)) : 1;
+        searchPage = Math.max(1, Math.min(searchPage, totalPages)); searchPageState = searchPage;
+        const pageRows = q ? found.slice((searchPage - 1) * 15, searchPage * 15) : found;
         results.replaceChildren();
         for (const row of pageRows) {
           const item = E('article', 'jwpm-search-result');
@@ -350,13 +363,16 @@ export function mountWatchParty(rt, root, options = {}) {
           results.append(item);
         }
         if (!found.length) results.append(E('p', 'jc-note', 'Nenhum show encontrado no catálogo.'));
+        searchTitle.textContent = q ? 'Resultados da busca' : 'Mais recentes · últimos 10 adicionados';
+        searchPagination.hidden = !q;
         pageLabel.textContent = 'Página ' + searchPage + ' de ' + totalPages + ' · 15 por página';
         previousPage.disabled = searchPage <= 1;
         nextPage.disabled = searchPage >= totalPages;
-      } catch (error) { results.replaceChildren(E('p', 'jc-note', error.message)); }
+      } catch (error) { if (generation === searchRenderGeneration && results.isConnected) results.replaceChildren(E('p', 'jc-note', error.message)); }
     }
+    drawSearchAfterRender = drawSearch;
     let debounce = null;
-    search.addEventListener('input', () => { query = search.value; searchPage = 1; clearTimeout(debounce); debounce = setTimeout(drawSearch, 250); });
+    search.addEventListener('input', () => { query = search.value; searchPage = 1; searchPageState = 1; clearTimeout(debounce); debounce = setTimeout(drawSearch, 250); });
 
     const title = E('input'); title.className = 'jwpm-external-title'; title.maxLength = 180;
     title.placeholder = 'Nome do conteúdo (opcional)'; title.value = extTitle;
@@ -364,7 +380,7 @@ export function mountWatchParty(rt, root, options = {}) {
     link.placeholder = 'https://site.com/player…'; link.value = extUrl;
     title.addEventListener('input', () => extTitle = title.value);
     link.addEventListener('input', () => extUrl = link.value);
-    queueView.append(queue, E('h3', '', 'Buscar shows na Biblioteca'), search, results, searchPagination,
+    queueView.append(queue, searchTitle, search, results, searchPagination,
       E('h3', '', 'Adicionar player externo'),
       E('p', 'jc-note', 'O player carrega diretamente do site de origem. O JOJO não recebe nem hospeda o vídeo.'),
       title, link, B('＋ Adicionar link à fila', () => addExternal(title, link), 'act primary'));
@@ -373,7 +389,7 @@ export function mountWatchParty(rt, root, options = {}) {
     views.append(chat);
   }
     content.replaceChildren(controls, views);
-    if (!options.chatOnly && query) drawSearch();
+    if (!options.chatOnly) drawSearchAfterRender?.();
   }
 
   function renderList(rows = []) {

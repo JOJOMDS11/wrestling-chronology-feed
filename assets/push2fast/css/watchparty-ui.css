@@ -527,3 +527,13 @@
   .jwpm-invite-room-row { align-items:flex-start; }
   .jwpm-invite-room-row .act { width:100%; }
 }
+
+/* Sala: usa a altura total da coluna de chat e mantém os quatro controles alinhados. */
+.jwpm-page.is-room .jwpm-chat-view{display:flex;flex-direction:column;height:100%;min-height:540px;min-width:0}
+.jwpm-page.is-room .jwpm-chat-view .jwpm-messages{flex:1 1 auto;min-height:280px;max-height:none;overflow:auto}
+.jwpm-page.is-room .jwpm-message-form{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto auto!important;align-items:center;gap:8px}
+.jwpm-page.is-room .jwpm-message-form input{min-width:0;width:100%}
+.jwpm-page.is-room .jwpm-sync-button{min-height:38px;padding:7px 9px;white-space:nowrap}
+.jwpm-youtube-player{width:100%;aspect-ratio:16/9;min-height:240px;background:#09070d;border-radius:9px;overflow:hidden}
+.jwpm-youtube-player iframe{width:100%!important;height:100%!important;border:0}
+@media(max-width:700px){.jwpm-page.is-room .jwpm-chat-view{min-height:420px}.jwpm-page.is-room .jwpm-chat-view .jwpm-messages{min-height:240px;max-height:55vh}.jwpm-page.is-room .jwpm-message-form{grid-template-columns:minmax(0,1fr) auto auto!important}.jwpm-page.is-room .jwpm-message-form input{grid-column:1/-1}}
