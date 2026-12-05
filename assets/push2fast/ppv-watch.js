@@ -482,6 +482,7 @@ import { mountWatchParty } from './watchparty-ui.js?v=20261205reference1';
     $('jwApp').hidden = false; $('jwGate').hidden = true;
     $('jwTitle').textContent = eventInfo.title || 'JOJO WATCH';
     if ($('jwTitleLive')) $('jwTitleLive').textContent = eventInfo.title || 'JOJO WATCH';
+    if ($('jwTitleLiveTV')) $('jwTitleLiveTV').textContent=eventInfo.title||'JOJO WATCH';
     if ($('jwSessionLabelPC')) $('jwSessionLabelPC').textContent=$('jwSessionLabel').textContent||'Sessão vinculada à sua conta JOJO';
     $('jwDescription').textContent = eventInfo.description || '';
     $('jwMeta').textContent = eventInfo.event_starts_at ? `Evento: ${formatDate(eventInfo.event_starts_at)}` : '';
@@ -576,6 +577,7 @@ import { mountWatchParty } from './watchparty-ui.js?v=20261205reference1';
       const online=Array.isArray(d.online)?d.online:[];
       $('jwChatStatus').textContent='Conectado como '+(d.name||'membro JOJO')+' · Online: '+online.map(m=>m.name).join(', ');
       const onlineLabel=$('jwCommunityOnline');if(onlineLabel)onlineLabel.textContent=online.length+' online';
+      const onlineTv=$('jwCommunityOnlineTV');if(onlineTv)onlineTv.textContent=online.length+' online';
     }catch(e){$('jwChatStatus').textContent=e.message;}
   }
   async function communityAction(action,payload={}) {
