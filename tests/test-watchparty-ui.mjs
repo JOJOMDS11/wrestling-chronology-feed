@@ -154,7 +154,7 @@ assert.ok(css.includes('"queue queue"') && css.includes('minmax(300px,340px)'), 
 assert.ok(css.includes('height:18px!important') && css.includes('.jwpm-private-toggle span'), 'room creation checkbox must remain compact and its label readable');
 assert.ok(css.includes('.jwpm-catalog-filters') && css.includes('.jwpm-has-pending-invites'), 'company/year chips and invitation highlight styles must be present');
 assert.ok(memberBackend.includes("action.endswith('_queue_add') and body.get('type')=='external' and not admin"), 'backend must reject external queue links from non-admin members');
-assert.ok(index.includes('core.js?v=20261205exploreparty5') && index.includes('watchparty-ui.css?v=20261205wp8'), 'Library must bust cache for the new Watch Party features');
+assert.ok(index.includes('core.js?v=20261205luchakingdom1') && index.includes('watchparty-ui.css?v=20261205wp8'), 'Library must bust cache for the new Watch Party features');
 assert.ok(watchHtml.includes('watchparty-ui.css?v=20261205wp8') && ppv.includes("watchparty-ui.js?v=20261205wp8"), 'standalone JOJO WATCH must load the new shared Watch Party modules');
 
 console.log('OK: Watch Party, member invitations, JOJO WATCH reference layout, PC/TV isolation and real PPV QR access tests passed.');
