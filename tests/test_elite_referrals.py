@@ -53,6 +53,16 @@ class EliteReferralTests(unittest.TestCase):
             self.assertEqual(updated['total'], 4)
             self.assertEqual(updated['used'], 2)
             self.assertEqual(updated['remaining'], 2)
+            member_data = jojo_chat.referral_info(self.db, self.member_id)
+            self.assertEqual(
+                [item['name'] for item in member_data['createdAccounts']],
+                ['Convidado Um', 'Convidado Dois'],
+            )
+            self.assertTrue(all(item['active'] for item in member_data['createdAccounts']))
+            self.assertEqual(
+                [item['createdAt'] for item in member_data['createdAccounts']],
+                [self.now + 1, self.now + 1],
+            )
 
             row = self.db.execute('SELECT * FROM members WHERE id=?', (self.member_id,)).fetchone()
             admin_data = jojo_chat.admin_public(row, self.now + 2, self.db)
