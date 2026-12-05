@@ -1,0 +1,25 @@
+/* JOJO Library player — larger, high-contrast controls and source labels */
+.j20-player-left .actions{gap:10px;padding:16px 18px 18px}
+.j20-player-left .actions .act{font-size:15px!important;line-height:1.3;min-height:44px;padding:12px 16px;font-weight:800}
+.j20-player-left .videoInfo{font-size:15px;line-height:1.55;padding:14px 16px;color:#e8def2}
+.j20-player-left #st11Controls{font-size:15px}
+.j20-player-left #st11Controls button,.j20-player-left #st11Controls span{font-size:15px;line-height:1.35}
+.j20-player-left #st11Controls button{min-height:40px;padding:8px 12px}
+.j20-player-left .st11-stage-label{font-size:16px;padding:8px 12px;font-weight:800}
+.j20-player-left .st11-source-strip{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 16px;border:1px solid #514365;border-radius:10px;background:#1d1a22;color:#f4edf9;font-size:15px;line-height:1.45}
+.j20-player-left .st11-source-strip>div{min-width:0;flex:1 1 360px}
+.j20-player-left .st11-source-strip>div>span{display:block;margin-bottom:8px;color:#fff;font-size:16px;font-weight:850}
+.j20-player-left #st11SourceChips{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.j20-player-left #st11SourceChips>*{font-size:14px!important;line-height:1.3;min-height:40px;padding:9px 13px;font-weight:750}
+.j20-player-left #st11SourceChips button,.j20-player-left #st11SourceChips a{border-radius:8px}
+.j20-player-left .st11-source-strip .autoControl{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:10px 13px;border-radius:9px;font-size:14px!important;font-weight:850;line-height:1.35}
+.j20-player-left .st11-source-strip .autoControl input{width:19px;height:19px;accent-color:#9a67df}
+.j20-player-left .st11-source-strip .sourceChoice{min-height:42px;padding:10px 14px;font-size:14px!important}
+@media(max-width:700px){
+ .j20-player-left .actions{padding:12px 8px;gap:8px}
+ .j20-player-left .actions .act{font-size:14px!important;min-height:44px;flex:1 1 auto;justify-content:center}
+ .j20-player-left .st11-source-strip{align-items:stretch;padding:13px;gap:12px}
+ .j20-player-left .st11-source-strip>div{flex-basis:100%}
+ .j20-player-left .st11-source-strip .autoControl,.j20-player-left .st11-source-strip .sourceChoice{width:100%;justify-content:center}
+ .j20-player-left #st11SourceChips>*{font-size:13px!important;min-height:40px}
+}
