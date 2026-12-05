@@ -2015,8 +2015,10 @@
       "updatedAt": "2026-12-05T19:48:14Z"
     },
     "official:roh:2026-12-04:final-battle-2026": {
-      "revision": 2,
-      "removed": [],
+      "revision": 3,
+      "removed": [
+        "bilibili|4801860747140096"
+      ],
       "added": [
         {
           "type": "okru",
@@ -2024,18 +2026,22 @@
           "url": "https://ok.ru/video/16694273706574",
           "label": "Adição manual · okru",
           "part": 0,
+          "partTotal": 0,
+          "thumbnail": "https://pic.bstarstatic.com/ugc/e4262e7c86857e1649e71d79d4ab96cb.jpg@720w_405h_1e_1c_90q"
+        },
+        {
+          "type": "bilibili",
+          "videoId": "4801860747140096",
+          "url": "https://www.bilibili.tv/en/video/4801860747140096",
+          "label": "Adição manual · bilibili",
+          "part": 0,
           "partTotal": 0
         }
       ],
       "sourceThumbnails": {
-        "bilibili|4801860747140096": "https://pic.bstarstatic.com/ugc/e4262e7c86857e1649e71d79d4ab96cb.jpg@720w_405h_1e_1c_90q",
         "bilibili|4801859952843264": "https://pic.bstarstatic.com/ugc/16dd83b38035c692219bd91b432f59c8.jpg@720w_405h_1e_1c_90q"
       },
       "sourceParts": {
-        "bilibili|4801860747140096": {
-          "part": 0,
-          "partTotal": 0
-        },
         "bilibili|4801859952843264": {
           "part": 0,
           "partTotal": 0
@@ -2043,7 +2049,7 @@
       },
       "sourceEmbeds": {},
       "thumbnailUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcEga6McLdvD_v5XDcWaHcfDA9ce_GKABj6pJJh4WzRNucPAsCzhbfeJc&s=10",
-      "updatedAt": "2026-12-05T20:03:09Z"
+      "updatedAt": "2026-12-05T21:56:00Z"
     },
     "manual1928:1e4be8be32807a4625fdb48c": {
       "revision": 1,
