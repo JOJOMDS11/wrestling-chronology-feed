@@ -630,3 +630,175 @@ body:not(.jw-dailymotion-tv):not(.jw-tv-runtime) #jwChatColumn .jojoChatMessages
   #jwChatColumn .jw-sidebar-tabs button{font-size:9px;padding:0 3px}
   body:not(.jw-tv-runtime) #jwChatColumn{width:100%;min-height:0}
 }
+
+
+/* Chat-only room mode for standalone JOJO WATCH; the library Watch Party keeps its queue. */
+#jwPartyMount .jwpm-chat-only,
+#jwPartyActiveMount .jwpm-chat-only {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  min-height:0;
+  height:100%;
+  max-height:calc(100vh - 120px);
+}
+#jwPartyMount .jwpm-chat-only .jwpm-content,
+#jwPartyActiveMount .jwpm-chat-only .jwpm-content,
+#jwPartyMount .jwpm-chat-only .jwpm-room-views,
+#jwPartyActiveMount .jwpm-chat-only .jwpm-room-views {
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  min-width:0;
+  min-height:0;
+}
+#jwPartyMount .jwpm-chat-only .jwpm-chat-view,
+#jwPartyActiveMount .jwpm-chat-only .jwpm-chat-view {
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  min-width:0;
+  min-height:0;
+}
+#jwPartyMount .jwpm-chat-only .jwpm-messages,
+#jwPartyActiveMount .jwpm-chat-only .jwpm-messages {
+  flex:1 1 auto;
+  min-height:180px;
+  max-height:none!important;
+  overflow-y:auto;
+}
+#jwPartyActiveMount .jwpm-panel,
+#jwPartyActiveMount .jwpm-add-section,
+#jwPartyActiveMount .jwpm-message,
+#jwPartyActiveMount .jwpm-message-form,
+#jwPartyActiveMount .jwpm-room-row,
+#jwPartyActiveMount .jwpm-room-copy,
+#jwPartyActiveMount .jwpm-section-head {
+  min-width:0;
+  max-width:100%;
+}
+#jwPartyActiveMount .jwpm-add-section {
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  padding:14px 16px;
+  border-radius:12px;
+}
+#jwPartyActiveMount .jwpm-add-section label {
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  gap:9px;
+  width:100%;
+  white-space:normal;
+  word-break:normal;
+  overflow-wrap:break-word;
+  line-height:1.4;
+}
+#jwPartyActiveMount .jwpm-add-section label input[type="checkbox"] {
+  flex:0 0 17px;
+  width:17px;
+  min-width:17px;
+}
+#jwPartyActiveMount .jwpm-message {
+  padding:10px 12px;
+  font-size:14px;
+  line-height:1.4;
+  word-break:normal;
+  overflow-wrap:break-word;
+}
+#jwPartyActiveMount .jwpm-message p {
+  font-size:14px;
+  line-height:1.4;
+  word-break:normal;
+  overflow-wrap:break-word;
+}
+#jwPartyActiveMount .jwpm-message img,
+#jwPartyActiveMount .jwpm-message-gif {
+  display:block;
+  width:auto;
+  max-width:100%;
+  height:auto;
+  max-height:240px;
+  border-radius:10px;
+  object-fit:contain;
+}
+#jwPartyActiveMount .jwpm-message-form {
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  gap:8px;
+  width:100%;
+  margin-top:8px;
+}
+#jwPartyActiveMount .jwpm-message-form input {
+  flex:1 1 auto;
+  width:100%;
+  min-width:0;
+  min-height:42px;
+  height:42px;
+  font-size:14px;
+}
+#jwPartyActiveMount .jwpm-message-form button {
+  flex:0 0 auto;
+  min-height:42px;
+  color:#f5eaff;
+  background:#30233f;
+  border:1px solid #725897;
+  border-radius:8px;
+}
+#jwPartyActiveMount .jwpm-message-form button:hover {
+  border-color:#e0bd60;
+  background:#49345e;
+}
+#jwPartyActiveMount .jwpm-panel button:not(:disabled) {
+  color:#f5eaff;
+  background:#30233f;
+  border:1px solid #725897;
+  border-radius:8px;
+}
+#jwPartyActiveMount .jwpm-panel button:hover:not(:disabled) {
+  border-color:#e0bd60;
+  color:#ffe7a6;
+}
+#jwPartyMount .jwpm-panel button,
+#jwPartyActiveMount .jwpm-panel button {
+  max-width:100%;
+  white-space:normal;
+  word-break:normal;
+  overflow-wrap:break-word;
+}
+#jwPartyMount .jwpm-add-section *,
+#jwPartyActiveMount .jwpm-add-section * {
+  min-width:0;
+  max-width:100%;
+  word-break:normal;
+  overflow-wrap:break-word;
+}
+#jwPartyActiveMount .jwpm-room-views {
+  grid-template-columns:1fr;
+}
+#jwPartyActiveMount ::-webkit-scrollbar {
+  width:7px;
+  height:7px;
+}
+#jwPartyActiveMount ::-webkit-scrollbar-track {
+  background:#171321;
+  border-radius:99px;
+}
+#jwPartyActiveMount ::-webkit-scrollbar-thumb {
+  background:linear-gradient(180deg,#7654a7,#b98a28);
+  border:1px solid #171321;
+  border-radius:99px;
+}
+@media(max-width:760px) {
+  #jwPartyMount .jwpm-chat-only,
+  #jwPartyActiveMount .jwpm-chat-only {
+    max-height:none;
+    height:auto;
+  }
+  #jwPartyMount .jwpm-chat-only .jwpm-messages,
+  #jwPartyActiveMount .jwpm-chat-only .jwpm-messages {
+    max-height:46vh!important;
+  }
+}
