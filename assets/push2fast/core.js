@@ -7,12 +7,12 @@ import {installPartial} from './partial-matches.js?v=20261204autolink2';
 import {installCompleteness,installAuditFilters} from './completeness.js?v=20116';
 import {install20} from './jojo20.js?v=2026120401';
 import {create_home} from './home.js?v=20261205wp2';
-import {create_player} from './player.js?v=2026120401';
-import {create_catalogue} from './catalogue.js?v=20261204cmllbucket1';
+import {create_player} from './player.js?v=20261205showmeta1';
+import {create_catalogue} from './catalogue.js?v=20261204cmllbucket1&smackfeed=20261205';
 import {create_editor_audit} from './editor-audit.js?v=2026120401';
-import {create_live} from './live.js?v=20261204eventedit1';
+import {create_live} from './live.js?v=20261205navbadge1';
 import {create_account} from './account.js?v=20261205referralhub2';
-import {create_community} from './community.js?v=20261205eliteadmin1';
+import {create_community} from './community.js?v=20261205individualsources1';
 
 installSpoilerGuard();
 (function(){'use strict';

@@ -90,3 +90,27 @@ test('CMLL is present in the selective company registry', () => {
   const source = readFileSync(new URL('../assets/push2fast/selective40.js', import.meta.url), 'utf8');
   assert.match(source, /cmll\s*:\s*['"]CMLL['"]/);
 });
+
+
+test('ISO event-feed dates are accepted and the Dec 4 SmackDown keeps its OK.ru source', () => {
+  const catalogue = readFileSync(new URL('../assets/push2fast/catalogue.js', import.meta.url), 'utf8');
+  const updates = JSON.parse(readFileSync(new URL('../updates.json', import.meta.url), 'utf8'));
+  const goodFilter = '/^\\d{4}-\\d{2}-\\d{2}$/';
+  const brokenFilter = '/^\\\\d{4}-\\\\d{2}-\\\\d{2}$/';
+  assert.ok(catalogue.split(goodFilter).length - 1 >= 2, 'central event and updates loaders must accept ISO dates');
+  assert.ok(!catalogue.includes(brokenFilter), 'date filters must not require a literal backslash before the year');
+  const smackDown = updates.events.find(event => event.company === 'wwe' && event.date === '2026-12-04' && /smackdown/i.test(event.title || ''));
+  assert.ok(smackDown, 'Dec 4 SmackDown must be present in the central updates feed');
+  assert.equal(smackDown.provisional, false);
+  assert.equal(smackDown.status, 'video_available');
+  assert.equal(smackDown.sources?.[0]?.type, 'okru');
+  assert.equal(smackDown.sources?.[0]?.videoId, '18430354262624');
+});
+
+test('public PPV cards can render product images and recover posters from both event feeds', () => {
+  const shop = readFileSync(new URL('../assets/push2fast/ppv.js', import.meta.url), 'utf8');
+  assert.ok(shop.includes('product.image_url'), 'product image_url must be rendered by the public shop card');
+  assert.ok(shop.includes('/api/library/events/catalog'), 'shop should consult the central event poster catalogue');
+  assert.ok(shop.includes("fetch('./updates.json?"), 'shop should recover posters from the updates feed');
+  assert.ok(shop.includes('linked?.poster_url') && shop.includes('linked?.poster'), 'shop should use the linked event poster as fallback');
+});

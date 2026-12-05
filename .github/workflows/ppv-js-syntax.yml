@@ -5,6 +5,14 @@ on:
     paths:
       - 'assets/push2fast/ppv-admin.js'
       - 'assets/push2fast/ppv-watch.js'
+      - 'assets/push2fast/ppv.js'
+      - 'jojovendas/server.js'
+      - '.github/workflows/ppv-js-syntax.yml'
+  pull_request:
+    paths:
+      - 'assets/push2fast/ppv-admin.js'
+      - 'assets/push2fast/ppv-watch.js'
+      - 'assets/push2fast/ppv.js'
       - 'jojovendas/server.js'
       - '.github/workflows/ppv-js-syntax.yml'
   workflow_dispatch:
@@ -21,5 +29,6 @@ jobs:
       - name: Validate JOJO PPV scripts
         run: |
           node --check assets/push2fast/ppv-admin.js
+          node --check assets/push2fast/ppv.js
           node --check assets/push2fast/ppv-watch.js
           node --check jojovendas/server.js

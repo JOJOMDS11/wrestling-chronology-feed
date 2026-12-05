@@ -26,7 +26,7 @@ async function jojoFetchCentralEvents(){
   if(!response.ok)return;const data=await response.json();if(!Array.isArray(data.events))return;
   for(const e of data.events){
    const id=String(e.event_id||''),date=String(e.event_date||'').slice(0,10),company=String(e.company||'').toLowerCase(),title=String(e.title||'').trim();
-   if(!id||!title||!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)||!__jojoRuntime.codes.includes(company))continue;
+   if(!id||!title||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!__jojoRuntime.codes.includes(company))continue;
    const row={id,company,date,year:Number(date.slice(0,4)),title,show:e.show_name||'PPV',event_starts_at:e.event_starts_at||null,poster:e.poster_url||'',official_url:e.official_url||'',status:e.source_status==='video_available'?'video_found_unvalidated':(e.source_status||'reference'),provisional:false,sources:[]};
    const old=__jojoRuntime.state.updates.find(x=>String(x.id||'')===id);
    if(old){const status=(e.source_status==='video_available'&&(old.sources||[]).length)?'video_available':row.status;Object.assign(old,row,{status,poster:row.poster||old.poster||old.thumbnail||'',sources:old.sources||[]});}
@@ -34,7 +34,7 @@ async function jojoFetchCentralEvents(){
   }
  }catch(e){console.warn('[JOJO central events] API indisponível:',e.message);}
 }
-function fetchUpdates(){__jojoRuntime.state.jl182UpdatesFresh=false;return (0,__jojoRuntime.jojoFetchSchedule)().then(()=>fetch('./updates.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('Sem arquivo de atualizações');return r.json()}).then(function(p){__jojoRuntime.state.jl182UpdatesFresh=Array.isArray(p.events);__jojoRuntime.state.updates=Array.isArray(p.events)?p.events.filter(function(x){return __jojoRuntime.codes.indexOf(x.company)>=0&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x.date||'')}):[]}).catch(function(){if(!Array.isArray(__jojoRuntime.state.updates))__jojoRuntime.state.updates=[]})).then(async()=>{__jojoRuntime.state.updates=(0,__jojoRuntime.jojoReconcileSchedule)(__jojoRuntime.state.updates);(0,__jojoRuntime.jojo12ConfirmNxt)(__jojoRuntime.state.updates);(0,__jojoRuntime.jojoSeedAgenda)();await jojoFetchCentralEvents()})}
+function fetchUpdates(){__jojoRuntime.state.jl182UpdatesFresh=false;return (0,__jojoRuntime.jojoFetchSchedule)().then(()=>fetch('./updates.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('Sem arquivo de atualizações');return r.json()}).then(function(p){__jojoRuntime.state.jl182UpdatesFresh=Array.isArray(p.events);__jojoRuntime.state.updates=Array.isArray(p.events)?p.events.filter(function(x){return __jojoRuntime.codes.indexOf(x.company)>=0&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||'')}):[]}).catch(function(){if(!Array.isArray(__jojoRuntime.state.updates))__jojoRuntime.state.updates=[]})).then(async()=>{__jojoRuntime.state.updates=(0,__jojoRuntime.jojoReconcileSchedule)(__jojoRuntime.state.updates);(0,__jojoRuntime.jojo12ConfirmNxt)(__jojoRuntime.state.updates);(0,__jojoRuntime.jojoSeedAgenda)();await jojoFetchCentralEvents()})}
 
 function jojo12ConfirmNxt(rows){
  var date='2026-11-24',url='https://www.wwe.com/shows/wwenxt/2026-11-24';

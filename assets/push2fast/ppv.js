@@ -37,8 +37,7 @@
     return !!(companyMatch||showMatch);
   }
   function updatePpvNavIndicator(markSeen=false) {
-    const ids=[...new Set(products.filter(p=>p&&p.event_id).map(eventKey).filter(Boolean))];
-    const favoriteIds=[...new Set(products.filter(p=>p&&p.event_id&&favoriteCompanyMatch(p)).map(eventKey).filter(Boolean))];
+    const ids=[...new Set(products.filter(p=>p&&!p.isOwnedHistory&&!String(p.id||'').startsWith('owned-')).map(eventKey).filter(Boolean))];
     const memberId=String(favoriteCompanyState.memberId||'');
     const key=memberId?'jojo_person_'+memberId+'_jojo_ppv_seen_v1':'';
     let seen={};
@@ -47,17 +46,18 @@
       if(!Object.keys(seen).length){ids.forEach(id=>seen[id]=true);try{localStorage.setItem(key,JSON.stringify(seen))}catch(_){}}
       else if(markSeen){ids.forEach(id=>seen[id]=true);try{localStorage.setItem(key,JSON.stringify(seen))}catch(_){}}
     }
-    const count=key?favoriteIds.filter(id=>!seen[id]).length:0;
+    const count=key?ids.filter(id=>!seen[id]).length:0;
     const live=products.some(isLiveNow);
     tab.classList.toggle('jojo-ppv-tab-live',live);
+    tab.classList.toggle('jojo-ppv-tab-new',count>0);
     let badge=tab.querySelector('.jojo-ppv-nav-count');
     if(count>0){
       if(!badge){badge=document.createElement('span');badge.className='jojo-ppv-nav-count';tab.append(badge);}
       badge.textContent=' ('+count+')';badge.hidden=false;
-      tab.setAttribute('aria-label','PPVs · '+count+' novo(s) evento(s) das suas companhias favoritas'+(live?' · há transmissão ao vivo':''));
+      tab.setAttribute('aria-label','Loja · '+count+' item(ns) novo(s)'+(live?' · há transmissão ao vivo':''));
     }else{
       if(badge)badge.remove();
-      tab.setAttribute('aria-label',live?'PPVs · há transmissão ao vivo':'PPVs');
+      tab.setAttribute('aria-label',live?'Loja · há transmissão ao vivo':'Loja');
     }
   }
 
@@ -121,6 +121,7 @@
     }
     panel.hidden=false;
     tab.setAttribute('aria-pressed','true');
+    updatePpvNavIndicator(true);
     document.querySelectorAll('.jojoTabs button').forEach(b=>{if(b!==tab)b.setAttribute('aria-pressed','false')});
     window.scrollTo({top:0,behavior:'instant'});
     loadCatalog();
@@ -145,9 +146,11 @@
     try {
       const token=memberToken();
       const headers={Authorization:`Bearer ${token}`};
-      const [catalog, mine]=await Promise.all([
+      const [catalog, mine, feed, central]=await Promise.all([
         request('/api/ppv/catalog'),
-        request('/api/ppv/library/my-access',{headers})
+        request('/api/ppv/library/my-access',{headers}),
+        fetch('./updates.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():({events:[]})).catch(()=>({events:[]})),
+        fetch(VENDAS+'/api/library/events/catalog?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():({events:[]})).catch(()=>({events:[]}))
       ]);
       products=catalog.products||[]; accesses=mine.access||[];
       // Keep purchased events visible even after an offer is paused or removed from the sale catalog.
@@ -157,10 +160,27 @@
           id:`owned-${access.id}`,event_id:access.event_id,name:access.product_name||access.event_title||'Acesso PPV',
           company:access.company||'',event_title:access.event_title||access.product_name||'Acesso PPV',description:access.product_description||access.note||'Acesso adquirido e vinculado à sua conta JOJO.',
           billing_type:access.billing_type||'single',scope_type:access.scope_type,scope_key:access.scope_key,
-          price_cents:access.price_cents,poster_url:access.poster_url,event_date:access.event_date,
+          price_cents:access.price_cents,poster_url:access.poster_url||access.event_poster_url||access.image_url||'',event_date:access.event_date,
           event_starts_at:access.event_starts_at,access_open_at:access.access_open_at,access_close_at:access.access_close_at,
           watch_enabled:access.watch_enabled,featured:access.featured,library_card_id:access.library_card_id||'',wikipedia_url:access.wikipedia_url||'',isOwnedHistory:true
         });
+      }
+      // Recover event artwork from the shared event feed when a PPV product has no saved cover.
+      const eventRows=[...(Array.isArray(central?.events)?central.events:[]),...(Array.isArray(feed?.events)?feed.events:[])];
+      for(const product of products){
+        const eventId=String(product.event_id||'');
+        const direct=eventRows.find(event=>eventId&&String(event.id||event.event_id||'')===eventId);
+        const date=String(product.event_date||product.event_starts_at||'').slice(0,10);
+        const company=normCompany(product.company||product.company_name||'');
+        const title=normCompany(product.event_title||product.name||'');
+        const linked=direct||eventRows.find(event=>{
+          if(!date||String(event.date||event.event_date||'').slice(0,10)!==date)return false;
+          if(company&&normCompany(event.company||'')!==company)return false;
+          const candidate=normCompany(event.title||event.name||'');
+          return !title||!candidate||title===candidate||title.includes(candidate)||candidate.includes(title);
+        });
+        const cover=product.poster_url||product.event_poster_url||product.image_url||product.thumbnail||product.cover_url||product.poster||linked?.poster_url||linked?.event_poster_url||linked?.poster||linked?.thumbnail||linked?.image_url||'';
+        if(cover)product.poster_url=cover;
       }
       page=1;
       updatePpvNavIndicator(!panel.hidden);
@@ -205,7 +225,7 @@
     card.dataset.productId=String(product.id||''); card.dataset.accessState=state.state;
     const cover=document.createElement('div');cover.className='jojo-ppv-cover';
     const isWorldsEnd=/worlds\s*end/i.test(`${product.event_title||''} ${product.name||''}`);
-    const posterUrl=product.poster_url||product.event_poster_url||'';
+    const posterUrl=product.poster_url||product.event_poster_url||product.image_url||product.thumbnail||product.cover_url||product.poster||'';
     if(posterUrl){const img=document.createElement('img');img.src=posterUrl;img.alt=`Capa de ${product.event_title||product.name}`;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>{img.remove();cover.textContent='JOJO PPV'};cover.append(img)}else cover.textContent='JOJO PPV';
     if(product.featured){const tag=document.createElement('span');tag.className='jojo-ppv-featured';tag.textContent='⭐ EM DESTAQUE';cover.append(tag)}
     if(isLiveNow(product)){const live=document.createElement('span');live.className='jojo-ppv-live-badge';live.textContent='● AO VIVO';cover.append(live)}
