@@ -26,6 +26,9 @@ on:
       - 'assets/push2fast/account.js'
       - 'assets/push2fast/home.js'
       - 'index.html'
+      - 'jojo-watch.html'
+      - 'assets/push2fast/ppv-watch.js'
+      - 'jojovendas/server.js'
       - 'tests/test-watchparty-ui.mjs'
       - '.github/workflows/jojo-watchparty-tests.yml'
   workflow_dispatch:
