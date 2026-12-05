@@ -1233,10 +1233,14 @@ app.get('/api/tv/me/access', ppvTvRequireDevice, async (req, res) => {
                 p.name AS product_name, p.description AS product_description,
                 p.price_cents, p.billing_type
             FROM public.ppv_entitlements a
-            LEFT JOIN public.ppv_events e ON e.event_id=a.event_id
+            JOIN public.ppv_events e ON (
+                (a.scope_type='event' AND e.event_id=a.event_id)
+                OR (a.scope_type IN ('show','team') AND lower(a.scope_key)=lower(e.company || ':' || COALESCE(e.show_name,'')))
+                OR (a.scope_type='company' AND lower(a.scope_key)=lower(e.company))
+            )
             LEFT JOIN public.ppv_products p ON p.id=a.product_id
             WHERE a.member_id=$1 AND a.status='active' AND a.valid_from<=NOW()
-              AND (a.valid_until IS NULL OR a.valid_until>NOW())
+              AND (a.valid_until IS NULL OR a.valid_until>NOW()) AND e.archived_at IS NULL
             ORDER BY COALESCE(e.event_starts_at, e.event_date::timestamptz) ASC NULLS LAST`,
             [String(req.ppvTvDevice.member_id)]);
         return res.json({ success: true, access: rows });
@@ -1387,10 +1391,14 @@ app.get('/api/ppv/library/my-access', ppvLibraryAuth(false), async (req, res) =>
                 p.name AS product_name, p.description AS product_description,
                 p.price_cents, p.billing_type
             FROM public.ppv_entitlements a
-            LEFT JOIN public.ppv_events e ON e.event_id = a.event_id
+            JOIN public.ppv_events e ON (
+                (a.scope_type='event' AND e.event_id=a.event_id)
+                OR (a.scope_type IN ('show','team') AND lower(a.scope_key)=lower(e.company || ':' || COALESCE(e.show_name,'')))
+                OR (a.scope_type='company' AND lower(a.scope_key)=lower(e.company))
+            )
             LEFT JOIN public.ppv_products p ON p.id = a.product_id
             WHERE a.member_id = $1 AND a.status = 'active' AND a.valid_from <= NOW()
-              AND (a.valid_until IS NULL OR a.valid_until > NOW())
+              AND (a.valid_until IS NULL OR a.valid_until > NOW()) AND e.archived_at IS NULL
             ORDER BY COALESCE(e.event_starts_at, e.event_date::timestamptz) ASC NULLS LAST`,
             [String(req.ppvLibraryMember.id)]);
         res.set('Cache-Control', 'no-store');
