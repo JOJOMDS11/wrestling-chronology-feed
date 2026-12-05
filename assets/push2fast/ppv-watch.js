@@ -830,6 +830,6 @@ import { mountWatchParty } from './watchparty-ui.js?v=20261205wpfix1';
     }catch(error){showPlayerMessage(error.message||'Não foi possível voltar à Library.');button.disabled=false;}
   });
   $('jwStop').addEventListener('click', () => { stopPlayer(); showPlayerMessage('Reprodução parada neste dispositivo.'); setState('PARADO'); });
-  window.addEventListener('pagehide', event => { clearInterval(pollTimer); clearInterval(countdownTimer); clearInterval(chatTimer); clearInterval(roomTimer); clearInterval(fallbackWatchTimer); if (!event.persisted) { closeViewerSession(); clearInterval(sessionHeartbeatTimer); stopPlayer(); } });
+  window.addEventListener('pagehide', event => { clearInterval(pollTimer); clearInterval(countdownTimer); clearInterval(chatTimer); clearInterval(roomTimer); clearInterval(fallbackWatchTimer); clearInterval(partyInvitePollTimer); if (!event.persisted) { closeViewerSession(); clearInterval(sessionHeartbeatTimer); stopPlayer(); } });
   start();
 })();
