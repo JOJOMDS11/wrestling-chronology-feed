@@ -2504,10 +2504,6 @@ def main():
     server((HOST, PORT), Handler).serve_forever(poll_interval=0.5)
 
 
-if __name__ == '__main__':
-    main()
-
-
 def review_state():
     raw = read_json(REVIEW_FILE, {})
     if not isinstance(raw, dict):
