@@ -1234,6 +1234,12 @@ def create_review_event(now, body, ip):
         source_meta = body.get('sourceMetadata') or {}
         if not isinstance(source_meta, dict):
             raise ValueError('Metadados da fonte inválidos')
+        cagematch_id = str(body.get('cagematchId') or '').strip()
+        if cagematch_id and not re.fullmatch(r'\d{1,12}', cagematch_id):
+            raise ValueError('ID CAGEMATCH inválido')
+        cagematch_url = str(body.get('cagematchUrl') or '').strip()
+        if cagematch_url and (urlsplit(cagematch_url).hostname or '').lower() not in {'cagematch.net', 'www.cagematch.net'}:
+            raise ValueError('URL CAGEMATCH inválida')
         source_meta = {
             'platform': str(source_meta.get('platform') or '')[:30],
             'videoId': str(source_meta.get('videoId') or '')[:80],
@@ -1267,7 +1273,7 @@ def create_review_event(now, body, ip):
         record = {
             'id': event_id, 'company': company, 'date': date, 'year': parsed_date.year,
             'title': title, 'aliases': clean_aliases, 'show': show, 'category': category,
-            'eventType': event_type, 'description': description, 'sources': [],
+            'eventType': event_type, 'description': description, 'cagematchId': cagematch_id, 'cagematchUrl': cagematch_url, 'sources': [],
             'thumbnail': thumb, 'sourceThumbnail': thumb,
             'thumbnailSource': 'video_source' if thumb else '',
             'scheduled': False, 'manual': True, 'identificationStatus': 'pending_review',
@@ -1279,7 +1285,7 @@ def create_review_event(now, body, ip):
         with os.fdopen(fd, 'a', encoding='utf-8') as f:
             f.write(json.dumps({'at': iso_utc(now), 'action': 'review_event_create',
                                 'eventId': event_id, 'company': company, 'date': date,
-                                'source': source_meta}, ensure_ascii=False) + '\n')
+                                'source': source_meta, 'cagematchId': cagematch_id}, ensure_ascii=False) + '\n')
         return 201, {'message': 'Evento criado na cronologia da Oracle; a fonte ainda precisa de aprovação separada', 'event': record}
     except (ValueError, TypeError, OSError) as exc:
         if isinstance(exc, OSError):
