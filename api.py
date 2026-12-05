@@ -1567,12 +1567,14 @@ def _monitor_safe_profile(item):
         'enabled': status == 'active',
         'status': status,
         'sourceType': str(item.get('sourceType') or detail['sourceType']),
+        'adapterSupported': detail['platform'] in ('okru', 'dailymotion'),
         'permanentId': item.get('permanentId') or detail['permanentId'],
         'companies': _safe_source_tags(item.get('companies'), MONITOR_SOURCE_COMPANIES, 'companhias'),
         'categories': _safe_source_tags(item.get('categories'), MONITOR_SOURCE_CATEGORIES, 'categorias'),
         'priority': item.get('priority') if item.get('priority') in MONITOR_SOURCE_PRIORITIES else 'medium',
         'notes': str(item.get('notes') or item.get('note') or '')[:800],
         'videoCount': item.get('videoCount') if type(item.get('videoCount')) is int and item.get('videoCount') >= 0 else None,
+        'videoCountApproximate': item.get('videoCountApproximate') is True,
         'videosAnalyzed': item.get('videosAnalyzed') if type(item.get('videosAnalyzed')) is int and item.get('videosAnalyzed') >= 0 else None,
         'matchesIdentified': item.get('matchesIdentified') if type(item.get('matchesIdentified')) is int and item.get('matchesIdentified') >= 0 else None,
         'matchesLinked': item.get('matchesLinked') if type(item.get('matchesLinked')) is int and item.get('matchesLinked') >= 0 else None,
@@ -1641,7 +1643,7 @@ def manage_monitor_source(now, body, ip):
                 if not isinstance(item, dict) or item.get('status') == 'removed':
                     continue
                 old = _monitor_source_details(str(item.get('url') or ''), item.get('platform') or 'auto')
-                if old['url'].rstrip('/') == canonical or (details.get('permanentId') and old['platform'] == details['platform'] and old.get('permanentId') == details['permanentId']):
+                if old['url'].rstrip('/') == canonical or (permanent_id and old['platform'] == details['platform'] and str(old.get('permanentId') or '').lstrip('@') == permanent_id.lstrip('@')):
                     return 409, {'message': 'Essa fonte já está cadastrada', 'duplicate': True, 'sourceId': item.get('id')}
             entry = {
                 'id': 'source-' + hashlib.sha256((details['platform'] + '|' + canonical).encode('utf-8')).hexdigest()[:18],
