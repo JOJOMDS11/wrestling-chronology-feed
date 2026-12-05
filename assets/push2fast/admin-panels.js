@@ -1,4 +1,4 @@
-import {isSelective} from './selective40.js?v=20261204cmll1';
+import {isSelective,companyPrograms} from './selective40.js?v=20261205reviewfix1';
 import {youkuSpec,youkuSource,biliSpec,vkSpec,normalizedVideo} from './video38.js?v=2026120401';
 import {dailymotionSpec as manualDm38} from './dailymotion.js?v=20116';
 import {linkGroup,searchOptions} from './free-search.js?v=2026120238';
@@ -268,7 +268,7 @@ function am191Organize(panel){
  am191Organize(document.getElementById("reviewPanel"));
  const dmMonitor=mountDmMonitor(__jojoRuntime);
  var metaSelected=null,candidateLoadState='idle';
- var cfg='', candidates=[], approvedIds=new Set(), selectedId='', selectedPlatform='okru', selectedManualUrl='', DKEY='jojo_am_dismissed', AUTO_MS=300000;
+ var cfg='', candidates=[], approvedIds=new Set(), selectedCandidate=null, selectedId='', selectedPlatform='okru', selectedManualUrl='', DKEY='jojo_am_dismissed', AUTO_MS=300000;
  var TKEY='jojo_am_trash',PKEY='jojo_am_purged',THKEY='jojo_am_thumbs',trashMode=false,reviewKeySession='';
  function readJ(k,def){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v&&typeof v==='object'?v:def}catch(e){return def}}
  var trash=readJ(TKEY,{});if(Array.isArray(trash))trash={};
@@ -652,7 +652,7 @@ function am191Organize(panel){
   })
  }
  function openTrash(on){trashMode=!!on;render();var top=panel.querySelector('.reviewHead');if(top&&top.scrollIntoView)top.scrollIntoView({block:'start'})}
- var selectedCandidate=null,reviewEvents=[],allReviewCandidates=[],reviewRequest=0,reviewLoading=false;
+ var reviewEvents=[],allReviewCandidates=[],reviewRequest=0,reviewLoading=false;
   function installReviewCreate1946(){
     const R=__jojoRuntime,help=R.$('reviewEventHelp');if(!help||R.$('reviewCreateEvent'))return;
    let currentHint=null;
