@@ -1984,6 +1984,76 @@
       "sourceEmbeds": {},
       "thumbnailUrl": "https://www.wwe.com/f/styles/wwe_16_9_s/public/video/thumb/2026/12/dchisd1424_01_yt_rev_1.jpg",
       "updatedAt": "2026-12-05T15:36:50Z"
+    },
+    "manual:roh:2026-12-04:d0c8fd7c0e858c4a": {
+      "revision": 3,
+      "removed": [
+        "okru|16694273706574"
+      ],
+      "added": [],
+      "sourceThumbnails": {},
+      "sourceParts": {},
+      "sourceEmbeds": {},
+      "thumbnailUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpy97Zs3Ohajoo8rjj5iRaEbTgFT3tCr8fk7VfQjxK-OjVSNO--Yk0hXQ&s=10",
+      "updatedAt": "2026-12-05T19:53:54Z"
+    },
+    "tna:2005-11-13:ppv:genesis": {
+      "revision": 1,
+      "removed": [
+        "youtube|QjQzKqF2_RQ"
+      ],
+      "added": [],
+      "sourceThumbnails": {},
+      "sourceParts": {
+        "archive|https://archive.org/download/tnappv/2005/TNA%20Genesis%202005.mp4": {
+          "part": 0,
+          "partTotal": 0
+        }
+      },
+      "sourceEmbeds": {},
+      "thumbnailUrl": "",
+      "updatedAt": "2026-12-05T19:48:14Z"
+    },
+    "official:roh:2026-12-04:final-battle-2026": {
+      "revision": 2,
+      "removed": [],
+      "added": [
+        {
+          "type": "okru",
+          "videoId": "16694273706574",
+          "url": "https://ok.ru/video/16694273706574",
+          "label": "Adição manual · okru",
+          "part": 0,
+          "partTotal": 0
+        }
+      ],
+      "sourceThumbnails": {
+        "bilibili|4801860747140096": "https://pic.bstarstatic.com/ugc/e4262e7c86857e1649e71d79d4ab96cb.jpg@720w_405h_1e_1c_90q",
+        "bilibili|4801859952843264": "https://pic.bstarstatic.com/ugc/16dd83b38035c692219bd91b432f59c8.jpg@720w_405h_1e_1c_90q"
+      },
+      "sourceParts": {
+        "bilibili|4801860747140096": {
+          "part": 0,
+          "partTotal": 0
+        },
+        "bilibili|4801859952843264": {
+          "part": 0,
+          "partTotal": 0
+        }
+      },
+      "sourceEmbeds": {},
+      "thumbnailUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcEga6McLdvD_v5XDcWaHcfDA9ce_GKABj6pJJh4WzRNucPAsCzhbfeJc&s=10",
+      "updatedAt": "2026-12-05T20:03:09Z"
+    },
+    "manual1928:1e4be8be32807a4625fdb48c": {
+      "revision": 1,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "sourceParts": {},
+      "sourceEmbeds": {},
+      "thumbnailUrl": "https://www.njpw.co.jp/wp-content/uploads/2026/11/crs_677051_9.jpg",
+      "updatedAt": "2026-12-05T20:09:28Z"
     }
   },
   "manualEvents": {
@@ -2110,6 +2180,38 @@
         "description": ""
       },
       "createdAt": "2026-12-05T00:29:24Z"
+    },
+    "manual:roh:2026-12-04:d0c8fd7c0e858c4a": {
+      "id": "manual:roh:2026-12-04:d0c8fd7c0e858c4a",
+      "company": "roh",
+      "date": "2026-12-04",
+      "year": 2026,
+      "title": "Final Battle",
+      "aliases": [],
+      "show": "Final Battle",
+      "category": "unclassified",
+      "eventType": "uncertain",
+      "description": "",
+      "cagematchId": "",
+      "cagematchUrl": "",
+      "sources": [],
+      "thumbnail": "https://iv.okcdn.ru/videoPreview?id=19390737025614&type=37&idx=2&scl=4&tkn=JxMthGu6aiea7ntv85sbVHgwWgI&fn=external_8",
+      "sourceThumbnail": "https://iv.okcdn.ru/videoPreview?id=19390737025614&type=37&idx=2&scl=4&tkn=JxMthGu6aiea7ntv85sbVHgwWgI&fn=external_8",
+      "thumbnailSource": "video_source",
+      "scheduled": false,
+      "manual": true,
+      "identificationStatus": "pending_review",
+      "sourceMetadata": {
+        "platform": "okru",
+        "videoId": "16694273706574",
+        "url": "https://ok.ru/video/16694273706574",
+        "title": "ROH.Final.Battle.2026.12.04.1080p.h264",
+        "profile": "",
+        "publishedAt": "",
+        "duration": "",
+        "description": ""
+      },
+      "createdAt": "2026-12-05T18:05:30Z"
     }
   }
 }
