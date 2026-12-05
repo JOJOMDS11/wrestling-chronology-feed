@@ -1688,14 +1688,20 @@ app.post('/api/library/ppv-admin/products/save', ppvLibraryAuth(true), async (re
         (billing === 'single' && (scope !== 'event' || months != null)) ||
         (billing === 'subscription' && (scope === 'event' || days != null || !Number.isInteger(months) || months < 1 || months > 120)) ||
         (imageUrl && (!/^https:\/\//i.test(imageUrl) || imageUrl.length > 2000)) ||
-        (scope === 'event' && (!eventId || !/^\d{4}-\d{2}-\d{2}$/.test(eventDate)))) {
+        (scope === 'event' && !eventId)) {
         return res.status(400).json({ success: false, message: 'Dados inválidos. Compra única exige evento; assinatura exige show/time e duração de 1 a 120 meses. Preço mínimo R$ 1,00.' });
     }
     try {
         if (eventId) {
-            const event = await db.one('SELECT event_id FROM public.ppv_events WHERE event_id=$1', [eventId]);
+            const event = await db.one('SELECT event_id, event_date FROM public.ppv_events WHERE event_id=$1', [eventId]);
             if (!event) return res.status(404).json({ success: false, message: 'Evento não encontrado.' });
-            await db.rows('UPDATE public.ppv_events SET event_date=$2::date, sale_enabled=TRUE, updated_at=NOW() WHERE event_id=$1', [eventId,eventDate]);
+
+            const validEventDate = /^\d{4}-\d{2}-\d{2}$/.test(eventDate);
+            if (validEventDate) {
+                await db.rows('UPDATE public.ppv_events SET event_date=$2::date, sale_enabled=TRUE, updated_at=NOW() WHERE event_id=$1', [eventId,eventDate]);
+            } else {
+                await db.rows('UPDATE public.ppv_events SET sale_enabled=TRUE, updated_at=NOW() WHERE event_id=$1', [eventId]);
+            }
         }
         let row;
         if (productId) {
