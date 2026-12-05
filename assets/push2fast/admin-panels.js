@@ -411,7 +411,7 @@ function am191Organize(panel){
     const tagText=[...(p.companies||[]),...(p.categories||[])].join(' · ')||'—';
     const tags=make('span',tagText,'jf42-source-stat');
     const link=make('a',p.url.replace(/^https:\/\//,''));link.href=p.url;link.target='_blank';link.rel='noopener noreferrer';link.title=p.url;
-    const stats=make('div','Total: '+(p.videoCount==null?'não disponível':String(p.videoCount))+' · Analisados: '+(p.videosAnalyzed==null?'não disponível':String(p.videosAnalyzed))+' · Lutas: '+(p.matchesIdentified==null?'não disponível':String(p.matchesIdentified))+' · Vinculadas: '+(p.matchesLinked==null?'não disponível':String(p.matchesLinked)),'jf42-source-stat');
+    const stats=make('div','Total: '+(p.videoCount==null?'não disponível':((p.videoCountApproximate?'~':'')+String(p.videoCount)))+' · Analisados: '+(p.videosAnalyzed==null?'não disponível':String(p.videosAnalyzed))+' · Lutas: '+(p.matchesIdentified==null?'não disponível':String(p.matchesIdentified))+' · Vinculadas: '+(p.matchesLinked==null?'não disponível':String(p.matchesLinked)),'jf42-source-stat');
     const latest=make('span',p.latestPublication?new Date(p.latestPublication).toLocaleDateString('pt-BR'):'não disponível');
     const checkedValue=p.lastVerifiedAt||check.checkedAt||report.checkedAt;
     const checked=make('span',checkedValue?new Date(checkedValue).toLocaleString('pt-BR'):'não disponível');
@@ -421,7 +421,7 @@ function am191Organize(panel){
     cells.forEach(value=>{const td=make('td');td.append(value);row.append(td);});
     const actions=make('td'),actionWrap=make('div','','ja38-actions');
     const open=make('a','↗ Perfil','act secondary');open.href=p.url;open.target='_blank';open.rel='noopener noreferrer';actionWrap.append(open);
-    if(p.platform==='okru'||p.platform==='dailymotion'){
+    if(p.adapterSupported&&(p.platform==='okru'||p.platform==='dailymotion'||p.platform==='youku')){
      const view=make('button','Consultar vídeos','act secondary');view.type='button';view.onclick=()=>__jojoRuntime.jf42Inspect?.(p.id);actionWrap.append(view);
     }
     if(status==='active'){
