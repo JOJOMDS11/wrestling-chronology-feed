@@ -40,8 +40,25 @@
     }
   }
 
+  // The immersive layout belongs to a TV runtime, not to every browser that opens a Dailymotion route.
+  // The native JOJO Android TV app uses an Android WebView; Smart-TV browsers expose their platform in the UA.
+  // An explicit query marker is also supported for future native shells without changing event URL paths.
+  function isTvRuntime() {
+    const search = String(location.search || '');
+    if (/(?:^|[?&])jojo_tv=1(?:&|$)/i.test(search)) return true;
+
+    const ua = typeof navigator !== 'undefined' ? String(navigator.userAgent || '') : '';
+    const tvUserAgent = /Android\\s*TV|Google\\s*TV|SMART-TV|SmartTV|Tizen|webOS|Web0S|HbbTV|BRAVIA|SHIELD\\s+Android\\s+TV|AFT[A-Z0-9]*|MiTV|Viera|NetCast/i;
+    if (tvUserAgent.test(ua)) return true;
+
+    // Android WebView is how the JOJO TV app hosts this page. Ordinary desktop browsers
+    // and Android Chrome/Safari do not satisfy this check.
+    return /\\bAndroid\\b/i.test(ua) && /;\\s*wv\\)/i.test(ua);
+  }
+
   // Exposed for deterministic regression tests and diagnostics only.
   ns.parseRoute = parseRoute;
+  ns.isTvRuntime = isTvRuntime;
 
   const stage = document.getElementById('jwStage');
   const frame = document.getElementById('jwFrame');
@@ -181,6 +198,11 @@
   }
 
   function inspectFrame() {
+    // A Dailymotion source can also be watched on a desktop. Only TV runtimes get the immersive shell.
+    if (!isTvRuntime()) {
+      deactivate();
+      return;
+    }
     if (frame.hidden) {
       deactivate();
       return;
