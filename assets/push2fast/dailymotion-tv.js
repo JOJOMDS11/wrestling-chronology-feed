@@ -53,7 +53,7 @@
 
     // Android WebView is how the JOJO TV app hosts this page. Ordinary desktop browsers
     // and Android Chrome/Safari do not satisfy this check.
-    return /\bAndroid\b/i.test(ua) && /;\s*wv\\)/i.test(ua);
+    return /\bAndroid\b/i.test(ua) && /;\s*wv\)/i.test(ua);
   }
 
   // Exposed for deterministic regression tests and diagnostics only.
