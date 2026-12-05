@@ -264,49 +264,7 @@ function am191Organize(panel){
 
 
  function reviewClassify1946(c){return classifyVideo1946(c)}
- function installReviewCreate1946(){
-  const R=__jojoRuntime,help=R.$('reviewEventHelp');if(!help||R.$('reviewCreateEvent'))return;
-  const button=document.createElement('button');button.id='reviewCreateEvent';button.type='button';button.className='act secondary';button.textContent='+ Criar evento na cronologia usando estes dados';button.hidden=true;help.after(button);
-  const dlg=document.createElement('dialog');dlg.id='reviewCreateEventDialog';dlg.className='reviewDialog';
-  dlg.innerHTML='<form id="reviewCreateEventForm" class="reviewForm"><h3>＋ Preparar evento na cronologia</h3><p class="reviewHint">Revise os campos. O evento será criado sem fonte; a aprovação do vídeo continua separada.</p><label>Nome do evento<input id="reviewCreateTitle" maxlength="180" required></label><label>Data do evento<input id="reviewCreateDate" type="date" required></label><label>Programa / show<input id="reviewCreateShow" maxlength="80" required></label><label>Tipo de conteúdo<select id="reviewCreateType"><option value="uncertain">Tipo incerto — revisar</option><option value="full_show">Show completo</option><option value="ppv">PPV</option><option value="special">Especial</option><option value="tournament">Torneio</option><option value="match">Luta individual</option><option value="match_compilation">Compilação de lutas</option><option value="highlights">Destaques</option><option value="interview">Entrevista</option></select></label><label>Aliases (separados por |)<input id="reviewCreateAliases" maxlength="600"></label><label>Categoria<input id="reviewCreateCategory" maxlength="60" value="unclassified"></label><label>Descrição (opcional)<textarea id="reviewCreateDescription" maxlength="2000"></textarea></label><label>Miniatura original do vídeo<input id="reviewCreateThumb" maxlength="700" type="url"></label><label>ID CAGEMATCH (se identificado)<input id="reviewCreateCagematch" maxlength="12" inputmode="numeric"></label><p class="reviewHint" id="reviewCreateFeedback"></p><div class="reviewBtns"><button id="reviewCreateCancel" type="button">Cancelar</button><button id="reviewCreateSave" type="submit">Criar evento para revisão</button></div></form>';
-  document.body.append(dlg);
-  button.addEventListener('click',function(){
-   const c=selectedCandidate||{},company=R.$('reviewCompany').value,hint=findVerifiedEventHint1946(c,company),date=(hint&&hint.date)||reviewCandidateDate1946(c)||'';
-   let title=reviewTitle1945(c.title||'').replace(/\b(?:cmll|stardom|aew|njpw|roh|wwe|wcw|ecw|tna)\b/ig,' ').replace(/\b\d{1,2}[-/.]\d{1,2}[-/.](?:\d{2}|\d{4})\b/g,' ').replace(/\b(?:19|20)\d{2}\b/g,' ').replace(/[:|]+/g,' ').replace(/[._]+/g,' ').replace(/\s+/g,' ').trim();
-   R.$('reviewCreateTitle').value=(hint&&hint.title)||title||'Evento a identificar';R.$('reviewCreateDate').value=date;
-   R.$('reviewCreateShow').value=(hint&&hint.show)||reviewSuggestedProgramme(c,company)||title||'Outros / Especiais';
-   R.$('reviewCreateType').value=(hint&&hint.eventType)||reviewClassify1946(c);
-   R.$('reviewCreateAliases').value=hint?hint.aliases.join('|'):(/path of thunder/i.test(title)?'PATHOF THUNDER|PATHBOF THUNDER|Path of Thunder 2026':(/arena coliseo/i.test(title)?'Sábado de Coliseo|Sábado de Arena Coliseo':''));
-   R.$('reviewCreateCategory').value=(hint&&hint.category)||'unclassified';R.$('reviewCreateCagematch').value=(hint&&hint.cagematchId)||'';R.$('reviewCreateDescription').value=String(c.description||'').slice(0,2000);R.$('reviewCreateThumb').value=String(c.thumbnailUrl||'');
-   R.$('reviewCreateFeedback').textContent=reviewCandidateDateConflict1946(c)?'Conflito entre a data do título e o metadado do evento. Confira a data correta antes de salvar.':(date?'Data extraída do título/metadado do evento; confirme antes de salvar.':'Data do evento não foi confirmada. Informe-a manualmente.');
-   dlg.showModal();
-  });
-  R.$('reviewCreateCancel').addEventListener('click',()=>dlg.close());
-  R.$('reviewCreateEventForm').addEventListener('submit',function(ev){
-   ev.preventDefault();const key=R.$('reviewKey').value.trim(),company=R.$('reviewCompany').value,c=selectedCandidate||{},save=R.$('reviewCreateSave');
-   if(!key||!company){R.$('reviewCreateFeedback').textContent='Informe a Master Key na janela principal e selecione a companhia.';return;}
-   if(reviewClassify1946(c)==='match'||R.$('reviewCreateType').value==='match'){R.$('reviewCreateFeedback').textContent='Luta individual: não será criada como evento completo.';return;}
-   if(!R.$('reviewCreateDate').value){R.$('reviewCreateFeedback').textContent='A data precisa ser revisada antes da criação.';return;}
-   if(!cfg){R.$('reviewCreateFeedback').textContent='API Oracle não configurada; o evento não foi salvo.';return;}
-   const url=selectedManualUrl||R.jl164Url(c)||'';
-   const body={key:key,identificationReviewed:true,company:company,title:R.$('reviewCreateTitle').value.trim(),date:R.$('reviewCreateDate').value,show:R.$('reviewCreateShow').value.trim(),eventType:R.$('reviewCreateType').value,cagematchId:R.$('reviewCreateCagematch').value.trim(),cagematchUrl:hint?hint.cagematchUrl:'',aliases:R.$('reviewCreateAliases').value.split('|').map(x=>x.trim()).filter(Boolean),category:R.$('reviewCreateCategory').value.trim(),description:R.$('reviewCreateDescription').value,sourceThumbnail:R.$('reviewCreateThumb').value.trim(),sourceMetadata:{platform:selectedPlatform,videoId:selectedId,url:url,title:c.title||'',profile:c.profileName||c.author||c.uploader||c.origin||'',publishedAt:c.publishedAt||c.uploadDate||c.publicationDate||'',duration:c.duration||c.durationText||'',description:c.description||''}};
-   save.disabled=true;R.$('reviewCreateFeedback').textContent='Salvando cadastro na Oracle…';
-   fetch(cfg+'/api/jojo-monitor/events/create',{method:'POST',cache:'no-store',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
-    .then(r=>r.json().then(data=>({ok:r.ok,data:data,status:r.status})))
-    .then(result=>{
-     if(!result.ok&&!(result.status===409&&result.data.event))throw Error(result.data.message||'Falha ao criar evento');
-     const event=result.data.event;if(!event||!event.id)throw Error('Oracle não retornou o evento criado');
-     R.state.manualPpvs[event.id]=event;reviewEvents=reviewListForCompany(company,true);updateReviewShows();updateReviewEvents(event);
-     R.$('reviewEvent').value=event.id;R.$('reviewRights').checked=false;reviewSelection1945();
-     R.$('reviewEventHelp').dataset.base=result.data.message||'Evento preparado. Confira e aprove o vínculo separadamente.';
-     R.$('reviewEventHelp').textContent=R.$('reviewEventHelp').dataset.base;dlg.close();button.hidden=true;
-    })
-    .catch(e=>{R.$('reviewCreateFeedback').textContent='Não foi possível salvar: '+e.message})
-    .finally(()=>{save.disabled=false});
-  });
- }
-function initReviewPanel(){
- installReviewCreate1946();
+ function initReviewPanel(){
  am191Organize(document.getElementById("reviewPanel"));
  const dmMonitor=mountDmMonitor(__jojoRuntime);
  var metaSelected=null,candidateLoadState='idle';
@@ -695,6 +653,50 @@ function initReviewPanel(){
  }
  function openTrash(on){trashMode=!!on;render();var top=panel.querySelector('.reviewHead');if(top&&top.scrollIntoView)top.scrollIntoView({block:'start'})}
  var selectedCandidate=null,reviewEvents=[],allReviewCandidates=[],reviewRequest=0,reviewLoading=false;
+  function installReviewCreate1946(){
+    const R=__jojoRuntime,help=R.$('reviewEventHelp');if(!help||R.$('reviewCreateEvent'))return;
+   let currentHint=null;
+    const button=document.createElement('button');button.id='reviewCreateEvent';button.type='button';button.className='act secondary';button.textContent='+ Criar evento na cronologia usando estes dados';button.hidden=true;help.after(button);
+    const dlg=document.createElement('dialog');dlg.id='reviewCreateEventDialog';dlg.className='reviewDialog';
+    dlg.innerHTML='<form id="reviewCreateEventForm" class="reviewForm"><h3>＋ Preparar evento na cronologia</h3><p class="reviewHint">Revise os campos. O evento será criado sem fonte; a aprovação do vídeo continua separada.</p><label>Nome do evento<input id="reviewCreateTitle" maxlength="180" required></label><label>Data do evento<input id="reviewCreateDate" type="date" required></label><label>Programa / show<input id="reviewCreateShow" maxlength="80" required></label><label>Tipo de conteúdo<select id="reviewCreateType"><option value="uncertain">Tipo incerto — revisar</option><option value="full_show">Show completo</option><option value="ppv">PPV</option><option value="special">Especial</option><option value="tournament">Torneio</option><option value="match">Luta individual</option><option value="match_compilation">Compilação de lutas</option><option value="highlights">Destaques</option><option value="interview">Entrevista</option></select></label><label>Aliases (separados por |)<input id="reviewCreateAliases" maxlength="600"></label><label>Categoria<input id="reviewCreateCategory" maxlength="60" value="unclassified"></label><label>Descrição (opcional)<textarea id="reviewCreateDescription" maxlength="2000"></textarea></label><label>Miniatura original do vídeo<input id="reviewCreateThumb" maxlength="700" type="url"></label><label>ID CAGEMATCH (se identificado)<input id="reviewCreateCagematch" maxlength="12" inputmode="numeric"></label><p class="reviewHint" id="reviewCreateFeedback"></p><div class="reviewBtns"><button id="reviewCreateCancel" type="button">Cancelar</button><button id="reviewCreateSave" type="submit">Criar evento para revisão</button></div></form>';
+    document.body.append(dlg);
+    button.addEventListener('click',function(){
+     const c=selectedCandidate||{},company=R.$('reviewCompany').value;currentHint=findVerifiedEventHint1946(c,company);const hint=currentHint,date=(hint&&hint.date)||reviewCandidateDate1946(c)||'';
+     let title=reviewTitle1945(c.title||'').replace(/\b(?:cmll|stardom|aew|njpw|roh|wwe|wcw|ecw|tna)\b/ig,' ').replace(/\b\d{1,2}[-/.]\d{1,2}[-/.](?:\d{2}|\d{4})\b/g,' ').replace(/\b(?:19|20)\d{2}\b/g,' ').replace(/[:|]+/g,' ').replace(/[._]+/g,' ').replace(/\s+/g,' ').trim();
+     R.$('reviewCreateTitle').value=(hint&&hint.title)||title||'Evento a identificar';R.$('reviewCreateDate').value=date;
+     R.$('reviewCreateShow').value=(hint&&hint.show)||reviewSuggestedProgramme(c,company)||title||'Outros / Especiais';
+     R.$('reviewCreateType').value=(hint&&hint.eventType)||reviewClassify1946(c);
+     R.$('reviewCreateAliases').value=hint?hint.aliases.join('|'):(/path of thunder/i.test(title)?'PATHOF THUNDER|PATHBOF THUNDER|Path of Thunder 2026':(/arena coliseo/i.test(title)?'Sábado de Coliseo|Sábado de Arena Coliseo':''));
+     R.$('reviewCreateCategory').value=(hint&&hint.category)||'unclassified';R.$('reviewCreateCagematch').value=(hint&&hint.cagematchId)||'';R.$('reviewCreateDescription').value=String(c.description||'').slice(0,2000);R.$('reviewCreateThumb').value=String(c.thumbnailUrl||'');
+     R.$('reviewCreateFeedback').textContent=reviewCandidateDateConflict1946(c)?'Conflito entre a data do título e o metadado do evento. Confira a data correta antes de salvar.':(date?'Data extraída do título/metadado do evento; confirme antes de salvar.':'Data do evento não foi confirmada. Informe-a manualmente.');
+     dlg.showModal();
+    });
+    R.$('reviewCreateCancel').addEventListener('click',()=>dlg.close());
+    R.$('reviewCreateEventForm').addEventListener('submit',function(ev){
+     ev.preventDefault();const key=R.$('reviewKey').value.trim(),company=R.$('reviewCompany').value,c=selectedCandidate||{},save=R.$('reviewCreateSave'),hint=currentHint;
+     if(!key||!company){R.$('reviewCreateFeedback').textContent='Informe a Master Key na janela principal e selecione a companhia.';return;}
+     if(reviewClassify1946(c)==='match'||R.$('reviewCreateType').value==='match'){R.$('reviewCreateFeedback').textContent='Luta individual: não será criada como evento completo.';return;}
+     if(!R.$('reviewCreateDate').value){R.$('reviewCreateFeedback').textContent='A data precisa ser revisada antes da criação.';return;}
+     if(!cfg){R.$('reviewCreateFeedback').textContent='API Oracle não configurada; o evento não foi salvo.';return;}
+     const url=selectedManualUrl||R.jl164Url(c)||'';
+     const body={key:key,identificationReviewed:true,company:company,title:R.$('reviewCreateTitle').value.trim(),date:R.$('reviewCreateDate').value,show:R.$('reviewCreateShow').value.trim(),eventType:R.$('reviewCreateType').value,cagematchId:R.$('reviewCreateCagematch').value.trim(),cagematchUrl:hint?hint.cagematchUrl:'',aliases:R.$('reviewCreateAliases').value.split('|').map(x=>x.trim()).filter(Boolean),category:R.$('reviewCreateCategory').value.trim(),description:R.$('reviewCreateDescription').value,sourceThumbnail:R.$('reviewCreateThumb').value.trim(),sourceMetadata:{platform:selectedPlatform,videoId:selectedId,url:url,title:c.title||'',profile:c.profileName||c.author||c.uploader||c.origin||'',publishedAt:c.publishedAt||c.uploadDate||c.publicationDate||'',duration:c.duration||c.durationText||'',description:c.description||''}};
+     save.disabled=true;R.$('reviewCreateFeedback').textContent='Salvando cadastro na Oracle…';
+     fetch(cfg+'/api/jojo-monitor/events/create',{method:'POST',cache:'no-store',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(r=>r.json().then(data=>({ok:r.ok,data:data,status:r.status})))
+      .then(result=>{
+       if(!result.ok&&!(result.status===409&&result.data.event))throw Error(result.data.message||'Falha ao criar evento');
+       const event=result.data.event;if(!event||!event.id)throw Error('Oracle não retornou o evento criado');
+       R.state.manualPpvs[event.id]=event;reviewEvents=reviewListForCompany(company,true);updateReviewShows();updateReviewEvents(event);
+       R.$('reviewEvent').value=event.id;R.$('reviewRights').checked=false;reviewSelection1945();
+       R.$('reviewEventHelp').dataset.base=result.data.message||'Evento preparado. Confira e aprove o vínculo separadamente.';
+       R.$('reviewEventHelp').textContent=R.$('reviewEventHelp').dataset.base;dlg.close();button.hidden=true;
+      })
+      .catch(e=>{R.$('reviewCreateFeedback').textContent='Não foi possível salvar: '+e.message})
+      .finally(()=>{save.disabled=false});
+    });
+   }
+  
+  installReviewCreate1946();
  function detectedCompany(c){return detectCompany1946(c)}
  // V7: // V7: // V7: título e DATA DO EPISÓDIO são a referência do vínculo; data da gravação ou upload pode diferir.
  function reviewDateFromTitle(title){return parseEventDate1946(title)}
