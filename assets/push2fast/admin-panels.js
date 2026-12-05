@@ -29,7 +29,7 @@ function initMonitorManual(){
    btn.disabled=!d.canRequest;message(t);
   }).catch(function(){btn.disabled=true;message('Oracle indisponível. A rotina automática continua independente do botão.')});
  }
- function refresh(){return fetch('./config/monitor_api.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('Configuração não encontrada');return r.json()}).then(function(d){
+ function refresh(){return fetch('https://jojomds11.github.io/wrestling-chronology-feed/config/monitor_api.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('Configuração não encontrada');return r.json()}).then(function(d){
   var s=String(d.apiBase||'').trim().replace(/\/+$/,'');
   if(!/^https:\/\/[^/\s?#]+$/i.test(s))throw Error('Sem API HTTPS');
   base=s;return loadStatus();
@@ -215,7 +215,7 @@ function initLinkHealth(){
     return card;
    }
    (Array.isArray(d.issues)?d.issues:[]).forEach(function(issue){data[manualResolved[issue.sourceKey]?'done':'pending'].push({key:issue.sourceKey,render:function(){return renderIssue(issue)}})});draw();
-   fetch('./config/broken_sources.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('Relatos indisponíveis');return r.json()}).then(function(doc){if(generation!==healthGeneration)return;var keys=Object.keys(doc.sources||{}).filter(function(k){return doc.sources[k]&&doc.sources[k].verifyManually});var unresolved=keys.filter(function(k){return !manualResolved[k]});var count=tone(stat('Relatos manuais em aberto',String(unresolved.length)),unresolved.length?'bad':'ok');count.setAttribute('role','button');count.tabIndex=0;count.style.cursor='pointer';count.onclick=function(){choose('reports')};count.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();choose('reports')}};stats.append(count);
+   fetch('https://jojomds11.github.io/wrestling-chronology-feed/config/broken_sources.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('Relatos indisponíveis');return r.json()}).then(function(doc){if(generation!==healthGeneration)return;var keys=Object.keys(doc.sources||{}).filter(function(k){return doc.sources[k]&&doc.sources[k].verifyManually});var unresolved=keys.filter(function(k){return !manualResolved[k]});var count=tone(stat('Relatos manuais em aberto',String(unresolved.length)),unresolved.length?'bad':'ok');count.setAttribute('role','button');count.tabIndex=0;count.style.cursor='pointer';count.onclick=function(){choose('reports')};count.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();choose('reports')}};stats.append(count);
    keys.forEach(function(k){var fixed=!!manualResolved[k],rec=doc.sources[k];var entry={key:k,render:function(){var box=(0,__jojoRuntime.el)('div','linkHealthIssue'+(fixed?' manuallyResolved':''));box.append((0,__jojoRuntime.el)('strong','',(fixed?'✅ ARRUMADO · ':'⚠️ ')+k),(0,__jojoRuntime.el)('small','',fixed?'Marcado manualmente como arrumado. Reabra caso o erro volte.':String(rec.status||'Vídeo reportado como quebrado')));var link=k.split(':');if(link[0]==='okru'&&/^\d+$/.test(link[1])){var a=(0,__jojoRuntime.el)('a','','↗ Conferir no OK.ru');a.href='https://ok.ru/video/'+link[1];a.target='_blank';a.rel='noopener noreferrer';box.append(a)}editHealth(box,k,fixed);return box}};if(!fixed)data.reports.push(entry);var dest=data[fixed?'done':'pending'];if(!dest.some(function(x){return x.key===k}))dest.push(entry)});draw();}).catch(function(){if(generation===healthGeneration){buttons.reports.textContent='🚨 Relatos indisponíveis';buttons.reports.disabled=true}});
   }).catch(function(){if(generation!==healthGeneration)return;button.disabled=true;(0,__jojoRuntime.txt)(info,'Não foi possível consultar a saúde dos links na Oracle. Os vídeos não foram alterados.')})
  }
@@ -327,7 +327,7 @@ function am191Organize(panel){
  function setMsg(s){(0,__jojoRuntime.txt)(message,s)}
  function sourceApiBase(){
   if(cfg)return Promise.resolve(String(cfg).replace(/\/+$/,''));
-  return fetch('./config/monitor_api.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('API indisponível');return r.json()}).then(c=>{
+  return fetch('https://jojomds11.github.io/wrestling-chronology-feed/config/monitor_api.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('API indisponível');return r.json()}).then(c=>{
    const base=String(c.apiBase||'').replace(/\/+$/,'');if(!/^https:\/\/[^/\s?#]+$/i.test(base))throw Error('API HTTPS inválida');return base;
   });
  }
@@ -423,17 +423,16 @@ function am191Organize(panel){
    .catch(function(err){feedback.textContent='⚠ '+err.message;if(!__jojoRuntime.jojoMemberSession?.token)sourceKey.value='';})
    .finally(function(){submit.disabled=false;});
  });
- function loadArchiveSuggestions(){return fetch('./archive_candidates.json?t='+Date.now(),{cache:'no-store'})
-  .then(function(r){return r.ok?r.json():{candidates:[]}})
-  .then(function(j){return Array.isArray(j.candidates)?j.candidates.filter(function(c){return c&&c.platform==='archive'&&/^a[0-9a-f]{32}$/.test(c.videoId||'')&&/^https:\/\/archive\.org\/download\//.test(c.url||'')}):[]})
-  .catch(function(){return []})}
+ function loadArchiveSuggestions(){return fetch('https://jojomds11.github.io/wrestling-chronology-feed/archive_candidates.json?t='+Date.now(),{cache:'no-store'})
+  .then(function(r){if(!r.ok)throw Error('Sugestões do Internet Archive indisponíveis (HTTP '+r.status+').');return r.json()})
+  .then(function(j){if(!Array.isArray(j.candidates))throw Error('Formato inválido em archive_candidates.json.');return j.candidates.filter(function(c){return c&&c.platform==='archive'&&/^a[0-9a-f]{32}$/.test(c.videoId||'')&&/^https:\/\/archive\.org\/download\//.test(c.url||'')})})}
  function loadSubmittedCandidates(){
-  return fetch('./config/submitted_candidates.json?t='+Date.now(),{cache:'no-store'})
-   .then(function(r){return r.ok?r.json():{candidates:[]}})
-   .then(function(data){return Array.isArray(data.candidates)?data.candidates.filter(function(c){
+  return fetch('https://jojomds11.github.io/wrestling-chronology-feed/config/submitted_candidates.json?t='+Date.now(),{cache:'no-store'})
+   .then(function(r){if(!r.ok)throw Error('Candidatos enviados indisponíveis (HTTP '+r.status+').');return r.json()})
+   .then(function(data){if(!Array.isArray(data.candidates))throw Error('Formato inválido em submitted_candidates.json.');return data.candidates.filter(function(c){
      return c&&c.platform==='okru'&&/^[0-9]{8,20}$/.test(String(c.videoId||''))&&
        c.url==='https://ok.ru/video/'+c.videoId&&c.submittedForReview===true;
-   }):[]}).catch(function(){return []});
+   })});
  }
  function openCandidateMeta(c){
   metaSelected=c;
@@ -463,7 +462,7 @@ function am191Organize(panel){
  function loadCore(silent){
   candidateLoadState='loading';
   if(!silent)setMsg('Consultando candidatos e aprovações na Oracle e Internet Archive…');
-  return fetch('./config/monitor_api.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('Sem configuração');return r.json()}).then(function(conf){
+  return fetch('https://jojomds11.github.io/wrestling-chronology-feed/config/monitor_api.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('Sem configuração');return r.json()}).then(function(conf){
    cfg=String(conf.apiBase||'').replace(/\/+$/,'');if(!/^https:\/\/[^/\s?#]+$/.test(cfg))throw Error('Endereço HTTPS não configurado');
    loadReviewProfiles();
    return refreshRemoteReview().then(()=>Promise.all([fetch(cfg+'/api/jojo-monitor/candidates',{cache:'no-store',credentials:'omit'}),fetch(cfg+'/api/jojo-monitor/approved',{cache:'no-store',credentials:'omit'}),loadArchiveSuggestions(),loadSubmittedCandidates(),fetch(cfg+'/api/jojo-monitor/review/metadata',{cache:'no-store',credentials:'omit'}).then(function(r){return r.ok?r.json():{items:{}}}).catch(function(){return {items:{}}})]));
@@ -991,8 +990,8 @@ function am191Organize(panel){
 function loadMonitorStatus(){
  var info=(0,__jojoRuntime.$)('monitorMeta'),box=(0,__jojoRuntime.$)('monitorProfiles');
  (0,__jojoRuntime.txt)(info,'Consultando o relatório mais recente da Oracle…');
- var fallback=function(){return fetch('./source_monitor_status.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('Relatório público indisponível');return r.json()}).then(function(d){d.origin='github';return d})};
- var fetchLive=function(){return fetch('./config/monitor_api.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('Configuração ausente');return r.json()}).then(function(conf){
+ var fallback=function(){return fetch('https://jojomds11.github.io/wrestling-chronology-feed/source_monitor_status.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('Relatório público indisponível');return r.json()}).then(function(d){d.origin='github';return d})};
+ var fetchLive=function(){return fetch('https://jojomds11.github.io/wrestling-chronology-feed/config/monitor_api.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('Configuração ausente');return r.json()}).then(function(conf){
   var base=String(conf.apiBase||'').trim().replace(/\/+$/,'');if(!/^https:\/\/[^\/\s?#]+$/i.test(base))throw Error('API não configurada');
   return fetch(base+'/api/jojo-monitor/sources',{cache:'no-store',credentials:'omit'}).then(function(r){if(!r.ok)throw Error('Oracle sem configuração de fontes');return r.json()}).then(function(data){const report=data.report||{};report.origin='oracle';return report});
  })};
@@ -1025,7 +1024,7 @@ function initPpvAudit(){
  }
  function getBase(){
   if(base)return Promise.resolve(base);
-  return fetch('./config/monitor_api.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('API indisponivel');return r.json()}).then(function(x){var url=String(x.apiBase||'').replace(/\/+$/,'');if(!/^https:\/\/[^\/\s?#]+$/.test(url))throw Error('API Oracle sem endereco HTTPS');base=url;return url});
+  return fetch('https://jojomds11.github.io/wrestling-chronology-feed/config/monitor_api.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('API indisponivel');return r.json()}).then(function(x){var url=String(x.apiBase||'').replace(/\/+$/,'');if(!/^https:\/\/[^\/\s?#]+$/.test(url))throw Error('API Oracle sem endereco HTTPS');base=url;return url});
  }
  function refreshResolved(){
   return getBase().then(function(url){return fetch(url+'/api/jojo-monitor/ppvs/resolved',{cache:'no-store',credentials:'omit'})}).then(function(r){if(!r.ok)throw Error('Estado da Oracle indisponivel');return r.json()}).then(function(x){ppvResolved=x.resolved||{};render()}).catch(function(e){(0,__jojoRuntime.txt)(notice,(notice.textContent||'')+' · ⚠️ Marcacoes manuais indisponiveis: '+e.message)});
@@ -1190,7 +1189,7 @@ function initPpvAudit(){
  sub.addEventListener('close',function(){key.value=''});
  (0,__jojoRuntime.$)('ppvAuditRunForm').addEventListener('submit',function(e){e.preventDefault();send.disabled=true;(0,__jojoRuntime.txt)(feedback,'Solicitando auditoria…');
   var secret=key.value;key.value='';
-  Promise.resolve().then(function(){return base?base:fetch('./config/monitor_api.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){base=String(d.apiBase||'').replace(/\/+$/,'');if(!/^https:\/\/[^\/\s?#]+$/.test(base))throw Error('API Oracle sem endereço HTTPS');return base})})
+  Promise.resolve().then(function(){return base?base:fetch('https://jojomds11.github.io/wrestling-chronology-feed/config/monitor_api.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){base=String(d.apiBase||'').replace(/\/+$/,'');if(!/^https:\/\/[^\/\s?#]+$/.test(base))throw Error('API Oracle sem endereço HTTPS');return base})})
    .then(function(endpoint){return fetch(endpoint+'/api/jojo-monitor/ppvs/request',{method:'POST',cache:'no-store',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:secret})})})
    .then(function(r){return r.json().then(function(x){if(!r.ok)throw Error(x.message||'Auditoria recusada');return x})})
    .then(function(x){(0,__jojoRuntime.txt)(feedback,x.message||'Solicitação aceita');setTimeout(function(){sub.close();(0,__jojoRuntime.txt)(notice,'Auditoria solicitada; os resultados serão atualizados no GitHub após a execução. Use ↻ Conferir dados publicados.')},1500)})
@@ -1267,7 +1266,7 @@ function initRecentLinksAudit(){
   if(filtered.length>60)list.append((0,__jojoRuntime.el)('small','recentLinksNote','Exibindo os primeiros 60 registros. Use a busca para localizar um vídeo específico.'));
  }
  function load(){if(busy)return Promise.resolve();busy=true;(0,__jojoRuntime.txt)(meta,'Consultando aprovações, editor e descobertas…');
-  return fetch('./config/monitor_api.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('Configuração da Oracle ausente');return r.json()}).then(function(conf){
+  return fetch('https://jojomds11.github.io/wrestling-chronology-feed/config/monitor_api.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('Configuração da Oracle ausente');return r.json()}).then(function(conf){
    var base=String(conf.apiBase||'').replace(/\/+$/,'');if(!/^https:\/\/[^\s\/?#]+$/.test(base))throw Error('Endereço HTTPS da Oracle inválido');
    function json(path,fallback){return fetch(base+'/api/jojo-monitor/'+path,{cache:'no-store',credentials:'omit'}).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).catch(function(){return fallback})}
    return Promise.all([json('approved',null),json('event-edits',null),json('candidates',null)]);
