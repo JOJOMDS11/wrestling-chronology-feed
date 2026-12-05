@@ -328,3 +328,19 @@ a{color:inherit}button,input,select{font:inherit}button,select{cursor:pointer}bu
 .jojoMemberRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid #453552}.jojoMemberRow img,.jojoChatAvatar{width:30px;height:30px;border-radius:50%;object-fit:cover}.jojoMemberRow small{flex:1;min-width:80px}.jojo-member-not-admin #autoMatchOpen,.jojo-member-not-admin #monitorFold,.jojo-member-not-admin #linkHealthPanel,.jojo-member-not-admin #eventEditOpen,.jojo-member-not-admin #noVideoAdd{display:none!important}#jojoMembers,#jojoProfile{max-height:85vh;overflow:auto}#jojoMembers input,#jojoProfile input{width:100%;box-sizing:border-box}#jojoMembers form,#jojoProfile form{display:grid;gap:8px;margin:12px 0}#jojoMembers button,#jojoProfile button{cursor:pointer}#jojoMembersOpen[hidden],#jojoInviteBox[hidden],#jojoAvatarPreview[hidden]{display:none!important}.jojoAvatarPreviewRow{display:flex;align-items:center;gap:12px}.jojoAvatarPreviewRow img{width:70px;height:70px;border-radius:50%;object-fit:cover}.jojoChatLine a{color:#c7a0ff;overflow-wrap:anywhere}.jojoChatLine a:hover{text-decoration:underline}#jlCatalog{margin:12px 0}#jlCatalog form{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin:12px 0;padding:10px;border:1px solid #78579f;border-radius:8px}#jlCatalog form h3{width:100%;margin:0}#jlCatalog label{display:flex;flex-direction:column;gap:5px}#jlCatalog input,#jlCatalog select{max-width:100%;background:#15101d;color:#fff;border:1px solid #78579f;border-radius:6px;padding:7px}#jlCatalog details summary{cursor:pointer;padding:10px 0}#jlCatalog [hidden]{display:none!important}
 
 .jojoCardWrap{position:relative;min-width:0;display:flex;flex-direction:column}.jojoCardWrap>.event{width:100%;height:100%;flex:1}.jojoCardMagic{position:absolute;top:8px;right:8px;z-index:2;border:1px solid #ad83dc;border-radius:9px;padding:7px 9px;background:#30203eee;color:#f7eaff;font-size:12px;font-weight:700;cursor:pointer}.jojoCardMagic[hidden],.jojo-member-not-admin .jojoCardMagic{display:none!important}.jojoMagicBox{display:grid;gap:8px}.jojoMagicBox>button,.jojoMagicOption{background:#39264e;color:#f4e9ff;border:1px solid #7956a5;border-radius:9px;padding:9px;cursor:pointer}.jojoMagicChoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.jojoMagicOption{display:flex;flex-direction:column;text-align:left;gap:6px;font-size:12px;overflow:hidden}.jojoMagicOption img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px}.jojoMagicChoices a{color:#d0acff}
+
+/* Elite referral management: readable account history and incremental grants. */
+.jojoMemberReferral{
+ flex:1 1 100%;display:grid;gap:8px;min-width:0;margin:6px 0 2px;padding:11px 12px;
+ border:1px solid #625077;border-radius:9px;background:linear-gradient(135deg,#251d31,#191520);
+}
+.jojoMemberReferral>strong{font-size:13px;line-height:1.45;color:#f5edff}
+.jojoMemberReferral>small{font-size:12px;color:#c9bbd9;line-height:1.45}
+.jojoMemberReferralDetails{border-top:1px solid #453852;padding-top:7px}
+.jojoMemberReferralDetails>summary{cursor:pointer;font-size:12px;font-weight:800;color:#d9c3f5}
+.jojoMemberReferralAccounts{display:grid;gap:5px;margin-top:8px}
+.jojoMemberReferralAccount{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:6px;background:#14101b}
+.jojoMemberReferralAccount strong{font-size:12px;overflow-wrap:anywhere}
+.jojoMemberReferralAccount small{font-size:11px;color:#c1b4ce;white-space:nowrap}
+.jojoMemberReferral .act{width:fit-content;min-height:36px;padding:8px 12px;font-size:13px;font-weight:800}
+@media(max-width:560px){.jojoMemberReferralAccount{align-items:flex-start;flex-direction:column;gap:3px}.jojoMemberReferral .act{width:100%}}
