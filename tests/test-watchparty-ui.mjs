@@ -95,5 +95,7 @@ assert.ok(ppv.includes("setSidebarTab('activeRoom')") && ppv.includes("setSideba
 assert.ok(server.includes("code:'PPV_ACCESS_REQUIRED'") && server.includes('purchase_offers:purchaseOffers'), 'no-entitlement login must return current offers and a specific UI code');
 assert.ok(server.includes("app.post('/api/ppv/watch/access-status'") && server.includes('ppvMemberHasEventAccess(pending.member_id, event)'), 'post-checkout polling must recheck the real entitlement in PostgreSQL');
 assert.ok(server.includes("NOW()+INTERVAL '30 minutes'") && server.includes('accessStatusToken'), 'post-checkout access status token must be short-lived');
+assert.ok(server.includes("const accessStatusToken = 'jwac_' + ppvRandomToken()"), 'post-checkout capability must use its separate token namespace');
+assert.ok(server.includes("ticket.startsWith('jwac_')") && server.includes('UPDATE public.ppv_login_tickets SET consumed_at=NOW()'), 'status capabilities must not redeem as PPV sessions and must be single-use when access is granted');
 
 console.log('OK: Watch Party, member invitations, JOJO WATCH reference layout, PC/TV isolation and real PPV QR access tests passed.');
