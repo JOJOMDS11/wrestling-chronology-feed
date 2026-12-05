@@ -25,3 +25,24 @@
 /* 1.9.8 Tools */
 .reviewPanel[data-am191-active=tools]>[data-am191-pane]:not([data-am191-pane=tools]){display:none!important}
 .jt198-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;align-items:start}.jt198-card{min-width:0;padding:14px;border:1px solid #504361;border-radius:12px;background:#19161f}.jt198-card h3{margin:0 0 8px}.jt198-field{display:grid;gap:5px;margin:12px 0}.jt198-field input{width:100%;min-width:0;box-sizing:border-box;padding:10px;border:1px solid #504361;border-radius:8px;background:#15121a;color:inherit}.jt198-actions{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.jt198-actions a{text-decoration:none}.jt198-preview{aspect-ratio:16/9;background:#080709;border-radius:8px;overflow:hidden}.jt198-preview iframe{width:100%;height:100%;border:0;display:block}.jt198-preview[hidden]{display:none!important}.jt198-card .archBox{flex-wrap:wrap}.jt198-card .archBox input{min-width:0;flex:1 1 100%}
+
+/* 2026-12-05 · Member referral card in Community */
+.jojo-community-invite-count{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;margin-left:6px;padding:0 6px;border-radius:999px;background:#e9c349;color:#211800;font-size:11px;font-weight:900;line-height:19px;vertical-align:middle;box-sizing:border-box}
+.jojo-community-invite-count[hidden]{display:none!important}
+.jojo-community-invites{margin:0 0 20px;padding:18px;border:1px solid rgba(185,148,255,.38);border-radius:16px;background:linear-gradient(125deg,rgba(112,79,177,.16),rgba(30,25,39,.96));color:#eee;display:grid;gap:12px;min-width:0}
+.jojo-community-invites[hidden]{display:none!important}
+.jojo-community-invite-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.jojo-community-invite-head h2{margin:4px 0;font-size:1.25rem}
+.jojo-community-invite-head p{margin:0;color:#d2c7df}
+.jojo-community-invite-code{display:flex;align-items:flex-end;gap:10px;min-width:0}
+.jojo-community-invite-code label{display:grid;gap:6px;flex:1;min-width:0;color:#d2c7df;font-size:.86rem;font-weight:650}
+.jojo-community-invite-code input{width:100%;min-width:0;box-sizing:border-box;padding:11px 12px;border:1px solid #6b5686;border-radius:9px;background:#17131e;color:#f4eaff;font:600 .94rem ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.035em}
+.jojo-community-invite-code button{flex:0 0 auto;min-height:42px}
+.jojo-community-invite-copy-status{min-height:1em;margin:0;color:#d8c5ff;font-size:.84rem}
+.jojo-community-invite-history{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;min-width:0}
+.jojo-community-invite-history-title{grid-column:1/-1;margin:4px 0;font-size:.92rem}
+.jojo-community-invite-account{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(13,10,18,.45);min-width:0}
+.jojo-community-invite-account strong{min-width:0;overflow-wrap:anywhere}
+.jojo-community-invite-account small{color:#bcb0c9;text-align:right;flex:0 0 auto}
+.jojo-community-invite-empty,.jojo-community-invite-note{margin:0;color:#bcb0c9;font-size:.82rem}
+@media(max-width:560px){.jojo-community-invites{padding:13px}.jojo-community-invite-code{align-items:stretch;flex-direction:column}.jojo-community-invite-code button{width:100%}.jojo-community-invite-account{align-items:flex-start;flex-direction:column}.jojo-community-invite-account small{text-align:left}}

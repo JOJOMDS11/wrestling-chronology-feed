@@ -442,7 +442,21 @@ def referral_info(db, member_id):
         return None
     total = int(row['slots_total'])
     used = int(row['slots_used'])
-    return {'code': row['code'], 'total': total, 'used': used, 'remaining': max(0, total-used)}
+    created = db.execute(
+        'SELECT m.name,m.active,u.created_at FROM member_referral_uses u '
+        'JOIN members m ON m.id=u.member_id WHERE u.owner_id=? ORDER BY u.created_at ASC,u.id ASC',
+        (member_id,)
+    ).fetchall()
+    return {
+        'code': row['code'],
+        'total': total,
+        'used': used,
+        'remaining': max(0, total-used),
+        'createdAccounts': [
+            {'name': item['name'], 'active': bool(item['active']), 'createdAt': int(item['created_at'])}
+            for item in created
+        ]
+    }
 
 
 def create_referral_code(db, member_id, slots, now):
