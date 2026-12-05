@@ -272,7 +272,10 @@
       event.preventDefault();
       event.stopPropagation();
       const button = allButtons()[focusIndex];
-      if (button) button.click();
+      // Call Fullscreen directly from the real key event so browsers that
+      // require transient user activation accept the remote's OK command.
+      if (button === fullscreenButton) toggleFullscreen();
+      else if (button) button.click();
       showControls(true);
     }
   }
