@@ -215,7 +215,7 @@ function jc1913HeaderInvite(){
  if(nav){
   nav.querySelectorAll('button,a').forEach(item=>{
    if(item===b)return;
-   const label=(item.textContent||'').replace(/\\s+/g,' ').trim().replace(/^[^A-Za-zÀ-ÿ0-9]+/,'').toUpperCase();
+   const label=(item.textContent||'').replace(/\s+/g,' ').trim().replace(/^[^A-Za-zÀ-ÿ0-9]+/,'').toUpperCase();
    if(label==='SALAS')item.remove();
   });
  }
