@@ -1,0 +1,25 @@
+name: JOJO PPV JavaScript syntax check
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/push2fast/ppv-admin.js'
+      - 'assets/push2fast/ppv-watch.js'
+      - 'jojovendas/server.js'
+      - '.github/workflows/ppv-js-syntax.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate JOJO PPV scripts
+        run: |
+          node --check assets/push2fast/ppv-admin.js
+          node --check assets/push2fast/ppv-watch.js
+          node --check jojovendas/server.js
