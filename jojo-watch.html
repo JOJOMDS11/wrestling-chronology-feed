@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/dailymotion-tv.css?v=20261204dailymotiontv1">
   <link rel="stylesheet" href="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/css/community.css?v=20261204livecopy1">
   <link rel="stylesheet" href="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch-pc-chat.css?v=20261205pcchat1">
+  <link rel="stylesheet" href="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/css/watchparty-ui.css?v=20261205wp1">
 </head>
 <body>
   <header class="jw-topbar">
@@ -53,14 +54,30 @@
             <iframe id="jwFrame" title="JOJO WATCH player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
           </div>
           <div class="jw-live-status-row"><span id="jwState" class="jw-state">VERIFICANDO</span><span id="jwSessionLabel">Sessão vinculada à sua conta JOJO</span></div>
-          <div class="jw-player-tools" id="jwPlayerTools"><button id="jwRefresh" type="button">↻ Atualizar informações</button><button id="jwStop" type="button">■ Parar neste aparelho</button><button id="jwChatToggle" type="button" aria-expanded="true">Esconder chat</button><button id="jwTheater" type="button" aria-pressed="false">Modo teatro</button><span id="jwPlayerMessage" role="status"></span></div>
+          <div class="jw-player-tools" id="jwPlayerTools"><button id="jwRefresh" type="button">↻ Atualizar informações</button><button id="jwStop" type="button">■ Parar neste aparelho</button><button id="jwChatToggle" type="button" aria-expanded="true">Esconder chat</button><button id="jwTheater" type="button" aria-pressed="false">Modo teatro</button><span id="jwPlayerMessage" role="status"></span><a id="jwPartySourceLink" class="act secondary jw-party-source-link" href="#" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">↗ Abrir fonte da sala</a></div>
         </section>
-        <aside id="jwChatColumn" class="jojoLiveChat" aria-label="Chat da transmissão">
-          <h2>💬 Chat da transmissão</h2><p id="jwChatStatus" class="jw-chat-status">Conectando…</p>
-          <div id="jwChatMessages" class="jojoChatMessages" aria-live="polite"></div>
-          <form id="jwChatForm" class="jojoChatForm"><input id="jwChatInput" maxlength="500" placeholder="Escreva no chat…" required><button type="button" id="jwGifOpen" class="act jc-gif-button" aria-label="GIF" aria-expanded="false">GIF</button><button type="submit" aria-label="Enviar mensagem">➤</button></form>
-          <section class="jw-reactions"><strong>Como está a transmissão?</strong><button id="jwReactionGood" type="button">👍 Boa <b id="jwReactionGoodCount">0</b></button><button id="jwReactionLag" type="button">🐢 Travando <b id="jwReactionLagCount">0</b></button><small id="jwReactionStatus">Um voto por conta; você pode trocar.</small></section>
-          <section class="jw-rooms"><h3>🔒 Salas privadas</h3><form id="jwRoomCreate"><input id="jwRoomName" maxlength="60" placeholder="Nome da sala dos amigos" required><button type="submit">Criar sala</button></form><form id="jwRoomJoin"><input id="jwRoomCode" maxlength="64" placeholder="Código de convite"><button type="submit">Entrar</button></form><p id="jwRoomNotice"></p><div id="jwRoomList"></div><section id="jwRoomPanel" hidden><h4 id="jwRoomTitle"></h4><div id="jwRoomMessages" class="jojoChatMessages"></div><form id="jwRoomChat"><input id="jwRoomInput" maxlength="500" placeholder="Mensagem para seus amigos…" required><button type="submit">➤</button></form></section></section>
+        <aside id="jwChatColumn" class="jojoLiveChat" aria-label="Chat e salas da transmissão">
+          <h2>💬 JOJO WATCH · COMUNIDADE</h2>
+          <nav class="jw-sidebar-tabs" aria-label="Áreas da comunidade">
+            <button id="jwTabChat" type="button" class="is-active" aria-pressed="true">CHAT PRINCIPAL</button>
+            <button id="jwTabRooms" type="button" aria-pressed="false">SALAS</button>
+            <button id="jwTabStatus" type="button" aria-pressed="false">ESTADO</button>
+          </nav>
+          <section id="jwChatPanel" class="jw-sidebar-panel">
+            <p id="jwChatStatus" class="jw-chat-status">Conectando…</p>
+            <div id="jwChatMessages" class="jojoChatMessages" aria-live="polite"></div>
+            <form id="jwChatForm" class="jojoChatForm"><input id="jwChatInput" maxlength="500" placeholder="Escreva no chat…" required><button type="button" id="jwGifOpen" class="act jc-gif-button" aria-label="GIF" aria-expanded="false">GIF</button><button type="submit" aria-label="Enviar mensagem">➤</button></form>
+          </section>
+          <section id="jwRoomsPanel" class="jw-sidebar-panel jw-rooms" hidden>
+            <h3>🎬 SALAS DE EXIBIÇÃO</h3>
+            <p>Crie uma sala, entre com o código de um amigo e monte uma fila compartilhada com shows da Biblioteca ou um player externo HTTPS.</p>
+            <div id="jwPartyMount"></div>
+          </section>
+          <section id="jwStatusPanel" class="jw-sidebar-panel jw-status-panel" hidden>
+            <h3>Estado da transmissão</h3>
+            <p id="jwSidebarEventStatus" class="jw-chat-status">Aguardando estado…</p>
+            <section class="jw-reactions"><strong>Como está a transmissão?</strong><button id="jwReactionGood" type="button">👍 Boa <b id="jwReactionGoodCount">0</b></button><button id="jwReactionLag" type="button">🐢 Travando <b id="jwReactionLagCount">0</b></button><small id="jwReactionStatus">Um voto por conta; você pode trocar.</small></section>
+          </section>
         </aside>
       </div>
       <p class="jw-security">O endereço aleatório não substitui login nem compra. Não compartilhe sua conta ou sessão. A transmissão é carregada diretamente da fonte autorizada, sem passar pelo servidor Oracle.</p>
@@ -115,6 +132,7 @@
     .jw-admin-source-row{display:grid;grid-template-columns:minmax(120px,.8fr) 110px minmax(180px,1.5fr) auto;gap:7px;align-items:center}
     .jw-admin-source-row input,.jw-admin-source-row select{box-sizing:border-box;width:100%;min-width:0;background:#0d0b12;border:1px solid #59476e;border-radius:7px;padding:9px;color:#fff;font:inherit}
     .jw-admin-source-row button{border:1px solid #8a3e52;border-radius:7px;background:#3a1a28;color:#ffdbe2;padding:8px;cursor:pointer}
+.jw-sidebar-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0 0 10px;padding:5px;border:1px solid #443750;border-radius:10px;background:#100d17}.jw-sidebar-tabs button{min-width:0;padding:9px 5px;border:1px solid transparent;border-radius:7px;background:transparent;color:#c9bdd5;font-size:11px;font-weight:800;letter-spacing:.02em;cursor:pointer}.jw-sidebar-tabs button.is-active{background:#513b70;border-color:#9676b5;color:#fff}.jw-sidebar-panel[hidden]{display:none!important}.jw-sidebar-panel{min-width:0}.jw-status-panel{display:grid;gap:10px}.jw-rooms{display:block}.jw-rooms h3{margin:0 0 8px}.jw-rooms>p{font-size:12px;color:#bdb0c9;line-height:1.5}.jw-party-source-link{display:none}.jw-party-source-link.is-active{display:inline-flex}
     .jw-admin-inline-check{display:flex!important;align-items:center;gap:8px}
     .jw-admin-inline-check input{flex:none!important}
     body.jw-theater .jw-shell{width:min(1840px,calc(100% - 24px));max-width:1840px}
@@ -126,6 +144,6 @@
   </style>
   <script defer src="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch-login.js?v=20261204ssofix4"></script>
   <script defer src="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/dailymotion-tv.js?v=20261205pc-tv-detect1"></script>
-  <script defer src="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch.js?v=20261205heartbeat1"></script>
+  <script type="module" src="https://jojomds11.github.io/wrestling-chronology-feed/assets/push2fast/ppv-watch.js?v=20261205watchparty1"></script>
 </body>
 </html>
