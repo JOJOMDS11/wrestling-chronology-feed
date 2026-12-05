@@ -12,6 +12,9 @@ on:
       - 'assets/push2fast/account.js'
       - 'assets/push2fast/home.js'
       - 'index.html'
+      - 'jojo-watch.html'
+      - 'assets/push2fast/ppv-watch.js'
+      - 'jojovendas/server.js'
       - 'tests/test-watchparty-ui.mjs'
       - '.github/workflows/jojo-watchparty-tests.yml'
   pull_request:
@@ -47,8 +50,10 @@ jobs:
             assets/push2fast/community.js \
             assets/push2fast/watch-room.js \
             assets/push2fast/account.js \
-            assets/push2fast/home.js; do
+            assets/push2fast/home.js \
+            assets/push2fast/ppv-watch.js; do
             node --check --input-type=module < "$file"
           done
+          node --check jojovendas/server.js
       - name: Run Watch Party and Elite invitations tests
         run: node tests/test-watchparty-ui.mjs
