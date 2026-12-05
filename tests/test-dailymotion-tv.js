@@ -142,6 +142,7 @@ function makeHarness(userAgent = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/53
 
 const desktop = makeHarness();
 assert.equal(desktop.window.JOJO_DAILYMOTION_TV.isTvRuntime(), false, 'desktop browser must not enter TV mode');
+assert.equal(desktop.body.classList.contains('jw-tv-runtime'), false, 'desktop must retain the PC layout marker');
 desktop.frame.hidden = false;
 desktop.frame.setAttribute('src', 'https://word.onnext.site/dailymotion/live/player/11/3');
 desktop.inspect();
@@ -150,15 +151,19 @@ assert.equal(desktop.buttons().length, 0, 'desktop does not receive TV remote co
 
 const androidChrome = makeHarness('Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/120.0.0.0 Mobile Safari/537.36');
 assert.equal(androidChrome.window.JOJO_DAILYMOTION_TV.isTvRuntime(), false, 'ordinary Android mobile browser must not enter TV mode');
+assert.equal(androidChrome.body.classList.contains('jw-tv-runtime'), false, 'ordinary Android mobile must keep the PC layout');
 
 const explicitTv = makeHarness('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36', '?jojo_tv=1');
 assert.equal(explicitTv.window.JOJO_DAILYMOTION_TV.isTvRuntime(), true, 'explicit native TV marker is supported');
+assert.equal(explicitTv.body.classList.contains('jw-tv-runtime'), true, 'explicit native TV marker preserves the TV layout');
 const smartTv = makeHarness('Mozilla/5.0 (SMART-TV; Linux; Tizen 7.0) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/2.1 TV Safari/537.36');
 assert.equal(smartTv.window.JOJO_DAILYMOTION_TV.isTvRuntime(), true, 'Smart TV browser must enter TV mode');
+assert.equal(smartTv.body.classList.contains('jw-tv-runtime'), true, 'Smart TV browser must keep the TV layout before a Dailymotion route loads');
 
 
 const h = makeHarness('Mozilla/5.0 (Linux; Android 12; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0.0.0 Mobile Safari/537.36');
 assert.equal(h.window.JOJO_DAILYMOTION_TV.isTvRuntime(), true, 'native Android WebView must enter TV mode');
+assert.equal(h.body.classList.contains('jw-tv-runtime'), true, 'native Android WebView must use the TV layout');
 
 const first = h.window.JOJO_DAILYMOTION_TV.parseRoute('https://word.onnext.site/dailymotion/live/player/11/3');
 assert.ok(first, 'word.onnext.site route must be recognized');
@@ -228,6 +233,7 @@ assert.equal([h.frame, ...h.stage.descendants()].filter(node => node.tagName ===
 h.frame.hidden = true;
 h.inspect();
 assert.equal(h.body.classList.contains('jw-dailymotion-tv'), false);
+assert.equal(h.body.classList.contains('jw-tv-runtime'), true, 'leaving the Dailymotion route must not remove the generic TV layout marker');
 assert.equal(h.stage.children.length, 0);
 
 for (const selector of ['.jw-topbar', '.jw-event-head', '#jwTitleLive', '#jwPlayerChoices', '#jwChatColumn', '.jw-player-tools']) {
