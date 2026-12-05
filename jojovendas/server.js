@@ -2004,7 +2004,54 @@ app.post('/api/ppv/watch/login', async (req, res) => {
         // Owner/admin can configure and test without entitlement; regular viewers cannot.
         const grant = isAdmin ? null : await ppvMemberHasEventAccess(member.id, event);
         if (!isAdmin && !grant) {
-            return res.status(403).json({ success: false, message: 'Sua conta não possui compra ou cortesia ativa para este evento.' });
+            const scopeKey = `${String(event.company || '').toLowerCase()}:${String(event.show_name || '').trim().toLowerCase()}`;
+            const products = await db.rows(`SELECT p.id,p.name,p.price_cents,p.billing_type,p.scope_type
+                FROM public.ppv_products p
+                LEFT JOIN public.ppv_events e ON e.event_id=p.event_id
+                WHERE p.active=TRUE
+                  AND (p.event_id IS NULL OR e.sale_enabled=TRUE)
+                  AND (
+                    (p.scope_type='event' AND p.event_id=$1)
+                    OR (p.scope_type IN ('show','team') AND lower(p.scope_key)=lower($2))
+                    OR (p.scope_type='company' AND lower(p.scope_key)=lower($3))
+                  )
+                ORDER BY (p.event_id=$1) DESC,p.created_at DESC
+                LIMIT 8`, [event.event_id, scopeKey, String(event.company || '')]);
+            const base = PPV_SITE_URL || `${req.protocol}://${req.get('host')}`;
+            const encryptedOracleToken = ppvEncryptOracleToken(oracleToken);
+            const purchaseOffers = [];
+            for (const product of products) {
+                const checkoutTicket = ppvRandomToken();
+                await db.rows(`INSERT INTO public.ppv_login_tickets
+                    (ticket_hash,member_id,member_name,product_id,oracle_token_ciphertext,expires_at)
+                    VALUES ($1,$2,$3,$4,$5,NOW()+INTERVAL '15 minutes')`,
+                    [ppvHash(checkoutTicket),String(member.id),ppvSafeText(member.name,120),product.id,encryptedOracleToken]);
+                purchaseOffers.push({
+                    product_id: product.id,
+                    name: ppvSafeText(product.name,120),
+                    price_cents: Number(product.price_cents),
+                    billing_type: product.billing_type,
+                    checkout_url: `${base}/ppv/entry?ticket=${encodeURIComponent(checkoutTicket)}&product_id=${encodeURIComponent(product.id)}`
+                });
+            }
+
+            // A separate short-lived ticket lets this Watch page re-check the
+            // same member's entitlement after checkout, without exposing the
+            // Oracle token or treating a checkout ticket as video authorization.
+            const accessStatusToken = ppvRandomToken();
+            await db.rows(`INSERT INTO public.ppv_login_tickets
+                (ticket_hash,member_id,member_name,product_id,oracle_token_ciphertext,expires_at)
+                VALUES ($1,$2,$3,NULL,$4,NOW()+INTERVAL '30 minutes')`,
+                [ppvHash(accessStatusToken),String(member.id),ppvSafeText(member.name,120),encryptedOracleToken]);
+
+            return res.status(403).json({
+                success:false,
+                code:'PPV_ACCESS_REQUIRED',
+                message:'Sua conta JOJO foi validada, mas não possui compra ou cortesia ativa para este evento.',
+                event_title:ppvSafeText(event.title,180),
+                purchase_offers:purchaseOffers,
+                access_status_token:accessStatusToken
+            });
         }
         const openAt = event.access_open_at || event.event_starts_at;
         if (!isAdmin && openAt && Date.now() < new Date(openAt).getTime()) {
@@ -2029,6 +2076,52 @@ app.post('/api/ppv/watch/login', async (req, res) => {
         }
         console.error('[PPV WATCH] embedded login:', status || err.message);
         return res.status(503).json({ success: false, message: 'A autenticação JOJO está temporariamente indisponível. Tente novamente.' });
+    }
+});
+
+app.post('/api/ppv/watch/access-status', async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    const hostToken = String(req.body?.host_token || '');
+    const pathToken = String(req.body?.path_token || '');
+    const statusToken = String(req.body?.access_status_token || '');
+    if (!/^[a-f0-9]{16}$/.test(hostToken) ||
+        !/^[A-Za-z0-9_-]{20,64}$/.test(pathToken) ||
+        !/^[A-Za-z0-9_-]{40,100}$/.test(statusToken)) {
+        return res.status(400).json({ success:false, message:'Verificação de acesso inválida.' });
+    }
+    try {
+        const event = await ppvFindWatchEvent(req, hostToken, pathToken);
+        if (!event) return res.status(404).json({ success:false, message:'Evento JOJO WATCH não encontrado.' });
+        const pending = await db.one(`SELECT member_id,member_name,oracle_token_ciphertext
+            FROM public.ppv_login_tickets
+            WHERE ticket_hash=$1 AND product_id IS NULL AND expires_at>NOW()
+            LIMIT 1`, [ppvHash(statusToken)]);
+        if (!pending) return res.status(410).json({ success:false, message:'A verificação automática expirou. Entre novamente no JOJO WATCH.' });
+
+        const grant = await ppvMemberHasEventAccess(pending.member_id, event);
+        if (!grant || !event.watch_enabled) return res.json({ success:true, access:false });
+
+        const openAt = event.access_open_at || event.event_starts_at;
+        if (openAt && Date.now() < new Date(openAt).getTime()) return res.json({ success:true, access:false });
+        if (event.access_close_at && Date.now() > new Date(event.access_close_at).getTime()) {
+            return res.status(410).json({ success:false, message:'O período de acesso deste evento terminou.' });
+        }
+
+        const oracleToken = ppvDecryptOracleToken(pending.oracle_token_ciphertext);
+        const member = await ppvVerifyLibraryMember(oracleToken);
+        if (!member || member.active === false || String(member.id) !== String(pending.member_id)) {
+            return res.status(401).json({ success:false, message:'A sessão JOJO Library não está mais ativa. Entre novamente.' });
+        }
+
+        const ticket = ppvRandomToken();
+        await db.rows(`INSERT INTO public.ppv_watch_tickets
+            (ticket_hash,member_id,member_name,event_id,oracle_token_ciphertext,expires_at)
+            VALUES ($1,$2,$3,$4,$5,NOW()+INTERVAL '90 seconds')`,
+            [ppvHash(ticket),String(member.id),ppvSafeText(member.name,120),event.event_id,pending.oracle_token_ciphertext]);
+        return res.json({ success:true, access:true, ticket });
+    } catch (err) {
+        console.error('[PPV WATCH] entitlement recheck:', err.response?.data || err.message);
+        return res.status(503).json({ success:false, message:'Não foi possível verificar a confirmação do acesso agora.' });
     }
 });
 
