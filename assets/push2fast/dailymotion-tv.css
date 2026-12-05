@@ -1,0 +1,142 @@
+/* JOJO WATCH — immersive Smart TV layout for generic Dailymotion live routes. */
+body.jw-dailymotion-tv {
+  overflow: hidden !important;
+  background: #000 !important;
+}
+body.jw-dailymotion-tv .jw-topbar,
+body.jw-dailymotion-tv .jw-event-head,
+body.jw-dailymotion-tv #jwTitleLive,
+body.jw-dailymotion-tv #jwPlayerChoices,
+body.jw-dailymotion-tv .jw-live-status-row,
+body.jw-dailymotion-tv .jw-player-tools,
+body.jw-dailymotion-tv #jwChatColumn,
+body.jw-dailymotion-tv .jw-security {
+  display: none !important;
+}
+body.jw-dailymotion-tv .jw-shell {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  max-width: none !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+body.jw-dailymotion-tv #jwApp,
+body.jw-dailymotion-tv #jwLiveGrid,
+body.jw-dailymotion-tv .jojoLivePlayer {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #000 !important;
+}
+body.jw-dailymotion-tv #jwStage,
+body.jw-dailymotion-tv #jwStage.jw-dm-tv-stage {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483000 !important;
+  display: block !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  aspect-ratio: auto !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #000 !important;
+}
+body.jw-dailymotion-tv #jwStage #jwFrame,
+body.jw-dailymotion-tv #jwStage #jwVideo {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  border: 0 !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  background: #000 !important;
+}
+body.jw-dailymotion-tv #jwStage #jwPlaceholder {
+  display: none !important;
+}
+.jw-dm-tv-controls {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2147483001;
+  display: grid;
+  gap: 12px;
+  padding: clamp(16px, 3vw, 34px);
+  color: #fff;
+  background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.78) 42%, rgba(0,0,0,.94) 100%);
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity .24s ease, transform .24s ease;
+  pointer-events: auto;
+}
+#jwStage[data-dm-controls="hidden"] .jw-dm-tv-controls {
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+}
+.jw-dm-tv-topline,
+.jw-dm-tv-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.jw-dm-tv-brand {
+  color: #fff;
+  font-size: clamp(16px, 2.2vw, 22px);
+  letter-spacing: .12em;
+  font-weight: 900;
+}
+.jw-dm-tv-hint {
+  color: rgba(255,255,255,.78);
+  font-size: clamp(11px, 1.3vw, 14px);
+}
+.jw-dm-tv-button {
+  min-width: clamp(104px, 13vw, 160px);
+  min-height: 52px;
+  padding: 12px 20px;
+  border: 2px solid rgba(255,255,255,.56);
+  border-radius: 10px;
+  color: #fff;
+  background: rgba(28,22,35,.92);
+  font: 700 clamp(14px, 1.6vw, 18px)/1.2 system-ui, sans-serif;
+  cursor: pointer;
+  outline: none;
+}
+.jw-dm-tv-button.is-active,
+.jw-dm-tv-button[aria-pressed="true"] {
+  border-color: #e9c875;
+  background: #6d3d91;
+  box-shadow: 0 0 0 2px rgba(233,200,117,.25);
+}
+.jw-dm-tv-button:focus-visible {
+  border-color: #fff;
+  box-shadow: 0 0 0 4px #9b70ff, 0 0 24px rgba(155,112,255,.8);
+}
+@media (max-width: 700px) {
+  .jw-dm-tv-controls { padding: 14px; gap: 8px; }
+  .jw-dm-tv-buttons { justify-content: center; }
+  .jw-dm-tv-button { flex: 1 1 calc(50% - 8px); min-height: 48px; }
+  .jw-dm-tv-hint { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jw-dm-tv-controls { transition: none; }
+}
