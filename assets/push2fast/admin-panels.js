@@ -430,7 +430,7 @@ function am191Organize(panel){
   if(!(0,__jojoRuntime.jojoIsAdmin)())throw Error('Apenas administradores podem consultar os candidatos enviados.');
   var current=await (0,__jojoRuntime.jojoAccount)('historical_submitted_candidate_list');
   if(!current.seeded){
-   var response=await fetch('https://jojomds11.github.io/wrestling-chronology-feed/config/submitted_candidates.json?t='+Date.now(),{cache:'no-store'});
+   var response=await fetch('https://raw.githubusercontent.com/JOJOMDS11/wrestling-chronology-feed/main/config/submitted_candidates.json?t='+Date.now(),{cache:'no-store'});
    if(!response.ok)throw Error('Não foi possível migrar submitted_candidates.json (HTTP '+response.status+').');
    var legacy=await response.json();
    if(!Array.isArray(legacy.candidates))throw Error('Formato inválido em submitted_candidates.json.');
