@@ -1490,6 +1490,18 @@ def _monitor_source_details(raw, platform_hint='auto'):
     return {'platform': platform, 'url': canonical, 'permanentId': permanent_id or None, 'sourceType': source_type}
 
 
+def _monitor_source_permanent_id(details, supplied):
+    value = str(supplied or '').strip()
+    original = details.get('permanentId')
+    if value:
+        if not re.fullmatch(r'@?[A-Za-z0-9_.-]{3,120}', value):
+            raise ValueError('Identificador permanente inválido')
+        if original and value.lstrip('@') != str(original).lstrip('@'):
+            raise ValueError('O identificador informado não corresponde à URL')
+        return value
+    return original
+
+
 def _monitor_source_url(raw):
     details = _monitor_source_details(raw)
     return details['platform'], details['url']
@@ -1616,7 +1628,8 @@ def manage_monitor_source(now, body, ip):
                 label = details.get('permanentId') or details['platform'].upper() + ' · fonte'
             if not 3 <= len(label) <= 90 or any(ord(char) < 32 for char in label):
                 raise ValueError('Nome da fonte inválido (3 a 90 caracteres)')
-            status = str(body.get('status') or ('pending_verification' if details['sourceType'] != 'profile' or details['platform'] != 'okru' else 'active'))
+            permanent_id = _monitor_source_permanent_id(details, body.get('permanentId'))
+            status = str(body.get('status') or ('pending_verification' if details['sourceType'] != 'profile' or details['platform'] not in ('okru', 'dailymotion') else 'active'))
             if details['sourceType'] != 'profile' or details['platform'] not in ('okru', 'dailymotion'):
                 status = 'pending_verification'
             if status not in MONITOR_SOURCE_STATUSES or status == 'removed':
@@ -1633,7 +1646,7 @@ def manage_monitor_source(now, body, ip):
             entry = {
                 'id': 'source-' + hashlib.sha256((details['platform'] + '|' + canonical).encode('utf-8')).hexdigest()[:18],
                 'platform': details['platform'], 'url': details['url'], 'label': label,
-                'permanentId': details.get('permanentId'), 'sourceType': details['sourceType'],
+                'permanentId': permanent_id, 'sourceType': details['sourceType'],
                 'enabled': status == 'active', 'status': status,
                 'companies': _safe_source_tags(body.get('companies'), MONITOR_SOURCE_COMPANIES, 'companhias'),
                 'categories': _safe_source_tags(body.get('categories'), MONITOR_SOURCE_CATEGORIES, 'categorias'),
@@ -1697,15 +1710,16 @@ def manage_monitor_source(now, body, ip):
                 label = str(body.get('label') or '').strip()
                 if not 3 <= len(label) <= 90 or any(ord(char) < 32 for char in label):
                     raise ValueError('Nome da fonte inválido (3 a 90 caracteres)')
+                permanent_id = _monitor_source_permanent_id(details, body.get('permanentId'))
                 canonical = details['url'].rstrip('/')
                 for other_index, item in enumerate(sources):
                     if other_index == index or not isinstance(item, dict) or item.get('status') == 'removed':
                         continue
                     other = _monitor_source_details(str(item.get('url') or ''), item.get('platform') or 'auto')
-                    if other['url'].rstrip('/') == canonical or (details.get('permanentId') and other['platform'] == details['platform'] and other.get('permanentId') == details['permanentId']):
+                    if other['url'].rstrip('/') == canonical or (permanent_id and other['platform'] == details['platform'] and str(other.get('permanentId') or '').lstrip('@') == permanent_id.lstrip('@')):
                         return 409, {'message': 'Essa URL/identificador já pertence a outra fonte', 'duplicate': True}
                 entry.update(platform=details['platform'], url=details['url'], label=label,
-                             permanentId=details.get('permanentId'), sourceType=details['sourceType'],
+                             permanentId=permanent_id, sourceType=details['sourceType'],
                              companies=_safe_source_tags(body.get('companies'), MONITOR_SOURCE_COMPANIES, 'companhias'),
                              categories=_safe_source_tags(body.get('categories'), MONITOR_SOURCE_CATEGORIES, 'categorias'),
                              priority=str(body.get('priority') or entry.get('priority') or 'medium'),
