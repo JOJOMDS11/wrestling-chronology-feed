@@ -208,7 +208,7 @@ async function jc182Meltzer(root,filters,valid){
  for(let i=0;i<cards.length;i+=3){await Promise.all(cards.slice(i,i+3).map(async({m,im,b})=>{let r=await jc191Resolve(m);if(gen!==seq||!valid()||!b.isConnected)return;if(r&&(!filters.type||(__jojoRuntime.isPpv(r)?'ppv':'weekly')===filters.type)){b.textContent='Abrir show';b.disabled=false;b.onclick=()=>{__jojoRuntime.stNavigate('library');__jojoRuntime.stOpenRow(r)};__jojoRuntime.jojoSetPoster(im,[...(m.photo?[m.photo]:[]),...__jojoRuntime.eventImage(r)],m.title,m.company)}else{
  b.textContent=r?'Fora do tipo selecionado':m.video_url?'Sem vínculo na biblioteca':'Show não localizado';
  if(m.video_url)b.hidden=true;
- if(!r&&!m.video_url){
+ if(!r){
   const request=jc191Btn('📩 Pedir esta luta',async()=>{
    if(request.disabled)return;
    request.disabled=true;
