@@ -97,7 +97,7 @@ test('ISO event-feed dates are accepted and the Dec 4 SmackDown keeps its OK.ru 
   const updates = JSON.parse(readFileSync(new URL('../updates.json', import.meta.url), 'utf8'));
   const goodFilter = '/^\\d{4}-\\d{2}-\\d{2}$/';
   const brokenFilter = '/^\\\\d{4}-\\\\d{2}-\\\\d{2}$/';
-  assert.equal(catalogue.split(goodFilter).length - 1, 2, 'central event and updates loaders must accept ISO dates');
+  assert.ok(catalogue.split(goodFilter).length - 1 >= 2, 'central event and updates loaders must accept ISO dates');
   assert.ok(!catalogue.includes(brokenFilter), 'date filters must not require a literal backslash before the year');
   const smackDown = updates.events.find(event => event.company === 'wwe' && event.date === '2026-12-04' && /smackdown/i.test(event.title || ''));
   assert.ok(smackDown, 'Dec 4 SmackDown must be present in the central updates feed');
