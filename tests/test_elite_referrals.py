@@ -48,6 +48,11 @@ class EliteReferralTests(unittest.TestCase):
                 )
                 self.assertEqual(status, 201, payload)
 
+            exhausted = jojo_chat.referral_info(self.db, self.member_id)
+            self.assertEqual(exhausted['remaining'], 0)
+            self.assertEqual(exhausted['used'], 2)
+            self.assertEqual(len(exhausted['createdAccounts']), 2)
+
             updated = jojo_chat.grant_referral_slots(self.db, self.member_id, 2, self.now + 2)
             self.assertEqual(updated['code'], original_code)
             self.assertEqual(updated['total'], 4)
