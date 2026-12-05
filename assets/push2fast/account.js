@@ -88,7 +88,7 @@ function jojoMemberLine(m,container){
     alert('Informe uma quantidade inteira entre 1 e 100.');return;
    }
    var slots=Number(value),used=Number(data.used)||0,total=Number(data.total)||0;
-   if(!confirm('Adicionar '+slots+' vaga(s) para '+m.name+'?\\n\\nO código atual será mantido. As '+used+' vaga(s) já utilizadas e as contas criadas serão preservadas. Total após a operação: '+(total+slots)+'.'))return;
+   if(!confirm('Adicionar '+slots+' vaga(s) para '+m.name+'?\n\nO código atual será mantido. As '+used+' vaga(s) já utilizadas e as contas criadas serão preservadas. Total após a operação: '+(total+slots)+'.'))return;
    grant.disabled=true;
    await (0,__jojoRuntime.jojoManage)('grant_referrals',{id:m.id,slots:slots});
    grant.disabled=false;
