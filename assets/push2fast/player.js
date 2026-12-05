@@ -38,8 +38,8 @@ function updateSourceDebug(){var r=__jojoRuntime.state.current,s=__jojoRuntime.s
  (0,__jojoRuntime.txt)(info,parts.join('\n'));a.href=(0,__jojoRuntime.archivedetail)(s)||url||'#';a.hidden=!url;
 }
 
-function loadBrokenSources(){fetch('./config/broken_sources.json?t='+Date.now(),{cache:'no-store'})
- .then(function(r){return r.ok?r.json():null}).then(function(x){__jojoRuntime.state.brokenSources=(x&&x.sources)||{};(0,__jojoRuntime.updateSourceDebug)()}).catch(function(){})}
+function loadBrokenSources(){fetch('https://jojomds11.github.io/wrestling-chronology-feed/config/broken_sources.json?t='+Date.now(),{cache:'no-store'})
+ .then(function(r){return r.ok?r.json():null}).then(function(x){__jojoRuntime.state.brokenSources=(x&&x.sources)||{};(0,__jojoRuntime.updateSourceDebug)()}).catch(function(error){console.warn('broken_sources.json indisponível:',error.message)})}
 
 function okruVideoId(s){if(!s)return '';var id=String(s.videoId||'');if(/^\d{5,25}$/.test(id))return id;try{var u=new URL(String(s.url||''));if(!/(^|\.)ok\.ru$/.test(u.hostname))return '';var m=u.pathname.match(/^\/video(?:embed)?\/(\d{5,25})(?:\/|$)/);return m?m[1]:''}catch(e){return ''}}
 
