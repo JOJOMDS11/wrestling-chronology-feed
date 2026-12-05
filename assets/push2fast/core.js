@@ -12,7 +12,7 @@ import {create_catalogue} from './catalogue.js?v=20261205eventthumb1';
 import {create_editor_audit} from './editor-audit.js?v=20261205configpaths1';
 import {create_live} from './live.js?v=20261205publicchatagenda1';
 import {create_account} from './account.js?v=20261205referralhub3';
-import {create_community} from './community.js?v=20261205watchpartyyt3';
+import {create_community} from './community.js?v=20261205watchpartyyt4';
 
 installSpoilerGuard();
 (function(){'use strict';
@@ -1028,7 +1028,7 @@ let jl162CreateMissing=null,jl162CreateBack=false;
 /* Auditoria de vinculos: fontes do editor + aprovacoes da Oracle; candidatos separados. */
 /* initRecentLinksAudit → admin-panels.js */
 
-const rc82CompanyLogos={"ecw":"./assets/ecw-original.jpg","wwe": "https://upload.wikimedia.org/wikipedia/commons/9/9c/WWE_Official_Logo.svg", "wcw": "https://upload.wikimedia.org/wikipedia/commons/3/3a/WCW_%281988-1999%29_Logo.svg", "tna": "https://upload.wikimedia.org/wikipedia/commons/4/4a/TNA_Wrestling_%282024%29_Logo.svg", "roh": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Ring_of_Honor_logo_2022_-_transparent_all_black_lettering.png", "nxt": "https://upload.wikimedia.org/wikipedia/commons/e/ec/WWE_NXT_2024_Logo.svg", "aew": "https://upload.wikimedia.org/wikipedia/commons/c/c7/AEW_Logo_%28simplified%29.svg", "stardom": "./assets/stardom-logo.svg"};
+const rc82CompanyLogos={"ecw":"https://images.seeklogo.com/logo-png/4/1/ecw-logo-png_seeklogo-45639.png","wwe": "https://upload.wikimedia.org/wikipedia/commons/9/9c/WWE_Official_Logo.svg", "wcw": "https://upload.wikimedia.org/wikipedia/commons/3/3a/WCW_%281988-1999%29_Logo.svg", "tna": "https://upload.wikimedia.org/wikipedia/commons/4/4a/TNA_Wrestling_%282024%29_Logo.svg", "roh": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Ring_of_Honor_logo_2022_-_transparent_all_black_lettering.png", "nxt": "https://upload.wikimedia.org/wikipedia/commons/e/ec/WWE_NXT_2024_Logo.svg", "aew": "https://upload.wikimedia.org/wikipedia/commons/c/c7/AEW_Logo_%28simplified%29.svg", "stardom": "./assets/stardom-logo.svg"};
 const rc82LogoArticles={ecw:['Extreme Championship Wrestling',/^(?:file:)?(?:ecw|extreme championship wrestling)[ _-].*logo|^file:ecwlogo/i],njpw:['New Japan Pro-Wrestling',/^file:(?:njpw|new japan pro[ -]wrestling).*logo/i],lucha:['Lucha Underground',/^file:lucha[ _-]?underground.*logo/i]};
 const rc82LogoPending=new Map();
 function rc82LogoUrl(code){
@@ -1037,7 +1037,7 @@ function rc82LogoUrl(code){
  const spec=rc82LogoArticles[code];if(!spec)return Promise.resolve('');
  const task=(async()=>{try{
   let u=new URL('https://en.wikipedia.org/w/api.php');u.search=new URLSearchParams({action:'query',titles:spec[0],prop:'images',imlimit:'100',format:'json',formatversion:'2',origin:'*'});
-  let d=await fetch(u).then(r=>{if(!r.ok)throw Error('logo');return r.json()});let hits=(d.query?.pages?.[0]?.images||[]).filter(x=>spec[1].test(x.title)&&!/anniversary|  |event|championship belt/i.test(x.title));if(!hits.length)return '';
+  let d=await fetch(u).then(r=>{if(!r.ok)throw Error('logo');return r.json()});let hits=(d.query?.pages?.[0]?.images||[]).filter(x=>spec[1].test(x.title)&&/\\.(?:svg|png|webp)$/i.test(x.title)&&!/anniversary|  |event|championship belt/i.test(x.title));hits.sort((a,b)=>Number(/\\.svg$/i.test(b.title))-Number(/\\.svg$/i.test(a.title)));if(!hits.length)return '';
   u.search=new URLSearchParams({action:'query',titles:hits[0].title,prop:'imageinfo',iiprop:'url',iiurlwidth:'160',format:'json',formatversion:'2',origin:'*'});
   d=await fetch(u).then(r=>{if(!r.ok)throw Error('logo');return r.json()});const img=d.query?.pages?.[0]?.imageinfo?.[0];const url=img?.thumburl||img?.url;
   return url&&new URL(url).hostname==='upload.wikimedia.org'?url:'';
