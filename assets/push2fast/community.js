@@ -421,7 +421,8 @@ function jcOpenWatchPartyPage(opts={}){
    button.dataset.jwpmAdminAddLink='1';
    watchPartyStageActions.prepend(button);
   }
-  async function playPartyItem(item){
+  async function playPartyItem(item, playback = {}){
+   const onEnded = typeof playback?.onEnded === 'function' ? playback.onEnded : () => {};
    destroyPartyYoutube();watchPartyPlayer=null;
    const generation=watchPartyYoutubeGeneration,raw=String(item?.source_url||'').trim();
    watchPartyStage.replaceChildren();watchPartyStageActions.replaceChildren();watchPartyStageTitle.textContent=item?.title||'Player compartilhado';
@@ -456,6 +457,7 @@ function jcOpenWatchPartyPage(opts={}){
      try{
       watchPartyYoutubePlayer=new YT.Player(frame.id,{events:{
        onReady:event=>{if(generation!==watchPartyYoutubeGeneration){try{event.target.destroy()}catch{};return;}watchPartyYoutubePlayer=event.target;watchPartyStageNote.textContent='YouTube pronto. A sincronização da sala está disponível pelo player oficial.';ensureAdminAddLinkButton();},
+       onStateChange:event=>{if(generation===watchPartyYoutubeGeneration&&event.data===YT.PlayerState.ENDED)onEnded();},
        onError:event=>{if(generation===watchPartyYoutubeGeneration)watchPartyStageNote.textContent=[101,150].includes(event.data)?'Este vídeo bloqueia a incorporação pelo titular. Use Abrir fonte no YouTube.':event.data===153?'O YouTube recusou a incorporação por falta de identificação da origem. Recarregue a página e tente novamente.':'O YouTube não conseguiu carregar este vídeo.';}
       }});
      }catch(error){watchPartyStageNote.textContent='O vídeo foi incorporado, mas o controle de sincronização não iniciou: '+error.message;ensureAdminAddLinkButton();}
@@ -467,6 +469,7 @@ function jcOpenWatchPartyPage(opts={}){
    }else if(direct){
     const video=R.el('video','');video.controls=true;video.playsInline=true;video.preload='metadata';video.src=spec?.native||u.href;
     video.addEventListener('error',()=>{watchPartyStageNote.textContent='O navegador não conseguiu reproduzir este arquivo diretamente. Use Abrir fonte no fornecedor.'});
+    video.addEventListener('ended',onEnded,{once:true});
     watchPartyStage.append(video);watchPartyPlayer=video;watchPartyStageNote.textContent='Player direto do fornecedor. Cada participante recebe o vídeo da origem; não há upload nem retransmissão pelo JOJO.';
    }else if(embed){
     const frame=R.el('iframe','');frame.title='Player oficial · Watch Party';frame.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';frame.loading='lazy';frame.src=embed;
@@ -479,7 +482,7 @@ function jcOpenWatchPartyPage(opts={}){
    ensureAdminAddLinkButton();
   }
   watchPartyOptions={
-   onPlayItem:async item=>playPartyItem(item),
+   onPlayItem:async(item,_room,playback)=>playPartyItem(item,playback),
    onClearPlayer:clearPartyPlayer,
    canSync:()=>{const v=watchPartyPlayer,p=watchPartyYoutubePlayer;return !!(v&&v.readyState>=1&&Number.isFinite(v.currentTime))||!!(p&&p.getCurrentTime&&p.getPlayerState);},
    getPlaybackSample:async()=>{const v=watchPartyPlayer,p=watchPartyYoutubePlayer;if(v&&v.readyState>=2&&!v.seeking&&Number.isFinite(v.currentTime))return {position:v.currentTime,playing:!v.paused&&!v.ended};if(p&&p.getCurrentTime){const position=Number(p.getCurrentTime());if(Number.isFinite(position))return {position,playing:p.getPlayerState()===window.YT?.PlayerState?.PLAYING};}return null;},
