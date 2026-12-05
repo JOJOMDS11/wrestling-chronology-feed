@@ -43,7 +43,8 @@ ALIASES = {
     'smackdown': ('smackdown', 'смэкдаун', 'смэкдаун'),
 }
 VIDEO_RE = re.compile(r'(?:https?://(?:www\.)?ok\.ru)?/video/(\d{8,20})(?!\d)', re.I)
-PROFILE_RE = re.compile(r'^https://(?:www\.)?ok\.ru/(?:profile/\d{6,20}|group/\d{6,20}|[A-Za-z0-9_-]{3,80})/video/?
+PROFILE_RE = re.compile(r'^https://(?:www\.)?ok\.ru/(?:profile/\d{6,20}|group/\d{6,20}|[A-Za-z0-9_-]{3,80})/video/?$')
+DM_PROFILE_RE = re.compile(r'^https://(?:www\.)?dailymotion\.com/user/([A-Za-z0-9_-]{3,80})/?$')
 
 
 def now_iso():
@@ -485,7 +486,7 @@ def main():
     except ImportError:
         note('ERRO: instale dependências: python -m pip install -r requirements.txt')
         return 2
-    note(f'Consultando {len(data['config/monitored_sources.json'].get("profiles", []))} perfis. Publicar: {bool(TOKEN) and not args.dry_run}')
+    note('Consultando {} perfis. Publicar candidatos/relatório: {}'.format(len(data['config/monitored_sources.json'].get('profiles', [])), bool(TOKEN) and not args.dry_run))
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True, args=['--disable-dev-shm-usage'])
         context = browser.new_context(storage_state=str(AUTH_FILE), locale='ru-RU',
@@ -494,7 +495,7 @@ def main():
         def probe(url, need_cards):
             return browser_probe(page, url, need_cards)
         report, pending = build_report(
-            data[required[0]], data['updates.json'], data['video_candidates.json'],
+            data['config/monitored_sources.json'], data['updates.json'], data['video_candidates.json'],
             data['source_monitor_status.json'], probe, gh,
             include_catalogues=not args.no_catalogues)
         # Refresh session tokens only after a usable response, not a login/captcha page.
@@ -514,12 +515,13 @@ def main():
             current, sha = gh.get(path, {'candidates': []} if path.startswith('video_') else {})
             # Candidate merge preserves manual review updates that arrived mid-run.
             if path.startswith('video_'):
-                revised = {c['videoId']: c for c in current.get('candidates', []) if c.get('videoId')}
+                revised = {str(c.get('platform') or 'okru') + ':' + str(c['videoId']): c for c in current.get('candidates', []) if c.get('videoId')}
                 for c in new_obj['candidates']:
-                    old = revised.get(c['videoId'])
+                    key = str(c.get('platform') or 'okru') + ':' + str(c['videoId'])
+                    old = revised.get(key)
                     if old and old.get('review') != c.get('review'):
                         c['review'] = old['review']
-                new_obj['candidates'] = sorted({c['videoId']: c for c in new_obj['candidates']}.values(), key=lambda x: x['videoId'])
+                new_obj['candidates'] = sorted({str(c.get('platform') or 'okru') + ':' + str(c['videoId']): c for c in new_obj['candidates']}.values(), key=lambda x: (x.get('platform', 'okru'), x['videoId']))
             gh.put(path, new_obj, sha)
             note(f'Publicado em {REPO}: {path}')
     else:
