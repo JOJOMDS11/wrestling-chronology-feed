@@ -4,12 +4,12 @@ import {mountAdmin1937} from './admin1937.js?v=2026120402';
 import {installShare,incomingLink} from './share.js?v=20116';
 import {installGarimpo} from './garimpo.js?v=2026120242';
 import {installPartial} from './partial-matches.js?v=20261204autolink2';
-import {installCompleteness,installAuditFilters} from './completeness.js?v=20116';
+import {installCompleteness,installAuditFilters} from './completeness.js?v=20261205configpaths1';
 import {install20} from './jojo20.js?v=2026120401';
-import {create_home} from './home.js?v=20261205wp2';
-import {create_player} from './player.js?v=20261205showmeta1';
-import {create_catalogue} from './catalogue.js?v=20261204cmllbucket1&smackfeed=20261205';
-import {create_editor_audit} from './editor-audit.js?v=2026120401';
+import {create_home} from './home.js?v=20261205configpaths1';
+import {create_player} from './player.js?v=20261205configpaths1';
+import {create_catalogue} from './catalogue.js?v=20261205configpaths1';
+import {create_editor_audit} from './editor-audit.js?v=20261205configpaths1';
 import {create_live} from './live.js?v=20261205navbadge1';
 import {create_account} from './account.js?v=20261205referralhub2';
 import {create_community} from './community.js?v=20261205individualsources1';
@@ -766,7 +766,7 @@ jcReportSource=__jojo_community.jcReportSource,
 jc181CardsAdmin=__jojo_community.jc181CardsAdmin,
 jcInit=__jojo_community.jcInit;
 let pfAdminModuleJob=null;
-function pfLoadAdminModule(){if(!pfAdminModuleJob)pfAdminModuleJob=import('./admin-panels.js?v=20261205reviewfix1').then(m=>{let a=m.create_admin_panels(__jojoRuntime);initMonitorManual=a.initMonitorManual;initFillPhotos=a.initFillPhotos;initAutoMatchSync=a.initAutoMatchSync;initLinkHealth=a.initLinkHealth;initReviewPanel=a.initReviewPanel;loadMonitorStatus=a.loadMonitorStatus;initPpvAudit=a.initPpvAudit;initRecentLinksAudit=a.initRecentLinksAudit;}).catch(e=>{pfAdminModuleJob=null;throw e});return pfAdminModuleJob}
+function pfLoadAdminModule(){if(!pfAdminModuleJob)pfAdminModuleJob=import('./admin-panels.js?v=20261205collectorpersist2').then(m=>{let a=m.create_admin_panels(__jojoRuntime);initMonitorManual=a.initMonitorManual;initFillPhotos=a.initFillPhotos;initAutoMatchSync=a.initAutoMatchSync;initLinkHealth=a.initLinkHealth;initReviewPanel=a.initReviewPanel;loadMonitorStatus=a.loadMonitorStatus;initPpvAudit=a.initPpvAudit;initRecentLinksAudit=a.initRecentLinksAudit;}).catch(e=>{pfAdminModuleJob=null;throw e});return pfAdminModuleJob}
 
 const mainCodes=['wwe','wcw','ecw','tna','roh','njpw','nxt','aew','lucha','stardom'];
 var codes=[...mainCodes,...Object.keys(selectiveCompanies)];
