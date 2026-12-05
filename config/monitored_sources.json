@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "about": "Perfis para descoberta de metadados públicos. Vídeos não são incorporados automaticamente sem revisão de autorização.",
   "profiles": [
     {
@@ -7,35 +7,40 @@
       "platform": "okru",
       "url": "https://ok.ru/profile/910420669433/video",
       "label": "OK.ru — perfil 910420669433",
-      "enabled": true
+      "enabled": true,
+      "status": "active"
     },
     {
       "id": "okru-910148261710",
       "platform": "okru",
       "url": "https://ok.ru/profile/910148261710/video",
       "label": "OK.ru · perfil 910148261710 · RAW, SmackDown e NXT",
-      "enabled": true
+      "enabled": true,
+      "status": "active"
     },
     {
       "id": "okru-579391530351",
       "platform": "okru",
       "url": "https://ok.ru/profile/579391530351/video",
       "label": "OK.ru — perfil 579391530351",
-      "enabled": true
+      "enabled": true,
+      "status": "active"
     },
     {
       "id": "okru-group-53164030820549",
       "platform": "okru",
       "url": "https://ok.ru/group/53164030820549/video",
       "label": "OK.ru — grupo WWE Wrestling Live (11 vídeos, não verificado)",
-      "enabled": false
+      "enabled": false,
+      "status": "paused"
     },
     {
       "id": "bilibili-2027368045",
       "platform": "bilibili",
       "url": "https://www.bilibili.tv/en/space/2027368045",
       "label": "Bilibili · EliteOfHonor2 (AEW / ROH)",
-      "enabled": true
+      "enabled": true,
+      "status": "active"
     },
     {
       "id": "Internet Archive · ROH Wrestling",
@@ -43,49 +48,134 @@
       "url": "https://archive.org/search?query=subject%3A%22ROH+Wrestling%22&sort=-addeddate",
       "label": "Internet Archive · ROH Wrestling · busca diária por assunto",
       "enabled": true,
-      "note": "Pesquisa metadados de vídeos públicos para revisão; nunca os aprova automaticamente"
+      "note": "Pesquisa metadados de vídeos públicos para revisão; nunca os aprova automaticamente",
+      "status": "active"
     },
     {
       "id": "custom-ba903e32ed9d8f83",
       "platform": "okru",
       "url": "https://ok.ru/profile/910622468192/video",
       "label": "arabe",
-      "enabled": true
+      "enabled": true,
+      "status": "active"
     },
     {
       "id": "custom-184a9d51b2846724",
       "platform": "bilibili",
       "url": "https://www.bilibili.tv/en/space/1131940199",
       "label": "STARDOM · perfil 1131940199",
-      "enabled": true
+      "enabled": true,
+      "status": "active"
     },
     {
       "id": "custom-9d15c9de57a13dc6",
       "platform": "bilibili",
       "url": "https://www.bilibili.tv/en/space/1150072112",
       "label": "STARDOM · perfil 1150072112",
-      "enabled": true
+      "enabled": true,
+      "status": "active"
     },
     {
       "id": "custom-b78d5a39b3c16fa0",
       "platform": "bilibili",
       "url": "https://www.bilibili.tv/en/space/1944433218",
       "label": "STARDOM Bilibili 03",
-      "enabled": true
+      "enabled": true,
+      "status": "active"
     },
     {
       "id": "youku-japan-pw",
       "platform": "youku",
       "url": "https://www.youku.com/profile/index/?uid=UMTgyNDc4MjM5Ng==",
       "label": "Youku · Japan PW · NJPW, NOAH, AJPW, DDT, Marigold, SEAdLINNNG, BASARA, Ganbare, Sendai Girls, TJPW e Stardom",
-      "enabled": true
+      "enabled": true,
+      "status": "active"
     },
     {
       "id": "youku-diconambrose",
       "platform": "youku",
       "url": "https://www.youku.com/profile/index/?uid=UMzk5NjEzOTcwNA==",
       "label": "Youku · DiconAmbrose · AEW, NJPW, TNA, ROH, NOAH, AJPW, TJPW, Dragon Gate, Stardom e Marigold",
-      "enabled": true
+      "enabled": true,
+      "status": "active"
+    },
+    {
+      "id": "okru-wwe-vlog",
+      "platform": "okru",
+      "url": "https://ok.ru/group/70000044010647/video",
+      "label": "WWE VLOG · Wrestling",
+      "enabled": true,
+      "status": "active",
+      "priority": "maximum",
+      "companies": [
+        "WWE",
+        "NXT",
+        "AEW",
+        "TNA",
+        "WCW"
+      ],
+      "categories": [
+        "WWE",
+        "Wrestling feminino",
+        "Lutas históricas",
+        "Lutas avulsas",
+        "Conteúdo misto"
+      ],
+      "permanentId": "70000044010647",
+      "videoCount": 8800,
+      "latestPublication": "2026-11-24",
+      "lastVerifiedAt": "2026-12-05",
+      "notes": "Total observado na página OK.ru; descoberta apenas. Cada publicação precisa ser classificada antes de qualquer vínculo."
+    },
+    {
+      "id": "okru-wrestling-live",
+      "platform": "okru",
+      "url": "https://ok.ru/wwerawsma/video",
+      "label": "Wrestling-Live™",
+      "enabled": true,
+      "status": "active",
+      "priority": "high",
+      "companies": [
+        "WWE",
+        "WCW",
+        "NXT",
+        "Indies"
+      ],
+      "categories": [
+        "WWE",
+        "Lutas históricas",
+        "Lutas avulsas",
+        "Conteúdo misto"
+      ],
+      "permanentId": "wwerawsma",
+      "videoCount": 140,
+      "latestPublication": null,
+      "lastVerifiedAt": "2026-12-05",
+      "notes": "140 vídeos observados na página; data da publicação mais recente não confirmada."
+    },
+    {
+      "id": "okru-oborona-reper",
+      "platform": "okru",
+      "url": "https://ok.ru/oboronarep/video",
+      "label": "ОБОРОНА РЭПЕР",
+      "enabled": true,
+      "status": "active",
+      "priority": "high",
+      "companies": [
+        "WWE",
+        "NXT"
+      ],
+      "categories": [
+        "WWE",
+        "Lutas históricas",
+        "Lutas avulsas",
+        "Conteúdo misto"
+      ],
+      "permanentId": "oboronarep",
+      "videoCount": 1400,
+      "latestPublication": "2026-11-30",
+      "lastVerifiedAt": "2026-12-05",
+      "notes": "Total aproximado observado na página; há shows completos, lutas e cortes. Classificar publicação individualmente."
     }
   ],
   "video_examples_for_review": [
