@@ -482,3 +482,48 @@
   .jwpm-gif-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .jwpm-search-pagination .act { flex: 1 1 auto; }
 }
+
+
+/* 2026-12-05 · incoming Watch Party invitations */
+.jwpm-invites-received,
+.jwpm-invitation-notice {
+  display:grid;
+  gap:10px;
+  min-width:0;
+  padding:14px;
+  border:1px solid rgba(224,189,96,.48);
+  border-radius:12px;
+  background:linear-gradient(135deg,rgba(91,63,140,.25),rgba(29,22,39,.96));
+}
+.jwpm-invites-received .jwpm-section-head,
+.jwpm-invitation-notice strong {
+  color:#f1d58d;
+}
+.jwpm-invite-count {
+  flex:0 0 auto;
+  color:#ecd38a;
+  font-size:12px;
+  font-weight:800;
+}
+.jwpm-invite-room-row {
+  border-color:rgba(224,189,96,.5);
+  background:rgba(91,63,140,.17);
+}
+.jwpm-invite-room-row .act.primary,
+.jwpm-invitation-notice .act.primary {
+  border-color:#ecd38a;
+  background:linear-gradient(135deg,#e0bd60,#b98a28);
+  color:#241907;
+  font-weight:900;
+}
+.jwpm-invitation-notice p {
+  margin:0;
+  line-height:1.45;
+  overflow-wrap:break-word;
+}
+@media(max-width:640px) {
+  .jwpm-invites-received,
+  .jwpm-invitation-notice { padding:11px; }
+  .jwpm-invite-room-row { align-items:flex-start; }
+  .jwpm-invite-room-row .act { width:100%; }
+}
