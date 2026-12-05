@@ -58,7 +58,7 @@ body:not(.jw-tv-runtime) #jwPlaybackProgress{display:block;width:100%;height:5px
 body:not(.jw-tv-runtime) #jwPlaybackProgress::-webkit-progress-bar{background:#37333c;border-radius:999px}
 body:not(.jw-tv-runtime) #jwPlaybackProgress::-webkit-progress-value{background:#a078ff;border-radius:999px}
 body:not(.jw-tv-runtime) #jwPlaybackProgress::-moz-progress-bar{background:#a078ff;border-radius:999px}
-body:not(.jw-tv-runtime) .jw-live-status-row.jw-tv-only{display:none!important}
+body:not(.jw-tv-runtime) .jw-tv-only{display:none!important}
 body:not(.jw-tv-runtime) .jw-player-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:12px 0 0;border-top:0}
 body:not(.jw-tv-runtime) .jw-player-tools button,body:not(.jw-tv-runtime) .jw-player-tools a{min-height:34px;padding:7px 10px;border:1px solid #514260;border-radius:8px;background:#2c2931;color:#e7e0ec;font:700 11px Ubuntu,sans-serif;text-decoration:none;cursor:pointer}
 body:not(.jw-tv-runtime) .jw-player-tools button:hover,body:not(.jw-tv-runtime) .jw-player-tools a:hover{border-color:#d0bcff}
@@ -154,7 +154,6 @@ body:not(.jw-tv-runtime) .jw-admin-actions button[type=submit]{border-color:#a07
 
 /* Keep the existing TV hierarchy and controls; only PC gets the new shell. */
 body.jw-tv-runtime .jw-pc-only{display:none!important}
-body.jw-tv-runtime .jw-tv-only{display:initial}
 body.jw-tv-runtime #jwTabActiveRoom{display:none!important}
 body.jw-tv-runtime #jwTabStatus{display:block!important}
 body.jw-tv-runtime #jwChatColumn{position:static;max-height:none;overflow:visible}
@@ -183,3 +182,11 @@ body.jw-dailymotion-tv .jw-pc-only{display:none!important}
   body:not(.jw-tv-runtime) .jw-admin-actions>span{display:none}
   body:not(.jw-tv-runtime) .jw-admin-actions button{flex:1 1 auto}
 }
+
+/* Legacy TV header elements remain visible only inside TV runtimes. */
+body:not(.jw-tv-runtime) .jw-community-heading-tv{display:none!important}
+body.jw-tv-runtime .jw-community-heading{display:none!important}
+body.jw-tv-runtime .jw-community-heading-tv{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+body.jw-tv-runtime .jw-community-heading-tv h2{margin:0;font-size:18px}
+body.jw-tv-runtime .jw-community-heading-tv span{color:#b9aabd;font-size:12px}
+body.jw-tv-runtime #jwTitleLiveTV{display:block;margin:0 0 10px;font-size:18px}
