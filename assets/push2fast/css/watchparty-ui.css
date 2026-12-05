@@ -132,3 +132,215 @@
  .jwpm-queue-item .jwpm-thumb,.jwpm-queue-item .jwpm-thumb-fallback{width:66px;height:54px;flex-basis:66px}
  .jwpm-message p,.jwpm-people{font-size:14px}
 }
+
+
+/* JOJO WATCH PARTY — layout responsivo dentro da coluna do Watch */
+/* The Watch Party lives inside the chat sidebar: respond to its container, not viewport width. */
+.jwpm-panel {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.jwpm-panel *,
+.jwpm-panel *::before,
+.jwpm-panel *::after {
+  box-sizing: border-box;
+}
+.jwpm-content,
+.jwpm-lobby-grid,
+.jwpm-add-section,
+.jwpm-section-head,
+.jwpm-room-list,
+.jwpm-room-row,
+.jwpm-room-copy {
+  min-width: 0;
+  max-width: 100%;
+}
+.jwpm-lobby-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+.jwpm-add-section {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: clamp(16px, 3cqi, 22px);
+  border-radius: 13px;
+}
+.jwpm-add-section h3,
+.jwpm-add-section > .jc-note {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+.jwpm-add-section h3 {
+  line-height: 1.3;
+}
+.jwpm-add-section > .jc-note {
+  line-height: 1.55;
+}
+.jwpm-create-box > input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+}
+.jwpm-create-box > .act {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  white-space: normal;
+  line-height: 1.25;
+}
+#jwRoomsPanel .jwpm-join-box {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+#jwRoomsPanel .jwpm-join-box h3,
+#jwRoomsPanel .jwpm-join-box > .jc-note {
+  grid-column: 1 / -1;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+}
+#jwRoomsPanel .jwpm-join-box input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  margin: 0;
+}
+#jwRoomsPanel .jwpm-join-box > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  margin: 0;
+  white-space: nowrap;
+}
+.jwpm-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+.jwpm-section-head h3 {
+  min-width: 0;
+  margin: 0;
+  line-height: 1.3;
+}
+.jwpm-section-head > .act {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-height: 42px;
+  max-width: 100%;
+  white-space: nowrap;
+}
+.jwpm-room-list {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+}
+.jwpm-room-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px;
+}
+.jwpm-room-icon {
+  width: 44px;
+  height: 44px;
+}
+.jwpm-room-copy {
+  display: grid;
+  gap: 5px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.jwpm-room-copy strong,
+.jwpm-room-copy small {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.jwpm-room-row > .act {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 88px;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.jwpm-empty {
+  margin: 0;
+  padding: 16px;
+  border: 1px dashed #59476e;
+  border-radius: 10px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+@container (min-width: 680px) {
+  .jwpm-lobby-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  #jwRoomsPanel .jwpm-join-box {
+    grid-template-columns: minmax(0, 1fr) 104px;
+    align-items: end;
+  }
+}
+@container (max-width: 380px) {
+  .jwpm-room-row {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .jwpm-room-icon {
+    width: 40px;
+    height: 40px;
+  }
+  .jwpm-room-row > .act {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  .jwpm-section-head {
+    align-items: stretch;
+  }
+  .jwpm-section-head > .act {
+    width: 100%;
+  }
+}
+@media (max-width: 420px) {
+  .jwpm-panel {
+    padding: 14px;
+  }
+  .jwpm-tabs {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .jwpm-tab {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+}
