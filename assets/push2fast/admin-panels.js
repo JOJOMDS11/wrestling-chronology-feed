@@ -426,14 +426,54 @@ function am191Organize(panel){
  function loadArchiveSuggestions(){return fetch('https://jojomds11.github.io/wrestling-chronology-feed/archive_candidates.json?t='+Date.now(),{cache:'no-store'})
   .then(function(r){if(!r.ok)throw Error('Sugestões do Internet Archive indisponíveis (HTTP '+r.status+').');return r.json()})
   .then(function(j){if(!Array.isArray(j.candidates))throw Error('Formato inválido em archive_candidates.json.');return j.candidates.filter(function(c){return c&&c.platform==='archive'&&/^a[0-9a-f]{32}$/.test(c.videoId||'')&&/^https:\/\/archive\.org\/download\//.test(c.url||'')})})}
- function loadSubmittedCandidates(){
-  return fetch('https://jojomds11.github.io/wrestling-chronology-feed/config/submitted_candidates.json?t='+Date.now(),{cache:'no-store'})
-   .then(function(r){if(!r.ok)throw Error('Candidatos enviados indisponíveis (HTTP '+r.status+').');return r.json()})
-   .then(function(data){if(!Array.isArray(data.candidates))throw Error('Formato inválido em submitted_candidates.json.');return data.candidates.filter(function(c){
-     return c&&c.platform==='okru'&&/^[0-9]{8,20}$/.test(String(c.videoId||''))&&
-       c.url==='https://ok.ru/video/'+c.videoId&&c.submittedForReview===true;
-   })});
+ async function loadSubmittedCandidates(){
+  if(!(0,__jojoRuntime.jojoIsAdmin)())throw Error('Apenas administradores podem consultar os candidatos enviados.');
+  var current=await (0,__jojoRuntime.jojoAccount)('historical_submitted_candidate_list');
+  if(!current.seeded){
+   var response=await fetch('https://jojomds11.github.io/wrestling-chronology-feed/config/submitted_candidates.json?t='+Date.now(),{cache:'no-store'});
+   if(!response.ok)throw Error('Não foi possível migrar submitted_candidates.json (HTTP '+response.status+').');
+   var legacy=await response.json();
+   if(!Array.isArray(legacy.candidates))throw Error('Formato inválido em submitted_candidates.json.');
+   await (0,__jojoRuntime.jojoAccount)('historical_submitted_candidate_seed',{candidates:legacy.candidates});
+   current=await (0,__jojoRuntime.jojoAccount)('historical_submitted_candidate_list');
+  }
+  if(!Array.isArray(current.candidates))throw Error('A Oracle retornou uma lista inválida de candidatos enviados.');
+  return current.candidates.filter(function(c){
+   return c&&['okru','archive','bilibili','dailymotion','youku'].indexOf(c.platform)>=0&&
+    typeof c.videoId==='string'&&typeof c.url==='string'&&c.submittedForReview===true;
+  });
  }
+ function initSubmittedCandidateForm(){
+  var form=(0,__jojoRuntime.$)('reviewCandidateAddForm');
+  if(!form||form.dataset.bound==='1')return;
+  form.dataset.bound='1';
+  form.addEventListener('submit',async function(event){
+   event.preventDefault();
+   if(!(0,__jojoRuntime.jojoIsAdmin)())return;
+   var urlInput=(0,__jojoRuntime.$)('reviewCandidateUrl'),titleInput=(0,__jojoRuntime.$)('reviewCandidateTitle'),feedback=(0,__jojoRuntime.$)('reviewCandidateFeedback'),button=(0,__jojoRuntime.$)('reviewCandidateSubmit');
+   var url=String(urlInput.value||'').trim(),title=String(titleInput.value||'').trim(),parsed,platform='',videoId='';
+   try{parsed=new URL(url)}catch(e){feedback.textContent='Informe uma URL válida.';return}
+   if(parsed.protocol!=='https:'||parsed.username||parsed.password){feedback.textContent='Use uma URL HTTPS pública.';return}
+   var host=parsed.hostname.toLowerCase(),m;
+   if((host==='ok.ru'||host==='www.ok.ru')&&(m=parsed.pathname.match(/^\/video\/(\d{8,20})\/?$/))){platform='okru';videoId=m[1];url='https://ok.ru/video/'+videoId;}
+   else if((host==='archive.org'||host==='www.archive.org')&&(m=parsed.pathname.match(/^\/download\/([a-z0-9]{20,40})\/(.+)$/i))){platform='archive';videoId=m[1].toLowerCase();}
+   else if(['bilibili.com','www.bilibili.com','bilibili.tv','www.bilibili.tv'].includes(host)&&(m=parsed.pathname.match(/\/video\/([A-Za-z0-9_-]+)/))){platform='bilibili';videoId=m[1];}
+   else if((host==='dailymotion.com'||host==='www.dailymotion.com')&&(m=parsed.pathname.match(/^\/video\/([A-Za-z0-9]+)/))){platform='dailymotion';videoId=m[1];}
+   else if(['youku.com','www.youku.com','v.youku.com'].includes(host)&&(m=parsed.pathname.match(/\/v_show\/id_([A-Za-z0-9=]+)/))){platform='youku';videoId=m[1];}
+   else {feedback.textContent='Plataforma/URL ainda não suportada para candidato avulso.';return}
+   if(title.length<3){feedback.textContent='Informe o título do vídeo.';return}
+   button.disabled=true;feedback.textContent='Salvando candidato na Oracle…';
+   try{
+    var result=await (0,__jojoRuntime.jojoAccount)('historical_submitted_candidate_add',{platform:platform,videoId:videoId,url:url,title:title,videoKind:'unknown'});
+    feedback.textContent=result.message||'Candidato salvo.';
+    if(result.duplicate)feedback.textContent='Já cadastrado: '+result.message;
+    urlInput.value='';titleInput.value='';
+    await load(true);
+   }catch(error){feedback.textContent='Falha ao salvar: '+error.message;}
+   finally{button.disabled=false;}
+  });
+ }
+ initSubmittedCandidateForm();
  function openCandidateMeta(c){
   metaSelected=c;
   (0,__jojoRuntime.txt)((0,__jojoRuntime.$)('candidateMetaSource'),(c.platform||'okru')+':'+c.videoId+' · Alteracoes apenas da ficha de revisao');
@@ -448,14 +488,18 @@ function am191Organize(panel){
  (0,__jojoRuntime.$)('candidateMetaDialog').addEventListener('close',function(){(0,__jojoRuntime.$)('candidateMetaKey').value='';metaSelected=null});
  (0,__jojoRuntime.$)('candidateMetaForm').addEventListener('submit',function(e){
   e.preventDefault();if(!metaSelected||!cfg)return;
-  var submit=(0,__jojoRuntime.$)('candidateMetaSave');submit.disabled=true;
+  var submit=(0,__jojoRuntime.$)('candidateMetaSave'),payload={candidateKey:candidateKey(metaSelected),title:(0,__jojoRuntime.$)('candidateMetaTitle').value.trim(),duration:(0,__jojoRuntime.$)('candidateMetaDuration').value.trim(),thumbnailUrl:(0,__jojoRuntime.$)('candidateMetaThumb').value.trim()};
+  submit.disabled=true;
   (0,__jojoRuntime.txt)((0,__jojoRuntime.$)('candidateMetaFeedback'),'Salvando na Oracle...');
-  fetch(cfg+'/api/jojo-monitor/review/metadata',{method:'POST',cache:'no-store',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:(0,__jojoRuntime.$)('candidateMetaKey').value,sourceKey:candidateKey(metaSelected),title:(0,__jojoRuntime.$)('candidateMetaTitle').value.trim(),quality:(0,__jojoRuntime.$)('candidateMetaQuality').value,duration:(0,__jojoRuntime.$)('candidateMetaDuration').value.trim(),thumbnailUrl:(0,__jojoRuntime.$)('candidateMetaThumb').value.trim()})})
-   .then(function(r){return r.json().then(function(d){if(!r.ok)throw Error(d.message||'Nao foi possivel editar');return d})})
-   .then(function(){ (0,__jojoRuntime.$)('candidateMetaKey').value='';(0,__jojoRuntime.$)('candidateMetaDialog').close();return load(true)})
+  var save=metaSelected.submittedForReview?
+   (0,__jojoRuntime.jojoAccount)('historical_submitted_candidate_update',payload):
+   fetch(cfg+'/api/jojo-monitor/review/metadata',{method:'POST',cache:'no-store',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:(0,__jojoRuntime.$)('candidateMetaKey').value,sourceKey:payload.candidateKey,title:payload.title,quality:(0,__jojoRuntime.$)('candidateMetaQuality').value,duration:payload.duration,thumbnailUrl:payload.thumbnailUrl})})
+    .then(function(r){return r.json().then(function(d){if(!r.ok)throw Error(d.message||'Nao foi possivel editar');return d})});
+  Promise.resolve(save).then(function(){(0,__jojoRuntime.$)('candidateMetaKey').value='';(0,__jojoRuntime.$)('candidateMetaDialog').close();return load(true)})
    .catch(function(err){(0,__jojoRuntime.$)('candidateMetaKey').value='';(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('candidateMetaFeedback'),err.message)})
    .finally(function(){submit.disabled=false});
  });
+
  var pfReviewJob=null;
  function load(silent){if(!(0,__jojoRuntime.jojoIsAdmin)())return Promise.resolve();if(pfReviewJob)return pfReviewJob;pfReviewJob=(0,__jojoRuntime.pfFullCatalogues)().then(()=>loadCore(silent)).catch(e=>{candidateLoadState='error';setMsg('Catálogo indisponível: '+e.message)}).finally(()=>{pfReviewJob=null});return pfReviewJob}
  __jojoRuntime.rc116AutoMatchCandidates=async()=>{if(!__jojoRuntime.jojoIsAdmin())throw Error('Apenas administradores');await load(true);if(!__jojoRuntime.jojoIsAdmin())throw Error('Sessão alterada');if(candidateLoadState!=='ok')throw Error('AutoMatch indisponível');return pendingList().slice();};
@@ -626,7 +670,7 @@ function am191Organize(panel){
    var isLinked=linkedNow.has(candidateKey(c))||approvedIds.has(candidateKey(c));var b=(0,__jojoRuntime.el)('button','',isLinked?'✓ Já vinculado':detectPart(c.title)?'Vincular parte':'Vincular show');b.type='button';b.disabled=isLinked;if(!isLinked)b.addEventListener('click',function(){openCandidate(c)});
    var x=(0,__jojoRuntime.el)('button','reviewDismiss','🗑 Lixeira');x.type='button';x.title='Dispensar para todos os navegadores pela Oracle';x.addEventListener('click',function(){changeReview('trash',[asItem(c)])});
    var edit=(0,__jojoRuntime.el)('button','','✏️ Editar revisão');edit.type='button';edit.title='Editar o título, duração, miniatura e classificação sem aprovar a fonte';edit.addEventListener('click',function(){openCandidateMeta(c)});
-   b.className='act primary';edit.textContent='Editar';x.textContent='Lixeira';row.append(a,b);if(!isLinked){const partial=(0,__jojoRuntime.el)('button','act secondary','Vincular luta');partial.type='button';partial.onclick=()=>{if(!__jojoRuntime.jojoIsAdmin())return;openPartialEditor(__jojoRuntime,{...c,title:c.title,url:a.href,thumbnail:c.thumbnailUrl||c.thumbnail},null,()=>load(true));};row.append(partial)}row.append(edit,x);const media=(0,__jojoRuntime.el)('div','ja38-media');const ck=document.createElement('input');ck.type='checkbox';ck.setAttribute('aria-label','Selecionar '+(c.title||c.videoId));ck.checked=selected38.has(candidateKey(c));ck.onchange=()=>{if(ck.checked)selected38.set(candidateKey(c),asItem(c));else selected38.delete(candidateKey(c));};media.append(ck,im);card.append(media,info,match,row);grid.append(card)
+   b.className='act primary';edit.textContent='Editar';x.textContent='Lixeira';row.append(a,b);if(!isLinked){const partial=(0,__jojoRuntime.el)('button','act secondary','Vincular luta');partial.type='button';partial.onclick=()=>{if(!__jojoRuntime.jojoIsAdmin())return;openPartialEditor(__jojoRuntime,{...c,title:c.title,url:a.href,thumbnail:c.thumbnailUrl||c.thumbnail},null,()=>load(true));};row.append(partial)}row.append(edit,x);if(c.submittedForReview===true){const remove=(0,__jojoRuntime.el)('button','act secondary','Excluir envio');remove.type='button';remove.title='Excluir somente o candidato submetido; não apaga vídeos do coletor nem vínculos.';remove.onclick=async()=>{if(!confirm('Excluir este candidato enviado?'))return;remove.disabled=true;try{await (0,__jojoRuntime.jojoAccount)('historical_submitted_candidate_delete',{candidateKey:candidateKey(c)});await load(true)}catch(error){setMsg('Não foi possível excluir o candidato: '+error.message)}finally{remove.disabled=false}};row.append(remove)}const media=(0,__jojoRuntime.el)('div','ja38-media');const ck=document.createElement('input');ck.type='checkbox';ck.setAttribute('aria-label','Selecionar '+(c.title||c.videoId));ck.checked=selected38.has(candidateKey(c));ck.onchange=()=>{if(ck.checked)selected38.set(candidateKey(c),asItem(c));else selected38.delete(candidateKey(c));};media.append(ck,im);card.append(media,info,match,row);grid.append(card)
   })
   var pager=(0,__jojoRuntime.el)('div','ja38-pager');const button=(t,fn)=>{const b=(0,__jojoRuntime.el)('button','act secondary',t);b.type='button';b.onclick=fn;return b};const prev=button('Anterior',()=>{page38--;render()}),next=button('Próxima',()=>{page38++;render()});prev.disabled=page38===0;next.disabled=(page38+1)*size38>=visible.length;const size=document.createElement('select');for(const n of [25,50,100])size.add(new Option(n+' por página',n));size.value=size38;size.onchange=()=>{size38=Number(size.value);page38=0;render()};pager.append(button('Selecionar visíveis',()=>grid.querySelectorAll('input[type=checkbox]').forEach(c=>{c.checked=true;c.dispatchEvent(new Event('change'))})),button('Enviar selecionados à lixeira',()=>{if(selected38.size&&confirm('Enviar '+selected38.size+' candidatos selecionados à lixeira?')){const chosen=[...selected38.values()];if(chosen.length>200){alert('Selecione até 200 por vez.');return}changeReview('trash',chosen);selected38.clear()}}),prev,(0,__jojoRuntime.el)('span','',`${page38+1}/${Math.max(1,Math.ceil(visible.length/size38))} · ${visible.length} candidatos`),next,size);grid.append(pager);
 
