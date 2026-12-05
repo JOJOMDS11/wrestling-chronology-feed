@@ -97,8 +97,9 @@ export function mountWatchParty(rt, root, options = {}) {
   function openAddLinkDialog() {
     if (!rt.jojoIsAdmin()) { say('Apenas administradores podem adicionar links externos.'); return; }
     if (!room) { say('Entre em uma sala antes de adicionar um link.'); return; }
-    const dialog = rt.jcDialog?.('jwpmAddExternalDialog', 'Adicionar link à fila');
-    if (!dialog) { say('O formulário de links não está disponível.'); return; }
+    const body = rt.jcDialog?.('jwpmAddExternalDialog', 'Adicionar link à fila');
+    if (!body) { say('O formulário de links não está disponível.'); return; }
+    const dialog = body.closest?.('dialog');
     const form = E('form', 'jwpm-add-section jwpm-external-dialog-form');
     const title = E('input'); title.maxLength = 180; title.placeholder = 'Nome do conteúdo (opcional)';
     const input = E('input'); input.type = 'url'; input.required = true; input.placeholder = 'https://site.com/player…';
@@ -110,10 +111,10 @@ export function mountWatchParty(rt, root, options = {}) {
       if (submit.disabled) return;
       submit.disabled = true;
       const ok = await addExternal(title, input);
-      if (ok) dialog.close?.();
+      if (ok) dialog?.close();
       submit.disabled = false;
     };
-    dialog.replaceChildren(form);
+    body.replaceChildren(form);
   }
 
   async function chooseItem(item) {
