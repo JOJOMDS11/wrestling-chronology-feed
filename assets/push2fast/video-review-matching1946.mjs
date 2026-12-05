@@ -27,13 +27,16 @@ const COMPANY_PATTERNS = [
   ['marigold', /marigold/]
 ];
 
-export function detectCompany1946(candidate = {}) {
+export function detectCompanies1946(candidate = {}) {
   const text = [candidate.title, candidate.description, candidate.profileName,
     candidate.author, candidate.uploader, candidate.origin, candidate.platform]
     .filter(Boolean).join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .toLowerCase().replace(/[._-]+/g, ' ');
-  for (const [code, pattern] of COMPANY_PATTERNS) if (pattern.test(text)) return code;
-  return '';
+  return COMPANY_PATTERNS.filter(([, pattern]) => pattern.test(text)).map(([code]) => code);
+}
+
+export function detectCompany1946(candidate = {}) {
+  return detectCompanies1946(candidate)[0] || '';
 }
 
 export function normalizeVideoTitle1946(title = '') {
@@ -105,17 +108,50 @@ const VERIFIED_EVENT_HINTS_1946 = [
     category: 'CMLL / Arena Coliseo',
     cagematchId: '465294',
     cagematchUrl: 'https://www.cagematch.net/?id=1&nr=465294'
+  },
+  {
+    id: 'reference:cmll:2026-11-16:lucha-kingdom',
+    company: 'cmll',
+    coPromotions: ['njpw'],
+    requiresCoPromotions: ['cmll', 'njpw'],
+    matchByAlias: true,
+    year: 2026,
+    date: '2026-11-16',
+    title: 'CMLL/NJPW Lucha Kingdom',
+    aliases: ['LUCHA KINGDOM', 'LUCHA KINGDOM 2026', "LUCHA KINGDOM '26",
+      'CMLL x NJPW Lucha Kingdom', 'NJPW x CMLL Lucha Kingdom'],
+    show: 'PPVs / Eventos especiais',
+    eventType: 'ppv',
+    category: 'CMLL / NJPW',
+    description: 'Evento conjunto de CMLL e NJPW realizado em 16/11/2026 na Arena México, Cidade do México.',
+    cagematchId: '456516',
+    cagematchUrl: 'https://www.cagematch.net/?id=1&nr=456516',
+    officialUrl: 'https://cmll.com/luchas/luchakingdom/'
   }
 ];
 
 export function findVerifiedEventHint1946(candidate = {}, companyOverride = '') {
-  const company = companyOverride || detectCompany1946(candidate);
-  const title = String(candidate.title || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  const eventDate = parseEventDate1946(candidate.title) || parseEventDate1946(candidate.eventDate || candidate.event_date || '');
-  return VERIFIED_EVENT_HINTS_1946.find(h =>
-    h.company === company && h.date === eventDate &&
-    (title.includes('arena coliseo') || title.includes('sabados de coliseo'))
-  ) || null;
+  const companies = detectCompanies1946(candidate);
+  const company = companyOverride || companies[0] || '';
+  const rawTitle = String(candidate.title || '');
+  const title = normalizeVideoTitle1946(rawTitle).toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const eventDate = parseEventDate1946(rawTitle) ||
+    parseEventDate1946(candidate.eventDate || candidate.event_date || '');
+  return VERIFIED_EVENT_HINTS_1946.find(h => {
+    if (h.matchByAlias) {
+      const companyMatch = h.company === company || (h.coPromotions || []).includes(company);
+      const promotionsMatch = (h.requiresCoPromotions || []).every(code => companies.includes(code));
+      const aliasMatch = (h.aliases || []).some(alias =>
+        title.includes(normalizeVideoTitle1946(alias).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''))
+      );
+      const year = title.match(/\b(19\d{2}|20\d{2})\b/)?.[1] || '';
+      const dateMatch = eventDate ? eventDate === h.date : String(h.year || '') === year;
+      return companyMatch && promotionsMatch && aliasMatch && dateMatch;
+    }
+    return h.company === company && h.date === eventDate &&
+      (title.includes('arena coliseo') || title.includes('sabados de coliseo'));
+  }) || null;
 }
 
 export function classifyVideo1946(candidate = {}) {
