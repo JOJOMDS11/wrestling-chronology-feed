@@ -519,24 +519,33 @@ export function mountWatchParty(rt, root, options = {}) {
         let nextParty = created.party;
         const roomId = String(nextParty?.room || '');
         if (!roomId) throw new Error('A Oracle criou a sala, mas não retornou o código.');
+        let scheduleError = '';
         try {
           const scheduled = await api('send', { room: roomId, text: schedulePrefix + scheduledAt });
           nextParty = scheduled.party || nextParty;
         } catch (error) {
-          say('Sala criada. Não consegui salvar o horário no aviso da sala: ' + error.message);
+          scheduleError = error.message;
         }
         if (sourceUrl) {
-          const queued = await api('queue_add', {
-            room: roomId, type: 'external',
-            title: name.value.trim().slice(0, 180) || 'Transmissão',
-            source_url: sourceUrl
-          });
-          nextParty = queued.party || nextParty;
+          try {
+            const queued = await api('queue_add', {
+              room: roomId, type: 'external',
+              title: name.value.trim().slice(0, 180) || 'Transmissão',
+              source_url: sourceUrl
+            });
+            nextParty = queued.party || nextParty;
+          } catch (error) {
+            enter(nextParty);
+            say('A sala foi criada, mas o link não entrou na fila: ' + error.message);
+            return;
+          }
         }
         enter(nextParty);
-        say(sourceUrl
-          ? 'Watch Party criada. O link já entrou na fila para todos.'
-          : 'Watch Party criada. Agora escolha um vídeo do acervo na fila ou adicione uma fonte.');
+        say(scheduleError
+          ? 'Sala criada, mas o horário não foi salvo: ' + scheduleError
+          : sourceUrl
+            ? 'Watch Party criada. O link já entrou na fila para todos.'
+            : 'Watch Party criada. Agora escolha um vídeo do acervo na fila ou adicione uma fonte.');
       } catch (error) {
         say(error.message);
       } finally {
