@@ -9,6 +9,12 @@
 # Keep only the public API endpoint configuration required by the login flow.
 /config/*
 !/config/monitor_api.json
+!/config/broken_sources.json
+!/config/stardom_confirmed.json
+!/config/event_edits.json
+!/config/sites_confiaveis.json
+!/config/thumbnail_cache.json
+!/config/schedule_exceptions.json
 /docs/
 /scripts/
 /tests/
