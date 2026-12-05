@@ -72,7 +72,7 @@ def connect():
     db.execute('CREATE INDEX IF NOT EXISTS historical_candidate_done_created_idx ON historical_candidate_done(created_at DESC)')
     db.commit(); return db
 
-def public(row,now): return dict(id=row['id'],name=row['name'],role=row['role'],avatar=row['avatar'],active=bool(row['active']),online=bool(row['active'] and row['seen']>=now-90))
+def public(row,now): return dict(id=row['id'],name=row['name'],role=row['role'],avatar=row['avatar'],active=bool(row['active']),online=bool(row['active'] and row['seen']>=now-90),elite=bool(row['member_elite']))
 def rating_preference(db,member):
     row=db.execute('SELECT hide_ratings FROM rc9_member_preferences WHERE member_id=?',(member,)).fetchone()
     return bool(row[0]) if row else None
