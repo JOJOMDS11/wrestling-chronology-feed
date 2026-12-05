@@ -20,17 +20,23 @@
   </header>
   <main class="jw-shell">
     <section id="jwGate" class="jw-gate" hidden>
-      <div class="jw-lock">▣</div>
+      <div class="jw-gate-icon" aria-hidden="true">✓</div>
       <p class="jw-kicker">JOJO WATCH · ACESSO PRIVADO</p>
       <h1>Entre pela sua conta JOJO Library</h1>
-      <p>Para entrar com segurança, faça login no site oficial e abra este evento pela aba PPVs. O acesso é validado pela sua sessão JOJO e pela autorização deste evento.</p>
-      <button id="jwLibraryLogin" class="jw-primary" type="button">Abrir JOJO Library oficial</button>
+      <p class="jw-gate-copy">Faça login com sua sessão JOJO ou informe seu código individual. O acesso é validado pelo servidor e pela autorização deste evento.</p>
+      <button id="jwLibraryLogin" class="jw-primary jw-library-login" type="button">↗ Abrir JOJO Library oficial</button>
+      <div class="jw-gate-divider"><span>OU ENTRE COM SEU CÓDIGO INDIVIDUAL JOJO</span></div>
       <form id="jwLoginForm" class="jw-login-form">
-        <label for="jwLoginCode">Ou entre com seu código individual JOJO</label>
-        <input id="jwLoginCode" type="password" autocomplete="current-password" maxlength="128" placeholder="Código individual da Library" required>
+        <label for="jwLoginCode">Código individual da JOJO Library</label>
+        <div class="jw-code-input-wrap"><span aria-hidden="true">▣</span><input id="jwLoginCode" type="password" autocomplete="current-password" maxlength="128" placeholder="Código individual da Library" required><button id="jwToggleCodeVisibility" type="button" aria-label="Mostrar ou ocultar código">◉</button></div>
         <button id="jwLoginSubmit" class="jw-primary" type="submit">Entrar no JOJO WATCH</button>
       </form>
       <p id="jwGateMessage" class="jw-status" role="status" aria-live="polite">Entre pela Library ou informe seu código individual para validar o acesso.</p>
+      <section id="jwPurchasePanel" class="jw-purchase-panel" hidden aria-labelledby="jwPurchaseTitle">
+        <div class="jw-purchase-heading"><span class="jw-purchase-lock" aria-hidden="true">◇</span><div><p class="jw-kicker">ACESSO AO EVENTO</p><h2 id="jwPurchaseTitle">Você ainda não tem acesso a este show</h2><p id="jwPurchaseDescription">Escolha uma oferta e escaneie o QR Code para comprar.</p></div></div>
+        <div id="jwPurchaseOffers" class="jw-purchase-offers"></div>
+        <p id="jwPurchaseExpiry" class="jw-purchase-expiry">O QR Code abre o checkout oficial JOJOVENDAS. A compra só libera o evento após confirmação do pagamento.</p>
+      </section>
     </section>
 
     <section id="jwApp" hidden>
