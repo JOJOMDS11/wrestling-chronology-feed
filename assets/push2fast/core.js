@@ -12,7 +12,7 @@ import {create_catalogue} from './catalogue.js?v=20261205eventthumb1';
 import {create_editor_audit} from './editor-audit.js?v=20261205configpaths1';
 import {create_live} from './live.js?v=20261205publicchatagenda1';
 import {create_account} from './account.js?v=20261205referralhub3';
-import {create_community} from './community.js?v=20261205watchpartyyt1';
+import {create_community} from './community.js?v=20261205watchpartyyt2';
 
 installSpoilerGuard();
 (function(){'use strict';
