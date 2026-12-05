@@ -12,7 +12,7 @@
   const hostToken = String(workersRoute ? routeParts[1] : (location.hostname.split('.')[0] || '')).toLowerCase();
   const pathToken = String(workersRoute ? routeParts[2] : (routeParts[0] || ''));
   const sessionKey = `jojo_watch_session:${hostToken}:${pathToken}`;
-  let sessionToken = '', eventInfo = null, isAdmin = false, activeHls = null, activeDash = null, pollTimer = null, countdownTimer = null, chatTimer = null, roomTimer = null, fallbackWatchTimer = null, activeRoomId = '', activePlayers = [], activePlayerId = '', mountedPlayerKey = '', playerLoadEpoch = 0, autoFallbackEnabled = true, fallbackPending = false, chatHidden = false, theaterEnabled = false;
+  let sessionToken = '', eventInfo = null, isAdmin = false, activeHls = null, activeDash = null, pollTimer = null, countdownTimer = null, chatTimer = null, roomTimer = null, fallbackWatchTimer = null, sessionHeartbeatTimer = null, activeRoomId = '', activePlayers = [], activePlayerId = '', mountedPlayerKey = '', playerLoadEpoch = 0, autoFallbackEnabled = true, fallbackPending = false, chatHidden = false, theaterEnabled = false;
   const fallbackTried = new Set();
   const playerKey = p => p ? `${String(p.id||'')}|${String(p.type||'')}|${String(p.url||'')}` : '';
   const deviceStorageKey = 'jojo_watch_device_v1';
@@ -534,6 +534,32 @@
     try { const playerData=await api(`/api/ppv/watch/${encodeURIComponent(hostToken)}/${encodeURIComponent(pathToken)}/players`); data.players=playerData.players||[]; } catch (_) {}
     await paintEvent(data);
   }
+  function startSessionHeartbeat() {
+    clearInterval(sessionHeartbeatTimer);
+    if (!sessionToken) return;
+    // A browser Watch session is alive only while this page is active.
+    // The backend uses this signal to release abandoned viewer slots.
+    sessionHeartbeatTimer = setInterval(async () => {
+      if (!sessionToken) return;
+      try {
+        await api('/api/ppv/watch/heartbeat', { method: 'POST', body: '{}' });
+      } catch (error) {
+        if ([401,403,410].includes(error?.status)) handleError(error);
+      }
+    }, 30000);
+  }
+  function closeViewerSession() {
+    const token = sessionToken;
+    if (!token) return;
+    // keepalive lets the server release this exact browser session on tab close.
+    try {
+      fetch(`${API}/api/ppv/watch/close`, {
+        method: 'POST', mode: 'cors', credentials: 'omit', keepalive: true,
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: '{}'
+      }).catch(() => {});
+    } catch (_) {}
+  }
   function handleError(error) {
     if ([401,403,410].includes(error?.status)) {
       try { localStorage.removeItem(sessionKey); sessionStorage.removeItem(sessionKey); } catch (_) {}
@@ -562,6 +588,7 @@
     if (!sessionToken) return showGate('Abra o evento pela aba PPVs da sua conta JOJO Library.');
     try {
       await loadEvent();
+      startSessionHeartbeat();
       const mode=new URLSearchParams(location.search).get('configure');
       if(isAdmin && mode==='edit') $('jwAdminDialog').showModal();
       if(isAdmin && mode==='start') {
@@ -597,6 +624,6 @@
     }catch(error){showPlayerMessage(error.message||'Não foi possível voltar à Library.');button.disabled=false;}
   });
   $('jwStop').addEventListener('click', () => { stopPlayer(); showPlayerMessage('Reprodução parada neste dispositivo.'); setState('PARADO'); });
-  window.addEventListener('pagehide', event => { clearInterval(pollTimer); clearInterval(countdownTimer); clearInterval(chatTimer); clearInterval(roomTimer); clearInterval(fallbackWatchTimer); if (!event.persisted) stopPlayer(); });
+  window.addEventListener('pagehide', event => { clearInterval(pollTimer); clearInterval(countdownTimer); clearInterval(chatTimer); clearInterval(roomTimer); clearInterval(fallbackWatchTimer); if (!event.persisted) { closeViewerSession(); clearInterval(sessionHeartbeatTimer); stopPlayer(); } });
   start();
 })();
