@@ -14,7 +14,7 @@ import { mountWatchParty } from './watchparty-ui.js?v=20261205wpfix1';
   const hostToken = String(workersRoute ? routeParts[1] : (location.hostname.split('.')[0] || '')).toLowerCase();
   const pathToken = String(workersRoute ? routeParts[2] : (routeParts[0] || ''));
   const sessionKey = `jojo_watch_session:${hostToken}:${pathToken}`;
-  let sessionToken = '', eventInfo = null, memberId = '', isAdmin = false, activeHls = null, activeDash = null, pollTimer = null, countdownTimer = null, chatTimer = null, fallbackWatchTimer = null, sessionHeartbeatTimer = null, activePlayers = [], activePlayerId = '', mountedPlayerKey = '', playerLoadEpoch = 0, autoFallbackEnabled = true, fallbackPending = false, chatHidden = false, theaterEnabled = false, partyMount = null, partyBasePlayer = null, partyBaseFallback = true, partyActive = false, partyCatalogRows = [];
+  let sessionToken = '', eventInfo = null, memberId = '', isAdmin = false, activeHls = null, activeDash = null, pollTimer = null, countdownTimer = null, chatTimer = null, fallbackWatchTimer = null, sessionHeartbeatTimer = null, activePlayers = [], activePlayerId = '', mountedPlayerKey = '', playerLoadEpoch = 0, autoFallbackEnabled = true, fallbackPending = false, chatHidden = false, theaterEnabled = false, partyMount = null, partyBasePlayer = null, partyBaseFallback = true, partyActive = false, partyCatalogRows = [], partyInvitePollTimer = null, partyInvitePollBusy = false;
   const fallbackTried = new Set();
   const playerKey = p => p ? `${String(p.id||'')}|${String(p.type||'')}|${String(p.url||'')}` : '';
   const deviceStorageKey = 'jojo_watch_device_v1';
