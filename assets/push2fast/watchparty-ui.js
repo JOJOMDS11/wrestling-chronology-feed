@@ -3,6 +3,7 @@ export function mountWatchParty(rt, root, options = {}) {
   const B = (label, fn, cls = 'act') => rt.jcButton(label, fn, cls);
   const api = (action, data = {}) => rt.jcCall('jojo_watchparty_' + action, data);
   const token = rt.jojoMemberSession?.token;
+  const schedulePrefix = '[[JOJO_WATCHPARTY_SCHEDULE]]';
   let room = '', party = null, alive = true, busy = false, tab = 'chat', timer = null, listTimer = null;
   let catalog = null, catalogPromise = null, query = '', draft = '', follow = false, hostSyncAt = 0, activeItemKey = '', roomSignal = '', searchRenderGeneration = 0, searchPageState = 1, searchCompany = '', searchYear = '';
   const shell = E('section', 'jwpm-panel'), head = E('header', 'jwpm-head');
@@ -227,8 +228,15 @@ export function mountWatchParty(rt, root, options = {}) {
     if (follow && data.sync?.syncable && !data.isHost) applyRemote(data.sync);
 
     const privacy = data.is_private || data.isPrivate ? 'SALA PRIVADA' : 'SALA PÚBLICA';
+    const scheduleRow = (data.messages || []).find(msg => String(msg.body || '').startsWith(schedulePrefix));
+    const scheduleRaw = scheduleRow ? String(scheduleRow.body || '').slice(schedulePrefix.length).trim() : '';
+    const scheduleDate = scheduleRaw ? new Date(scheduleRaw) : null;
+    const scheduleLabel = scheduleDate && Number.isFinite(scheduleDate.getTime())
+      ? new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' }).format(scheduleDate)
+      : '';
     head.replaceChildren(E('small', 'jc-kicker', 'JOJO WATCH PARTY · ' + privacy),
-      E('h2', '', 'Sala de exibição · ' + (data.name || '')));
+      E('h2', '', 'Sala de exibição · ' + (data.name || '')),
+      ...(scheduleLabel ? [E('p', 'jwpm-schedule-note', '🗓 Horário marcado · ' + scheduleLabel + ' (Brasília)')] : []));
     say((data.members || []).length + ' online · Código ' + room.toUpperCase() + (data.isHost ? ' · Você é o anfitrião' : ''));
 
     const controls = E('div', 'jwpm-actions');
@@ -269,6 +277,7 @@ export function mountWatchParty(rt, root, options = {}) {
     }
     const messages = E('div', 'jwpm-messages');
     for (const msg of data.messages || []) {
+      if (String(msg.body || '').startsWith(schedulePrefix)) continue;
       const line = E('article', 'jwpm-message');
       const author = E('div', 'jwpm-message-author');
       author.append(B(msg.name || 'Membro', () => inviteMember(msg.member), 'jwpm-member-link'));
@@ -455,31 +464,84 @@ export function mountWatchParty(rt, root, options = {}) {
 
     const createBox = E('form', 'jwpm-add-section jwpm-create-box');
     const name = E('input'); name.maxLength = 60; name.required = true;
-    name.placeholder = 'Nome da sala (ex.: Sexta de SmackDown)';
-    const privateOnly = E('input'); privateOnly.type = 'checkbox'; privateOnly.checked = true;
-    const privacyLabel = E('label', 'jwpm-private-toggle');
-    privacyLabel.append(privateOnly, E('span', '', 'Sala privada · somente com código'));
-    const createPassword = E('input'); createPassword.type = 'password'; createPassword.maxLength = 128;
-    createPassword.autocomplete = 'new-password'; createPassword.placeholder = 'Senha da sala (opcional)';
-    const create = E('button', 'act primary', '＋ Criar sala e abrir player'); create.type = 'submit';
+    name.placeholder = 'Nome da Watch Party (ex.: Sexta de SmackDown)';
+    const startAt = E('input'); startAt.type = 'datetime-local'; startAt.required = true;
+    startAt.setAttribute('aria-label', 'Data e horário da transmissão');
+    const startLabel = E('label', 'jwpm-create-label');
+    startLabel.append(E('span', '', 'DIA E HORÁRIO · BRASÍLIA'), startAt);
+    const source = E('input'); source.type = 'url'; source.maxLength = 1500;
+    source.placeholder = 'Cole o link do YouTube ou de outro player (opcional)';
+    source.setAttribute('aria-label', 'Link da transmissão');
+    const sourceLabel = E('label', 'jwpm-create-label');
+    sourceLabel.append(E('span', '', 'LINK DA TRANSMISSÃO'), source);
+    const create = E('button', 'act primary', '＋ Nova Watch Party'); create.type = 'submit';
     createBox.append(
-      E('h3', '', 'Criar sala'),
-      E('p', 'jc-note', 'Abra uma sala privada ou pública. Defina uma senha para restringir ainda mais a entrada.'),
-      name, privacyLabel, createPassword, create
+      E('h3', '', 'Nova Watch Party'),
+      E('p', 'jc-note', 'Informe o nome e o horário. Cole um link para começar por ele ou deixe em branco e escolha um vídeo do acervo depois de abrir a sala.'),
+      name, startLabel
     );
+    if (rt.jojoIsAdmin()) createBox.append(sourceLabel);
+    createBox.append(create);
     createBox.onsubmit = async event => {
       event.preventDefault();
       if (busy) return;
+      let sourceUrl = '';
+      if (source.value.trim()) {
+        try {
+          const parsed = new URL(source.value.trim());
+          if (parsed.protocol !== 'https:' || parsed.username || parsed.password) throw new Error();
+          sourceUrl = parsed.href;
+        } catch (_) {
+          say('Cole um link HTTPS válido do YouTube ou de um player público.');
+          return;
+        }
+      }
+      if (sourceUrl && !rt.jojoIsAdmin()) {
+        say('Links externos são adicionados pelo administrador. Você pode escolher um vídeo do acervo depois de abrir a sala.');
+        return;
+      }
+      let scheduledAt;
+      try {
+        const parsedDate = new Date(startAt.value + ':00-03:00');
+        if (!startAt.value || !Number.isFinite(parsedDate.getTime())) throw new Error();
+        scheduledAt = parsedDate.toISOString();
+      } catch (_) {
+        say('Informe a data e o horário da transmissão.');
+        return;
+      }
       busy = true; create.disabled = true;
       try {
-        const out = await api('create', {
-          name: name.value.trim() || 'Sala de exibição',
-          is_private: !!privateOnly.checked,
-          password: createPassword.value
+        const created = await api('create', {
+          name: name.value.trim() || 'Watch Party',
+          is_private: true,
+          password: ''
         });
-        enter(out.party);
-      } catch (error) { say(error.message); }
-      finally { busy = false; create.disabled = false; }
+        let nextParty = created.party;
+        const roomId = String(nextParty?.room || '');
+        if (!roomId) throw new Error('A Oracle criou a sala, mas não retornou o código.');
+        try {
+          const scheduled = await api('send', { room: roomId, text: schedulePrefix + scheduledAt });
+          nextParty = scheduled.party || nextParty;
+        } catch (error) {
+          say('Sala criada. Não consegui salvar o horário no aviso da sala: ' + error.message);
+        }
+        if (sourceUrl) {
+          const queued = await api('queue_add', {
+            room: roomId, type: 'external',
+            title: name.value.trim().slice(0, 180) || 'Transmissão',
+            source_url: sourceUrl
+          });
+          nextParty = queued.party || nextParty;
+        }
+        enter(nextParty);
+        say(sourceUrl
+          ? 'Watch Party criada. O link já entrou na fila para todos.'
+          : 'Watch Party criada. Agora escolha um vídeo do acervo na fila ou adicione uma fonte.');
+      } catch (error) {
+        say(error.message);
+      } finally {
+        busy = false; create.disabled = false;
+      }
     };
 
     const joinBox = E('form', 'jwpm-add-section jwpm-join-box');
