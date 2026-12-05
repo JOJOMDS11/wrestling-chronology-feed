@@ -65,6 +65,7 @@
             <button id="jwReactionLagPC" type="button" aria-pressed="false">🐢 Travando <b id="jwReactionLagCountPC">0</b></button>
             <small id="jwReactionStatusPC">Os votos vêm da transmissão atual.</small>
           </div>
+          <h2 id="jwTitleLiveTV" class="jw-tv-only"></h2>
           <div id="jwPlayerChoices" class="jl17-server-list" hidden aria-label="Servidores de transmissão"></div>
           <div class="jw-stage-shell">
             <div class="jw-stage-topbar jw-pc-only"><span id="jwSourceLabel">FONTE AGUARDANDO</span><span id="jwPlaybackTime">--:--</span></div>
@@ -82,7 +83,8 @@
           <div class="jw-player-tools" id="jwPlayerTools"><button id="jwRefresh" type="button">↻ Atualizar informações</button><button id="jwStop" type="button">■ Parar neste aparelho</button><button id="jwChatToggle" type="button" aria-expanded="true">Esconder chat</button><button id="jwTheater" type="button" aria-pressed="false">Modo teatro</button><span id="jwPlayerMessage" role="status"></span><a id="jwPartySourceLink" class="act secondary jw-party-source-link" href="#" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">↗ Abrir fonte da sala</a></div>
         </section>
         <aside id="jwChatColumn" class="jojoLiveChat" aria-label="Chat e salas da transmissão">
-          <div class="jw-community-heading"><h2>COMUNIDADE</h2><span id="jwCommunityOnline">— online</span></div>
+          <div class="jw-community-heading jw-pc-only"><h2>COMUNIDADE</h2><span id="jwCommunityOnline">— online</span></div>
+          <div class="jw-community-heading-tv jw-tv-only"><h2>💬 JOJO WATCH · COMUNIDADE</h2><span id="jwCommunityOnlineTV">— online</span></div>
           <nav class="jw-sidebar-tabs" aria-label="Áreas da comunidade">
             <button id="jwTabChat" type="button" class="is-active" aria-pressed="true">CHAT PRINCIPAL</button>
             <button id="jwTabActiveRoom" type="button" aria-pressed="false">SALA CRIADA</button>
