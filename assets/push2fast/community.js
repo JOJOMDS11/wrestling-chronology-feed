@@ -286,40 +286,44 @@ async function jc1916CreateShow(button){
  }catch(e){alert('Não foi possível criar a sala: '+e.message)}finally{button.disabled=false;}
 }
 
-let watchPartyPage=null,watchPartyMount=null,watchPartyPlayer=null;
+let watchPartyPage=null,watchPartyMount=null,watchPartyPlayer=null,watchPartyRoot=null,watchPartyOptions=null,watchPartyStage=null,watchPartyStageTitle=null,watchPartyStageActions=null,watchPartyStageNote=null;
 function jcOpenWatchPartyPage(){
  const R=__jojoRuntime;
  if(!R.jojoMemberSession){R.stNavigate('home');return;}
  if(!watchPartyPage){
   watchPartyPage=R.el('section','jwpm-page');watchPartyPage.id='jojoWatchPartyPage';watchPartyPage.hidden=true;
-  const hero=R.el('header','jwpm-hero');hero.append(R.el('div','', ''));hero.firstChild.append(R.el('small','jc-kicker','JOJO LIBRARY · WATCH PARTY'),R.el('h1','','SALAS'),R.el('p','','Crie uma sala, convide amigos, pesquise shows e organize a fila compartilhada.'));
-  const stageShell=R.el('section','jwpm-stage-shell'),stageTitle=R.el('h2','jwpm-stage-title','Player compartilhado');
-  const stage=R.el('div','jwpm-player'),stageActions=R.el('div','jwpm-stage-actions'),stageNote=R.el('p','jc-note','Selecione um item na fila para carregar o player aqui.');
-  stage.append(R.el('p','jc-note','Aguardando item da fila…'));stageShell.append(stageTitle,stage,stageActions,stageNote);
-  const mountRoot=R.el('div','jwpm-root');watchPartyPage.append(hero,stageShell,mountRoot);R.$('jojoLibraryPanel').append(watchPartyPage);
-  function clearPartyPlayer(){watchPartyPlayer=null;stage.replaceChildren(R.el('p','jc-note','Aguardando item da fila…'));stageActions.replaceChildren();stageTitle.textContent='Player compartilhado';stageNote.textContent='Selecione um item na fila para carregar o player aqui.';}
+  const hero=R.el('header','jwpm-hero'),heroCopy=R.el('div');
+  heroCopy.append(R.el('small','jc-kicker','JOJO LIBRARY · WATCH PARTY'),R.el('h1','','SALAS'),R.el('p','','Crie uma sala, convide amigos, pesquise shows e organize a fila compartilhada.'));
+  hero.append(heroCopy);
+  const stageShell=R.el('section','jwpm-stage-shell');watchPartyStageTitle=R.el('h2','jwpm-stage-title','Player compartilhado');
+  watchPartyStage=R.el('div','jwpm-player');watchPartyStageActions=R.el('div','jwpm-stage-actions');watchPartyStageNote=R.el('p','jc-note','Selecione um item na fila para carregar o player aqui.');
+  watchPartyStage.append(R.el('p','jc-note','Aguardando item da fila…'));stageShell.append(watchPartyStageTitle,watchPartyStage,watchPartyStageActions,watchPartyStageNote);
+  watchPartyRoot=R.el('div','jwpm-root');watchPartyPage.append(hero,stageShell,watchPartyRoot);R.$('jojoLibraryPanel').append(watchPartyPage);
+  function clearPartyPlayer(){watchPartyPlayer=null;watchPartyStage.replaceChildren(R.el('p','jc-note','Aguardando item da fila…'));watchPartyStageActions.replaceChildren();watchPartyStageTitle.textContent='Player compartilhado';watchPartyStageNote.textContent='Selecione um item na fila para carregar o player aqui.';}
   function playPartyItem(item){
-   const raw=String(item?.source_url||'').trim();stage.replaceChildren();stageActions.replaceChildren();watchPartyPlayer=null;stageTitle.textContent=item?.title||'Player compartilhado';
-   if(!raw){stage.append(R.el('p','jc-note','Este item não tem uma fonte HTTPS cadastrada. Remova-o da fila ou escolha outro item.'));stageNote.textContent='O item permanece na fila, mas não pode ser reproduzido sem uma fonte.';return;}
-   let u;try{u=new URL(raw)}catch{stage.append(R.el('p','jc-note','Endereço da fonte inválido.'));return;}
-   const host=u.hostname.toLowerCase();if(u.protocol!=='https:'||u.username||u.password||host==='localhost'||host.endsWith('.localhost')||host.endsWith('.local')||host==='::1'||/^127\\./.test(host)||/^10\\./.test(host)||/^192\\.168\\./.test(host)||/^172\\.(1[6-9]|2[0-9]|3[01])\\./.test(host)){stage.append(R.el('p','jc-note','A fonte precisa ser HTTPS pública, sem credenciais.'));return;}
-   const direct=/\\.(?:mp4|m4v|webm|ogv|m3u8)(?:$)/i.test(u.pathname);
-   if(direct){const video=R.el('video','');video.controls=true;video.playsInline=true;video.preload='metadata';video.src=u.href;video.addEventListener('error',()=>{stageNote.textContent='O navegador não conseguiu reproduzir este arquivo diretamente. Use Abrir fonte no fornecedor.'});stage.append(video);watchPartyPlayer=video;stageNote.textContent='Player direto do fornecedor. Cada participante recebe o vídeo da origem; não há upload nem retransmissão pelo JOJO.';}
-   else{const frame=R.el('iframe','');frame.title='Player externo da Watch Party';frame.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';frame.loading='lazy';frame.src=u.href;stage.append(frame);stageNote.textContent='O player é carregado diretamente do site de origem. Alguns sites bloqueiam incorporação; nesse caso use Abrir fonte no fornecedor. Sincronização automática depende do suporte do player.';}
-   const open=R.el('a','act secondary','↗ Abrir fonte no fornecedor');open.href=u.href;open.target='_blank';open.rel='noopener noreferrer';open.referrerPolicy='no-referrer';stageActions.append(open);
+   const raw=String(item?.source_url||'').trim();watchPartyStage.replaceChildren();watchPartyStageActions.replaceChildren();watchPartyPlayer=null;watchPartyStageTitle.textContent=item?.title||'Player compartilhado';
+   if(!raw){watchPartyStage.append(R.el('p','jc-note','Este item não tem uma fonte HTTPS cadastrada. Remova-o da fila ou escolha outro item.'));watchPartyStageNote.textContent='O item permanece na fila, mas não pode ser reproduzido sem uma fonte.';return;}
+   let u;try{u=new URL(raw)}catch{watchPartyStage.append(R.el('p','jc-note','Endereço da fonte inválido.'));return;}
+   const host=u.hostname.toLowerCase();if(u.protocol!=='https:'||u.username||u.password||host==='localhost'||host.endsWith('.localhost')||host.endsWith('.local')||host==='::1'||/^127\\./.test(host)||/^10\\./.test(host)||/^192\\.168\\./.test(host)||/^172\\.(1[6-9]|2[0-9]|3[01])\\./.test(host)){watchPartyStage.append(R.el('p','jc-note','A fonte precisa ser HTTPS pública, sem credenciais.'));return;}
+   const direct=/\\.(?:mp4|m4v|webm|ogv|m3u8)$/i.test(u.pathname);
+   if(direct){const video=R.el('video','');video.controls=true;video.playsInline=true;video.preload='metadata';video.src=u.href;video.addEventListener('error',()=>{watchPartyStageNote.textContent='O navegador não conseguiu reproduzir este arquivo diretamente. Use Abrir fonte no fornecedor.'});watchPartyStage.append(video);watchPartyPlayer=video;watchPartyStageNote.textContent='Player direto do fornecedor. Cada participante recebe o vídeo da origem; não há upload nem retransmissão pelo JOJO.';}
+   else{const frame=R.el('iframe','');frame.title='Player externo da Watch Party';frame.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';frame.loading='lazy';frame.src=u.href;watchPartyStage.append(frame);watchPartyStageNote.textContent='O player é carregado diretamente do site de origem. Alguns sites bloqueiam incorporação; nesse caso use Abrir fonte no fornecedor. Sincronização automática depende do suporte do player.';}
+   const open=R.el('a','act secondary','↗ Abrir fonte no fornecedor');open.href=u.href;open.target='_blank';open.rel='noopener noreferrer';open.referrerPolicy='no-referrer';watchPartyStageActions.append(open);
   }
-  watchPartyMount=mountWatchParty(R,mountRoot,{
+  watchPartyOptions={
    onPlayItem:async item=>playPartyItem(item),
    onClearPlayer:clearPartyPlayer,
    canSync:()=>!!watchPartyPlayer&&watchPartyPlayer.readyState>=1&&Number.isFinite(watchPartyPlayer.currentTime),
    getPlaybackSample:async()=>{const v=watchPartyPlayer;if(!v||v.readyState<2||v.seeking||!Number.isFinite(v.currentTime))return null;return {position:v.currentTime,playing:!v.paused&&!v.ended};},
    getSyncPoint:async()=>{const v=watchPartyPlayer;if(!v||v.readyState<1||!Number.isFinite(v.currentTime))throw Error('Este player não oferece leitura de posição.');return Math.floor(v.currentTime);},
    applyRemoteSync:async sample=>{const v=watchPartyPlayer;if(!v||v.readyState<2)throw Error('Carregue o vídeo e pressione Play uma vez para liberar a sincronização.');if(Math.abs(v.currentTime-sample.position)>2)v.currentTime=Math.min(sample.position,Number.isFinite(v.duration)?v.duration:sample.position);if(sample.playing&&v.paused)await v.play();else if(!sample.playing&&!v.paused)v.pause();}
-  });
+  };
  }
+ if(!watchPartyMount)watchPartyMount=mountWatchParty(R,watchPartyRoot,watchPartyOptions);
  R.stNavigate('watchparty');
 }
-document.addEventListener('jojo:leave-watchparty',()=>{if(watchPartyMount){watchPartyMount.dispose({leave:true});watchPartyMount=null;}watchPartyPlayer=null;});
+document.addEventListener('jojo:open-watchparty',jcOpenWatchPartyPage);
+document.addEventListener('jojo:leave-watchparty',()=>{if(watchPartyMount){watchPartyMount.dispose({leave:true});watchPartyMount=null;}if(watchPartyOptions?.onClearPlayer)watchPartyOptions.onClearPlayer();watchPartyPlayer=null;});
 
 function jcInit(){if((0,__jojoRuntime.$)('jcRankNav'))return;jc1913HeaderInvite();let menu=__jojoRuntime.$('jc1916Meltzer');if(menu)menu.onclick=()=>{jc197SaveRank({kind:'legendary',source:'all',company:'',year:'',type:'',videoOnly:false});__jojoRuntime.stNavigate('ranking')};let createShow=jcButton('👥 Criar sala',()=>jc1916CreateShow(createShow),'act primary');createShow.id='jc1916CreateShow';__jojoRuntime.$('stPlayerSave').after(createShow);let nav=(0,__jojoRuntime.$)('stListTab').parentElement,b=(0,__jojoRuntime.jcButton)('⭐ Explorar',()=>(0,__jojoRuntime.stNavigate)('ranking'));b.id='jcRankNav';nav.insertBefore(b,(0,__jojoRuntime.$)('stListTab'));let partyNav=jcButton('🎬 SALAS',jcOpenWatchPartyPage);partyNav.id='jcWatchPartyNav';nav.insertBefore(partyNav,(0,__jojoRuntime.$)('stListTab'));let rank=(0,__jojoRuntime.el)('section','jc-ranking-page');rank.id='jcRankingPage';rank.hidden=true;(0,__jojoRuntime.$)('jojoLibraryPanel').append(rank);(0,__jojoRuntime.$)('jojoAccountOpen').onclick=()=>(0,__jojoRuntime.jcProfileOpen)();let admin=(0,__jojoRuntime.jcButton)('⭐ Community · Cards e GIFs',__jojoRuntime.jcAdmin);admin.classList.add('st-admin-only');(0,__jojoRuntime.$)('stAdminTools').append(admin);let critic=jc191Btn('🔥 Lutas lendárias · notas externas',jc191Admin);critic.classList.add('st-admin-only');__jojoRuntime.$('stAdminTools').append(critic);let ev=(0,__jojoRuntime.jcButton)('⭐ Avaliar show / card de lutas',()=>__jojoRuntime.state.current&&(0,__jojoRuntime.jcOpenEvent)(__jojoRuntime.state.current),'act primary');ev.id='jcEventOpen';(0,__jojoRuntime.$)('videoInfo').before(ev);(0,__jojoRuntime.jc181PlayerLayout)();let section=(0,__jojoRuntime.$)('jl17Activity');if(section){section.hidden=true;section.style.display='none';let b=(0,__jojoRuntime.jcButton)('Abrir perfil social e JOJO Wrapped',()=>{(0,__jojoRuntime.$)('jojoProfile').close();(0,__jojoRuntime.jcProfileOpen)()},'act primary');b.classList.add('jc193-profile-link');section.after(b)}__jojoRuntime.jl17Measure=__jojoRuntime.jcMeasure;new MutationObserver(__jojoRuntime.jcAttachChat).observe((0,__jojoRuntime.$)('jojoLiveChatBody'),{childList:true,subtree:false});(0,__jojoRuntime.jcAttachChat)();setInterval(()=>{if(!document.hidden&&__jojoRuntime.jojoMemberSession)(0,__jojoRuntime.jcRefreshSummaries)(true)},60000);let root=(0,__jojoRuntime.$)('results');new MutationObserver(()=>(0,__jojoRuntime.jcRefreshSummaries)()).observe(root,{childList:true});new MutationObserver(records=>{if(records.some(x=>!x.target.matches?.('[data-jc-event]')&&!x.target.closest?.('.st11-countdown')))(0,__jojoRuntime.jcRefreshSummaries)()}).observe((0,__jojoRuntime.$)('stRails'),{childList:true,subtree:true});new MutationObserver(()=>(0,__jojoRuntime.jcRefreshSummaries)()).observe((0,__jojoRuntime.$)('stListRows'),{childList:true});(0,__jojoRuntime.jcRefreshSummaries)()}
 return {
