@@ -9,7 +9,7 @@ const cssPath = path.join(__dirname, '..', 'assets', 'push2fast', 'dailymotion-t
 const source = fs.readFileSync(scriptPath, 'utf8');
 const css = fs.readFileSync(cssPath, 'utf8');
 
-function makeHarness() {
+function makeHarness(userAgent = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36', search = '') {
   const timers = new Map();
   const listeners = new Map();
   const documentListeners = new Map();
@@ -118,7 +118,7 @@ function makeHarness() {
     disconnect() {}
   }
   const context = {
-    window, document, URL, location: { href: 'https://jojo.example/watch' },
+    window, document, URL, navigator: { userAgent }, location: { href: 'https://jojo.example/watch' + search, search },
     MutationObserver: FakeMutationObserver,
     setTimeout(callback) { const id = nextTimer++; timers.set(id, callback); return id; },
     clearTimeout(id) { timers.delete(id); },
@@ -140,7 +140,23 @@ function makeHarness() {
   };
 }
 
-const h = makeHarness();
+const desktop = makeHarness();
+assert.equal(desktop.window.JOJO_DAILYMOTION_TV.isTvRuntime(), false, 'desktop browser must not enter TV mode');
+desktop.frame.hidden = false;
+desktop.frame.setAttribute('src', 'https://word.onnext.site/dailymotion/live/player/11/3');
+desktop.inspect();
+assert.equal(desktop.body.classList.contains('jw-dailymotion-tv'), false, 'desktop keeps the normal PC layout and chat');
+assert.equal(desktop.buttons().length, 0, 'desktop does not receive TV remote controls');
+
+const androidChrome = makeHarness('Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/120.0.0.0 Mobile Safari/537.36');
+assert.equal(androidChrome.window.JOJO_DAILYMOTION_TV.isTvRuntime(), false, 'ordinary Android mobile browser must not enter TV mode');
+
+const explicitTv = makeHarness('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36', '?jojo_tv=1');
+assert.equal(explicitTv.window.JOJO_DAILYMOTION_TV.isTvRuntime(), true, 'explicit native TV marker is supported');
+
+const h = makeHarness('Mozilla/5.0 (Linux; Android 12; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0.0.0 Mobile Safari/537.36');
+assert.equal(h.window.JOJO_DAILYMOTION_TV.isTvRuntime(), true, 'native Android WebView must enter TV mode');
+
 const first = h.window.JOJO_DAILYMOTION_TV.parseRoute('https://word.onnext.site/dailymotion/live/player/11/3');
 assert.ok(first, 'word.onnext.site route must be recognized');
 assert.equal(first.channelId, '11');
