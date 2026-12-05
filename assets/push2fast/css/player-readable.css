@@ -36,12 +36,16 @@
 .j20-viewer .j20-player-right .j20-event-ratings,
 .j20-viewer .j20-player-right .j20-archive-note{font-size:14px!important;line-height:1.5!important}
 .j20-viewer .st11-stage-label{font-size:18px!important;line-height:1.35!important;font-weight:850!important}
-.jojoTabs #jc1913HeaderJoin{order:-1;margin-right:5px;border:1px solid #8066a4;border-radius:7px;background:#342744;color:#f5edff;font-weight:850}
-.jojoTabs #jc1913HeaderJoin[aria-pressed="true"]{border-color:#c39bff;background:#66458f;color:#fff}
+.j20-top .st-header-right #jc1913HeaderJoin{flex:0 0 auto;white-space:nowrap;margin:0 5px;border:1px solid #8066a4;border-radius:7px;background:#342744;color:#f5edff;font-weight:850}
+.j20-top .st-header-right #jc1913HeaderJoin[aria-pressed="true"]{border-color:#c39bff;background:#66458f;color:#fff}
 @media(max-width:700px){
  .j20-viewer .j20-player-right #videoTitle{font-size:22px!important}
  .j20-viewer .j20-player-right #videoSubtitle{font-size:13px!important}
  .j20-viewer .j20-player-right #st11Description{font-size:14px!important}
  .j20-viewer .j20-player-right .eventEditTop>*,
  .j20-viewer .j20-player-right .st11-primary-actions>*{font-size:13px!important}
+}
+
+@media(max-width:1050px){
+ .j20-top .st-header-right #jc1913HeaderJoin{min-height:34px;padding:6px 9px;font-size:11px}
 }
