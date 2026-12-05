@@ -125,7 +125,8 @@
       "videoCount": 8800,
       "latestPublication": "2026-11-24",
       "lastVerifiedAt": "2026-12-05",
-      "notes": "Total observado na página OK.ru; descoberta apenas. Cada publicação precisa ser classificada antes de qualquer vínculo."
+      "notes": "Total observado na página OK.ru; descoberta apenas. Cada publicação precisa ser classificada antes de qualquer vínculo.",
+      "videoCountApproximate": true
     },
     {
       "id": "okru-wrestling-live",
@@ -151,7 +152,8 @@
       "videoCount": 140,
       "latestPublication": null,
       "lastVerifiedAt": "2026-12-05",
-      "notes": "140 vídeos observados na página; data da publicação mais recente não confirmada."
+      "notes": "140 vídeos observados na página; data da publicação mais recente não confirmada.",
+      "videoCountApproximate": true
     },
     {
       "id": "okru-oborona-reper",
@@ -175,7 +177,141 @@
       "videoCount": 1400,
       "latestPublication": "2026-11-30",
       "lastVerifiedAt": "2026-12-05",
-      "notes": "Total aproximado observado na página; há shows completos, lutas e cortes. Classificar publicação individualmente."
+      "notes": "Total aproximado observado na página; há shows completos, lutas e cortes. Classificar publicação individualmente.",
+      "videoCountApproximate": true
+    },
+    {
+      "id": "pending-bilibili-vgm",
+      "platform": "bilibili",
+      "url": "https://search.bilibili.com/all?keyword=VGM%E5%B7%A5%E4%BD%9C%E5%AE%A4",
+      "label": "VGM工作室 · pesquisa para identificar perfil",
+      "enabled": false,
+      "status": "pending_verification",
+      "sourceType": "discovery",
+      "priority": "high",
+      "companies": [
+        "WWE",
+        "NJPW",
+        "TJPW",
+        "Outras companhias"
+      ],
+      "categories": [
+        "Wrestling feminino",
+        "TJPW",
+        "Lutas avulsas",
+        "Lutas históricas",
+        "Conteúdo misto"
+      ],
+      "notes": "Pesquisa Bilibili. Pista 2.557 resultados associada à busca; não é total confirmado do perfil. UID/perfil permanente pendente."
+    },
+    {
+      "id": "pending-bilibili-shizi-zou-red",
+      "platform": "bilibili",
+      "url": "https://search.bilibili.com/all?keyword=%E7%8B%AE%E5%AD%90%E8%B5%B0Red",
+      "label": "狮子走Red · pesquisa para identificar perfil",
+      "enabled": false,
+      "status": "pending_verification",
+      "sourceType": "discovery",
+      "priority": "high",
+      "companies": [
+        "WWE",
+        "Stardom",
+        "TJPW",
+        "Outras companhias"
+      ],
+      "categories": [
+        "Wrestling feminino",
+        "WWE Divas",
+        "Joshi Wrestling",
+        "Lutas avulsas"
+      ],
+      "notes": "Pesquisa Bilibili. Pista de coleção feminina com 496 itens; não é total de vídeos do perfil. UID e coleção por confirmar."
+    },
+    {
+      "id": "pending-bilibili-shuaijiao-xiu",
+      "platform": "bilibili",
+      "url": "https://search.bilibili.com/all?keyword=%E6%91%94%E8%A7%92%E7%A7%80",
+      "label": "摔角秀 · pesquisa para identificar perfil",
+      "enabled": false,
+      "status": "pending_verification",
+      "sourceType": "discovery",
+      "priority": "high",
+      "companies": [
+        "WWE",
+        "Stardom",
+        "Outras companhias"
+      ],
+      "categories": [
+        "Wrestling feminino",
+        "Lutas históricas",
+        "Lutas avulsas",
+        "Conteúdo misto"
+      ],
+      "notes": "Pesquisa sugere WWE, Stardom e wrestling feminino internacional. Perfil autor ainda não confirmado."
+    },
+    {
+      "id": "pending-bilibili-wwe-china",
+      "platform": "bilibili",
+      "url": "https://search.bilibili.com/all?keyword=WWE%E4%B8%AD%E5%9B%BD",
+      "label": "WWE中国 · fonte auxiliar",
+      "enabled": false,
+      "status": "pending_verification",
+      "sourceType": "discovery",
+      "priority": "medium",
+      "companies": [
+        "WWE"
+      ],
+      "categories": [
+        "WWE",
+        "Conteúdo misto"
+      ],
+      "notes": "Pista auxiliar para identificar conteúdos oficiais e eventos. Não classificar vídeos curtos como lutas completas."
+    },
+    {
+      "id": "pending-archive-wwe-network",
+      "platform": "archive",
+      "url": "https://archive.org/details/@wwenetworkarchive",
+      "label": "WWE Network Archive · Internet Archive",
+      "enabled": false,
+      "status": "pending_verification",
+      "sourceType": "profile",
+      "permanentId": "@wwenetworkarchive",
+      "priority": "high",
+      "companies": [
+        "WWE",
+        "WWE Divas",
+        "WCW"
+      ],
+      "categories": [
+        "WWE",
+        "WWE Divas",
+        "Lutas históricas",
+        "Lutas avulsas",
+        "Conteúdo misto"
+      ],
+      "notes": "Perfil a investigar; quantidade e publicação mais recente não confirmadas."
+    },
+    {
+      "id": "pending-archive-poundcake",
+      "platform": "archive",
+      "url": "https://archive.org/details/@poundcakepeterson",
+      "label": "PoundcakePeterson · Internet Archive",
+      "enabled": false,
+      "status": "pending_verification",
+      "sourceType": "profile",
+      "permanentId": "@poundcakepeterson",
+      "priority": "high",
+      "companies": [
+        "ECW",
+        "WWE",
+        "Outras companhias"
+      ],
+      "categories": [
+        "Lutas históricas",
+        "Lutas avulsas",
+        "Conteúdo misto"
+      ],
+      "notes": "Investigar restaurações e materiais históricos de ECW; estatísticas não confirmadas."
     }
   ],
   "video_examples_for_review": [
