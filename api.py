@@ -1617,7 +1617,7 @@ def manage_monitor_source(now, body, ip):
             if not 3 <= len(label) <= 90 or any(ord(char) < 32 for char in label):
                 raise ValueError('Nome da fonte inválido (3 a 90 caracteres)')
             status = str(body.get('status') or ('pending_verification' if details['sourceType'] != 'profile' or details['platform'] != 'okru' else 'active'))
-            if details['sourceType'] != 'profile' or details['platform'] == 'other':
+            if details['sourceType'] != 'profile' or details['platform'] not in ('okru', 'dailymotion'):
                 status = 'pending_verification'
             if status not in MONITOR_SOURCE_STATUSES or status == 'removed':
                 raise ValueError('Estado inicial da fonte inválido')
@@ -1661,7 +1661,7 @@ def manage_monitor_source(now, body, ip):
                 entry['removedAt'] = iso_utc(now)
                 code, message = 200, 'Fonte removida da lista ativa; histórico e candidatos foram preservados.'
             elif action == 'verify':
-                if entry.get('status') != 'active' or entry.get('platform') != 'okru':
+                if entry.get('status') != 'active' or entry.get('platform') not in ('okru', 'dailymotion'):
                     return 409, {'message': 'A verificação automática deste adaptador ainda não está disponível; a fonte continua salva como pendente.'}
                 if running() or TRIGGER_FILE.exists():
                     return 409, {'message': 'O coletor já está em execução ou aguardando na fila.'}
@@ -1678,6 +1678,8 @@ def manage_monitor_source(now, body, ip):
                 enabled = body.get('enabled')
                 if type(enabled) is not bool:
                     raise ValueError('Informe se a fonte ficará ativa')
+                if enabled and entry.get('platform') not in ('okru', 'dailymotion'):
+                    return 409, {'message': 'Este adaptador ainda não coleta esta plataforma. A fonte permanece salva como pendente de verificação.'}
                 entry['enabled'] = enabled
                 entry['status'] = 'active' if enabled else 'paused'
                 code, message = 200, 'Fonte ativada.' if enabled else 'Fonte pausada.'
@@ -1685,6 +1687,8 @@ def manage_monitor_source(now, body, ip):
                 status = str(body.get('status') or '')
                 if status not in MONITOR_SOURCE_STATUSES:
                     raise ValueError('Estado da fonte inválido')
+                if status == 'active' and entry.get('platform') not in ('okru', 'dailymotion'):
+                    return 409, {'message': 'Este adaptador ainda não coleta esta plataforma. Mantenha a fonte pendente.'}
                 entry['status'] = status
                 entry['enabled'] = status == 'active'
                 code, message = 200, 'Estado da fonte atualizado.'
@@ -1710,7 +1714,7 @@ def manage_monitor_source(now, body, ip):
                 if entry['priority'] not in MONITOR_SOURCE_PRIORITIES:
                     raise ValueError('Prioridade inválida')
                 status = str(body.get('status') or entry.get('status') or 'pending_verification')
-                if details['sourceType'] != 'profile' or details['platform'] == 'other':
+                if details['sourceType'] != 'profile' or details['platform'] not in ('okru', 'dailymotion'):
                     status = 'pending_verification'
                 if status not in MONITOR_SOURCE_STATUSES or status == 'removed':
                     raise ValueError('Estado da fonte inválido')
