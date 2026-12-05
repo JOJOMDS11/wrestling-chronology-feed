@@ -135,8 +135,8 @@ assert.ok(core.includes('adminSession=jojoGetMasterSession()') && core.includes(
 assert.ok(ui.includes('drawSearchAfterRender = drawSearch') && ui.includes('if (!options.chatOnly) drawSearchAfterRender?.()'), 'room search renderer must remain callable after the render block');
 assert.ok(ui.includes('searchRenderGeneration') && ui.includes('Mais recentes · últimos 10 shows anteriores com vídeo'), 'room search must keep the last results and show ten recent catalog items by default');
 assert.ok(ui.includes('form.append(input, gifButton, send, syncButton)'), 'Sync Point must sit in the message composer beside GIF and Send');
-assert.ok(community.includes('new YT.Player') && community.includes('www.youtube-nocookie.com/embed/\'+youtubeId') && community.includes('p.seekTo'), 'YouTube must use a real embed and support player position sync');
-assert.ok(css.includes('.jwpm-chat-view .jwpm-messages{flex:1 1 auto') && css.includes('grid-template-columns:minmax(0,1fr) auto auto auto'), 'chat must fill the room column and keep its controls aligned');
+assert.ok(community.includes('new YT.Player') && community.includes("https://www.youtube-nocookie.com/embed/'+y") && community.includes('p.seekTo'), 'YouTube must use its official privacy-enhanced embed and support player position sync');
+assert.ok(css.includes('.jwpm-page.is-room .jwpm-chat-view .jwpm-messages { flex:1 1 auto') && css.includes('grid-template-columns:minmax(0,1fr) auto auto auto'), 'chat must fill the player-height side column and keep all four composer controls aligned');
 
 
 // 2026-12-05 · Explore requests, historic Watch Party library, compact rooms and admin-only external links.
