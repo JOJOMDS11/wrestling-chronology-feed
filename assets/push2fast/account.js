@@ -52,7 +52,7 @@ if(topInfo)topInfo.textContent=note.textContent;if(topCode)topCode.value='';clea
 if(__jojoRuntime.stView==='invites')(0,__jojoRuntime.stNavigate)('home');return
 }
 var remaining=Math.max(0,Number(ref.remaining)||0),used=Math.max(0,Number(ref.used)||0),total=Math.max(0,Number(ref.total)||0);
-var summary=remaining+' vaga(s) disponível(is) · '+used+' utilizada(s) de '+total+'.';
+var summary=ref.remaining+' vaga(s) restante(s) · '+ref.used+' utilizada(s) de '+ref.total+'.';
 code.value=ref.code;note.textContent=summary;if(topInfo)topInfo.textContent=summary;if(topCode)topCode.value=ref.code;
 if(communityBox)communityBox.hidden=false;if(communityCode)communityCode.value=ref.code||'';
 if(communityInfo)communityInfo.textContent='Disponíveis: '+remaining+' · Utilizados: '+used+' · Total liberado: '+total+'.';
