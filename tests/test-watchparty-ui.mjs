@@ -28,7 +28,7 @@ assert.ok(ui.includes("await api('leave',{room:previous})"), 'returning to room 
 assert.ok(community.includes("import {mountWatchParty} from './watchparty-ui.js?v=20261205wp1'"), 'Library must load Watch Party UI');
 assert.ok(community.includes("id='jcWatchPartyNav'"), 'top-level SALAS navigation button missing');
 assert.ok(community.includes("id='jojoWatchPartyPage'"), 'global Watch Party page missing');
-assert.ok(community.includes("new Event('jojo:open-watchparty')"), 'event page action must open shared SALAS');
+assert.ok(watch.includes("new Event('jojo:open-watchparty')") && community.includes("addEventListener('jojo:open-watchparty'"), 'event page action must open shared SALAS');
 assert.ok(community.includes("/^127\\./.test(host)"), 'local loopback URL filter missing');
 assert.ok(community.includes("/^10\\./.test(host)"), 'private IPv4 URL filter missing');
 assert.ok(community.includes("/^192\\.168\\./.test(host)"), 'private LAN URL filter missing');
