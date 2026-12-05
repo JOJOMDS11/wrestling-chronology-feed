@@ -114,21 +114,35 @@
     </section>
     <dialog id="jwAdminDialog" class="jw-admin-dialog">
       <form id="jwAdminForm">
-        <h2>⚙ Configurar transmissão</h2>
-        <label>Título<input id="jwAdminTitle" maxlength="255"></label>
-        <label>Descrição<textarea id="jwAdminDescription" maxlength="3000"></textarea></label>
-        <label>Capa HTTPS<input id="jwAdminPoster" type="url"></label>
-        <label>Nome da fonte principal<input id="jwAdminPrimaryLabel" maxlength="80" value="Principal" placeholder="Ex.: Fonte principal"></label>
-        <label>Tipo de player<select id="jwAdminType"><option value="auto">Detecção automática</option><option value="youtube">YouTube</option><option value="iframe">Iframe</option><option value="hls">HLS</option><option value="mp4">MP4</option><option value="dash">DASH</option></select></label>
-        <label>Fonte autorizada HTTPS<input id="jwAdminUrl" type="url" placeholder="https://…"></label>
-        <section class="jw-admin-sources"><strong>Servidores adicionais</strong><p>Adicione fontes alternativas. Use Detecção automática para identificar YouTube, HLS, MP4, DASH ou player incorporado pela URL.</p><div id="jwAdminPlayers" class="jw-admin-source-list"></div><button type="button" id="jwAdminAddPlayer">＋ Adicionar fonte alternativa</button></section>
-        <label class="jw-admin-inline-check"><input id="jwAdminAutoFallback" type="checkbox" checked> Tentar automaticamente outra fonte se HLS, MP4 ou DASH falhar</label>
-        <label>Encerrar automaticamente em (Brasília)<input id="jwAdminAutoEnd" type="datetime-local"></label>
-        <label><input id="jwAdminRights" type="checkbox"> Confirmo que tenho autorização para distribuir/incorporar esta fonte.</label>
-        <label><input id="jwAdminChat" type="checkbox" checked> Ativar chat</label>
-        <label><input id="jwAdminEnabled" type="checkbox"> Ativar transmissão</label>
-        <p id="jwAdminFeedback"></p>
-        <div class="jw-admin-actions"><button type="button" id="jwAdminEnd">■ Encerrar evento agora</button><button type="button" id="jwAdminClose">Fechar</button><button type="submit">Salvar player</button></div>
+        <header class="jw-admin-heading"><span class="jw-admin-icon" aria-hidden="true">⚙</span><div><h2>Configurar transmissão</h2><p>Gerencie metadados do evento, fontes de vídeo e regras de encerramento.</p></div><button type="button" id="jwAdminCloseTop" class="jw-admin-close-top" aria-label="Fechar configuração">×</button></header>
+        <section class="jw-admin-section jw-admin-metadata">
+          <label class="jw-admin-span">Título do evento<input id="jwAdminTitle" maxlength="255"></label>
+          <label class="jw-admin-span">Descrição<textarea id="jwAdminDescription" maxlength="3000" rows="2"></textarea></label>
+          <label class="jw-admin-span">Capa HTTPS<input id="jwAdminPoster" type="url" placeholder="https://…"></label>
+        </section>
+        <section class="jw-admin-section">
+          <h3>Fonte principal</h3>
+          <div class="jw-admin-two-col">
+            <label>Nome da fonte principal<input id="jwAdminPrimaryLabel" maxlength="80" value="Principal" placeholder="Ex.: Principal · JW Player"></label>
+            <label>Tipo de player<select id="jwAdminType"><option value="auto">Detecção automática</option><option value="youtube">YouTube</option><option value="iframe">Iframe</option><option value="hls">HLS</option><option value="mp4">MP4</option><option value="dash">DASH</option></select></label>
+            <label class="jw-admin-span">Fonte autorizada HTTPS<input id="jwAdminUrl" type="url" placeholder="https://…"></label>
+          </div>
+        </section>
+        <section class="jw-admin-section jw-admin-sources">
+          <div class="jw-admin-section-head"><div><h3>Servidores adicionais</h3><p>Adicione fontes alternativas. Use Detecção automática para identificar YouTube, HLS, MP4, DASH ou player incorporado pela URL.</p></div><button type="button" id="jwAdminAddPlayer">＋ Adicionar fonte alternativa</button></div>
+          <div id="jwAdminPlayers" class="jw-admin-source-list"></div>
+        </section>
+        <section class="jw-admin-section jw-admin-schedule">
+          <label>Encerrar automaticamente em (Brasília)<input id="jwAdminAutoEnd" type="datetime-local"></label>
+          <div class="jw-admin-options">
+            <label class="jw-admin-inline-check"><input id="jwAdminAutoFallback" type="checkbox" checked> Tentar automaticamente outra fonte se HLS, MP4 ou DASH falhar</label>
+            <label class="jw-admin-inline-check"><input id="jwAdminRights" type="checkbox"> Confirmo que tenho autorização para distribuir/incorporar esta fonte.</label>
+            <label class="jw-admin-inline-check"><input id="jwAdminChat" type="checkbox" checked> Ativar chat</label>
+            <label class="jw-admin-inline-check"><input id="jwAdminEnabled" type="checkbox"> Ativar transmissão</label>
+          </div>
+        </section>
+        <p id="jwAdminFeedback" class="jw-admin-feedback" role="status"></p>
+        <footer class="jw-admin-actions"><button type="button" id="jwAdminEnd">■ Encerrar evento agora</button><span></span><button type="button" id="jwAdminClose">Fechar</button><button type="submit">▣ Salvar player</button></footer>
       </form>
     </dialog>
   </main>
