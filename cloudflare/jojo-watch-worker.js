@@ -4,7 +4,7 @@
  * Custom wildcard domain (optional): <host-token>.<base-domain>/<path-token>
  * The Worker serves only the static shell; it never proxies API or video bytes.
  */
-const DEFAULT_SHELL_URL = 'https://jojomds11.github.io/wrestling-chronology-feed/jojo-watch.html?v=20261205dailymotiontv1';
+const DEFAULT_SHELL_URL = 'https://jojomds11.github.io/wrestling-chronology-feed/jojo-watch.html?v=20261204dailymotiontv1';
 const TOKEN_HOST = /^[a-f0-9]{16}$/;
 const TOKEN_PATH = /^[A-Za-z0-9_-]{20,64}$/;
 
