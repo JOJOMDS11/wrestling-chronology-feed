@@ -154,9 +154,13 @@
       const months=Number($('jojoPpvMonths').value||1);
       // The current backend and payment-delivery flow use access_days. One month = 30 days.
       const accessDays=billing==='subscription'?months*30:($('jojoPpvDays').value||null);
+      const selectedEvent=scope==='event'?state.events.find(e=>String(e.event_id)===$('jojoPpvProductEvent').value):null;
+      const eventDate=selectedEvent?String(selectedEvent.event_date||selectedEvent.event_starts_at||'').slice(0,10):'';
+      if(scope==='event'&&!/^\\d{4}-\\d{2}-\\d{2}$/.test(eventDate))throw Error('O evento selecionado não possui uma data válida. Edite o evento e salve a data antes de criar a oferta.');
       await request('/api/library/ppv-admin/products/save',{method:'POST',body:JSON.stringify({
         name:$('jojoPpvProductName').value.trim(),description:$('jojoPpvProductDescription').value.trim(),
         billing_type:billing,scope_type:scope,event_id:scope==='event'?$('jojoPpvProductEvent').value:null,
+        event_date:scope==='event'?eventDate:null,
         scope_key:scope==='event'?null:$('jojoPpvScopeKey').value,
         price_brl:$('jojoPpvPrice').value,access_days:accessDays
       })});
