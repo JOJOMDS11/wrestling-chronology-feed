@@ -284,6 +284,17 @@ export function mountWatchParty(rt, root, options = {}) {
       }, 'act'));
     }
 
+    const pendingInvites = Array.isArray(data.pendingInvites) ? data.pendingInvites : [];
+    if (pendingInvites.length) {
+      const notice = E('section', 'jwpm-invitation-notice');
+      notice.append(E('strong', '', pendingInvites.length === 1 ? 'CONVITE RECEBIDO' : 'CONVITES RECEBIDOS'));
+      notice.append(E('p', 'jc-note', pendingInvites.slice(0, 3).map(item =>
+        (item.name || 'Sala') + ' · convidado por ' + (item.invited_by_name || 'um membro')
+      ).join('  |  ')));
+      notice.append(B('Ver convites recebidos', showList, 'act primary'));
+      chat.append(notice);
+    }
+
     if (!options.chatOnly) {
     const queueView = E('section', 'jwpm-view jwpm-queue-view');
     queueView.append(E('h3', '', 'FILA DA SALA'));
@@ -362,7 +373,7 @@ export function mountWatchParty(rt, root, options = {}) {
     views.append(chat);
   }
     content.replaceChildren(controls, views);
-    if (query) drawSearch();
+    if (!options.chatOnly && query) drawSearch();
   }
 
   function renderList(rows = []) {
@@ -422,11 +433,43 @@ export function mountWatchParty(rt, root, options = {}) {
     const lobby = E('div', 'jwpm-lobby-grid');
     lobby.append(createBox, joinBox);
 
+    const incomingInvites = rows.filter(item => item && item.invited);
+    const publicRooms = rows.filter(item => item && !item.invited);
+    let invitationPanel = null;
+    if (incomingInvites.length) {
+      invitationPanel = E('section', 'jwpm-invites-received');
+      const invitationHeading = E('div', 'jwpm-section-head');
+      invitationHeading.append(E('h3', '', 'CONVITES RECEBIDOS'),
+        E('span', 'jwpm-invite-count', String(incomingInvites.length) + ' pendente(s)'));
+      const invitationList = E('div', 'jwpm-room-list');
+      for (const item of incomingInvites) {
+        const row = E('article', 'jwpm-room-row jwpm-invite-room-row');
+        const icon = E('span', 'jwpm-room-icon', '✉️');
+        const copy = E('div', 'jwpm-room-copy');
+        copy.append(E('strong', '', item.name),
+          E('small', 'jc-note', (item.host_name || 'Anfitrião') + ' · convite de ' +
+            (item.invited_by_name || 'um membro') + ' · ' + item.online + ' online'));
+        const accept = B('ACEITAR CONVITE', async () => {
+          if (busy) return;
+          busy = true; accept.disabled = true;
+          try {
+            const out = await api('join', { room: item.id });
+            enter(out.party);
+            say('Convite aceito. Você entrou em ' + (item.name || 'sala') + '.');
+          } catch (error) { say(error.message); }
+          finally { busy = false; accept.disabled = false; }
+        }, 'act primary');
+        row.append(icon, copy, accept);
+        invitationList.append(row);
+      }
+      invitationPanel.append(invitationHeading, invitationList);
+    }
+
     const roomsHeading = E('div', 'jwpm-section-head');
     roomsHeading.append(E('h3', '', 'Salas públicas'), B('↻ Atualizar salas', loadList, 'act'));
     const list = E('div', 'jwpm-room-list');
-    if (!rows.length) list.append(E('p', 'jc-note jwpm-empty', 'Nenhuma sala pública aberta. Crie a sua ou entre com um código de convite.'));
-    for (const item of rows) {
+    if (!publicRooms.length) list.append(E('p', 'jc-note jwpm-empty', 'Nenhuma sala pública aberta no momento.'));
+    for (const item of publicRooms) {
       const row = E('article', 'jwpm-room-row');
       const icon = E('span', 'jwpm-room-icon', item.has_password ? '🔒' : '🎬');
       const copy = E('div', 'jwpm-room-copy');
@@ -445,7 +488,8 @@ export function mountWatchParty(rt, root, options = {}) {
       }, 'act primary'));
       list.append(row);
     }
-    content.append(lobby, roomsHeading, list);
+    if (invitationPanel) content.append(lobby, invitationPanel, roomsHeading, list);
+    else content.append(lobby, roomsHeading, list);
     say('Crie sua sala ou entre com o código recebido.');
   }
   async function loadList(){if(!valid()||room)return;try{const out=await api('list');if(valid()&&!room)renderList(out.rooms||[]);}catch(error){say(error.message);}if(valid()&&!room)listTimer=setTimeout(loadList,15000);}
