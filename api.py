@@ -1435,7 +1435,7 @@ def _monitor_source_details(raw, platform_hint='auto'):
         if set(qs) != {'keyword'} or len(qs.get('keyword', [])) != 1 or not 2 <= len(qs['keyword'][0]) <= 100:
             raise ValueError('Pesquisa Bilibili inválida')
         platform, source_type = 'bilibili', 'discovery'
-        canonical = 'https://search.bilibili.com/all?keyword=' + urllib.parse.quote(qs['keyword'][0], safe='')
+        canonical = 'https://search.bilibili.com/all?keyword=' + urlencode({'keyword': qs['keyword'][0]}).split('=', 1)[1]
 
     elif host in ('dailymotion.com', 'www.dailymotion.com'):
         match = re.fullmatch(r'/(?:user|profile)/([A-Za-z0-9_-]{3,80})', path)
@@ -1722,6 +1722,13 @@ def manage_monitor_source(now, body, ip):
         return 400, {'message': str(exc)[:180]}
     except (urllib.error.HTTPError, urllib.error.URLError, OSError, KeyError, TypeError, json.JSONDecodeError):
         return 503, {'message': 'Oracle não conseguiu confirmar a alteração da fonte. Confira a conexão e tente novamente.'}
+
+
+def register_monitor_source(now, body, ip):
+    # Backward-compatible route; this still writes only to Oracle-local storage.
+    payload = dict(body) if isinstance(body, dict) else {}
+    payload['action'] = 'add'
+    return manage_monitor_source(now, payload, ip)
 
 
 # Read-only public metadata. The target host is hardcoded, and output is bounded.
