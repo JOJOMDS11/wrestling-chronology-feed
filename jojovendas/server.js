@@ -2109,7 +2109,7 @@ app.get('/api/ppv/watch/:hostToken/:pathToken', async (req, res) => {
         }
         const streamReady = !waiting && !closed && !!e.watch_source_url && (e.watch_enabled || context.isAdmin);
         res.set('Cache-Control', 'no-store');
-        res.json({ success: true, is_admin: context.isAdmin,
+        res.json({ success: true, is_admin: context.isAdmin, member_id: String(context.session.member_id),
             event: { event_id: e.event_id, title: e.watch_title || e.title,
                 description: e.watch_description || '', poster_url: e.watch_poster_url || e.poster_url,
                 event_starts_at: e.event_starts_at, access_open_at: e.access_open_at,
@@ -2384,11 +2384,22 @@ app.post('/api/ppv/watch/:hostToken/:pathToken/community', async (req, res) => {
         const token = await ppvWatchOracleTokenForRequest(req, context);
         if (!token) return res.status(401).json({ success:false, message:'Sessão JOJO Library expirada.' });
         const action = String(req.body?.action || '').trim();
-        const allowed = new Set(['gifs','gif_favorite','giphy_status','giphy_register']);
-        if (!allowed.has(action)) return res.status(400).json({ success:false, message:'Ação de GIF não permitida.' });
-        const input = req.body?.payload && typeof req.body.payload === 'object' ? req.body.payload : {};
+        const gifActions = new Set(['gifs','gif_favorite','giphy_status','giphy_register']);
+        const watchPartyActions = new Set([
+            'jojo_watchparty_create','jojo_watchparty_join','jojo_watchparty_list',
+            'jojo_watchparty_state','jojo_watchparty_queue_add','jojo_watchparty_queue_select',
+            'jojo_watchparty_queue_remove','jojo_watchparty_send','jojo_watchparty_sync',
+            'jojo_watchparty_syncpoint','jojo_watchparty_delete_message',
+            'jojo_watchparty_leave','jojo_watchparty_close'
+        ]);
+        const isWatchParty = watchPartyActions.has(action);
+        if (!gifActions.has(action) && !isWatchParty) return res.status(400).json({ success:false, message:'Ação comunitária não permitida nesta rota.' });
+        const input = req.body?.payload && typeof req.body.payload === 'object' && !Array.isArray(req.body.payload) ? req.body.payload : {};
         const payload = {};
-        if (action === 'gif_favorite') {
+        if (isWatchParty) {
+            const fields = ['room','name','type','event_id','title','company','event_date','source_url','cover_url','item_id','text','position','playing','timecode','message_id'];
+            for (const key of fields) if (Object.prototype.hasOwnProperty.call(input,key)) payload[key] = input[key];
+        } else if (action === 'gif_favorite') {
             const id = ppvSafeText(input.id,120);
             if (!id || typeof input.enabled !== 'boolean') return res.status(400).json({ success:false, message:'Favorito de GIF inválido.' });
             payload.id=id; payload.enabled=input.enabled;
@@ -2400,13 +2411,13 @@ app.post('/api/ppv/watch/:hostToken/:pathToken/community', async (req, res) => {
         }
         const upstream=await axios.post(ppvWatchOracleChatUrl(),
             { token, action:`community_${action}`, ...payload },
-            { timeout:15000, headers:ppvWatchOracleChatHeaders() });
+            { timeout:isWatchParty ? 20000 : 15000, headers:ppvWatchOracleChatHeaders() });
         if (upstream.data?.success === false) return res.status(400).json({ success:false, message:upstream.data.message || 'A Oracle recusou a ação de GIF.' });
         res.set('Cache-Control','no-store');
         return res.json({ success:true, result:upstream.data || {} });
     } catch (err) {
-        console.error('[PPV WATCH] shared community/GIF action:', err.response?.status || err.message);
-        return res.status(err.response?.status === 403 ? 403 : 503).json({ success:false, message:err.response?.data?.message || 'Não foi possível acessar o catálogo de GIFs da JOJO Library.' });
+        console.error('[PPV WATCH] shared community action:', err.response?.status || err.message);
+        return res.status(err.response?.status === 403 ? 403 : 503).json({ success:false, message:err.response?.data?.message || 'Não foi possível acessar o serviço comunitário da JOJO Library.' });
     }
 });
 
