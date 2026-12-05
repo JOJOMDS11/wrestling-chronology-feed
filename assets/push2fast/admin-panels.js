@@ -768,7 +768,7 @@ function initReviewPanel(){
   const title=reviewTitle1945(c.title),t=normalized(title),date=reviewCandidateDate1946(c),year=t.match(/\b((?:19|20)\d{2})\b/)?.[1]||'',programme=reviewSuggestedProgramme(c,company);
   const options={date,dates:date?[date]:[],programme,bucket:__jojoRuntime.showBucket,hints:c.possibleEventIds||[]};
   const eligible=(!date&&year)?rows.filter(e=>String(e.date||'').startsWith(year+'-')):rows;
-  const exact=chooseEvent(title,eligible,options);if(exact)return exact;
+  const exact=chooseEvent(title,eligible,options);if(exact)return Object.assign({},exact,{_reviewMatchConfidence:'Alta',_reviewMatchScore:100,_reviewMatchReason:'Nome do evento e ano/data compatíveis'});
   const rawName=eventName(title),target=normalized(rawName||title).split(/\s+/).filter(x=>x.length>2);
   if(!target.length)return null;
   const scored=rows.map(function(e){
@@ -790,7 +790,7 @@ function initReviewPanel(){
    return {event:e,score:score};
   }).filter(Boolean).sort((a,b)=>b.score-a.score);
   if(!scored.length)return null;
-  if(scored[0].score>=90&&(scored.length===1||scored[0].score-scored[1].score>=12))return scored[0].event;
+  if(scored[0].score>=75&&(scored.length===1||scored[0].score-scored[1].score>=12))return Object.assign({},scored[0].event,{_reviewMatchConfidence:scored[0].score>=90?'Alta':'Provável',_reviewMatchScore:scored[0].score,_reviewMatchReason:'Companhia, data/ano e nome/alias compatíveis'});
   return null;
 }
  function reviewMatchSearch1945(e,search){
@@ -830,7 +830,7 @@ function initReviewPanel(){
   rows.forEach(e=>sel.add(new Option(e.date+' · '+(R.names[e._company||e.company||company]||company.toUpperCase())+' · '+displayEventTitle(e)+' ('+(e.sources||[]).length+' fonte(s)'+(reviewDuplicate1945(e)?' · já vinculada':!detectPart(selectedCandidate?.title)&&activeApprovalCount(e)>=5?' · limite atingido':'')+')',e.id)));
   if(rows.some(e=>e.id===old))sel.value=old;else if(auto)sel.value=auto.id;
   if(old!==sel.value)R.$('reviewRights').checked=false;
-  var help=total?total+' evento(s) encontrados na cronologia completa'+(total>500?' · refine a busca para visualizar os primeiros 500':'')+'.':'Nenhum evento correspondente encontrado na cronologia completa.';if(auto)help+=' Melhor correspondência sugerida: '+auto.date+' · '+displayEventTitle(auto)+' (sugestão automática; confira antes de aprovar).';
+  var help=total?total+' evento(s) encontrados na cronologia completa'+(total>500?' · refine a busca para visualizar os primeiros 500':'')+'.':'Nenhum evento correspondente encontrado na cronologia completa.';if(auto)help+=' Melhor correspondência sugerida: '+auto.date+' · '+displayEventTitle(auto)+' · confiança '+(auto._reviewMatchConfidence||'Alta')+(auto._reviewMatchReason?' ('+auto._reviewMatchReason+')':'')+'. Confira antes de aprovar.';
   if(!sel.value&&selectedCandidate){const hint=findVerifiedEventHint1946(selectedCandidate,company);if(hint)help+=' Evento externo conferido no CAGEMATCH: '+hint.title+' · '+hint.date+' · ID '+hint.cagematchId+'. O cadastro local será criado somente após sua revisão.';help+=' Você pode preparar um novo cadastro, sem aprovar a fonte automaticamente.';}
   R.$('reviewEventHelp').dataset.base=help;reviewSelection1945();
   var create=R.$('reviewCreateEvent');if(create)create.hidden=!!sel.value||!selectedCandidate;
