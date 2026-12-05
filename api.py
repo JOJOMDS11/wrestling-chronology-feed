@@ -1359,164 +1359,240 @@ def create_missing_ppv(now, body, ip):
 
 
 
-# Restricted source registration: append to GitHub config only after Master Key.
-# No arbitrary URLs or credentials are ever returned to the browser.
-def register_monitor_source(now, body, ip):
-    err = _authenticated_edit(now, body, ip)
-    if err:
-        return err
-    raw_url = str(body.get('url') or '').strip()
-    label = str(body.get('label') or '').strip()
-    if not 3 <= len(label) <= 90 or any(ord(x) < 32 for x in label):
-        return 400, {'message': 'Nome da fonte inválido (3 a 90 caracteres)'}
+# JOJO HISTORICAL SOURCE MANAGER V2 — durable Oracle storage (no GitHub writes).
+MONITORED_SOURCES_FILE = Path(os.environ.get('JOJO_MONITORED_SOURCES_FILE', str(DIR / 'monitored_sources.json')))
+MONITORED_SOURCES_SEED_FILE = Path(os.environ.get('JOJO_MONITORED_SOURCES_SEED_FILE', str(DIR / 'monitored_sources.seed.json')))
+MONITOR_SOURCE_LIMIT = 150
+MONITOR_SOURCE_STATUSES = ('active', 'paused', 'pending_verification', 'problem', 'removed')
+MONITOR_SOURCE_PRIORITIES = ('maximum', 'high', 'medium', 'low')
+MONITOR_SOURCE_COMPANIES = ('WWE', 'WWE Divas', 'NXT', 'Stardom', 'TJPW', 'Joshi Wrestling', 'TNA', 'AEW', 'NJPW', 'WCW', 'ECW', 'Outras companhias')
+MONITOR_SOURCE_CATEGORIES = ('WWE', 'WWE Divas', 'Wrestling feminino', 'Stardom', 'TJPW', 'Joshi Wrestling', 'TNA', 'AEW', 'NJPW', 'WCW', 'ECW', 'Outras companhias', 'Lutas históricas', 'Lutas avulsas', 'Conteúdo misto')
+
+
+def _safe_source_tags(raw, allowed, field):
+    if raw is None or raw == '':
+        return []
+    values = raw if isinstance(raw, list) else re.split(r'[,;\n]', str(raw))
+    if not isinstance(values, list) or len(values) > 20:
+        raise ValueError('Lista de ' + field + ' inválida')
+    result = []
+    lookup = {x.casefold(): x for x in allowed}
+    for value in values:
+        if not isinstance(value, str) or len(value) > 60 or any(ord(c) < 32 for c in value):
+            raise ValueError('Item inválido em ' + field)
+        clean = value.strip()
+        canonical = lookup.get(clean.casefold())
+        if clean and not canonical:
+            raise ValueError('Valor não permitido em ' + field + ': ' + clean[:40])
+        if canonical and canonical not in result:
+            result.append(canonical)
+    return result
+
+
+def _monitor_source_details(raw, platform_hint='auto'):
+    if not isinstance(raw, str) or not 1 <= len(raw.strip()) <= 700 or re.search(r'[\s\\]', raw.strip()):
+        raise ValueError('Endereço da fonte inválido')
+    parsed = urlsplit(raw.strip())
     try:
-        parsed = urlsplit(raw_url)
-        if parsed.scheme != 'https' or parsed.username or parsed.password or parsed.fragment:
-            raise ValueError()
-        host = (parsed.hostname or '').lower()
-        path = parsed.path.rstrip('/')
-        if host == 'ok.ru' and not parsed.query and re.fullmatch(r'/(?:profile|group)/[0-9]{6,20}/video', path):
-            platform = 'okru'
-        elif host == 'www.bilibili.tv' and not parsed.query and re.fullmatch(r'/en/space/[0-9]{6,20}', path):
-            platform = 'bilibili'
-        elif host in ('archive.org', 'www.archive.org') and not parsed.query and re.fullmatch(r'/details/[A-Za-z0-9_.-]{3,120}', path) and '..' not in path:
-            platform = 'archive'
-        elif host == 'www.youku.com' and path == '/profile/index' and set(parse_qs(parsed.query)) == {'uid'} and len(parse_qs(parsed.query).get('uid', [])) == 1 and re.fullmatch(r'U[A-Za-z0-9_-]{5,100}={0,2}', parse_qs(parsed.query)['uid'][0]):
-            platform = 'youku'
+        port = parsed.port
+    except ValueError:
+        raise ValueError('Porta da URL inválida')
+    if parsed.scheme != 'https' or parsed.username or parsed.password or parsed.fragment or port not in (None, 443):
+        raise ValueError('Use uma URL HTTPS pública sem credenciais')
+    host = (parsed.hostname or '').lower().rstrip('.')
+    path = parsed.path.rstrip('/') or '/'
+    hint = str(platform_hint or 'auto').lower()
+    platform = ''
+    permanent_id = ''
+    source_type = 'profile'
+    canonical = ''
+
+    if host in ('ok.ru', 'www.ok.ru'):
+        # Supports numeric profile/group IDs and the public OK.ru username form.
+        path = re.sub(r'/video/all$', '/video', path)
+        match = re.fullmatch(r'/(?:profile|group)/([0-9]{6,20})/video', path)
+        slug = re.fullmatch(r'/([A-Za-z0-9_-]{3,80})/video', path)
+        if match:
+            permanent_id = match.group(1)
+        elif slug:
+            permanent_id = slug.group(1)
         else:
-            raise ValueError()
-    except (ValueError, TypeError):
-        return 400, {'message': 'Fonte permitida: perfil/grupo OK.ru, Bilibili, perfil Youku ou item Archive.'}
-    url = ('https://www.youku.com/profile/index/?uid=' + parse_qs(parsed.query)['uid'][0] if platform == 'youku'
-           else 'https://' + ('archive.org' if platform == 'archive' else host) + path)
-    token = github_token()
-    if not token:
-        return 503, {'message': 'GitHub Token não configurado no controle Oracle; cadastre via GitHub enquanto isso.'}
+            raise ValueError('URL OK.ru precisa apontar para /perfil-ou-grupo/video')
+        if parsed.query:
+            raise ValueError('URL de perfil OK.ru não deve conter parâmetros')
+        platform, canonical = 'okru', 'https://ok.ru' + path
 
-    def read_gh_doc(filename):
-        _, response = github_request('/contents/' + filename + '?ref=main', token)
-        if not isinstance(response, dict) or not response.get('sha') or response.get('encoding') != 'base64':
-            raise ValueError('Resposta do GitHub inválida')
-        import base64
-        obj = json.loads(base64.b64decode(response['content']).decode('utf-8'))
-        if not isinstance(obj, dict):
-            raise ValueError('Configuração inválida no GitHub')
-        return response['sha'], obj
+    elif host in ('www.bilibili.tv', 'bilibili.tv') and re.fullmatch(r'/en/space/[0-9]{6,20}', path) and not parsed.query:
+        platform, permanent_id = 'bilibili', path.rsplit('/', 1)[-1]
+        canonical = 'https://www.bilibili.tv' + path
 
-    def write_gh_doc(filename, sha, obj):
-        import base64
-        content = base64.b64encode((json.dumps(obj, ensure_ascii=False, indent=2) + '\n').encode('utf-8')).decode('ascii')
-        github_request('/contents/' + filename, token, 'PUT', json.dumps({
-            'message': 'JOJO: cadastrar fonte monitorada (aprovacao manual)',
-            'branch': 'main', 'sha': sha, 'content': content
-        }).encode('utf-8'))
+    elif host == 'space.bilibili.com' and re.fullmatch(r'/[0-9]{6,20}', path) and not parsed.query:
+        platform, permanent_id = 'bilibili', path.strip('/')
+        canonical = 'https://space.bilibili.com/' + permanent_id
 
-    try:
-        sha, doc = read_gh_doc('config/monitored_sources.json')
-        sources = doc.get('profiles')
-        if not isinstance(sources, list) or len(sources) >= 35:
-            return 409, {'message': 'Limite de fontes atingido ou configuração inválida'}
-        if any(str(x.get('url', '')).rstrip('/') == url for x in sources if isinstance(x, dict)):
-            return 409, {'message': 'Essa fonte já está cadastrada'}
-        entry = {'id': 'custom-' + hashlib.sha256(url.encode('utf-8')).hexdigest()[:16],
-                 'platform': platform, 'url': url, 'label': label, 'enabled': True}
-        # Add the Archive identifier to actual metadata discovery first.
-        # A failed second write is explicit; neither write overwrites existing sources.
-        if platform == 'archive':
-            archive_sha, archive_doc = read_gh_doc('config/archive_sources.json')
-            identifiers = archive_doc.get('identifiers')
-            if not isinstance(identifiers, list) or len(identifiers) >= 30:
-                return 409, {'message': 'Limite de identificadores Archive atingido'}
-            identifier = path.split('/')[-1]
-            if identifier not in identifiers:
-                identifiers.append(identifier)
-                write_gh_doc('config/archive_sources.json', archive_sha, archive_doc)
-        sources.append(entry)
-        write_gh_doc('config/monitored_sources.json', sha, doc)
-        return 201, {'message': 'Fonte cadastrada no GitHub. Será consultada no próximo ciclo de coleta.',
-                     'source': {'id': entry['id'], 'url': url, 'platform': platform, 'label': label}}
-    except (urllib.error.HTTPError, urllib.error.URLError, OSError, ValueError, KeyError, TypeError) as exc:
-        return 503, {'message': 'GitHub não confirmou o cadastro. Confira permissões do token e o histórico de commits; uma etapa do Archive pode ter sido salva.'}
+    elif host == 'search.bilibili.com' and path == '/all':
+        qs = parse_qs(parsed.query, keep_blank_values=True)
+        if set(qs) != {'keyword'} or len(qs.get('keyword', [])) != 1 or not 2 <= len(qs['keyword'][0]) <= 100:
+            raise ValueError('Pesquisa Bilibili inválida')
+        platform, source_type = 'bilibili', 'discovery'
+        canonical = 'https://search.bilibili.com/all?keyword=' + urllib.parse.quote(qs['keyword'][0], safe='')
+
+    elif host in ('dailymotion.com', 'www.dailymotion.com'):
+        match = re.fullmatch(r'/(?:user|profile)/([A-Za-z0-9_-]{3,80})', path)
+        if not match or parsed.query:
+            raise ValueError('Use a URL pública de perfil Dailymotion /user/nome')
+        platform, permanent_id = 'dailymotion', match.group(1)
+        canonical = 'https://www.dailymotion.com/user/' + permanent_id
+
+    elif host in ('archive.org', 'www.archive.org'):
+        user_match = re.fullmatch(r'/details/@([A-Za-z0-9_.-]{3,100})', path)
+        item_match = re.fullmatch(r'/details/([A-Za-z0-9_.-]{3,120})', path)
+        if user_match and not parsed.query:
+            platform, permanent_id = 'archive', '@' + user_match.group(1)
+            canonical = 'https://archive.org' + path
+        elif item_match and '..' not in path and not parsed.query:
+            platform, permanent_id = 'archive', item_match.group(1)
+            canonical = 'https://archive.org' + path
+        elif path == '/search':
+            qs = parse_qs(parsed.query, keep_blank_values=True)
+            if not set(qs).issubset({'query', 'sort'}) or 'query' not in qs or len(qs['query']) != 1 or not 1 <= len(qs['query'][0]) <= 200:
+                raise ValueError('Pesquisa do Internet Archive inválida')
+            sort = qs.get('sort', ['-addeddate'])[0]
+            if sort not in ('-addeddate', 'titleSorter'):
+                raise ValueError('Ordenação Archive inválida')
+            platform, source_type = 'archive', 'discovery'
+            canonical = 'https://archive.org/search?' + urlencode({'query': qs['query'][0], 'sort': sort})
+        else:
+            raise ValueError('Use um perfil @, item ou pesquisa do Internet Archive')
+    elif hint in ('auto', 'other'):
+        # Store an unknown public HTTPS source as pending only. It is never crawled
+        # until a dedicated adapter exists and an administrator verifies it.
+        if not host or host in ('localhost', 'localhost.localdomain') or host.endswith(('.local', '.internal', '.localhost')):
+            raise ValueError('Host da fonte inválido')
+        try:
+            address = ipaddress.ip_address(host)
+            if address.is_private or address.is_loopback or address.is_link_local or address.is_reserved or address.is_multicast:
+                raise ValueError('Endereço IP privado não permitido')
+        except ValueError as exc:
+            if str(exc) == 'Endereço IP privado não permitido':
+                raise
+        platform, source_type = 'other', 'pending_adapter'
+        canonical = 'https://' + host + path + (('?' + parsed.query) if parsed.query else '')
+    else:
+        raise ValueError('Plataforma não corresponde à URL informada')
+
+    if hint not in ('', 'auto', platform):
+        raise ValueError('A URL pertence à plataforma ' + platform)
+    return {'platform': platform, 'url': canonical, 'permanentId': permanent_id or None, 'sourceType': source_type}
 
 
 def _monitor_source_url(raw):
-    """Canonicalize only public monitor-profile URLs supported by the collector."""
-    if not isinstance(raw, str) or not 1 <= len(raw) <= 600 or re.search(r'[\s\\]', raw):
-        raise ValueError('Endereço da fonte inválido')
-    parsed = urlsplit(raw.strip())
-    if parsed.scheme != 'https' or parsed.username or parsed.password or parsed.fragment or parsed.port not in (None, 443):
-        raise ValueError('Use uma URL HTTPS pública sem credenciais')
-    host = (parsed.hostname or '').lower()
-    path = parsed.path.rstrip('/') or '/'
-    if host == 'ok.ru' and re.fullmatch(r'/(?:profile|group)/[0-9]{6,20}/video', path) and not parsed.query:
-        return 'okru', 'https://ok.ru' + path
-    if host == 'www.bilibili.tv' and re.fullmatch(r'/en/space/[0-9]{6,20}', path) and not parsed.query:
-        return 'bilibili', 'https://www.bilibili.tv' + path
-    if host == 'www.youku.com' and path == '/profile/index':
-        qs = parse_qs(parsed.query, keep_blank_values=True)
-        if set(qs) == {'uid'} and len(qs['uid']) == 1 and re.fullmatch(r'U[A-Za-z0-9_-]{5,100}={0,2}', qs['uid'][0]):
-            return 'youku', 'https://www.youku.com/profile/index/?uid=' + qs['uid'][0]
-    if host in ('archive.org', 'www.archive.org'):
-        if re.fullmatch(r'/details/[A-Za-z0-9_.-]{3,120}', path) and '..' not in path and not parsed.query:
-            return 'archive', 'https://archive.org' + path
-        if path == '/search':
-            qs = parse_qs(parsed.query, keep_blank_values=True)
-            if set(qs) == {'query', 'sort'} and len(qs['query']) == 1 and 1 <= len(qs['query'][0]) <= 200 and len(qs['sort']) == 1 and qs['sort'][0] in ('-addeddate', 'titleSorter'):
-                from urllib.parse import urlencode
-                return 'archive', 'https://archive.org/search?' + urlencode({'query': qs['query'][0], 'sort': qs['sort'][0]})
-    raise ValueError('Fonte permitida: OK.ru, Bilibili, perfil Youku ou pesquisa/item do Internet Archive')
+    details = _monitor_source_details(raw)
+    return details['platform'], details['url']
 
 
-def _read_monitor_sources_doc(token):
-    status, response = github_request('/contents/config/monitored_sources.json?ref=main', token)
-    if status != 200 or not isinstance(response, dict) or not response.get('sha') or response.get('encoding') != 'base64':
-        raise ValueError('Configuração de fontes indisponível no repositório')
-    import base64
-    raw = base64.b64decode(response['content']).decode('utf-8')
-    doc = json.loads(raw)
+def _seed_monitor_sources():
+    # One-time, read-only import of the existing public source list. All future
+    # modifications are stored atomically under JOJO_CTL_DIR on the Oracle host.
+    if MONITORED_SOURCES_FILE.exists():
+        doc = read_json(MONITORED_SOURCES_FILE, None)
+        if isinstance(doc, dict) and isinstance(doc.get('profiles'), list):
+            return doc
+        raise ValueError('Arquivo persistente de fontes inválido')
+    doc = None
+    if MONITORED_SOURCES_SEED_FILE.exists():
+        doc = read_json(MONITORED_SOURCES_SEED_FILE, None)
+    if not isinstance(doc, dict) or not isinstance(doc.get('profiles'), list):
+        token = github_token()
+        if token:
+            _, response = github_request('/contents/config/monitored_sources.json?ref=main', token)
+            if not isinstance(response, dict) or response.get('encoding') != 'base64':
+                raise ValueError('Lista inicial de fontes indisponível')
+            import base64
+            doc = json.loads(base64.b64decode(response.get('content', '')).decode('utf-8'))
+    if not isinstance(doc, dict) or not isinstance(doc.get('profiles'), list):
+        raise ValueError('Não foi possível inicializar fontes na Oracle; envie o seed do pacote')
+    doc.setdefault('schemaVersion', 2)
+    DIR.mkdir(parents=True, exist_ok=True)
+    write_json(MONITORED_SOURCES_FILE, doc)
+    return doc
+
+
+def _read_monitor_sources_doc(token=None):
+    doc = _seed_monitor_sources()
     if not isinstance(doc, dict) or not isinstance(doc.get('profiles'), list):
         raise ValueError('Configuração de fontes inválida')
-    return response['sha'], doc
+    return None, doc
 
 
-def _write_monitor_sources_doc(token, sha, doc, message):
-    import base64
-    content = base64.b64encode((json.dumps(doc, ensure_ascii=False, indent=2) + '\n').encode('utf-8')).decode('ascii')
-    github_request('/contents/config/monitored_sources.json', token, 'PUT', json.dumps({
-        'message': message[:120], 'branch': 'main', 'sha': sha, 'content': content
-    }).encode('utf-8'))
+def _write_monitor_sources_doc(token, sha, doc, message=''):
+    if not isinstance(doc, dict) or not isinstance(doc.get('profiles'), list):
+        raise ValueError('Configuração de fontes inválida')
+    DIR.mkdir(parents=True, exist_ok=True)
+    write_json(MONITORED_SOURCES_FILE, doc)
+    return True
+
+
+def _monitor_safe_profile(item):
+    if not isinstance(item, dict):
+        return None
+    try:
+        detail = _monitor_source_details(str(item.get('url') or ''), item.get('platform') or 'auto')
+    except ValueError:
+        return None
+    status = str(item.get('status') or ('active' if item.get('enabled') is True else 'paused'))
+    if status not in MONITOR_SOURCE_STATUSES:
+        status = 'pending_verification'
+    return {
+        'id': str(item.get('id') or '')[:100],
+        'platform': detail['platform'],
+        'url': detail['url'],
+        'label': str(item.get('label') or item.get('id') or detail.get('permanentId') or detail['platform'])[:90],
+        'enabled': status == 'active',
+        'status': status,
+        'sourceType': str(item.get('sourceType') or detail['sourceType']),
+        'permanentId': item.get('permanentId') or detail['permanentId'],
+        'companies': _safe_source_tags(item.get('companies'), MONITOR_SOURCE_COMPANIES, 'companhias'),
+        'categories': _safe_source_tags(item.get('categories'), MONITOR_SOURCE_CATEGORIES, 'categorias'),
+        'priority': item.get('priority') if item.get('priority') in MONITOR_SOURCE_PRIORITIES else 'medium',
+        'notes': str(item.get('notes') or item.get('note') or '')[:800],
+        'videoCount': item.get('videoCount') if type(item.get('videoCount')) is int and item.get('videoCount') >= 0 else None,
+        'videosAnalyzed': item.get('videosAnalyzed') if type(item.get('videosAnalyzed')) is int and item.get('videosAnalyzed') >= 0 else None,
+        'matchesIdentified': item.get('matchesIdentified') if type(item.get('matchesIdentified')) is int and item.get('matchesIdentified') >= 0 else None,
+        'matchesLinked': item.get('matchesLinked') if type(item.get('matchesLinked')) is int and item.get('matchesLinked') >= 0 else None,
+        'latestPublication': item.get('latestPublication') if isinstance(item.get('latestPublication'), str) else None,
+        'lastVerifiedAt': item.get('lastVerifiedAt') if isinstance(item.get('lastVerifiedAt'), str) else None
+    }
 
 
 def monitor_sources_payload():
-    token = github_token()
-    if not token:
-        return 503, {'message': 'Integração de fontes não configurada na Oracle'}
     try:
-        _, doc = _read_monitor_sources_doc(token)
-        profiles = []
-        for item in doc.get('profiles', [])[:35]:
-            if not isinstance(item, dict):
-                continue
-            try:
-                platform, url = _monitor_source_url(str(item.get('url') or ''))
-            except ValueError:
-                continue
-            profiles.append({'id': str(item.get('id') or '')[:100], 'platform': platform,
-                             'url': url, 'label': str(item.get('label') or item.get('id') or '')[:90],
-                             'enabled': item.get('enabled') is True})
+        _, doc = _read_monitor_sources_doc()
         report = read_json(MONITOR_REPORT, {})
         if not isinstance(report, dict):
             report = {}
-        safe_report = {'checkedAt': report.get('checkedAt'), 'profiles': [], 'counts': {}}
-        if isinstance(report, dict):
-            for item in (report.get('profiles') or [])[:35]:
-                if isinstance(item, dict):
-                    safe_report['profiles'].append({key: item.get(key) for key in ('id', 'label', 'url', 'state', 'found', 'checkedAt')})
-            counts = report.get('counts') if isinstance(report.get('counts'), dict) else {}
-            safe_report['counts'] = {key: counts.get(key, 0) for key in ('profilesConfigured', 'profilesReadable', 'candidatesPendingReview', 'linksUnavailable', 'newCandidates')}
-        return 200, {'profiles': profiles, 'report': safe_report, 'maxProfiles': 35}
+        report_by_id = {str(x.get('id')): x for x in (report.get('profiles') or []) if isinstance(x, dict)}
+        profiles = []
+        for raw in doc.get('profiles', [])[:MONITOR_SOURCE_LIMIT]:
+            item = _monitor_safe_profile(raw)
+            if not item:
+                continue
+            observed = report_by_id.get(item['id'], {})
+            item['observed'] = {
+                'state': observed.get('state') if isinstance(observed.get('state'), str) else None,
+                'found': observed.get('found') if type(observed.get('found')) is int else None,
+                'checkedAt': observed.get('checkedAt') or report.get('checkedAt')
+            }
+            profiles.append(item)
+        safe_report = {
+            'checkedAt': report.get('checkedAt'),
+            'profiles': report.get('profiles', [])[:MONITOR_SOURCE_LIMIT] if isinstance(report.get('profiles'), list) else [],
+            'counts': report.get('counts') if isinstance(report.get('counts'), dict) else {}
+        }
+        return 200, {'schemaVersion': 2, 'profiles': profiles, 'report': safe_report, 'maxProfiles': MONITOR_SOURCE_LIMIT,
+                     'persistence': 'oracle-local'}
     except (urllib.error.HTTPError, urllib.error.URLError, OSError, ValueError, KeyError, TypeError, json.JSONDecodeError):
-        return 503, {'message': 'Não foi possível ler as fontes cadastradas; tente novamente'}
+        return 503, {'message': 'Não foi possível ler as fontes persistidas na Oracle; tente novamente'}
 
 
 def manage_monitor_source(now, body, ip):
@@ -1524,80 +1600,124 @@ def manage_monitor_source(now, body, ip):
     if error:
         return error
     action = str(body.get('action') or '')
-    if action not in ('add', 'update', 'set_enabled', 'delete'):
+    if action not in ('add', 'update', 'set_enabled', 'set_status', 'delete', 'verify'):
         return 400, {'message': 'Ação de fonte inválida'}
-    token = github_token()
-    if not token:
-        return 503, {'message': 'Integração de fontes não configurada na Oracle'}
     try:
-        sha, doc = _read_monitor_sources_doc(token)
+        _, doc = _read_monitor_sources_doc()
         sources = doc['profiles']
-        if len(sources) > 35:
-            return 409, {'message': 'Configuração acima do limite de 35 fontes'}
         if action == 'add':
+            details = _monitor_source_details(body.get('url'), body.get('platform') or 'auto')
             label = str(body.get('label') or '').strip()
+            if not label:
+                label = details.get('permanentId') or details['platform'].upper() + ' · fonte'
             if not 3 <= len(label) <= 90 or any(ord(char) < 32 for char in label):
                 raise ValueError('Nome da fonte inválido (3 a 90 caracteres)')
-            platform, url = _monitor_source_url(body.get('url'))
-            if len(sources) >= 35:
-                return 409, {'message': 'Limite de 35 fontes monitoradas atingido'}
-            if any(isinstance(item, dict) and str(item.get('url') or '').rstrip('/') == url.rstrip('/') for item in sources):
-                return 409, {'message': 'Essa fonte já está cadastrada'}
-            entry = {'id': 'custom-' + hashlib.sha256(url.encode('utf-8')).hexdigest()[:16],
-                     'platform': platform, 'url': url, 'label': label, 'enabled': True}
-            if platform == 'archive' and '/details/' in url:
-                archive_token = github_token()
-                try:
-                    archive_status, archive_doc_response = github_request('/contents/config/archive_sources.json?ref=main', archive_token)
-                    if archive_status == 200 and isinstance(archive_doc_response, dict) and archive_doc_response.get('sha') and archive_doc_response.get('encoding') == 'base64':
-                        import base64
-                        archive_doc = json.loads(base64.b64decode(archive_doc_response['content']).decode('utf-8'))
-                        identifiers = archive_doc.get('identifiers') if isinstance(archive_doc, dict) else None
-                        identifier = url.rsplit('/', 1)[-1]
-                        if isinstance(identifiers, list) and identifier not in identifiers and len(identifiers) < 30:
-                            identifiers.append(identifier)
-                            archive_content = base64.b64encode((json.dumps(archive_doc, ensure_ascii=False, indent=2) + '\n').encode('utf-8')).decode('ascii')
-                            github_request('/contents/config/archive_sources.json', archive_token, 'PUT', json.dumps({'message':'JOJO: incluir item Archive monitorado','branch':'main','sha':archive_doc_response['sha'],'content':archive_content}).encode('utf-8'))
-                except (urllib.error.HTTPError, urllib.error.URLError, OSError, ValueError, KeyError, TypeError):
-                    return 503, {'message': 'O item Archive foi validado, mas não foi possível atualizar a lista de metadados'}
+            status = str(body.get('status') or ('pending_verification' if details['sourceType'] != 'profile' or details['platform'] != 'okru' else 'active'))
+            if details['sourceType'] != 'profile' or details['platform'] == 'other':
+                status = 'pending_verification'
+            if status not in MONITOR_SOURCE_STATUSES or status == 'removed':
+                raise ValueError('Estado inicial da fonte inválido')
+            if len(sources) >= MONITOR_SOURCE_LIMIT:
+                return 409, {'message': 'Limite de ' + str(MONITOR_SOURCE_LIMIT) + ' fontes monitoradas atingido'}
+            canonical = details['url'].rstrip('/')
+            for item in sources:
+                if not isinstance(item, dict) or item.get('status') == 'removed':
+                    continue
+                old = _monitor_source_details(str(item.get('url') or ''), item.get('platform') or 'auto')
+                if old['url'].rstrip('/') == canonical or (details.get('permanentId') and old['platform'] == details['platform'] and old.get('permanentId') == details['permanentId']):
+                    return 409, {'message': 'Essa fonte já está cadastrada', 'duplicate': True, 'sourceId': item.get('id')}
+            entry = {
+                'id': 'source-' + hashlib.sha256((details['platform'] + '|' + canonical).encode('utf-8')).hexdigest()[:18],
+                'platform': details['platform'], 'url': details['url'], 'label': label,
+                'permanentId': details.get('permanentId'), 'sourceType': details['sourceType'],
+                'enabled': status == 'active', 'status': status,
+                'companies': _safe_source_tags(body.get('companies'), MONITOR_SOURCE_COMPANIES, 'companhias'),
+                'categories': _safe_source_tags(body.get('categories'), MONITOR_SOURCE_CATEGORIES, 'categorias'),
+                'priority': str(body.get('priority') or 'medium'),
+                'notes': str(body.get('notes') or '')[:800],
+                'createdAt': iso_utc(now), 'updatedAt': iso_utc(now),
+                'videoCount': None, 'videosAnalyzed': None, 'matchesIdentified': None, 'matchesLinked': None,
+                'latestPublication': None, 'lastVerifiedAt': None
+            }
+            if entry['priority'] not in MONITOR_SOURCE_PRIORITIES:
+                raise ValueError('Prioridade inválida')
             sources.append(entry)
-            code = 201
-            message = 'Fonte cadastrada pelo ADM. Ela aparecerá na próxima leitura do monitor.'
+            code, message = 201, 'Fonte salva permanentemente na Oracle. A coleta respeitará o adaptador e o estado da fonte.'
         else:
             ident = str(body.get('id') or '')
-            if not re.fullmatch(r'[A-Za-z0-9_. \u00b7-]{3,100}', ident):
+            if not re.fullmatch(r'[A-Za-z0-9_. \u00b7-]{3,120}', ident):
                 raise ValueError('Identificador da fonte inválido')
-            if ident == 'okru-group-57754900103204':
-                return 403, {'message': 'Esta fonte protegida não pode ser alterada por esta tela'}
             index = next((i for i, item in enumerate(sources) if isinstance(item, dict) and str(item.get('id') or '') == ident), -1)
             if index < 0:
                 return 404, {'message': 'Fonte não encontrada'}
+            entry = sources[index]
             if action == 'delete':
-                removed = sources.pop(index)
-                entry = {'id': ident, 'platform': str(removed.get('platform') or ''), 'url': str(removed.get('url') or ''), 'label': str(removed.get('label') or ''), 'enabled': False}
-                code = 200
-                message = 'Fonte removida da lista de monitoramento. Candidatos e vínculos antigos foram preservados.'
+                entry['enabled'] = False
+                entry['status'] = 'removed'
+                entry['removedAt'] = iso_utc(now)
+                code, message = 200, 'Fonte removida da lista ativa; histórico e candidatos foram preservados.'
+            elif action == 'verify':
+                if entry.get('status') != 'active' or entry.get('platform') != 'okru':
+                    return 409, {'message': 'A verificação automática deste adaptador ainda não está disponível; a fonte continua salva como pendente.'}
+                if running() or TRIGGER_FILE.exists():
+                    return 409, {'message': 'O coletor já está em execução ou aguardando na fila.'}
+                try:
+                    fd = os.open(str(TRIGGER_FILE), os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+                    with os.fdopen(fd, 'w') as trigger:
+                        trigger.write(iso_utc(now) + '\n')
+                except FileExistsError:
+                    return 409, {'message': 'Uma verificação já foi solicitada.'}
+                except OSError:
+                    return 503, {'message': 'Não foi possível iniciar a verificação na Oracle.'}
+                code, message = 202, 'Verificação do coletor solicitada. Os resultados aparecerão após a próxima leitura.'
             elif action == 'set_enabled':
                 enabled = body.get('enabled')
                 if type(enabled) is not bool:
                     raise ValueError('Informe se a fonte ficará ativa')
-                sources[index]['enabled'] = enabled
-                entry = sources[index]
-                code = 200
-                message = 'Fonte ativada.' if enabled else 'Fonte desativada. Nenhum vínculo existente foi removido.'
+                entry['enabled'] = enabled
+                entry['status'] = 'active' if enabled else 'paused'
+                code, message = 200, 'Fonte ativada.' if enabled else 'Fonte pausada.'
+            elif action == 'set_status':
+                status = str(body.get('status') or '')
+                if status not in MONITOR_SOURCE_STATUSES:
+                    raise ValueError('Estado da fonte inválido')
+                entry['status'] = status
+                entry['enabled'] = status == 'active'
+                code, message = 200, 'Estado da fonte atualizado.'
             else:
+                details = _monitor_source_details(body.get('url'), body.get('platform') or entry.get('platform') or 'auto')
                 label = str(body.get('label') or '').strip()
                 if not 3 <= len(label) <= 90 or any(ord(char) < 32 for char in label):
                     raise ValueError('Nome da fonte inválido (3 a 90 caracteres)')
-                platform, url = _monitor_source_url(body.get('url'))
-                if any(i != index and isinstance(item, dict) and str(item.get('url') or '').rstrip('/') == url.rstrip('/') for i, item in enumerate(sources)):
-                    return 409, {'message': 'Essa URL já pertence a outra fonte'}
-                sources[index].update(platform=platform, url=url, label=label)
-                entry = sources[index]
-                code = 200
-                message = 'Fonte atualizada pelo ADM.'
-        _write_monitor_sources_doc(token, sha, doc, 'JOJO: gerenciar fonte monitorada pelo ADM')
-        return code, {'message': message, 'source': {'id': entry['id'], 'platform': entry['platform'], 'url': entry['url'], 'label': entry['label'], 'enabled': entry['enabled']}}
+                canonical = details['url'].rstrip('/')
+                for other_index, item in enumerate(sources):
+                    if other_index == index or not isinstance(item, dict) or item.get('status') == 'removed':
+                        continue
+                    other = _monitor_source_details(str(item.get('url') or ''), item.get('platform') or 'auto')
+                    if other['url'].rstrip('/') == canonical or (details.get('permanentId') and other['platform'] == details['platform'] and other.get('permanentId') == details['permanentId']):
+                        return 409, {'message': 'Essa URL/identificador já pertence a outra fonte', 'duplicate': True}
+                entry.update(platform=details['platform'], url=details['url'], label=label,
+                             permanentId=details.get('permanentId'), sourceType=details['sourceType'],
+                             companies=_safe_source_tags(body.get('companies'), MONITOR_SOURCE_COMPANIES, 'companhias'),
+                             categories=_safe_source_tags(body.get('categories'), MONITOR_SOURCE_CATEGORIES, 'categorias'),
+                             priority=str(body.get('priority') or entry.get('priority') or 'medium'),
+                             notes=str(body.get('notes') if body.get('notes') is not None else entry.get('notes') or '')[:800],
+                             updatedAt=iso_utc(now))
+                if entry['priority'] not in MONITOR_SOURCE_PRIORITIES:
+                    raise ValueError('Prioridade inválida')
+                status = str(body.get('status') or entry.get('status') or 'pending_verification')
+                if details['sourceType'] != 'profile' or details['platform'] == 'other':
+                    status = 'pending_verification'
+                if status not in MONITOR_SOURCE_STATUSES or status == 'removed':
+                    raise ValueError('Estado da fonte inválido')
+                entry['status'] = status
+                entry['enabled'] = status == 'active'
+                code, message = 200, 'Fonte atualizada na Oracle.'
+        doc['schemaVersion'] = 2
+        doc['updatedAt'] = iso_utc(now)
+        _write_monitor_sources_doc(None, None, doc, 'Oracle persistent source manager')
+        output = _monitor_safe_profile(entry)
+        return code, {'message': message, 'source': output, 'persistence': 'oracle-local'}
     except ValueError as exc:
         return 400, {'message': str(exc)[:180]}
     except (urllib.error.HTTPError, urllib.error.URLError, OSError, KeyError, TypeError, json.JSONDecodeError):
