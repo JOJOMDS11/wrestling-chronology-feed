@@ -196,7 +196,7 @@ async function jc191Resolve(m){let co=m.event_id?m.event_id.split('|')[0]:m.comp
 function jc191Shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 let jc191Previous='';const jc191Decks=new Map();
 function jc191Take(all,filterKey){let ids=new Set(all.map(x=>x.id)),byId=new Map(all.map(x=>[x.id,x])),deck=(jc191Decks.get(filterKey)||[]).filter(id=>ids.has(id));if(!deck.length)deck=jc191Shuffle(all).map(x=>x.id);if(deck.length>1&&deck[0]===jc191Previous)deck.push(deck.shift());let take=deck.splice(0,12);jc191Decks.set(filterKey,deck);if(jc191Decks.size>40)jc191Decks.delete(jc191Decks.keys().next().value);jc191Previous=take[0]||'';return take.map(id=>byId.get(id))}
-function jc193VideoSpec(raw){raw=normalizedVideo(raw);const youku=youkuSpec(raw);if(youku)return {embed:youku.embed};const bili=biliSpec(raw);if(bili)return {embed:bili.embed};try{let u=new URL(raw),h=u.hostname,p=u.pathname,m;if(u.protocol!=='https:'||u.username||u.password||u.hash)return null;let dm=dailymotionSpec(raw);if(dm)return dm;if(h==='ok.ru'&&(m=p.match(/^\/video(?:embed)?\/(\d{8,20})\/?$/)))return {embed:'https://ok.ru/videoembed/'+m[1]};if(h==='www.bilibili.tv'&&(m=p.match(/^\/en\/video\/(\d{8,20})\/?$/)))return {embed:__jojoRuntime.bilibiliEmbedUrl({type:'bilibili',videoId:m[1]})};let y=['youtube.com','www.youtube.com'].includes(h)&&p==='/watch'?u.searchParams.get('v'):h==='youtu.be'?p.slice(1).replace(/\/$/,''):['youtube.com','www.youtube.com','www.youtube-nocookie.com'].includes(h)?(p.match(/^\/(?:shorts|embed)\/([A-Za-z0-9_-]{11})\/?$/)||[])[1]:'';if(/^[A-Za-z0-9_-]{11}$/.test(y||''))return {embed:'https://www.youtube-nocookie.com/embed/'+y};if(['archive.org','www.archive.org'].includes(h)&&(m=p.match(/^\/(?:details|embed)\/([A-Za-z0-9_.-]+)\/?$/)))return {embed:'https://archive.org/embed/'+encodeURIComponent(m[1])};if(/\.(mp4|m4v|webm|ogv)$/i.test(p))return {native:u.href};return null}catch(e){return null}}
+function jc193VideoSpec(raw){raw=normalizedVideo(raw);const youku=youkuSpec(raw);if(youku)return {embed:youku.embed};const bili=biliSpec(raw);if(bili)return {embed:bili.embed};try{let u=new URL(raw),h=u.hostname,p=u.pathname,m;if(u.protocol!=='https:'||u.username||u.password||u.hash)return null;let dm=dailymotionSpec(raw);if(dm)return dm;if(h==='ok.ru'&&(m=p.match(/^\/video(?:embed)?\/(\d{8,20})\/?$/)))return {embed:'https://ok.ru/videoembed/'+m[1]};if((h==='vimeo.com'||h==='www.vimeo.com'||h==='player.vimeo.com')&&(m=p.match(/\/(?:video\/)?(\d{6,14})(?:\/|$)/)))return {embed:'https://player.vimeo.com/video/'+m[1]};if(h==='www.bilibili.tv'&&(m=p.match(/^\/en\/video\/(\d{8,20})\/?$/)))return {embed:__jojoRuntime.bilibiliEmbedUrl({type:'bilibili',videoId:m[1]})};let y=['youtube.com','www.youtube.com','m.youtube.com','music.youtube.com','youtube-nocookie.com','www.youtube-nocookie.com'].includes(h)&&p==='/watch'?u.searchParams.get('v'):h==='youtu.be'?p.slice(1).replace(/\/$/,''):['youtube.com','www.youtube.com','m.youtube.com','music.youtube.com','youtube-nocookie.com','www.youtube-nocookie.com'].includes(h)?(p.match(/^\/(?:shorts|live|embed|v)\/([A-Za-z0-9_-]{11})\/?$/)||[])[1]:'';if(/^[A-Za-z0-9_-]{11}$/.test(y||''))return {embed:'https://www.youtube-nocookie.com/embed/'+y};if(['archive.org','www.archive.org'].includes(h)&&(m=p.match(/^\/(?:details|embed)\/([A-Za-z0-9_.-]+)\/?$/)))return {embed:'https://archive.org/embed/'+encodeURIComponent(m[1])};if(/\.(mp4|m4v|webm|ogv)$/i.test(p))return {native:u.href};return null}catch(e){return null}}
 async function jc193OpenVideo(m,invite='',expected=null){let token=__jojoRuntime.jojoMemberSession?.token,view=__jojoRuntime.stView;try{let mod=await import('./watch-room.js?v=2026120242'),spec=jc193VideoSpec(m.video_url);if(spec?.dailymotion&&spec.page)spec=await dmPlayback(__jojoRuntime,m.video_url);if(m.catalogue_partial&&spec?.page)spec={needsDailymotion:true,publicUrl:spec.publicUrl};if(token!==__jojoRuntime.jojoMemberSession?.token||view!==__jojoRuntime.stView||(expected&&__jojoRuntime.state.current!==expected))return;if((m.catalogue_show||m.catalogue_partial)&&__jojoRuntime.state.current)__jojoRuntime.close();mod.openWatch(__jojoRuntime,m,spec,jc191Resolve,invite)}catch(e){alert('Não foi possível abrir a página da luta: '+e.message)}}
 async function jc182Meltzer(root,filters,valid){
  jc191Catalog.clear();let data=await jc191Call('critic_list');let imported=[];try{imported=(await __jojoRuntime.jojoAccount('community_notes1929_ratings')).rows||[]}catch{};data={...data,rows:mergeRatings(mergeRatings(data.rows),imported)};if(!valid()||!root.isConnected)return;
@@ -437,21 +437,32 @@ function jcOpenWatchPartyPage(opts={}){
    const embed=spec?.embed||'',youtubeUrl=embed?new URL(embed):u;
    const youtubeId=embed?partyYoutubeId(youtubeUrl):'',direct=Boolean(spec?.native)||/\.(?:mp4|m4v|webm|ogv|m3u8)$/i.test(u.pathname);
    if(youtubeId){
-    const mount=R.el('div','jwpm-youtube-player');mount.id='jwpm-youtube-player-'+Date.now()+'-'+generation;watchPartyStage.append(mount);
+    const frame=R.el('iframe','jwpm-youtube-player');
+    frame.id='jwpm-youtube-player-'+Date.now()+'-'+generation;
+    frame.title='YouTube · Watch Party';
+    frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
+    frame.allowFullscreen=true;
+    frame.referrerPolicy='strict-origin-when-cross-origin';
+    const ytEmbed=new URL(embed);
+    ytEmbed.searchParams.set('enablejsapi','1');
+    ytEmbed.searchParams.set('origin',location.origin);
+    ytEmbed.searchParams.set('playsinline','1');
+    ytEmbed.searchParams.set('rel','0');
+    frame.src=ytEmbed.href;
+    watchPartyStage.append(frame);
     watchPartyStageNote.textContent='Carregando player oficial do YouTube…';
     loadPartyYoutubeAPI().then(YT=>{
-     if(generation!==watchPartyYoutubeGeneration||!mount.isConnected)return;
+     if(generation!==watchPartyYoutubeGeneration||!frame.isConnected)return;
      try{
-      watchPartyYoutubePlayer=new YT.Player(mount.id,{width:'100%',height:'100%',videoId:youtubeId,playerVars:{autoplay:0,controls:1,playsinline:1,rel:0,enablejsapi:1,origin:location.origin},events:{
-       onReady:event=>{if(generation!==watchPartyYoutubeGeneration){try{event.target.destroy()}catch{};return;}watchPartyYoutubePlayer=event.target;watchPartyStageNote.textContent='YouTube pronto. A sincronização depende das permissões de incorporação do vídeo.';ensureAdminAddLinkButton();},
-       onError:event=>{if(generation===watchPartyYoutubeGeneration)watchPartyStageNote.textContent=[101,150].includes(event.data)?'Este vídeo bloqueia a incorporação pelo titular dos direitos. Use Abrir fonte no YouTube.':'O YouTube não conseguiu carregar este vídeo.';}
+      watchPartyYoutubePlayer=new YT.Player(frame.id,{events:{
+       onReady:event=>{if(generation!==watchPartyYoutubeGeneration){try{event.target.destroy()}catch{};return;}watchPartyYoutubePlayer=event.target;watchPartyStageNote.textContent='YouTube pronto. A sincronização da sala está disponível pelo player oficial.';ensureAdminAddLinkButton();},
+       onError:event=>{if(generation===watchPartyYoutubeGeneration)watchPartyStageNote.textContent=[101,150].includes(event.data)?'Este vídeo bloqueia a incorporação pelo titular. Use Abrir fonte no YouTube.':event.data===153?'O YouTube recusou a incorporação por falta de identificação da origem. Recarregue a página e tente novamente.':'O YouTube não conseguiu carregar este vídeo.';}
       }});
-     }catch(error){watchPartyStageNote.textContent='Não foi possível iniciar o player do YouTube: '+error.message;}
+     }catch(error){watchPartyStageNote.textContent='O vídeo foi incorporado, mas o controle de sincronização não iniciou: '+error.message;ensureAdminAddLinkButton();}
     }).catch(()=>{
-     if(generation!==watchPartyYoutubeGeneration||!mount.isConnected)return;
-     const frame=R.el('iframe','');frame.title='YouTube · Watch Party';frame.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
-     frame.src=embed+(embed.includes('?')?'&':'?')+'playsinline=1&rel=0';
-     mount.replaceWith(frame);watchPartyStageNote.textContent='Player de incorporação do YouTube. Sincronização contínua pode não estar disponível neste modo.';ensureAdminAddLinkButton();
+     if(generation!==watchPartyYoutubeGeneration||!frame.isConnected)return;
+     watchPartyStageNote.textContent='YouTube incorporado. A sincronização automática pode não estar disponível neste modo.';
+     ensureAdminAddLinkButton();
     });
    }else if(direct){
     const video=R.el('video','');video.controls=true;video.playsInline=true;video.preload='metadata';video.src=spec?.native||u.href;
