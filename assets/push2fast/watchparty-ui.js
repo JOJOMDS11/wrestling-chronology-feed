@@ -4,13 +4,19 @@ export function mountWatchParty(rt, root, options = {}) {
   const api = (action, data = {}) => rt.jcCall('jojo_watchparty_' + action, data);
   const token = rt.jojoMemberSession?.token;
   let room = '', party = null, alive = true, busy = false, tab = 'chat', timer = null, listTimer = null;
-  let catalog = null, catalogPromise = null, query = '', draft = '', extTitle = '', extUrl = '', follow = false, hostSyncAt = 0, activeItemKey = '';
+  let catalog = null, catalogPromise = null, query = '', draft = '', extTitle = '', extUrl = '', follow = false, hostSyncAt = 0, activeItemKey = '', roomSignal = '';
   const shell = E('section', 'jwpm-panel'), head = E('header', 'jwpm-head');
   const status = E('p', 'jc-note', 'Crie uma sala ou entre com o código de um amigo.');
   const content = E('div', 'jwpm-content');
   status.setAttribute('role', 'status'); shell.append(head, status, content); root.replaceChildren(shell);
   const valid = () => alive && token === rt.jojoMemberSession?.token;
   const say = value => { status.textContent = String(value || ''); };
+  function signalRoomState(active, data = null) {
+    const key = active ? 'room:' + String(data?.room || room) : 'list';
+    if (key === roomSignal) return;
+    roomSignal = key;
+    options.onRoomState?.({ active: !!active, room: active ? String(data?.room || room) : '', party: active ? data : null });
+  }
   const stop = () => { clearTimeout(timer); clearTimeout(listTimer); };
 
   function addThumb(parent, raw, title) {
@@ -117,6 +123,7 @@ export function mountWatchParty(rt, root, options = {}) {
     if (previousInput) draft = previousInput.value;
     if (previousSearch) query = previousSearch.value;
     party = data;
+    signalRoomState(true, data);
     const currentItem = (data.queue || []).find(item => item.current) || null;
     const nextItemKey = currentItem ? String(currentItem.id) + '|' + String(currentItem.source_url || '') : '';
     if (currentItem && nextItemKey !== activeItemKey) {
@@ -190,6 +197,7 @@ export function mountWatchParty(rt, root, options = {}) {
   }
 
   function renderList(rows = []) {
+    signalRoomState(false);
     content.replaceChildren();
     head.replaceChildren(E('small', 'jc-kicker', 'JOJO WATCH PARTY'), E('h2', '', 'SALAS'));
 
@@ -278,5 +286,5 @@ export function mountWatchParty(rt, root, options = {}) {
   async function showList({leave=true}={}){stop();const previous=room;if(leave&&previous){try{await api('leave',{room:previous});}catch(error){say(error.message);return;}}room='';party=null;follow=false;activeItemKey='';options.onClearPlayer?.();try{const out=await api('list');renderList(out.rooms||[]);}catch(error){renderList([]);say(error.message);}if(valid()&&!room)listTimer=setTimeout(loadList,15000);}
   async function dispose({leave=true}={}){if(!alive)return;alive=false;stop();if(leave&&room&&token===rt.jojoMemberSession?.token){try{await api('leave',{room});}catch(_){}}}
   if(options.invite)api('join',{room:options.invite}).then(out=>{if(valid())enter(out.party);}).catch(error=>{say(error.message);showList();});else loadList();
-  return {dispose,getRoom:()=>room,refresh,showList};
+  return {dispose,getRoom:()=>room,getParty:()=>party,refresh,showList};
 }
