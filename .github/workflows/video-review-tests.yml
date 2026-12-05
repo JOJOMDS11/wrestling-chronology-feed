@@ -17,6 +17,10 @@ on:
       - 'api.py'
       - 'assets/push2fast/admin-panels.js'
       - 'assets/push2fast/video-review-matching1946.mjs'
+      - 'assets/push2fast/core.js'
+      - 'assets/push2fast/catalogue.js'
+      - 'assets/push2fast/selective40.js'
+      - 'stardom.json'
       - 'tests/test-1946-video-review.mjs'
 
 jobs:
@@ -36,9 +40,10 @@ jobs:
           node --input-type=module --check < assets/push2fast/core.js
           node --input-type=module --check < assets/push2fast/catalogue.js
           node --input-type=module --check < assets/push2fast/selective40.js
-          python -m json.tool stardom.json > /dev/null
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - name: Check Oracle API Python syntax
-        run: python -m py_compile api.py
+        run: |
+          python -m py_compile api.py
+          python -m json.tool stardom.json > /dev/null
