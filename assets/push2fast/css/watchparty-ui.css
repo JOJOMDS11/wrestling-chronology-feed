@@ -565,6 +565,12 @@
 .jwpm-filter-chip { min-height:30px!important; padding:5px 9px!important; border-radius:999px!important; font-size:11px!important; line-height:1.2; white-space:nowrap; }
 .jwpm-filter-chip.is-active { color:#241907!important; background:linear-gradient(135deg,#e0bd60,#b98a28)!important; border-color:#f0d78f!important; }
 .jwpm-stage-actions .jwpm-admin-add-link { order:-1; color:#241907!important; background:linear-gradient(135deg,#e0bd60,#b98a28)!important; border:1px solid #f0d78f!important; }
+.jwpm-page.is-room .jwpm-message-form { grid-template-columns:minmax(0,1fr) auto auto auto; gap:8px; }
+.jwpm-page.is-room .jwpm-message-form input { grid-column:auto; }
+@media(max-width:520px) {
+  .jwpm-page.is-room .jwpm-message-form { grid-template-columns:minmax(0,1fr) auto auto; }
+  .jwpm-page.is-room .jwpm-message-form input { grid-column:1/-1; }
+}
 #jc1913HeaderJoin.jwpm-has-pending-invites {
   color:#261a05!important;
   background:linear-gradient(135deg,#f0d58a,#c18c27)!important;
