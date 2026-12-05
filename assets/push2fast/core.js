@@ -11,8 +11,8 @@ import {create_player} from './player.js?v=2026120401';
 import {create_catalogue} from './catalogue.js?v=20261204cmllbucket1';
 import {create_editor_audit} from './editor-audit.js?v=2026120401';
 import {create_live} from './live.js?v=20261204eventedit1';
-import {create_account} from './account.js?v=20261204ppvnav1';
-import {create_community} from './community.js?v=20261205wp2';
+import {create_account} from './account.js?v=20261205eliteadmin1';
+import {create_community} from './community.js?v=20261205eliteadmin1';
 
 installSpoilerGuard();
 (function(){'use strict';
