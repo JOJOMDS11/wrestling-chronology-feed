@@ -337,13 +337,22 @@ function am191Organize(panel){
   if(!value&&!__jojoRuntime.jojoMemberSession?.token&&typeof __jojoRuntime.jojoPromptMaster==='function'){value=String(__jojoRuntime.jojoPromptMaster('Master Key da Oracle para gerenciar fontes:')||'').trim();if(input&&value)input.value=value;}
   return value;
  }
+ function sourceField(id){return (0,__jojoRuntime.$)(id)}
+ function sourceTags(id){return String(sourceField(id)?.value||'').split(/[,;\n]/).map(x=>x.trim()).filter(Boolean)}
  function manageSource(action,profile,enabled){
   return sourceApiBase().then(base=>{
    const body={key:sourceKeyValue(),action};
    if(profile?.id)body.id=profile.id;
    if(action==='add'||action==='update'){
-    body.url=(0,__jojoRuntime.$)('reviewSourceUrl').value.trim();
-    body.label=(0,__jojoRuntime.$)('reviewSourceLabel').value.trim();
+    body.url=sourceField('reviewSourceUrl').value.trim();
+    body.label=sourceField('reviewSourceLabel').value.trim();
+    body.platform=sourceField('reviewSourcePlatform')?.value||'auto';
+    body.permanentId=sourceField('reviewSourcePermanentId')?.value.trim()||'';
+    body.companies=sourceTags('reviewSourceCompanies');
+    body.categories=sourceTags('reviewSourceCategories');
+    body.priority=sourceField('reviewSourcePriority')?.value||'medium';
+    body.status=sourceField('reviewSourceStatus')?.value||'pending_verification';
+    body.notes=sourceField('reviewSourceNotes')?.value.trim()||'';
    }
    if(action==='set_enabled')body.enabled=!!enabled;
    if(!body.key)throw Error('Entre na conta administradora ou informe a Master Key.');
@@ -353,71 +362,113 @@ function am191Organize(panel){
  var sourceEditingId='';
  function resetSourceForm(){
   sourceEditingId='';
-  const id=(0,__jojoRuntime.$)('reviewSourceId'),url=(0,__jojoRuntime.$)('reviewSourceUrl'),label=(0,__jojoRuntime.$)('reviewSourceLabel'),submit=(0,__jojoRuntime.$)('reviewSourceSubmit'),cancel=(0,__jojoRuntime.$)('reviewSourceCancel'),key=(0,__jojoRuntime.$)('reviewSourceKey');
-  if(id)id.value='';if(url)url.value='';if(label)label.value='';if(submit)submit.textContent='Cadastrar fonte';if(cancel)cancel.hidden=true;
+  const ids=['reviewSourceId','reviewSourceUrl','reviewSourceLabel','reviewSourcePermanentId','reviewSourceCompanies','reviewSourceCategories','reviewSourceNotes'];
+  ids.forEach(id=>{const el=sourceField(id);if(el)el.value='';});
+  const platform=sourceField('reviewSourcePlatform'),priority=sourceField('reviewSourcePriority'),status=sourceField('reviewSourceStatus');
+  if(platform)platform.value='auto';if(priority)priority.value='high';if(status)status.value='active';
+  const submit=sourceField('reviewSourceSubmit'),cancel=sourceField('reviewSourceCancel'),key=sourceField('reviewSourceKey');
+  if(submit)submit.textContent='Salvar fonte';if(cancel)cancel.hidden=true;
   if(key&&!__jojoRuntime.jojoMemberSession?.token)key.value='';
  }
  function loadReviewProfiles(){
   if(dmMonitor)dmMonitor.refresh().catch(e=>{const node=document.querySelector('#jl1924Dm [role="status"]');if(node)node.textContent=e.message});
-  var links=(0,__jojoRuntime.$)('reviewSourcesLinks'),note=(0,__jojoRuntime.$)('reviewSourcesNote'),filter=(0,__jojoRuntime.$)('reviewProfile');
+  var links=sourceField('reviewSourcesLinks'),note=sourceField('reviewSourcesNote'),candidateFilter=sourceField('reviewProfile');
   return sourceApiBase().then(base=>fetch(base+'/api/jojo-monitor/sources?t='+Date.now(),{cache:'no-store',credentials:'omit'}).then(r=>r.json().then(d=>{if(!r.ok)throw Error(d.message||'Fontes indisponíveis');return d;}))).then(function(config){
    var profiles=(config.profiles||[]).filter(function(p){return p&&p.id&&/^https:\/\//.test(p.url||'');});
    var report=config.report||{},found=new Map(((report&&report.profiles)||[]).map(function(p){return [p.id,p]}));
-   var old=filter.value;filter.replaceChildren(new Option('Todos os perfis ativos',''));
-   profiles.filter(p=>p.enabled).forEach(function(p){filter.add(new Option(p.label||p.id,p.id))});
-   if(profiles.some(function(p){return p.id===old&&p.enabled}))filter.value=old;
-   var status={lista_lida:'Leitura OK',lista_parcial:'Leitura parcial',acesso_restrito:'Acesso restrito',sessao_ou_acesso_restrito:'Acesso restrito',sem_links_visiveis:'Sem vídeos detectáveis',consulta_falhou:'Falha na leitura',limite_requisicoes:'Limite do provedor',url_invalida:'URL não reconhecida',coleta_archive_separada:'Busca de metadados Archive',coleta_oracle_pendente:'Coleta Bilibili pendente'};
-   links.replaceChildren();const make=(tag,text='',cls='')=>{const e=document.createElement(tag);e.textContent=text;e.className=cls;return e};
+   var oldCandidate=candidateFilter.value;
+   candidateFilter.replaceChildren(new Option('Todos os perfis ativos',''));
+   profiles.filter(p=>p.status==='active'||p.enabled).forEach(function(p){candidateFilter.add(new Option(p.label||p.id,p.id))});
+   if(profiles.some(p=>p.id===oldCandidate&&(p.status==='active'||p.enabled)))candidateFilter.value=oldCandidate;
+   function setFilter(id,values,first){
+    var el=sourceField(id);if(!el)return;
+    var selected=el.value;el.replaceChildren(new Option(first,''));
+    Array.from(new Set(values.filter(Boolean))).sort().forEach(v=>el.add(new Option(v,v)));
+    if(Array.from(el.options).some(o=>o.value===selected))el.value=selected;
+   }
+   setFilter('reviewSourceFilterPlatform',profiles.map(p=>({okru:'OK.ru',bilibili:'Bilibili',dailymotion:'Dailymotion',archive:'Internet Archive',youku:'Youku',other:'Outra'}[p.platform]||p.platform)),'Todas');
+   setFilter('reviewSourceFilterCompany',profiles.flatMap(p=>Array.isArray(p.companies)?p.companies:[]),'Todas');
+   setFilter('reviewSourceFilterCategory',profiles.flatMap(p=>Array.isArray(p.categories)?p.categories:[]),'Todas');
+   var platformFilter=sourceField('reviewSourceFilterPlatform'),companyFilter=sourceField('reviewSourceFilterCompany'),categoryFilter=sourceField('reviewSourceFilterCategory'),statusFilter=sourceField('reviewSourceFilterStatus');
+   var platformLabels={okru:'OK.ru',bilibili:'Bilibili',dailymotion:'Dailymotion',archive:'Internet Archive',youku:'Youku',other:'Outra'};
+   var statusNames={active:'Ativa',paused:'Pausada',pending_verification:'Pendente de verificação',problem:'Problema na fonte',removed:'Removida'};
+   var stateNames={lista_lida:'Leitura OK',lista_parcial:'Leitura parcial',acesso_restrito:'Acesso restrito',sessao_ou_acesso_restrito:'Acesso restrito',sem_links_visiveis:'Sem vídeos detectáveis',consulta_falhou:'Falha na leitura',limite_requisicoes:'Limite do provedor',url_invalida:'URL não reconhecida',coleta_archive_separada:'Adaptador Archive pendente',coleta_bilibili_pendente:'Adaptador Bilibili pendente',coleta_youku_pendente:'Adaptador Youku pendente',adaptador_pendente:'Adaptador pendente'};
+   var selectedPlatform=platformFilter?.value||'',selectedCompany=companyFilter?.value||'',selectedCategory=categoryFilter?.value||'',selectedStatus=statusFilter?.value||'';
+   var filtered=profiles.filter(function(p){
+    var state=p.status||(p.enabled?'active':'paused');
+    return (!selectedPlatform||(platformLabels[p.platform]||p.platform)===selectedPlatform)
+      &&(!selectedCompany||(p.companies||[]).includes(selectedCompany))
+      &&(!selectedCategory||(p.categories||[]).includes(selectedCategory))
+      &&(!selectedStatus||state===selectedStatus);
+   });
+   links.replaceChildren();const make=(tag,text='',cls='')=>{const e=document.createElement(tag);e.textContent=text;e.className=cls;return e;};
    const wrap=make('div','','jf42-table-wrap'),table=make('table','','jf42-table'),head=make('thead'),tr=make('tr');
-   for(const t of ['Plataforma','Nome do perfil / canal','Companhias / conteúdo','Link do perfil','Vídeos encontrados','Última coleta','Status','Ações no ADM'])tr.append(make('th',t));
+   ['Plataforma','Fonte / identificador','Companhias e categorias','Vídeos / lutas','Última publicação','Última verificação','Situação / coleta','Ações'].forEach(t=>tr.append(make('th',t)));
    head.append(tr);table.append(head);const body=make('tbody');
-   const platformNames={okru:'OK.ru',bilibili:'Bilibili',archive:'Internet Archive',youku:'Youku'};
-   profiles.forEach(function(p){
-    const check=found.get(p.id),row=make('tr'),platform=make('span',platformNames[p.platform]||p.platform,'jf42-platform jf42-'+p.platform);
-    const label=p.label||p.id;
-    const content=p.platform==='youku'?'Wrestling · perfis e PLEs':(label.match(/(?:RAW, SmackDown e NXT|AEW \/ ROH|ROH Wrestling|STARDOM)/i)?.[0]||'—');
+   filtered.forEach(function(p){
+    const check=found.get(p.id)||p.observed||{},row=make('tr'),platform=make('span',platformLabels[p.platform]||p.platform,'jf42-platform jf42-'+p.platform);
+    const label=make('div',p.label||p.id),permanent=make('small',p.permanentId?'ID: '+p.permanentId:'ID não confirmado','jf42-source-stat');label.append(permanent);
+    const tagText=[...(p.companies||[]),...(p.categories||[])].join(' · ')||'—';
+    const tags=make('span',tagText,'jf42-source-stat');
     const link=make('a',p.url.replace(/^https:\/\//,''));link.href=p.url;link.target='_blank';link.rel='noopener noreferrer';link.title=p.url;
-    const state=!p.enabled?'Desativada':check?(status[check.state]||check.state||'Aguardando próxima leitura'):'Aguardando próxima leitura';
-    const checkedAt=check?.checkedAt||report?.checkedAt;
-    const cells=[platform,label,content,link,p.enabled&&check?.found!=null?String(check.found):'—',p.enabled&&checkedAt?new Date(checkedAt).toLocaleString('pt-BR'):'—',make('span',state,'jf42-state '+(check?.state==='lista_lida'?'jf42-ok':''))];
-    for(const value of cells){const td=make('td');td.append(value);row.append(td);}
+    const stats=make('div','Total: '+(p.videoCount==null?'não disponível':String(p.videoCount))+' · Analisados: '+(p.videosAnalyzed==null?'não disponível':String(p.videosAnalyzed))+' · Lutas: '+(p.matchesIdentified==null?'não disponível':String(p.matchesIdentified))+' · Vinculadas: '+(p.matchesLinked==null?'não disponível':String(p.matchesLinked)),'jf42-source-stat');
+    const latest=make('span',p.latestPublication?new Date(p.latestPublication).toLocaleDateString('pt-BR'):'não disponível');
+    const checkedValue=p.lastVerifiedAt||check.checkedAt||report.checkedAt;
+    const checked=make('span',checkedValue?new Date(checkedValue).toLocaleString('pt-BR'):'não disponível');
+    const status=p.status||(p.enabled?'active':'paused'),observed=check.state?stateNames[check.state]||check.state:'Aguardando leitura';
+    const state=make('span',(statusNames[status]||status)+' · '+observed,'jf42-state jf42-status-'+status);
+    const cells=[platform,label,tags,stats,latest,checked,state];
+    cells.forEach(value=>{const td=make('td');td.append(value);row.append(td);});
     const actions=make('td'),actionWrap=make('div','','ja38-actions');
     const open=make('a','↗ Perfil','act secondary');open.href=p.url;open.target='_blank';open.rel='noopener noreferrer';actionWrap.append(open);
-    if(p.platform!=='archive'&&p.enabled){const view=make('button','Ver vídeos','act secondary');view.type='button';view.onclick=()=>__jojoRuntime.jf42Inspect?.(p.id);actionWrap.append(view);}
-    if(/^[A-Za-z0-9_. \u00b7-]{3,100}$/.test(p.id)){
+    if(p.platform==='okru'||p.platform==='dailymotion'){
+     const view=make('button','Consultar vídeos','act secondary');view.type='button';view.onclick=()=>__jojoRuntime.jf42Inspect?.(p.id);actionWrap.append(view);
+    }
+    if(status==='active'){
+     const verify=make('button','Verificar','act secondary');verify.type='button';verify.onclick=()=>{
+      verify.disabled=true;manageSource('verify',p).then(d=>{sourceField('reviewSourceFeedback').textContent='✓ '+d.message;loadReviewProfiles();})
+       .catch(e=>sourceField('reviewSourceFeedback').textContent='⚠ '+e.message).finally(()=>{verify.disabled=false;});
+     };actionWrap.append(verify);
+    }
+    if(/^[A-Za-z0-9_. \u00b7-]{3,120}$/.test(p.id)){
      const edit=make('button','Editar','act secondary');edit.type='button';edit.onclick=()=>{
-      sourceEditingId=p.id;(0,__jojoRuntime.$)('reviewSourceId').value=p.id;(0,__jojoRuntime.$)('reviewSourceUrl').value=p.url;(0,__jojoRuntime.$)('reviewSourceLabel').value=p.label||p.id;
-      (0,__jojoRuntime.$)('reviewSourceSubmit').textContent='Salvar alterações';(0,__jojoRuntime.$)('reviewSourceCancel').hidden=false;
-      (0,__jojoRuntime.$)('reviewSourceFeedback').textContent='Editando '+(p.label||p.id)+'. Salvar aplicará a alteração na configuração central.';
-      (0,__jojoRuntime.$)('reviewSourceAddForm').scrollIntoView({block:'center'});(0,__jojoRuntime.$)('reviewSourceUrl').focus();
-     };
-     const toggle=make('button',p.enabled?'Desativar':'Ativar','act secondary');toggle.type='button';toggle.onclick=()=>{
-      if(!confirm((p.enabled?'Desativar':'Ativar')+' a fonte '+label+'?'))return;
-      toggle.disabled=true;manageSource('set_enabled',p,!p.enabled).then(d=>{(0,__jojoRuntime.$)('reviewSourceFeedback').textContent='✓ '+d.message;resetSourceForm();loadReviewProfiles();}).catch(e=>{(0,__jojoRuntime.$)('reviewSourceFeedback').textContent='⚠ '+e.message;}).finally(()=>{toggle.disabled=false;});
-     };
-     const del=make('button','Remover','act secondary');del.type='button';del.onclick=()=>{
-      if(!confirm('Remover '+label+' da lista de monitoramento? Candidatos e vínculos antigos serão preservados.'))return;
-      del.disabled=true;manageSource('delete',p).then(d=>{(0,__jojoRuntime.$)('reviewSourceFeedback').textContent='✓ '+d.message;resetSourceForm();loadReviewProfiles();}).catch(e=>{(0,__jojoRuntime.$)('reviewSourceFeedback').textContent='⚠ '+e.message;}).finally(()=>{del.disabled=false;});
-     };
-     actionWrap.append(edit,toggle,del);
+      sourceEditingId=p.id;sourceField('reviewSourceId').value=p.id;sourceField('reviewSourceUrl').value=p.url;sourceField('reviewSourceLabel').value=p.label||p.id;
+      sourceField('reviewSourcePlatform').value=p.platform||'auto';sourceField('reviewSourcePermanentId').value=p.permanentId||'';
+      sourceField('reviewSourceCompanies').value=(p.companies||[]).join(', ');sourceField('reviewSourceCategories').value=(p.categories||[]).join(', ');
+      sourceField('reviewSourcePriority').value=p.priority||'medium';sourceField('reviewSourceStatus').value=status==='removed'?'pending_verification':status;
+      sourceField('reviewSourceNotes').value=p.notes||'';
+      sourceField('reviewSourceSubmit').textContent='Salvar alterações';sourceField('reviewSourceCancel').hidden=false;
+      sourceField('reviewSourceFeedback').textContent='Editando '+(p.label||p.id)+'. As alterações serão salvas na Oracle.';
+      sourceField('reviewSourceAddForm').scrollIntoView({block:'center'});sourceField('reviewSourceUrl').focus();
+     };actionWrap.append(edit);
+     const toggle=make('button',status==='active'?'Pausar':'Ativar','act secondary');toggle.type='button';toggle.onclick=()=>{
+      if(status==='removed'){sourceField('reviewSourceFeedback').textContent='Uma fonte removida é preservada no histórico. Cadastre-a novamente caso precise reintroduzi-la.';return;}
+      toggle.disabled=true;manageSource('set_enabled',p,status!=='active').then(d=>{sourceField('reviewSourceFeedback').textContent='✓ '+d.message;resetSourceForm();loadReviewProfiles();})
+       .catch(e=>sourceField('reviewSourceFeedback').textContent='⚠ '+e.message).finally(()=>{toggle.disabled=false;});
+     };actionWrap.append(toggle);
+     const del=make('button','Excluir','act secondary');del.type='button';del.onclick=()=>{
+      if(!confirm('Excluir '+(p.label||p.id)+' da lista ativa? O registro histórico será preservado.'))return;
+      del.disabled=true;manageSource('delete',p).then(d=>{sourceField('reviewSourceFeedback').textContent='✓ '+d.message;resetSourceForm();loadReviewProfiles();})
+       .catch(e=>sourceField('reviewSourceFeedback').textContent='⚠ '+e.message).finally(()=>{del.disabled=false;});
+     };actionWrap.append(del);
     }
     actions.append(actionWrap);row.append(actions);body.append(row);
    });
    table.append(body);wrap.append(table);links.append(wrap);
-   const active=profiles.filter(p=>p.enabled).length,disabled=profiles.length-active;
-   (0,__jojoRuntime.txt)(note,active+' fonte(s) ativa(s) · '+disabled+' desativada(s) · '+(report&&report.checkedAt?'Última leitura: '+new Date(report.checkedAt).toLocaleString('pt-BR')+'. ':'Aguardando a primeira leitura. ')+'Edite e gerencie tudo aqui no ADM. Vídeos continuam pendentes de revisão e autorização.');
+   const active=profiles.filter(p=>(p.status|| (p.enabled?'active':'paused'))==='active').length;
+   (0,__jojoRuntime.txt)(note,active+' fonte(s) ativa(s) · '+profiles.length+' registro(s) no Oracle · '+filtered.length+' exibida(s). '+(report.checkedAt?'Última leitura: '+new Date(report.checkedAt).toLocaleString('pt-BR')+'. ':'Aguardando a primeira leitura. ')+'Estatísticas ausentes aparecem como “não disponível”; lutas e shows exigem revisão separada.');
+   [platformFilter,companyFilter,categoryFilter,statusFilter].forEach(el=>{if(el&&!el.dataset.jf42Bound){el.dataset.jf42Bound='1';el.addEventListener('change',loadReviewProfiles);}});
   }).catch(function(error){
-   (0,__jojoRuntime.txt)(note,'Não foi possível consultar a configuração central na Oracle: '+error.message+'. A edição fica indisponível enquanto a API não responder.');links.replaceChildren();
+   (0,__jojoRuntime.txt)(note,'Não foi possível consultar as fontes persistidas na Oracle: '+error.message+'. A edição fica bloqueada até a API responder.');links.replaceChildren();
   });
  }
  __jojoRuntime.jf42ReloadProfiles=loadReviewProfiles;
  var newSourceForm=(0,__jojoRuntime.$)('reviewSourceAddForm');
  const sourceUrl=(0,__jojoRuntime.$)('reviewSourceUrl'),sourceKey=(0,__jojoRuntime.$)('reviewSourceKey'),sourceCancel=(0,__jojoRuntime.$)('reviewSourceCancel');
- if(sourceUrl&&sourceKey)sourceUrl.addEventListener('input',()=>{sourceKey.required=!isDmUrl(sourceUrl.value)&&!__jojoRuntime.jojoMemberSession?.token;});
+ if(sourceKey)sourceKey.required=!__jojoRuntime.jojoMemberSession?.token;
  if(sourceCancel)sourceCancel.addEventListener('click',resetSourceForm);
  if(newSourceForm)newSourceForm.addEventListener('submit',function(e){
   e.preventDefault();var submit=(0,__jojoRuntime.$)('reviewSourceSubmit'),feedback=(0,__jojoRuntime.$)('reviewSourceFeedback'),url=sourceUrl.value.trim(),label=(0,__jojoRuntime.$)('reviewSourceLabel').value.trim();
-  if(isDmUrl(url)&&!sourceEditingId){submit.disabled=true;dmMonitor.add(url,label).then(d=>{feedback.textContent='✓ '+d.message;resetSourceForm();}).catch(e=>feedback.textContent='⚠ '+e.message).finally(()=>{submit.disabled=false});return;}
   submit.disabled=true;feedback.textContent=sourceEditingId?'Salvando alterações na fonte…':'Cadastrando fonte no monitor…';
   manageSource(sourceEditingId?'update':'add',{id:sourceEditingId||undefined}).then(function(d){feedback.textContent='✓ '+d.message;resetSourceForm();loadReviewProfiles();})
    .catch(function(err){feedback.textContent='⚠ '+err.message;if(!__jojoRuntime.jojoMemberSession?.token)sourceKey.value='';})
