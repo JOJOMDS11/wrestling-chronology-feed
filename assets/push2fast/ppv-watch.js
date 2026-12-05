@@ -426,6 +426,36 @@ import { mountWatchParty } from './watchparty-ui.js?v=20261205wpfix1';
     await mountPlayer({id:'jw-party-'+String(item.id),label:String(item.title||'Watch Party'),type,url:parsed.href,primary:true});
     showPlayerMessage('Watch Party: '+String(item.title||'item da fila')+'. Se o fornecedor bloquear a incorporação, use “Abrir fonte da sala”.');
   }
+  function setPpvPartyInviteCount(count) {
+    const tab = $('jwTabRooms');
+    if (!tab) return;
+    const pending = Math.max(0, Number(count) || 0);
+    tab.textContent = pending ? 'SALAS (' + pending + ')' : 'SALAS';
+    tab.classList.toggle('jwpm-has-pending-invites', pending > 0);
+    tab.setAttribute('aria-label', pending ? 'Salas, ' + pending + ' convite(s) pendente(s)' : 'Salas');
+    tab.title = pending ? pending + ' convite(s) pendente(s) · abrir SALAS' : 'Abrir salas e convites';
+  }
+
+  async function refreshPpvPartyInvites() {
+    const token = sessionToken;
+    if (!token || !hostToken || !pathToken || partyInvitePollBusy) return;
+    partyInvitePollBusy = true;
+    try {
+      const data = await api('/api/ppv/watch/' + encodeURIComponent(hostToken) + '/' +
+        encodeURIComponent(pathToken) + '/community', {
+          method: 'POST',
+          body: JSON.stringify({ action: 'jojo_watchparty_list', payload: {} })
+        });
+      if (token !== sessionToken) return;
+      const rooms = Array.isArray(data?.result?.rooms) ? data.result.rooms : [];
+      setPpvPartyInviteCount(rooms.filter(item => item && item.invited).length);
+    } catch (_) {
+      // Invitation polling must not interrupt playback or spam the player status.
+    } finally {
+      partyInvitePollBusy = false;
+    }
+  }
+
   async function mountPpvWatchParty(currentMemberId){
     if(partyMount)return partyMount;
     if(!sessionToken)throw new Error('Sua sessão JOJO WATCH expirou. Entre novamente.');
