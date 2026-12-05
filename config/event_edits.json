@@ -1941,28 +1941,49 @@
       "updatedAt": "2026-12-04T01:26:37Z"
     },
     "auto:wwe:2026-11-30:raw": {
-      "revision": 3,
+      "revision": 4,
       "removed": [
         "okru|16641002637902",
         "okru|16640565054030",
-        "okru|16640850201166",
-        "okru|18368279349856"
+        "okru|16640850201166"
       ],
+      "added": [],
+      "sourceThumbnails": {},
+      "sourceParts": {
+        "okru|18368279349856": {
+          "part": 0,
+          "partTotal": 0
+        }
+      },
+      "sourceEmbeds": {},
+      "thumbnailUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTicXgGoyTqeQKQygxMk862YWk3z-UYvDjycOu632X_S1NsJmC7WGAyS1_Z&s=10",
+      "updatedAt": "2026-12-05T15:35:51Z"
+    },
+    "auto:wwe:2026-12-04:smackdown": {
+      "revision": 2,
+      "removed": [],
       "added": [
         {
           "type": "okru",
-          "videoId": "18368279349856",
-          "url": "https://ok.ru/video/18368279349856",
+          "videoId": "16692841810510",
+          "url": "https://ok.ru/video/16692841810510",
           "label": "Adição manual · okru",
           "part": 0,
           "partTotal": 0
         }
       ],
-      "sourceThumbnails": {},
-      "sourceParts": {},
+      "sourceThumbnails": {
+        "okru|18430354262624": "https://iv.okcdn.ru/videoPreview?id=23209095793248&type=37&idx=3&scl=4&tkn=byHt5qV4Vdxgq81S9lbqxQGli28&fn=external_8"
+      },
+      "sourceParts": {
+        "okru|18430354262624": {
+          "part": 0,
+          "partTotal": 0
+        }
+      },
       "sourceEmbeds": {},
-      "thumbnailUrl": "",
-      "updatedAt": "2026-12-04T03:17:06Z"
+      "thumbnailUrl": "https://www.wwe.com/f/styles/wwe_16_9_s/public/video/thumb/2026/12/dchisd1424_01_yt_rev_1.jpg",
+      "updatedAt": "2026-12-05T15:36:50Z"
     }
   },
   "manualEvents": {
