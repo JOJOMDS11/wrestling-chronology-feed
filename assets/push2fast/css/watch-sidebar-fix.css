@@ -1,0 +1,602 @@
+/* JOJO WATCH — Comunidade lateral (CSS-only, no behavior changes) */
+:root {
+  --jw-side-bg: #171321;
+  --jw-side-card: #21192b;
+  --jw-side-card-soft: #1b1524;
+  --jw-side-purple: #5b3f8c;
+  --jw-side-purple-hi: #7654a7;
+  --jw-side-gold: #e0bd60;
+  --jw-side-gold-deep: #b98a28;
+  --jw-side-line: rgba(135, 105, 171, .48);
+  --jw-side-muted: #bdb0cf;
+}
+
+body:not(.jw-tv-runtime) #jwLiveGrid {
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 380px);
+  align-items: stretch;
+}
+
+body:not(.jw-tv-runtime) #jwChatColumn {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+#jwChatColumn,
+#jwChatColumn *,
+#jwPartyMount .jwpm-panel,
+#jwPartyMount .jwpm-panel * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+#jwChatColumn .jw-community-heading,
+#jwChatColumn .jw-community-heading-tv {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+#jwChatColumn .jw-sidebar-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  flex: 0 0 auto;
+  margin: 10px 0 12px;
+}
+
+#jwChatColumn .jw-sidebar-tabs button {
+  min-width: 0;
+  width: 100%;
+  min-height: 38px;
+  height: 38px;
+  padding: 0 5px;
+  border: 1px solid var(--jw-side-line);
+  border-radius: 9px;
+  background: #21182d;
+  color: #dfd3ed;
+  font-size: 10px;
+  font-weight: 850;
+  line-height: 1.1;
+  letter-spacing: .015em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background .16s ease, border-color .16s ease, box-shadow .16s ease, color .16s ease;
+}
+
+#jwChatColumn .jw-sidebar-tabs button:hover {
+  color: #fff1c3;
+  border-color: var(--jw-side-gold);
+}
+
+#jwChatColumn .jw-sidebar-tabs button.is-active,
+#jwChatColumn .jw-sidebar-tabs button[aria-pressed="true"] {
+  color: #fff;
+  border-color: #9874c2;
+  background: linear-gradient(135deg, #694894, #4d356e);
+  box-shadow: inset 0 0 0 1px rgba(218, 190, 255, .18), 0 5px 16px rgba(0, 0, 0, .22);
+}
+
+#jwChatColumn .jw-sidebar-panel[hidden] {
+  display: none !important;
+}
+
+/* Desktop: the sidebar fills the available player height; only the message list scrolls. */
+@media (min-width: 761px) {
+  body:not(.jw-dailymotion-tv):not(.jw-tv-runtime) #jwChatColumn {
+    position: sticky;
+    top: 16px;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 120px);
+    max-height: calc(100vh - 120px);
+    min-height: 460px;
+    overflow: hidden;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #7654a7 #171321;
+  }
+
+  body:not(.jw-dailymotion-tv):not(.jw-tv-runtime) #jwChatPanel {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  body:not(.jw-dailymotion-tv):not(.jw-tv-runtime) #jwChatStatus {
+    flex: 0 0 auto;
+    margin: 0 0 7px;
+    font-size: 12px;
+  }
+
+  body:not(.jw-dailymotion-tv):not(.jw-tv-runtime) #jwChatColumn .jojoChatMessages {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    height: auto !important;
+    max-height: none !important;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 10px 9px;
+    gap: 9px;
+    border: 1px solid rgba(112, 83, 143, .42);
+    border-radius: 10px;
+    background: #100d17;
+    font-size: 14px;
+    line-height: 1.4;
+    scrollbar-width: thin;
+    scrollbar-color: #7654a7 #171321;
+  }
+
+  body:not(.jw-dailymotion-tv):not(.jw-tv-runtime) #jwChatColumn .jojoChatForm {
+    position: static;
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0 0;
+    padding: 8px 0 0;
+    border-top: 1px solid rgba(112, 83, 143, .35);
+    background: transparent;
+  }
+}
+
+/* Chat message rows, controls and media. */
+#jwChatColumn .jojoChatLine {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 7px 9px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(112, 83, 143, .34);
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(39, 29, 52, .95), rgba(27, 21, 36, .98));
+  color: #f0eaf8;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+#jwChatColumn .jojoChatLine > small {
+  flex: 1 1 100%;
+  color: var(--jw-side-muted);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+#jwChatColumn .jojoChatLine button,
+#jwChatColumn .jojoChatLine .act,
+#jwPartyMount .jwpm-message button {
+  min-height: 28px;
+  padding: 4px 9px;
+  border: 1px solid rgba(126, 94, 159, .55);
+  border-radius: 8px;
+  background: #2a2036;
+  color: #e8dcf5;
+  font-size: 11px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: color .16s ease, border-color .16s ease, background .16s ease;
+}
+
+#jwChatColumn .jojoChatLine button:hover,
+#jwChatColumn .jojoChatLine .act:hover,
+#jwPartyMount .jwpm-message button:hover {
+  border-color: var(--jw-side-gold);
+  background: #382a45;
+  color: #ffe6a1;
+}
+
+#jwChatColumn .jojoChatLine img,
+#jwChatColumn .jojoChatLine video,
+#jwChatColumn .jojoChatLine iframe,
+#jwChatColumn .jojoChatLine .jojoChatGif,
+#jwChatColumn .jojoChatLine .jc-chatgif {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+#jwChatColumn .jojoChatAvatar {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border-radius: 50%;
+}
+
+#jwChatColumn .jojoChatForm input,
+#jwChatColumn .jojoChatForm button {
+  min-height: 42px;
+  height: 42px;
+  border-radius: 9px;
+  font-size: 14px;
+}
+
+#jwChatColumn .jojoChatForm input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid #695281;
+  background: #100d17;
+  color: #f7f1ff;
+}
+
+#jwChatColumn .jojoChatForm button {
+  flex: 0 0 auto;
+  padding: 0 13px;
+  border: 1px solid #7654a7;
+  background: #392849;
+  color: #f4eaff;
+}
+
+#jwChatColumn .jojoChatForm button[type="submit"] {
+  border-color: #ecd38a;
+  background: linear-gradient(135deg, var(--jw-side-gold), var(--jw-side-gold-deep));
+  color: #241907;
+  font-weight: 900;
+}
+
+/* Rooms tab: stacked cards and full-width form fields. */
+#jwRoomsPanel {
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+#jwRoomsPanel > h3 {
+  margin: 0 0 8px;
+  color: #f1d58d;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+#jwPartyMount {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin-top: 12px;
+}
+
+#jwPartyMount .jwpm-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 14px;
+  width: 100%;
+  max-width: 100%;
+  padding: 14px;
+  border: 1px solid var(--jw-side-line);
+  border-radius: 12px;
+  background: var(--jw-side-bg);
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+#jwPartyMount .jwpm-head,
+#jwPartyMount .jwpm-content,
+#jwPartyMount .jwpm-lobby-grid,
+#jwPartyMount .jwpm-add-section,
+#jwPartyMount .jwpm-section-head,
+#jwPartyMount .jwpm-room-list,
+#jwPartyMount .jwpm-room-row,
+#jwPartyMount .jwpm-room-copy {
+  min-width: 0;
+  max-width: 100%;
+}
+
+#jwPartyMount .jwpm-lobby-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch;
+  gap: 14px;
+  width: 100%;
+  margin: 0;
+}
+
+#jwPartyMount .jwpm-add-section {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  padding: 15px;
+  border: 1px solid var(--jw-side-line);
+  border-radius: 12px;
+  background: linear-gradient(145deg, #241c31, #191522);
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+#jwPartyMount .jwpm-add-section h3,
+#jwPartyMount .jwpm-add-section > .jc-note {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+  word-break: normal;
+  grid-column: auto !important;
+}
+
+#jwPartyMount .jwpm-add-section input,
+#jwPartyMount .jwpm-add-section select,
+#jwPartyMount .jwpm-add-section textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  flex: 0 0 auto;
+  padding: 10px 12px;
+  border: 1px solid #695281;
+  border-radius: 9px;
+  background: #100d17;
+  color: #f7f1ff;
+  font: inherit;
+  word-break: normal;
+}
+
+#jwPartyMount .jwpm-private-toggle {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #806b46;
+  border-radius: 9px;
+  background: #17131d;
+  color: #ead9a6;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+#jwPartyMount .jwpm-private-toggle input {
+  width: 17px;
+  height: 17px;
+  min-width: 17px;
+  min-height: 17px;
+  flex: 0 0 17px;
+  margin: 0;
+  accent-color: var(--jw-side-gold);
+}
+
+#jwPartyMount .jwpm-private-toggle span {
+  display: block;
+  min-width: 0;
+  flex: 1 1 auto;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+#jwPartyMount .jwpm-add-section > button,
+#jwPartyMount .jwpm-add-section > .act {
+  width: 100%;
+  min-height: 42px;
+  flex: 0 0 auto;
+  white-space: normal;
+}
+
+#jwPartyMount .jwpm-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 10px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(135, 105, 171, .3);
+}
+
+#jwPartyMount .jwpm-section-head h3 {
+  min-width: 0;
+  margin: 0;
+  color: #f1d58d;
+  font-size: 15px;
+}
+
+#jwPartyMount .jwpm-section-head > .act {
+  min-height: 38px;
+  flex: 0 0 auto;
+}
+
+#jwPartyMount .jwpm-room-list {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+}
+
+#jwPartyMount .jwpm-room-row {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px;
+  border: 1px solid var(--jw-side-line);
+  border-radius: 11px;
+  background: #21192b;
+}
+
+#jwPartyMount .jwpm-room-copy strong,
+#jwPartyMount .jwpm-room-copy small {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+#jwPartyMount .jwpm-room-row > .act {
+  min-height: 36px;
+  white-space: nowrap;
+}
+
+/* Active-room chat: grow the messages, keep composer usable and restrained. */
+#jwPartyMount .jwpm-chat-view {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+#jwPartyMount .jwpm-chat-view .jwpm-messages {
+  flex: 1 1 auto;
+  min-height: 150px;
+  max-height: none !important;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #7654a7 #171321;
+}
+
+#jwPartyMount .jwpm-message {
+  position: relative;
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+#jwPartyMount .jwpm-message-author {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#jwPartyMount .jwpm-message p {
+  margin: 5px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+#jwPartyMount .jwpm-message-gif,
+#jwPartyMount .jwpm-message img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 240px;
+  height: auto;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+#jwPartyMount .jwpm-message-form {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+#jwPartyMount .jwpm-message-form input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  height: 42px;
+  font-size: 14px;
+}
+
+#jwPartyMount .jwpm-message-form button {
+  min-height: 42px;
+  flex: 0 0 auto;
+}
+
+#jwChatColumn ::-webkit-scrollbar,
+#jwPartyMount ::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+#jwChatColumn ::-webkit-scrollbar-track,
+#jwPartyMount ::-webkit-scrollbar-track {
+  border-radius: 99px;
+  background: #171321;
+}
+
+#jwChatColumn ::-webkit-scrollbar-thumb,
+#jwPartyMount ::-webkit-scrollbar-thumb {
+  border: 1px solid #171321;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #7654a7, #b98a28);
+}
+
+@media (max-width: 760px) {
+  body:not(.jw-tv-runtime) #jwLiveGrid,
+  body:not(.jw-tv-runtime) #jwLiveGrid.jw-chat-hidden {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body:not(.jw-tv-runtime) #jwChatColumn {
+    position: static;
+    top: auto;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  body:not(.jw-tv-runtime) #jwChatPanel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  body:not(.jw-tv-runtime) #jwChatColumn .jojoChatMessages {
+    flex: 0 0 auto;
+    width: 100%;
+    height: min(46vh, 420px) !important;
+    min-height: 210px;
+    max-height: 420px !important;
+    overflow-y: auto;
+  }
+
+  #jwPartyMount .jwpm-room-row {
+    grid-template-columns: 34px minmax(0, 1fr);
+  }
+
+  #jwPartyMount .jwpm-room-row > .act {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  #jwChatColumn .jw-sidebar-tabs button {
+    font-size: 9px;
+    padding: 0 3px;
+  }
+}
+
+@media (max-width: 380px) {
+  #jwChatColumn .jw-sidebar-tabs {
+    gap: 4px;
+  }
+  #jwChatColumn .jw-sidebar-tabs button {
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+}
