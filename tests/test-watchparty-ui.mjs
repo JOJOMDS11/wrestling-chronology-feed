@@ -79,6 +79,9 @@ assert.ok(ppv.includes("/community`,{method:"), 'standalone Watch must use the a
 assert.ok(ppv.includes("action,payload"), 'standalone Watch proxy must send action and payload');
 assert.ok(ppv.includes('memberId = String(data.member_id'), 'Watch Party identity must come from the authenticated PPV session');
 assert.ok(ppv.includes('onPlayItem:playPpvPartyItem'), 'shared queue must load the selected item into the PPV player');
+assert.ok(ppv.includes('chatOnly:true'), 'standalone JOJO WATCH must mount chat-only mode');
+assert.ok(ui.includes('if (!options.chatOnly)') && ui.includes('views.append(chat);'), 'standalone chat-only mode must hide queue/catalog/external player while shared Watch Party keeps it');
+assert.ok(ui.includes('if (!options.chatOnly) Promise.resolve()'), 'chat-only JOJO WATCH must not auto-select shared queue items');
 assert.ok(ppv.includes('onClearPlayer:clearPartyPlayback'), 'leaving the party must restore the original PPV player');
 assert.ok(server.includes("const watchPartyActions = new Set(["), 'JOJOVENDAS proxy must explicitly allowlist Watch Party actions');
 assert.ok(server.includes("'jojo_watchparty_queue_add'"), 'JOJOVENDAS proxy must forward queue actions');
