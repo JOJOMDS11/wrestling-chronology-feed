@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  detectCompany1946, parseEventDate1946, normalizeVideoTitle1946, classifyVideo1946
+  detectCompany1946, parseEventDate1946, normalizeVideoTitle1946, classifyVideo1946, findVerifiedEventHint1946
 } from '../assets/push2fast/video-review-matching1946.mjs';
 
 const realVideoFixtures = [
@@ -28,7 +28,11 @@ test('real Bilibili fixture: CMLL alias and US month-day-year date', () => {
   const video = realVideoFixtures[0];
   assert.equal(detectCompany1946(video), 'cmll');
   assert.equal(parseEventDate1946(video.title), '2026-10-17');
-  assert.equal(classifyVideo1946(video), 'uncertain');
+  const hint = findVerifiedEventHint1946(video);
+  assert.equal(hint.title, 'CMLL Sábados De Coliseo');
+  assert.equal(hint.cagematchId, '465294');
+  assert.equal(hint.show, 'Arena Coliseo');
+  assert.equal(classifyVideo1946(video), 'full_show');
 });
 
 test('real Bilibili fixture: STARDOM and PATHOF alias; no invented event date', () => {
