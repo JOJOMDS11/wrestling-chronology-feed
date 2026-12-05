@@ -1567,7 +1567,7 @@ def _monitor_safe_profile(item):
         'enabled': status == 'active',
         'status': status,
         'sourceType': str(item.get('sourceType') or detail['sourceType']),
-        'adapterSupported': detail['platform'] in ('okru', 'dailymotion'),
+        'adapterSupported': detail['platform'] in ('okru', 'dailymotion', 'youku'),
         'permanentId': item.get('permanentId') or detail['permanentId'],
         'companies': _safe_source_tags(item.get('companies'), MONITOR_SOURCE_COMPANIES, 'companhias'),
         'categories': _safe_source_tags(item.get('categories'), MONITOR_SOURCE_CATEGORIES, 'categorias'),
@@ -1632,7 +1632,7 @@ def manage_monitor_source(now, body, ip):
                 raise ValueError('Nome da fonte inválido (3 a 90 caracteres)')
             permanent_id = _monitor_source_permanent_id(details, body.get('permanentId'))
             status = str(body.get('status') or ('pending_verification' if details['sourceType'] != 'profile' or details['platform'] not in ('okru', 'dailymotion') else 'active'))
-            if details['sourceType'] != 'profile' or details['platform'] not in ('okru', 'dailymotion'):
+            if details['sourceType'] != 'profile' or details['platform'] not in ('okru', 'dailymotion', 'youku'):
                 status = 'pending_verification'
             if status not in MONITOR_SOURCE_STATUSES or status == 'removed':
                 raise ValueError('Estado inicial da fonte inválido')
@@ -1676,7 +1676,7 @@ def manage_monitor_source(now, body, ip):
                 entry['removedAt'] = iso_utc(now)
                 code, message = 200, 'Fonte removida da lista ativa; histórico e candidatos foram preservados.'
             elif action == 'verify':
-                if entry.get('status') != 'active' or entry.get('platform') not in ('okru', 'dailymotion'):
+                if entry.get('status') != 'active' or entry.get('platform') not in ('okru', 'dailymotion', 'youku'):
                     return 409, {'message': 'A verificação automática deste adaptador ainda não está disponível; a fonte continua salva como pendente.'}
                 if running() or TRIGGER_FILE.exists():
                     return 409, {'message': 'O coletor já está em execução ou aguardando na fila.'}
@@ -1693,7 +1693,7 @@ def manage_monitor_source(now, body, ip):
                 enabled = body.get('enabled')
                 if type(enabled) is not bool:
                     raise ValueError('Informe se a fonte ficará ativa')
-                if enabled and entry.get('platform') not in ('okru', 'dailymotion'):
+                if enabled and entry.get('platform') not in ('okru', 'dailymotion', 'youku'):
                     return 409, {'message': 'Este adaptador ainda não coleta esta plataforma. A fonte permanece salva como pendente de verificação.'}
                 entry['enabled'] = enabled
                 entry['status'] = 'active' if enabled else 'paused'
@@ -1730,7 +1730,7 @@ def manage_monitor_source(now, body, ip):
                 if entry['priority'] not in MONITOR_SOURCE_PRIORITIES:
                     raise ValueError('Prioridade inválida')
                 status = str(body.get('status') or entry.get('status') or 'pending_verification')
-                if details['sourceType'] != 'profile' or details['platform'] not in ('okru', 'dailymotion'):
+                if details['sourceType'] != 'profile' or details['platform'] not in ('okru', 'dailymotion', 'youku'):
                     status = 'pending_verification'
                 if status not in MONITOR_SOURCE_STATUSES or status == 'removed':
                     raise ValueError('Estado da fonte inválido')
@@ -4013,7 +4013,7 @@ def manage_monitor_source(now, body, ip):
                 raise ValueError('Nome da fonte inválido (3 a 90 caracteres)')
             permanent_id = _monitor_source_permanent_id(details, body.get('permanentId'))
             status = str(body.get('status') or ('pending_verification' if details['sourceType'] != 'profile' or details['platform'] not in ('okru', 'dailymotion') else 'active'))
-            if details['sourceType'] != 'profile' or details['platform'] not in ('okru', 'dailymotion'):
+            if details['sourceType'] != 'profile' or details['platform'] not in ('okru', 'dailymotion', 'youku'):
                 status = 'pending_verification'
             if status not in MONITOR_SOURCE_STATUSES or status == 'removed':
                 raise ValueError('Estado inicial da fonte inválido')
@@ -4111,7 +4111,7 @@ def manage_monitor_source(now, body, ip):
                 if entry['priority'] not in MONITOR_SOURCE_PRIORITIES:
                     raise ValueError('Prioridade inválida')
                 status = str(body.get('status') or entry.get('status') or 'pending_verification')
-                if details['sourceType'] != 'profile' or details['platform'] not in ('okru', 'dailymotion'):
+                if details['sourceType'] != 'profile' or details['platform'] not in ('okru', 'dailymotion', 'youku'):
                     status = 'pending_verification'
                 if status not in MONITOR_SOURCE_STATUSES or status == 'removed':
                     raise ValueError('Estado da fonte inválido')
