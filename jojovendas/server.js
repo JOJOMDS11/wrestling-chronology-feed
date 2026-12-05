@@ -2489,9 +2489,9 @@ app.post('/api/ppv/watch/:hostToken/:pathToken/community', async (req, res) => {
         const watchPartyActions = new Set([
             'jojo_watchparty_create','jojo_watchparty_join','jojo_watchparty_list',
             'jojo_watchparty_state','jojo_watchparty_queue_add','jojo_watchparty_queue_select',
-            'jojo_watchparty_queue_remove','jojo_watchparty_send','jojo_watchparty_sync',
-            'jojo_watchparty_syncpoint','jojo_watchparty_delete_message',
-            'jojo_watchparty_leave','jojo_watchparty_close'
+            'jojo_watchparty_queue_remove','jojo_watchparty_send','jojo_watchparty_send_gif',
+            'jojo_watchparty_invite','jojo_watchparty_sync','jojo_watchparty_syncpoint',
+            'jojo_watchparty_delete_message','jojo_watchparty_leave','jojo_watchparty_close'
         ]);
         const isWatchParty = watchPartyActions.has(action);
         if (!gifActions.has(action) && !isWatchParty) return res.status(400).json({ success:false, message:'Ação comunitária não permitida nesta rota.' });
@@ -2500,6 +2500,25 @@ app.post('/api/ppv/watch/:hostToken/:pathToken/community', async (req, res) => {
         if (isWatchParty) {
             const fields = ['room','name','type','event_id','title','company','event_date','source_url','cover_url','item_id','text','position','playing','timecode','message_id'];
             for (const key of fields) if (Object.prototype.hasOwnProperty.call(input,key)) payload[key] = input[key];
+            if (Object.prototype.hasOwnProperty.call(input,'is_private')) {
+                if (typeof input.is_private !== 'boolean') return res.status(400).json({ success:false, message:'Tipo de privacidade inválido.' });
+                payload.is_private = input.is_private;
+            }
+            if (Object.prototype.hasOwnProperty.call(input,'password')) {
+                const password = String(input.password || '');
+                if (password.length > 128 || /[\\u0000-\\u001f\\u007f]/.test(password)) return res.status(400).json({ success:false, message:'Senha da sala inválida.' });
+                payload.password = password;
+            }
+            if (Object.prototype.hasOwnProperty.call(input,'member_id')) {
+                const memberId = String(input.member_id || '').trim();
+                if (!memberId || memberId.length > 80) return res.status(400).json({ success:false, message:'Membro para convite inválido.' });
+                payload.member_id = memberId;
+            }
+            if (Object.prototype.hasOwnProperty.call(input,'gif_id')) {
+                const gifId = ppvSafeText(input.gif_id,120);
+                if (!gifId) return res.status(400).json({ success:false, message:'GIF da sala inválido.' });
+                payload.gif_id = gifId;
+            }
         } else if (action === 'gif_favorite') {
             const id = ppvSafeText(input.id,120);
             if (!id || typeof input.enabled !== 'boolean') return res.status(400).json({ success:false, message:'Favorito de GIF inválido.' });
