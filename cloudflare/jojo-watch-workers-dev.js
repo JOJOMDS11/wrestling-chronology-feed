@@ -3,7 +3,7 @@
  * URL format: /e/<16-char-hex-host-token>/<20-64-char-path-token>
  * Serves only the static player shell; never proxies video or API traffic.
  */
-const SHELL_URL = 'https://jojomds11.github.io/wrestling-chronology-feed/jojo-watch.html?v=20261205dailymotiontv1';
+const SHELL_URL = 'https://jojomds11.github.io/wrestling-chronology-feed/jojo-watch.html?v=20261204dailymotiontv1';
 function notFound() {
   return new Response('JOJO WATCH: endereço inválido.', {
     status: 404,
