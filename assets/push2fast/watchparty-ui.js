@@ -226,7 +226,7 @@ export function mountWatchParty(rt, root, options = {}) {
       activeItemKey = nextItemKey;
       autoAdvanceBusy = false;
       const onPlaybackEnded = () => {
-        if (autoAdvanceBusy || !room || room !== String(data.room || room) || (!data.isHost && !rt.jojoIsAdmin())) return;
+        if (autoAdvanceBusy || !room || room !== String(data.room || room) || activeItemKey !== nextItemKey || (!data.isHost && !rt.jojoIsAdmin())) return;
         const queueRows = Array.isArray(data.queue) ? data.queue : [];
         const currentIndex = queueRows.findIndex(item => String(item.id) === String(currentItem.id));
         const nextItem = currentIndex >= 0
