@@ -23,7 +23,7 @@ assert.ok(ui.includes("url.protocol !== 'https:'"), 'external links must require
 assert.ok(ui.includes("url.username || url.password"), 'external links must reject embedded credentials');
 assert.ok(ui.includes('nextItemKey !== activeItemKey'), 'queue selection changes must be detected by every participant');
 assert.ok(ui.includes('if (follow && data.sync?.syncable && !data.isHost) applyRemote(data.sync)'), 'followers must receive sync updates while polling');
-assert.ok(ui.includes("await api('leave', { room: previous })"), 'returning to room list must leave the previous room');
+assert.ok(ui.includes("await api('leave',{room:previous})"), 'returning to room list must leave the previous room');
 
 assert.ok(community.includes("import {mountWatchParty} from './watchparty-ui.js?v=20261205wp1'"), 'Library must load Watch Party UI');
 assert.ok(community.includes("id='jcWatchPartyNav'"), 'top-level SALAS navigation button missing');
