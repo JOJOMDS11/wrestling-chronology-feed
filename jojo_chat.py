@@ -598,8 +598,9 @@ def request(body,client_ip='local'):
                 if not row or not row['active']:
                     db.execute('INSERT INTO member_login_failures_ip VALUES(?,?)',(now,client_ip))
                     return 403,{'message':'Código inválido ou revogado'}
-                # Um novo login substitui a sessão anterior em todos os dispositivos e abas.
-                db.execute('DELETE FROM member_sessions WHERE member_id=?',(row['id'],))
+                # Cada login cria uma sessão independente: PC, TV e outros dispositivos podem
+                # permanecer conectados simultaneamente. Logout, troca de código,
+                # revogação do membro e expiração continuam invalidando sessões normalmente.
                 token=fresh('jm1_'); db.execute('INSERT INTO member_sessions VALUES(?,?,?)',(digest(token),row['id'],now+TTL)); db.execute('UPDATE members SET seen=? WHERE id=?',(now,row['id']))
                 return 200,{'token':token,'expiresAt':(now+TTL)*1000,'member':public(dict(row,seen=now),now),'hideRatings':rating_preference(db,row['id'])}
             row=session(db,body.get('token'),now)
