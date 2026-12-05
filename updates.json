@@ -2700,9 +2700,13 @@
           "thumbnail": "https://iv.okcdn.ru/videoPreview?id=23209095793248&type=37&idx=3&scl=4&tkn=byHt5qV4Vdxgq81S9lbqxQGli28&fn=external_8"
         }
       ],
-      "description": "Previsão semanal automática para data futura; não confirma que a emissora realizará o show nesta data. Confirme a programação oficial antes de vincular vídeo.",
+      "description": "Edição de 4 de dezembro de 2026 realizada no Van Andel Arena, em Grand Rapids. Destaques: CM Punk confronta Cody Rhodes e Penta; Chelsea Green e Paige enfrentam Tiffany Stratton e Blake Monroe; Jacy Jayne defende o Women’s United States Championship contra Tatum Paxley; Rey Fenix enfrenta Damian Priest; Cody Rhodes e Penta enfrentam Sami Zayn e Johnny Gargano.",
       "approvedAt": "2026-12-05T15:33:40Z",
-      "thumbnail": "https://iv.okcdn.ru/videoPreview?id=23209095793248&type=37&idx=3&scl=4&tkn=byHt5qV4Vdxgq81S9lbqxQGli28&fn=external_8"
+      "thumbnail": "https://iv.okcdn.ru/videoPreview?id=23209095793248&type=37&idx=3&scl=4&tkn=byHt5qV4Vdxgq81S9lbqxQGli28&fn=external_8",
+      "official_url": "https://www.wwe.com/shows/smackdown/2026-12-04/smackdown-results-dec-4-2026",
+      "venue": "Van Andel Arena",
+      "location": "Grand Rapids, Michigan",
+      "poster": "https://iv.okcdn.ru/videoPreview?id=23209095793248&type=37&idx=3&scl=4&tkn=byHt5qV4Vdxgq81S9lbqxQGli28&fn=external_8"
     },
     {
       "id": "official:aew:2026-12-05:collision",
