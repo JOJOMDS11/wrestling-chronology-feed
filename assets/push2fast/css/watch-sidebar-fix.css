@@ -600,3 +600,33 @@ body:not(.jw-tv-runtime) #jwChatColumn {
     letter-spacing: 0;
   }
 }
+
+
+/* Final pass 2026-12-05: preserve complete tab labels and keep room forms readable. */
+#jwChatColumn .jw-sidebar-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#jwChatColumn .jw-sidebar-tabs button{
+  min-width:0;max-width:100%;padding:0 3px;font-size:clamp(8px,0.7vw,10px);
+  letter-spacing:0;white-space:nowrap;overflow:visible;text-overflow:clip;
+}
+#jwChatColumn .jw-sidebar-tabs button:focus-visible{outline:2px solid var(--jw-side-gold);outline-offset:2px}
+body:not(.jw-dailymotion-tv):not(.jw-tv-runtime) #jwChatPanel{flex:1 1 0;min-height:0}
+body:not(.jw-dailymotion-tv):not(.jw-tv-runtime) #jwChatColumn .jojoChatMessages{min-height:0}
+#jwChatColumn .jojoChatLine p{font-size:14px;line-height:1.4;overflow-wrap:break-word;word-break:normal}
+#jwChatColumn .jojoChatLine button{appearance:none;-webkit-appearance:none;box-shadow:none}
+#jwChatColumn .jojoChatLine button[aria-label*="Excluir"],
+#jwChatColumn .jojoChatLine button[title*="Excluir"]{margin-left:auto;opacity:.72}
+#jwChatColumn .jojoChatLine:hover button[aria-label*="Excluir"],
+#jwChatColumn .jojoChatLine:hover button[title*="Excluir"]{opacity:1}
+#jwPartyMount .jwpm-lobby-grid,
+#jwPartyMount .jwpm-add-section,
+#jwPartyMount .jwpm-section-head,
+#jwPartyMount .jwpm-room-list{min-width:0;max-width:100%}
+#jwPartyMount .jwpm-add-section *{min-width:0;max-width:100%;word-break:normal;overflow-wrap:break-word}
+#jwPartyMount .jwpm-add-section label{display:flex;align-items:center;gap:9px;width:100%;white-space:normal;line-height:1.4}
+#jwPartyMount .jwpm-add-section label input[type="checkbox"]{flex:0 0 17px;width:17px;min-width:17px}
+#jwPartyMount .jwpm-section-head{margin-top:16px}
+#jwPartyMount .jwpm-room-row{margin-top:2px}
+@media(max-width:760px){
+  #jwChatColumn .jw-sidebar-tabs button{font-size:9px;padding:0 3px}
+  body:not(.jw-tv-runtime) #jwChatColumn{width:100%;min-height:0}
+}
