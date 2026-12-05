@@ -9,6 +9,7 @@
 # Keep only the public API endpoint configuration required by the login flow.
 /config/*
 !/config/monitor_api.json
+!/config/live_channels.json
 !/config/broken_sources.json
 !/config/stardom_confirmed.json
 !/config/event_edits.json
