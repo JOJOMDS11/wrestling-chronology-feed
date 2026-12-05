@@ -95,7 +95,32 @@ export function parseEventDate1946(title = '') {
   return '';
 }
 
+
+const VERIFIED_EVENT_HINTS_1946 = [
+  {
+    company: 'cmll', date: '2026-10-17',
+    title: 'CMLL Sábados De Coliseo',
+    aliases: ['Arena Coliseo', 'Sábados de Coliseo', 'CMLL Sabados De Coliseo'],
+    show: 'Arena Coliseo', eventType: 'full_show',
+    category: 'CMLL / Arena Coliseo',
+    cagematchId: '465294',
+    cagematchUrl: 'https://www.cagematch.net/?id=1&nr=465294'
+  }
+];
+
+export function findVerifiedEventHint1946(candidate = {}, companyOverride = '') {
+  const company = companyOverride || detectCompany1946(candidate);
+  const title = String(candidate.title || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const eventDate = parseEventDate1946(candidate.title) || parseEventDate1946(candidate.eventDate || candidate.event_date || '');
+  return VERIFIED_EVENT_HINTS_1946.find(h =>
+    h.company === company && h.date === eventDate &&
+    (title.includes('arena coliseo') || title.includes('sabados de coliseo'))
+  ) || null;
+}
+
 export function classifyVideo1946(candidate = {}) {
+  const hint = findVerifiedEventHint1946(candidate);
+  if (hint) return hint.eventType;
   const text = [candidate.title, candidate.description].filter(Boolean).join(' ')
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   if (/\b(full match|vs|versus|single match|match)\b/.test(text)) return 'match';
