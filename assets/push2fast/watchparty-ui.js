@@ -6,6 +6,7 @@ export function mountWatchParty(rt, root, options = {}) {
   let room = '', party = null, alive = true, busy = false, tab = 'chat', timer = null, listTimer = null;
   let catalog = null, catalogPromise = null, query = '', draft = '', extTitle = '', extUrl = '', follow = false, hostSyncAt = 0, activeItemKey = '', roomSignal = '';
   const shell = E('section', 'jwpm-panel'), head = E('header', 'jwpm-head');
+  shell.classList.toggle('jwpm-chat-only', options.chatOnly === true);
   const status = E('p', 'jc-note', 'Crie uma sala ou entre com o código de um amigo.');
   const content = E('div', 'jwpm-content');
   status.setAttribute('role', 'status'); shell.append(head, status, content); root.replaceChildren(shell);
@@ -191,7 +192,7 @@ export function mountWatchParty(rt, root, options = {}) {
     const nextItemKey = currentItem ? String(currentItem.id) + '|' + String(currentItem.source_url || '') : '';
     if (currentItem && nextItemKey !== activeItemKey) {
       activeItemKey = nextItemKey;
-      Promise.resolve().then(() => options.onPlayItem?.(currentItem, room)).catch(error => say(error.message));
+      if (!options.chatOnly) Promise.resolve().then(() => options.onPlayItem?.(currentItem, room)).catch(error => say(error.message));
     } else if (!currentItem) activeItemKey = '';
     if (follow && data.sync?.syncable && !data.isHost) applyRemote(data.sync);
 
@@ -283,6 +284,7 @@ export function mountWatchParty(rt, root, options = {}) {
       }, 'act'));
     }
 
+    if (!options.chatOnly) {
     const queueView = E('section', 'jwpm-view jwpm-queue-view');
     queueView.append(E('h3', '', 'FILA DA SALA'));
     const queue = E('div', 'jwpm-queue');
@@ -356,6 +358,9 @@ export function mountWatchParty(rt, root, options = {}) {
       E('p', 'jc-note', 'O player carrega diretamente do site de origem. O JOJO não recebe nem hospeda o vídeo.'),
       title, link, B('＋ Adicionar link à fila', () => addExternal(title, link), 'act primary'));
     views.append(queueView, chat);
+  } else {
+    views.append(chat);
+  }
     content.replaceChildren(controls, views);
     if (query) drawSearch();
   }
