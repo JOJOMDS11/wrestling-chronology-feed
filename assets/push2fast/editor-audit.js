@@ -127,7 +127,7 @@ function applyEventEditRow(r){
 
 function loadEventEdits(){
  __jojoRuntime.state.jl182EditsFresh=false;
- return fetch('./config/event_edits.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():{events:{}}}).catch(function(){return {events:{}}}).then(function(staticData){
+ return fetch('https://jojomds11.github.io/wrestling-chronology-feed/config/event_edits.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('event_edits.json indisponível (HTTP '+r.status+').');return r.json()}).then(function(staticData){
   __jojoRuntime.state.eventEdits=staticData&&staticData.events&&typeof staticData.events==='object'?staticData.events:{};
   __jojoRuntime.state.manualPpvs=staticData&&staticData.manualEvents&&typeof staticData.manualEvents==='object'?staticData.manualEvents:{};
   return (0,__jojoRuntime.pfMonitorConfig)().then(function(conf){
