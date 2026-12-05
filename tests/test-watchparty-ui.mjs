@@ -47,7 +47,7 @@ assert.ok(watchHtml.includes('id="jwPartyMount"'), 'standalone PC Watch needs th
 assert.ok(watchHtml.includes('id="jwPartySourceLink"'), 'external provider fallback link is required');
 assert.ok(watchHtml.includes('type="module"') && watchHtml.includes('watchparty-ui.css'), 'standalone PC Watch must load the shared module and CSS');
 assert.ok(ppv.includes("import { mountWatchParty } from './watchparty-ui.js?v=20261205wp1'"), 'standalone Watch must import the shared Watch Party module');
-assert.ok(ppv.includes("/community`)"), 'standalone Watch must use the authenticated community proxy');
+assert.ok(ppv.includes("/community`,{method:"), 'standalone Watch must use the authenticated community proxy');
 assert.ok(ppv.includes("action,payload"), 'standalone Watch proxy must send action and payload');
 assert.ok(ppv.includes('memberId = String(data.member_id'), 'Watch Party identity must come from the authenticated PPV session');
 assert.ok(ppv.includes('onPlayItem:playPpvPartyItem'), 'shared queue must load the selected item into the PPV player');
