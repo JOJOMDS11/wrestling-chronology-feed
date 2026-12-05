@@ -1,0 +1,29 @@
+name: JOJO WATCH Dailymotion TV and PC checks
+
+on:
+  push:
+    paths:
+      - 'assets/push2fast/dailymotion-tv.js'
+      - 'assets/push2fast/dailymotion-tv.css'
+      - 'tests/test-dailymotion-tv.js'
+      - '.github/workflows/dailymotion-tv-tests.yml'
+  pull_request:
+    paths:
+      - 'assets/push2fast/dailymotion-tv.js'
+      - 'assets/push2fast/dailymotion-tv.css'
+      - 'tests/test-dailymotion-tv.js'
+      - '.github/workflows/dailymotion-tv-tests.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Test desktop, Android WebView, Smart TV and Dailymotion controls
+        run: node tests/test-dailymotion-tv.js
+      - name: Check Dailymotion TV JavaScript syntax
+        run: node --check assets/push2fast/dailymotion-tv.js
