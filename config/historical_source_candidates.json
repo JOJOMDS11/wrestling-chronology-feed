@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Fila de investigação de fontes para importação pelo gerenciador administrativo Oracle. Não é a lista de fontes ativas do coletor.",
+  "updatedAt": "2026-12-05",
+  "rules": {
+    "activeOnlyAfterProfileIdentityAndContentVerification": true,
+    "videoCountsMustCarryObservedSource": true,
+    "latestPublicationMustBeExplicitOrNull": true,
+    "matchCandidatesNeverBecomeCompleteShowsAutomatically": true,
+    "individualBoutLinkingRequiresExactManualEvent": true,
+    "duplicateKeys": [
+      "platform",
+      "permanentId",
+      "canonicalProfileUrl"
+    ]
+  },
+  "sources": [
+    {
+      "key": "bilibili-vgm-gongzuoshi",
+      "platform": "bilibili",
+      "name": "VGM工作室",
+      "discoveryUrl": "https://search.bilibili.com/all?keyword=VGM%E5%B7%A5%E4%BD%9C%E5%AE%A4",
+      "profileUrl": null,
+      "permanentId": null,
+      "status": "pending_verification",
+      "priority": "high",
+      "companies": [
+        "TJPW",
+        "FVF",
+        "NJPW",
+        "WWE",
+        "Outras companhias"
+      ],
+      "categories": [
+        "Wrestling feminino",
+        "TJPW",
+        "Lutas avulsas",
+        "Lutas históricas",
+        "Conteúdo misto"
+      ],
+      "videoCount": null,
+      "reportedCountHint": 2557,
+      "reportedCountMeaning": "Resultado de busca Bilibili, não confirmado como total de perfil",
+      "latestPublication": null,
+      "statisticsVerified": false,
+      "evidence": "Resultado de busca identifica VGM工作室, mostra 1,4万 seguidores e 2557 vídeos; lista inclui lutas individuais femininas TJPW/FVF e vídeos mais longos. Falta confirmar o UID e a página space do perfil.",
+      "notes": "Não ativar até resolver a URL permanente space.bilibili.com/{UID}."
+    },
+    {
+      "key": "bilibili-shizi-zou-red",
+      "platform": "bilibili",
+      "name": "狮子走Red",
+      "discoveryUrl": "https://search.bilibili.com/all?keyword=%E7%8B%AE%E5%AD%90%E8%B5%B0Red",
+      "profileUrl": null,
+      "permanentId": null,
+      "status": "pending_verification",
+      "priority": "high",
+      "companies": [
+        "WWE",
+        "Stardom",
+        "TJPW",
+        "Outras companhias"
+      ],
+      "categories": [
+        "Wrestling feminino",
+        "WWE Divas",
+        "Joshi Wrestling",
+        "Lutas avulsas"
+      ],
+      "videoCount": null,
+      "reportedCollectionItemsHint": 496,
+      "reportedCountMeaning": "Pista de coleção feminina, não total de vídeos do perfil",
+      "latestPublication": null,
+      "statisticsVerified": false,
+      "evidence": "Identidade, UID e pasta/coleção ainda não foram confirmados diretamente.",
+      "notes": "O número 496 não pode alimentar estatística de vídeos do canal."
+    },
+    {
+      "key": "bilibili-shuaijiao-xiu",
+      "platform": "bilibili",
+      "name": "摔角秀",
+      "discoveryUrl": "https://search.bilibili.com/all?keyword=%E6%91%94%E8%A7%92%E7%A7%80",
+      "profileUrl": null,
+      "permanentId": null,
+      "status": "pending_verification",
+      "priority": "high",
+      "companies": [
+        "WWE",
+        "Stardom",
+        "Outras companhias"
+      ],
+      "categories": [
+        "Wrestling feminino",
+        "Lutas históricas",
+        "Lutas avulsas",
+        "Conteúdo misto"
+      ],
+      "videoCount": null,
+      "latestPublication": null,
+      "statisticsVerified": false,
+      "evidence": "Pesquisa sugere vídeos de WWE, Stardom e wrestling feminino internacional; não foi possível confirmar um único perfil autor.",
+      "notes": "Não tratar página de busca como perfil nem ativar antes de encontrar o criador original."
+    },
+    {
+      "key": "bilibili-wwe-china",
+      "platform": "bilibili",
+      "name": "WWE中国",
+      "discoveryUrl": "https://search.bilibili.com/all?keyword=WWE%E4%B8%AD%E5%9B%BD",
+      "profileUrl": null,
+      "permanentId": null,
+      "status": "pending_verification",
+      "priority": "medium",
+      "companies": [
+        "WWE"
+      ],
+      "categories": [
+        "WWE",
+        "Conteúdo misto"
+      ],
+      "videoCount": null,
+      "latestPublication": null,
+      "statisticsVerified": false,
+      "auxiliaryOnly": true,
+      "evidence": "A WWE divulga conteúdos oficiais para a China em plataformas locais; a pesquisa ainda não resolveu a página Bilibili exata/UID.",
+      "notes": "Usar como pista auxiliar. Vídeos curtos, destaques e trailers não podem ser classificados automaticamente como lutas completas."
+    },
+    {
+      "key": "okru-wwe-vlog",
+      "platform": "okru",
+      "name": "WWE VLOG - видеоблог о рестлинге",
+      "profileUrl": "https://ok.ru/group/70000044010647/video",
+      "permanentId": "70000044010647",
+      "status": "active",
+      "priority": "maximum",
+      "companies": [
+        "WWE",
+        "NXT",
+        "AEW",
+        "TNA",
+        "WCW"
+      ],
+      "categories": [
+        "WWE",
+        "Wrestling feminino",
+        "Lutas históricas",
+        "Lutas avulsas",
+        "Conteúdo misto"
+      ],
+      "videoCount": 8800,
+      "videoCountLabel": "8,8 mil listados na página OK.ru",
+      "statisticsVerified": true,
+      "latestPublication": "2026-11-24",
+      "latestPublicationEvidence": "Listagem aberta mostra WWE NXT 24.11.2026; a página inclui também uploads WWE RAW/NXT e outros conteúdos até novembro de 2026.",
+      "contentEvidence": [
+        "Roxanne Perez vs. Rhea Ripley (12:21)",
+        "Shotzi Blackheart vs. Allie — TNA (09:19)",
+        "Scott Steiner & The Giant vs. Rick Steiner & Buff Bagwell — WCW (19:25)",
+        "WWE NXT 24.11.2026 (2:00:07)",
+        "WWE RAW 23.11.2026 (2:26:28)"
+      ],
+      "lastVerifiedAt": "2026-12-05",
+      "notes": "Ativa para descoberta; classificar cada publicação como luta individual, show completo ou corte antes de enviar para revisão."
+    },
+    {
+      "key": "okru-wrestling-live",
+      "platform": "okru",
+      "name": "Wrestling-Live™",
+      "profileUrl": "https://ok.ru/wwerawsma/video",
+      "permanentId": "wwerawsma",
+      "status": "active",
+      "priority": "high",
+      "companies": [
+        "WWE",
+        "WCW",
+        "NXT",
+        "Indies"
+      ],
+      "categories": [
+        "WWE",
+        "WCW",
+        "Lutas históricas",
+        "Lutas avulsas",
+        "Conteúdo misto"
+      ],
+      "videoCount": 140,
+      "videoCountLabel": "140 vídeos listados na página OK.ru",
+      "statisticsVerified": true,
+      "latestPublication": null,
+      "contentEvidence": [
+        "Bret Hart vs. Sting — 1999 (14:54)",
+        "Edge & Christian vs. Dudley Boyz vs. Hardy Boyz — TLC (26:14)",
+        "Mankind vs. Undertaker — Hell in a Cell (25:44)",
+        "NXT Takeover 2 (1:58:22)",
+        "Cortes curtos de 17–50 segundos também aparecem"
+      ],
+      "lastVerifiedAt": "2026-12-05",
+      "notes": "Ativa para descoberta histórica; filtrar trailers/reviews/clips e não presumir que todos os 140 itens sejam lutas completas."
+    },
+    {
+      "key": "okru-oborona-reper",
+      "platform": "okru",
+      "name": "ОБОРОНА РЭПЕР",
+      "profileUrl": "https://ok.ru/oboronarep/video",
+      "permanentId": "oboronarep",
+      "status": "active",
+      "priority": "high",
+      "companies": [
+        "WWE",
+        "NXT"
+      ],
+      "categories": [
+        "WWE",
+        "Wrestling feminino",
+        "Lutas históricas",
+        "Conteúdo misto"
+      ],
+      "videoCount": 1400,
+      "videoCountLabel": "1,4 mil vídeos listados na página OK.ru",
+      "statisticsVerified": true,
+      "latestPublication": "2026-11-30",
+      "latestPublicationEvidence": "Página lista WWE RAW de 30/11/2026; também mostra Main Event de 25/11/2026.",
+      "contentEvidence": [
+        "WWE RAW 30/11/2026 (1:48:31)",
+        "WWE Main Event 25/11/2026 (38:12)",
+        "NXT Great American Bash — Lola Vice vs. Kendal Grey (24:45)",
+        "Reações/previas e cortes curtos também aparecem"
+      ],
+      "lastVerifiedAt": "2026-12-05",
+      "notes": "Ativa para descoberta WWE; distinguir shows completos de lutas avulsas e vídeos de reação."
+    },
+    {
+      "key": "archive-wwe-network-archive",
+      "platform": "archive",
+      "name": "WWE Network Archive",
+      "profileUrl": "https://archive.org/details/@wwenetworkarchive",
+      "permanentId": "wwenetworkarchive",
+      "status": "pending_verification",
+      "priority": "high",
+      "companies": [
+        "WWE",
+        "WWF"
+      ],
+      "categories": [
+        "WWE",
+        "Lutas históricas",
+        "Conteúdo misto"
+      ],
+      "videoCount": null,
+      "latestPublication": null,
+      "statisticsVerified": false,
+      "evidence": "A página de conta do Archive exige JavaScript e não expôs metadados verificáveis nesta consulta.",
+      "notes": "Confirmar os itens do usuário Archive e as datas de publicação antes de ativar."
+    },
+    {
+      "key": "archive-poundcakepeterson",
+      "platform": "archive",
+      "name": "PoundcakePeterson",
+      "profileUrl": "https://archive.org/details/@poundcakepeterson",
+      "permanentId": "poundcakepeterson",
+      "status": "pending_verification",
+      "priority": "high",
+      "companies": [
+        "ECW",
+        "Outras companhias"
+      ],
+      "categories": [
+        "ECW",
+        "Lutas históricas",
+        "Lutas avulsas",
+        "Conteúdo misto"
+      ],
+      "videoCount": null,
+      "latestPublication": null,
+      "statisticsVerified": false,
+      "evidence": "Referência externa descreve restaurações ECW associadas a PoundcakePeterson, mas a página do usuário Archive não expôs lista/metadados verificáveis nesta consulta.",
+      "notes": "Confirmar os itens e a origem do upload antes de ativar."
+    }
+  ]
+}
