@@ -4024,7 +4024,7 @@ def manage_monitor_source(now, body, ip):
                 if not isinstance(item, dict) or item.get('status') == 'removed':
                     continue
                 old = _monitor_source_details(str(item.get('url') or ''), item.get('platform') or 'auto')
-                if old['url'].rstrip('/') == canonical or (details.get('permanentId') and old['platform'] == details['platform'] and old.get('permanentId') == details['permanentId']):
+                if old['url'].rstrip('/') == canonical or (permanent_id and old['platform'] == details['platform'] and str(old.get('permanentId') or '').lstrip('@') == permanent_id.lstrip('@')):
                     return 409, {'message': 'Essa fonte já está cadastrada', 'duplicate': True, 'sourceId': item.get('id')}
             entry = {
                 'id': 'source-' + hashlib.sha256((details['platform'] + '|' + canonical).encode('utf-8')).hexdigest()[:18],
