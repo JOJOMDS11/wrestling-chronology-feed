@@ -792,6 +792,9 @@ import { mountWatchParty } from './watchparty-ui.js?v=20261205wpfix1';
     try {
       await loadEvent();
       startSessionHeartbeat();
+      clearInterval(partyInvitePollTimer);
+      refreshPpvPartyInvites();
+      partyInvitePollTimer = setInterval(() => { if (!document.hidden) refreshPpvPartyInvites(); }, 15000);
       const mode=new URLSearchParams(location.search).get('configure');
       if(isAdmin && mode==='edit') $('jwAdminDialog').showModal();
       if(isAdmin && mode==='start') {
