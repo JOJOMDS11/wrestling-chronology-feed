@@ -838,7 +838,7 @@ function initReviewPanel(){
  function updateReviewShows(){
   var R=__jojoRuntime,v=R.$('reviewShow').value,sel=R.$('reviewShow'),counts={};
   reviewEvents.forEach(function(e){var k=R.showBucket(e);counts[k]=(counts[k]||0)+1});
-  var presets={wwe:['RAW','SmackDown','NXT','Main Event','PPVs / PLEs','Outros / Especiais'],stardom:['Especial','New Blood','PPVs / Eventos especiais','Torneio','Turnê','Outros / Especiais'],aew:['Dynamite','Collision','Rampage','PPVs / PLEs','Outros / Especiais'],roh:['ROH on HonorClub','Final Battle','PPVs / PLEs','Outros / Especiais'],cmll:['Arena México','Arena Coliseo','Programação especial','Torneios','PPVs / Eventos especiais','Outros / Especiais']};
+  var presets=companyPrograms||{}
   sel.replaceChildren(new Option('Todos os programas',''));
   [...new Set([...(presets[R.$('reviewCompany').value]||[]),...Object.keys(counts).sort()])].forEach(function(k){sel.add(new Option(k+(counts[k]?' ('+counts[k]+')':''),k))});
   if([...sel.options].some(x=>x.value===v))sel.value=v;
