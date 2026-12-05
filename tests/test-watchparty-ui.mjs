@@ -28,7 +28,7 @@ assert.ok(ui.includes("await api('leave',{room:previous})"), 'returning to room 
 
 assert.ok(community.includes("import {mountWatchParty} from './watchparty-ui.js?v=20261205wp3'"), 'Library must load the refreshed Watch Party UI');
 assert.ok(!community.includes("id='jcWatchPartyNav'"), 'duplicate top-level SALAS navigation button must be removed');
-assert.ok(community.includes("jc191Btn('Entrar na sala',jcOpenWatchPartyPage") && community.includes("nav.insertBefore(b,home||nav.firstChild)"), 'header room button must replace SALAS at the start of the navigation');
+assert.ok(community.includes("jc191Btn('Entrar na sala',jcOpenWatchPartyPage") && community.includes("refresh.after(b)"), 'header room button must sit beside Atualizar site');
 assert.ok(community.includes("if(label==='SALAS')item.remove()"), 'duplicate SALAS navigation entry must be removed');
 assert.ok(community.includes("watchPartyPage.append(hero,stageShell,watchPartyRoot)"), 'shared player must appear before the room controls and queue area');
 assert.ok(home.includes("['jc1913HeaderJoin','watchparty']"), 'header room button must reflect the active Watch Party page');
@@ -40,6 +40,7 @@ assert.ok(community.includes("/^192\\.168\\./.test(host)"), 'private LAN URL fil
 
 assert.ok(watch.includes("'🎬 Entrar na sala'"), 'event page must link to the global room entry action');
 assert.ok(account.includes("jojoAccount)('referral_info')"), 'Elite invitations must reuse existing referral_info action');
+assert.ok(account.includes("jojoManage)('grant_referrals'") && account.includes('createdAccounts'), 'admin members must grant additional invitations and inspect created accounts');
 assert.ok(account.includes('!__jojoRuntime.jojoMember?.elite'), 'invites must be restricted to Elite members');
 assert.ok(account.includes("jojoInvitesTab"), 'top-level invitations tab must be wired');
 assert.ok(account.includes("ref.remaining+' vaga(s) restante(s)"), 'remaining/used/total invite counts must be shown');
@@ -52,8 +53,8 @@ assert.ok(ui.includes('addThumb(item, (rt.eventImage?.(row) || [])[0]'), 'Librar
 assert.ok(ui.includes('addThumb(row, item.cover_url'), 'shared queue items must show cover thumbnails');
 assert.ok(css.includes('.jwpm-lobby-grid') && css.includes('.jwpm-search-result'), 'Watch Party redesign styles are incomplete');
 assert.ok(playerCss.includes('.j20-player-left .actions .act') && playerCss.includes('.st11-source-strip') && playerCss.includes('.j20-player-right #videoSubtitle'), 'player readability stylesheet is incomplete');
-assert.ok(index.includes('player-readable.css?v=20261205r2'), 'Library must load the player readability stylesheet');
-assert.ok(index.includes('watchparty-ui.css?v=20261205wp3') && index.includes('core.js?v=20261205watchparty3'), 'Library must refresh Watch Party assets and navigation');
+assert.ok(index.includes('player-readable.css?v=20261205r3') && index.includes('base.css?v=192'), 'Library must load the current readability and member-admin stylesheets');
+assert.ok(index.includes('watchparty-ui.css?v=20261205wp3') && index.includes('core.js?v=20261205eliteadmin1'), 'Library must refresh Watch Party assets and member administration');
 
 assert.ok(watchHtml.includes('id="jwTabChat"') && watchHtml.includes('id="jwTabRooms"') && watchHtml.includes('id="jwTabStatus"'), 'PC JOJO WATCH needs CHAT PRINCIPAL, SALAS and ESTADO tabs');
 assert.ok(watchHtml.includes('id="jwPartyMount"'), 'standalone PC Watch needs the Watch Party UI mount');
