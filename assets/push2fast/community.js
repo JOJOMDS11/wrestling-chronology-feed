@@ -267,6 +267,34 @@ function jc1913InviteForm(onOpen=()=>{}){
  form.onsubmit=async e=>{e.preventDefault();if(btn.disabled)return;const id=roomCode(code.value);if(!id){msg.textContent='Informe um código de sala válido (16 caracteres).';return}const session=__jojoRuntime.jojoMemberSession?.token,view=__jojoRuntime.stView;btn.disabled=true;msg.textContent='Procurando sala…';try{const d=await jc191Call('critic_room_lookup',{room:id});if(!form.isConnected||(form.closest('dialog')&&!form.closest('dialog').open)||!session||session!==__jojoRuntime.jojoMemberSession?.token||view!==__jojoRuntime.stView)return;onOpen();msg.textContent='';await jc193OpenVideo({...d.match,video_url:d.url,video_scope:d.scope},id)}catch(e){msg.textContent=e.message||'Não foi possível entrar na sala.'}finally{btn.disabled=false}};
  return form;
 }
+let jc1913InvitePollTimer=null,jc1913InvitePollBusy=false;
+function jc1913SetInviteCount(count){
+ const button=__jojoRuntime.$('jc1913HeaderJoin')||document.getElementById('jc1913HeaderJoin');
+ if(!button)return;
+ const pending=Math.max(0,Number(count)||0);
+ button.textContent=pending?'Salas ('+pending+')':'Salas';
+ button.classList.toggle('jwpm-has-pending-invites',pending>0);
+ button.setAttribute('aria-label',pending?'Salas, '+pending+' convite(s) pendente(s)':'Salas');
+ button.title=pending?pending+' convite(s) pendente(s) · abrir Watch Party':'Abrir a Watch Party para criar uma sala ou entrar com um código';
+}
+async function jc1913RefreshInviteCount(){
+ const token=__jojoRuntime.jojoMemberSession?.token;
+ if(!token||jc1913InvitePollBusy)return;
+ jc1913InvitePollBusy=true;
+ try{
+  const data=await jcCall('jojo_watchparty_list');
+  if(token!==__jojoRuntime.jojoMemberSession?.token)return;
+  const rooms=Array.isArray(data?.rooms)?data.rooms:[];
+  jc1913SetInviteCount(rooms.filter(item=>item&&item.invited).length);
+ }finally{jc1913InvitePollBusy=false;}
+}
+function jc1913StartInvitePolling(){
+ if(jc1913InvitePollTimer!==null)return;
+ const refresh=()=>{if(!document.hidden)jc1913RefreshInviteCount().catch(()=>{});};
+ refresh();
+ jc1913InvitePollTimer=setInterval(refresh,15000);
+ document.addEventListener('visibilitychange',refresh);
+}
 function jc1913HeaderInvite(){
  const nav=document.querySelector('.jojoTabs'),search=__jojoRuntime.$('stGlobalSearch');
  const refresh=__jojoRuntime.$('jojoRefresh1940');
