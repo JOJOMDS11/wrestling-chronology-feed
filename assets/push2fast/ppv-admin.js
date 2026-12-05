@@ -181,7 +181,7 @@
         if(!$('jojoPpvProductDescription').value.trim())throw Error('Explique o que o comprador vai receber nesta assinatura.');
       }
       const months=Number($('jojoPpvMonths').value||1);
-      // The current backend and payment-delivery flow use access_days. One month = 30 days.
+      // Subscription duration is stored in access_months; single-event validity uses access_days.
       const accessDays=billing==='subscription'?null:($('jojoPpvDays').value||null);
       const selectedEvent=scope==='event'?state.events.find(e=>String(e.event_id)===$('jojoPpvProductEvent').value):null;
       const eventDate=selectedEvent?String(selectedEvent.event_date||selectedEvent.event_starts_at||'').slice(0,10):'';
