@@ -58,11 +58,12 @@ export function mountWatchParty(rt, root, options = {}) {
     return '';
   }
 
-  async function addEvent(row) {
+  async function addEvent(row, sourceOverride = '') {
     if (!room || busy) return; busy = true;
     try {
+      const source = String(sourceOverride || row?._partySourceUrl || sourceOf(row) || '');
       const out = await api('queue_add', { room, type: 'event', event_id: rt.watchId(row), title: String(row.title || 'Show').slice(0, 180),
-        company: String(row._company || row.company || '').slice(0, 50), event_date: String(row.date || '').slice(0, 10), source_url: sourceOf(row), cover_url: (rt.eventImage?.(row) || [])[0] || '' });
+        company: String(row._company || row.company || '').slice(0, 50), event_date: String(row.date || '').slice(0, 10), source_url: source, cover_url: (rt.eventImage?.(row) || [])[0] || '' });
       renderParty(out.party); say('Show adicionado à fila.');
     } catch (error) { say(error.message); } finally { busy = false; }
   }
@@ -87,6 +88,57 @@ export function mountWatchParty(rt, root, options = {}) {
     const text = input.value.trim(); if (!room || !text || busy) return; busy = true; draft = text;
     try { const out = await api('send', { room, text }); draft = ''; renderParty(out.party); }
     catch (error) { say(error.message); } finally { busy = false; }
+  }
+
+  async function inviteMember(memberId) {
+    const id = String(memberId || '');
+    if (!room || !id || id === String(rt.jojoMember?.id || '') || busy) return;
+    try {
+      const out = await api('invite', { room, member_id: id });
+      if (out.party) renderParty(out.party);
+      say(out.message || 'Convite para a sala enviado.');
+    } catch (error) { say(error.message); }
+  }
+
+  async function sendGif(gif) {
+    if (!room || !gif?.id || busy) return;
+    busy = true;
+    try {
+      const out = await api('send_gif', { room, gif_id: String(gif.id) });
+      if (out.party) renderParty(out.party);
+      rt.$?.('jwpmGifPicker')?.close?.();
+    } catch (error) { say(error.message); }
+    finally { busy = false; }
+  }
+
+  async function openGifPicker() {
+    const dialog = rt.jcDialog?.('jwpmGifPicker', 'GIFs da sala');
+    if (!dialog) { say('O seletor de GIFs não está disponível neste modo.'); return; }
+    dialog.replaceChildren(E('p', 'jc-note', 'Carregando GIFs autorizados…'));
+    try {
+      const data = await rt.jcCall('gifs');
+      if (!valid()) return;
+      const gifs = Array.isArray(data.gifs) ? data.gifs : [];
+      const search = E('input', 'jwpm-gif-search');
+      search.type = 'search'; search.placeholder = 'Buscar GIF…';
+      const grid = E('div', 'jwpm-gif-grid');
+      function draw() {
+        const q = search.value.trim().toLowerCase();
+        const rows = gifs.filter(g => String((g.label || '') + ' ' + (g.keywords || '')).toLowerCase().includes(q)).slice(0, 60);
+        grid.replaceChildren();
+        for (const gif of rows) {
+          const button = B('', () => sendGif(gif), 'act jwpm-gif-choice');
+          const img = E('img', 'jwpm-gif-thumb'); img.src = gif.url; img.alt = gif.label || 'GIF'; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
+          button.append(img);
+          if (gif.label) button.append(E('small', '', gif.label));
+          grid.append(button);
+        }
+        if (!grid.childElementCount) grid.append(E('p', 'jc-note', 'Nenhum GIF encontrado.'));
+      }
+      search.addEventListener('input', draw);
+      dialog.replaceChildren(search, grid);
+      draw();
+    } catch (error) { dialog.replaceChildren(E('p', 'jc-note', error.message)); }
   }
 
   async function syncPoint() {
@@ -124,6 +176,8 @@ export function mountWatchParty(rt, root, options = {}) {
     if (previousSearch) query = previousSearch.value;
     party = data;
     signalRoomState(true, data);
+    root.closest('.jwpm-page')?.classList.add('is-room');
+
     const currentItem = (data.queue || []).find(item => item.current) || null;
     const nextItemKey = currentItem ? String(currentItem.id) + '|' + String(currentItem.source_url || '') : '';
     if (currentItem && nextItemKey !== activeItemKey) {
@@ -131,158 +185,264 @@ export function mountWatchParty(rt, root, options = {}) {
       Promise.resolve().then(() => options.onPlayItem?.(currentItem, room)).catch(error => say(error.message));
     } else if (!currentItem) activeItemKey = '';
     if (follow && data.sync?.syncable && !data.isHost) applyRemote(data.sync);
-    head.replaceChildren(E('small', 'jc-kicker', 'JOJO WATCH PARTY'), E('h2', '', 'Sala de exibição · ' + (data.name || '')));
-    say(data.members.length + ' online · Código ' + room.toUpperCase() + (data.isHost ? ' · Você é o anfitrião' : ''));
-    const controls = E('div', 'jwpm-actions');
-    controls.append(B('Copiar código', async () => { try { await navigator.clipboard.writeText(room); say('Código copiado: ' + room.toUpperCase()); } catch (_) { say('Código da sala: ' + room.toUpperCase()); } }),
-      B('SALAS', showList), B('Sair da sala', async () => { const id = room; try { await api('leave', { room: id }); room = ''; party = null; showList(); } catch (error) { say(error.message); } }));
-    if (data.isHost || rt.jojoIsAdmin()) controls.append(B('Encerrar sala', async () => { if (!confirm('Encerrar esta sala para todos?')) return; try { await api('close', { room }); room = ''; party = null; showList(); } catch (error) { say(error.message); } }));
 
-    const tabs = E('nav', 'jwpm-tabs');
-    tabs.append(B('CHAT', () => { tab = 'chat'; renderParty(party); }, 'act jwpm-tab' + (tab === 'chat' ? ' is-active' : '')),
-      B('FILA', () => { tab = 'queue'; renderParty(party); }, 'act jwpm-tab' + (tab === 'queue' ? ' is-active' : '')));
+    const privacy = data.is_private || data.isPrivate ? 'SALA PRIVADA' : 'SALA PÚBLICA';
+    head.replaceChildren(E('small', 'jc-kicker', 'JOJO WATCH PARTY · ' + privacy),
+      E('h2', '', 'Sala de exibição · ' + (data.name || '')));
+    say((data.members || []).length + ' online · Código ' + room.toUpperCase() + (data.isHost ? ' · Você é o anfitrião' : ''));
+
+    const controls = E('div', 'jwpm-actions');
+    controls.append(
+      B('Copiar código', async () => {
+        try { await navigator.clipboard.writeText(room); say('Código copiado: ' + room.toUpperCase()); }
+        catch (_) { say('Código da sala: ' + room.toUpperCase()); }
+      }),
+      B('SALAS', showList),
+      B('Sair da sala', async () => {
+        const id = room;
+        try { await api('leave', { room: id }); room = ''; party = null; showList(); }
+        catch (error) { say(error.message); }
+      })
+    );
+    if (data.isHost || rt.jojoIsAdmin()) controls.append(B('Encerrar sala', async () => {
+      if (!confirm('Encerrar esta sala para todos?')) return;
+      try { await api('close', { room }); room = ''; party = null; showList(); }
+      catch (error) { say(error.message); }
+    }));
+
     const views = E('div', 'jwpm-room-views');
-    const chat = E('section', 'jwpm-view'); chat.hidden = tab !== 'chat';
-    chat.append(E('p', 'jwpm-people', data.members.map(x => x.name + (x.id === data.hostId ? ' · host' : '')).join(' · ')));
+    const chat = E('section', 'jwpm-view jwpm-chat-view');
+    chat.append(E('h3', '', 'CHAT DA SALA'));
+
+    const roster = E('div', 'jwpm-people');
+    const inviteTargets = Array.isArray(data.onlineMembers) ? data.onlineMembers : (data.members || []);
+    for (const person of inviteTargets) {
+      const memberId = person.id ?? person.member_id;
+      const name = String(person.name || person.member_name || 'Membro');
+      const row = E('div', 'jwpm-person');
+      row.append(B(name + (String(memberId) === String(data.hostId) ? ' · host' : ''), () => inviteMember(memberId), 'jwpm-member-link'));
+      if (memberId != null && String(memberId) !== String(rt.jojoMember?.id || '')) {
+        row.append(B('Convidar', () => inviteMember(memberId), 'act jwpm-invite-button'));
+      }
+      roster.append(row);
+    }
     const messages = E('div', 'jwpm-messages');
     for (const msg of data.messages || []) {
-      const line = E('article', 'jwpm-message'); line.append(E('strong', '', msg.name));
-      line.append(E('p', '', Number.isInteger(msg.timecode) ? ('⏱ Sync Point · ' + String(Math.floor(msg.timecode / 60)).padStart(2, '0') + ':' + String(msg.timecode % 60).padStart(2, '0')) : msg.body));
-      if (msg.member === rt.jojoMember?.id || data.isHost || rt.jojoIsAdmin()) line.append(B('Excluir', async () => { try { const out = await api('delete_message', { room, message_id: msg.id }); renderParty(out.party); } catch (error) { say(error.message); } }));
+      const line = E('article', 'jwpm-message');
+      const author = E('div', 'jwpm-message-author');
+      author.append(B(msg.name || 'Membro', () => inviteMember(msg.member), 'jwpm-member-link'));
+      if (msg.member != null && String(msg.member) !== String(rt.jojoMember?.id || '')) {
+        author.append(B('Convidar', () => inviteMember(msg.member), 'act jwpm-invite-button'));
+      }
+      line.append(author);
+      if (msg.gif?.url) {
+        const img = E('img', 'jwpm-message-gif');
+        img.src = msg.gif.url; img.alt = msg.gif.label || 'GIF'; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
+        line.append(img);
+      } else {
+        line.append(E('p', '', Number.isInteger(msg.timecode)
+          ? ('⏱ Sync Point · ' + String(Math.floor(msg.timecode / 60)).padStart(2, '0') + ':' + String(msg.timecode % 60).padStart(2, '0'))
+          : (msg.body || '')));
+      }
+      if (msg.member === rt.jojoMember?.id || data.isHost || rt.jojoIsAdmin()) {
+        line.append(B('Excluir', async () => {
+          try { const out = await api('delete_message', { room, message_id: msg.id }); renderParty(out.party); }
+          catch (error) { say(error.message); }
+        }));
+      }
       messages.append(line);
     }
     if (!messages.childElementCount) messages.append(E('p', 'jc-note', 'Comece a conversa com seus amigos.'));
-    const form = E('form', 'jwpm-message-form'), input = E('input'); input.maxLength = 500; input.required = true; input.placeholder = 'Converse com a sala…'; input.value = draft;
-    const send = E('button', 'act primary', 'Enviar'); send.type = 'submit'; form.append(input, send); form.onsubmit = event => { event.preventDefault(); sendMessage(input); };
-    chat.append(messages, form, E('p', 'jc-note', data.sync?.syncable && options.canSync?.() ? 'Player compatível com sincronização.' : 'Chat e fila funcionam mesmo sem sincronização automática.'), B('⏱ Enviar Sync Point', syncPoint, 'act'));
-    if (data.sync?.syncable && options.canSync?.() && !data.isHost) chat.append(B(follow ? 'Parar de acompanhar' : 'Acompanhar anfitrião', () => { follow = !follow; if (follow && data.sync) applyRemote(data.sync); renderParty(party); }, 'act'));
 
-    const queueView = E('section', 'jwpm-view'); queueView.hidden = tab !== 'queue';
+    const form = E('form', 'jwpm-message-form');
+    const input = E('input'); input.maxLength = 500; input.required = true;
+    input.placeholder = 'Converse com a sala…'; input.value = draft;
+    const gifButton = B('GIF', openGifPicker, 'act jwpm-gif-button');
+    const send = E('button', 'act primary', 'Enviar'); send.type = 'submit';
+    form.append(input, gifButton, send);
+    form.onsubmit = event => { event.preventDefault(); sendMessage(input); };
+    chat.append(roster, messages, form,
+      E('p', 'jc-note', data.sync?.syncable && options.canSync?.()
+        ? 'Player compatível com sincronização.'
+        : 'Chat e fila funcionam mesmo sem sincronização automática.'),
+      B('⏱ Enviar Sync Point', syncPoint, 'act jwpm-sync-button'));
+    if (data.sync?.syncable && options.canSync?.() && !data.isHost) {
+      chat.append(B(follow ? 'Parar de acompanhar' : 'Acompanhar anfitrião', () => {
+        follow = !follow;
+        if (follow && data.sync) applyRemote(data.sync);
+        renderParty(party);
+      }, 'act'));
+    }
+
+    const queueView = E('section', 'jwpm-view jwpm-queue-view');
+    queueView.append(E('h3', '', 'FILA DA SALA'));
     const queue = E('div', 'jwpm-queue');
     for (const item of data.queue || []) {
       const row = E('article', 'jwpm-queue-item'), meta = E('div', 'jwpm-queue-meta');
       addThumb(row, item.cover_url, item.title);
-      meta.append(E('strong', '', item.title), E('small', 'jc-note', [item.type === 'external' ? 'Link externo' : 'Biblioteca', item.company, item.event_date].filter(Boolean).join(' · ')));
+      meta.append(E('strong', '', item.title), E('small', 'jc-note',
+        [item.type === 'external' ? 'Link externo' : 'Biblioteca', item.company, item.event_date].filter(Boolean).join(' · ')));
       if (item.current) meta.append(E('span', 'jwpm-current', 'TOCANDO'));
       const actions = E('div', 'jwpm-item-actions');
-      if (data.isHost || rt.jojoIsAdmin() || item.current) actions.append(B(item.current && !data.isHost ? '▶ Abrir atual' : '▶ Assistir', () => item.current && !data.isHost ? options.onPlayItem?.(item, room) : chooseItem(item), 'act primary'));
-      if (data.isHost || rt.jojoIsAdmin() || item.added_by === rt.jojoMember?.id) actions.append(B('Remover', async () => { try { const out = await api('queue_remove', { room, item_id: item.id }); renderParty(out.party); } catch (error) { say(error.message); } }, 'act'));
+      if (data.isHost || rt.jojoIsAdmin() || item.current) {
+        actions.append(B(item.current && !data.isHost ? '▶ Abrir atual' : '▶ Assistir',
+          () => item.current && !data.isHost ? options.onPlayItem?.(item, room) : chooseItem(item), 'act primary'));
+      }
+      if (data.isHost || rt.jojoIsAdmin() || item.added_by === rt.jojoMember?.id) {
+        actions.append(B('Remover', async () => {
+          try { const out = await api('queue_remove', { room, item_id: item.id }); renderParty(out.party); }
+          catch (error) { say(error.message); }
+        }, 'act'));
+      }
       row.append(meta, actions); queue.append(row);
     }
     if (!queue.childElementCount) queue.append(E('p', 'jc-note', 'A fila está vazia. Pesquise um show ou cole um link externo.'));
-    const search = E('input'); search.type = 'search'; search.className = 'jwpm-search'; search.value = query; search.placeholder = 'Buscar shows na Biblioteca…';
+
+    const search = E('input'); search.type = 'search'; search.className = 'jwpm-search';
+    search.value = query; search.placeholder = 'Buscar shows na Biblioteca…';
     const results = E('div', 'jwpm-search-results');
+    let searchPage = 1;
+    const searchPagination = E('div', 'jwpm-search-pagination');
+    const previousPage = B('← Anterior', () => { if (searchPage > 1) { searchPage--; drawSearch(); } }, 'act');
+    const pageLabel = E('span', 'jwpm-page-label', 'Página 1');
+    const nextPage = B('Próxima →', () => { searchPage++; drawSearch(); }, 'act');
+    searchPagination.append(previousPage, pageLabel, nextPage);
+
     async function drawSearch() {
       results.replaceChildren(E('p', 'jc-note', 'Pesquisando catálogo…'));
-      try { const rows = await getCatalog(), q = search.value.trim().toLowerCase(); const found = rows.filter(row => !q || [row.title, row._company || row.company, row.date].join(' ').toLowerCase().includes(q)).sort((a,b) => String(b.date).localeCompare(String(a.date))).slice(0,10); results.replaceChildren();
-        for (const row of found) results.append((() => {
+      try {
+        const rows = await getCatalog(), q = search.value.trim().toLowerCase();
+        const found = rows.filter(row => !q || [row.title, row._company || row.company, row.date].join(' ').toLowerCase().includes(q))
+          .sort((a,b) => String(b.date).localeCompare(String(a.date)));
+        const totalPages = Math.max(1, Math.ceil(found.length / 15));
+        searchPage = Math.max(1, Math.min(searchPage, totalPages));
+        const pageRows = found.slice((searchPage - 1) * 15, searchPage * 15);
+        results.replaceChildren();
+        for (const row of pageRows) {
           const item = E('article', 'jwpm-search-result');
           const company = rt.names?.[row._company || row.company] || row._company || row.company || 'Wrestling';
           addThumb(item, (rt.eventImage?.(row) || [])[0] || '', row.title);
           const copy = E('div', 'jwpm-search-copy');
           copy.append(E('strong', '', row.title), E('small', 'jc-note', company + ' · ' + row.date));
           item.append(copy, B('＋ Adicionar à fila', () => addEvent(row), 'act'));
-          return item;
-        })());
-        if (!found.length) results.append(E('p','jc-note','Nenhum show encontrado no catálogo.'));
-      } catch (error) { results.replaceChildren(E('p','jc-note',error.message)); }
+          results.append(item);
+        }
+        if (!found.length) results.append(E('p', 'jc-note', 'Nenhum show encontrado no catálogo.'));
+        pageLabel.textContent = 'Página ' + searchPage + ' de ' + totalPages + ' · 15 por página';
+        previousPage.disabled = searchPage <= 1;
+        nextPage.disabled = searchPage >= totalPages;
+      } catch (error) { results.replaceChildren(E('p', 'jc-note', error.message)); }
     }
-    let debounce = null; search.addEventListener('input', () => { query = search.value; clearTimeout(debounce); debounce = setTimeout(drawSearch, 250); });
-    const title = E('input'); title.className = 'jwpm-external-title'; title.maxLength = 180; title.placeholder = 'Nome do conteúdo (opcional)'; title.value = extTitle;
-    const link = E('input'); link.className = 'jwpm-external-url'; link.type = 'url'; link.required = true; link.placeholder = 'https://site.com/player…'; link.value = extUrl;
-    title.addEventListener('input', () => extTitle = title.value); link.addEventListener('input', () => extUrl = link.value);
-    queueView.append(queue, E('h3', '', 'Buscar shows na Biblioteca'), search, results, E('h3', '', 'Adicionar player externo'), E('p', 'jc-note', 'O player carrega diretamente do site de origem. O JOJO não recebe nem hospeda o vídeo.'), title, link, B('＋ Adicionar link à fila', () => addExternal(title, link), 'act primary'));
-    views.append(chat, queueView); content.replaceChildren(controls, tabs, views);
+    let debounce = null;
+    search.addEventListener('input', () => { query = search.value; searchPage = 1; clearTimeout(debounce); debounce = setTimeout(drawSearch, 250); });
+
+    const title = E('input'); title.className = 'jwpm-external-title'; title.maxLength = 180;
+    title.placeholder = 'Nome do conteúdo (opcional)'; title.value = extTitle;
+    const link = E('input'); link.className = 'jwpm-external-url'; link.type = 'url'; link.required = true;
+    link.placeholder = 'https://site.com/player…'; link.value = extUrl;
+    title.addEventListener('input', () => extTitle = title.value);
+    link.addEventListener('input', () => extUrl = link.value);
+    queueView.append(queue, E('h3', '', 'Buscar shows na Biblioteca'), search, results, searchPagination,
+      E('h3', '', 'Adicionar player externo'),
+      E('p', 'jc-note', 'O player carrega diretamente do site de origem. O JOJO não recebe nem hospeda o vídeo.'),
+      title, link, B('＋ Adicionar link à fila', () => addExternal(title, link), 'act primary'));
+    views.append(queueView, chat);
+    content.replaceChildren(controls, views);
     if (query) drawSearch();
   }
 
   function renderList(rows = []) {
     signalRoomState(false);
+    root.closest('.jwpm-page')?.classList.remove('is-room');
     content.replaceChildren();
-    head.replaceChildren(E('small', 'jc-kicker', 'JOJO WATCH PARTY'), E('h2', '', 'SALAS'));
+    head.replaceChildren(E('small', 'jc-kicker', 'JOJO WATCH PARTY'), E('h2', '', 'Criar sala ou entrar com código'));
 
-    const name = E('input');
-    name.maxLength = 60;
-    name.placeholder = 'Nome da sala (ex.: NXT com amigos)';
-    const create = B('＋ Criar sala', async () => {
-      if (busy) return;
-      busy = true;
-      try {
-        const out = await api('create', { name: name.value.trim() || 'Sala de exibição' });
-        enter(out.party);
-      } catch (error) {
-        say(error.message);
-      } finally {
-        busy = false;
-      }
-    }, 'act primary');
-    const createBox = E('section', 'jwpm-add-section jwpm-create-box');
+    const createBox = E('form', 'jwpm-add-section jwpm-create-box');
+    const name = E('input'); name.maxLength = 60; name.required = true;
+    name.placeholder = 'Nome da sala (ex.: Sexta de SmackDown)';
+    const privateOnly = E('input'); privateOnly.type = 'checkbox'; privateOnly.checked = true;
+    const privacyLabel = E('label', 'jwpm-private-toggle');
+    privacyLabel.append(privateOnly, E('span', '', 'Sala privada · somente com código'));
+    const createPassword = E('input'); createPassword.type = 'password'; createPassword.maxLength = 128;
+    createPassword.autocomplete = 'new-password'; createPassword.placeholder = 'Senha da sala (opcional)';
+    const create = E('button', 'act primary', '＋ Criar sala e abrir player'); create.type = 'submit';
     createBox.append(
       E('h3', '', 'Criar sala'),
-      E('p', 'jc-note', 'Abra uma sala e compartilhe o código com seus amigos.'),
-      name,
-      create
+      E('p', 'jc-note', 'Abra uma sala privada ou pública. Defina uma senha para restringir ainda mais a entrada.'),
+      name, privacyLabel, createPassword, create
     );
+    createBox.onsubmit = async event => {
+      event.preventDefault();
+      if (busy) return;
+      busy = true; create.disabled = true;
+      try {
+        const out = await api('create', {
+          name: name.value.trim() || 'Sala de exibição',
+          is_private: !!privateOnly.checked,
+          password: createPassword.value
+        });
+        enter(out.party);
+      } catch (error) { say(error.message); }
+      finally { busy = false; create.disabled = false; }
+    };
 
     const joinBox = E('form', 'jwpm-add-section jwpm-join-box');
-    joinBox.append(
-      E('h3', '', 'Entrar na sala de um amigo'),
-      E('p', 'jc-note', 'Cole o código que o anfitrião compartilhou com você.')
-    );
-    const code = E('input');
-    code.maxLength = 64;
-    code.required = true;
-    code.placeholder = 'Código da sala';
-    code.autocomplete = 'off';
-    code.spellcheck = false;
-    const join = E('button', 'act primary', 'Entrar');
-    join.type = 'submit';
-    joinBox.append(code, join);
+    const code = E('input'); code.maxLength = 64; code.required = true;
+    code.placeholder = 'Código da sala'; code.autocomplete = 'off'; code.spellcheck = false;
+    const joinPassword = E('input'); joinPassword.type = 'password'; joinPassword.maxLength = 128;
+    joinPassword.autocomplete = 'current-password'; joinPassword.placeholder = 'Senha (se a sala exigir)';
+    const join = E('button', 'act primary', 'Entrar na sala'); join.type = 'submit';
+    joinBox.append(E('h3', '', 'Entrar em uma sala'), E('p', 'jc-note', 'Cole o código compartilhado pelo anfitrião.'),
+      code, joinPassword, join);
     joinBox.onsubmit = async event => {
       event.preventDefault();
       if (busy) return;
-      busy = true;
+      busy = true; join.disabled = true;
       try {
-        const out = await api('join', { room: code.value.trim() });
+        const out = await api('join', { room: code.value.trim(), password: joinPassword.value });
         enter(out.party);
-      } catch (error) {
-        say(error.message);
-      } finally {
-        busy = false;
-      }
+      } catch (error) { say(error.message); }
+      finally { busy = false; join.disabled = false; }
     };
 
     const lobby = E('div', 'jwpm-lobby-grid');
     lobby.append(createBox, joinBox);
 
     const roomsHeading = E('div', 'jwpm-section-head');
-    roomsHeading.append(E('h3', '', 'Salas abertas'), B('↻ Atualizar salas', loadList, 'act'));
+    roomsHeading.append(E('h3', '', 'Salas públicas'), B('↻ Atualizar salas', loadList, 'act'));
     const list = E('div', 'jwpm-room-list');
-    if (!rows.length) {
-      list.append(E('p', 'jc-note jwpm-empty', 'Nenhuma sala aberta agora. Crie a sua ou entre com um código de convite.'));
-    }
+    if (!rows.length) list.append(E('p', 'jc-note jwpm-empty', 'Nenhuma sala pública aberta. Crie a sua ou entre com um código de convite.'));
     for (const item of rows) {
       const row = E('article', 'jwpm-room-row');
-      const icon = E('span', 'jwpm-room-icon', '🎬');
+      const icon = E('span', 'jwpm-room-icon', item.has_password ? '🔒' : '🎬');
       const copy = E('div', 'jwpm-room-copy');
-      copy.append(
-        E('strong', '', item.name),
-        E('small', 'jc-note', (item.host_name || 'Anfitrião') + ' · ' + item.online + ' online')
-      );
+      copy.append(E('strong', '', item.name),
+        E('small', 'jc-note', (item.host_name || 'Anfitrião') + ' · ' + item.online + ' online'));
       row.append(icon, copy, B('Entrar', async () => {
         try {
-          const out = await api('join', { room: item.id });
+          let password = '';
+          if (item.has_password || item.requires_password) {
+            password = window.prompt('Senha da sala:') || '';
+            if (!password) return;
+          }
+          const out = await api('join', { room: item.id, password });
           enter(out.party);
-        } catch (error) {
-          say(error.message);
-        }
+        } catch (error) { say(error.message); }
       }, 'act primary'));
       list.append(row);
     }
     content.append(lobby, roomsHeading, list);
+    say('Crie sua sala ou entre com o código recebido.');
   }
   async function loadList(){if(!valid()||room)return;try{const out=await api('list');if(valid()&&!room)renderList(out.rooms||[]);}catch(error){say(error.message);}if(valid()&&!room)listTimer=setTimeout(loadList,15000);}
-  function enter(next){stop();room=next.room;party=next;follow=false;tab='chat';activeItemKey='';renderParty(next);refresh();}
+  function enter(next) {
+    stop(); room = next.room; party = next; follow = false; tab = 'chat'; activeItemKey = '';
+    renderParty(next); refresh();
+    if (options.prefillEvent) {
+      const pending = options.prefillEvent; options.prefillEvent = null;
+      Promise.resolve().then(() => addEvent(pending.row || pending, pending.source_url || pending._partySourceUrl || ''));
+    }
+  }
   async function showList({leave=true}={}){stop();const previous=room;if(leave&&previous){try{await api('leave',{room:previous});}catch(error){say(error.message);return;}}room='';party=null;follow=false;activeItemKey='';options.onClearPlayer?.();try{const out=await api('list');renderList(out.rooms||[]);}catch(error){renderList([]);say(error.message);}if(valid()&&!room)listTimer=setTimeout(loadList,15000);}
   async function dispose({leave=true}={}){if(!alive)return;alive=false;stop();if(leave&&room&&token===rt.jojoMemberSession?.token){try{await api('leave',{room});}catch(_){}}}
   if(options.invite)api('join',{room:options.invite}).then(out=>{if(valid())enter(out.party);}).catch(error=>{say(error.message);showList();});else loadList();
