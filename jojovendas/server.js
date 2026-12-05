@@ -619,7 +619,7 @@ app.post('/api/ppv/session/exchange', async (req, res) => {
 
 app.post('/api/ppv/session/redeem', async (req, res) => {
     const ticket = String(req.body?.ticket || '');
-    if (ticket.length < 40 || ticket.length > 100) return res.status(400).json({ success: false, message: 'Convite PPV inválido.' });
+    if (ticket.length < 40 || ticket.length > 100 || ticket.startsWith('jwac_')) return res.status(400).json({ success: false, message: 'Convite PPV inválido.' });
     try {
         const token = ppvRandomToken();
         const result = await db.tx(async client => {
@@ -2038,7 +2038,7 @@ app.post('/api/ppv/watch/login', async (req, res) => {
             // A separate short-lived ticket lets this Watch page re-check the
             // same member's entitlement after checkout, without exposing the
             // Oracle token or treating a checkout ticket as video authorization.
-            const accessStatusToken = ppvRandomToken();
+            const accessStatusToken = 'jwac_' + ppvRandomToken();
             await db.rows(`INSERT INTO public.ppv_login_tickets
                 (ticket_hash,member_id,member_name,product_id,oracle_token_ciphertext,expires_at)
                 VALUES ($1,$2,$3,NULL,$4,NOW()+INTERVAL '30 minutes')`,
@@ -2086,7 +2086,7 @@ app.post('/api/ppv/watch/access-status', async (req, res) => {
     const statusToken = String(req.body?.access_status_token || '');
     if (!/^[a-f0-9]{16}$/.test(hostToken) ||
         !/^[A-Za-z0-9_-]{20,64}$/.test(pathToken) ||
-        !/^[A-Za-z0-9_-]{40,100}$/.test(statusToken)) {
+        !/^jwac_[A-Za-z0-9_-]{40,100}$/.test(statusToken)) {
         return res.status(400).json({ success:false, message:'Verificação de acesso inválida.' });
     }
     try {
@@ -2094,7 +2094,7 @@ app.post('/api/ppv/watch/access-status', async (req, res) => {
         if (!event) return res.status(404).json({ success:false, message:'Evento JOJO WATCH não encontrado.' });
         const pending = await db.one(`SELECT member_id,member_name,oracle_token_ciphertext
             FROM public.ppv_login_tickets
-            WHERE ticket_hash=$1 AND product_id IS NULL AND expires_at>NOW()
+            WHERE ticket_hash=$1 AND product_id IS NULL AND consumed_at IS NULL AND expires_at>NOW()
             LIMIT 1`, [ppvHash(statusToken)]);
         if (!pending) return res.status(410).json({ success:false, message:'A verificação automática expirou. Entre novamente no JOJO WATCH.' });
 
@@ -2114,10 +2114,18 @@ app.post('/api/ppv/watch/access-status', async (req, res) => {
         }
 
         const ticket = ppvRandomToken();
-        await db.rows(`INSERT INTO public.ppv_watch_tickets
-            (ticket_hash,member_id,member_name,event_id,oracle_token_ciphertext,expires_at)
-            VALUES ($1,$2,$3,$4,$5,NOW()+INTERVAL '90 seconds')`,
-            [ppvHash(ticket),String(member.id),ppvSafeText(member.name,120),event.event_id,pending.oracle_token_ciphertext]);
+        const issued = await db.tx(async client => {
+            const locked = await client.query(`UPDATE public.ppv_login_tickets SET consumed_at=NOW()
+                WHERE ticket_hash=$1 AND product_id IS NULL AND consumed_at IS NULL AND expires_at>NOW()
+                RETURNING ticket_hash`, [ppvHash(statusToken)]);
+            if (!locked.rows.length) return false;
+            await client.query(`INSERT INTO public.ppv_watch_tickets
+                (ticket_hash,member_id,member_name,event_id,oracle_token_ciphertext,expires_at)
+                VALUES ($1,$2,$3,$4,$5,NOW()+INTERVAL '90 seconds')`,
+                [ppvHash(ticket),String(member.id),ppvSafeText(member.name,120),event.event_id,pending.oracle_token_ciphertext]);
+            return true;
+        });
+        if (!issued) return res.status(410).json({ success:false, message:'Esta verificação já foi utilizada. Entre novamente no JOJO WATCH.' });
         return res.json({ success:true, access:true, ticket });
     } catch (err) {
         console.error('[PPV WATCH] entitlement recheck:', err.response?.data || err.message);
