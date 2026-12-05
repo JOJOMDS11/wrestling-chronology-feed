@@ -1,12 +1,12 @@
 /* JOJO WATCH — chat lateral dedicado ao computador.
    O modo TV é intencionalmente excluído: dailymotion-tv.css controla a tela da TV. */
 @media (min-width: 761px) {
-  body:not(.jw-dailymotion-tv) #jwLiveGrid {
+  body:not(.jw-dailymotion-tv):not(.jw-tv-runtime) #jwLiveGrid {
     grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
     align-items: start;
   }
 
-  body:not(.jw-dailymotion-tv) #jwChatColumn {
+  body:not(.jw-dailymotion-tv):not(.jw-tv-runtime) #jwChatColumn {
     position: sticky;
     top: 14px;
     display: flex;
@@ -18,14 +18,14 @@
     scrollbar-width: thin;
   }
 
-  body:not(.jw-dailymotion-tv) #jwChatColumn .jojoChatMessages {
+  body:not(.jw-dailymotion-tv):not(.jw-tv-runtime) #jwChatColumn .jojoChatMessages {
     height: clamp(220px, calc(100vh - 470px), 520px);
     min-height: 220px;
     max-height: calc(100vh - 470px);
     flex: 0 0 auto;
   }
 
-  body:not(.jw-dailymotion-tv) #jwChatColumn .jojoChatForm {
+  body:not(.jw-dailymotion-tv):not(.jw-tv-runtime) #jwChatColumn .jojoChatForm {
     position: sticky;
     bottom: 0;
     padding: 8px 0;
@@ -35,13 +35,13 @@
 
 /* Em telas estreitas, o chat permanece abaixo do player, sem alterar o layout da TV. */
 @media (max-width: 760px) {
-  body:not(.jw-dailymotion-tv) #jwChatColumn {
+  body:not(.jw-dailymotion-tv):not(.jw-tv-runtime) #jwChatColumn {
     position: static;
     max-height: none;
     overflow: visible;
   }
 
-  body:not(.jw-dailymotion-tv) #jwChatColumn .jojoChatMessages {
+  body:not(.jw-dailymotion-tv):not(.jw-tv-runtime) #jwChatColumn .jojoChatMessages {
     height: 300px;
     max-height: 45vh;
     min-height: 180px;

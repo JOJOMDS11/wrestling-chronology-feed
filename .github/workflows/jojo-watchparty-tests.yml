@@ -15,6 +15,11 @@ on:
       - 'index.html'
       - 'jojo-watch.html'
       - 'assets/push2fast/ppv-watch.js'
+      - 'assets/push2fast/ppv-watch.css'
+      - 'assets/push2fast/ppv-watch-pc-chat.css'
+      - 'assets/push2fast/dailymotion-tv.js'
+      - 'assets/push2fast/ppv-watch-login.js'
+      - 'tests/test-dailymotion-tv.js'
       - 'jojovendas/server.js'
       - 'jojo_chat.py'
       - 'tests/test-watchparty-ui.mjs'
@@ -32,6 +37,11 @@ on:
       - 'index.html'
       - 'jojo-watch.html'
       - 'assets/push2fast/ppv-watch.js'
+      - 'assets/push2fast/ppv-watch.css'
+      - 'assets/push2fast/ppv-watch-pc-chat.css'
+      - 'assets/push2fast/dailymotion-tv.js'
+      - 'assets/push2fast/ppv-watch-login.js'
+      - 'tests/test-dailymotion-tv.js'
       - 'jojovendas/server.js'
       - 'jojo_chat.py'
       - 'tests/test-watchparty-ui.mjs'
@@ -60,7 +70,9 @@ jobs:
             assets/push2fast/watch-room.js \
             assets/push2fast/account.js \
             assets/push2fast/home.js \
-            assets/push2fast/ppv-watch.js; do
+            assets/push2fast/ppv-watch.js \
+            assets/push2fast/ppv-watch-login.js \
+            assets/push2fast/dailymotion-tv.js; do
             node --check --input-type=module < "$file"
           done
           node --check jojovendas/server.js
@@ -69,4 +81,5 @@ jobs:
       - name: Run Watch Party and Elite invitations tests
         run: |
           node tests/test-watchparty-ui.mjs
+          node tests/test-dailymotion-tv.js
           python3 tests/test_elite_referrals.py

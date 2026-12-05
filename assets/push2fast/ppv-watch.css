@@ -6,3 +6,196 @@
 
 /* JOJO WATCH · abas independentes das salas privadas */
 .jw-rooms #jwRoomList{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.jw-rooms .jw-room-tab{border:1px solid #665477;background:#211b2b;color:#ddd3ec;border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:700}.jw-rooms .jw-room-tab[aria-pressed="true"]{background:#604487;border-color:#b99ae8;color:#fff;box-shadow:inset 0 -2px #e7c65c}.jw-rooms #jwRoomPanel{margin-top:10px;border:1px solid #514365;border-radius:10px;padding:12px;background:#201a2c}.jw-rooms #jwRoomTitle{display:block;margin:0 0 10px;padding:0 0 9px;border-bottom:1px solid #514365;font-size:16px}
+
+
+
+/* JOJO WATCH · referência oficial FINAL BATTLE — PC */
+body:not(.jw-tv-runtime){background-color:#09070e;background-image:radial-gradient(rgba(157,119,197,.12) .7px,transparent .7px),radial-gradient(ellipse at 50% -15%,#2b1640 0,transparent 52%);background-size:9px 9px,100% 100%;background-repeat:repeat,no-repeat}
+body:not(.jw-tv-runtime) .jw-topbar{height:auto;min-height:66px;padding:12px clamp(18px,4vw,58px);background:rgba(15,11,21,.96);border-bottom:1px solid #3b2b4b}
+body:not(.jw-tv-runtime) .jw-brand{font-family:"Red Hat Display",Inter,system-ui,sans-serif;font-size:21px;letter-spacing:.08em}
+body:not(.jw-tv-runtime) .jw-brand b{color:#e4c371}
+body:not(.jw-tv-runtime) .jw-top-meta{gap:9px}
+body:not(.jw-tv-runtime) #jwAccount{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid #4b4056;border-radius:999px;background:#211e27;color:#cbc3d5;font-size:12px}
+body:not(.jw-tv-runtime) #jwAccount:before{content:"";width:7px;height:7px;border-radius:50%;background:#34d399}
+body:not(.jw-tv-runtime) .jw-top-meta button{border:1px solid #514260;border-radius:8px;background:#2c2931;color:#e7e0ec;padding:9px 13px;font:700 12px Ubuntu,system-ui,sans-serif;cursor:pointer;transition:border-color .12s,color .12s}
+body:not(.jw-tv-runtime) .jw-top-meta button:hover{border-color:#d0bcff;color:#f4eaff}
+body:not(.jw-tv-runtime) .jw-shell{width:min(1600px,calc(100% - 48px));margin:30px auto 48px}
+body:not(.jw-tv-runtime) .jw-event-head{display:block;margin:0 0 17px;padding:0 2px}
+body:not(.jw-tv-runtime) .jw-event-head .jw-poster{display:none}
+body:not(.jw-tv-runtime) .jw-event-copy .jw-kicker{margin:0 0 7px;color:#e4c371;font:800 11px/1.3 Ubuntu,sans-serif;letter-spacing:.14em}
+body:not(.jw-tv-runtime) .jw-event-copy h1{margin:0;color:#f4eef8;font:800 clamp(28px,3vw,38px)/1.1 "Red Hat Display",Inter,sans-serif;letter-spacing:-.03em}
+body:not(.jw-tv-runtime) .jw-description{max-width:900px;margin-top:8px;font-size:13px;color:#c4b8ce}
+body:not(.jw-tv-runtime) .jw-meta{font-size:12px;color:#a99ab5}
+body:not(.jw-tv-runtime) #jwLiveGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,380px);gap:18px;align-items:start;margin-top:0}
+body:not(.jw-tv-runtime) .jojoLivePlayer,body:not(.jw-tv-runtime) .jojoLiveChat{min-width:0;padding:16px;border:1px solid #40344f;border-radius:14px;background:linear-gradient(145deg,rgba(33,30,39,.98),rgba(21,16,29,.98));box-shadow:0 12px 34px rgba(0,0,0,.18);color:#f4eef8}
+body:not(.jw-tv-runtime) .jw-player-overview{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 0 12px;border-bottom:1px solid #494453}
+body:not(.jw-tv-runtime) .jw-player-overview-title{display:flex;align-items:center;gap:10px;min-width:0}
+body:not(.jw-tv-runtime) .jw-player-overview-title h2{margin:0;color:#f4eef8;font:700 16px/22px "Red Hat Display",Inter,sans-serif;overflow-wrap:anywhere}
+body:not(.jw-tv-runtime) .jw-session-label{color:#b9aabd;font-size:11px}
+body:not(.jw-tv-runtime) .jw-state{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid #66563a;border-radius:999px;color:#e4c371;font:800 10px/1.2 Ubuntu,sans-serif;letter-spacing:.08em}
+body:not(.jw-tv-runtime) .jw-state.live{border-color:#276b54;color:#5bd2a0}
+body:not(.jw-tv-runtime) .jw-state.closed{border-color:#693a4b;color:#ff9caf}
+body:not(.jw-tv-runtime) .jw-player-reaction-strip{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:10px 0 12px;border-bottom:1px solid #494453;color:#b9aabd;font-size:12px}
+body:not(.jw-tv-runtime) .jw-player-reaction-strip button{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid #494453;border-radius:999px;background:#2c2931;color:#e7e0ec;font:700 11px Ubuntu,sans-serif;cursor:pointer}
+body:not(.jw-tv-runtime) .jw-player-reaction-strip button.is-selected{border-color:#a078ff;background:#4a3570;color:#fff}
+body:not(.jw-tv-runtime) .jw-player-reaction-strip button#jwReactionLagPC.is-selected{border-color:#b96b66;background:#512a35}
+body:not(.jw-tv-runtime) .jw-player-reaction-strip b{font:600 11px "Spline Sans Mono",monospace}
+body:not(.jw-tv-runtime) .jw-player-reaction-strip small{flex:1 1 100%;color:#9688a1;font-size:10px}
+body:not(.jw-tv-runtime) #jwPlayerChoices{display:flex;gap:7px;flex-wrap:wrap;padding:12px 0;margin:0;border:0;background:transparent}
+body:not(.jw-tv-runtime) #jwPlayerChoices[hidden]{display:none!important}
+body:not(.jw-tv-runtime) #jwPlayerChoices .jw-player-choice{padding:7px 11px;border:1px solid #59476e;border-radius:8px;background:#21152d;color:#dcd2e7;font:700 11px Ubuntu,sans-serif}
+body:not(.jw-tv-runtime) #jwPlayerChoices .jw-player-choice.is-active{border-color:#e4c371;background:#4b3569;color:#fff;box-shadow:inset 0 -2px #e4c371}
+body:not(.jw-tv-runtime) .jw-stage-shell{overflow:hidden;border:1px solid #494453;border-radius:11px;background:#0f0d15}
+body:not(.jw-tv-runtime) .jw-stage-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;background:#17131e;border-bottom:1px solid #383040;color:#c6b8d3;font:600 11px "Spline Sans Mono",monospace}
+body:not(.jw-tv-runtime) #jwSourceLabel{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body:not(.jw-tv-runtime) #jwPlaybackTime{flex:0 0 auto;color:#e4c371}
+body:not(.jw-tv-runtime) #jwStage{position:relative;width:100%;height:auto;aspect-ratio:16/9;min-height:0;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#030205;overflow:hidden}
+body:not(.jw-tv-runtime) #jwStage video,body:not(.jw-tv-runtime) #jwStage iframe{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0;max-height:none;aspect-ratio:auto;object-fit:contain;background:#030205}
+body:not(.jw-tv-runtime) #jwStage .jw-placeholder{width:100%;height:100%;min-height:0;padding:24px;background:radial-gradient(ellipse at center,#251333 0,#09060d 70%)}
+body:not(.jw-tv-runtime) .jw-stage-bottombar{padding:9px 12px 10px;border-top:1px solid #302638;background:#15101d}
+body:not(.jw-tv-runtime) .jw-stage-progress-row{display:flex;justify-content:space-between;gap:10px;margin-bottom:7px;color:#a99ab5;font:600 10px "Spline Sans Mono",monospace}
+body:not(.jw-tv-runtime) #jwPlaybackProgress{display:block;width:100%;height:5px;border:0;border-radius:999px;overflow:hidden;background:#37333c;accent-color:#a078ff}
+body:not(.jw-tv-runtime) #jwPlaybackProgress::-webkit-progress-bar{background:#37333c;border-radius:999px}
+body:not(.jw-tv-runtime) #jwPlaybackProgress::-webkit-progress-value{background:#a078ff;border-radius:999px}
+body:not(.jw-tv-runtime) #jwPlaybackProgress::-moz-progress-bar{background:#a078ff;border-radius:999px}
+body:not(.jw-tv-runtime) .jw-tv-only{display:none!important}
+body:not(.jw-tv-runtime) .jw-player-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:12px 0 0;border-top:0}
+body:not(.jw-tv-runtime) .jw-player-tools button,body:not(.jw-tv-runtime) .jw-player-tools a{min-height:34px;padding:7px 10px;border:1px solid #514260;border-radius:8px;background:#2c2931;color:#e7e0ec;font:700 11px Ubuntu,sans-serif;text-decoration:none;cursor:pointer}
+body:not(.jw-tv-runtime) .jw-player-tools button:hover,body:not(.jw-tv-runtime) .jw-player-tools a:hover{border-color:#d0bcff}
+body:not(.jw-tv-runtime) #jwPlayerMessage{flex:1 1 100%;padding-top:2px;color:#a99ab5;font-size:11px}
+body:not(.jw-tv-runtime) .jw-player-tools .jw-party-source-link.is-active{display:inline-flex}
+body:not(.jw-tv-runtime) .jw-community-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 0 12px;border-bottom:1px solid #494453}
+body:not(.jw-tv-runtime) .jw-community-heading h2{margin:0;color:#f4eef8;font:800 15px "Red Hat Display",Inter,sans-serif;letter-spacing:.06em}
+body:not(.jw-tv-runtime) #jwCommunityOnline{padding:5px 8px;border:1px solid #494453;border-radius:999px;color:#a99ab5;font:600 10px "Spline Sans Mono",monospace}
+body:not(.jw-tv-runtime) #jwChatColumn{position:sticky;top:14px;display:flex;flex-direction:column;max-height:calc(100vh - 28px);overflow:hidden;overscroll-behavior:contain}
+body:not(.jw-tv-runtime) #jwChatColumn[hidden]{display:none!important}
+body:not(.jw-tv-runtime) .jw-sidebar-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px 0 10px;padding:4px;border:1px solid #494453;border-radius:9px;background:#0f0d15}
+body:not(.jw-tv-runtime) .jw-sidebar-tabs button{min-width:0;padding:9px 5px;border:1px solid transparent;border-radius:7px;background:transparent;color:#b9aabd;font:800 10px Ubuntu,sans-serif;letter-spacing:.015em;white-space:nowrap;cursor:pointer}
+body:not(.jw-tv-runtime) .jw-sidebar-tabs button.is-active{border-color:#9676b5;background:#513b70;color:#fff;box-shadow:inset 0 -2px #e4c371}
+body:not(.jw-tv-runtime) .jw-sidebar-tabs .jw-tv-only{display:none!important}
+body:not(.jw-tv-runtime) .jw-sidebar-panel{display:flex;flex-direction:column;gap:9px;flex:1;min-height:0;overflow:hidden}
+body:not(.jw-tv-runtime) .jw-sidebar-panel[hidden]{display:none!important}
+body:not(.jw-tv-runtime) #jwChatStatus{margin:0;color:#b9aabd;font-size:10px;line-height:1.4;overflow-wrap:anywhere}
+body:not(.jw-tv-runtime) #jwChatColumn .jojoChatMessages{height:auto;max-height:none;min-height:180px;flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:8px;border:1px solid #37333c;border-radius:8px;background:#0f0d15;scrollbar-width:thin}
+body:not(.jw-tv-runtime) #jwChatColumn .jojoChatLine{padding:8px 7px;border-bottom:1px solid #302638;overflow-wrap:anywhere}
+body:not(.jw-tv-runtime) #jwChatColumn .jojoChatLine small{color:#d0bcff;font-size:10px;font-weight:700}
+body:not(.jw-tv-runtime) #jwChatColumn .jojoChatLine p{margin:4px 0 0;color:#e7e0ec;font-size:12px;line-height:1.45;white-space:pre-wrap}
+body:not(.jw-tv-runtime) #jwChatColumn .jojoChatForm{display:flex;gap:6px;flex:0 0 auto;margin:0;padding:7px 0 0;background:transparent}
+body:not(.jw-tv-runtime) #jwChatColumn .jojoChatForm input{min-width:0;flex:1 1 auto;padding:10px;border:1px solid #514260;border-radius:8px;background:#0f0d15;color:#fff;font:12px Ubuntu,sans-serif}
+body:not(.jw-tv-runtime) #jwChatColumn .jojoChatForm button{min-width:38px;padding:8px 10px;border:1px solid #6b5482;border-radius:8px;background:#4a3570;color:#fff;font-weight:800}
+body:not(.jw-tv-runtime) #jwChatColumn .jojoChatForm button:hover{border-color:#e4c371}
+body:not(.jw-tv-runtime) .jw-rooms{display:block;min-height:0;overflow:auto}
+body:not(.jw-tv-runtime) .jw-active-room-panel{min-height:0;overflow:auto}
+body:not(.jw-tv-runtime) .jw-rooms h3{color:#f4eef8;font:700 15px "Red Hat Display",Inter,sans-serif}
+body:not(.jw-tv-runtime) .jw-rooms>p{color:#b9aabd;font-size:11px}
+body:not(.jw-tv-runtime) .jw-reactions{margin:0;padding:10px;border:1px solid #494453;border-radius:9px;background:#15101d}
+body:not(.jw-tv-runtime) .jw-reactions button{padding:7px 10px;font-size:11px}
+body:not(.jw-tv-runtime) .jw-security{margin:14px 0 0;color:#958e9f;font-size:11px}
+
+/* Gate and paid-access QR panel */
+body:not(.jw-tv-runtime) .jw-gate{max-width:560px;margin:7vh auto;padding:28px;border:1px solid #494453;border-radius:16px;background:linear-gradient(145deg,#211e27,#15101d);text-align:left;box-shadow:0 20px 70px #0008}
+body:not(.jw-tv-runtime) .jw-gate-icon{display:grid;place-items:center;width:44px;height:44px;margin-bottom:12px;border:1px solid #8e7542;border-radius:10px;background:#2c2931;color:#e4c371;font-size:23px;font-weight:800}
+body:not(.jw-tv-runtime) .jw-gate-copy{color:#b9aabd;font-size:13px;line-height:1.55}
+body:not(.jw-tv-runtime) .jw-library-login{width:100%;margin:4px 0 8px}
+body:not(.jw-tv-runtime) .jw-gate-divider{display:flex;align-items:center;gap:10px;margin:14px 0;color:#a99ab5;font-size:10px;font-weight:800;letter-spacing:.1em}
+body:not(.jw-tv-runtime) .jw-gate-divider:before,body:not(.jw-tv-runtime) .jw-gate-divider:after{content:"";height:1px;flex:1;background:#494453}
+body:not(.jw-tv-runtime) .jw-code-input-wrap{display:flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid #494453;border-radius:9px;background:#0f0d15}
+body:not(.jw-tv-runtime) .jw-code-input-wrap>span{color:#958e9f}
+body:not(.jw-tv-runtime) .jw-code-input-wrap input{flex:1;min-width:0;padding:9px 5px;border:0;outline:0;background:transparent;color:#fff}
+body:not(.jw-tv-runtime) .jw-code-input-wrap button{width:32px;height:32px;border:0;border-radius:7px;background:#2c2931;color:#d0bcff;cursor:pointer}
+body:not(.jw-tv-runtime) .jw-purchase-panel{margin-top:18px;padding:16px;border:1px solid #8e7542;border-radius:12px;background:linear-gradient(145deg,#2a241b,#18141d)}
+body:not(.jw-tv-runtime) .jw-purchase-heading{display:flex;gap:11px;align-items:flex-start}
+body:not(.jw-tv-runtime) .jw-purchase-heading h2{margin:0 0 5px;color:#f4eef8;font:700 17px "Red Hat Display",Inter,sans-serif}
+body:not(.jw-tv-runtime) .jw-purchase-heading p:not(.jw-kicker){margin:0;color:#c7bcae;font-size:12px}
+body:not(.jw-tv-runtime) .jw-purchase-lock{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:9px;background:#44351c;color:#e4c371;font-size:21px}
+body:not(.jw-tv-runtime) .jw-purchase-offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin-top:14px}
+body:not(.jw-tv-runtime) .jw-purchase-offer{display:grid;justify-items:center;gap:7px;min-width:0;padding:12px;border:1px solid #564a36;border-radius:9px;background:#15101d;text-align:center}
+body:not(.jw-tv-runtime) .jw-purchase-offer strong{color:#f4eef8;font-size:12px}
+body:not(.jw-tv-runtime) .jw-purchase-offer small{color:#e4c371;font:600 11px "Spline Sans Mono",monospace}
+body:not(.jw-tv-runtime) .jw-purchase-qr{width:156px;height:156px;max-width:100%;padding:5px;border-radius:7px;background:#fff;image-rendering:pixelated}
+body:not(.jw-tv-runtime) .jw-purchase-offer a{display:inline-flex;align-items:center;justify-content:center;padding:7px 10px;border:1px solid #715b87;border-radius:7px;background:#44325a;color:#fff;font-size:11px;font-weight:800;text-decoration:none}
+body:not(.jw-tv-runtime) .jw-purchase-expiry{margin:12px 0 0;color:#b9aabd;font-size:10px;line-height:1.45}
+body:not(.jw-tv-runtime) .jw-purchase-empty{color:#d6c6a4;font-size:12px}
+
+/* Admin modal follows the supplied transmission setup screen */
+body:not(.jw-tv-runtime) .jw-admin-dialog{width:min(880px,calc(100vw - 28px));max-width:880px;max-height:92vh;overflow:auto;padding:22px;border:1px solid #494453;border-radius:15px;background:#211e27;color:#e7e0ec;box-shadow:0 22px 80px #0009}
+body:not(.jw-tv-runtime) .jw-admin-dialog::backdrop{background:rgba(5,3,10,.86);backdrop-filter:blur(3px)}
+body:not(.jw-tv-runtime) .jw-admin-dialog form{display:grid;gap:13px}
+body:not(.jw-tv-runtime) .jw-admin-heading{display:flex;align-items:center;gap:12px;padding-bottom:13px;border-bottom:1px solid #494453}
+body:not(.jw-tv-runtime) .jw-admin-heading>div{flex:1;min-width:0}
+body:not(.jw-tv-runtime) .jw-admin-heading h2{margin:0;font:700 21px "Red Hat Display",Inter,sans-serif}
+body:not(.jw-tv-runtime) .jw-admin-heading p{margin:3px 0 0;color:#b9aabd;font-size:11px}
+body:not(.jw-tv-runtime) .jw-admin-icon{display:grid;place-items:center;width:38px;height:38px;border:1px solid #8e7542;border-radius:9px;background:#2c2931;color:#e4c371;font-size:18px}
+body:not(.jw-tv-runtime) .jw-admin-close-top{width:34px;height:34px;border:1px solid #494453;border-radius:8px;background:#2c2931;color:#e7e0ec;font-size:20px;cursor:pointer}
+body:not(.jw-tv-runtime) .jw-admin-section{display:grid;gap:10px;padding:13px;border:1px solid #494453;border-radius:10px;background:#1d1a22}
+body:not(.jw-tv-runtime) .jw-admin-section h3{margin:0;color:#f4eef8;font:700 15px "Red Hat Display",Inter,sans-serif}
+body:not(.jw-tv-runtime) .jw-admin-section p{margin:0;color:#b9aabd;font-size:11px;line-height:1.45}
+body:not(.jw-tv-runtime) .jw-admin-metadata,.jw-admin-two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body:not(.jw-tv-runtime) .jw-admin-span{grid-column:1/-1}
+body:not(.jw-tv-runtime) .jw-admin-dialog label{display:grid;gap:5px;color:#c9bdd5;font-size:11px;font-weight:700}
+body:not(.jw-tv-runtime) .jw-admin-dialog input:not([type=checkbox]),body:not(.jw-tv-runtime) .jw-admin-dialog textarea,body:not(.jw-tv-runtime) .jw-admin-dialog select{box-sizing:border-box;width:100%;min-width:0;min-height:38px;padding:9px 10px;border:1px solid #494453;border-radius:7px;background:#0f0d15;color:#e7e0ec;font:12px Ubuntu,sans-serif}
+body:not(.jw-tv-runtime) .jw-admin-dialog input[type=checkbox]{flex:0 0 auto;width:15px;height:15px;accent-color:#a078ff}
+body:not(.jw-tv-runtime) .jw-admin-sources{display:grid;gap:10px;background:#1d1a22}
+body:not(.jw-tv-runtime) .jw-admin-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body:not(.jw-tv-runtime) .jw-admin-section-head>div{flex:1;min-width:180px}
+body:not(.jw-tv-runtime) .jw-admin-section-head button,body:not(.jw-tv-runtime) .jw-admin-actions button{padding:8px 11px;border:1px solid #59476e;border-radius:8px;background:#2c2931;color:#e7e0ec;font:700 11px Ubuntu,sans-serif;cursor:pointer}
+body:not(.jw-tv-runtime) .jw-admin-section-head button:hover,body:not(.jw-tv-runtime) .jw-admin-actions button:hover{border-color:#d0bcff}
+body:not(.jw-tv-runtime) .jw-admin-schedule{grid-template-columns:minmax(190px,.85fr) minmax(0,1.3fr)}
+body:not(.jw-tv-runtime) .jw-admin-options{display:grid;gap:8px}
+body:not(.jw-tv-runtime) .jw-admin-inline-check{display:flex!important;align-items:flex-start;gap:8px;color:#c9bdd5!important;font-size:11px!important;line-height:1.4}
+body:not(.jw-tv-runtime) .jw-admin-source-row{display:grid;grid-template-columns:minmax(130px,.8fr) 130px minmax(200px,1.6fr) auto;gap:7px;align-items:center}
+body:not(.jw-tv-runtime) .jw-admin-source-row input,body:not(.jw-tv-runtime) .jw-admin-source-row select{box-sizing:border-box;width:100%;min-width:0;padding:9px;border:1px solid #494453;border-radius:7px;background:#0f0d15;color:#e7e0ec;font:11px Ubuntu,sans-serif}
+body:not(.jw-tv-runtime) .jw-admin-source-row button{padding:8px;border:1px solid #8a3e52;border-radius:7px;background:#3a1a28;color:#ffdbe2;cursor:pointer}
+body:not(.jw-tv-runtime) .jw-admin-feedback{min-height:1em;margin:0;color:#d0bcff;font-size:11px;overflow-wrap:anywhere}
+body:not(.jw-tv-runtime) .jw-admin-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid #494453}
+body:not(.jw-tv-runtime) .jw-admin-actions>span{flex:1}
+body:not(.jw-tv-runtime) #jwAdminEnd{border-color:#8a3e52;background:#3a1a28;color:#ffdbe2}
+body:not(.jw-tv-runtime) .jw-admin-actions button[type=submit]{border-color:#a078ff;background:#6c42c8;color:#fff}
+
+/* Keep the existing TV hierarchy and controls; only PC gets the new shell. */
+body.jw-tv-runtime .jw-pc-only{display:none!important}
+body.jw-tv-runtime #jwTabActiveRoom{display:none!important}
+body.jw-tv-runtime #jwTabStatus{display:block!important}
+body.jw-tv-runtime #jwChatColumn{position:static;max-height:none;overflow:visible}
+body.jw-tv-runtime #jwChatColumn .jojoChatMessages{height:340px;max-height:52vh;min-height:0}
+body.jw-tv-runtime #jwLiveGrid{grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:16px}
+body.jw-tv-runtime .jw-admin-dialog{width:min(620px,94vw)}
+body.jw-dailymotion-tv #jwLiveGrid{display:block!important}
+body.jw-dailymotion-tv #jwChatColumn{display:none!important}
+body.jw-dailymotion-tv .jw-pc-only{display:none!important}
+
+/* Narrow screens: player first, community below without horizontal overflow. */
+@media(max-width:1100px) and (min-width:761px){
+  body:not(.jw-tv-runtime) #jwLiveGrid{grid-template-columns:minmax(0,1fr) minmax(300px,340px);gap:12px}
+  body:not(.jw-tv-runtime) .jojoLivePlayer,body:not(.jw-tv-runtime) .jojoLiveChat{padding:12px}
+}
+@media(max-width:760px){
+  body:not(.jw-tv-runtime) .jw-shell{width:calc(100% - 24px);margin:20px auto 34px}
+  body:not(.jw-tv-runtime) #jwLiveGrid,body:not(.jw-tv-runtime) #jwLiveGrid.jw-chat-hidden{grid-template-columns:minmax(0,1fr);gap:12px}
+  body:not(.jw-tv-runtime) #jwChatColumn{position:static;max-height:none;overflow:visible}
+  body:not(.jw-tv-runtime) #jwChatColumn .jojoChatMessages{height:300px;max-height:45vh;min-height:180px}
+  body:not(.jw-tv-runtime) .jw-player-overview{align-items:flex-start;flex-direction:column}
+  body:not(.jw-tv-runtime) .jw-admin-dialog{padding:14px}
+  body:not(.jw-tv-runtime) .jw-admin-metadata,body:not(.jw-tv-runtime) .jw-admin-two-col,body:not(.jw-tv-runtime) .jw-admin-schedule{grid-template-columns:minmax(0,1fr)}
+  body:not(.jw-tv-runtime) .jw-admin-source-row{grid-template-columns:minmax(0,1fr) 110px}
+  body:not(.jw-tv-runtime) .jw-admin-source-row input[data-source-field=url],body:not(.jw-tv-runtime) .jw-admin-source-row button{grid-column:1/-1}
+  body:not(.jw-tv-runtime) .jw-admin-actions>span{display:none}
+  body:not(.jw-tv-runtime) .jw-admin-actions button{flex:1 1 auto}
+}
+
+/* Legacy TV header elements remain visible only inside TV runtimes. */
+body:not(.jw-tv-runtime) .jw-community-heading-tv{display:none!important}
+body.jw-tv-runtime .jw-community-heading{display:none!important}
+body.jw-tv-runtime .jw-community-heading-tv{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+body.jw-tv-runtime .jw-community-heading-tv h2{margin:0;font-size:18px}
+body.jw-tv-runtime .jw-community-heading-tv span{color:#b9aabd;font-size:12px}
+body.jw-tv-runtime #jwTitleLiveTV{display:block;margin:0 0 10px;font-size:18px}
+
+body:not(.jw-tv-runtime) .jw-active-room-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;padding:11px 12px;border:1px solid #8e7542;border-radius:9px;background:#211d16}
+body:not(.jw-tv-runtime) .jw-active-room-summary[hidden]{display:none!important}
+body:not(.jw-tv-runtime) .jw-active-room-summary>div{display:grid;gap:3px;min-width:0}
+body:not(.jw-tv-runtime) .jw-active-room-summary strong{color:#f4eef8;font:700 13px "Red Hat Display",Inter,sans-serif;overflow-wrap:anywhere}
+body:not(.jw-tv-runtime) .jw-active-room-summary small{color:#b9aabd;font-size:10px}
+body:not(.jw-tv-runtime) .jw-active-room-summary code{padding:5px 8px;border-radius:6px;background:#0f0d15;color:#e4c371;font:600 10px "Spline Sans Mono",monospace}
+body:not(.jw-tv-runtime).jw-theater #jwLiveGrid{grid-template-columns:minmax(0,1fr) minmax(300px,380px)}
+body:not(.jw-tv-runtime).jw-theater #jwLiveGrid.jw-chat-hidden{grid-template-columns:minmax(0,1fr)}

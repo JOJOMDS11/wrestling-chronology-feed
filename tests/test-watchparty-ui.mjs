@@ -54,7 +54,7 @@ assert.ok(ui.includes('addThumb(row, item.cover_url'), 'shared queue items must 
 assert.ok(css.includes('.jwpm-lobby-grid') && css.includes('.jwpm-search-result'), 'Watch Party redesign styles are incomplete');
 assert.ok(playerCss.includes('.j20-player-left .actions .act') && playerCss.includes('.st11-source-strip') && playerCss.includes('.j20-player-right #videoSubtitle'), 'player readability stylesheet is incomplete');
 assert.ok(index.includes('player-readable.css?v=20261205r3') && index.includes('base.css?v=192'), 'Library must load the current readability and member-admin stylesheets');
-assert.ok(index.includes('watchparty-ui.css?v=20261205wp3') && index.includes('core.js?v=20261205referralhub2'), 'Library must refresh Watch Party assets and the referral hub');
+assert.ok(index.includes('watchparty-ui.css?v=20261205wp3') && index.includes('core.js?v=20261205referralhub2'), 'Library must keep its current Watch Party assets and referral hub');
 assert.ok(index.includes('id="jojoCommunityInviteCount"') && index.includes('id="jojoCommunityInvites"'), 'Community must show the member invitation counter and section');
 assert.ok(account.includes('jojoCommunityInviteHistory') && account.includes('createdAccounts'), 'member referral view must include the invited-account history');
 assert.ok(account.includes('remaining<=0'), 'the Community invite counter must disappear when no slots remain');
@@ -62,9 +62,9 @@ assert.ok(account.includes('remaining<=0'), 'the Community invite counter must d
 assert.ok(watchHtml.includes('id="jwTabChat"') && watchHtml.includes('id="jwTabRooms"') && watchHtml.includes('id="jwTabStatus"'), 'PC JOJO WATCH needs CHAT PRINCIPAL, SALAS and ESTADO tabs');
 assert.ok(watchHtml.includes('id="jwPartyMount"'), 'standalone PC Watch needs the Watch Party UI mount');
 assert.ok(watchHtml.includes('id="jwPartySourceLink"'), 'external provider fallback link is required');
-assert.ok(watchHtml.includes('type="module"') && watchHtml.includes('watchparty-ui.css?v=20261205wp3'), 'standalone PC Watch must load the refreshed shared module and CSS');
-assert.ok(watchHtml.includes('ppv-watch.js?v=20261205watchparty3'), 'standalone PC Watch must load the refreshed Watch Party controller');
-assert.ok(ppv.includes("import { mountWatchParty } from './watchparty-ui.js?v=20261205wp3'"), 'standalone Watch must import the refreshed shared Watch Party module');
+assert.ok(watchHtml.includes('type="module"') && watchHtml.includes('watchparty-ui.css?v=20261205reference2'), 'standalone PC Watch must load the refreshed shared module and CSS');
+assert.ok(watchHtml.includes('ppv-watch.js?v=20261205reference2'), 'standalone PC Watch must load the refreshed Watch Party controller');
+assert.ok(ppv.includes("import { mountWatchParty } from './watchparty-ui.js?v=20261205reference1'"), 'standalone Watch must import the refreshed shared Watch Party module');
 assert.ok(ppv.includes("/community`,{method:"), 'standalone Watch must use the authenticated community proxy');
 assert.ok(ppv.includes("action,payload"), 'standalone Watch proxy must send action and payload');
 assert.ok(ppv.includes('memberId = String(data.member_id'), 'Watch Party identity must come from the authenticated PPV session');
@@ -76,4 +76,26 @@ assert.ok(server.includes("action:`community_${action}`"), 'JOJOVENDAS proxy mus
 assert.ok(server.includes('ppvWatchOracleTokenForRequest(req, context)'), 'Watch Party proxy must bridge the authenticated Oracle token server-side');
 assert.ok(server.includes('member_id: String(context.session.member_id)'), 'PPV Watch response must expose the authenticated member id for own-item controls');
 
-console.log('OK: Watch Party lobby/order/thumbnails, readable player controls, header navigation, HTTPS sources, Elite invitations and PPV proxy tests passed.');
+
+assert.ok(watchHtml.includes('id="jwTabActiveRoom"') && watchHtml.includes('id="jwActiveRoomPanel"') && watchHtml.includes('id="jwPartyActiveMount"'), 'Watch must expose the separate active-room tab and panel');
+assert.ok(watchHtml.includes('id="jwActiveRoomSummary"') && watchHtml.includes('id="jwActiveRoomCode"'), 'active-room tab must show live room details');
+assert.ok(watchHtml.includes('id="jwReactionGoodPC"') && watchHtml.includes('id="jwReactionLagPC"'), 'PC reaction controls must be present above the player');
+assert.ok(watchHtml.includes('id="jwPlaybackProgress"') && watchHtml.includes('id="jwPlaybackTime"'), 'PC playback time and progress must use live video metrics');
+assert.ok(watchHtml.includes('id="jwAdminCloseTop"') && watchHtml.includes('jw-admin-schedule'), 'reference admin screen must preserve real admin control IDs');
+assert.ok(watchHtml.includes('id="jwPurchasePanel"') && watchHtml.includes('id="jwPurchaseOffers"') && watchHtml.includes('id="jwToggleCodeVisibility"'), 'private access gate must include the QR purchase panel and code visibility toggle');
+assert.ok(ppv.includes("onRoomState:({active,room,party})=>") && ppv.includes("activeRoot.append(root)"), 'Watch Party room state must move the actual room component between sidebar tabs');
+assert.ok(ppv.includes("function updatePlaybackMetrics()") && ppv.includes("addEventListener(name,updatePlaybackMetrics)"), 'player status and progress must come from the real video element');
+assert.ok(ppv.includes("jwReactionGoodPC") && ppv.includes("jwCommunityOnlineTV"), 'reaction state and online counts must feed the appropriate PC and TV elements');
+assert.ok(ui.includes("options.onRoomState?.({ active: !!active, room: active ? String(data?.room || room) : '', party: active ? data : null })"), 'Watch Party must publish only actual room-state changes');
+assert.ok(watchHtml.includes('dailymotion-tv.js?v=20261205tvsafe2'), 'TV detection script must be refreshed');
+assert.ok(watchHtml.includes('ppv-watch-login.js?v=20261205reference2'), 'purchase QR/login script must be refreshed');
+assert.ok(watchHtml.includes('ppv-watch.css?v=20261205reference2'), 'reference PC/admin CSS must be refreshed');
+assert.ok(watchHtml.includes('ppv-watch-pc-chat.css?v=20261205reference2'), 'PC chat CSS must be refreshed');
+assert.ok(ppv.includes("setSidebarTab('activeRoom')") && ppv.includes("setSidebarTab('rooms')"), 'active room and lobby must switch without losing the actual Watch Party integration');
+assert.ok(server.includes("code:'PPV_ACCESS_REQUIRED'") && server.includes('purchase_offers:purchaseOffers'), 'no-entitlement login must return current offers and a specific UI code');
+assert.ok(server.includes("app.post('/api/ppv/watch/access-status'") && server.includes('ppvMemberHasEventAccess(pending.member_id, event)'), 'post-checkout polling must recheck the real entitlement in PostgreSQL');
+assert.ok(server.includes("NOW()+INTERVAL '30 minutes'") && server.includes('accessStatusToken'), 'post-checkout access status token must be short-lived');
+assert.ok(server.includes("const accessStatusToken = 'jwac_' + ppvRandomToken()"), 'post-checkout capability must use its separate token namespace');
+assert.ok(server.includes("ticket.startsWith('jwac_')") && server.includes('UPDATE public.ppv_login_tickets SET consumed_at=NOW()'), 'status capabilities must not redeem as PPV sessions and must be single-use when access is granted');
+
+console.log('OK: Watch Party, member invitations, JOJO WATCH reference layout, PC/TV isolation and real PPV QR access tests passed.');
