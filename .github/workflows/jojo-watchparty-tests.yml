@@ -16,7 +16,9 @@ on:
       - 'jojo-watch.html'
       - 'assets/push2fast/ppv-watch.js'
       - 'jojovendas/server.js'
+      - 'jojo_chat.py'
       - 'tests/test-watchparty-ui.mjs'
+      - 'tests/test_elite_referrals.py'
       - '.github/workflows/jojo-watchparty-tests.yml'
   pull_request:
     paths:
@@ -31,7 +33,9 @@ on:
       - 'jojo-watch.html'
       - 'assets/push2fast/ppv-watch.js'
       - 'jojovendas/server.js'
+      - 'jojo_chat.py'
       - 'tests/test-watchparty-ui.mjs'
+      - 'tests/test_elite_referrals.py'
       - '.github/workflows/jojo-watchparty-tests.yml'
   workflow_dispatch:
 
@@ -60,5 +64,9 @@ jobs:
             node --check --input-type=module < "$file"
           done
           node --check jojovendas/server.js
+      - name: Validate Python member backend
+        run: python3 -m py_compile jojo_chat.py
       - name: Run Watch Party and Elite invitations tests
-        run: node tests/test-watchparty-ui.mjs
+        run: |
+          node tests/test-watchparty-ui.mjs
+          python3 tests/test_elite_referrals.py
