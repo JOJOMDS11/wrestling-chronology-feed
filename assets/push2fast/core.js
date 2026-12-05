@@ -1037,7 +1037,7 @@ function rc82LogoUrl(code){
  const spec=rc82LogoArticles[code];if(!spec)return Promise.resolve('');
  const task=(async()=>{try{
   let u=new URL('https://en.wikipedia.org/w/api.php');u.search=new URLSearchParams({action:'query',titles:spec[0],prop:'images',imlimit:'100',format:'json',formatversion:'2',origin:'*'});
-  let d=await fetch(u).then(r=>{if(!r.ok)throw Error('logo');return r.json()});let hits=(d.query?.pages?.[0]?.images||[]).filter(x=>spec[1].test(x.title)&&/\.(?:svg|png|webp)$/i.test(x.title)&&!/anniversary|  |event|championship belt/i.test(x.title));hits.sort((a,b)=>Number(/\.svg$/i.test(b.title))-Number(/\\.svg$/i.test(a.title)));if(!hits.length)return '';
+  let d=await fetch(u).then(r=>{if(!r.ok)throw Error('logo');return r.json()});let hits=(d.query?.pages?.[0]?.images||[]).filter(x=>spec[1].test(x.title)&&/\.(?:svg|png|webp)$/i.test(x.title)&&!/anniversary|  |event|championship belt/i.test(x.title));hits.sort((a,b)=>Number(/\.svg$/i.test(b.title))-Number(/\.svg$/i.test(a.title)));if(!hits.length)return '';
   u.search=new URLSearchParams({action:'query',titles:hits[0].title,prop:'imageinfo',iiprop:'url',iiurlwidth:'160',format:'json',formatversion:'2',origin:'*'});
   d=await fetch(u).then(r=>{if(!r.ok)throw Error('logo');return r.json()});const img=d.query?.pages?.[0]?.imageinfo?.[0];const url=img?.thumburl||img?.url;
   return url&&new URL(url).hostname==='upload.wikimedia.org'?url:'';
