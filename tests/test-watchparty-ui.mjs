@@ -125,6 +125,7 @@ assert.ok(server.includes("ticket.startsWith('jwac_')") && server.includes('UPDA
 
 // 2026-12-05 eight-issue regression checks.
 assert.ok(logosCss.includes('.j20-company-logo') && logosCss.includes('background:transparent!important'), 'company logos must have transparent backgrounds');
+assert.ok(core.includes('images.seeklogo.com/logo-png/4/1/ecw-logo-png_seeklogo-45639.png') && core.includes('/\\\\.(?:svg|png|webp)$/i'), 'company logo sources must avoid the baked-background ECW JPG and prefer transparent-capable formats');
 assert.ok(assetsIgnore.includes('!/config/live_channels.json'), 'Cloudflare static assets must publish the Live channels configuration');
 assert.ok(index.includes('Chat público') && index.includes('TRANSMISSÃO PÚBLICA'), 'JOJO Live must be labelled as one public community chat');
 assert.ok(live.includes('async function jojoFetchLiveConfig') && live.includes('https://jojomds11.github.io/wrestling-chronology-feed/config/live_channels.json'), 'Live agenda must fall back to the public Pages config path');
