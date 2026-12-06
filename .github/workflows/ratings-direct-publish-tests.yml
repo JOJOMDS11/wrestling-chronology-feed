@@ -1,0 +1,24 @@
+name: Ratings direct publication patch tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'patch_jojo_ratings_direct_publish.py'
+      - 'tests/test_ratings_direct_publish_patch.py'
+      - 'assets/push2fast/admin-mega21.js'
+      - 'assets/push2fast/admin1937.js'
+      - 'assets/push2fast/notes-rc6.js'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check patcher and test syntax
+        run: python -m py_compile patch_jojo_ratings_direct_publish.py tests/test_ratings_direct_publish_patch.py
+      - name: Exercise fail-closed patch transformations
+        run: python -m unittest discover -s tests -p 'test_ratings_direct_publish_patch.py' -v
