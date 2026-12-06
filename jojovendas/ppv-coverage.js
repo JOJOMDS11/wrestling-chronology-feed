@@ -1,5 +1,5 @@
 function normalizeKey(value) {
-  return String(value || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
 function safeText(value, max = 220) {
@@ -11,8 +11,8 @@ function eventKind(event) {
   if (['ppv', 'ple', 'premium live event'].includes(explicit)) return 'ppv';
   if (['special', 'especial', 'special event'].includes(explicit)) return 'special';
   const haystack = normalizeKey([event?.show_name, event?.title].join(' '));
-  if (/\\b(ppv|pay per view|premium live event|ple)\\b/.test(haystack)) return 'ppv';
-  if (/\\b(special|especiais|especial)\\b/.test(haystack)) return 'special';
+  if (/\b(ppv|pay per view|premium live event|ple)\b/.test(haystack)) return 'ppv';
+  if (/\b(special|especiais|especial)\b/.test(haystack)) return 'special';
   return 'weekly';
 }
 
