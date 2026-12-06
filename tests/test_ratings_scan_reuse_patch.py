@@ -5,6 +5,18 @@ from patch_jojo_ratings_scan_reuse import patch_ratings, patch_publisher
 
 
 RATINGS_SOURCE = """\
+def scan(db):
+    q='SELECT * FROM mass10_notes'
+    raw=list(db.execute(q))
+    for event,mid,payload,co,day,title,label in raw:
+        for ev in json.loads(payload).get('evidence',[]):
+            pass
+    for event,mid,payload,co,day,title,label in raw:
+        p=json.loads(payload)
+        pass
+    return {},{}
+
+
 def preview(db,source,field):
     if source not in SOURCES or field not in FIELDS:raise ValueError('Fonte/campo inválido')
     items,counts=scan(db,source,field)
@@ -64,6 +76,9 @@ class RatingsScanReusePatchTests(unittest.TestCase):
     def test_approval_reuses_same_scan_for_validation_publish_and_final_preview(self):
         patched, changed = patch_ratings(RATINGS_SOURCE)
         self.assertTrue(changed)
+        self.assertIn("raw=[(event,mid,json.loads(payload)", patched)
+        self.assertIn("for ev in payload.get('evidence',[])", patched)
+        self.assertIn("p=payload", patched)
         self.assertIn("all_items,all_counts=scan(db)", patched)
         self.assertIn("scan_result=(all_items,all_counts)", patched)
         self.assertIn("fresh=_preview_from_scan(db,source,field,items,counts)", patched)
