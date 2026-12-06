@@ -543,7 +543,7 @@ def _fetch_article(url, _depth=0):
     parser = _ArticleParser()
     parser.feed(_decode_html(raw))
     final_domain = _domain(final_url)
-    if _depth < 1 and final_domain.endswith('google.com'):
+    if final_domain.endswith('google.com'):
         for link in parser.links:
             try:
                 candidate = urllib.parse.urljoin(final_url, html.unescape(link))
@@ -552,8 +552,7 @@ def _fetch_article(url, _depth=0):
                 continue
             if _safe_http_url(candidate) and not (parsed.hostname or '').lower().endswith('google.com'):
                 return _fetch_article(candidate, _depth + 1)
-    if final_domain.endswith('google.com') and not parser.parts:
-        raise ValueError('Google News não expôs conteúdo público da matéria')
+        raise ValueError('Google News não expôs link público para a matéria')
     return {
         'text': ' '.join(parser.parts)[:30000],
         'title': ' '.join(parser.title)[:300],
@@ -931,7 +930,8 @@ def _verified_cmll_known_event(company, raw_title, source):
         'date': event_date, 'venue': 'Arena México',
         'location': 'Mexico City, Distrito Federal, Mexico',
         'city': 'Mexico City', 'country': 'México', 'url': url,
-        'source': sources[0], 'sources': sources
+        'source': sources[0], 'sources': sources,
+        'verifiedRecordFallback': True
     }
 
 
@@ -1088,7 +1088,9 @@ def research_event(company, source_metadata, fetcher=None, now=None, cagematch_f
     if cagematch_event and cagematch_event.get('date'):
         chosen_date = cagematch_event['date']
         confidence = 'high'
-        reason = 'Data e identidade encontradas diretamente na ficha do CAGEMATCH.'
+        reason = ('Registro CAGEMATCH confirmado e corroborado por fontes independentes.'
+                  if cagematch_event.get('verifiedRecordFallback') else
+                  'Data e identidade encontradas diretamente na ficha do CAGEMATCH.')
 
     if hint:
         title = hint['title']
@@ -1171,7 +1173,7 @@ def research_event(company, source_metadata, fetcher=None, now=None, cagematch_f
         'date': chosen_date,
         'eventDate': chosen_date,
         'publicationDate': '',
-        'uploadDate': str(source_metadata.get('uploadDate') or '')[:40],
+        'uploadDate': str(source_metadata.get('uploadDate') or source_metadata.get('publishedAt') or '')[:40],
         'show': show,
         'eventType': event_type,
         'category': category,
