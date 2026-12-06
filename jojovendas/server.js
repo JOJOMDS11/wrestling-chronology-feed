@@ -3537,18 +3537,27 @@ app.post('/api/admin/ppv/products', requireAdminAuth, async (req, res) => {
     const name = ppvSafeText(req.body?.name, 255);
     const description = ppvSafeText(req.body?.description, 2000);
     const billing = req.body?.billing_type === 'subscription' ? 'subscription' : 'single';
-    const scope = ['event','show','team'].includes(req.body?.scope_type) ? req.body.scope_type : '';
+    const scope = ['event','show','team','company','custom'].includes(req.body?.scope_type) ? req.body.scope_type : '';
     const eventId = scope === 'event' ? ppvSafeText(req.body?.event_id, 220) : null;
-    const scopeKey = scope === 'event' ? eventId : ppvSafeText(req.body?.scope_key, 255);
+    const scopeKey = scope === 'event' ? eventId : scope === 'custom' ? 'coverage:events' : ppvSafeText(req.body?.scope_key, 255);
     const priceRaw = req.body?.price_brl;
     const hasPrice = priceRaw != null && String(priceRaw).trim() !== '';
-    const cents = Math.round(Number(priceRaw) * 100);
+    const cents = Math.round(Number(String(priceRaw ?? '').trim().replace(/\\s/g, '').replace(',', '.')) * 100);
     const daysRaw = req.body?.access_days;
-    const days = daysRaw === '' || daysRaw == null ? null : Number.parseInt(daysRaw, 10);
+    const requestedDays = daysRaw === '' || daysRaw == null ? null : Number.parseInt(daysRaw, 10);
+    const monthsRaw = req.body?.access_months;
+    const requestedMonths = monthsRaw === '' || monthsRaw == null
+        ? (billing === 'subscription' && Number.isInteger(requestedDays) ? Math.ceil(requestedDays / 30) : null)
+        : Number.parseInt(monthsRaw, 10);
+    const accessDays = billing === 'subscription' ? null : requestedDays;
+    const coverageRules = ppvCoverageRules(req.body?.coverage_rules);
     if (!name || !scope || !scopeKey || !hasPrice || !Number.isInteger(cents) || cents < 0 || cents > 1000000 ||
-        (days != null && (!Number.isInteger(days) || days < 1 || days > 3650)) || (scope === 'event' && !eventId) ||
-        (billing === 'single' && scope !== 'event') || (billing === 'subscription' && (scope === 'event' || days == null))) {
-        return res.status(400).json({ success: false, message: 'Dados inválidos. O preço não pode ser negativo; R$ 0,00 libera gratuitamente. Validade opcional de 1 a 3650 dias.' });
+        (accessDays != null && (!Number.isInteger(accessDays) || accessDays < 1 || accessDays > 3650)) ||
+        (scope === 'event' && !eventId) ||
+        (billing === 'single' && (scope !== 'event' || monthsRaw != null)) ||
+        (billing === 'subscription' && (scope === 'event' || !Number.isInteger(requestedMonths) || requestedMonths < 1 || requestedMonths > 120)) ||
+        (scope === 'custom' && billing !== 'subscription')) {
+        return res.status(400).json({ success: false, message: 'Dados inválidos. O preço mínimo é R$ 0,00. Compra única exige evento; assinatura exige duração de 1 a 120 meses. Vincule os eventos depois, no cadastro da programação.' });
     }
     try {
         if (eventId && !(await db.one('SELECT event_id FROM public.ppv_events WHERE event_id=$1', [eventId]))) {
@@ -3557,9 +3566,10 @@ app.post('/api/admin/ppv/products', requireAdminAuth, async (req, res) => {
         const id = crypto.randomUUID();
         const code = ppvSafeText(req.body?.product_code || `PPV-${id.slice(0,8)}`, 100).toUpperCase().replace(/[^A-Z0-9_-]/g,'-');
         const row = await db.one(`INSERT INTO public.ppv_products
-            (id, product_code, name, description, billing_type, scope_type, scope_key, event_id, price_cents, access_days, active)
-            VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,TRUE) RETURNING *`,
-            [id, code, name, description, billing, scope, scopeKey, eventId, cents, days]);
+            (id, product_code, name, description, billing_type, scope_type, scope_key, event_id, price_cents, access_days, access_months, coverage_rules, active)
+            VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb,TRUE) RETURNING *`,
+            [id, code, name, description, billing, scope, scopeKey, eventId, cents, accessDays,
+                billing === 'subscription' ? requestedMonths : null, JSON.stringify(coverageRules)]);
         if (eventId) await db.rows('UPDATE public.ppv_events SET sale_enabled=TRUE, updated_at=NOW() WHERE event_id=$1', [eventId]);
         res.json({ success: true, product: row });
     } catch (err) { console.error('[ADMIN PPV] create product:', err.message); res.status(500).json({ success: false, message: 'Não foi possível criar o produto (verifique se o código já existe).' }); }
