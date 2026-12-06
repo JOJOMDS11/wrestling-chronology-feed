@@ -73,9 +73,9 @@ const db = require('./db');
     const path = process.env.JOJO_HIDDEN_EVENTS_MIGRATION;
     if (!path) throw new Error('Arquivo de migração não informado.');
     const sql = fs.readFileSync(path, 'utf8')
-      .replace(/^\\s*BEGIN;\\s*$/gmi, '')
-      .replace(/^\\s*COMMIT;\\s*$/gmi, '')
-      .replace(/^\\s*--.*$/gm, '');
+      .replace(/^\s*BEGIN;\s*$/gmi, '')
+      .replace(/^\s*COMMIT;\s*$/gmi, '')
+      .replace(/^\s*--.*$/gm, '');
     const statements = sql.split(';').map(value => value.trim()).filter(Boolean);
     if (!statements.length) throw new Error('Migração vazia.');
     await db.tx(async client => {
