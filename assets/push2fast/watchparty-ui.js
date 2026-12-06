@@ -5,7 +5,7 @@ export function mountWatchParty(rt, root, options = {}) {
   const token = rt.jojoMemberSession?.token;
   const schedulePrefix = '[[JOJO_WATCHPARTY_SCHEDULE]]'; // leitura de horários antigos, sem gravar novos ao criar sala
   let room = '', party = null, alive = true, busy = false, tab = 'chat', timer = null, listTimer = null;
-  let catalog = null, catalogPromise = null, query = '', draft = '', follow = false, hostSyncAt = 0, activeItemKey = '', roomSignal = '', searchRenderGeneration = 0, searchPageState = 1, searchCompany = '', searchYear = '';
+  let catalog = null, catalogPromise = null, query = '', draft = '', follow = false, hostSyncAt = 0, activeItemKey = '', roomSignal = '', searchRenderGeneration = 0, searchPageState = 1, searchCompany = '', searchYear = '', searchPpvOnly = false;
   let autoAdvanceBusy = false;
   const shell = E('section', 'jwpm-panel'), head = E('header', 'jwpm-head');
   shell.classList.toggle('jwpm-chat-only', options.chatOnly === true);
@@ -188,6 +188,22 @@ export function mountWatchParty(rt, root, options = {}) {
     catch (error) { say(error.message); }
   }
 
+  async function syncNow() {
+    if (!room || !party?.isHost) return;
+    if (!options.canSync?.() || !options.getPlaybackSample) {
+      say('O player atual não permite enviar a posição automaticamente. Use um vídeo direto ou um player compatível.');
+      return;
+    }
+    try {
+      const sample = await options.getPlaybackSample();
+      if (!sample || !Number.isFinite(Number(sample.position))) throw new Error('Não foi possível ler a posição do player atual.');
+      const out = await api('sync', { room, position: Math.max(0, Math.min(86400, Number(sample.position))), playing: !!sample.playing });
+      hostSyncAt = Date.now();
+      renderParty(out.party);
+      say('Posição atual enviada para todos na sala.');
+    } catch (error) { say(error.message); }
+  }
+
   function applyRemote(sync) {
     if (!options.applyRemoteSync) return;
     const lag = Math.max(0, Math.min(15, Date.now() / 1000 - Number(sync.updated || 0)));
@@ -340,7 +356,13 @@ export function mountWatchParty(rt, root, options = {}) {
       E('p', 'jc-note', data.sync?.syncable && options.canSync?.()
         ? 'Player compatível com sincronização.'
         : 'Chat e fila funcionam mesmo sem sincronização automática.'));
-    if (!data.isHost) {
+    if (data.isHost) {
+      const syncAvailable = Boolean(data.sync?.syncable && options.canSync?.() && options.getPlaybackSample);
+      const hostSync = B('⏱ Enviar posição aos amigos', syncNow, 'act jwpm-host-sync-button');
+      hostSync.disabled = !syncAvailable;
+      hostSync.title = syncAvailable ? 'Compartilha o minuto e o estado atual do player com os participantes.' : 'O player atual não oferece sincronização automática.';
+      chat.append(hostSync);
+    } else {
       const syncAvailable = Boolean(data.sync?.syncable && options.canSync?.());
       chat.append(B(follow ? 'Parar de acompanhar' : '⏱ Sincronizar com anfitrião', () => {
         if (!syncAvailable) {
@@ -396,9 +418,11 @@ export function mountWatchParty(rt, root, options = {}) {
     const filters = E('div', 'jwpm-catalog-filters');
     const companyLine = E('div', 'jwpm-filter-line'), companyOptions = E('div', 'jwpm-filter-options');
     const yearLine = E('div', 'jwpm-filter-line'), yearOptions = E('div', 'jwpm-filter-options');
+    const typeLine = E('div', 'jwpm-filter-line'), typeOptions = E('div', 'jwpm-filter-options');
     companyLine.append(E('small', 'jwpm-filter-label', 'COMPANHIA'), companyOptions);
     yearLine.append(E('small', 'jwpm-filter-label', 'ANO'), yearOptions);
-    filters.append(companyLine, yearLine);
+    typeLine.append(E('small', 'jwpm-filter-label', 'TIPO'), typeOptions);
+    filters.append(companyLine, yearLine, typeLine);
     const search = E('input'); search.type = 'search'; search.className = 'jwpm-search';
     search.value = query; search.placeholder = 'Buscar shows antigos com vídeo…';
     const results = E('div', 'jwpm-search-results');
@@ -441,9 +465,17 @@ export function mountWatchParty(rt, root, options = {}) {
         }
         drawChips(companyOptions, companyCodes, searchCompany, 'Todas', code => rt.names?.[code] || code.toUpperCase(), value => { searchCompany = value; });
         drawChips(yearOptions, years, searchYear, 'Todos', value => value, value => { searchYear = value; });
+        drawChips(typeOptions, ['ppv'], searchPpvOnly ? 'ppv' : '', 'Todos os tipos', () => 'Somente PPVs', value => { searchPpvOnly = value === 'ppv'; });
+        const isPpv = row => {
+          if (rt.isPpv?.(row) === true) return true;
+          const kind = String(row.event_type || row.event_kind || '').toLowerCase();
+          const title = String(row.title || '');
+          return ['ppv','ple','premium live event'].includes(kind) || /\\b(ppv|pay per view|premium live event|ple)\\b/i.test(title);
+        };
         const filtered = historical.filter(row =>
           (!searchCompany || String(row._company || row.company || '') === searchCompany) &&
-          (!searchYear || String(row.date || '').startsWith(searchYear))
+          (!searchYear || String(row.date || '').startsWith(searchYear)) &&
+          (!searchPpvOnly || isPpv(row))
         );
         const found = q ? filtered.filter(row => [row.title, row._company || row.company, row.date].join(' ').toLowerCase().includes(q)) : filtered.slice(0,10);
         const totalPages = q ? Math.max(1, Math.ceil(found.length / 15)) : 1;
@@ -460,7 +492,9 @@ export function mountWatchParty(rt, root, options = {}) {
           results.append(item);
         }
         if (!found.length) results.append(E('p', 'jc-note', 'Nenhum show encontrado no catálogo.'));
-        searchTitle.textContent = q ? 'Resultados · shows anteriores com vídeo' : 'Mais recentes · últimos 10 shows anteriores com vídeo';
+        searchTitle.textContent = searchPpvOnly
+          ? (q ? 'Resultados · PPVs anteriores com vídeo' : 'Mais recentes · últimos 10 PPVs anteriores com vídeo')
+          : (q ? 'Resultados · shows anteriores com vídeo' : 'Mais recentes · últimos 10 shows anteriores com vídeo');
         searchPagination.hidden = !q;
         pageLabel.textContent = 'Página ' + searchPage + ' de ' + totalPages + ' · 15 por página';
         previousPage.disabled = searchPage <= 1;
@@ -492,11 +526,26 @@ export function mountWatchParty(rt, root, options = {}) {
     name.setAttribute('aria-label', 'Nome da Watch Party');
     const nameLabel = E('label', 'jwpm-create-label');
     nameLabel.append(E('span', '', 'NOME DA SALA'), name);
+    const privacy = E('select'); privacy.className = 'jwpm-room-privacy';
+    privacy.add(new Option('Privada · acesso por código', 'private'));
+    privacy.add(new Option('Pública · aparece na lista de salas', 'public'));
+    privacy.setAttribute('aria-label', 'Visibilidade da sala');
+    const privacyLabel = E('label', 'jwpm-create-label');
+    privacyLabel.append(E('span', '', 'VISIBILIDADE'), privacy);
+    const password = E('input'); password.type = 'password'; password.maxLength = 128;
+    password.autocomplete = 'new-password'; password.placeholder = 'Senha opcional para sala privada';
+    password.setAttribute('aria-label', 'Senha da Watch Party');
+    const passwordLabel = E('label', 'jwpm-create-label');
+    passwordLabel.append(E('span', '', 'SENHA (OPCIONAL)'), password);
+    privacy.addEventListener('change', () => {
+      if (privacy.value === 'public') { password.value = ''; password.disabled = true; }
+      else password.disabled = false;
+    });
     const create = E('button', 'act primary', '＋ Nova Watch Party'); create.type = 'submit';
     createBox.append(
       E('h3', '', 'Nova Watch Party'),
-      E('p', 'jc-note', 'Informe apenas o nome da sala. Depois de abrir, escolha um vídeo do acervo e convide seus amigos pelo código.'),
-      nameLabel,
+      E('p', 'jc-note', 'Crie a sala pelo nome. Escolha pública ou privada; salas privadas podem ter senha. Depois de abrir, selecione um vídeo do acervo.'),
+      nameLabel, privacyLabel, passwordLabel,
       create
     );
     createBox.onsubmit = async event => {
@@ -504,10 +553,13 @@ export function mountWatchParty(rt, root, options = {}) {
       if (busy) return;
       busy = true; create.disabled = true;
       try {
+        if (privacy.value === 'public' && password.value.trim()) throw new Error('Salas públicas não usam senha. Escolha “Privada” para proteger a sala.');
+        const secret = password.value.trim();
+        if (secret && secret.length < 4) throw new Error('A senha deve ter pelo menos 4 caracteres.');
         const created = await api('create', {
           name: name.value.trim() || 'Watch Party',
-          is_private: true,
-          password: ''
+          is_private: privacy.value !== 'public',
+          password: secret
         });
         const nextParty = created.party;
         const roomId = String(nextParty?.room || '');
