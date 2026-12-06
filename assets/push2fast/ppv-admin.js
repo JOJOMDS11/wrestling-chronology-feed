@@ -218,7 +218,7 @@
       const billing=$('jojoPpvBilling').value;
       const scope=billing==='subscription'?'custom':'event';
       const rawPrice=String($('jojoPpvPrice').value||'').trim();
-      if(!rawPrice)throw Error('Informe o preço. Use 0,00 para criar um plano gratuito.');
+      if(!rawPrice)throw Error('Informe o preço. Digite R$ 0,00 para liberar gratuitamente.');
       const price=Number(rawPrice.replace(/\s/g,'').replace(',','.'));
       if(!Number.isFinite(price)||price<0)throw Error('O preço não pode ser negativo. R$ 0,00 é permitido e cria acesso gratuito.');
       const months=Number($('jojoPpvMonths').value||1);
@@ -298,7 +298,7 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
       if(billing==='single'&&!/^\d{2}:\d{2}$/.test(eventTime))throw Error('Escolha o horário de início em Brasília.');
       const eventStartsAt=billing==='single'?fromInput(eventDate+'T'+eventTime):null;
       const rawPrice=String($('jojoPpvEditPrice').value||'').trim();
-      if(!rawPrice)throw Error('Informe o preço. Use 0,00 para criar uma oferta gratuita.');
+      if(!rawPrice)throw Error('Informe o preço. Digite R$ 0,00 para liberar gratuitamente.');
       const price=Number(rawPrice.replace(/\s/g,'').replace(',','.'));
       if(!Number.isFinite(price)||price<0)throw Error('O preço não pode ser negativo. R$ 0,00 é permitido.');
       await request('/api/library/ppv-admin/products/save',{method:'POST',body:JSON.stringify({
