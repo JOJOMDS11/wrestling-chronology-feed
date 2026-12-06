@@ -102,6 +102,13 @@
     <label>Nome da oferta<input id="jojoPpvProductName" required maxlength="255" placeholder="AEW Worlds End — acesso individual"></label>
     <label>Tipo de cobrança<select id="jojoPpvBilling"><option value="single">Compra única</option><option value="subscription">Assinatura</option></select></label>
     <label id="jojoPpvEventWrap">Evento<select id="jojoPpvProductEvent" required></select></label>
+    <div class="wide jojo-ppv-offer-coverage" id="jojoPpvProductEventCoverageWrap">
+      <button type="button" class="jojo-ppv-subscription-toggle" id="jojoPpvProductEventCoverageToggle" aria-expanded="false" aria-controls="jojoPpvProductEventCoveragePanel">＋ Assinaturas que podem assistir este show</button>
+      <div class="jojo-ppv-coverage-picker" id="jojoPpvProductEventCoveragePanel" hidden>
+        <p>Escolha somente os planos de assinatura ativos que você criou. Exemplo: Bronze, Prata e Ouro — marque apenas Prata e Ouro para liberar este evento. Isso não consulta histórico de compras.</p>
+        <div id="jojoPpvProductEventCoverage"></div>
+      </div>
+    </div>
     <div class="wide" id="jojoPpvCreateEventFromOfferWrap"><button type="button" class="jojo-ppv-subscription-toggle" id="jojoPpvCreateEventFromOffer">＋ Criar evento personalizado</button></div>
     <div class="jojo-ppv-event-date-pair" id="jojoPpvEventDateWrap"><label>Data do evento<input id="jojoPpvProductEventDate" type="date" required></label><label>Horário de início (Brasília)<input id="jojoPpvProductEventTime" type="time" required></label></div>
     <p class="jojo-ppv-admin-help wide" id="jojoPpvScopeScheduleHelp">Crie o plano de assinatura primeiro. Depois ele aparecerá na lista de assinaturas ativas de cada evento. No cadastro do evento, digite a empresa, o show/brand, a data e o horário e marque os planos que devem cobri-lo.</p>
