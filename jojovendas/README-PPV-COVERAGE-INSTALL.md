@@ -1,69 +1,78 @@
-# JOJOVendas — instalação da correção PPV / Assinaturas
+# JOJOVendas — atualização do backend PPV e migração separada
 
-Este pacote atualiza somente o backend PPV da JOJOVendas. Ele não contém .env, credenciais, chaves do Mercado Pago, db.js ou os demais módulos da loja.
+Há dois destinos diferentes e os arquivos foram separados para não executar SQL no host errado:
 
-## O que corrige
+1. **VPS da aplicação JOJOVENDAS** (instance-20261108-2101): recebe somente server.js, ppv-coverage.js e o instalador.
+2. **Servidor PostgreSQL da JOJOVENDAS**: recebe o arquivo SQL separado 20261206_ppv_hidden_library_events.sql, aplicado por você no servidor/cliente de banco correto.
 
-- Criação de plano de assinatura vazio, antes de associar eventos.
-- Associação/desassociação de planos ativos a eventos.
-- Atualização dos direitos de membros que já compraram ou receberam a assinatura.
-- Cobertura de eventos por regras do plano em JOJO WATCH e JOJO TV.
-- Preço de R$ 0,00 e liberação gratuita sem criação de pedido PIX.
-- Bloqueio de plano personalizado ainda sem nenhum evento incluído no catálogo público.
-- Persistência do tipo de evento (weekly / ppv / special).
-- Exclusão global de shows da Biblioteca sem apagar JSON original, registros de origem ou histórico; a lista permite restauração administrativa.
-- Importação PPV limitada a eventos futuros; datas passadas são ignoradas.
+O instalador da aplicação **não executa DDL nem aplica arquivos SQL**.
 
-## Arquivos do pacote
+## O que esta atualização corrige
 
-- server.js: versão atualizada do backend JOJOVendas.
-- ppv-coverage.js: módulo de normalização e avaliação das regras de cobertura, requerido pelo server.
-- 20261206_ppv_subscription_coverage.sql: migração aditiva de cobertura de assinaturas.
-- 20261206_ppv_hidden_library_events.sql: tabela de exclusão/restauração de shows do catálogo.
-- install-ppv-coverage.sh: instalador com pré-verificação de schema, backup dos dois arquivos, node --check, reinício e health check.
+- Regras de cobertura das assinaturas PPV.
+- Importação do catálogo somente de eventos futuros (horário de Brasília), ignorando datas passadas.
+- Validação de data ISO no importador.
+- Endpoint administrativo para ocultar/restaurar shows do catálogo sem apagar JSON de origem nem histórico.
+- Health check independente da migração nova de ocultação, para que a atualização do backend não dependa de executar SQL na VPS da aplicação.
 
-## Antes de instalar
+## Arquivos entregues
 
-O destino documentado da API de produção é a VPS **instance-20261108-2101**, na pasta:
+**ZIP da aplicação (para a VPS JOJOVENDAS):**
+- server.js
+- ppv-coverage.js
+- install-ppv-coverage.sh
+- README.md
+
+**Arquivo de banco (para o servidor PostgreSQL, separado):**
+- 20261206_ppv_hidden_library_events.sql
+
+A migração anterior de cobertura 20261206_ppv_subscription_coverage.sql não é incluída: a pré-verificação confirma que as colunas dela já existem. Se algum ambiente ainda não tiver essa migração, aplique-a manualmente no PostgreSQL antes de instalar.
+
+## 1. Aplicar o SQL no servidor do banco
+
+Faça backup do banco correto e execute **somente** o arquivo 20261206_ppv_hidden_library_events.sql no servidor PostgreSQL que atende a JOJOVENDAS, usando seu cliente administrativo habitual. O arquivo cria a tabela public.ppv_library_hidden_catalog_events; não apaga eventos, ofertas, compras, membros ou histórico.
+
+Não execute esse SQL na VPS da aplicação nem no servidor Oracle de autenticação/chat, a menos que algum deles seja comprovadamente o host PostgreSQL configurado para JOJOVENDAS.
+
+## 2. Atualizar a VPS da aplicação
+
+O destino da API é a VPS **instance-20261108-2101**, pasta:
 
 /opt/jojovendas-api/jojovendas-main
 
-Não execute isto na Oracle x3-do-jojo que hospeda o backend de autenticação/chat. A API de vendas/PPV é outro serviço: jojovendas-api.service.
+O serviço é jojovendas-api.service. Não é a Oracle x3-do-jojo que hospeda autenticação/chat.
 
-1. Faça um backup/snapshot do banco PostgreSQL usado pela JOJOVendas.
-2. Transfira e extraia o ZIP em uma pasta temporária da VPS, por exemplo /tmp/jojo-ppv-coverage.
-3. A migração antiga `20261206_ppv_subscription_coverage.sql` precisa já estar aplicada (a pré-verificação do instalador confirma suas colunas). Se ainda não estiver, execute esse arquivo no pgAdmin/DBeaver conectado **ao mesmo PostgreSQL usado pela JOJOVENDAS**.
-4. O instalador aplica automaticamente `20261206_ppv_hidden_library_events.sql` numa transação. Ela cria somente a tabela de shows ocultados; não apaga os eventos de origem nem o histórico.
-5. Depois execute:
+Transfira o ZIP da aplicação para /home/ubuntu/jojo-ppv-app-install.zip e execute:
 
 ~~~bash
-sudo bash /tmp/jojo-ppv-coverage/install-ppv-coverage.sh
+cd /home/ubuntu
+sudo apt-get update
+sudo apt-get install -y unzip
+sudo rm -rf /tmp/jojo-ppv-app
+sudo mkdir -p /tmp/jojo-ppv-app
+sudo unzip -o /home/ubuntu/jojo-ppv-app-install.zip -d /tmp/jojo-ppv-app
+sudo bash /tmp/jojo-ppv-app/jojo-ppv-coverage/install-ppv-coverage.sh
 ~~~
 
-Ajuste o caminho se extrair o pacote em outro diretório. O instalador usa /opt/jojovendas-api/jojovendas-main e jojovendas-api.service por padrão; podem ser alterados com JOJOVENDAS_DIR e JOJOVENDAS_SERVICE.
+O instalador faz somente uma pré-verificação **de leitura** das colunas já existentes, usando a conexão configurada em .env/db.js; isso permite validar que o backend ainda alcança o PostgreSQL remoto. Ele não executa SQL, não cria tabelas e não altera .env, db.js ou credenciais.
 
-## Proteções do instalador
-
-O instalador consulta o PostgreSQL usando o .env existente, sem imprimir a URL ou qualquer segredo. Ele verifica as colunas da cobertura de assinaturas e aplica/verifica a tabela `ppv_library_hidden_catalog_events` antes de copiar o backend. Antes de substituir os arquivos, salva cópias em:
+Antes de substituir os arquivos, ele salva backup em:
 
 /opt/jojovendas-api/jojovendas-main/backups/ppv-coverage-DATA-HORA/
 
-Depois verifica a sintaxe JavaScript, reinicia o serviço e consulta /api/ppv/health em localhost. Se a troca dos arquivos, a reinicialização ou o health check falhar, o script tenta restaurar os dois arquivos anteriores e reiniciar o serviço.
+Depois valida a sintaxe, reinicia o serviço e aguarda o health check por até 60 segundos. Se falhar, tenta restaurar server.js e ppv-coverage.js do backup e reinicia o serviço.
 
-O instalador **não altera** .env, db.js, credenciais, configurações de PIX/Mercado Pago, pedidos ou direitos de membros. A única escrita de banco adicional é a criação idempotente da tabela de shows ocultados.
-
-## Conferência manual
+## 3. Conferência
 
 ~~~bash
-sudo systemctl status jojovendas-api.service --no-pager
-sudo journalctl -u jojovendas-api.service -n 80 --no-pager
-curl -sS http://127.0.0.1:3200/api/ppv/health
+sudo systemctl is-active jojovendas-api.service
+curl -i --max-time 15 http://127.0.0.1:3200/api/ppv/health
 ~~~
 
-O health check deve retornar success: true e migration: "ready". Se a porta no .env for diferente de 3200, use a porta configurada.
+O health check deve responder success: true e migration: "ready". Se PORT no .env for diferente, use a porta configurada.
 
-## Rollback manual
+Depois que o SQL separado estiver aplicado no PostgreSQL, os endpoints de ocultar/restaurar shows também ficam prontos.
 
-Se houver necessidade de voltar atrás depois de uma instalação concluída, restaure server.js e ppv-coverage.js do diretório de backup indicado pelo instalador e reinicie jojovendas-api.service. As colunas adicionadas pela migração podem permanecer no banco; não remova essas colunas sem uma análise separada, pois elas não interferem no código anterior e podem conter dados de cobertura.
+## Rollback
 
-**Importante:** o commit no GitHub Pages não atualiza automaticamente esta VPS. A instalação deste pacote é a etapa que efetivamente troca o backend que atende a API de produção.
+Se precisar voltar o backend, restaure server.js e ppv-coverage.js do backup indicado pelo instalador e reinicie jojovendas-api.service. A tabela criada pelo SQL separado não precisa ser removida para voltar o código anterior.

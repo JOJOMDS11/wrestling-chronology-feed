@@ -12,6 +12,7 @@ const ratings = read('../assets/push2fast/admin-mega21.js');
 const migration = read('../jojovendas/migrations/20261206_ppv_hidden_library_events.sql');
 const core = read('../assets/push2fast/core.js');
 const index = read('../index.html');
+const installer = read('../jojovendas/install-ppv-coverage.sh');
 
 test('player exposes fight removal next to the individual fight and calls the existing Oracle remove action', () => {
   assert.match(eventView, /video\.editable===true/);
@@ -53,6 +54,17 @@ test('server PPV sync imports future rows and skips past events without creating
   assert.match(sync, /skipped_past: skippedPast/);
   assert.match(sync, /const date = String\(ev\.date \|\| ''\)\.slice\(0, 10\)/);
   assert.match(sync, /!\/\^\\d\{4\}-\\d\{2\}-\\d\{2\}\$\//);
+});
+
+test('application installer never executes SQL and waits for the restarted API', () => {
+  assert.equal(installer.includes('20261206_ppv_hidden_library_events.sql'), false);
+  assert.equal(installer.includes('db.tx('), false);
+  assert.ok(installer.includes('for attempt in $(seq 1 30);'));
+  assert.ok(installer.includes('--max-time 5'));
+  assert.ok(installer.includes('sleep 2'));
+  assert.ok(installer.includes('após até 60 segundos'));
+  const health = server.slice(server.indexOf("app.get('/api/ppv/health'"), server.indexOf("app.get('/api/ppv/health'")+5000);
+  assert.doesNotMatch(health, /ppv_library_hidden_catalog_events/);
 });
 
 test('Ratings FREE explains ambiguous events and distinguishes approvals from actual linked notes', () => {
