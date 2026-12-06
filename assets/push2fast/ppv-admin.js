@@ -141,29 +141,34 @@
     else if(changedBy==='billing') scope.value=billing.value==='single'?'event':(scope.value==='event'?'show':scope.value);
     else if(scope.value==='event') billing.value='single';
     else billing.value='subscription';
-    fillGroupSelect($('jojoPpvScopeKey'),$('jojoPpvScopeKey').value,scope.value);
-    const eventMode=scope.value==='event',sub=billing.value==='subscription';
+    const eventMode=scope.value==='event',custom=scope.value==='custom',sub=billing.value==='subscription';
+    fillGroupSelect($('jojoPpvScopeKey'),$('jojoPpvScopeKey').value,scope.value==='company'?'company':'show');
     $('jojoPpvEventWrap').hidden=!eventMode;
     $('jojoPpvEventDateWrap').hidden=!eventMode;
-    $('jojoPpvScopeKeyWrap').hidden=eventMode;
+    $('jojoPpvScopeKeyWrap').hidden=eventMode||custom;
+    $('jojoPpvCoverageWrap').hidden=!sub||!custom;
+    if(custom)renderCoveragePicker('jojoPpvCoverageOptions',collectCoverage('jojoPpvCoverageOptions'));
     $('jojoPpvProductEvent').required=eventMode;
     $('jojoPpvProductEventDate').required=false;
-    $('jojoPpvScopeKey').required=!eventMode;
+    $('jojoPpvScopeKey').required=!eventMode&&!custom;
     $('jojoPpvDaysWrap').hidden=sub;
     $('jojoPpvMonthsWrap').hidden=!sub;
     $('jojoPpvMonths').required=sub;
     $('jojoPpvProductDescription').required=sub;
-    $('jojoPpvScopeScheduleHelp').textContent = scope.value==='company'
-      ? 'Esta assinatura cobre todos os shows e PPVs futuros cadastrados para a empresa selecionada, por exemplo WWE · Todos os shows.'
-      : scope.value==='team'
-        ? 'Este grupo cobre os eventos futuros associados à empresa/show selecionado.'
-        : scope.value==='show'
-          ? 'A assinatura cobre os próximos eventos cadastrados para esta marca/programa durante o período contratado.'
-          : 'A compra única libera somente o evento selecionado, na data e horário cadastrados em Eventos e programação.';
+    $('jojoPpvScopeScheduleHelp').textContent = custom
+      ? 'Marque várias companhias, shows e categorias. A assinatura libera somente os eventos que corresponderem às opções selecionadas.'
+      : scope.value==='company'
+        ? 'Esta assinatura cobre todos os shows e PPVs futuros cadastrados para a empresa selecionada.'
+        : scope.value==='team'
+          ? 'Este grupo cobre os eventos futuros associados à empresa/show selecionado.'
+          : scope.value==='show'
+            ? 'A assinatura cobre os próximos eventos cadastrados para esta marca/programa durante o período contratado.'
+            : 'A compra única libera somente o evento selecionado, na data e horário cadastrados em Eventos e programação.';
     updateProductPreview();
   }
   $('jojoPpvScope')?.addEventListener('change',()=>syncNewProductMode('scope'));
   $('jojoPpvBilling')?.addEventListener('change',()=>syncNewProductMode('billing'));
+  $('jojoPpvCoverageOptions')?.addEventListener('change',updateProductPreview);
   syncNewProductMode('init');
 
   $('jojoPpvProductForm')?.addEventListener('submit',async event=>{
@@ -174,8 +179,10 @@
       const price=Number(String($('jojoPpvPrice').value).replace(',','.'));
       if(!Number.isFinite(price)||price<1)throw Error('O preço mínimo da oferta é R$ 1,00.');
       if(billing==='single'&&!$('jojoPpvProductEvent').value)throw Error('Selecione o evento para a compra única.');
+      const coverageRules=scope==='custom'?collectCoverage('jojoPpvCoverageOptions'): [];
       if(billing==='subscription'){
-        if(!$('jojoPpvScopeKey').value)throw Error('Selecione o show/marca ou grupo que a assinatura vai cobrir.');
+        if(scope==='custom'&&!coverageRules.some(r=>!['event','exclude_event'].includes(r.type)))throw Error('Marque pelo menos uma companhia, show ou categoria para esta assinatura.');
+        if(scope!=='custom'&&!$('jojoPpvScopeKey').value)throw Error('Selecione o show/marca ou grupo que a assinatura vai cobrir.');
         const months=Number($('jojoPpvMonths').value);
         if(!Number.isInteger(months)||months<1||months>120)throw Error('A duração da assinatura deve ser de 1 a 120 meses.');
         if(!$('jojoPpvProductDescription').value.trim())throw Error('Explique o que o comprador vai receber nesta assinatura.');
@@ -190,13 +197,15 @@
         name:$('jojoPpvProductName').value.trim(),description:$('jojoPpvProductDescription').value.trim(),
         billing_type:billing,scope_type:scope,event_id:scope==='event'?$('jojoPpvProductEvent').value:null,
         event_date:scope==='event'?eventDate:null,
-        scope_key:scope==='event'?null:$('jojoPpvScopeKey').value,
+        scope_key:scope==='event'||scope==='custom'?null:$('jojoPpvScopeKey').value,
+        coverage_rules:coverageRules,
+        image_url:httpsUrl($('jojoPpvImage')?.value||'')||null,
         price_brl:$('jojoPpvPrice').value,access_days:accessDays,access_months:billing==='subscription'?months:null
       })});
       event.target.reset();syncNewProductMode('init');await load();status('Oferta criada e vinculada à programação.');
     }catch(e){status(e.message,true)}finally{if(b)b.disabled=false}
   });
-  ['jojoPpvProductName','jojoPpvProductEvent','jojoPpvScopeKey','jojoPpvPrice','jojoPpvDays','jojoPpvMonths','jojoPpvProductDescription'].forEach(id=>{
+  ['jojoPpvProductName','jojoPpvProductEvent','jojoPpvScopeKey','jojoPpvPrice','jojoPpvDays','jojoPpvMonths','jojoPpvProductDescription','jojoPpvImage'].forEach(id=>{
     $(id)?.addEventListener('input',updateProductPreview);$(id)?.addEventListener('change',updateProductPreview);
   });
   $('jojoPpvProductEvent')?.addEventListener('change',()=>{
