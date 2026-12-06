@@ -2,9 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const [html, admin, watch, watchUi] = await Promise.all([
+const [html, admin, server, watch, watchUi] = await Promise.all([
   readFile(new URL('../index.html', import.meta.url), 'utf8'),
   readFile(new URL('../assets/push2fast/ppv-admin.js', import.meta.url), 'utf8'),
+  readFile(new URL('../jojovendas/server.js', import.meta.url), 'utf8'),
   readFile(new URL('../assets/push2fast/ppv-watch.js', import.meta.url), 'utf8'),
   readFile(new URL('../assets/push2fast/watchparty-ui.js', import.meta.url), 'utf8')
 ]);
@@ -17,11 +18,23 @@ test('event creation keeps free-text company, show and event title', () => {
   assert.doesNotMatch(admin, /Digite o nome do show ou brand/);
 });
 
-test('event editor restores separate native calendar date and Brasília time controls', () => {
+test('purchase offers show a native date calendar and Brasília time side by side, including edit mode', () => {
   assert.match(html, /Data do evento<input id="jojoPpvDate" type="date" required/);
   assert.match(html, /Horário do evento \(Brasília\)<input id="jojoPpvStarts" type="datetime-local" required/);
-  assert.match(html, /id="jojoPpvEventDateWrap">Data e horário de início<input id="jojoPpvProductEventDate"/);
-  assert.match(admin, /jojoPpvProductEventDate'\)\.value=e\?dateTime\(e\.event_starts_at\|\|e\.event_date\)/);
+  assert.match(html, /class="jojo-ppv-event-date-pair" id="jojoPpvEventDateWrap"><label>Data do evento<input id="jojoPpvProductEventDate" type="date" required><\/label><label>Horário de início \(Brasília\)<input id="jojoPpvProductEventTime" type="time" required/);
+  assert.match(html, /class="jojo-ppv-event-date-pair" id="jojoPpvEditEventDateWrap"><label>Data do evento<input id="jojoPpvEditEventDate" type="date" required><\/label><label>Horário de início \(Brasília\)<input id="jojoPpvEditEventTime" type="time" required/);
+  assert.match(admin, /function setOfferEventDateTime\(prefix,event\)/);
+  assert.match(admin, /fromInput\(eventDate\+'T'\+eventTime\)/);
+  assert.match(server, /event_starts_at=\$3::timestamptz/);
+});
+
+test('an event outside the catalog can be typed, created from the offer search and selected automatically', () => {
+  assert.match(html, /id="jojoPpvTitle" type="text" autocomplete="off" required/);
+  assert.match(html, /O nome é livre: digite diretamente qualquer evento/);
+  assert.match(admin, /Cadastrar evento novo: '\+query/);
+  assert.match(admin, /pendingProductEventTitle=query/);
+  assert.match(admin, /shouldSelectCreatedEvent/);
+  assert.match(admin, /setOfferEventDateTime\(targetId,selected\)/);
 });
 
 test('SALAS create-room form remains the previous name + date/time + optional admin link flow', () => {
