@@ -8,7 +8,7 @@ const admin = await readFile(new URL('live-admin1941.js', base), 'utf8');
 const community = await readFile(new URL('community.js', base), 'utf8');
 const roomUi = await readFile(new URL('watchparty-ui.js', base), 'utf8');
 const core = await readFile(new URL('core.js', base), 'utf8');
-const index = await readFile(new URL('../../index.html', import.meta.url), 'utf8');
+const index = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 
 // AO VIVO Watch Party uses the actual active show and its existing broadcast player/chat.
 assert.match(party, /liveNow\(data\)/);
