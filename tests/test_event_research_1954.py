@@ -246,6 +246,7 @@ class EventResearchEvidenceTests(unittest.TestCase):
         self.assertEqual(result['cagematchId'], '467274')
         self.assertEqual(result['confidence'], 'high')
         self.assertTrue(any(s.get('domain', '').endswith('tjpw.jp')
+                            and s.get('publicationDate') == ''
                             and s.get('eventDate') == '2026-11-08'
                             for s in result['sources']))
 
