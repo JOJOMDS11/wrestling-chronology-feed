@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'patch_jojo_ratings_direct_publish.py'
+      - 'patch_jojo_ratings_scan_reuse.py'
+      - 'tests/test_ratings_scan_reuse_patch.py'
       - 'tests/test_ratings_direct_publish_patch.py'
       - 'tests/test-1952-player-notes-upcoming.mjs'
       - 'assets/push2fast/admin-mega21.js'
@@ -20,6 +22,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Check patcher and test syntax
-        run: python -m py_compile patch_jojo_ratings_direct_publish.py tests/test_ratings_direct_publish_patch.py
+        run: python -m py_compile patch_jojo_ratings_direct_publish.py patch_jojo_ratings_scan_reuse.py tests/test_ratings_direct_publish_patch.py tests/test_ratings_scan_reuse_patch.py
       - name: Exercise fail-closed patch transformations
         run: python -m unittest discover -s tests -p 'test_ratings_direct_publish_patch.py' -v
+      - name: Exercise one-scan batch reuse transformations
+        run: python -m unittest discover -s tests -p 'test_ratings_scan_reuse_patch.py' -v
