@@ -5,7 +5,18 @@ const B=(text,run)=>{
   const n=E('button',text,'act secondary');n.type='button';n.onclick=run;return n;
 };
 const date=n=>n?new Date(n*1000).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'}):'—';
-const api=(R,action,data={})=>R.jojoAccount('community_mega21_'+action,data);
+const api=(R,action,data={})=>{
+  const payload={...data};
+  if(action==='ratings_approve'){
+    const memberToken=R.jojoMemberSession?.token;
+    if(!/^jm1_[A-Za-z0-9_-]{43}$/.test(memberToken||'')){
+      throw new Error('Sessão da JOJO Library ausente ou inválida. Entre novamente.');
+    }
+    // token continua reservado à prévia Ratings; member_token autentica a conta.
+    payload.member_token=memberToken;
+  }
+  return R.jojoAccount('community_mega21_'+action,payload);
+};
 
 export function notesLink(R,item,status){
   return B('Vincular ao show',async()=>{

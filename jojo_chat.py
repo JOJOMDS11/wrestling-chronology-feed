@@ -846,7 +846,15 @@ def request(body,client_ip='local'):
                 # revogação do membro e expiração continuam invalidando sessões normalmente.
                 token=fresh('jm1_'); db.execute('INSERT INTO member_sessions VALUES(?,?,?)',(digest(token),row['id'],now+TTL)); db.execute('UPDATE members SET seen=? WHERE id=?',(now,row['id']))
                 return 200,{'token':token,'expiresAt':(now+TTL)*1000,'member':public(dict(row,seen=now),now),'hideRatings':rating_preference(db,row['id'])}
-            row=session(db,body.get('token'),now)
+            # JOJO_RATINGS_PREVIEW_TOKEN_SEPARATION_V1
+            # Ratings approval carries two credentials: member_token authenticates
+            # the JOJO account; token remains the temporary ratings-preview grant.
+            session_token = (
+                body.get('member_token')
+                if action == 'community_mega21_ratings_approve'
+                else body.get('token')
+            )
+            row=session(db,session_token,now)
             if not row: return 403,{'message':'Sessão inválida ou expirada'}
             mid=row['id']; admin=row['role'] in ('owner','admin')
             # JOJO_AUTOMATCH_ALREADY_ADDED_V1 — somente administradores podem listar/marcar.

@@ -9,6 +9,8 @@ on:
       - 'assets/push2fast/partial-matches.js'
       - 'assets/push2fast/event-view1933.js'
       - 'assets/push2fast/admin-mega21.js'
+      - 'patch_jojo_ratings_token_collision.py'
+      - 'tests/test_ratings_token_collision.py'
       - 'assets/push2fast/ppv-admin.js'
       - 'jojovendas/migrations/20261206_ppv_hidden_library_events.sql'
       - 'tests/test-1952-player-notes-upcoming.mjs'
@@ -47,6 +49,8 @@ on:
       - 'assets/push2fast/partial-matches.js'
       - 'assets/push2fast/event-view1933.js'
       - 'assets/push2fast/admin-mega21.js'
+      - 'patch_jojo_ratings_token_collision.py'
+      - 'tests/test_ratings_token_collision.py'
       - 'assets/push2fast/ppv-admin.js'
       - 'jojovendas/migrations/20261206_ppv_hidden_library_events.sql'
       - 'tests/test-1952-player-notes-upcoming.mjs'
@@ -120,7 +124,9 @@ jobs:
           done
           node --check jojovendas/server.js
       - name: Validate Python member backend
-        run: python3 -m py_compile jojo_chat.py
+        run: |
+          python3 -m py_compile jojo_chat.py patch_jojo_ratings_token_collision.py
+          python3 tests/test_ratings_token_collision.py
       - name: Run Watch Party and Elite invitations tests
         run: |
           node tests/test-watchparty-ui.mjs

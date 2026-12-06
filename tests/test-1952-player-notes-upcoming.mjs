@@ -9,6 +9,7 @@ const catalogue = read('../assets/push2fast/catalogue.js');
 const ppvAdmin = read('../assets/push2fast/ppv-admin.js');
 const server = read('../jojovendas/server.js');
 const ratings = read('../assets/push2fast/admin-mega21.js');
+const oracleChat = read('../jojo_chat.py');
 const migration = read('../jojovendas/migrations/20261206_ppv_hidden_library_events.sql');
 const core = read('../assets/push2fast/core.js');
 const index = read('../index.html');
@@ -75,9 +76,19 @@ test('Ratings FREE explains ambiguous events and distinguishes approvals from ac
   assert.match(ratings, /efetivamente vinculada/);
 });
 
+test('Ratings approval authenticates with member_token and preserves the preview token', () => {
+  assert.ok(ratings.includes('const memberToken=R.jojoMemberSession?.token'));
+  assert.ok(ratings.includes('payload.member_token=memberToken'));
+  assert.ok(ratings.includes('token:reviewed.token'));
+  assert.ok(oracleChat.includes("body.get('member_token')"));
+  assert.ok(oracleChat.includes("action == 'community_mega21_ratings_approve'"));
+  assert.ok(oracleChat.includes('row=session(db,session_token,now)'));
+  assert.ok(oracleChat.includes('return free.request(db,task,body,now,mid)'));
+});
+
 test('site cache points to the updated catalogue, player, admin and PPV modules', () => {
   assert.match(core, /catalogue\.js\?v=20261206playernotesupcoming1/);
   assert.match(core, /partial-matches\.js\?v=20261206playernotesupcoming1/);
-  assert.match(index, /core\.js\?v=20261206ratingsfeedback1/);
+  assert.match(index, /core\.js\?v=20261206ratingsauthfix1/);
   assert.match(index, /ppv-admin\.js\?v=20261206playernotesupcoming1/);
 });
