@@ -168,12 +168,12 @@ def approve(db,body,now,admin):
     added=0
     event_ids=set()
     for fp,(row,src,f) in sorted(items.items()):
-        event_ids.add(row['event_id'])
         if db.execute(
             'INSERT OR IGNORE INTO mega23_approval VALUES(?,?,?,?,?,?,?,?)',
             (fp,row['event_id'],row['match_id'],f,src,doc.strip(),now,str(admin))
         ).rowcount:
             added+=1
+            event_ids.add(row['event_id'])
     publication=publish_approved(db,now,event_ids)
     fresh=preview(db,source,field)
     return dict(
