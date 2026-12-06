@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T00:01:41.240684Z",
+  "generatedAt": "2026-12-06T17:06:32.583447Z",
   "events": [
     {
       "id": "aew:2025-10-22:dynamite",
@@ -2653,10 +2653,34 @@
       "year": 2026,
       "title": "ROH on HonorClub",
       "show": "HonorClub",
-      "status": "awaiting_video",
-      "provisional": true,
-      "sources": [],
-      "description": "Previsão semanal automática para data futura; não confirma que a emissora realizará o show nesta data. Confirme a programação oficial antes de vincular vídeo."
+      "status": "video_available",
+      "provisional": false,
+      "sources": [
+        {
+          "type": "okru",
+          "videoId": "16677332978254",
+          "url": "https://ok.ru/video/16677332978254",
+          "label": "OK.ru · Revisão administrativa",
+          "thumbnail": "https://iv.okcdn.ru/videoPreview?id=19363993487950&type=37&idx=0&scl=4&tkn=kCiELJFTGREmZMBS-_y7ZvkLOzk&fn=external_8"
+        },
+        {
+          "type": "okru",
+          "videoId": "18422760147552",
+          "url": "https://ok.ru/video/18422760147552",
+          "label": "OK.ru · Revisão administrativa",
+          "thumbnail": "https://iv.okcdn.ru/videoPreview?id=23196001503840&type=37&idx=2&scl=4&tkn=hqa2Mwk0QBZ8bMptZqwKixNEYoQ&fn=external_8"
+        },
+        {
+          "type": "bilibili",
+          "videoId": "4801851315460608",
+          "url": "https://www.bilibili.tv/en/video/4801851315460608",
+          "label": "Bilibili · Revisão administrativa",
+          "thumbnail": "https://pic.bstarstatic.com/ugc/453daf6193192720cbceb669d4f71a99.jpg@720w_405h_1e_1c_90q"
+        }
+      ],
+      "description": "Previsão semanal automática para data futura; não confirma que a emissora realizará o show nesta data. Confirme a programação oficial antes de vincular vídeo.",
+      "approvedAt": "2026-12-06T14:11:37Z",
+      "thumbnail": "https://iv.okcdn.ru/videoPreview?id=19363993487950&type=37&idx=0&scl=4&tkn=kCiELJFTGREmZMBS-_y7ZvkLOzk&fn=external_8"
     },
     {
       "id": "auto:tna:2026-12-03:impact",
@@ -2665,10 +2689,27 @@
       "year": 2026,
       "title": "TNA Impact",
       "show": "Impact",
-      "status": "awaiting_video",
-      "provisional": true,
-      "sources": [],
-      "description": "Previsão semanal automática para data futura; não confirma que a emissora realizará o show nesta data. Confirme a programação oficial antes de vincular vídeo."
+      "status": "video_available",
+      "provisional": false,
+      "sources": [
+        {
+          "type": "okru",
+          "videoId": "18422760213088",
+          "url": "https://ok.ru/video/18422760213088",
+          "label": "OK.ru · Revisão administrativa",
+          "thumbnail": "https://iv.okcdn.ru/videoPreview?id=23196007795296&type=37&idx=0&scl=4&tkn=q3ge-mDUplEhB8A942pAQ69m1CA&fn=external_8"
+        },
+        {
+          "type": "okru",
+          "videoId": "16688521480782",
+          "url": "https://ok.ru/video/16688521480782",
+          "label": "OK.ru · Revisão administrativa",
+          "thumbnail": "https://iv.okcdn.ru/videoPreview?id=19380498205262&type=37&idx=3&scl=4&tkn=WV3RgrRpaQH16XtMIe17nsA8Jpk&fn=external_8"
+        }
+      ],
+      "description": "Previsão semanal automática para data futura; não confirma que a emissora realizará o show nesta data. Confirme a programação oficial antes de vincular vídeo.",
+      "approvedAt": "2026-12-06T14:14:08Z",
+      "thumbnail": "https://iv.okcdn.ru/videoPreview?id=23196007795296&type=37&idx=0&scl=4&tkn=q3ge-mDUplEhB8A942pAQ69m1CA&fn=external_8"
     },
     {
       "id": "auto:tna:2026-12-04:xplosion",

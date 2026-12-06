@@ -2069,6 +2069,25 @@
       "sourceEmbeds": {},
       "thumbnailUrl": "https://www.njpw.co.jp/wp-content/uploads/2026/11/crs_677051_9.jpg",
       "updatedAt": "2026-12-05T20:09:28Z"
+    },
+    "auto:aew:2026-12-05:collision": {
+      "revision": 1,
+      "removed": [],
+      "added": [
+        {
+          "type": "okru",
+          "videoId": "16704291736142",
+          "url": "https://ok.ru/video/16704291736142",
+          "label": "Adição manual · okru",
+          "part": 0,
+          "partTotal": 0
+        }
+      ],
+      "sourceThumbnails": {},
+      "sourceParts": {},
+      "sourceEmbeds": {},
+      "thumbnailUrl": "https://www.allelitewrestling.com/imgproxy/tySjHJaijzSJCnVJ1b6RLnIrt1CJhvm61iEpKNWtFHw/rs:fit:3000:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTIvMDYvZGU5ZjI3MmQtMjJkMi00MjA2LTljNGMtYWI5NGU4MWI4MTQ2LmpwZw.jpg",
+      "updatedAt": "2026-12-06T13:17:00Z"
     }
   },
   "manualEvents": {
@@ -2263,6 +2282,102 @@
         "description": ""
       },
       "createdAt": "2026-12-05T22:40:12Z"
+    },
+    "manual:cmll:2026-11-22:d44408951503db23": {
+      "id": "manual:cmll:2026-11-22:d44408951503db23",
+      "company": "cmll",
+      "date": "2026-11-22",
+      "year": 2026,
+      "title": "Domingo Familiar 11 22 720p",
+      "aliases": [],
+      "show": "Domingo Familiar 11 22 720p",
+      "category": "unclassified",
+      "eventType": "uncertain",
+      "description": "",
+      "cagematchId": "",
+      "cagematchUrl": "",
+      "sources": [],
+      "thumbnail": "https://iv.okcdn.ru/videoPreview?id=22920153991776&type=37&idx=1&scl=4&tkn=6FZTXYjhrnVl0RI34POPBU8gzhA&fn=external_8",
+      "sourceThumbnail": "https://iv.okcdn.ru/videoPreview?id=22920153991776&type=37&idx=1&scl=4&tkn=6FZTXYjhrnVl0RI34POPBU8gzhA&fn=external_8",
+      "thumbnailSource": "video_source",
+      "scheduled": false,
+      "manual": true,
+      "identificationStatus": "pending_review",
+      "sourceMetadata": {
+        "platform": "okru",
+        "videoId": "18252519705184",
+        "url": "https://ok.ru/video/18252519705184",
+        "title": "CMLL.Domingo.Familiar.2026.11.22_720p",
+        "profile": "",
+        "publishedAt": "",
+        "duration": "",
+        "description": ""
+      },
+      "createdAt": "2026-12-06T14:18:40Z"
+    },
+    "manual:cmll:2026-11-20:9fb3d2ffcaafad37": {
+      "id": "manual:cmll:2026-11-20:9fb3d2ffcaafad37",
+      "company": "cmll",
+      "date": "2026-11-20",
+      "year": 2026,
+      "title": "Viernes Espectacular 11 20 720p",
+      "aliases": [],
+      "show": "Viernes Espectacular 11 20 720p",
+      "category": "unclassified",
+      "eventType": "uncertain",
+      "description": "",
+      "cagematchId": "",
+      "cagematchUrl": "",
+      "sources": [],
+      "thumbnail": "https://iv.okcdn.ru/videoPreview?id=22870559689312&type=37&idx=2&scl=4&tkn=Rdj7M9Xg85niY5l9dJWWMNPnD-g&fn=external_8",
+      "sourceThumbnail": "https://iv.okcdn.ru/videoPreview?id=22870559689312&type=37&idx=2&scl=4&tkn=Rdj7M9Xg85niY5l9dJWWMNPnD-g&fn=external_8",
+      "thumbnailSource": "video_source",
+      "scheduled": false,
+      "manual": true,
+      "identificationStatus": "pending_review",
+      "sourceMetadata": {
+        "platform": "okru",
+        "videoId": "18221795969632",
+        "url": "https://ok.ru/video/18221795969632",
+        "title": "CMLL.Viernes.Espectacular.2026.11.20_720p",
+        "profile": "",
+        "publishedAt": "",
+        "duration": "",
+        "description": ""
+      },
+      "createdAt": "2026-12-06T14:18:54Z"
+    },
+    "manual:cmll:2026-11-08:de90e239f50b42bd": {
+      "id": "manual:cmll:2026-11-08:de90e239f50b42bd",
+      "company": "cmll",
+      "date": "2026-11-08",
+      "year": 2026,
+      "title": "11 08 Domingo Familiar 720p",
+      "aliases": [],
+      "show": "11 08 Domingo Familiar 720p",
+      "category": "unclassified",
+      "eventType": "uncertain",
+      "description": "",
+      "cagematchId": "",
+      "cagematchUrl": "",
+      "sources": [],
+      "thumbnail": "https://iv.okcdn.ru/videoPreview?id=22565206493792&type=37&idx=3&scl=4&tkn=UXEDl99lG0op6yKlb6PMfElnogs&fn=external_8",
+      "sourceThumbnail": "https://iv.okcdn.ru/videoPreview?id=22565206493792&type=37&idx=3&scl=4&tkn=UXEDl99lG0op6yKlb6PMfElnogs&fn=external_8",
+      "thumbnailSource": "video_source",
+      "scheduled": false,
+      "manual": true,
+      "identificationStatus": "pending_review",
+      "sourceMetadata": {
+        "platform": "okru",
+        "videoId": "18030391134816",
+        "url": "https://ok.ru/video/18030391134816",
+        "title": "CMLL.2026.11.08.Domingo.Familiar_720p",
+        "profile": "",
+        "publishedAt": "",
+        "duration": "",
+        "description": ""
+      },
+      "createdAt": "2026-12-06T14:19:32Z"
     }
   }
 }
