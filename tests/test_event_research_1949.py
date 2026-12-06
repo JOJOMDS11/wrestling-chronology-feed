@@ -215,10 +215,10 @@ class EventResearchTests(unittest.TestCase):
         self.assertEqual(result['date'], '2026-10-30')
         self.assertEqual(result['title'], 'CMLL Rey Del Inframundo 2026')
         self.assertEqual(result['show'], 'Rey Del Inframundo')
-        self.assertEqual(result['eventType'], 'special')
+        self.assertEqual(result['eventType'], 'tournament')
         self.assertEqual(result['venue'], 'Arena México')
         self.assertEqual(result['confidence'], 'medium')
-        self.assertEqual(len(queries), 3)
+        self.assertEqual(len(queries), 5)
         self.assertTrue(all('Rey Del Inframundo' in query for query in queries))
         self.assertEqual(result['cagematchId'], '')
 

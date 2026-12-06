@@ -9,6 +9,7 @@ on:
       - 'assets/push2fast/video-review-matching1946.mjs'
       - 'assets/push2fast/core.js'
       - 'tests/test_event_research_1949.py'
+      - 'tests/test_event_research_1954.py'
       - 'tests/test-1946-video-review.mjs'
       - '.github/workflows/event-research-1949.yml'
   pull_request:
@@ -19,6 +20,7 @@ on:
       - 'assets/push2fast/video-review-matching1946.mjs'
       - 'assets/push2fast/core.js'
       - 'tests/test_event_research_1949.py'
+      - 'tests/test_event_research_1954.py'
       - 'tests/test-1946-video-review.mjs'
 
 jobs:
@@ -30,7 +32,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Test Google-indexed research, promotion patterns and date confidence
-        run: python -m unittest discover -s tests -p 'test_event_research_1949.py' -v
+        run: python -m unittest tests.test_event_research_1949 tests.test_event_research_1954 -v
       - name: Check Python syntax
         run: python -m py_compile api.py event_research1946.py
       - uses: actions/setup-node@v4
