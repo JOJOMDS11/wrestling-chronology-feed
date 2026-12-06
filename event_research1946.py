@@ -5,6 +5,7 @@ Video upload/publication timestamps are search hints, never event dates.
 Python 3.6 compatible.
 """
 import datetime
+import email.utils
 import html
 import re
 from html.parser import HTMLParser
@@ -137,7 +138,7 @@ def _program_hint(company, raw_title):
             return {
                 'title': 'CMLL Rey Del Inframundo' + suffix,
                 'show': 'Rey Del Inframundo',
-                'eventType': 'special',
+                'eventType': 'tournament',
                 'category': 'CMLL / Arena México',
                 'aliases': ['Rey Del Inframundo', 'CMLL Rey Del Inframundo'],
                 'venue': 'Arena México'
@@ -261,6 +262,7 @@ def _parse_rss(raw):
         source_node = item.find('source')
         publisher = (source_node.text or '').strip() if source_node is not None else ''
         source_url = source_node.attrib.get('url', '') if source_node is not None else ''
+        publication_date = _publication_date(item.findtext('pubDate') or '')
         if title and _safe_http_url(link):
             result.append({
                 'title': html.unescape(title)[:300],
@@ -268,7 +270,9 @@ def _parse_rss(raw):
                 'url': link[:1000],
                 'publisher': publisher[:120],
                 'publisherUrl': source_url[:500] if _safe_http_url(source_url) else '',
-                'domain': _domain(source_url) or _domain(link)
+                'domain': _domain(source_url) or _domain(link),
+                'publicationDate': publication_date,
+                'eventDate': ''
             })
     return result
 
@@ -287,7 +291,9 @@ def _queries(company, raw_title, source):
         terms.append('"Rey Del Inframundo" CMLL' + ((' ' + year_text) if year_text else '') + ' results date')
         terms.append('"CMLL Rey Del Inframundo"' + ((' ' + year_text) if year_text else '') + ' Arena Mexico results')
         terms.append('"Rey Del Inframundo" "Arena Mexico"' + ((' ' + year_text) if year_text else '') + ' CMLL')
-        return list(dict.fromkeys(terms))
+        terms.append('"Rey Del Inframundo" "30 October ' + year_text + '" CMLL'.strip())
+        terms.append('site:cagematch.net "CMLL Rey Del Inframundo ' + year_text + '"'.strip())
+        return list(dict.fromkeys(terms))[:5]
 
     if hint:
         core = hint['show'] if hint['show'] != 'TJPW' else 'ALL RISE'
@@ -319,6 +325,214 @@ def _fetch_google_news(query, opener=None):
     if len(raw) > 1_200_000:
         raise ValueError('Resposta Google Notícias acima do limite')
     return _parse_rss(raw)
+
+
+def _publication_date(value):
+    """Normalize publication metadata without using it as the event date."""
+    if not value:
+        return ''
+    try:
+        parsed = email.utils.parsedate_to_datetime(str(value))
+        return parsed.date().isoformat()
+    except (TypeError, ValueError, OverflowError):
+        try:
+            return datetime.datetime.strptime(str(value)[:10], '%Y-%m-%d').date().isoformat()
+        except (TypeError, ValueError):
+            return ''
+
+
+class _GoogleSearchParser(HTMLParser):
+    """Extract organic Google Search result titles, links, and nearby snippets."""
+    def __init__(self):
+        HTMLParser.__init__(self)
+        self.items = []
+        self.current = None
+        self.div_depth = 0
+        self.anchor = None
+        self.heading = False
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        classes = attrs.get('class', '').split()
+        if tag == 'div' and self.current is None and ('MjjYud' in classes or 'g' in classes):
+            self.current = {'title': [], 'text': [], 'links': []}
+            self.div_depth = 1
+        elif tag == 'div' and self.current is not None:
+            self.div_depth += 1
+        if self.current is not None and tag == 'a':
+            self.anchor = {'href': attrs.get('href', ''), 'text': []}
+        if self.current is not None and tag in ('h3', 'h2'):
+            self.heading = True
+
+    def handle_data(self, data):
+        if self.current is None or not data.strip():
+            return
+        self.current['text'].append(data.strip())
+        if self.heading:
+            self.current['title'].append(data.strip())
+        if self.anchor is not None:
+            self.anchor['text'].append(data.strip())
+
+    def handle_endtag(self, tag):
+        if tag in ('h3', 'h2'):
+            self.heading = False
+        if tag == 'a' and self.anchor is not None:
+            href = html.unescape(self.anchor.get('href') or '')
+            anchor_title = ' '.join(self.anchor.get('text', []))
+            if _safe_http_url(href):
+                self.current['links'].append((href, anchor_title))
+            self.anchor = None
+        if tag == 'div' and self.current is not None:
+            self.div_depth -= 1
+            if self.div_depth <= 0:
+                self._finish()
+
+    def _finish(self):
+        item = self.current or {}
+        title = ' '.join(item.get('title', [])).strip()
+        links = item.get('links', [])
+        selected = next(((url, text) for url, text in links if text == title), None)
+        if not selected and links:
+            selected = links[0]
+        if selected:
+            url, anchor_title = selected
+            title = title or anchor_title
+            snippet = ' '.join(item.get('text', [])).replace(title, '', 1).strip(' -| ')
+            domain = _domain(url)
+            if title and domain not in ('google.com', 'www.google.com'):
+                self.items.append({
+                    'title': title[:300], 'description': snippet[:1200],
+                    'url': url[:1000], 'publisher': domain,
+                    'publisherUrl': '', 'domain': domain,
+                    'publicationDate': '', 'eventDate': '',
+                    'searchSource': 'Google Search'
+                })
+        self.current = None
+        self.div_depth = 0
+        self.anchor = None
+        self.heading = False
+
+
+def _parse_google_search(raw):
+    parser = _GoogleSearchParser()
+    parser.feed(_decode_html(raw))
+    return parser.items
+
+
+def _fetch_google_search(query, opener=None):
+    url = 'https://www.google.com/search?' + urllib.parse.urlencode({
+        'q': query, 'num': '10', 'hl': 'en'
+    })
+    request = urllib.request.Request(url, headers={
+        'User-Agent': 'Mozilla/5.0 (compatible; JOJO-Library-EventResearch/1.0)',
+        'Accept': 'text/html,application/xhtml+xml'
+    })
+    if opener:
+        raw = opener(request)
+    else:
+        with urllib.request.urlopen(request, timeout=10) as response:
+            raw = response.read(1200001)
+    if len(raw) > 1200000:
+        raise ValueError('Resposta Google Search acima do limite')
+    return _parse_google_search(raw)
+
+
+class _ArticleParser(HTMLParser):
+    def __init__(self):
+        HTMLParser.__init__(self)
+        self.parts = []
+        self.publication = ''
+        self.title = []
+        self.in_title = False
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == 'meta':
+            key = (attrs.get('property') or attrs.get('name') or '').lower()
+            if key in ('article:published_time', 'datepublished', 'date'):
+                self.publication = attrs.get('content', '') or self.publication
+        elif tag == 'time':
+            self.publication = attrs.get('datetime', '') or self.publication
+        elif tag == 'title':
+            self.in_title = True
+
+    def handle_data(self, data):
+        if not data or not data.strip():
+            return
+        if self.in_title:
+            self.title.append(data.strip())
+        self.parts.append(data.strip())
+
+    def handle_endtag(self, tag):
+        if tag == 'title':
+            self.in_title = False
+
+
+def _fetch_article(url):
+    if not _safe_http_url(url):
+        raise ValueError('URL de artigo inválida')
+    request = urllib.request.Request(url, headers={
+        'User-Agent': 'Mozilla/5.0 (compatible; JOJO-Library-EventResearch/1.0)',
+        'Accept': 'text/html,application/xhtml+xml'
+    })
+    with urllib.request.urlopen(request, timeout=7) as response:
+        raw = response.read(800001)
+    if len(raw) > 800000:
+        raise ValueError('Artigo acima do limite')
+    parser = _ArticleParser()
+    parser.feed(_decode_html(raw))
+    return {
+        'text': ' '.join(parser.parts)[:30000],
+        'title': ' '.join(parser.title)[:300],
+        'publicationDate': _publication_date(parser.publication)
+    }
+
+
+def _contextual_event_dates(text):
+    """Only accept dates near language that identifies when a show happened."""
+    raw = html.unescape(str(text or '')).replace('　', ' ')
+    dates = extract_event_dates(raw)
+    if not dates:
+        return []
+    cues = re.compile(
+        r'\b(?:held|took place|event was held|event took place|results? (?:from|for|of)|'
+        r'at .{0,100} on|presented on|occurred on|show on|show was on|'
+        r'se celebr[oó]|se llev[oó] a cabo|se realiz[oó]|funci[oó]n del|'
+        r'celebrated .{0,50} on|on)\b', re.I
+    )
+    accepted = []
+    for match in re.finditer(r'(?:19|20)\d{2}', raw):
+        context = raw[max(0, match.start() - 135):min(len(raw), match.end() + 90)]
+        if cues.search(context):
+            for date in extract_event_dates(context):
+                if date in dates and date not in accepted:
+                    accepted.append(date)
+    return accepted
+
+
+def _verified_cagematch_id(items, company, expected_year):
+    """Require an indexed event-detail URL and matching title/year before using its ID."""
+    for item in items:
+        url = html.unescape(str(item.get('url') or ''))
+        match = re.search(r'https?://(?:www\\.)?cagematch\\.net/\\?[^#\\s]*?\\bid=1(?:&amp;|&)nr=(\\d{1,12})', url, re.I)
+        if not match:
+            continue
+        identity = _normal(item.get('title', '') + ' ' + item.get('description', ''))
+        if company == 'cmll' and not set(('rey', 'del', 'inframundo')).issubset(set(identity.split())):
+            continue
+        years = [int(y) for y in re.findall(r'\\b(?:19|20)\\d{2}\\b', identity)]
+        if expected_year and expected_year not in years:
+            continue
+        return match.group(1), url.replace('&amp;', '&')
+    return '', ''
+
+
+def _explicit_location(company, texts):
+    joined = _normal(' '.join(texts))
+    if company == 'cmll' and 'arena mexico' in joined and 'mexico city' in joined:
+        return 'Mexico City', 'México'
+    return '', ''
+
 
 
 def _extract_cagematch_id(items):
@@ -597,8 +811,9 @@ def _lookup_cagematch_event(company, raw_title, source, fetcher=None):
     }
 
 
-def research_event(company, source_metadata, fetcher=None, now=None, cagematch_fetcher=None):
-    """Search Google News RSS, rank evidence, and return conservative event suggestions."""
+def research_event(company, source_metadata, fetcher=None, now=None, cagematch_fetcher=None,
+                   search_fetcher=None, article_fetcher=None):
+    """Search web/news evidence, separating event dates from publication dates."""
     company = str(company or '').strip().lower()
     if company not in COMPANY_NAMES:
         raise ValueError('Companhia não reconhecida para pesquisa')
@@ -618,15 +833,22 @@ def research_event(company, source_metadata, fetcher=None, now=None, cagematch_f
     errors = []
     for query in queries:
         try:
-            if fetcher:
-                parsed = _parse_rss(fetcher(query))
-            else:
-                parsed = _fetch_google_news(query)
+            parsed = _parse_rss(fetcher(query)) if fetcher else _fetch_google_news(query)
             items.extend(parsed)
         except Exception as exc:
-            errors.append(type(exc).__name__)
+            errors.append('Google News:' + type(exc).__name__)
+        try:
+            if search_fetcher:
+                parsed = _parse_google_search(search_fetcher(query))
+            elif fetcher is None:
+                parsed = _fetch_google_search(query)
+            else:
+                parsed = []
+            items.extend(parsed)
+        except Exception as exc:
+            errors.append('Google Search:' + type(exc).__name__)
 
-    # CAGEMATCH is a structured event database, unlike Google News RSS.
+    # CAGEMATCH is optional; blocked access cannot prevent other sources.
     # Search it directly when the company's promotion profile ID is known.
     cagematch_event = None
     if cagematch_fetcher is not None or fetcher is None:
@@ -648,6 +870,7 @@ def research_event(company, source_metadata, fetcher=None, now=None, cagematch_f
     items = unique[:16]
 
     # Rank by event/programme vocabulary; upload dates are deliberately ignored.
+    expected_year = _event_year_alias(raw_title, source_metadata)
     raw_norm = _normal(_clean_title(raw_title))
     hint_terms = _normal(' '.join((hint or {}).get('aliases', []) + [((hint or {}).get('show') or '')]))
     ranked = []
@@ -672,6 +895,13 @@ def research_event(company, source_metadata, fetcher=None, now=None, cagematch_f
         hint_hits = sum(1 for token in hint_tokens if token in text)
         hint_ratio = float(hint_hits) / max(1, len(hint_tokens))
         score = title_ratio * 55 + hint_ratio * 30 + (15 if company_match else 0)
+        candidate_text = _normal(item.get('title', '') + ' ' + item.get('description', ''))
+        candidate_years = [int(y) for y in re.findall(r'\b(?:19|20)\d{2}\b', candidate_text)]
+        if expected_year and candidate_years and expected_year not in candidate_years:
+            continue
+        if company == 'cmll' and 'rey del inframundo' in _normal(raw_title):
+            if re.search(r'\bqualif(?:ying|ication|ier|iers)\b|eliminator', candidate_text) and not re.search(r'\bfinal\b|results? (?:from|for)', candidate_text):
+                continue
         official = _is_official(company, item.get('domain', ''))
         if official:
             score += 25
@@ -679,10 +909,27 @@ def research_event(company, source_metadata, fetcher=None, now=None, cagematch_f
     ranked.sort(key=lambda entry: entry[0], reverse=True)
     relevant = [entry for entry in ranked if entry[0] >= 25 and (entry[1]['title'] and (entry[0] >= 25)) and (entry[0] - (25 if entry[2] else 0) > 0)][:10]
 
+    get_article = article_fetcher or (_fetch_article if fetcher is None else None)
+    if get_article:
+        for score, item, official in relevant[:6]:
+            if not item.get('url') or item.get('domain') == 'cagematch.net':
+                continue
+            try:
+                article = get_article(item['url'])
+                if isinstance(article, dict):
+                    item['articleText'] = str(article.get('text') or '')[:30000]
+                    item['publicationDate'] = item.get('publicationDate') or _publication_date(article.get('publicationDate', ''))
+                else:
+                    item['articleText'] = _html_text(article)[:30000]
+            except Exception as exc:
+                errors.append('Article:' + type(exc).__name__)
+
     date_votes = {}
     date_sources = {}
     for score, item, official in relevant:
-        dates = set(extract_event_dates(item['title'] + ' ' + item['description']))
+        evidence_text = item.get('articleText') or (item.get('title', '') + ' ' + item.get('description', ''))
+        dates = set(_contextual_event_dates(evidence_text))
+        item['eventDate'] = sorted(dates)[0] if len(dates) == 1 else ''
         for date in dates:
             date_votes[date] = date_votes.get(date, 0) + (3 if official else 1)
             date_sources.setdefault(date, set()).add(item.get('domain') or item.get('publisher') or item['url'])
@@ -748,8 +995,9 @@ def research_event(company, source_metadata, fetcher=None, now=None, cagematch_f
         aliases.insert(0, clean_alias)
     aliases = list(dict.fromkeys(x for x in aliases if x and x.casefold() != title.casefold()))[:12]
 
+    evidence_texts = [entry[1]['title'] + ' ' + entry[1]['description'] + ' ' + entry[1].get('articleText', '') for entry in relevant]
     venue = (cagematch_event.get('venue') if cagematch_event else '') or _infer_venue(
-        company, [entry[1]['title'] + ' ' + entry[1]['description'] for entry in relevant], hint
+        company, evidence_texts, hint
     )
     description_out = ''
     if relevant:
@@ -769,8 +1017,14 @@ def research_event(company, source_metadata, fetcher=None, now=None, cagematch_f
             'publisher': item.get('publisher') or item.get('domain') or 'Google Notícias',
             'domain': item.get('domain') or '',
             'official': bool(official),
-            'snippet': item['description'][:500]
+            'publicationDate': item.get('publicationDate', ''),
+            'eventDate': item.get('eventDate', ''),
+            'snippet': (item.get('articleText') or item['description'])[:500]
         })
+
+    indexed_id, indexed_url = _verified_cagematch_id([entry[1] for entry in relevant], company, expected_year)
+    if not cagematch_id and indexed_id:
+        cagematch_id, cagematch_url = indexed_id, indexed_url
 
     google_query = ' '.join([COMPANY_NAMES[company], _clean_title(raw_title), 'wrestling event date']).strip()
     google_url = 'https://www.google.com/search?' + urllib.parse.urlencode({'q': google_query})
@@ -782,11 +1036,16 @@ def research_event(company, source_metadata, fetcher=None, now=None, cagematch_f
         'company': company,
         'title': title,
         'date': chosen_date,
+        'eventDate': chosen_date,
+        'publicationDate': '',
+        'uploadDate': str(source_metadata.get('uploadDate') or '')[:40],
         'show': show,
         'eventType': event_type,
         'category': category,
         'aliases': aliases,
         'venue': venue,
+        'city': _explicit_location(company, evidence_texts)[0],
+        'country': _explicit_location(company, evidence_texts)[1],
         'description': description_out,
         'cagematchId': cagematch_id,
         'cagematchUrl': cagematch_url,
