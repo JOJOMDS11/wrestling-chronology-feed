@@ -443,7 +443,7 @@ def research_event(company, source_metadata, fetcher=None, now=None):
     venue = _infer_venue(company, [entry[1]['title'] + ' ' + entry[1]['description'] for entry in relevant], hint)
     description_out = ''
     if relevant:
-        description_out = (relevant[0]['description'] or relevant[0]['title'])[:600]
+        description_out = (relevant[0][1]['description'] or relevant[0][1]['title'])[:600]
 
     cagematch_id = _extract_cagematch_id([x[1] for x in relevant])
     cagematch_url = 'https://www.cagematch.net/?id=1&nr=' + cagematch_id if cagematch_id else ''
