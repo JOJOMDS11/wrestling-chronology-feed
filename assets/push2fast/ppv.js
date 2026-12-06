@@ -79,9 +79,28 @@
     const scopeKey = String(product.scope_key || '').trim().toLowerCase();
     return accesses.find(a => {
       if (eventId && String(a.event_id || '') === eventId) return true;
-      return String(a.scope_type || '') === String(product.scope_type || '') &&
-        String(a.scope_key || '').trim().toLowerCase() === scopeKey;
+      if (String(a.scope_type || '') === String(product.scope_type || '') && String(a.scope_key || '').trim().toLowerCase() === scopeKey) return true;
+      const rules=Array.isArray(a.coverage_rules)?a.coverage_rules:[];
+      if(!rules.length)return false;
+      const company=normCompany(product.company||''),show=normCompany(product.show_name||''),kind=ppvEventKind(product);
+      if(rules.some(r=>r?.type==='exclude_event'&&String(r.event_id)===eventId))return false;
+      return rules.some(r=>{
+        if(r?.type==='company')return company===normCompany(r.company||r.value);
+        if(r?.type==='show')return company===normCompany(r.company)&&show===normCompany(r.show_name||r.show);
+        if(r?.type==='event_kind')return kind===String(r.event_type||r.value)&&(!r.company||company===normCompany(r.company));
+        if(r?.type==='event')return eventId===String(r.event_id);
+        return false;
+      });
     }) || null;
+  }
+  function ppvEventKind(product){
+    const explicit=normCompany(product?.event_type||'');
+    if(['ppv','ple','premium live event'].includes(explicit))return 'ppv';
+    if(['special','especial'].includes(explicit))return 'special';
+    const text=normCompany([product?.show_name,product?.event_title,product?.name].join(' '));
+    if(/\b(ppv|pay per view|premium live event|ple)\b/.test(text))return 'ppv';
+    if(/\b(special|especial|especiais)\b/.test(text))return 'special';
+    return 'weekly';
   }
   function opensAt(product) { return product.access_open_at || product.event_starts_at || null; }
   function isLiveNow(product) {
@@ -105,7 +124,9 @@
     return {owned:true,state:'owned',grant,closesAt:close};
   }
   function eventCountdown(product){
-    if(product.event_starts_at){const stamp=new Date(product.event_starts_at).getTime();if(!Number.isFinite(stamp))return '';const diff=stamp-Date.now();if(diff<=0)return 'Evento iniciado';const days=Math.ceil(diff/86400000);return days===1?'Falta 1 dia para o evento':`Faltam ${days} dias para o evento`;}
+    const now=Date.now();
+    if(product.archived_at||product.watch_ended_at||(product.access_close_at&&new Date(product.access_close_at).getTime()<=now))return 'Evento já realizado';
+    if(product.event_starts_at){const stamp=new Date(product.event_starts_at).getTime();if(!Number.isFinite(stamp))return '';const diff=stamp-now;if(diff<=0)return 'Evento iniciado';const days=Math.ceil(diff/86400000);return days===1?'Falta 1 dia para o evento':`Faltam ${days} dias para o evento`;}
     const d=localDateOnly(product.event_date);if(!d)return '';const today=new Date();today.setHours(0,0,0,0);const eventDay=new Date(d.getFullYear(),d.getMonth(),d.getDate());eventDay.setHours(0,0,0,0);const days=Math.round((eventDay-today)/86400000);return days>1?`Faltam ${days} dias para o evento`:days===1?'Falta 1 dia para o evento':days===0?'É hoje!':'Evento já realizado';
   }
   function countdown(value) {
