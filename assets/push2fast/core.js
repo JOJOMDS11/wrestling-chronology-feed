@@ -10,7 +10,7 @@ import {create_home} from './home.js?v=20261205configpaths1';
 import {create_player} from './player.js?v=20261205configpaths1';
 import {create_catalogue} from './catalogue.js?v=20261205eventthumb1';
 import {create_editor_audit} from './editor-audit.js?v=20261205configpaths1';
-import {create_live} from './live.js?v=20261206wpeventbridge1';
+import {create_live} from './live.js?v=20261206wplivemgrrestore1';
 import {create_account} from './account.js?v=20261205referralhub3';
 import {create_community} from './community.js?v=20261205wpcreate3';
 
