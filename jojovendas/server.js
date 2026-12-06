@@ -2897,7 +2897,7 @@ app.get('/api/ppv/watch/:hostToken/:pathToken', async (req, res) => {
         }
         const streamReady = !waiting && !closed && !!e.watch_source_url && (e.watch_enabled || context.isAdmin);
         res.set('Cache-Control', 'no-store');
-        res.json({ success: true, is_admin: context.isAdmin,
+        res.json({ success: true, is_admin: context.isAdmin, member_id: String(context.session.member_id),
             event: { event_id: e.event_id, title: e.watch_title || e.title,
                 description: e.watch_description || '', poster_url: e.watch_poster_url || e.poster_url,
                 event_starts_at: e.event_starts_at, access_open_at: e.access_open_at,
