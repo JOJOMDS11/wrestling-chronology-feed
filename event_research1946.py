@@ -997,12 +997,20 @@ def _verified_tjpw_known_event(company, raw_title, source):
             'snippet': 'Event record: 08.11.2026; Tokyo Joshi Pro-Wrestling; Korakuen Hall, Tokyo, Japan; event ID 467274.'
         },
         {
-            'title': "TJPW All Rise '26 — official schedule",
-            'url': 'https://www.tjpw.jp/schedules/6a6ff898bfb68900020f4b00',
+            'title': "ALL RISE '26 — official results",
+            'url': 'https://www.tjpw.jp/results/6aef023db3fbd600029fe0a4',
             'publisher': 'Tokyo Joshi Pro-Wrestling', 'domain': 'www.tjpw.jp',
             'official': True, 'independent': True, 'verified': True,
-            'publicationDate': '', 'eventDate': event_date,
-            'snippet': 'Official schedule lists All Rise for November 8, 2026 at Tokyo Korakuen Hall.'
+            'publicationDate': '2026-11-08', 'eventDate': event_date,
+            'snippet': 'Official results page dates ALL RISE ’26 to November 8, 2026 at Tokyo Korakuen Hall; attendance 971.'
+        },
+        {
+            'title': 'Uta Takami Challenges Suzume for the International Princess Title at TJPW All Rise — Monthly Puroresu',
+            'url': 'https://monthlypuroresu.com/features/uta-takami-challenges-suzume-for-the-international-princess-title-at-tjpw-all-rise/',
+            'publisher': 'Monthly Puroresu', 'domain': 'monthlypuroresu.com',
+            'official': False, 'independent': True, 'verified': True,
+            'publicationDate': '2026-10-15', 'eventDate': event_date,
+            'snippet': 'The preview says the title match is scheduled for November 8 at Korakuen Hall; its publication date is October 15, 2026.'
         },
         {
             'title': "Shoko Nakajima Wins Princess of Princess Title at TJPW All Rise — Monthly Puroresu",
