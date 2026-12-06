@@ -161,6 +161,20 @@ export function mountSourceReview(R,host){
 
 function mountRatingsFree(R,host){
   const panel=E('details','','jc-panel'),stat=E('p','','jc-note'),recent=E('div'),sources=E('div'),report=E('p','','jc-note'),list=E('div');
+  report.setAttribute('role','status');report.setAttribute('aria-live','polite');
+  const resultDialog=E('dialog','','jc-dialog'),resultBody=E('div','','jc-body');
+  const resultTitle=E('h2','Resultado da aprovação do lote'),resultMessage=E('p','','jc-note');
+  resultMessage.setAttribute('aria-live','assertive');
+  const resultClose=B('Fechar',()=>resultDialog.close());
+  resultBody.append(resultTitle,resultMessage,resultClose);resultDialog.append(resultBody);
+  document.body.append(resultDialog);
+  function showResult(message,kind='info'){
+    report.textContent=message;resultMessage.textContent=message;
+    resultTitle.textContent=kind==='success'?'Lote aprovado':kind==='warning'?'Aprovação recebida, vínculo pendente':'Não foi possível concluir a aprovação';
+    resultMessage.setAttribute('role',kind==='error'?'alert':'status');
+    if(typeof resultDialog.showModal==='function'){if(!resultDialog.open)resultDialog.showModal();}
+    else window.alert(message);
+  }
   panel.append(E('summary','Operação Ratings FREE · WON e bases locais'));
   const won=E('input');won.type='checkbox';const local=E('input');local.type='checkbox';
   const wl=E('label','WON Wikipédia · até 5 shows / 30 min');wl.prepend(won);
@@ -207,7 +221,9 @@ function mountRatingsFree(R,host){
   host.append(duplicates);
   controls.append(B('Salvar WON',()=>config('won',won.checked)),B('Salvar bases locais',()=>config('local',local.checked)),B('Atualizar progresso',load));
   const source=E('select'),field=E('select');for(const x of ['wrestlingbi','historical_won','extra_csv','cache','authorized_export'])source.add(new Option(x,x));for(const [x,y] of [['won','WON'],['cage','CAGEMATCH lutas']])field.add(new Option(y,x));
-  const doc=E('input');doc.type='text';doc.maxLength=800;doc.placeholder='Referência da autorização/licença dos dados';doc.setAttribute('aria-label','Documento de permissão de reuso');
+  const doc=E('input');doc.type='text';doc.maxLength=800;doc.minLength=16;doc.required=true;doc.autocomplete='off';doc.placeholder='Referência da autorização/licença dos dados';doc.setAttribute('aria-label','Documento de permissão de reuso');
+  const docLabel=E('label','Referência da autorização/licença (obrigatória; mínimo de 16 caracteres)');docLabel.append(doc);
+  const docHint=E('p','Informe uma referência real do documento que comprova a permissão de reutilização. Sem esse registro, a aprovação não será enviada.','jc-note');
   const confirmUse=E('input');confirmUse.type='checkbox';const cl=E('label','Conferi a procedência e possuo permissão documentada de reutilização');cl.prepend(confirmUse);
   let preview=null;
   const linkedCount=status=>{
@@ -220,13 +236,17 @@ function mountRatingsFree(R,host){
     return won+local;
   };
   const approval=B('Aprovar lote conferido',async()=>{
-    if(!preview||!confirmUse.checked||doc.value.trim().length<16)return;
+    if(!preview){showResult('Gere primeiro a prévia do lote.','error');return;}
+    if(!(Number(preview.pending)>0)){showResult('A prévia não contém evidências pendentes para aprovação.','error');return;}
+    if(!confirmUse.checked){showResult('Marque a confirmação de procedência e de permissão documentada antes de aprovar.','error');return;}
+    const authorization=doc.value.trim();
+    if(authorization.length<16){showResult('Preencha “Referência da autorização/licença” com pelo menos 16 caracteres. O campo está vazio ou curto demais.','error');doc.focus();return;}
     approval.disabled=true;
     const reviewed=preview;
     report.textContent='Validando lote e registrando a aprovação…';
     try{
       const before=await api(R,'ratings_status').catch(()=>null);
-      const result=await api(R,'ratings_approve',{source:reviewed.source,field:reviewed.field,token:reviewed.token,document:doc.value.trim(),confirmed:true});
+      const result=await api(R,'ratings_approve',{source:reviewed.source,field:reviewed.field,token:reviewed.token,document:authorization,confirmed:true});
       const approved=Number(result.approvedNow)||0;
       preview=null;confirmUse.checked=false;doc.value='';
       report.textContent=approved+' evidência(s) aprovada(s). Aguardando confirmação de vínculo com os cards…';
@@ -243,8 +263,9 @@ function mountRatingsFree(R,host){
         const blocked=Object.entries(reviewed.blocked||{}).filter(([,count])=>Number(count)>0).map(([key,count])=>(words[key]||key)+': '+count).join(' · ');
         report.textContent='⚠️ '+approved+' evidência(s) aprovada(s)/enfileirada(s), mas o servidor ainda não confirmou novas notas vinculadas. '+(blocked?'Bloqueios da prévia: '+blocked+'. ':'')+'Não conte o lote como publicado até o contador “Novas vinculadas” aumentar.';
       }
+      showResult(report.textContent,linked>0?'success':'warning');
       await load();
-    }catch(e){report.textContent='Falha ao aprovar/publicar o lote: '+e.message;}
+    }catch(e){showResult('Falha ao aprovar/publicar o lote: '+(e?.message||String(e)),'error');}
     finally{approval.disabled=!preview||!(preview.pending>0);}
   });
   approval.disabled=true;
@@ -263,6 +284,6 @@ function mountRatingsFree(R,host){
       approval.disabled=!(preview.pending>0);
     }catch(e){report.textContent='Falha na prévia: '+e.message;}
   });
-  sources.append(E('h4','Revisão em lote por fonte e tipo de nota'),E('p','A licença do software não concede por si só direitos sobre dados de terceiros. Nenhuma fonte em review_required é liberada automaticamente. IDs internos dos CSVs não são referências CAGEMATCH.','jc-note'),source,field,previewBtn,report,list,doc,cl,approval);
+  sources.append(E('h4','Revisão em lote por fonte e tipo de nota'),E('p','A licença do software não concede por si só direitos sobre dados de terceiros. Nenhuma fonte em review_required é liberada automaticamente. IDs internos dos CSVs não são referências CAGEMATCH.','jc-note'),source,field,previewBtn,report,list,docLabel,docHint,cl,approval);
   panel.append(controls,stat,recent,sources);panel.addEventListener('toggle',()=>{if(panel.open)load();});host.append(panel);
 }
