@@ -762,9 +762,9 @@ app.get('/api/ppv/health', async (_req, res) => {
         pix_orders: ['order_kind', 'jojo_member_id', 'ppv_product_id', 'ppv_event_id'],
         ppv_sessions: ['session_hash', 'member_id', 'revoked_at', 'expires_at'],
         ppv_login_tickets: ['ticket_hash', 'member_id', 'consumed_at', 'expires_at'],
-        ppv_entitlements: ['member_id', 'event_id', 'source_order_id', 'status'],
-        ppv_products: ['id', 'active', 'event_id', 'price_cents'],
-        ppv_events: ['event_id', 'sale_enabled', 'title']
+        ppv_entitlements: ['member_id', 'event_id', 'source_order_id', 'status', 'coverage_rules'],
+        ppv_products: ['id', 'active', 'event_id', 'price_cents', 'coverage_rules', 'access_months'],
+        ppv_events: ['event_id', 'sale_enabled', 'title', 'event_type', 'access_close_at', 'watch_ended_at', 'archived_at']
     };
     try {
         const dbCheck = await db.one('SELECT NOW() AS database_time');
