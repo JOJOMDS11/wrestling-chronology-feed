@@ -855,6 +855,8 @@ function ppvWatchBaseUrl() {
     return `https://${hostname}`;
 }
 function ppvWatchUrl(event) {
+    const closedAt=event?.access_close_at?new Date(event.access_close_at).getTime():NaN;
+    if(event?.watch_ended_at||event?.archived_at||(Number.isFinite(closedAt)&&closedAt<=Date.now()))return null;
     const base = ppvWatchBaseUrl();
     const hostToken = String(event?.watch_host_token || '');
     const pathToken = String(event?.watch_path_token || '');
@@ -930,6 +932,11 @@ async function ppvWatchContext(req, res, hostToken, pathToken) {
     const event = await ppvFindWatchEvent(req, hostToken, pathToken);
     if (!event) {
         res.status(404).json({ success: false, message: 'Evento não encontrado.' });
+        return null;
+    }
+    const closedAt=event.access_close_at?new Date(event.access_close_at).getTime():NaN;
+    if(event.watch_ended_at||event.archived_at||(Number.isFinite(closedAt)&&closedAt<=Date.now())){
+        res.status(410).json({success:false,message:'Este evento foi encerrado; a página JOJO WATCH não está mais disponível.'});
         return null;
     }
     const session = await ppvGetWatchSession(req);
@@ -1788,6 +1795,14 @@ async function ppvTvSweepInactiveWatchSessions() {
         RETURNING session_hash`);
 }
 
+const ppvEndedWatchSweepTimer = setInterval(() => {
+    ppvSweepEndedWatchSessions().catch(err =>
+        console.error('[JOJO WATCH] ended-event sweep:', err.message));
+}, 30_000);
+if (ppvEndedWatchSweepTimer && typeof ppvEndedWatchSweepTimer.unref === 'function') {
+    ppvEndedWatchSweepTimer.unref();
+}
+
 const ppvTvSessionSweepTimer = setInterval(() => {
     ppvTvSweepInactiveWatchSessions().catch(err =>
         console.error('[JOJO TV] inactive-session sweep:', err.message));
@@ -1859,6 +1874,9 @@ app.get('/api/library/ppv-admin/dashboard', ppvLibraryAuth(true), async (_req, r
             ORDER BY p.created_at DESC LIMIT 500`);
         const grants = await db.rows(`SELECT a.id, a.member_id, a.member_name, a.event_id, a.scope_type,
                 a.scope_key, a.source, a.status, a.valid_from, a.valid_until, a.note,
+                CASE WHEN e.watch_ended_at IS NOT NULL OR e.archived_at IS NOT NULL
+                          OR (e.access_close_at IS NOT NULL AND e.access_close_at<=NOW())
+                     THEN TRUE ELSE FALSE END AS event_ended,
                 e.title AS event_title FROM public.ppv_entitlements a
             LEFT JOIN public.ppv_events e ON e.event_id = a.event_id
             ORDER BY a.created_at DESC LIMIT 500`);
@@ -4046,6 +4064,9 @@ app.get('/api/admin/ppv/events', requireAdminAuth, async (_req, res) => {
             ORDER BY p.created_at DESC LIMIT 500`);
         const grants = await db.rows(`SELECT a.id, a.member_id, a.member_name, a.event_id, a.scope_type,
                 a.scope_key, a.source, a.status, a.valid_from, a.valid_until, a.note,
+                CASE WHEN e.watch_ended_at IS NOT NULL OR e.archived_at IS NOT NULL
+                          OR (e.access_close_at IS NOT NULL AND e.access_close_at<=NOW())
+                     THEN TRUE ELSE FALSE END AS event_ended,
                 e.title AS event_title FROM public.ppv_entitlements a
             LEFT JOIN public.ppv_events e ON e.event_id = a.event_id
             ORDER BY a.created_at DESC LIMIT 500`);

@@ -1,4 +1,4 @@
-import {youkuSpec,youkuSource,biliSpec,biliSource,vkSpec,vkSource,normalizedVideo,mountVideoSelector} from './video38.js?v=2026120401';
+import {youkuSpec,youkuSource,biliSpec,biliSource,vkSpec,vkSource,normalizedVideo,mountVideoSelector} from './video38.js?v=20261206bilibiliarchive1';
 import {linkGroup,searchOptions} from './free-search.js?v=2026120242';
 import {dailymotionSpec} from './dailymotion.js?v=20116';
 import {mountDmTools,previewDmCandidate} from './partial-matches.js?v=2026120242';
@@ -167,13 +167,13 @@ function editArchivePicker(row,wrap){
  var area=(0,__jojoRuntime.el)('div','jojoArchiveFileTools'),guide=(0,__jojoRuntime.el)('small','','Cole um identificador do Archive (wwesd04), um link /details/ ou pesquise por nome. Nada será vinculado sem salvar a edição.');
  var controls=(0,__jojoRuntime.el)('div','lookupRow'),input=(0,__jojoRuntime.el)('input',''),find=(0,__jojoRuntime.el)('button','','🔎 Buscar'),files=(0,__jojoRuntime.el)('select',''),use=(0,__jojoRuntime.el)('button','','Usar arquivo selecionado'),info=(0,__jojoRuntime.el)('small','','');
  input.type='text';input.maxLength=180;input.placeholder='wwesd04 ou WWE SmackDown 2026';find.type='button';use.type='button';files.hidden=true;use.hidden=true;
- var title=/smackdown/i.test(__jojoRuntime.eventEditor.event.title)?'WWE SmackDown '+__jojoRuntime.eventEditor.event.date:(''+__jojoRuntime.eventEditor.event.title+' '+__jojoRuntime.eventEditor.event.date);
+ var event=__jojoRuntime.eventEditor.event,company=String(event._company||event.company||''),brand=String((__jojoRuntime.names||{})[company]||company),title=[brand,event.title,event.date].filter(Boolean).join(' ');
  input.value=(0,__jojoRuntime.archiveId)(row.link.value)||title;
  controls.append(input,find);area.append(guide,controls,files,use,info);wrap.append(area);
  function loadItem(identifier){files.dataset.mode='files';use.textContent='Usar arquivo selecionado';(0,__jojoRuntime.txt)(info,'Buscando lista oficial de arquivos…');files.replaceChildren();files.hidden=true;use.hidden=true;
   (0,__jojoRuntime.archiveQueryApi)('item',{identifier:identifier}).then(function(d){
    var list=(d.files||[]).filter(function(f){return /\.(mp4|m4v|webm|ogv)$/i.test(f.name||'')});
-   if(!list.length){(0,__jojoRuntime.txt)(info,'Esse item não possui vídeos identificáveis. Abra a página do Archive para conferir.');return}
+   if(!list.length){(0,__jojoRuntime.txt)(info,'Esse item não possui arquivo de vídeo reproduzível. Ele não será oferecido como resultado válido.');return}
    // Prefer complete episodes to pre-shows, press scrums and highlights.
    var negative=/preshow|pre.show|pre[-_ ]show|post.show|media.scrum|scrum|highlights?|recap|trailer|teaser|press.conference|tailgate|kickoff|interview/i;
    list.sort(function(a,b){var ap=negative.test(a.name)?1:0,bp=negative.test(b.name)?1:0;return ap-bp||Number(b.length||0)-Number(a.length||0)||Number(b.size||0)-Number(a.size||0)});
@@ -185,7 +185,7 @@ function editArchivePicker(row,wrap){
   if(id){loadItem(id);return}
   (0,__jojoRuntime.txt)(info,'Pesquisando itens no Archive…');(0,__jojoRuntime.archiveQueryApi)('search',{query:q}).then(function(d){
    var items=d.items||[];if(!items.length){(0,__jojoRuntime.txt)(info,'Nenhum item encontrado. Tente o identificador exato ou palavras mais simples.');return}
-   files.replaceChildren();items.forEach(function(x){files.add(new Option(x.title+' · '+x.identifier,x.identifier))});files.hidden=false;use.hidden=false;use.textContent='📂 Ver arquivos deste item';files.dataset.mode='items';(0,__jojoRuntime.txt)(info,'Escolha um item e clique para listar os arquivos.');
+   files.replaceChildren();items.forEach(function(x){files.add(new Option(x.title+' · '+x.identifier+' · '+Number(x.videoFileCount||0)+' vídeo(s)',x.identifier))});files.hidden=false;use.hidden=false;use.textContent='📂 Ver arquivos deste item';files.dataset.mode='items';(0,__jojoRuntime.txt)(info,'Escolha um item e clique para listar os arquivos.');
   }).catch(function(e){(0,__jojoRuntime.txt)(info,'⚠️ '+e.message)});
  });
  use.addEventListener('click',function(){if(files.dataset.mode==='items'){

@@ -26,6 +26,13 @@ const explore = read('../assets/push2fast/explore21.js');
 const ppvAdmin = read('../assets/push2fast/ppv-admin.js');
 const liveAdmin = read('../assets/push2fast/live-admin1941.js');
 const notesCss = read('../assets/push2fast/css/admin1938.css');
+const archiveApi = read('../api.py');
+const videoProviders = read('../assets/push2fast/video38.js');
+const adminPanels = read('../assets/push2fast/admin-panels.js');
+const ppvLibraryBackend = read('../jojovendas/server.js');
+const ppvStorefront = read('../assets/push2fast/ppv.js');
+const ppvAdminUi = read('../assets/push2fast/ppv-admin.js');
+const garimpo = read('../assets/push2fast/garimpo.js');
 
 
 for (const action of ['create','join','list','state','queue_add','queue_select','queue_remove','send','sync','syncpoint','delete_message','leave','close']) {
@@ -86,7 +93,7 @@ assert.ok(ui.includes('addThumb(row, item.cover_url'), 'shared queue items must 
 assert.ok(css.includes('.jwpm-lobby-grid') && css.includes('.jwpm-search-result'), 'Watch Party redesign styles are incomplete');
 assert.ok(playerCss.includes('.j20-player-left .actions .act') && playerCss.includes('.st11-source-strip') && playerCss.includes('.j20-player-right #videoSubtitle'), 'player readability stylesheet is incomplete');
 assert.ok(index.includes('player-readable.css?v=20261205r3') && index.includes('base.css?v=192'), 'Library must load the current readability and member-admin stylesheets');
-assert.ok(index.includes('watchparty-ui.css?v=20261206megapatch1') && index.includes('core.js?v=20261206ratingslongtimeout1'), 'Library must load the simplified room form and current referral hub');
+assert.ok(index.includes('watchparty-ui.css?v=20261206megapatch1') && index.includes('core.js?v=20261206ppvwatchcleanup1'), 'Library must load the simplified room form and current referral hub');
 assert.ok(index.includes('id="jojoCommunityInviteCount"') && index.includes('id="jojoCommunityInvites"'), 'Community must show the member invitation counter and section');
 assert.ok(account.includes('jojoCommunityInviteHistory') && account.includes('createdAccounts'), 'member referral view must include the invited-account history');
 assert.ok(account.includes('remaining<=0'), 'the Community invite counter must disappear when no slots remain');
@@ -167,7 +174,7 @@ assert.ok(css.includes('"queue queue"') && css.includes('minmax(300px,340px)'), 
 assert.ok(css.includes('height:18px!important') && css.includes('.jwpm-private-toggle span'), 'room creation checkbox must remain compact and its label readable');
 assert.ok(css.includes('.jwpm-catalog-filters') && css.includes('.jwpm-has-pending-invites'), 'company/year chips and invitation highlight styles must be present');
 assert.ok(memberBackend.includes("action.endswith('_queue_add') and body.get('type')=='external' and not admin"), 'backend must reject external queue links from non-admin members');
-assert.ok(index.includes('core.js?v=20261206ratingslongtimeout1') && index.includes('watchparty-ui.css?v=20261206megapatch1'), 'Library must bust cache for the simplified room creation form');
+assert.ok(index.includes('core.js?v=20261206ppvwatchcleanup1') && index.includes('watchparty-ui.css?v=20261206megapatch1'), 'Library must bust cache for the simplified room creation form');
 assert.ok(watchHtml.includes('watchparty-ui.css?v=20261206megapatch1') && ppv.includes("watchparty-ui.js?v=20261206megapatch1"), 'standalone JOJO WATCH must load the updated shared Watch Party module');
 
 
@@ -186,3 +193,17 @@ console.log('OK: mega patch Watch Party, PPV coverage, explore, notes and live a
 assert.ok(community.includes("frame.referrerPolicy='strict-origin-when-cross-origin'") && community.includes("new YT.Player(frame.id"), 'Library YouTube player must send a usable referrer and attach the API to the official embed');
 assert.ok(community.includes("'vimeo.com'") && ppv.includes('normalizePartySource') && ppv.includes("frame.referrerPolicy = 'strict-origin-when-cross-origin'"), 'Watch Party must normalize Vimeo and common providers and preserve embed referrers');
 // Re-run Watch Party regressions after the YouTube/player and scheduled creation update.
+
+
+// 2026-12-06 integrated JOJO patch: PPV lifecycle, Archive quality and Bilibili search.
+assert.ok(videoProviders.includes('(?:en|pt)\\/video\\/'), 'Bilibili official URL validator must accept /pt/video/');
+assert.ok(archiveApi.includes("'wrestlingRelated': bool(_ARCHIVE_WRESTLING.search(_archive_metadata_text(meta)))"), 'Archive item metadata must identify wrestling context');
+assert.ok(archiveApi.includes("if not detail.get('files') or not detail.get('wrestlingRelated')"), 'Archive search must exclude pages without playable video files and unrelated metadata');
+assert.ok(archiveApi.includes("'videoFileCount': len(detail['files'])"), 'Archive search results must report the count of actual video files');
+assert.ok(garimpo.includes('search.bilibili.com/all?keyword='), 'Garimpo must expose Bilibili public search shortcuts');
+assert.ok(adminPanels.includes("['with_video','Eventos com vídeo']") && adminPanels.includes("['without_video','Eventos sem vídeo']"), 'cover audit must filter events with/without video');
+assert.ok(ppvStorefront.includes('function orderedProducts(rows, archived=false)') && ppvStorefront.includes('eventOrderStamp'), 'PPV catalog must sort upcoming events chronologically');
+assert.ok(ppvLibraryBackend.includes('ppvEndedWatchSweepTimer') && ppvLibraryBackend.includes('AS event_ended'), 'JOJOVENDAS must sweep ended Watch events and expose ended entitlements');
+assert.ok(ppvLibraryBackend.includes('página JOJO WATCH não está mais disponível'), 'ended Watch event pages must return a closed state');
+assert.ok(ppvAdminUi.includes('currentGrants=grants.filter(g=>g.event_ended!==true)'), 'ended event grants must disappear from active access filters');
+assert.ok(index.includes('tinyurl.com/jojostv</strong>'), 'TV instructions must show the TinyURL as typed text');

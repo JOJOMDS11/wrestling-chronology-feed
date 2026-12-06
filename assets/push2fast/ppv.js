@@ -233,10 +233,24 @@
       $('jojoPpvRetry')?.addEventListener('click',loadCatalog);
     }
   }
+  function eventOrderStamp(product) {
+    const raw=product?.event_starts_at||product?.event_date||'';
+    if(!raw)return Number.MAX_SAFE_INTEGER;
+    const stamp=new Date(raw).getTime();
+    return Number.isFinite(stamp)?stamp:Number.MAX_SAFE_INTEGER;
+  }
+  function orderedProducts(rows, archived=false) {
+    return rows.slice().sort((a,b)=>{
+      if(!archived&&!!a.featured!==!!b.featured)return a.featured?-1:1;
+      const delta=eventOrderStamp(a)-eventOrderStamp(b);
+      if(delta)return archived?-delta:delta;
+      return String(a.event_title||a.name||'').localeCompare(String(b.event_title||b.name||''),'pt-BR');
+    });
+  }
   function render() {
     clearInterval(timer); content.replaceChildren();
-    const activeProducts=products.filter(product=>!isArchivedProduct(product));
-    const archivedProducts=products.filter(isArchivedProduct);
+    const activeProducts=orderedProducts(products.filter(product=>!isArchivedProduct(product)));
+    const archivedProducts=orderedProducts(products.filter(isArchivedProduct),true);
     const visibleProducts=archiveView?archivedProducts:activeProducts;
     const toolbar=document.createElement('div'); toolbar.className='jojo-ppv-toolbar';
     const count=document.createElement('span');

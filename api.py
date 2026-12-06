@@ -1844,12 +1844,27 @@ def register_monitor_source(now, body, ip):
 # Read-only public metadata. The target host is hardcoded, and output is bounded.
 _ARCHIVE_ID = re.compile(r'^[A-Za-z0-9_.-]{3,120}$')
 _ARCHIVE_NAME = re.compile(r'\.(?:mp4|m4v|webm|ogv)$', re.I)
-def archive_item_metadata(identifier):
+_ARCHIVE_WRESTLING = re.compile(
+    r'\b(?:professional\s+wrestling|pro\s+wrestling|wrestling|wwe|wwf|roh|aew|njpw|tna|cmll|stardom|noah|dragon\s+gate|ring\s+of\s+honor|new\s+japan|all\s+elite\s+wrestling|impact\s+wrestling)\b|プロレス',
+    re.I
+)
+
+
+def _archive_metadata_text(meta):
+    parts = []
+    for key in ('title', 'description', 'creator', 'collection', 'subject'):
+        value = meta.get(key)
+        if isinstance(value, (list, tuple)):
+            parts.extend(str(item) for item in value[:30])
+        elif value is not None:
+            parts.append(str(value))
+    return ' '.join(parts)[:16000]
+def archive_item_metadata(identifier, timeout=8):
     if not _ARCHIVE_ID.fullmatch(identifier) or '..' in identifier:
         raise ValueError('Identificador Archive inválido')
     url = 'https://archive.org/metadata/' + identifier
     req = urllib.request.Request(url, headers={'User-Agent': 'JOJOLibrary-Metadata/1.0', 'Accept': 'application/json'})
-    with urllib.request.urlopen(req, timeout=8) as response:
+    with urllib.request.urlopen(req, timeout=timeout) as response:
         raw = response.read(2_000_001)
     if len(raw) > 2_000_000:
         raise ValueError('Metadados acima do limite')
@@ -1872,33 +1887,82 @@ def archive_item_metadata(identifier):
     meta = doc.get('metadata') or {}
     return {'identifier': identifier, 'title': str(meta.get('title') or '')[:220],
             'files': files, 'detail': 'https://archive.org/details/' + identifier,
-            'thumbnailUrl': 'https://archive.org/services/img/' + identifier}
+            'thumbnailUrl': 'https://archive.org/services/img/' + identifier,
+            'wrestlingRelated': bool(_ARCHIVE_WRESTLING.search(_archive_metadata_text(meta)))}
 
 
 def archive_search_metadata(query):
-    # Metadata search results only; clips are never automatically linked.
+    # Search metadata only; results must contain a supported playable file
+    # and metadata that identifies professional wrestling.
     if not isinstance(query, str) or not 3 <= len(query.strip()) <= 100 or any(ord(c) < 32 for c in query):
         raise ValueError('Busca: informe entre 3 e 100 caracteres')
     from urllib.parse import urlencode
-    terms = re.findall(r'[A-Za-z0-9À-ÿ]+', query)[:9]
+    terms = re.findall(r'[A-Za-z0-9À-ÿ]+', query)[:12]
     if not terms:
         raise ValueError('Busca sem termos reconhecidos')
-    # Terms quoted to prevent arbitrary Archive query operators.
-    q = ' AND '.join('title:"' + t + '"' for t in terms[:2]) + ' AND mediatype:movies'
-    url = 'https://archive.org/advancedsearch.php?' + urlencode({'q': q, 'output': 'json', 'rows': 12,
-                                 'fl[]': ['identifier', 'title', 'publicdate'], 'sort[]': 'publicdate desc'}, doseq=True)
-    req = urllib.request.Request(url, headers={'User-Agent': 'JOJOLibrary-Metadata/1.0', 'Accept': 'application/json'})
-    with urllib.request.urlopen(req, timeout=8) as response:
+    company_words = {
+        'wwe', 'wwf', 'roh', 'aew', 'njpw', 'tna', 'cmll', 'stardom',
+        'noah', 'impact', 'wrestling', 'professional', 'professionalwrestling',
+        'ring', 'honor', 'new', 'japan', 'all', 'elite', 'dragon', 'gate'
+    }
+    month_words = {
+        'jan', 'january', 'feb', 'february', 'mar', 'march', 'apr', 'april',
+        'may', 'jun', 'june', 'jul', 'july', 'aug', 'august', 'sep',
+        'september', 'oct', 'october', 'nov', 'november', 'dec', 'december'
+    }
+    title_terms = [
+        term for term in terms
+        if len(term) >= 3
+        and not re.fullmatch(r'(?:19|20)\d{2}', term)
+        and term.lower() not in company_words
+        and term.lower() not in month_words
+    ]
+    if not title_terms:
+        title_terms = [
+            term for term in terms
+            if len(term) >= 3 and not re.fullmatch(r'(?:19|20)\d{2}', term)
+        ]
+    if not title_terms:
+        raise ValueError('Busca sem palavras do título do evento')
+    q = ' AND '.join('title:"' + term + '"' for term in title_terms[:3]) + ' AND mediatype:movies'
+    url = 'https://archive.org/advancedsearch.php?' + urlencode({
+        'q': q, 'output': 'json', 'rows': 12,
+        'fl[]': ['identifier', 'title', 'publicdate'], 'sort[]': 'publicdate desc'
+    }, doseq=True)
+    req = urllib.request.Request(url, headers={
+        'User-Agent': 'JOJOLibrary-Metadata/1.0', 'Accept': 'application/json'
+    })
+    with urllib.request.urlopen(req, timeout=5) as response:
         raw = response.read(500_001)
     if len(raw) > 500_000:
         raise ValueError('Busca Archive acima do limite')
     doc = json.loads(raw.decode('utf-8'))
-    result = []
-    for it in (doc.get('response', {}).get('docs') or [])[:12]:
-        identifier = str(it.get('identifier') or '')
+    candidates = []
+    for item in (doc.get('response', {}).get('docs') or [])[:12]:
+        identifier = str(item.get('identifier') or '')
         if _ARCHIVE_ID.fullmatch(identifier) and '..' not in identifier:
-            result.append({'identifier': identifier, 'title': str(it.get('title') or identifier)[:160]})
-    return {'items': result}
+            candidates.append(item)
+
+    def inspect(item):
+        identifier = str(item.get('identifier') or '')
+        try:
+            detail = archive_item_metadata(identifier, timeout=4)
+        except (ValueError, TypeError, urllib.error.URLError, OSError, KeyError, json.JSONDecodeError):
+            return None
+        if not detail.get('files') or not detail.get('wrestlingRelated'):
+            return None
+        return {
+            'identifier': identifier,
+            'title': str(item.get('title') or detail.get('title') or identifier)[:160],
+            'videoFileCount': len(detail['files'])
+        }
+
+    if not candidates:
+        return {'items': [], 'requiresVideoFile': True}
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=min(8, len(candidates))) as pool:
+        result = [item for item in pool.map(inspect, candidates) if item]
+    return {'items': result[:12], 'requiresVideoFile': True}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -4322,12 +4386,27 @@ def register_monitor_source(now, body, ip):
 # Read-only public metadata. The target host is hardcoded, and output is bounded.
 _ARCHIVE_ID = re.compile(r'^[A-Za-z0-9_.-]{3,120}$')
 _ARCHIVE_NAME = re.compile(r'\.(?:mp4|m4v|webm|ogv)$', re.I)
-def archive_item_metadata(identifier):
+_ARCHIVE_WRESTLING = re.compile(
+    r'\b(?:professional\s+wrestling|pro\s+wrestling|wrestling|wwe|wwf|roh|aew|njpw|tna|cmll|stardom|noah|dragon\s+gate|ring\s+of\s+honor|new\s+japan|all\s+elite\s+wrestling|impact\s+wrestling)\b|プロレス',
+    re.I
+)
+
+
+def _archive_metadata_text(meta):
+    parts = []
+    for key in ('title', 'description', 'creator', 'collection', 'subject'):
+        value = meta.get(key)
+        if isinstance(value, (list, tuple)):
+            parts.extend(str(item) for item in value[:30])
+        elif value is not None:
+            parts.append(str(value))
+    return ' '.join(parts)[:16000]
+def archive_item_metadata(identifier, timeout=8):
     if not _ARCHIVE_ID.fullmatch(identifier) or '..' in identifier:
         raise ValueError('Identificador Archive inválido')
     url = 'https://archive.org/metadata/' + identifier
     req = urllib.request.Request(url, headers={'User-Agent': 'JOJOLibrary-Metadata/1.0', 'Accept': 'application/json'})
-    with urllib.request.urlopen(req, timeout=8) as response:
+    with urllib.request.urlopen(req, timeout=timeout) as response:
         raw = response.read(2_000_001)
     if len(raw) > 2_000_000:
         raise ValueError('Metadados acima do limite')
@@ -4350,33 +4429,82 @@ def archive_item_metadata(identifier):
     meta = doc.get('metadata') or {}
     return {'identifier': identifier, 'title': str(meta.get('title') or '')[:220],
             'files': files, 'detail': 'https://archive.org/details/' + identifier,
-            'thumbnailUrl': 'https://archive.org/services/img/' + identifier}
+            'thumbnailUrl': 'https://archive.org/services/img/' + identifier,
+            'wrestlingRelated': bool(_ARCHIVE_WRESTLING.search(_archive_metadata_text(meta)))}
 
 
 def archive_search_metadata(query):
-    # Metadata search results only; clips are never automatically linked.
+    # Search metadata only; results must contain a supported playable file
+    # and metadata that identifies professional wrestling.
     if not isinstance(query, str) or not 3 <= len(query.strip()) <= 100 or any(ord(c) < 32 for c in query):
         raise ValueError('Busca: informe entre 3 e 100 caracteres')
     from urllib.parse import urlencode
-    terms = re.findall(r'[A-Za-z0-9À-ÿ]+', query)[:9]
+    terms = re.findall(r'[A-Za-z0-9À-ÿ]+', query)[:12]
     if not terms:
         raise ValueError('Busca sem termos reconhecidos')
-    # Terms quoted to prevent arbitrary Archive query operators.
-    q = ' AND '.join('title:"' + t + '"' for t in terms[:2]) + ' AND mediatype:movies'
-    url = 'https://archive.org/advancedsearch.php?' + urlencode({'q': q, 'output': 'json', 'rows': 12,
-                                 'fl[]': ['identifier', 'title', 'publicdate'], 'sort[]': 'publicdate desc'}, doseq=True)
-    req = urllib.request.Request(url, headers={'User-Agent': 'JOJOLibrary-Metadata/1.0', 'Accept': 'application/json'})
-    with urllib.request.urlopen(req, timeout=8) as response:
+    company_words = {
+        'wwe', 'wwf', 'roh', 'aew', 'njpw', 'tna', 'cmll', 'stardom',
+        'noah', 'impact', 'wrestling', 'professional', 'professionalwrestling',
+        'ring', 'honor', 'new', 'japan', 'all', 'elite', 'dragon', 'gate'
+    }
+    month_words = {
+        'jan', 'january', 'feb', 'february', 'mar', 'march', 'apr', 'april',
+        'may', 'jun', 'june', 'jul', 'july', 'aug', 'august', 'sep',
+        'september', 'oct', 'october', 'nov', 'november', 'dec', 'december'
+    }
+    title_terms = [
+        term for term in terms
+        if len(term) >= 3
+        and not re.fullmatch(r'(?:19|20)\d{2}', term)
+        and term.lower() not in company_words
+        and term.lower() not in month_words
+    ]
+    if not title_terms:
+        title_terms = [
+            term for term in terms
+            if len(term) >= 3 and not re.fullmatch(r'(?:19|20)\d{2}', term)
+        ]
+    if not title_terms:
+        raise ValueError('Busca sem palavras do título do evento')
+    q = ' AND '.join('title:"' + term + '"' for term in title_terms[:3]) + ' AND mediatype:movies'
+    url = 'https://archive.org/advancedsearch.php?' + urlencode({
+        'q': q, 'output': 'json', 'rows': 12,
+        'fl[]': ['identifier', 'title', 'publicdate'], 'sort[]': 'publicdate desc'
+    }, doseq=True)
+    req = urllib.request.Request(url, headers={
+        'User-Agent': 'JOJOLibrary-Metadata/1.0', 'Accept': 'application/json'
+    })
+    with urllib.request.urlopen(req, timeout=5) as response:
         raw = response.read(500_001)
     if len(raw) > 500_000:
         raise ValueError('Busca Archive acima do limite')
     doc = json.loads(raw.decode('utf-8'))
-    result = []
-    for it in (doc.get('response', {}).get('docs') or [])[:12]:
-        identifier = str(it.get('identifier') or '')
+    candidates = []
+    for item in (doc.get('response', {}).get('docs') or [])[:12]:
+        identifier = str(item.get('identifier') or '')
         if _ARCHIVE_ID.fullmatch(identifier) and '..' not in identifier:
-            result.append({'identifier': identifier, 'title': str(it.get('title') or identifier)[:160]})
-    return {'items': result}
+            candidates.append(item)
+
+    def inspect(item):
+        identifier = str(item.get('identifier') or '')
+        try:
+            detail = archive_item_metadata(identifier, timeout=4)
+        except (ValueError, TypeError, urllib.error.URLError, OSError, KeyError, json.JSONDecodeError):
+            return None
+        if not detail.get('files') or not detail.get('wrestlingRelated'):
+            return None
+        return {
+            'identifier': identifier,
+            'title': str(item.get('title') or detail.get('title') or identifier)[:160],
+            'videoFileCount': len(detail['files'])
+        }
+
+    if not candidates:
+        return {'items': [], 'requiresVideoFile': True}
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=min(8, len(candidates))) as pool:
+        result = [item for item in pool.map(inspect, candidates) if item]
+    return {'items': result[:12], 'requiresVideoFile': True}
 
 
 class Handler(BaseHTTPRequestHandler):

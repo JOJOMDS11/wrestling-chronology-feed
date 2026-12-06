@@ -690,11 +690,12 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     const query=String($('jojoPpvAuditSearch')?.value||'').trim().toLocaleLowerCase('pt-BR');
     const purchases=(state.purchases||[]).map(item=>({...item,_auditType:'purchase'}));
     const grants=(state.grants||[]).map(item=>({...item,_auditType:'access'}));
-    let items=filter==='purchases'?purchases:filter==='access'?grants.filter(g=>g.status==='active'&&(!g.valid_until||new Date(g.valid_until).getTime()>Date.now())):
-      filter==='manual'?grants.filter(g=>g.source==='manual'):
-      filter==='ppv'?purchases.concat(grants).filter(item=>auditMatchesKind(item,'ppv')):
-      filter==='weekly'?purchases.concat(grants).filter(item=>auditMatchesKind(item,'weekly')):
-      purchases.concat(grants);
+    const currentGrants=grants.filter(g=>g.event_ended!==true);
+    let items=filter==='purchases'?purchases:filter==='access'?currentGrants.filter(g=>g.status==='active'&&(!g.valid_until||new Date(g.valid_until).getTime()>Date.now())):
+      filter==='manual'?currentGrants.filter(g=>g.source==='manual'):
+      filter==='ppv'?purchases.concat(currentGrants).filter(item=>auditMatchesKind(item,'ppv')):
+      filter==='weekly'?purchases.concat(currentGrants).filter(item=>auditMatchesKind(item,'weekly')):
+      purchases.concat(currentGrants);
     if(query)items=items.filter(item=>[item.member_name,item.member_id,item.customer_email,item.event_title,item.product_name,item.scope_key,item.payment_id,item.order_id,item.id,item.source,item.note].join(' ').toLocaleLowerCase('pt-BR').includes(query));
     items.sort((x,y)=>new Date(y.paid_at||y.purchased_at||y.created_at||0)-new Date(x.paid_at||x.purchased_at||x.created_at||0));
     rows.innerHTML=items.length?'':'<p class="jojo-ppv-admin-empty">Nenhum registro corresponde ao filtro.</p>';
@@ -732,7 +733,7 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
   async function load(){
     status('Carregando administração PPV…');
     try{const data=await request('/api/library/ppv-admin/dashboard');state={events:data.events||[],products:(data.products||[]).filter(p=>!p.deleted_at),grants:data.grants||[],purchases:data.purchases||[],sessions:data.sessions||[]};
-      $('jojoPpvMetricEvents').textContent=futureEvents().length;$('jojoPpvMetricProducts').textContent=state.products.length;$('jojoPpvMetricAccess').textContent=state.grants.filter(x=>x.status==='active'&&(!x.valid_until||new Date(x.valid_until).getTime()>Date.now())).length;
+      $('jojoPpvMetricEvents').textContent=futureEvents().length;$('jojoPpvMetricProducts').textContent=state.products.length;$('jojoPpvMetricAccess').textContent=state.grants.filter(x=>x.event_ended!==true&&x.status==='active'&&(!x.valid_until||new Date(x.valid_until).getTime()>Date.now())).length;
       renderEvents();renderProducts();renderGrants();renderSessions();fillSelects();status(`Administração carregada · ${futureEvents().length} evento(s) futuro(s), ${state.products.length} oferta(s), ${state.sessions.filter(s=>s.is_admin!==true).length} sessão(ões) de visualização + ${state.sessions.filter(s=>s.is_admin===true).length} sessão(ões) administrativa(s).`);loadMembers();
     }catch(e){status(e.message,true);$('jojoPpvEventsRows').innerHTML=`<p class="jojo-ppv-admin-error">${esc(e.message)}</p>`}
   }

@@ -48,6 +48,11 @@ export function installGarimpo(R){
    const anchor=E('a','Buscar Youku · '+language,'act secondary');
    anchor.target='_blank';anchor.rel='noopener noreferrer';youkuSearch.append(anchor);return [anchor,term];
  });
+ const biliSearch=E('div','','mega21-party-row');
+ const biliQueryLinks=[['Inglês','wrestling full show'],['Chinês','职业摔角 完整比赛'],['Japonês','プロレス 全試合']].map(([language,term])=>{
+   const anchor=E('a','Buscar Bilibili · '+language,'act secondary');
+   anchor.target='_blank';anchor.rel='noopener noreferrer';biliSearch.append(anchor);return [anchor,term];
+ });
  const updateYouku=()=>{
    youkuSearch.hidden=!(mt.value.trim()||otherCompany.value.trim());
    for(const [anchor,term] of queryLinks){
@@ -56,8 +61,16 @@ export function installGarimpo(R){
      anchor.href='https://so.youku.com/search_video/q_'+encodeURIComponent(query);
    }
  };
- for(const control of [mc,otherCompany,mt,md,mv])control.addEventListener('input',updateYouku);
- updateYouku();manual.append(mf,youkuSearch,B('Adicionar para revisão',async()=>{if(otherCompany.value.trim()){ms.textContent='Pesquisa Youku livre pronta. Para gravar a referência, primeiro cadastre o evento dessa companhia no catálogo; não vou associá-la à empresa selecionada por engano.';return;}if(!confirm('Confirma que esta referência pode ser fornecida? Ela não será publicada como vídeo.'))return;try{const d=await api('reference_add',{target:{company:mc.value,title:mt.value,date:md.value},title:mv.value,url:mu.value,authorized:true});ms.textContent=d.existing?'Referência já cadastrada.':'Referência adicionada para revisão, sem publicação.';await refresh()}catch(e){ms.textContent=e.message}}),ms);control.append(manual);
+ const updateBilibili=()=>{
+   biliSearch.hidden=!(mt.value.trim()||otherCompany.value.trim());
+   for(const [anchor,term] of biliQueryLinks){
+     const company=otherCompany.value.trim()||R.names[mc.value]||mc.value;
+     const query=[company,mt.value.trim(),md.value,mv.value.trim(),term].filter(Boolean).join(' ');
+     anchor.href='https://search.bilibili.com/all?keyword='+encodeURIComponent(query);
+   }
+ };
+ for(const control of [mc,otherCompany,mt,md,mv])control.addEventListener('input',function(){updateYouku();updateBilibili()});
+ updateYouku();updateBilibili();manual.append(mf,youkuSearch,biliSearch,B('Adicionar para revisão',async()=>{if(otherCompany.value.trim()){ms.textContent='Pesquisa Youku livre pronta. Para gravar a referência, primeiro cadastre o evento dessa companhia no catálogo; não vou associá-la à empresa selecionada por engano.';return;}if(!confirm('Confirma que esta referência pode ser fornecida? Ela não será publicada como vídeo.'))return;try{const d=await api('reference_add',{target:{company:mc.value,title:mt.value,date:md.value},title:mv.value,url:mu.value,authorized:true});ms.textContent=d.existing?'Referência já cadastrada.':'Referência adicionada para revisão, sem publicação.';await refresh()}catch(e){ms.textContent=e.message}}),ms);control.append(E('small','Busca pública do Bilibili; confira companhia, evento e data antes de vincular qualquer resultado.','jc-note'));control.append(manual);
  const reconciliation=E('details'),reconcileList=E('div'),reconcileStatus=E('p','','jc-note');
  reconciliation.append(E('summary','Conferir pendências já vinculadas'));
  const reconcile=async(confirmLink)=>{
