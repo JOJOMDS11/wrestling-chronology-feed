@@ -195,6 +195,8 @@
     if(!billing)return;
     const subscription=billing.value==='subscription';
     $('jojoPpvEventWrap').hidden=subscription;
+    const customEventWrap=$('jojoPpvCreateEventFromOfferWrap');
+    if(customEventWrap)customEventWrap.hidden=subscription;
     $('jojoPpvEventDateWrap').hidden=subscription;
     $('jojoPpvProductEvent').required=!subscription;
     $('jojoPpvProductEventDate').required=!subscription;
@@ -205,7 +207,7 @@
     $('jojoPpvProductDescription').required=subscription;
     $('jojoPpvScopeScheduleHelp').textContent=subscription
       ? 'Crie seu plano de assinatura aqui. Depois, ao cadastrar ou editar cada evento, use “Assinaturas que cobrem este evento” para marcar quais planos ativos liberam aquele evento. Nenhuma empresa, show ou categoria é escolhida na criação do plano.'
-      : 'Compra única: escolha um evento existente ou pesquise um nome novo para cadastrá-lo. Informe a data e o horário de Brasília no calendário.';
+      : 'Compra única: selecione um evento, digite um nome na busca ou use “Criar evento personalizado”. Empresa, show/brand, data e horário são editáveis.';
     updateProductPreview();
   }
   $('jojoPpvBilling')?.addEventListener('change',syncNewProductMode);
@@ -545,7 +547,23 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     renderEventSubscriptionPicker(item,false);
     $('jojoPpvEventDialog').showModal();
   }
-  function futureEvents(){const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const now=Date.now();return state.events.filter(e=>{if(e.event_starts_at){const t=new Date(e.event_starts_at).getTime();return Number.isFinite(t)&&t>=now;}const day=String(e.event_date||'').slice(0,10);return /^\d{4}-\d{2}-\d{2}$/.test(day)&&day>=today;});}
+  $('jojoPpvCreateEventFromOffer')?.addEventListener('click',()=>{
+    const typed=String($('jojoPpvProductEventSearch')?.value||'').trim();
+    pendingProductEventTitle=typed||'__CUSTOM_EVENT__';
+    pendingProductEventSelectId='jojoPpvProductEvent';
+    openEventDialog(null);
+    if(typed)$('jojoPpvTitle').value=typed;
+    $('jojoPpvEventFeedback').textContent='Preencha livremente a empresa, o show/brand ou confronto, o nome do evento, a data e o horário de Brasília.';
+    $('jojoPpvCompany').focus();
+  });
+  function futureEvents(){
+    const now=Date.now();
+    return state.events.filter(e=>{
+      if(e.archived_at||e.watch_ended_at)return false;
+      const close=e.access_close_at?new Date(e.access_close_at).getTime():NaN;
+      return !Number.isFinite(close)||close>now;
+    });
+  }
   function fillSelects(){
     const entries=futureEvents();
     prepareEventSearch('jojoPpvProductEvent','jojoPpvProductEventSearch',futureEvents,()=>{const chosen=state.events.find(e=>String(e.event_id)===String($('jojoPpvProductEvent').value));setOfferEventDateTime('jojoPpvProductEvent',chosen);updateProductPreview();});
