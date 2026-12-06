@@ -1810,6 +1810,8 @@ app.post('/api/library/ppv-admin/products/save', ppvLibraryAuth(true), async (re
     const months = monthsRaw === '' || monthsRaw == null ? null : Number.parseInt(monthsRaw, 10);
     const imageUrl = String(req.body?.image_url || '').trim();
     const eventDate = String(req.body?.event_date || '').trim();
+    const eventStartsAt = String(req.body?.event_starts_at || '').trim();
+    const validEventStartsAt = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$/.test(eventStartsAt) && Number.isFinite(Date.parse(eventStartsAt));
     if (!name || !scope || !scopeKey || !hasPrice || !Number.isInteger(cents) || cents < 0 || cents > 1000000 ||
         (days != null && (!Number.isInteger(days) || days < 1 || days > 3650)) ||
         (billing === 'single' && (scope !== 'event' || months != null)) ||
@@ -1824,7 +1826,9 @@ app.post('/api/library/ppv-admin/products/save', ppvLibraryAuth(true), async (re
             const event = await db.one('SELECT event_id, event_date, archived_at FROM public.ppv_events WHERE event_id=$1', [eventId]);
             if (!event || event.archived_at) return res.status(404).json({ success: false, message: 'Evento não encontrado ou arquivado.' });
             const validEventDate = /^\d{4}-\d{2}-\d{2}$/.test(eventDate);
-            if (validEventDate) {
+            if (validEventDate && validEventStartsAt) {
+                await db.rows('UPDATE public.ppv_events SET event_date=$2::date, event_starts_at=$3::timestamptz, sale_enabled=TRUE, updated_at=NOW() WHERE event_id=$1', [eventId,eventDate,eventStartsAt]);
+            } else if (validEventDate) {
                 await db.rows('UPDATE public.ppv_events SET event_date=$2::date, sale_enabled=TRUE, updated_at=NOW() WHERE event_id=$1', [eventId,eventDate]);
             } else {
                 await db.rows('UPDATE public.ppv_events SET sale_enabled=TRUE, updated_at=NOW() WHERE event_id=$1', [eventId]);
