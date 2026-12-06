@@ -90,7 +90,7 @@ assert.ok(watchHtml.includes('id="jwPartyMount"'), 'standalone PC Watch needs th
 assert.ok(watchHtml.includes('id="jwPartySourceLink"'), 'external provider fallback link is required');
 assert.ok(watchHtml.includes('type="module"') && watchHtml.includes('watchparty-ui.css?v=20261206subscriptioneventflow2'), 'standalone PC Watch must load the refreshed shared module and CSS');
 assert.ok(watchHtml.includes('ppv-watch.js?v=20261206subscriptioneventflow2'), 'standalone PC Watch must load the refreshed Watch Party controller');
-assert.ok(ppv.includes("import { mountWatchParty } from './watchparty-ui.js?v=20261206subscriptioneventflow2'"), 'standalone Watch must import the refreshed shared Watch Party module');
+assert.ok(ppv.includes("import { mountWatchParty } from './watchparty-ui.js?v=20261206roomcreate1'"), 'standalone Watch must import the simplified shared Watch Party module');
 assert.ok(ppv.includes("/community`,{method:"), 'standalone Watch must use the authenticated community proxy');
 assert.ok(ppv.includes("action,payload"), 'standalone Watch proxy must send action and payload');
 assert.ok(ppv.includes('memberId = String(data.member_id'), 'Watch Party identity must come from the authenticated PPV session');
