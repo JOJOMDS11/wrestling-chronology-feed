@@ -108,7 +108,7 @@ export function parseEventDate1946(title = '') {
     return valid(m[3], map[m[2].toLowerCase().slice(0,3)], m[1]);
   }
   // Japanese official schedules: 2026年11月8日.
-  m = text.match(/\b(19\d{2}|20\d{2})年\s*(\d{1,2})月\s*(\d{1,2})日/);
+  m = text.match(/(19\d{2}|20\d{2})年\s*(\d{1,2})月\s*(\d{1,2})日/);
   if (m) return valid(m[1], m[2], m[3]);
   return '';
 }
