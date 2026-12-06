@@ -749,16 +749,20 @@ function am191Organize(panel){
  var reviewEvents=[],allReviewCandidates=[],reviewRequest=0,reviewLoading=false;
   function installReviewCreate1946(){
     const R=__jojoRuntime,help=R.$('reviewEventHelp');if(!help||R.$('reviewCreateEvent'))return;
-   let currentHint=null;
+   let currentHint=null,currentResearch=null;
     const button=document.createElement('button');button.id='reviewCreateEvent';button.type='button';button.className='act secondary';button.textContent='+ Criar evento na cronologia usando estes dados';button.hidden=true;help.after(button);
     const dlg=document.createElement('dialog');dlg.id='reviewCreateEventDialog';dlg.className='reviewDialog';
-    dlg.innerHTML='<form id="reviewCreateEventForm" class="reviewForm"><h3>＋ Preparar evento na cronologia</h3><p class="reviewHint">Revise os campos. O evento será criado sem fonte; a aprovação do vídeo continua separada.</p><label>Nome do evento<input id="reviewCreateTitle" maxlength="180" required></label><label>Data do evento<input id="reviewCreateDate" type="date" required></label><label>Programa / show<input id="reviewCreateShow" maxlength="80" required></label><label>Tipo de conteúdo<select id="reviewCreateType"><option value="uncertain">Tipo incerto — revisar</option><option value="full_show">Show completo</option><option value="ppv">PPV</option><option value="special">Especial</option><option value="tournament">Torneio</option><option value="match">Luta individual</option><option value="match_compilation">Compilação de lutas</option><option value="highlights">Destaques</option><option value="interview">Entrevista</option></select></label><label>Aliases (separados por |)<input id="reviewCreateAliases" maxlength="600"></label><label>Categoria<input id="reviewCreateCategory" maxlength="60" value="unclassified"></label><label>Descrição (opcional)<textarea id="reviewCreateDescription" maxlength="2000"></textarea></label><label>Miniatura original do vídeo<input id="reviewCreateThumb" maxlength="700" type="url"></label><label>ID CAGEMATCH (se identificado)<input id="reviewCreateCagematch" maxlength="12" inputmode="numeric"></label><p class="reviewHint" id="reviewCreateFeedback"></p><div class="reviewBtns"><button id="reviewCreateCancel" type="button">Cancelar</button><button id="reviewCreateSave" type="submit">Criar evento para revisão</button></div></form>';
+    dlg.innerHTML='<form id="reviewCreateEventForm" class="reviewForm"><h3>＋ Preparar evento na cronologia</h3><p class="reviewHint">Revise os campos. O evento será criado sem fonte; a aprovação do vídeo continua separada.</p><label>Nome do evento<input id="reviewCreateTitle" maxlength="180" required></label><label>Data do evento<input id="reviewCreateDate" type="date" required></label><label>Programa / série<input id="reviewCreateShow" maxlength="80" required></label><label>Local / arena (se identificado)<input id="reviewCreateVenue" maxlength="140"></label><label>Tipo de conteúdo<select id="reviewCreateType"><option value="uncertain">Tipo incerto — revisar</option><option value="full_show">Show completo</option><option value="ppv">PPV</option><option value="special">Especial</option><option value="tournament">Torneio</option><option value="match">Luta individual</option><option value="match_compilation">Compilação de lutas</option><option value="highlights">Destaques</option><option value="interview">Entrevista</option></select></label><label>Aliases (separados por |)<input id="reviewCreateAliases" maxlength="600"></label><label>Categoria<input id="reviewCreateCategory" maxlength="60" value="unclassified"></label><label>Descrição (opcional)<textarea id="reviewCreateDescription" maxlength="2000"></textarea></label><label>Miniatura original do vídeo<input id="reviewCreateThumb" maxlength="700" type="url"></label><label>ID CAGEMATCH (se identificado)<input id="reviewCreateCagematch" maxlength="12" inputmode="numeric"></label><button id="reviewCreateResearch" type="button" class="act secondary">🔎 Pesquisar no Google e preencher</button><p class="reviewHint" id="reviewCreateResearchConfidence"></p><div id="reviewCreateResearchSources" class="reviewResearchSources"></div><p class="reviewHint" id="reviewCreateFeedback"></p><div class="reviewBtns"><button id="reviewCreateCancel" type="button">Cancelar</button><button id="reviewCreateSave" type="submit">Criar evento para revisão</button></div></form>';
     document.body.append(dlg);
     button.addEventListener('click',function(){
      const c=selectedCandidate||{},company=R.$('reviewCompany').value;currentHint=findVerifiedEventHint1946(c,company);const hint=currentHint,date=(hint&&hint.date)||reviewCandidateDate1946(c)||'';
      let title=reviewTitle1945(c.title||'').replace(/\b(?:cmll|stardom|aew|njpw|roh|wwe|wcw|ecw|tna)\b/ig,' ').replace(/\b\d{1,2}[-/.]\d{1,2}[-/.](?:\d{2}|\d{4})\b/g,' ').replace(/\b(?:19|20)\d{2}\b/g,' ').replace(/[:|]+/g,' ').replace(/[._]+/g,' ').replace(/\s+/g,' ').trim();
+     currentResearch=null;
+     R.$('reviewCreateResearchConfidence').textContent='';
+     R.$('reviewCreateResearchSources').replaceChildren();
      R.$('reviewCreateTitle').value=(hint&&hint.title)||title||'Evento a identificar';R.$('reviewCreateDate').value=date;
      R.$('reviewCreateShow').value=(hint&&hint.show)||reviewSuggestedProgramme(c,company)||title||'Outros / Especiais';
+     R.$('reviewCreateVenue').value=(hint&&hint.venue)||'';
      R.$('reviewCreateType').value=(hint&&hint.eventType)||reviewClassify1946(c);
      R.$('reviewCreateAliases').value=hint?hint.aliases.join('|'):(/path of thunder/i.test(title)?'PATHOF THUNDER|PATHBOF THUNDER|Path of Thunder 2026':(/arena coliseo/i.test(title)?'Sábado de Coliseo|Sábado de Arena Coliseo':''));
      R.$('reviewCreateCategory').value=(hint&&hint.category)||'unclassified';R.$('reviewCreateCagematch').value=(hint&&hint.cagematchId)||'';R.$('reviewCreateDescription').value=String((hint&&hint.description)||c.description||'').slice(0,2000);R.$('reviewCreateThumb').value=String(c.thumbnailUrl||'');
@@ -766,6 +770,49 @@ function am191Organize(panel){
      dlg.showModal();
     });
     R.$('reviewCreateCancel').addEventListener('click',()=>dlg.close());
+    R.$('reviewCreateResearch').addEventListener('click',async function(){
+     const c=selectedCandidate||{},company=R.$('reviewCompany').value,key=R.$('reviewKey').value.trim();
+     const researchButton=R.$('reviewCreateResearch'),feedback=R.$('reviewCreateFeedback'),confidence=R.$('reviewCreateResearchConfidence'),sources=R.$('reviewCreateResearchSources');
+     if(!key||!company){feedback.textContent='Informe a Master Key e selecione a companhia antes da pesquisa.';return;}
+     if(!cfg){feedback.textContent='API Oracle não configurada; a pesquisa não foi executada.';return;}
+     researchButton.disabled=true;researchButton.textContent='Pesquisando no Google…';confidence.textContent='Consultando resultados indexados, fontes oficiais e datas de realização…';sources.replaceChildren();
+     try{
+      const sourceMetadata={platform:selectedPlatform,videoId:selectedId,url:selectedManualUrl||R.jl164Url(c)||'',title:c.title||'',profile:c.profileName||c.author||c.uploader||c.origin||'',publishedAt:c.publishedAt||c.uploadDate||c.publicationDate||'',duration:c.duration||c.durationText||'',description:c.description||''};
+      const response=await fetch(cfg+'/api/jojo-monitor/events/research',{method:'POST',cache:'no-store',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({key,company,sourceMetadata})});
+      const result=await response.json();
+      if(!response.ok)throw Error(result.message||'Pesquisa não concluída');
+      currentResearch=result;
+      if(result.title)R.$('reviewCreateTitle').value=result.title;
+      if(result.date&&['high','medium'].includes(result.confidence))R.$('reviewCreateDate').value=result.date;
+      if(result.show)R.$('reviewCreateShow').value=result.show;
+      if(result.venue)R.$('reviewCreateVenue').value=result.venue;
+      if(result.eventType&&result.eventType!=='uncertain')R.$('reviewCreateType').value=result.eventType;
+      if(result.category)R.$('reviewCreateCategory').value=result.category;
+      if(Array.isArray(result.aliases)&&result.aliases.length)R.$('reviewCreateAliases').value=result.aliases.join('|');
+      if(result.description&&!R.$('reviewCreateDescription').value.trim())R.$('reviewCreateDescription').value=String(result.description).slice(0,2000);
+      if(result.cagematchId)R.$('reviewCreateCagematch').value=result.cagematchId;
+      const labels={high:'ALTA',medium:'MÉDIA',low:'BAIXA'};
+      confidence.textContent='Confiança '+(labels[result.confidence]||'BAIXA')+' · '+(result.confidenceReason||result.message||'Confira as fontes');
+      const addLink=(label,url,description)=>{
+       if(!url)return;
+       try{const parsed=new URL(url);if(!['https:','http:'].includes(parsed.protocol))return;}catch{return;}
+       const line=document.createElement('p'),anchor=document.createElement('a');anchor.href=url;anchor.target='_blank';anchor.rel='noopener noreferrer';anchor.textContent=label+' ↗';line.append(anchor);
+       if(description){const small=document.createElement('small');small.textContent=' · '+description;line.append(small);}
+       sources.append(line);
+      };
+      (result.sources||[]).forEach(item=>{
+       const label=(item.official?'★ Fonte oficial · ':'')+(item.publisher||item.domain||'Resultado Google')+' — '+(item.title||'Abrir resultado');
+       addLink(label,item.url,item.snippet||'');
+      });
+      addLink('Abrir pesquisa completa no Google',result.googleSearchUrl,'pesquisa geral');
+      addLink('Pesquisar referência no CAGEMATCH',result.cagematchSearchUrl,'conferir ID do evento');
+      if(!result.date)feedback.textContent='A pesquisa não confirmou uma data de realização. A data de publicação do vídeo não será usada como data do show; procure a data nas fontes ou deixe para revisão manual.';
+      else feedback.textContent='Sugestões preenchidas. Confira nome, data, programa e fontes antes de criar o evento.';
+     }catch(error){
+      confidence.textContent='Pesquisa não concluída.';
+      feedback.textContent=error.message+' Abra os links de pesquisa e preencha apenas o que conseguir confirmar.';
+     }finally{researchButton.disabled=false;researchButton.textContent='🔎 Pesquisar no Google e preencher';}
+    });
     R.$('reviewCreateEventForm').addEventListener('submit',function(ev){
      ev.preventDefault();const key=R.$('reviewKey').value.trim(),company=R.$('reviewCompany').value,c=selectedCandidate||{},save=R.$('reviewCreateSave'),hint=currentHint;
      if(!key||!company){R.$('reviewCreateFeedback').textContent='Informe a Master Key na janela principal e selecione a companhia.';return;}
@@ -773,7 +820,7 @@ function am191Organize(panel){
      if(!R.$('reviewCreateDate').value){R.$('reviewCreateFeedback').textContent='A data precisa ser revisada antes da criação.';return;}
      if(!cfg){R.$('reviewCreateFeedback').textContent='API Oracle não configurada; o evento não foi salvo.';return;}
      const url=selectedManualUrl||R.jl164Url(c)||'';
-     const body={key:key,identificationReviewed:true,company:company,title:R.$('reviewCreateTitle').value.trim(),date:R.$('reviewCreateDate').value,show:R.$('reviewCreateShow').value.trim(),eventType:R.$('reviewCreateType').value,cagematchId:R.$('reviewCreateCagematch').value.trim(),cagematchUrl:hint?hint.cagematchUrl:'',aliases:R.$('reviewCreateAliases').value.split('|').map(x=>x.trim()).filter(Boolean),category:R.$('reviewCreateCategory').value.trim(),description:R.$('reviewCreateDescription').value,sourceThumbnail:R.$('reviewCreateThumb').value.trim(),sourceMetadata:{platform:selectedPlatform,videoId:selectedId,url:url,title:c.title||'',profile:c.profileName||c.author||c.uploader||c.origin||'',publishedAt:c.publishedAt||c.uploadDate||c.publicationDate||'',duration:c.duration||c.durationText||'',description:c.description||''}};
+     const body={key:key,identificationReviewed:true,company:company,title:R.$('reviewCreateTitle').value.trim(),date:R.$('reviewCreateDate').value,show:R.$('reviewCreateShow').value.trim(),venue:R.$('reviewCreateVenue').value.trim(),eventType:R.$('reviewCreateType').value,cagematchId:R.$('reviewCreateCagematch').value.trim(),cagematchUrl:hint?hint.cagematchUrl:(currentResearch&&currentResearch.cagematchUrl)||'',aliases:R.$('reviewCreateAliases').value.split('|').map(x=>x.trim()).filter(Boolean),category:R.$('reviewCreateCategory').value.trim(),description:R.$('reviewCreateDescription').value,sourceThumbnail:R.$('reviewCreateThumb').value.trim(),researchConfidence:currentResearch&&currentResearch.confidence||'',researchSources:currentResearch&&Array.isArray(currentResearch.sources)?currentResearch.sources:[],sourceMetadata:{platform:selectedPlatform,videoId:selectedId,url:url,title:c.title||'',profile:c.profileName||c.author||c.uploader||c.origin||'',publishedAt:c.publishedAt||c.uploadDate||c.publicationDate||'',duration:c.duration||c.durationText||'',description:c.description||''}};
      save.disabled=true;R.$('reviewCreateFeedback').textContent='Salvando cadastro na Oracle…';
      fetch(cfg+'/api/jojo-monitor/events/create',{method:'POST',cache:'no-store',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
       .then(r=>r.json().then(data=>({ok:r.ok,data:data,status:r.status})))
