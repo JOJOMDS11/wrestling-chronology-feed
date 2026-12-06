@@ -3525,13 +3525,15 @@ app.post('/api/admin/ppv/products', requireAdminAuth, async (req, res) => {
     const scope = ['event','show','team'].includes(req.body?.scope_type) ? req.body.scope_type : '';
     const eventId = scope === 'event' ? ppvSafeText(req.body?.event_id, 220) : null;
     const scopeKey = scope === 'event' ? eventId : ppvSafeText(req.body?.scope_key, 255);
-    const cents = Math.round(Number(req.body?.price_brl) * 100);
+    const priceRaw = req.body?.price_brl;
+    const hasPrice = priceRaw != null && String(priceRaw).trim() !== '';
+    const cents = Math.round(Number(priceRaw) * 100);
     const daysRaw = req.body?.access_days;
     const days = daysRaw === '' || daysRaw == null ? null : Number.parseInt(daysRaw, 10);
-    if (!name || !scope || !scopeKey || !Number.isInteger(cents) || cents < 100 || cents > 1000000 ||
+    if (!name || !scope || !scopeKey || !hasPrice || !Number.isInteger(cents) || cents < 0 || cents > 1000000 ||
         (days != null && (!Number.isInteger(days) || days < 1 || days > 3650)) || (scope === 'event' && !eventId) ||
         (billing === 'single' && scope !== 'event') || (billing === 'subscription' && (scope === 'event' || days == null))) {
-        return res.status(400).json({ success: false, message: 'Dados inválidos. Preço mínimo R$ 1,00; validade opcional de 1 a 3650 dias.' });
+        return res.status(400).json({ success: false, message: 'Dados inválidos. O preço não pode ser negativo; R$ 0,00 libera gratuitamente. Validade opcional de 1 a 3650 dias.' });
     }
     try {
         if (eventId && !(await db.one('SELECT event_id FROM public.ppv_events WHERE event_id=$1', [eventId]))) {
@@ -3559,9 +3561,9 @@ app.put('/api/admin/ppv/products/:id', requireAdminAuth, async (req, res) => {
     if (!/^[0-9a-f-]{36}$/i.test(id)) {
         return res.status(400).json({ success: false, message: 'Produto inválido.' });
     }
-    if (!name || !Number.isInteger(cents) || cents < 100 || cents > 1000000 ||
+    if (!name || !hasPrice || !Number.isInteger(cents) || cents < 0 || cents > 1000000 ||
         (days != null && (!Number.isInteger(days) || days < 1 || days > 3650))) {
-        return res.status(400).json({ success: false, message: 'Informe nome, preço entre R$ 1,00 e R$ 10.000,00 e validade entre 1 e 3650 dias (ou deixe vazia quando permitido).' });
+        return res.status(400).json({ success: false, message: 'Informe nome e preço não negativo (R$ 0,00 = gratuito), com validade entre 1 e 3650 dias (ou deixe vazia quando permitido).' });
     }
 
     try {
