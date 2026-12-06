@@ -1001,7 +1001,7 @@ def _verified_tjpw_known_event(company, raw_title, source):
             'url': 'https://www.tjpw.jp/results/6aef023db3fbd600029fe0a4',
             'publisher': 'Tokyo Joshi Pro-Wrestling', 'domain': 'www.tjpw.jp',
             'official': True, 'independent': True, 'verified': True,
-            'publicationDate': '2026-11-08', 'eventDate': event_date,
+            'publicationDate': '', 'eventDate': event_date,
             'snippet': 'Official results page dates ALL RISE ’26 to November 8, 2026 at Tokyo Korakuen Hall; attendance 971.'
         },
         {
