@@ -201,7 +201,7 @@ def extract_event_dates(text):
             found.add(date)
 
     # Japanese date form, e.g. 2026年11月8日.
-    for match in re.finditer(r'\b(19\d{2}|20\d{2})年\s*(\d{1,2})月\s*(\d{1,2})日', raw):
+    for match in re.finditer(r'(?<!\d)(19\d{2}|20\d{2})年\s*(\d{1,2})月\s*(\d{1,2})日', raw):
         date = _valid_date(match.group(1), match.group(2), match.group(3))
         if date:
             found.add(date)
@@ -311,7 +311,7 @@ def _infer_venue(company, texts, hint):
     for needle, value in known:
         if needle in joined:
             return value
-    return (hint or {}).get('venue', '')
+    return ''
 
 
 def research_event(company, source_metadata, fetcher=None, now=None):
@@ -405,6 +405,10 @@ def research_event(company, source_metadata, fetcher=None, now=None):
 
     if hint:
         title = hint['title']
+        if chosen_date and company == 'tjpw' and 'ALL RISE' in title:
+            title = "TJPW ALL RISE '" + chosen_date[2:4]
+        elif chosen_date and company == 'noah' and 'Legacy Rise' in title and not re.search(r'20\d{2}', title):
+            title += ' ' + chosen_date[:4]
         show = hint['show']
         event_type = hint['eventType']
         category = hint['category']
