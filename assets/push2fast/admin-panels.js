@@ -855,6 +855,11 @@ function am191Organize(panel){
   if(/lucha kingdom/.test(t)&&company==='cmll')return 'PPVs / Eventos especiais';
   if(/arena coliseo/.test(t)&&company==='cmll')return 'Arena Coliseo';
   if(/arena mexico|arena méxico/.test(t)&&company==='cmll')return 'Arena México';
+  if(/domingo familiar|sunday family/.test(t)&&company==='cmll')return 'Domingo Familiar';
+  if(/viernes espectacular|spectacular friday/.test(t)&&company==='cmll')return 'Viernes Espectacular';
+  if(/sabados? de coliseo|sábados? de coliseo/.test(t)&&company==='cmll')return 'Arena Coliseo';
+  if(/all rise/.test(t)&&company==='tjpw')return 'TJPW';
+  if(/junior grand prix|jr\.? grand prix|legacy rise/.test(t)&&company==='noah')return 'NOAH Junior Grand Prix';
   if(/new blood/.test(t)&&company==='stardom')return 'New Blood';
   if(/final battle/.test(t)&&company==='roh')return 'Final Battle';
   if(/path of thunder/.test(reviewTitle1945(t))&&company==='stardom')return 'PPVs / Eventos especiais';
