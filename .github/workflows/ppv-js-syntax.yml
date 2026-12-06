@@ -23,6 +23,13 @@ on:
   pull_request:
     paths:
       - 'assets/push2fast/ppv-admin.js'
+      - 'assets/push2fast/partial-matches.js'
+      - 'assets/push2fast/event-view1933.js'
+      - 'assets/push2fast/admin-mega21.js'
+      - 'assets/push2fast/catalogue.js'
+      - 'assets/push2fast/core.js'
+      - 'tests/test-1952-player-notes-upcoming.mjs'
+      - 'jojovendas/migrations/20261206_ppv_hidden_library_events.sql'
       - 'assets/push2fast/ppv-watch.js'
       - 'assets/push2fast/ppv.js'
       - 'jojovendas/server.js'
