@@ -33,9 +33,13 @@ class Push2FastTests(unittest.TestCase):
 
     def test_module_assets_exist(self):
         html = (ROOT/'index.html').read_text()
-        # Cache-busting version changes with each frontend patch; validate the
-        # module entrypoint without pinning the test to a past release.
-        self.assertRegex(html, r'<script\b(?=[^>]*\btype="module")(?=[^>]*\bsrc="\./assets/push2fast/core\.js\?v=[0-9]+")\s+[^>]*>')
+        # Cache-busting tokens are intentionally free-form and may include
+        # additional HTML-escaped query parameters (for example, &amp;community=...).
+        # Assert that the module entrypoint is loaded without pinning its token format.
+        self.assertRegex(
+            html,
+            r'<script\\b(?=[^>]*\\btype="module")(?=[^>]*\\bsrc="\\./assets/push2fast/core\\.js\\?[^"]+")[^>]*>',
+        )
         for name in ('base','interface','community'):
             self.assertIn(f'./assets/push2fast/css/{name}.css', html)
             self.assertTrue((ROOT/f'assets/push2fast/css/{name}.css').is_file())
@@ -45,7 +49,7 @@ class Push2FastTests(unittest.TestCase):
     def test_static_module_imports_exist(self):
         modules = ROOT/'assets/push2fast'
         for module in modules.glob('*.js'):
-            for relative in re.findall(r"(?:from\s*|import\s*)['\"](\./[^'\"]+?\.js)(?:\?[^'\"]*)?['\"]", module.read_text(encoding='utf-8')):
+            for relative in re.findall(r"(?:from\\s*|import\\s*)['\\"](\\./[^'\\"]+?\\.js)(?:\\?[^'\\"]*)?['\\"]", module.read_text(encoding='utf-8')):
                 self.assertTrue((module.parent/relative).is_file(), f'{module.name}: {relative}')
 
     def test_generated_preview_is_subset(self):
