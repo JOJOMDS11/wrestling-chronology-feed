@@ -51,7 +51,7 @@ class EventResearchTests(unittest.TestCase):
         xml = (
             '<?xml version="1.0"?><rss><channel>'
             + rss_item(
-                '11月8日(日) 東京女子プロレス「ALL RISE \\'26」',
+                '11月8日(日) 東京女子プロレス「ALL RISE \'26」',
                 'https://news.google.com/rss/articles/tjpw-all-rise',
                 '東京女子プロレス ALL RISE 2026年11月8日(日) 後楽園ホール.',
                 'TJPW', 'https://www.tjpw.jp'
