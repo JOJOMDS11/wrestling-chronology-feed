@@ -320,7 +320,7 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
       const type=input.dataset.covType;
       if(type==='company')rules.push({type,company:input.dataset.company});
       else if(type==='show')rules.push({type,company:input.dataset.company,show_name:input.dataset.show});
-      else if(type==='event_kind')rules.push({type,event_type:input.dataset.eventKind});
+      else if(type==='event_kind')rules.push({type,event_type:input.dataset.eventKind,...(input.dataset.company?{company:input.dataset.company}:{})});
     });
     return rules;
   }
@@ -347,8 +347,13 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
       parts.push('<label class="jojo-ppv-coverage-option"><input type="checkbox" data-cov-type="show" data-company="'+esc(item.company)+'" data-show="'+esc(item.show)+'" '+(isChecked('show',item.company,item.show)?'checked':'')+'><span>'+esc(item.companyLabel+' · '+item.show)+'</span></label>');
     });
     parts.push('</div></div><div class="jojo-ppv-coverage-group"><b>Categorias de evento</b><div class="jojo-ppv-coverage-grid">');
-    [['weekly','Shows semanais'],['ppv','PPVs / Premium Live Events'],['special','Especiais']].forEach(([kind,label])=>{
+    [['weekly','Shows semanais · todas as empresas'],['ppv','PPVs · todas as empresas'],['special','Especiais · todas as empresas']].forEach(([kind,label])=>{
       parts.push('<label class="jojo-ppv-coverage-option"><input type="checkbox" data-cov-type="event_kind" data-event-kind="'+kind+'" '+(isChecked('event_kind','',kind)?'checked':'')+'><span>'+label+'</span></label>');
+    });
+    [...companies].sort((a,b)=>a[1].localeCompare(b[1])).forEach(([company,label])=>{
+      [['ppv','PPVs / Premium Live Events'],['special','Especiais']].forEach(([kind,caption])=>{
+        parts.push('<label class="jojo-ppv-coverage-option"><input type="checkbox" data-cov-type="event_kind" data-company="'+esc(company)+'" data-event-kind="'+kind+'" '+(isChecked('event_kind',company,kind)?'checked':'')+'><span>'+esc(label)+' · '+caption+'</span></label>');
+      });
     });
     parts.push('</div></div>');
     root.innerHTML=parts.join('');
@@ -364,7 +369,7 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
       const saved=existing.get(String(p.id));
       const checked=preserve&&saved?saved.checked:initial;
       const baseline=preserve&&saved?saved.initial:String(initial);
-      const scope=productCoverageRules(p).length?'Cobertura personalizada':(p.scope_type+': '+p.scope_key);
+      const scope=productCoverageRules(p).length?productCoverageLabel(p):(p.scope_type+': '+p.scope_key);
       return '<label class="jojo-ppv-coverage-option"><input type="checkbox" data-event-subscription="'+esc(p.id)+'" data-initial-checked="'+esc(baseline)+'" '+(checked?'checked':'')+'><span><b>'+esc(p.name)+'</b><small>'+esc(scope)+' · '+esc((Number(p.price_cents)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}))+'</small></span></label>';
     }).join('');
   }
