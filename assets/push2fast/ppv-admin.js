@@ -77,6 +77,9 @@
 
   $('jojoPpvEventCancel')?.addEventListener('click',()=> $('jojoPpvEventDialog').close());
   $('jojoPpvEventDialog')?.addEventListener('close',()=>{editEventId='';$('jojoPpvEventForm').reset()});
+  ['jojoPpvCompany','jojoPpvShow','jojoPpvEventType'].forEach(id=>{
+    $(id)?.addEventListener('change',()=>renderEventSubscriptionPicker(null,true));
+  });
   $('jojoPpvEventForm')?.addEventListener('submit',async event=>{
     event.preventDefault();const b=event.submitter||event.target.querySelector('[type=submit]');if(b)b.disabled=true;
     try{
@@ -85,11 +88,16 @@
         title:$('jojoPpvTitle').value,event_date:$('jojoPpvDate').value,event_starts_at:fromInput($('jojoPpvStarts').value),
         poster_url:$('jojoPpvPoster').value,official_url:$('jojoPpvOfficial').value,wikipedia_url:$('jojoPpvWikipedia')?.value||'',publish_at:fromInput($('jojoPpvPublish').value),
         access_open_at:fromInput($('jojoPpvOpen').value),access_close_at:fromInput($('jojoPpvClose').value),
+        event_type:$('jojoPpvEventType').value,
         featured:$('jojoPpvFeatured').checked,display_order:Number($('jojoPpvOrder').value||0)};
       const d=await request('/api/library/ppv-admin/events/save',{method:'POST',body:JSON.stringify(payload)});
       const saved=d.event;
       if(!saved?.event_id)throw Error('A API não retornou o identificador do evento salvo.');
       editEventId=saved.event_id;
+      const selectedSubscriptions=new Set([...($('jojoPpvEventSubscriptions')?.querySelectorAll('[data-event-subscription]:checked')||[])].map(input=>input.dataset.eventSubscription));
+      const subscriptionLinks=state.products.filter(p=>p.billing_type==='subscription'&&p.active===true&&!p.deleted_at)
+        .map(p=>({product_id:p.id,include:selectedSubscriptions.has(String(p.id))}));
+      if(subscriptionLinks.length)await request('/api/library/ppv-admin/events/coverage',{method:'POST',body:JSON.stringify({event_id:saved.event_id,subscriptions:subscriptionLinks})});
       if($('jojoPpvCreateOffer')?.checked){
         const mode=$('jojoPpvEventOfferType').value,company=String(saved.company||payload.company||'').trim().toLowerCase(),showName=String(saved.show_name||payload.show_name||'').trim();
         const price=Number(String($('jojoPpvEventOfferPrice').value||'').replace(',','.'));
@@ -573,6 +581,7 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
   function openEventDialog(item){
     editEventId=item?.event_id||'';$('jojoPpvEventDialogTitle').textContent=item?'Editar evento':'Cadastrar evento';
     $('jojoPpvCompany').value=item?.company||'aew';$('jojoPpvShow').value=item?.show_name||'';$('jojoPpvTitle').value=item?.title||'';
+    $('jojoPpvEventType').value=['weekly','ppv','special'].includes(item?.event_type)?item.event_type:'weekly';
     $('jojoPpvDate').value=item?.event_date?String(item.event_date).slice(0,10):'';$('jojoPpvStarts').value=toInput(item?.event_starts_at);
     $('jojoPpvPoster').value=item?.poster_url||'';$('jojoPpvWikipedia').value=item?.wikipedia_url||'';$('jojoPpvOfficial').value=item?.official_url||'';$('jojoPpvCoverResults')?.replaceChildren();$('jojoPpvEventLookupResults')?.replaceChildren();updateEventCoverPreview();
     $('jojoPpvPublish').value=toInput(item?.publish_at);$('jojoPpvOpen').value=toInput(item?.access_open_at);
@@ -580,6 +589,7 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     $('jojoPpvOrder').value=item?.display_order??0;$('jojoPpvEventFeedback').textContent='';
     $('jojoPpvCreateOffer').checked=false;$('jojoPpvCreateOfferWrap').hidden=!!item;$('jojoPpvEventOfferFields').hidden=true;
     $('jojoPpvEventOfferType').value='single';$('jojoPpvEventOfferPrice').value='1.00';$('jojoPpvEventOfferMonths').value='1';$('jojoPpvEventOfferDescription').value='';syncEventOfferFields();
+    renderEventSubscriptionPicker(item,false);
     $('jojoPpvEventDialog').showModal();
   }
   function futureEvents(){const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const now=Date.now();return state.events.filter(e=>{if(e.event_starts_at){const t=new Date(e.event_starts_at).getTime();return Number.isFinite(t)&&t>=now;}const day=String(e.event_date||'').slice(0,10);return /^\d{4}-\d{2}-\d{2}$/.test(day)&&day>=today;});}
