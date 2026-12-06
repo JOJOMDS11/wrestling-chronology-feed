@@ -60,17 +60,22 @@ if [[ -f "$TARGET_DIR/ppv-coverage.js" ]]; then
 fi
 echo "Backup dos arquivos criado em: $BACKUP_DIR"
 
-rollback() {
-  echo "Falha após copiar os arquivos. Restaurando o backup..." >&2
-  cp -a "$BACKUP_DIR/server.js" "$TARGET_DIR/server.js"
-  if [[ -f "$BACKUP_DIR/ppv-coverage.js" ]]; then
-    cp -a "$BACKUP_DIR/ppv-coverage.js" "$TARGET_DIR/ppv-coverage.js"
-  elif [[ -f "$TARGET_DIR/ppv-coverage.js" ]]; then
-    rm -f "$TARGET_DIR/ppv-coverage.js"
+ROLLBACK_ON_EXIT=1
+rollback_on_exit() {
+  local status=$?
+  if [[ "$ROLLBACK_ON_EXIT" == "1" ]]; then
+    echo "Falha após copiar os arquivos. Restaurando o backup..." >&2
+    cp -a "$BACKUP_DIR/server.js" "$TARGET_DIR/server.js" || true
+    if [[ -f "$BACKUP_DIR/ppv-coverage.js" ]]; then
+      cp -a "$BACKUP_DIR/ppv-coverage.js" "$TARGET_DIR/ppv-coverage.js" || true
+    elif [[ -f "$TARGET_DIR/ppv-coverage.js" ]]; then
+      rm -f "$TARGET_DIR/ppv-coverage.js" || true
+    fi
+    systemctl restart "$SERVICE_NAME" || true
   fi
-  systemctl restart "$SERVICE_NAME" || true
+  return "$status"
 }
-trap rollback ERR
+trap rollback_on_exit EXIT
 
 install -m 0644 "$BUNDLE_DIR/server.js" "$TARGET_DIR/server.js"
 install -m 0644 "$BUNDLE_DIR/ppv-coverage.js" "$TARGET_DIR/ppv-coverage.js"
@@ -87,7 +92,8 @@ PORT_VALUE="$(cd "$TARGET_DIR" && node -e "require('dotenv').config(); process.s
 HEALTH_URL="http://127.0.0.1:$PORT_VALUE/api/ppv/health"
 HEALTH_JSON="$(curl --silent --show-error --fail --max-time 15 "$HEALTH_URL")"
 node -e "const x=JSON.parse(process.argv[1]); if(x.success!==true || x.migration!=='ready') process.exit(1)" "$HEALTH_JSON" || fail "Health check PPV não confirmou migration=ready."
-trap - ERR
+ROLLBACK_ON_EXIT=0
+trap - EXIT
 
 echo
 echo "INSTALAÇÃO CONCLUÍDA."
