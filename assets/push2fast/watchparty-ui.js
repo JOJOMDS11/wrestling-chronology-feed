@@ -3,6 +3,7 @@ export function mountWatchParty(rt, root, options = {}) {
   const B = (label, fn, cls = 'act') => rt.jcButton(label, fn, cls);
   const api = (action, data = {}) => rt.jcCall('jojo_watchparty_' + action, data);
   const token = rt.jojoMemberSession?.token;
+  const schedulePrefix = '[[JOJO_WATCHPARTY_SCHEDULE]]'; // leitura de horários antigos, sem gravar novos ao criar sala
   let room = '', party = null, alive = true, busy = false, tab = 'chat', timer = null, listTimer = null;
   let catalog = null, catalogPromise = null, query = '', draft = '', follow = false, hostSyncAt = 0, activeItemKey = '', roomSignal = '', searchRenderGeneration = 0, searchPageState = 1, searchCompany = '', searchYear = '';
   let autoAdvanceBusy = false;
