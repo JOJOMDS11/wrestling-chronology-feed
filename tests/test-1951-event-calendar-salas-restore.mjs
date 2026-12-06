@@ -2,12 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const [html, admin, server, watch, watchUi] = await Promise.all([
+const [html, admin, server, watch, watchUi, ppv] = await Promise.all([
   readFile(new URL('../index.html', import.meta.url), 'utf8'),
   readFile(new URL('../assets/push2fast/ppv-admin.js', import.meta.url), 'utf8'),
   readFile(new URL('../jojovendas/server.js', import.meta.url), 'utf8'),
   readFile(new URL('../assets/push2fast/ppv-watch.js', import.meta.url), 'utf8'),
-  readFile(new URL('../assets/push2fast/watchparty-ui.js', import.meta.url), 'utf8')
+  readFile(new URL('../assets/push2fast/watchparty-ui.js', import.meta.url), 'utf8'),
+  readFile(new URL('../assets/push2fast/ppv.js', import.meta.url), 'utf8')
 ]);
 
 test('event creation keeps free-text company, show and event title', () => {
@@ -34,20 +35,33 @@ test('purchase offers show a native date calendar and Brasília time side by sid
 test('an event outside the catalog can be typed, created from the offer search and selected automatically', () => {
   assert.match(html, /id="jojoPpvTitle" type="text" autocomplete="off" required/);
   assert.match(html, /O nome é livre: digite diretamente qualquer evento/);
+  assert.match(html, /id="jojoPpvCreateEventFromOffer"/);
+  assert.match(admin, /pendingProductEventTitle=typed\|\|'__CUSTOM_EVENT__'/);
   assert.match(admin, /Cadastrar evento novo: '\+query/);
   assert.match(admin, /pendingProductEventTitle=query/);
   assert.match(admin, /shouldSelectCreatedEvent/);
   assert.match(admin, /setOfferEventDateTime\(targetId,selected\)/);
 });
 
-test('SALAS create-room form remains the previous name + date/time + optional admin link flow', () => {
+test('SALAS creates a simple friend room with only its name; videos are selected after entering', () => {
   assert.match(watchUi, /Criar sala ou entrar com código/);
   assert.match(watchUi, /NOME DA SALA/);
   assert.match(watchUi, /nameLabel\.append\(E\('span', '', 'NOME DA SALA'\), name\)/);
-  assert.match(watchUi, /startAt\.type = 'datetime-local'/);
-  assert.match(watchUi, /DIA E HORÁRIO · BRASÍLIA/);
-  assert.match(watchUi, /if \(rt\.jojoIsAdmin\(\)\) createBox\.append\(sourceLabel\)/);
-  assert.match(watch, /watchparty-ui\.js\?v=20261206subscriptioneventflow2/);
+  assert.doesNotMatch(watchUi, /startAt\.type = 'datetime-local'|DIA E HORÁRIO · BRASÍLIA|source\.placeholder = 'Cole o link do YouTube/);
+  assert.match(watchUi, /is_private: true/);
+  assert.match(watchUi, /Agora escolha um vídeo do acervo/);
+  assert.match(watchUi, /password: ''/);
+  assert.match(watchUi, /password: joinPassword\.value/);
+  assert.match(watch, /watchparty-ui\.js\?v=20261206roomcreate1/);
 });
 
-console.log('PASS: free-text event entry, calendar controls and SALAS create-room form preserved.');
+test('PPVs ended by auto-close move to the public archive and are removed from active offers', () => {
+  assert.match(ppv, /function isArchivedProduct\(product\)/);
+  assert.match(ppv, /archiveView\?archivedProducts:activeProducts/);
+  assert.match(ppv, /Arquivos/);
+  assert.match(server, /e\.watch_ended_at, e\.archived_at/);
+  assert.match(server, /e\.access_close_at<=NOW\(\)/);
+  assert.match(server, /e\.watch_ended_at IS NOT NULL OR e\.archived_at IS NOT NULL/);
+});
+
+console.log('PASS: custom event creation, subscription coverage, simple SALAS creation and PPV archive.');
