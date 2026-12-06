@@ -1,4 +1,4 @@
-// Runtime cache keys include the current synchronous Ratings publication flow.
+// Runtime cache keys include the current synchronous Ratings publication flow and retry-safe checks.
 import {selectiveCompanies} from './selective40.js?v=20261206selective404fix1';
 import {installSpoilerGuard} from './spoiler32.js?v=2026120232';
 import {mountAdmin1937} from './admin1937.js?v=20261206ratingsdirect1';
