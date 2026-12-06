@@ -237,7 +237,10 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     try{
       syncEditMode('init');
       const scope=$('jojoPpvEditScope').value,billing=$('jojoPpvEditBilling').value;
+      const coverageRules=scope==='custom'?collectCoverage('jojoPpvEditCoverageOptions'): [];
       if(billing==='subscription'){
+        if(scope==='custom'&&!coverageRules.some(r=>!['event','exclude_event'].includes(r.type)))throw Error('Marque pelo menos uma companhia, show ou categoria para esta assinatura.');
+        if(scope!=='custom'&&!$('jojoPpvEditScopeKey').value)throw Error('Selecione o show/marca ou grupo que a assinatura vai cobrir.');
         const months=Number($('jojoPpvEditMonths').value);
         if(!Number.isInteger(months)||months<1||months>120)throw Error('A duração da assinatura deve ser de 1 a 120 meses.');
         if(!$('jojoPpvEditDescription').value.trim())throw Error('Explique o que o comprador vai receber nesta assinatura.');
@@ -246,7 +249,8 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
       await request('/api/library/ppv-admin/products/save',{method:'POST',body:JSON.stringify({
         product_id:editProductId,name:$('jojoPpvEditName').value.trim(),description:$('jojoPpvEditDescription').value.trim(),
         billing_type:$('jojoPpvEditBilling').value,scope_type:scope,event_id:scope==='event'?$('jojoPpvEditEvent').value:null,
-        scope_key:scope==='event'?null:$('jojoPpvEditScopeKey').value.trim(),price_brl:$('jojoPpvEditPrice').value,
+        scope_key:scope==='event'||scope==='custom'?null:$('jojoPpvEditScopeKey').value.trim(),coverage_rules:coverageRules,
+        image_url:httpsUrl($('jojoPpvEditImage').value)||null,price_brl:$('jojoPpvEditPrice').value,
         access_days:$('jojoPpvEditBilling').value==='subscription'?null:($('jojoPpvEditDays').value||null),
         access_months:$('jojoPpvEditBilling').value==='subscription'?Number($('jojoPpvEditMonths').value||1):null
       })});
@@ -405,15 +409,18 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     if(changedBy==='scope')billing.value=scope.value==='event'?'single':'subscription';
     else if(changedBy==='billing')scope.value=billing.value==='single'?'event':(scope.value==='event'?'show':scope.value);
     else if(scope.value==='event')billing.value='single';else billing.value='subscription';
-    fillGroupSelect($('jojoPpvEditScopeKey'),$('jojoPpvEditScopeKey').value,scope.value);
-    const eventMode=scope.value==='event',sub=billing.value==='subscription';
-    $('jojoPpvEditEventWrap').hidden=!eventMode;$('jojoPpvEditEventDateWrap').hidden=!eventMode;$('jojoPpvEditScopeKeyWrap').hidden=eventMode;
-    $('jojoPpvEditEvent').required=eventMode;$('jojoPpvEditEventDate').required=false;$('jojoPpvEditScopeKey').required=!eventMode;
+    const eventMode=scope.value==='event',custom=scope.value==='custom',sub=billing.value==='subscription';
+    if(!custom)fillGroupSelect($('jojoPpvEditScopeKey'),$('jojoPpvEditScopeKey').value,scope.value==='company'?'company':'show');
+    $('jojoPpvEditEventWrap').hidden=!eventMode;$('jojoPpvEditEventDateWrap').hidden=!eventMode;$('jojoPpvEditScopeKeyWrap').hidden=eventMode||custom;
+    $('jojoPpvEditCoverageWrap').hidden=!sub||!custom;
+    if(custom)renderCoveragePicker('jojoPpvEditCoverageOptions',collectCoverage('jojoPpvEditCoverageOptions'));
+    $('jojoPpvEditEvent').required=eventMode;$('jojoPpvEditEventDate').required=false;$('jojoPpvEditScopeKey').required=!eventMode&&!custom;
     $('jojoPpvEditDaysWrap').hidden=sub;$('jojoPpvEditMonthsWrap').hidden=!sub;
     $('jojoPpvEditDays').required=false;$('jojoPpvEditMonths').required=sub;$('jojoPpvEditDescription').required=sub;
   }
   $('jojoPpvEditScope')?.addEventListener('change',()=>syncEditMode('scope'));
   $('jojoPpvEditBilling')?.addEventListener('change',()=>syncEditMode('billing'));
+  $('jojoPpvEditCoverageOptions')?.addEventListener('change',()=>{});
   $('jojoPpvEditEvent')?.addEventListener('change',()=>{const e=state.events.find(x=>x.event_id===$('jojoPpvEditEvent').value);$('jojoPpvEditEventDate').value=e?dateTime(e.event_starts_at||e.event_date):'';});
   function openProductDialog(p){
     editProductId=p.id;
@@ -433,6 +440,7 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     $('jojoPpvEditImage').value=p.image_url||'';
     $('jojoPpvEditEventDate').value=linked?dateTime(linked.event_starts_at||linked.event_date):'';
     $('jojoPpvEditDescription').value=p.description||'';
+    renderCoveragePicker('jojoPpvEditCoverageOptions',p.coverage_rules||[]);
     $('jojoPpvProductEditFeedback').textContent='';syncEditMode('init');$('jojoPpvProductDialog').showModal();
   }
   function filteredMembers(){const q=$('jojoPpvMemberSearch')?.value.trim().toLocaleLowerCase('pt-BR')||'';return members.filter(m=>!q||String(m.name||'').toLocaleLowerCase('pt-BR').includes(q)||String(m.id||'').toLocaleLowerCase('pt-BR').includes(q));}
