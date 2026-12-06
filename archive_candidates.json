@@ -561,6 +561,154 @@
       "sourceProfiles": [
         "Internet Archive · wwesd04"
       ]
+    },
+    {
+      "videoId": "a7df8cad995ba02219776e33e04bb094f",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew-dynamite-collision-special-02-12-26/AEW%20Dynamite%20%26%20Collision%20Special%2002-12-26.ia.mp4",
+      "duration": "3:35:07",
+      "detail": "https://archive.org/details/aew-dynamite-collision-special-02-12-26",
+      "title": "AEW Dynamite & Collision Special 02-12-26",
+      "filename": "AEW Dynamite & Collision Special 02-12-26.ia.mp4",
+      "publishedAt": "2026-12-03T23:34:47Z",
+      "thumbnailUrl": "https://archive.org/services/img/aew-dynamite-collision-special-02-12-26",
+      "possibleEventIds": [
+        "official:aew:2026-12-02:dynamite"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "ae739239ed2850fcb8569ef1e02d8ebfe",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew-dynamite-collision-special-02-12-26/AEW%20Dynamite%20%26%20Collision%20Special%2002-12-26.mp4",
+      "duration": "3:35:07",
+      "detail": "https://archive.org/details/aew-dynamite-collision-special-02-12-26",
+      "title": "AEW Dynamite & Collision Special 02-12-26",
+      "filename": "AEW Dynamite & Collision Special 02-12-26.mp4",
+      "publishedAt": "2026-12-03T23:34:47Z",
+      "thumbnailUrl": "https://archive.org/services/img/aew-dynamite-collision-special-02-12-26",
+      "possibleEventIds": [
+        "official:aew:2026-12-02:dynamite"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "aefa608c99b79c3b093562552c1389e36",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew.-collision.-2026.12.05.-tnt.-1080p.-web.-hfr.-avchd-sc-sdh/2026-12-06%2012-37-18.ia.mp4",
+      "duration": "2:23:23",
+      "detail": "https://archive.org/details/aew.-collision.-2026.12.05.-tnt.-1080p.-web.-hfr.-avchd-sc-sdh",
+      "title": "AEW. Collision. 2026.12.05. TNT. 1080p. WEB. HFR. AVCHD SC SDH",
+      "filename": "2026-12-06 12-37-18.ia.mp4",
+      "publishedAt": "2026-12-06T14:23:53Z",
+      "thumbnailUrl": "https://archive.org/services/img/aew.-collision.-2026.12.05.-tnt.-1080p.-web.-hfr.-avchd-sc-sdh",
+      "possibleEventIds": [
+        "official:aew:2026-12-05:collision"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "a082212d775e8a6b8f14562faa75946d4",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew.-collision.-2026.12.05.-tnt.-1080p.-web.-hfr.-avchd-sc-sdh/2026-12-06%2012-37-18.mp4",
+      "duration": "2:23:23",
+      "detail": "https://archive.org/details/aew.-collision.-2026.12.05.-tnt.-1080p.-web.-hfr.-avchd-sc-sdh",
+      "title": "AEW. Collision. 2026.12.05. TNT. 1080p. WEB. HFR. AVCHD SC SDH",
+      "filename": "2026-12-06 12-37-18.mp4",
+      "publishedAt": "2026-12-06T14:23:53Z",
+      "thumbnailUrl": "https://archive.org/services/img/aew.-collision.-2026.12.05.-tnt.-1080p.-web.-hfr.-avchd-sc-sdh",
+      "possibleEventIds": [
+        "official:aew:2026-12-05:collision"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "a7e1d1b043b82d5aac7d956319744f0e9",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew.-collision.-2026.12.05.-tnt.-1080p.-web.-hfr.-avchd-sc-sdh/AEW.Collision.2026.12.05.MyAEW.1080p%20%20saveclips.org-6b156e9e18d52.mp4",
+      "duration": "2:00:40",
+      "detail": "https://archive.org/details/aew.-collision.-2026.12.05.-tnt.-1080p.-web.-hfr.-avchd-sc-sdh",
+      "title": "AEW. Collision. 2026.12.05. TNT. 1080p. WEB. HFR. AVCHD SC SDH",
+      "filename": "AEW.Collision.2026.12.05.MyAEW.1080p  saveclips.org-6b156e9e18d52.mp4",
+      "publishedAt": "2026-12-06T14:23:53Z",
+      "thumbnailUrl": "https://archive.org/services/img/aew.-collision.-2026.12.05.-tnt.-1080p.-web.-hfr.-avchd-sc-sdh",
+      "possibleEventIds": [
+        "official:aew:2026-12-05:collision"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "a64474b7c3d5987db040b7168d0c123c0",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew.-collision.-2026.12.05.-tnt.-1080p.-web.-hfr.-avchd-sc-sdh/AEW.Collision.2026.12.05.TNT.1080p.WEB.HFR.AVCHD-SC-SDH.mp4",
+      "duration": "1:32:51",
+      "detail": "https://archive.org/details/aew.-collision.-2026.12.05.-tnt.-1080p.-web.-hfr.-avchd-sc-sdh",
+      "title": "AEW. Collision. 2026.12.05. TNT. 1080p. WEB. HFR. AVCHD SC SDH",
+      "filename": "AEW.Collision.2026.12.05.TNT.1080p.WEB.HFR.AVCHD-SC-SDH.mp4",
+      "publishedAt": "2026-12-06T14:23:53Z",
+      "thumbnailUrl": "https://archive.org/services/img/aew.-collision.-2026.12.05.-tnt.-1080p.-web.-hfr.-avchd-sc-sdh",
+      "possibleEventIds": [
+        "official:aew:2026-12-05:collision"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "a04d3d8854b0779910796c0478bc6b235",
+      "platform": "archive",
+      "url": "https://archive.org/download/roh-final-battle-2026-zero-hour-04-12-26/ROH%20Final%20Battle%202026%20Zero%20Hour%2004-12-26.ia.mp4",
+      "detail": "https://archive.org/details/roh-final-battle-2026-zero-hour-04-12-26",
+      "title": "ROH Final Battle 2026 Zero Hour 04-12-26",
+      "filename": "ROH Final Battle 2026 Zero Hour 04-12-26.ia.mp4",
+      "thumbnailUrl": "https://archive.org/services/img/roh-final-battle-2026-zero-hour-04-12-26",
+      "possibleEventIds": [
+        "roh:2026-12-04:ppv:finalbattle"
+      ],
+      "confidence": "Metadados: nome e data semelhantes; reprodução e direitos NÃO verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive - PPV pendente"
+      ]
+    },
+    {
+      "videoId": "a2123f27a27e20a3a0df627785ce0803c",
+      "platform": "archive",
+      "url": "https://archive.org/download/roh-final-battle-2026-zero-hour-04-12-26/ROH%20Final%20Battle%202026%20Zero%20Hour%2004-12-26.mp4",
+      "detail": "https://archive.org/details/roh-final-battle-2026-zero-hour-04-12-26",
+      "title": "ROH Final Battle 2026 Zero Hour 04-12-26",
+      "filename": "ROH Final Battle 2026 Zero Hour 04-12-26.mp4",
+      "thumbnailUrl": "https://archive.org/services/img/roh-final-battle-2026-zero-hour-04-12-26",
+      "possibleEventIds": [
+        "roh:2026-12-04:ppv:finalbattle"
+      ],
+      "confidence": "Metadados: nome e data semelhantes; reprodução e direitos NÃO verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive - PPV pendente"
+      ]
     }
   ]
 }

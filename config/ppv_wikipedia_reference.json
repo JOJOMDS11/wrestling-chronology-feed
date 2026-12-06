@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-03T11:41:35.119404Z",
+  "checkedAt": "2026-12-06T22:30:29.401071Z",
   "source": "Wikipedia (referências históricas independentes, não calendário oficial nem fontes de vídeo)",
   "sources": {
     "wwe": {
@@ -52,8 +52,8 @@
         "2027": 2
       },
       "url": "https://en.wikipedia.org/wiki/List_of_WWE_pay-per-view_and_livestreaming_supercards",
-      "checkedAt": "2026-12-03T11:41:35.119404+00:00",
-      "lastSuccessAt": "2026-12-03T11:41:35.119404+00:00"
+      "checkedAt": "2026-12-06T22:30:29.401071+00:00",
+      "lastSuccessAt": "2026-12-06T22:30:29.401071+00:00"
     },
     "wcw": {
       "status": "updated",
@@ -80,8 +80,8 @@
         "2001": 3
       },
       "url": "https://en.wikipedia.org/wiki/List_of_JCP/WCW_closed-circuit_events_and_pay-per-view_events",
-      "checkedAt": "2026-12-03T11:41:35.119404+00:00",
-      "lastSuccessAt": "2026-12-03T11:41:35.119404+00:00"
+      "checkedAt": "2026-12-06T22:30:29.401071+00:00",
+      "lastSuccessAt": "2026-12-06T22:30:29.401071+00:00"
     },
     "ecw": {
       "status": "updated",
@@ -94,12 +94,12 @@
         "2001": 1
       },
       "url": "https://en.wikipedia.org/wiki/List_of_ECW_supercards_and_pay-per-view_events",
-      "checkedAt": "2026-12-03T11:41:35.119404+00:00",
-      "lastSuccessAt": "2026-12-03T11:41:35.119404+00:00"
+      "checkedAt": "2026-12-06T22:30:29.401071+00:00",
+      "lastSuccessAt": "2026-12-06T22:30:29.401071+00:00"
     },
     "tna": {
       "status": "updated",
-      "count": 414,
+      "count": 415,
       "yearCounts": {
         "2002": 26,
         "2003": 52,
@@ -125,11 +125,12 @@
         "2023": 16,
         "2024": 12,
         "2025": 13,
-        "2026": 8
+        "2026": 8,
+        "2027": 1
       },
       "url": "https://en.wikipedia.org/wiki/List_of_TNA_pay-per-view_and_livestreaming_events",
-      "checkedAt": "2026-12-03T11:41:35.119404+00:00",
-      "lastSuccessAt": "2026-12-03T11:41:35.119404+00:00"
+      "checkedAt": "2026-12-06T22:30:29.401071+00:00",
+      "lastSuccessAt": "2026-12-06T22:30:29.401071+00:00"
     },
     "roh": {
       "status": "updated",
@@ -157,8 +158,8 @@
         "2026": 4
       },
       "url": "https://en.wikipedia.org/wiki/List_of_Ring_of_Honor_pay-per-view_and_livestreaming_events",
-      "checkedAt": "2026-12-03T11:41:35.119404+00:00",
-      "lastSuccessAt": "2026-12-03T11:41:35.119404+00:00"
+      "checkedAt": "2026-12-06T22:30:29.401071+00:00",
+      "lastSuccessAt": "2026-12-06T22:30:29.401071+00:00"
     },
     "aew": {
       "status": "updated",
@@ -175,8 +176,8 @@
         "2027": 2
       },
       "url": "https://en.wikipedia.org/wiki/List_of_All_Elite_Wrestling_pay-per-view_events",
-      "checkedAt": "2026-12-03T11:41:35.119404+00:00",
-      "lastSuccessAt": "2026-12-03T11:41:35.119404+00:00"
+      "checkedAt": "2026-12-06T22:30:29.401071+00:00",
+      "lastSuccessAt": "2026-12-06T22:30:29.401071+00:00"
     },
     "njpw": {
       "status": "updated",
@@ -223,8 +224,8 @@
         "2027": 3
       },
       "url": "https://en.wikipedia.org/wiki/List_of_major_NJPW_events",
-      "checkedAt": "2026-12-03T11:41:35.119404+00:00",
-      "lastSuccessAt": "2026-12-03T11:41:35.119404+00:00"
+      "checkedAt": "2026-12-06T22:30:29.401071+00:00",
+      "lastSuccessAt": "2026-12-06T22:30:29.401071+00:00"
     },
     "nxt": {
       "status": "updated",
@@ -240,8 +241,8 @@
         "2021": 5
       },
       "url": "https://en.wikipedia.org/wiki/NXT_TakeOver",
-      "checkedAt": "2026-12-03T11:41:35.119404+00:00",
-      "lastSuccessAt": "2026-12-03T11:41:35.119404+00:00"
+      "checkedAt": "2026-12-06T22:30:29.401071+00:00",
+      "lastSuccessAt": "2026-12-06T22:30:29.401071+00:00"
     }
   },
   "events": [
@@ -25594,6 +25595,20 @@
       "show": "PPV",
       "official_url": "https://en.wikipedia.org/wiki/List_of_major_NJPW_events",
       "referenceUrl": "https://en.wikipedia.org/wiki/List_of_major_NJPW_events",
+      "referenceType": "wikipedia",
+      "status": "reference_only",
+      "sources": [],
+      "referenceOnly": true
+    },
+    {
+      "id": "wiki:tna:2027-02-04:genesis",
+      "company": "tna",
+      "date": "2027-02-04",
+      "year": 2027,
+      "title": "Genesis",
+      "show": "PPV",
+      "official_url": "https://en.wikipedia.org/wiki/List_of_TNA_pay-per-view_and_livestreaming_events",
+      "referenceUrl": "https://en.wikipedia.org/wiki/List_of_TNA_pay-per-view_and_livestreaming_events",
       "referenceType": "wikipedia",
       "status": "reference_only",
       "sources": [],

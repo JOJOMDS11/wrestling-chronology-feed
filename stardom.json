@@ -2510,6 +2510,281 @@
         "sources": []
       },
       {
+        "id": "stardom:2026-01-03:stardom-new-year-dream-2026-day",
+        "company": "stardom",
+        "date": "2026-01-03",
+        "year": 2026,
+        "title": "STARDOM NEW YEAR DREAM 2026〜Day〜",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202601",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-01-03:stardom-new-year-dream-2026-night",
+        "company": "stardom",
+        "date": "2026-01-03",
+        "year": 2026,
+        "title": "STARDOM NEW YEAR DREAM 2026〜Night～",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202601",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-01-10:15-new-year-stars-2026-in-korakuen-day1-1-10",
+        "company": "stardom",
+        "date": "2026-01-10",
+        "year": 2026,
+        "title": "スターダム旗揚げ15周年記念シリーズ NEW YEAR STARS 2026 in KORAKUEN DAY1（1.10）",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202601",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-01-11:15-new-year-stars-2026-in-korakuen-day2-1-11",
+        "company": "stardom",
+        "date": "2026-01-11",
+        "year": 2026,
+        "title": "スターダム旗揚げ15周年記念シリーズ NEW YEAR STARS 2026 in KORAKUEN DAY2（1.11）",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202601",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-01-17:15-new-year-stars-2026-in-osaka-day1",
+        "company": "stardom",
+        "date": "2026-01-17",
+        "year": 2026,
+        "title": "スターダム旗揚げ15周年記念シリーズ NEW YEAR STARS 2026 in OSAKA DAY1",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202601",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-01-18:15-new-year-stars-2026-in-osaka-day2",
+        "company": "stardom",
+        "date": "2026-01-18",
+        "year": 2026,
+        "title": "スターダム旗揚げ15周年記念シリーズ NEW YEAR STARS 2026 in OSAKA DAY2",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202601",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-01-19:15-new-year-stars-2026-in-takamatsu-presents",
+        "company": "stardom",
+        "date": "2026-01-19",
+        "year": 2026,
+        "title": "スターダム旗揚げ15周年記念シリーズ NEW YEAR STARS 2026 in TAKAMATSU イレブンリースpresents 高松大会",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202601",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-01-21:15-new-year-stars-2026-in-korakuen-1-21",
+        "company": "stardom",
+        "date": "2026-01-21",
+        "year": 2026,
+        "title": "スターダム旗揚げ15周年記念シリーズ NEW YEAR STARS 2026 in KORAKUEN（1.21）",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202601",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-01-24:stardom-15th-anniversary-stardom-award-2025-in-takadanobaba-day1",
+        "company": "stardom",
+        "date": "2026-01-24",
+        "year": 2026,
+        "title": "STARDOM 15th ANNIVERSARY STARDOM AWARD 2025 in TAKADANOBABA DAY1 〜試合〜",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202601",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-01-25:stardom-15th-anniversary-stardom-award-2025-in-takadanobaba-day2",
+        "company": "stardom",
+        "date": "2026-01-25",
+        "year": 2026,
+        "title": "STARDOM 15th ANNIVERSARY STARDOM AWARD 2025 in TAKADANOBABA DAY2 〜試合〜",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202601",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-01-31:15-new-year-stars-2026-in-korakuen-1-31",
+        "company": "stardom",
+        "date": "2026-01-31",
+        "year": 2026,
+        "title": "スターダム旗揚げ15周年記念シリーズ NEW YEAR STARS 2026 in KORAKUEN（1.31）",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202601",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-02-03:1-vol-6-new-blood-28",
+        "company": "stardom",
+        "date": "2026-02-03",
+        "year": 2026,
+        "title": "インイタ1周年記念大会　Vol.6　NEW BLOOD 28",
+        "show": "New Blood",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202602",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-02-04:1-vol-7-new-blood-29",
+        "company": "stardom",
+        "date": "2026-02-04",
+        "year": 2026,
+        "title": "インイタ1周年記念大会　Vol.7　NEW BLOOD 29",
+        "show": "New Blood",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202602",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-02-07:15-stardom-supreme-fight-in-osaka-2026",
+        "company": "stardom",
+        "date": "2026-02-07",
+        "year": 2026,
+        "title": "スターダム旗揚げ15周年記念 STARDOM Supreme Fight in OSAKA 2026",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202602",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-02-13:stardom-nighter-in-korakuen-2026-feb",
+        "company": "stardom",
+        "date": "2026-02-13",
+        "year": 2026,
+        "title": "STARDOM NIGHTER in KORAKUEN 2026 Feb.",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202602",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-02-15:stardom-in-fuji-2026-feb",
+        "company": "stardom",
+        "date": "2026-02-15",
+        "year": 2026,
+        "title": "STARDOM in FUJI 2026 Feb.",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202602",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-02-20:stardom-in-otsu-2026-feb",
+        "company": "stardom",
+        "date": "2026-02-20",
+        "year": 2026,
+        "title": "STARDOM in OTSU 2026 Feb. 〜ありがとうウカルちゃんアリーナ、私がスターダムの安納サオリです〜",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202602",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-02-21:stardom-in-osaka-2026-feb",
+        "company": "stardom",
+        "date": "2026-02-21",
+        "year": 2026,
+        "title": "STARDOM in OSAKA 2026 Feb.",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202602",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-02-22:stardom-in-kobe-2026-feb",
+        "company": "stardom",
+        "date": "2026-02-22",
+        "year": 2026,
+        "title": "STARDOM in KOBE 2026 Feb.",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202602",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-02-23:stardom-in-okayama-2026-feb",
+        "company": "stardom",
+        "date": "2026-02-23",
+        "year": 2026,
+        "title": "STARDOM in OKAYAMA 2026 Feb.",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202602",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-02-28:stardom-in-korakuen-2026-feb",
+        "company": "stardom",
+        "date": "2026-02-28",
+        "year": 2026,
+        "title": "STARDOM  in KORAKUEN 2026 Feb.",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202602",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-03-01:stardom-in-kariya-2026-mar",
+        "company": "stardom",
+        "date": "2026-03-01",
+        "year": 2026,
+        "title": "STARDOM in KARIYA 2026 Mar.",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202603",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-03-25:new-blood-30",
+        "company": "stardom",
+        "date": "2026-03-25",
+        "year": 2026,
+        "title": "NEW BLOOD 30",
+        "show": "New Blood",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202603",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-03-28:stardom-in-sendai-2026-mar",
+        "company": "stardom",
+        "date": "2026-03-28",
+        "year": 2026,
+        "title": "STARDOM in SENDAI 2026 Mar.",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202603",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-03-31:stardom-nighter-in-korakuen-2026-mar-2",
+        "company": "stardom",
+        "date": "2026-03-31",
+        "year": 2026,
+        "title": "STARDOM NIGHTER in KORAKUEN 2026 Mar.2",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202603",
+        "provisional": false,
+        "sources": []
+      },
+      {
         "id": "stardom:2026-04-26:all-star-grand-queendom-2026",
         "company": "stardom",
         "date": "2026-04-26",
@@ -2789,7 +3064,10 @@
     24308,
     24309,
     24310,
-    24311
+    24311,
+    24312,
+    24313,
+    24314
   ],
-  "historyCursor": 24312
+  "historyCursor": 24315
 }

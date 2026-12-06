@@ -1010,24 +1010,6 @@
       "status": "awaiting_video"
     },
     {
-      "id": "official:roh:2026-12-04:final-battle-2026",
-      "company": "roh",
-      "date": "2026-12-04",
-      "year": 2026,
-      "title": "ROH Final Battle 2026",
-      "show": "PPV",
-      "event_type": "special",
-      "event_starts_at": "2026-12-05T00:00:00.000Z",
-      "timezone": "America/Chicago",
-      "local_start": "18:00",
-      "brt_start": "21:00",
-      "venue": "Boeing Center at Tech Port",
-      "official_url": "https://www.ringofhonor.com/events/roh-final-battle",
-      "provisional": false,
-      "status": "awaiting_video",
-      "sources": []
-    },
-    {
       "id": "auto:aew:2026-12-02:dynamite",
       "company": "aew",
       "date": "2026-12-02",
@@ -1046,6 +1028,36 @@
         "official:aew:2026-12-02:collision",
         "official:aew:2026-12-02:dynamite"
       ],
+      "sources": []
+    },
+    {
+      "id": "auto:wwe:2026-12-04:smackdown",
+      "company": "wwe",
+      "date": "2026-12-04",
+      "year": 2026,
+      "title": "Friday Night SmackDown",
+      "show": "SmackDown",
+      "official_url": "https://www.wwe.com/shows/smackdown/2026-12-04",
+      "provisional": false,
+      "sources": [],
+      "status": "awaiting_video"
+    },
+    {
+      "id": "official:roh:2026-12-04:final-battle-2026",
+      "company": "roh",
+      "date": "2026-12-04",
+      "year": 2026,
+      "title": "ROH Final Battle 2026",
+      "show": "PPV",
+      "event_type": "special",
+      "event_starts_at": "2026-12-05T00:00:00.000Z",
+      "timezone": "America/Chicago",
+      "local_start": "18:00",
+      "brt_start": "21:00",
+      "venue": "Boeing Center at Tech Port",
+      "official_url": "https://www.ringofhonor.com/events/roh-final-battle",
+      "provisional": false,
+      "status": "awaiting_video",
       "sources": []
     },
     {

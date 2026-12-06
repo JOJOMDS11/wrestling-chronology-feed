@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T17:06:32.583447Z",
+  "generatedAt": "2026-12-06T22:30:04Z",
   "events": [
     {
       "id": "aew:2025-10-22:dynamite",
@@ -2033,6 +2033,43 @@
       "thumbnail": "https://iv.okcdn.ru/videoPreview?id=18988212030030&type=37&idx=1&scl=4&tkn=saBQKPknrT0oOIu7C5QTXZxSqC8&fn=external_8"
     },
     {
+      "id": "reference:cmll:2026-11-16:lucha-kingdom",
+      "company": "cmll",
+      "date": "2026-11-16",
+      "year": 2026,
+      "title": "CMLL/NJPW Lucha Kingdom",
+      "aliases": [
+        "LUCHA KINGDOM",
+        "LUCHA KINGDOM 2026",
+        "LUCHA KINGDOM '26",
+        "CMLL x NJPW Lucha Kingdom",
+        "NJPW x CMLL Lucha Kingdom"
+      ],
+      "show": "PPVs / Eventos especiais",
+      "eventType": "ppv",
+      "category": "CMLL / NJPW",
+      "cagematchId": "456516",
+      "cagematchUrl": "https://www.cagematch.net/?id=1&nr=456516",
+      "official_url": "https://cmll.com/luchas/luchakingdom/",
+      "arena": "Arena México",
+      "location": "Mexico City, Mexico",
+      "description": "Evento conjunto de CMLL e NJPW realizado em 16/11/2026 na Arena México, Cidade do México.",
+      "sources": [
+        {
+          "type": "bilibili",
+          "videoId": "4801661830306305",
+          "url": "https://www.bilibili.tv/en/video/4801661830306305",
+          "label": "Bilibili · Revisão administrativa",
+          "thumbnail": "https://pic.bstarstatic.com/ugc/525bd3b1159c320a9ab2fdf297b25657.jpg@720w_405h_1e_1c_90q"
+        }
+      ],
+      "status": "video_available",
+      "referenceOnly": true,
+      "provisional": false,
+      "approvedAt": "2026-12-05T22:39:37Z",
+      "thumbnail": "https://pic.bstarstatic.com/ugc/525bd3b1159c320a9ab2fdf297b25657.jpg@720w_405h_1e_1c_90q"
+    },
+    {
       "id": "auto:wwe:2026-11-16:raw",
       "company": "wwe",
       "date": "2026-11-16",
@@ -2589,10 +2626,20 @@
       "company": "aew",
       "date": "2026-12-02",
       "year": 2026,
-      "title": "AEW Dynamite",
-      "show": "Dynamite",
-      "status": "video_available",
+      "title": "AEW Dynamite + Collision — Especial de 3 horas",
+      "show": "Dynamite + Collision",
+      "event_type": "special_tv",
+      "event_starts_at": "2026-12-03T01:00:00.000Z",
+      "timezone": "America/Chicago",
+      "local_start": "19:00",
+      "brt_start": "22:00",
+      "official_url": "https://www.allelitewrestling.com/news/aew-dynamite-collision-preview-december-2-2026",
       "provisional": false,
+      "status": "video_available",
+      "merge_event_ids": [
+        "official:aew:2026-12-02:collision",
+        "official:aew:2026-12-02:dynamite"
+      ],
       "sources": [
         {
           "type": "okru",
@@ -2631,8 +2678,8 @@
           "thumbnail": "https://pic.bstarstatic.com/ugc/a5c63c5fdcbde2ae8214f3bcabb8545a.jpg@720w_405h_1e_1c_90q"
         }
       ],
-      "provisional": false,
       "approvedAt": "2026-12-03T15:26:56Z",
+      "provisional": false,
       "thumbnail": "https://pic.bstarstatic.com/ugc/a5c63c5fdcbde2ae8214f3bcabb8545a.jpg@720w_405h_1e_1c_90q"
     },
     {
@@ -2712,6 +2759,27 @@
       "thumbnail": "https://iv.okcdn.ru/videoPreview?id=23196007795296&type=37&idx=0&scl=4&tkn=q3ge-mDUplEhB8A942pAQ69m1CA&fn=external_8"
     },
     {
+      "id": "roh:2026-12-04:ppv:finalbattle",
+      "company": "roh",
+      "date": "2026-12-04",
+      "year": 2026,
+      "title": "ROH Final Battle 2026",
+      "show": "PPV",
+      "event_type": "special",
+      "event_starts_at": "2026-12-05T00:00:00.000Z",
+      "timezone": "America/Chicago",
+      "local_start": "18:00",
+      "brt_start": "21:00",
+      "venue": "Boeing Center at Tech Port",
+      "official_url": "https://www.ringofhonor.com/events/roh-final-battle",
+      "provisional": false,
+      "status": "awaiting_video",
+      "sources": [],
+      "description": "ROH Final Battle 2026 encerrou a temporada da ROH em San Antonio. Mark Davis venceu o Survival of the Fittest e conquistou o ROH World Championship; Adam Priest conquistou o World Television Championship e Mina Shirakawa venceu o torneio pelo Women’s World Television Championship.",
+      "thumbnail": "https://www.allelitewrestling.com/imgproxy/kAlrmXe-irlrKI01hLoQ1KR9DNkW2anlOhr42ndfUwM/rs:fit:3000:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaWV0d3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTAvMTkvODFiZGU5ODUtMzRhYi00NTJjLWIxOGMtNGFmNDNkYWJlNWNiLmpwZw.jpg",
+      "poster": "https://www.allelitewrestling.com/imgproxy/kAlrmXe-irlrKI01hLoQ1KR9DNkW2anlOhr42ndfUwM/rs:fit:3000:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaWV0d3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTAvMTkvODFiZGU5ODUtMzRhYi00NTJjLWIxOGMtNGFmNDNkYWJlNWNiLmpwZw.jpg"
+    },
+    {
       "id": "auto:tna:2026-12-04:xplosion",
       "company": "tna",
       "date": "2026-12-04",
@@ -2730,7 +2798,7 @@
       "year": 2026,
       "title": "Friday Night SmackDown",
       "show": "SmackDown",
-      "status": "video_available",
+      "official_url": "https://www.wwe.com/shows/smackdown/2026-12-04",
       "provisional": false,
       "sources": [
         {
@@ -2741,12 +2809,10 @@
           "thumbnail": "https://iv.okcdn.ru/videoPreview?id=23209095793248&type=37&idx=3&scl=4&tkn=byHt5qV4Vdxgq81S9lbqxQGli28&fn=external_8"
         }
       ],
+      "status": "video_available",
       "description": "Edição de 4 de dezembro de 2026 realizada no Van Andel Arena, em Grand Rapids. Destaques: CM Punk confronta Cody Rhodes e Penta; Chelsea Green e Paige enfrentam Tiffany Stratton e Blake Monroe; Jacy Jayne defende o Women’s United States Championship contra Tatum Paxley; Rey Fenix enfrenta Damian Priest; Cody Rhodes e Penta enfrentam Sami Zayn e Johnny Gargano.",
       "approvedAt": "2026-12-05T15:33:40Z",
       "thumbnail": "https://iv.okcdn.ru/videoPreview?id=23209095793248&type=37&idx=3&scl=4&tkn=byHt5qV4Vdxgq81S9lbqxQGli28&fn=external_8",
-      "official_url": "https://www.wwe.com/shows/smackdown/2026-12-04/smackdown-results-dec-4-2026",
-      "venue": "Van Andel Arena",
-      "location": "Grand Rapids, Michigan",
       "poster": "https://iv.okcdn.ru/videoPreview?id=23209095793248&type=37&idx=3&scl=4&tkn=byHt5qV4Vdxgq81S9lbqxQGli28&fn=external_8"
     },
     {
@@ -2754,15 +2820,19 @@
       "company": "aew",
       "date": "2026-12-05",
       "year": 2026,
-      "title": "AEW Collision",
+      "title": "AEW Collision — San Antonio",
       "show": "Collision",
-      "status": "awaiting_video",
-      "provisional": false,
-      "sources": [],
-      "description": "AEW Collision chega ao Boeing Center at Tech Port com Mercedes Moné defendendo o AEW Women’s World Championship contra AZM, Jon Moxley enfrentando “Speedball” Mike Bailey no Continental Classic, Kevin Knight contra Nick Wayne, Bandido contra Ricochet, Hyan e Maya World contra Britt Baker e Persephone, além da cerimônia de aposentadoria de Adam Copeland. Card e participações sujeitos a alterações.",
-      "official_url": "https://www.allelitewrestling.com/events/30",
+      "event_type": "weekly",
+      "event_starts_at": "2026-12-06T00:00:00.000Z",
+      "timezone": "America/Chicago",
+      "local_start": "18:00",
+      "brt_start": "21:00",
       "venue": "Boeing Center at Tech Port",
-      "location": "San Antonio, Texas"
+      "official_url": "https://www.allelitewrestling.com/news/aew-dynamite-collision-results-december-2-2026",
+      "provisional": false,
+      "status": "awaiting_video",
+      "sources": [],
+      "description": "AEW Collision chega ao Boeing Center at Tech Port com Mercedes Moné defendendo o AEW Women’s World Championship contra AZM, Jon Moxley enfrentando “Speedball” Mike Bailey no Continental Classic, Kevin Knight contra Nick Wayne, Bandido contra Ricochet, Hyan e Maya World contra Britt Baker e Persephone, além da cerimônia de aposentadoria de Adam Copeland. Card e participações sujeitos a alterações."
     },
     {
       "id": "auto:wwe:2026-12-07:raw",
@@ -2932,24 +3002,24 @@
       "description": "Previsão semanal automática para data futura; não confirma que a emissora realizará o show nesta data. Confirme a programação oficial antes de vincular vídeo."
     },
     {
-      "id": "auto:wwe:2026-12-18:smackdown",
-      "company": "wwe",
-      "date": "2026-12-18",
-      "year": 2026,
-      "title": "Friday Night SmackDown",
-      "show": "SmackDown",
-      "status": "awaiting_video",
-      "provisional": true,
-      "sources": [],
-      "description": "Previsão semanal automática para data futura; não confirma que a emissora realizará o show nesta data. Confirme a programação oficial antes de vincular vídeo."
-    },
-    {
       "id": "auto:tna:2026-12-18:xplosion",
       "company": "tna",
       "date": "2026-12-18",
       "year": 2026,
       "title": "TNA Xplosion",
       "show": "Xplosion",
+      "status": "awaiting_video",
+      "provisional": true,
+      "sources": [],
+      "description": "Previsão semanal automática para data futura; não confirma que a emissora realizará o show nesta data. Confirme a programação oficial antes de vincular vídeo."
+    },
+    {
+      "id": "auto:wwe:2026-12-18:smackdown",
+      "company": "wwe",
+      "date": "2026-12-18",
+      "year": 2026,
+      "title": "Friday Night SmackDown",
+      "show": "SmackDown",
       "status": "awaiting_video",
       "provisional": true,
       "sources": [],
@@ -2966,60 +3036,6 @@
       "provisional": true,
       "sources": [],
       "description": "Previsão semanal automática para data futura; não confirma que a emissora realizará o show nesta data. Confirme a programação oficial antes de vincular vídeo."
-    },
-    {
-      "id": "roh:2026-12-04:ppv:finalbattle",
-      "company": "roh",
-      "date": "2026-12-04",
-      "year": 2026,
-      "title": "Final Battle",
-      "show": "PPV",
-      "status": "awaiting_video",
-      "provisional": false,
-      "official_url": "https://www.allelitewrestling.com/events/29",
-      "venue": "Boeing Center at Tech Port",
-      "location": "San Antonio, Texas",
-      "description": "ROH Final Battle 2026 encerrou a temporada da ROH em San Antonio. Mark Davis venceu o Survival of the Fittest e conquistou o ROH World Championship; Adam Priest conquistou o World Television Championship e Mina Shirakawa venceu o torneio pelo Women’s World Television Championship.",
-      "thumbnail": "https://www.allelitewrestling.com/imgproxy/kAlrmXe-irlrKI01hLoQ1KR9DNkW2anlOhr42ndfUwM/rs:fit:3000:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaWV0d3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTAvMTkvODFiZGU5ODUtMzRhYi00NTJjLWIxOGMtNGFmNDNkYWJlNWNiLmpwZw.jpg",
-      "poster": "https://www.allelitewrestling.com/imgproxy/kAlrmXe-irlrKI01hLoQ1KR9DNkW2anlOhr42ndfUwM/rs:fit:3000:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaWV0d3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTAvMTkvODFiZGU5ODUtMzRhYi00NTJjLWIxOGMtNGFmNDNkYWJlNWNiLmpwZw.jpg",
-      "sources": []
-    },
-    {
-      "id": "reference:cmll:2026-11-16:lucha-kingdom",
-      "company": "cmll",
-      "date": "2026-11-16",
-      "year": 2026,
-      "title": "CMLL/NJPW Lucha Kingdom",
-      "aliases": [
-        "LUCHA KINGDOM",
-        "LUCHA KINGDOM 2026",
-        "LUCHA KINGDOM '26",
-        "CMLL x NJPW Lucha Kingdom",
-        "NJPW x CMLL Lucha Kingdom"
-      ],
-      "show": "PPVs / Eventos especiais",
-      "eventType": "ppv",
-      "category": "CMLL / NJPW",
-      "cagematchId": "456516",
-      "cagematchUrl": "https://www.cagematch.net/?id=1&nr=456516",
-      "official_url": "https://cmll.com/luchas/luchakingdom/",
-      "arena": "Arena México",
-      "location": "Mexico City, Mexico",
-      "description": "Evento conjunto de CMLL e NJPW realizado em 16/11/2026 na Arena México, Cidade do México.",
-      "sources": [
-        {
-          "type": "bilibili",
-          "videoId": "4801661830306305",
-          "url": "https://www.bilibili.tv/en/video/4801661830306305",
-          "label": "Bilibili · Revisão administrativa",
-          "thumbnail": "https://pic.bstarstatic.com/ugc/525bd3b1159c320a9ab2fdf297b25657.jpg@720w_405h_1e_1c_90q"
-        }
-      ],
-      "status": "video_available",
-      "referenceOnly": true,
-      "provisional": false,
-      "approvedAt": "2026-12-05T22:39:37Z",
-      "thumbnail": "https://pic.bstarstatic.com/ugc/525bd3b1159c320a9ab2fdf297b25657.jpg@720w_405h_1e_1c_90q"
     }
   ],
   "sources": [
