@@ -1,11 +1,10 @@
-name: Build JOJOVendas PPV installation bundle
+name: Build JOJOVendas PPV application and database artifacts
 on:
   push:
     branches: [main]
     paths:
       - 'jojovendas/server.js'
       - 'jojovendas/ppv-coverage.js'
-      - 'jojovendas/migrations/20261206_ppv_subscription_coverage.sql'
       - 'jojovendas/migrations/20261206_ppv_hidden_library_events.sql'
       - 'jojovendas/install-ppv-coverage.sh'
       - 'jojovendas/README-PPV-COVERAGE-INSTALL.md'
@@ -13,28 +12,32 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  actions: write
 jobs:
   bundle:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Assemble installation bundle
+      - name: Assemble app bundle and separate PostgreSQL migration
         run: |
           set -euo pipefail
           mkdir -p dist/jojo-ppv-coverage
           cp jojovendas/server.js dist/jojo-ppv-coverage/server.js
           cp jojovendas/ppv-coverage.js dist/jojo-ppv-coverage/ppv-coverage.js
-          cp jojovendas/migrations/20261206_ppv_subscription_coverage.sql dist/jojo-ppv-coverage/
-          cp jojovendas/migrations/20261206_ppv_hidden_library_events.sql dist/jojo-ppv-coverage/
           cp jojovendas/install-ppv-coverage.sh dist/jojo-ppv-coverage/
           cp jojovendas/README-PPV-COVERAGE-INSTALL.md dist/jojo-ppv-coverage/README.md
           chmod 0755 dist/jojo-ppv-coverage/install-ppv-coverage.sh
+          cp jojovendas/migrations/20261206_ppv_hidden_library_events.sql dist/
           cd dist
-          zip -qr jojo-ppv-coverage-install.zip jojo-ppv-coverage
+          zip -qr jojo-ppv-app-install.zip jojo-ppv-coverage
       - uses: actions/upload-artifact@v4
         with:
-          name: jojo-ppv-coverage-install
-          path: dist/jojo-ppv-coverage-install.zip
+          name: jojo-ppv-app-install
+          path: dist/jojo-ppv-app-install.zip
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jojo-ppv-hidden-library-db-sql
+          path: dist/20261206_ppv_hidden_library_events.sql
           if-no-files-found: error
           retention-days: 30
