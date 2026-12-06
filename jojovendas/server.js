@@ -145,7 +145,7 @@ async function ppvEnsureCoverageSchema() {
         await client.query("ALTER TABLE public.ppv_events ADD COLUMN IF NOT EXISTS event_type VARCHAR(20) NOT NULL DEFAULT 'weekly'");
         await client.query("ALTER TABLE public.ppv_products ADD COLUMN IF NOT EXISTS coverage_rules JSONB NOT NULL DEFAULT '[]'::jsonb");
         await client.query("ALTER TABLE public.ppv_entitlements ADD COLUMN IF NOT EXISTS coverage_rules JSONB NOT NULL DEFAULT '[]'::jsonb");
-        await client.query("UPDATE public.ppv_events SET event_type='ppv' WHERE event_type='weekly' AND lower(concat_ws(' ',show_name,title)) ~* '(ppv|pay per view|premium live event|\\\\mple\\\\M)'");
+        await client.query("UPDATE public.ppv_events SET event_type='ppv' WHERE event_type='weekly' AND lower(concat_ws(' ',show_name,title)) ~* '(ppv|pay per view|premium live event)'");
         await client.query("ALTER TABLE public.ppv_products DROP CONSTRAINT IF EXISTS ppv_products_scope_type_check");
         await client.query("ALTER TABLE public.ppv_products ADD CONSTRAINT ppv_products_scope_type_check CHECK (scope_type IN ('event','show','team','company','custom'))");
         await client.query("ALTER TABLE public.ppv_entitlements DROP CONSTRAINT IF EXISTS ppv_entitlements_scope_type_check");
