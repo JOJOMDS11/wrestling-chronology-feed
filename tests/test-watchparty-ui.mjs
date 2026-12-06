@@ -97,7 +97,7 @@ assert.ok(ui.includes('addThumb(row, item.cover_url'), 'shared queue items must 
 assert.ok(css.includes('.jwpm-lobby-grid') && css.includes('.jwpm-search-result'), 'Watch Party redesign styles are incomplete');
 assert.ok(playerCss.includes('.j20-player-left .actions .act') && playerCss.includes('.st11-source-strip') && playerCss.includes('.j20-player-right #videoSubtitle'), 'player readability stylesheet is incomplete');
 assert.ok(index.includes('player-readable.css?v=20261205r3') && index.includes('base.css?v=192'), 'Library must load the current readability and member-admin stylesheets');
-assert.ok(index.includes('watchparty-ui.css?v=20261206megapatch1') && index.includes('core.js?v=20261206ppvwatchcleanup1'), 'Library must load the simplified room form and current referral hub');
+assert.ok(index.includes('watchparty-ui.css?v=20261206megapatch1') && index.includes('core.js?v=20261206hostsync1'), 'Library must load the simplified room form and current referral hub');
 assert.ok(index.includes('id="jojoCommunityInviteCount"') && index.includes('id="jojoCommunityInvites"'), 'Community must show the member invitation counter and section');
 assert.ok(account.includes('jojoCommunityInviteHistory') && account.includes('createdAccounts'), 'member referral view must include the invited-account history');
 assert.ok(account.includes('remaining<=0'), 'the Community invite counter must disappear when no slots remain');
@@ -164,7 +164,7 @@ assert.ok(community.includes('new YT.Player') && community.includes("https://www
 assert.ok(css.includes('.jwpm-page.is-room .jwpm-chat-view .jwpm-messages { flex:1 1 auto') && css.includes('grid-template-columns:minmax(0,1fr) auto auto auto'), 'chat must fill the player-height side column and keep all four composer controls aligned');
 
 
-// 2026-12-05 · Explore requests, historic Watch Party library, compact rooms and admin-only external links.
+// 2026-12-06 · Explore requests, historic Watch Party library, compact rooms and host-only external links.
 assert.ok(community.includes("jc197SaveRank({kind:'legendary',source:'all',company:'',year:'',type:'',videoOnly:true})"), 'Explorar shortcut must default to video-only');
 assert.ok(community.includes("videoOnly=jc191Select(f,'Somente com vídeo'") && community.includes(",'on')"), 'Legendary matches must open with video-only enabled');
 assert.ok(community.includes("'📩 Pedir esta luta'") && community.includes("requestType:'match'") && community.includes("request_create"), 'unlinked legendary matches must create a member match request');
@@ -181,8 +181,8 @@ assert.ok(!memberBackend.includes('external player links are admin-only') &&
   watchPartyBackend.includes("item_type == 'external' and room['host_id'] != member_id and not admin") &&
   watchPartyBackend.includes('Somente o anfitrião da sala pode adicionar links externos.'),
   'only the room host or an administrator may add external links; backend enforces room ownership');
-assert.ok(index.includes('core.js?v=20261206ppvwatchcleanup1') && index.includes('watchparty-ui.css?v=20261206megapatch1'), 'Library must bust cache for the simplified room creation form');
-assert.ok(watchHtml.includes('watchparty-ui.css?v=20261206megapatch1') && ppv.includes("watchparty-ui.js?v=20261206syncactivation1"), 'standalone JOJO WATCH must load the updated shared Watch Party module');
+assert.ok(index.includes('core.js?v=20261206hostsync1') && index.includes('watchparty-ui.css?v=20261206megapatch1'), 'Library must bust cache for the simplified room creation form');
+assert.ok(watchHtml.includes('watchparty-ui.css?v=20261206megapatch1') && ppv.includes("watchparty-ui.js?v=20261206hostsync1"), 'standalone JOJO WATCH must load the updated shared Watch Party module');
 
 
 assert.ok(ui.includes("searchPpvOnly") && ui.includes("Somente PPVs") && ui.includes("isPpv(row)"), 'Watch Party historic catalog must filter only PPVs while retaining company and year filters');
