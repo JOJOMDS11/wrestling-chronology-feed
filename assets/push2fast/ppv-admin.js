@@ -97,7 +97,6 @@
   $('jojoPpvCoverSearch')?.addEventListener('click',searchEventCovers);
   $('jojoPpvLookupEvent')?.addEventListener('click',searchEventMetadata);
   $('jojoPpvCreateOffer')?.addEventListener('change',syncEventOfferFields);
-  $('jojoPpvEventOfferType')?.addEventListener('change',syncEventOfferFields);
   $('jojoPpvPoster')?.addEventListener('input',updateEventCoverPreview);
   $('jojoPpvWikipedia')?.addEventListener('change',()=>{const url=httpsUrl($('jojoPpvWikipedia').value);if(url)$('jojoPpvWikipedia').value=url;});
 
@@ -249,7 +248,7 @@
         : (billing==='subscription'?'Assinatura criada. Agora cadastre os eventos e marque este plano nas assinaturas ativas.':'Oferta criada e vinculada à programação.'));
     }catch(e){status(e.message,true)}finally{if(b)b.disabled=false}
   });
-  ['jojoPpvProductName','jojoPpvProductEvent','jojoPpvProductEventDate','jojoPpvProductEventTime','jojoPpvScopeKey','jojoPpvPrice','jojoPpvDays','jojoPpvMonths','jojoPpvProductDescription','jojoPpvImage'].forEach(id=>{
+  ['jojoPpvProductName','jojoPpvProductEvent','jojoPpvProductEventDate','jojoPpvProductEventTime','jojoPpvPrice','jojoPpvDays','jojoPpvMonths','jojoPpvProductDescription','jojoPpvImage'].forEach(id=>{
     $(id)?.addEventListener('input',updateProductPreview);$(id)?.addEventListener('change',updateProductPreview);
   });
   $('jojoPpvProductEvent')?.addEventListener('change',()=>{
