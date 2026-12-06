@@ -1804,7 +1804,10 @@ app.get('/api/library/catalog/hidden-events', async (_req, res) => {
         res.json({ success: true, events });
     } catch (err) {
         console.error('[JOJO LIBRARY] hidden catalog list:', err.message);
-        res.status(503).json({ success: false, message: 'Não foi possível consultar os shows excluídos.' });
+        const missingTable = /relation .*ppv_library_hidden_catalog_events.* does not exist/i.test(err.message);
+        res.status(503).json({ success: false, message: missingTable
+            ? 'Aplique 20261206_ppv_hidden_library_events.sql no servidor PostgreSQL da JOJOVENDAS para ativar a exclusão/restauração de shows.'
+            : 'Não foi possível consultar os shows excluídos.' });
     }
 });
 
@@ -1833,7 +1836,10 @@ app.post('/api/library/catalog/hidden-events', ppvLibraryAuth(true), async (req,
         res.json({ success: true, hidden: true, event: row, message: 'Show excluído da Biblioteca para todos os membros. Histórico preservado.' });
     } catch (err) {
         console.error('[JOJO LIBRARY] hide catalog event:', err.message);
-        res.status(503).json({ success: false, message: 'Não foi possível excluir o show da Biblioteca.' });
+        const missingTable = /relation .*ppv_library_hidden_catalog_events.* does not exist/i.test(err.message);
+        res.status(503).json({ success: false, message: missingTable
+            ? 'Aplique 20261206_ppv_hidden_library_events.sql no servidor PostgreSQL da JOJOVENDAS para ativar a exclusão/restauração de shows.'
+            : 'Não foi possível excluir o show da Biblioteca.' });
     }
 });
 
