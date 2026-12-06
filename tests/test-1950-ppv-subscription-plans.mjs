@@ -33,7 +33,7 @@ test('subscriptions are created as empty plans, then assigned from active plans 
   assert.doesNotMatch(admin, /function renderCoveragePicker|Companhias inteiras|Shows \/ brands individuais|Categorias de evento/);
   assert.match(html, /id="jojoPpvEventSubscriptionsToggle" type="button" aria-expanded="false"/);
   assert.match(admin, /jojoPpvEventSubscriptionsToggle/);
-  assert.match(html, /Assinaturas ativas que você criou/);
+  assert.match(html, /Planos de assinatura ativos/);
   assert.match(html, /somente as assinaturas que você criou e que estão ativas/i);
   assert.match(html, /Assinaturas que cobrem este evento/);
   assert.doesNotMatch(html, /Companhias inteiras|Shows \/ brands individuais|Categorias de evento/);
