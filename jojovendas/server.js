@@ -846,10 +846,15 @@ app.post('/api/ppv/create-order', ppvRequireSession, async (req, res) => {
         return res.status(400).json({ success: false, message: 'Selecione um produto e informe um e-mail válido para o recibo.' });
     }
     try {
-        const product = await db.one(`SELECT p.*, e.title AS event_title, e.sale_enabled
+        const product = await db.one(`SELECT p.*, e.title AS event_title, e.sale_enabled, e.archived_at,
+                e.access_close_at, e.watch_ended_at
             FROM public.ppv_products p LEFT JOIN public.ppv_events e ON e.event_id = p.event_id
-            WHERE p.id = $1::uuid AND p.active = TRUE`, [productId]);
-        if (!product || (product.event_id && !product.sale_enabled)) return res.status(404).json({ success: false, message: 'Produto PPV indisponível.' });
+            WHERE p.id = $1::uuid AND p.active = TRUE AND p.deleted_at IS NULL`, [productId]);
+        if (!product || (product.event_id && (!product.sale_enabled || product.archived_at ||
+            (product.access_close_at && new Date(product.access_close_at).getTime() <= Date.now()) ||
+            (product.watch_ended_at && new Date(product.watch_ended_at).getTime() <= Date.now())))) {
+            return res.status(404).json({ success: false, message: 'Produto PPV indisponível ou evento encerrado.' });
+        }
         await db.rows('SELECT id, order_kind, jojo_member_id, ppv_product_id, ppv_event_id FROM public.pix_orders LIMIT 0');
         await db.rows('SELECT id, source_order_id FROM public.ppv_entitlements LIMIT 0');
         const orderId = crypto.randomUUID();
@@ -3188,20 +3193,21 @@ async function deliverPaidOrder(paymentId) {
         // ---------- JOJO PAY-PER-VIEW ----------
         if (order.order_kind === 'ppv' || order.package_type === 'ppv_access') {
             if (!order.jojo_member_id || !order.ppv_product_id) throw new Error('Pedido PPV sem conta JOJO ou produto vinculado.');
-            const p = await client.query(`SELECT id, scope_type, scope_key, event_id, access_days, access_months
+            const p = await client.query(`SELECT id, scope_type, scope_key, event_id, access_days, access_months, coverage_rules
                 FROM public.ppv_products WHERE id = $1::uuid FOR SHARE`, [order.ppv_product_id]);
             if (!p.rows.length) throw new Error('Produto PPV não encontrado; pedido preservado para revisão.');
             const product = p.rows[0];
             await client.query(`INSERT INTO public.ppv_entitlements (
                     id, member_id, member_name, event_id, scope_type, scope_key, source,
-                    source_order_id, product_id, valid_from, valid_until, note
-                ) VALUES ($1, $2, $3, $4, $5, $6, 'purchase', $7, $8, NOW(),
-                    CASE WHEN $10::integer IS NOT NULL THEN NOW() + ($10 || ' months')::interval
-                         WHEN $9::integer IS NOT NULL THEN NOW() + ($9 || ' days')::interval ELSE NULL END,
+                    source_order_id, product_id, coverage_rules, valid_from, valid_until, note
+                ) VALUES ($1, $2, $3, $4, $5, $6, 'purchase', $7, $8, $9::jsonb, NOW(),
+                    CASE WHEN $11::integer IS NOT NULL THEN NOW() + ($11 || ' months')::interval
+                         WHEN $10::integer IS NOT NULL THEN NOW() + ($10 || ' days')::interval ELSE NULL END,
                     'Liberado após confirmação do Mercado Pago')
                 ON CONFLICT (source_order_id) DO NOTHING`, [crypto.randomUUID(), order.jojo_member_id,
                 ppvSafeText(order.customer_name, 120), product.event_id, product.scope_type,
-                product.scope_key, order.id, product.id, product.access_days, product.access_months]);
+                product.scope_key, order.id, product.id, JSON.stringify(product.coverage_rules || []),
+                product.access_days, product.access_months]);
             await client.query(`UPDATE pix_orders SET status = 'paid', purple_coin_code = NULL,
                 paid_at = COALESCE(paid_at, NOW()) WHERE payment_id = $1`, [String(paymentId)]);
             console.log(`✅ Acesso PPV liberado para membro ${order.jojo_member_id} · ${product.scope_key}`);
