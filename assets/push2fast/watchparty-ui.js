@@ -489,6 +489,9 @@ export function mountWatchParty(rt, root, options = {}) {
     const createBox = E('form', 'jwpm-add-section jwpm-create-box');
     const name = E('input'); name.maxLength = 60; name.required = true;
     name.placeholder = 'Nome da Watch Party (ex.: Sexta de SmackDown)';
+    name.setAttribute('aria-label', 'Nome da Watch Party');
+    const nameLabel = E('label', 'jwpm-create-label');
+    nameLabel.append(E('span', '', 'NOME DA SALA'), name);
     const startAt = E('input'); startAt.type = 'datetime-local'; startAt.required = true;
     startAt.setAttribute('aria-label', 'Data e horário da transmissão');
     const startLabel = E('label', 'jwpm-create-label');
@@ -502,7 +505,7 @@ export function mountWatchParty(rt, root, options = {}) {
     createBox.append(
       E('h3', '', 'Nova Watch Party'),
       E('p', 'jc-note', 'Informe o nome e o horário. Cole um link para começar por ele ou deixe em branco e escolha um vídeo do acervo depois de abrir a sala.'),
-      name, startLabel
+      nameLabel, startLabel
     );
     if (rt.jojoIsAdmin()) createBox.append(sourceLabel);
     createBox.append(create);
