@@ -6,6 +6,12 @@ on:
       - '**'
     paths:
       - 'assets/push2fast/watchparty-ui.js'
+      - 'assets/push2fast/partial-matches.js'
+      - 'assets/push2fast/event-view1933.js'
+      - 'assets/push2fast/admin-mega21.js'
+      - 'assets/push2fast/ppv-admin.js'
+      - 'jojovendas/migrations/20261206_ppv_hidden_library_events.sql'
+      - 'tests/test-1952-player-notes-upcoming.mjs'
       - 'config/live_channels.json'
       - 'assets/push2fast/css/jojo20.css'
       - 'assets/push2fast/legend-ratings.js'
@@ -38,6 +44,12 @@ on:
   pull_request:
     paths:
       - 'assets/push2fast/watchparty-ui.js'
+      - 'assets/push2fast/partial-matches.js'
+      - 'assets/push2fast/event-view1933.js'
+      - 'assets/push2fast/admin-mega21.js'
+      - 'assets/push2fast/ppv-admin.js'
+      - 'jojovendas/migrations/20261206_ppv_hidden_library_events.sql'
+      - 'tests/test-1952-player-notes-upcoming.mjs'
       - 'assets/push2fast/explore21.js'
       - 'assets/push2fast/notes-rc6.js'
       - 'assets/push2fast/live-admin1941.js'
@@ -83,6 +95,10 @@ jobs:
           set -euo pipefail
           for file in \
             assets/push2fast/watchparty-ui.js \
+            assets/push2fast/partial-matches.js \
+            assets/push2fast/event-view1933.js \
+            assets/push2fast/admin-mega21.js \
+            assets/push2fast/ppv-admin.js \
             assets/push2fast/explore21.js \
             assets/push2fast/notes-rc6.js \
             assets/push2fast/live-admin1941.js \
@@ -108,6 +124,7 @@ jobs:
       - name: Run Watch Party and Elite invitations tests
         run: |
           node tests/test-watchparty-ui.mjs
+          node tests/test-1952-player-notes-upcoming.mjs
           node tests/test-party21-navigation.mjs
           node tests/test-dailymotion-tv.js
           python3 tests/test_elite_referrals.py
