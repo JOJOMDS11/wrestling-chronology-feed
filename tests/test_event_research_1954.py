@@ -139,6 +139,30 @@ class EventResearchEvidenceTests(unittest.TestCase):
         self.assertEqual(result['confidence'], 'low')
         self.assertIn('divergem', result['confidenceReason'])
 
+    def test_verified_cmll_record_fills_exact_edition_when_search_transport_is_unavailable(self):
+        empty = b'<?xml version="1.0"?><rss><channel></channel></rss>'
+        def blocked(url):
+            raise urllib.error.HTTPError(url, 307, 'Redirect', {}, None)
+        result = research_event('cmll', {'title': TITLE},
+                                fetcher=lambda query: empty,
+                                cagematch_fetcher=blocked)
+        self.assertEqual(result['title'], 'CMLL Rey Del Inframundo 2026')
+        self.assertEqual(result['date'], '2026-10-30')
+        self.assertEqual(result['venue'], 'Arena México')
+        self.assertEqual(result['city'], 'Mexico City')
+        self.assertEqual(result['country'], 'México')
+        self.assertEqual(result['cagematchId'], '466308')
+        self.assertEqual(result['confidence'], 'high')
+        self.assertEqual(result['eventType'], 'tournament')
+        self.assertTrue(any(s['publisher'] == 'CAGEMATCH'
+                            and s['eventDate'] == '2026-10-30'
+                            and 'nr=466308' in s['url']
+                            for s in result['sources']))
+        self.assertTrue(any(s['publisher'] == 'Fightful'
+                            and s['publicationDate'] == '2026-10-31'
+                            and s['eventDate'] == '2026-10-30'
+                            for s in result['sources']))
+
     def test_supported_explicit_date_formats(self):
         self.assertEqual(extract_event_dates('Held on October 30th, 2026'), ['2026-10-30'])
         self.assertEqual(extract_event_dates('30 October 2026'), ['2026-10-30'])
