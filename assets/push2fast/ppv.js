@@ -81,16 +81,20 @@
       if (eventId && String(a.event_id || '') === eventId) return true;
       if (String(a.scope_type || '') === String(product.scope_type || '') && String(a.scope_key || '').trim().toLowerCase() === scopeKey) return true;
       const rules=Array.isArray(a.coverage_rules)?a.coverage_rules:[];
-      if(!rules.length)return false;
       const company=normCompany(product.company||''),show=normCompany(product.show_name||''),kind=ppvEventKind(product);
       if(rules.some(r=>r?.type==='exclude_event'&&String(r.event_id)===eventId))return false;
-      return rules.some(r=>{
+      if(rules.some(r=>r?.type==='event'&&String(r.event_id)===eventId))return true;
+      const hasBroad=rules.some(r=>['company','show','event_kind'].includes(r?.type));
+      if(hasBroad)return rules.some(r=>{
         if(r?.type==='company')return company===normCompany(r.company||r.value);
         if(r?.type==='show')return company===normCompany(r.company)&&show===normCompany(r.show_name||r.show);
         if(r?.type==='event_kind')return kind===String(r.event_type||r.value)&&(!r.company||company===normCompany(r.company));
-        if(r?.type==='event')return eventId===String(r.event_id);
         return false;
       });
+      const grantScope=String(a.scope_type||''),grantKey=normCompany(a.scope_key||'');
+      if(grantScope==='company')return grantKey===company;
+      if(grantScope==='show'||grantScope==='team')return grantKey===normCompany(String(product.company||'')+':'+String(product.show_name||''))||grantKey===show;
+      return false;
     });
     const now=Date.now();
     return matches.find(a=>!a.valid_until||new Date(a.valid_until).getTime()>now)||matches[0]||null;
