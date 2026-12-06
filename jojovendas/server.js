@@ -703,8 +703,7 @@ app.post('/api/ppv/session/logout', async (req, res) => {
 app.get('/api/ppv/health', async (_req, res) => {
     res.set('Cache-Control', 'no-store');
     const requiredTables = [
-        'pix_orders', 'ppv_events', 'ppv_products', 'ppv_entitlements', 'ppv_login_tickets', 'ppv_sessions', 'ppv_library_hidden_catalog_events',
-        'ppv_library_hidden_catalog_events'
+        'pix_orders', 'ppv_events', 'ppv_products', 'ppv_entitlements', 'ppv_login_tickets', 'ppv_sessions'
     ];
     const requiredColumns = {
         pix_orders: ['order_kind', 'jojo_member_id', 'ppv_product_id', 'ppv_event_id'],
@@ -712,9 +711,7 @@ app.get('/api/ppv/health', async (_req, res) => {
         ppv_login_tickets: ['ticket_hash', 'member_id', 'consumed_at', 'expires_at'],
         ppv_entitlements: ['member_id', 'event_id', 'source_order_id', 'status', 'coverage_rules'],
         ppv_products: ['id', 'active', 'event_id', 'price_cents', 'coverage_rules', 'access_months'],
-        ppv_events: ['event_id', 'sale_enabled', 'title', 'event_type'],
-        ppv_library_hidden_catalog_events: ['event_key', 'company', 'event_date', 'title', 'hidden_at', 'hidden_by'],
-        ppv_library_hidden_catalog_events: ['event_key', 'company', 'event_date', 'title', 'hidden_at', 'hidden_by']
+        ppv_events: ['event_id', 'sale_enabled', 'title', 'event_type']
     };
     try {
         const dbCheck = await db.one('SELECT NOW() AS database_time');
