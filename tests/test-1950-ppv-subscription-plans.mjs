@@ -20,12 +20,12 @@ test('event company and show/brand are editable free-text fields with required B
   assert.match(company[0], /type="text"/);
   assert.match(company[0], /required/);
   assert.match(show[0], /type="text"/);
-  assert.match(show[0], /required/);
+  assert.doesNotMatch(show[0], /required/);
   assert.match(show[0], /autocomplete="off"/);
   assert.match(html, /id="jojoPpvDate" type="date" required/);
   assert.match(html, /id="jojoPpvStarts" type="datetime-local" required/);
-  assert.match(html, /Data e horário de início \(Brasília\)/);
-  assert.match(admin, /if\(!\$\('jojoPpvShow'\)\.value\.trim\(\)\)throw Error\('Digite o nome do show ou brand\.'/);
+  assert.match(html, /Horário do evento.*Brasília/);
+  assert.doesNotMatch(admin, /Digite o nome do show ou brand/);
 });
 
 test('subscriptions are created as empty plans, then assigned from active plans on each event', () => {

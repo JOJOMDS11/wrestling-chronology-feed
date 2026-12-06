@@ -16,7 +16,7 @@ import {cageReference} from './cage2001.js?v=20261201auth17';
 import {mergeRatings,filterRatings,sortRatings,cageRows} from './legend-ratings.js?v=20116';
 import {dailymotionSpec,dmPlayback,dmShared,dmSaveShared,roomCode} from './dailymotion.js?v=20116';
 import {dmToolParse} from './admin-tools.js?v=20116';
-import {mountWatchParty} from './watchparty-ui.js?v=20261205wpcreate3';
+import {mountWatchParty} from './watchparty-ui.js?v=20261206restorecreate1';
 // JOJO PUSH 2 FAST — community
 // Shared state is passed explicitly through the runtime; no globals or eval.
 export function create_community(__jojoRuntime){
