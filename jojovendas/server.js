@@ -1411,17 +1411,17 @@ app.get('/api/ppv/library/my-access', ppvLibraryAuth(false), async (req, res) =>
     try {
         await ppvEnsureCoverageSchema();
         await ppvArchiveEndedEvents();
-        const grants = await db.rows(\`SELECT a.id, a.member_id, a.member_name, a.event_id, a.scope_type, a.scope_key,
+        const grants = await db.rows(`SELECT a.id, a.member_id, a.member_name, a.event_id, a.scope_type, a.scope_key,
                 a.coverage_rules, a.source, a.valid_from, a.valid_until, a.status, a.note, a.product_id,
                 p.name AS product_name, p.description AS product_description, p.price_cents,
                 p.billing_type, p.image_url, p.image_url AS product_image_url, COALESCE(p.image_url,p.poster_url) AS poster_url
             FROM public.ppv_entitlements a LEFT JOIN public.ppv_products p ON p.id=a.product_id
             WHERE a.member_id=$1 AND a.status='active'
-            ORDER BY a.created_at DESC LIMIT 2000\`, [String(req.ppvLibraryMember.id)]);
-        const events = await db.rows(\`SELECT event_id, company, show_name, title AS event_title, event_date,
+            ORDER BY a.created_at DESC LIMIT 2000`, [String(req.ppvLibraryMember.id)]);
+        const events = await db.rows(`SELECT event_id, company, show_name, title AS event_title, event_date,
                 event_starts_at, event_type, poster_url, access_open_at, access_close_at,
                 watch_ended_at, watch_enabled, featured, library_card_id, wikipedia_url, archived_at
-            FROM public.ppv_events ORDER BY event_starts_at ASC NULLS LAST, event_date ASC NULLS LAST LIMIT 3000\`);
+            FROM public.ppv_events ORDER BY event_starts_at ASC NULLS LAST, event_date ASC NULLS LAST LIMIT 3000`);
         const access = [];
         for (const grant of grants) {
             const base = { ...grant };
@@ -1472,26 +1472,26 @@ app.get('/api/library/ppv-admin/dashboard', ppvLibraryAuth(true), async (_req, r
     try {
         await ppvEnsureCoverageSchema();
         await ppvArchiveEndedEvents();
-        const events = await db.rows(\`SELECT e.*, COUNT(DISTINCT p.id) FILTER (WHERE p.deleted_at IS NULL)::int AS product_count
+        const events = await db.rows(`SELECT e.*, COUNT(DISTINCT p.id) FILTER (WHERE p.deleted_at IS NULL)::int AS product_count
             FROM public.ppv_events e LEFT JOIN public.ppv_products p ON p.event_id = e.event_id
             WHERE e.archived_at IS NULL
             GROUP BY e.event_id
             ORDER BY e.featured DESC, e.display_order ASC, e.event_starts_at ASC NULLS LAST,
-                     e.event_date ASC NULLS LAST, e.title ASC LIMIT 1000\`);
-        const products = await db.rows(\`SELECT p.*, e.title AS event_title, e.event_date, e.event_starts_at,
+                     e.event_date ASC NULLS LAST, e.title ASC LIMIT 1000`);
+        const products = await db.rows(`SELECT p.*, e.title AS event_title, e.event_date, e.event_starts_at,
                 e.event_type, e.company, e.show_name
             FROM public.ppv_products p LEFT JOIN public.ppv_events e ON e.event_id = p.event_id
             WHERE p.deleted_at IS NULL
-            ORDER BY p.created_at DESC LIMIT 1000\`);
-        const grants = await db.rows(\`SELECT a.id, a.member_id, a.member_name, a.event_id, a.scope_type,
+            ORDER BY p.created_at DESC LIMIT 1000`);
+        const grants = await db.rows(`SELECT a.id, a.member_id, a.member_name, a.event_id, a.scope_type,
                 a.scope_key, a.coverage_rules, a.source, a.status, a.valid_from, a.valid_until, a.note,
                 a.created_by, a.created_at, e.title AS event_title, e.event_type, e.company, e.show_name,
                 p.name AS product_name, p.billing_type AS product_billing_type
             FROM public.ppv_entitlements a
             LEFT JOIN public.ppv_events e ON e.event_id = a.event_id
             LEFT JOIN public.ppv_products p ON p.id = a.product_id
-            ORDER BY a.created_at DESC LIMIT 2000\`);
-        const purchases = await db.rows(\`SELECT o.id AS order_id, o.jojo_member_id AS member_id,
+            ORDER BY a.created_at DESC LIMIT 2000`);
+        const purchases = await db.rows(`SELECT o.id AS order_id, o.jojo_member_id AS member_id,
                 o.customer_name AS member_name, o.customer_email, o.status AS order_status,
                 o.price_brl, o.payment_id, o.created_at AS purchased_at, o.paid_at,
                 p.id AS product_id, p.name AS product_name, p.billing_type, p.scope_type, p.scope_key, p.coverage_rules,
@@ -1502,12 +1502,12 @@ app.get('/api/library/ppv-admin/dashboard', ppvLibraryAuth(true), async (_req, r
             LEFT JOIN public.ppv_events e ON e.event_id = COALESCE(o.ppv_event_id, p.event_id)
             LEFT JOIN public.ppv_entitlements a ON a.source_order_id = o.id
             WHERE o.order_kind = 'ppv' OR o.package_type = 'ppv_access'
-            ORDER BY COALESCE(o.paid_at, o.created_at) DESC LIMIT 2000\`);
-        const sessions = await db.rows(\`SELECT s.session_hash AS session_id, s.member_id, s.member_name,
+            ORDER BY COALESCE(o.paid_at, o.created_at) DESC LIMIT 2000`);
+        const sessions = await db.rows(`SELECT s.session_hash AS session_id, s.member_id, s.member_name,
                 s.event_id, s.created_at, s.expires_at, s.is_admin, e.title AS event_title
             FROM public.ppv_sessions s LEFT JOIN public.ppv_events e ON e.event_id = s.event_id
             WHERE s.revoked_at IS NULL AND s.expires_at > NOW()
-            ORDER BY s.created_at DESC LIMIT 300\`);
+            ORDER BY s.created_at DESC LIMIT 300`);
         res.set('Cache-Control', 'no-store');
         res.json({ success: true, events: events.map(e => ({ ...e, watch_url: ppvWatchUrl(e) })),
             products, grants, purchases, sessions });
@@ -1693,7 +1693,7 @@ app.post('/api/library/ppv-admin/events/save', ppvLibraryAuth(true), async (req,
         const watchPath = crypto.randomBytes(18).toString('base64url');
         let row;
         if (eventId) {
-            row = await db.one(\`UPDATE public.ppv_events SET company=$2, show_name=$3, title=$4,
+            row = await db.one(`UPDATE public.ppv_events SET company=$2, show_name=$3, title=$4,
                 event_date=$5::date, event_starts_at=$6::timestamptz, event_type=$7,
                 publish_at=$8::timestamptz, access_open_at=$9::timestamptz,
                 access_close_at=$10::timestamptz, featured=$11, display_order=$12,
@@ -1701,18 +1701,18 @@ app.post('/api/library/ppv-admin/events/save', ppvLibraryAuth(true), async (req,
                 imported_from='manual', updated_at=NOW(),
                 watch_host_token=COALESCE(watch_host_token,$17),
                 watch_path_token=COALESCE(watch_path_token,$18)
-                WHERE event_id=$1 RETURNING *\`,
+                WHERE event_id=$1 RETURNING *`,
                 [eventId, company, showName, title, date, eventStarts, eventType, publishAt, accessOpen,
                  accessClose, featured, displayOrder, poster || null, official || null, libraryCardId || null, wikipediaUrl || null, watchHost, watchPath]);
             if (!row) return res.status(404).json({ success: false, message: 'Evento não encontrado.' });
         } else {
             const id = 'manual:' + crypto.randomUUID();
-            row = await db.one(\`INSERT INTO public.ppv_events
+            row = await db.one(`INSERT INTO public.ppv_events
                 (event_id, company, show_name, title, event_date, event_starts_at, event_type, publish_at,
                  access_open_at, access_close_at, featured, display_order, poster_url, official_url, library_card_id,
                  wikipedia_url, imported_from, watch_host_token, watch_path_token)
                 VALUES ($1,$2,$3,$4,$5::date,$6::timestamptz,$7,$8::timestamptz,$9::timestamptz,
-                    $10::timestamptz,$11,$12,$13,$14,$15,$16,'manual',$17,$18) RETURNING *\`,
+                    $10::timestamptz,$11,$12,$13,$14,$15,$16,'manual',$17,$18) RETURNING *`,
                 [id, company, showName, title, date, eventStarts, eventType, publishAt, accessOpen,
                  accessClose, featured, displayOrder, poster || null, official || null, libraryCardId || null, wikipediaUrl || null, watchHost, watchPath]);
         }
@@ -1735,9 +1735,9 @@ app.post('/api/library/ppv-admin/events/coverage', ppvLibraryAuth(true), async (
             for (const item of selections) {
                 const productId = String(item?.product_id || '');
                 if (!/^[0-9a-f-]{36}$/i.test(productId)) continue;
-                const found = await client.query(\`SELECT id, coverage_rules FROM public.ppv_products
+                const found = await client.query(`SELECT id, coverage_rules FROM public.ppv_products
                     WHERE id=$1::uuid AND billing_type='subscription' AND active=TRUE AND deleted_at IS NULL
-                    FOR UPDATE\`, [productId]);
+                    FOR UPDATE`, [productId]);
                 if (!found.rows.length) continue;
                 const rules = ppvCoverageRules(found.rows[0].coverage_rules)
                     .filter(rule => !(['event','exclude_event'].includes(rule.type) && rule.event_id === eventId));
@@ -1808,17 +1808,17 @@ app.post('/api/library/ppv-admin/products/save', ppvLibraryAuth(true), async (re
         }
         let row;
         if (productId) {
-            row = await db.one(\`UPDATE public.ppv_products SET name=$2, description=$3, billing_type=$4,
+            row = await db.one(`UPDATE public.ppv_products SET name=$2, description=$3, billing_type=$4,
                 scope_type=$5, scope_key=$6, event_id=$7, price_cents=$8, access_days=$9,
                 access_months=$10, image_url=$11, coverage_rules=$12::jsonb, updated_at=NOW()
-                WHERE id=$1::uuid AND deleted_at IS NULL RETURNING *\`,
+                WHERE id=$1::uuid AND deleted_at IS NULL RETURNING *`,
                 [productId,name,description,billing,scope,scopeKey,eventId,cents,days,months,imageUrl||null,JSON.stringify(coverageRules)]);
             if (!row) return res.status(404).json({ success: false, message: 'Oferta não encontrada.' });
         } else {
-            const id=crypto.randomUUID(), code=\`PPV-\${id.slice(0,8)}\`.toUpperCase();
-            row = await db.one(\`INSERT INTO public.ppv_products
+            const id=crypto.randomUUID(), code=`PPV-\${id.slice(0,8)}`.toUpperCase();
+            row = await db.one(`INSERT INTO public.ppv_products
                 (id,product_code,name,description,billing_type,scope_type,scope_key,event_id,price_cents,access_days,access_months,image_url,coverage_rules,active)
-                VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13::jsonb,TRUE) RETURNING *\`,
+                VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13::jsonb,TRUE) RETURNING *`,
                 [id,code,name,description,billing,scope,scopeKey,eventId,cents,days,months,imageUrl||null,JSON.stringify(coverageRules)]);
         }
         res.json({ success:true, product:row });
