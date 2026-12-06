@@ -238,7 +238,33 @@ export async function renderPartial(R,r){let root=R.$('jl1921Partial'),empty=R.$
    document.body.append(notice);setTimeout(()=>notice.remove(),7000);
   }catch(error){if(valid())alert('Não foi possível excluir o show: '+error.message);removeShow.disabled=false;}
  },'act danger');
- admin.append(removeShow);root.append(admin);let managed=el('details','','jc-panel');managed.append(el('summary','Gerenciar lutas vinculadas · '+all.length));for(let m of all.filter(x=>x.editable)){let line=el('div','','reviewRow');line.append(el('span',m.label+(shown.includes(m)?'':' · oculta quando o show completo está disponível')),button('Editar',()=>openPartialEditor(R,m,r,()=>renderPartial(R,r))),button('Remover',async()=>{if(!confirm('Remover este vínculo de luta individual?'))return;try{await api(R,'remove',{event_id:R.watchId(r),id:m.id});renderPartial(R,r);refreshAfterPartial(R,r).catch(console.warn)}catch(e){alert(e.message)}}));managed.append(line)}root.append(managed)}
+ admin.append(removeShow);
+ const restorePanel=el('details','','jc-panel'),restoreInfo=el('p','','jc-note'),restoreRows=el('div');
+ restorePanel.append(el('summary','Restaurar shows excluídos da Biblioteca'),restoreInfo,button('Carregar shows excluídos',async()=>{
+  restoreInfo.textContent='Consultando shows excluídos…';restoreRows.replaceChildren();
+  try{
+   const response=await fetch('https://jojovendas.vercel.app/api/library/catalog/hidden-events',{cache:'no-store'});
+   const data=await response.json().catch(()=>({}));
+   if(!response.ok||data.success!==true)throw Error(data.message||'Não foi possível carregar a lista.');
+   const items=data.events||[];restoreInfo.textContent=items.length+' show(s) excluído(s).';
+   if(!items.length)restoreRows.append(el('p','Nenhum show excluído.','jc-note'));
+   for(const item of items){
+    const line=el('div','','reviewRow');
+    line.append(el('span',[item.title,item.company,item.event_date].filter(Boolean).join(' · ')));
+    line.append(button('Restaurar',async()=>{
+     if(!confirm('Restaurar “'+item.title+'” na Biblioteca para todos os membros?'))return;
+     try{
+      const result=await fetch('https://jojovendas.vercel.app/api/library/catalog/hidden-events',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({event_key:item.event_key,hidden:false})});
+      const body=await result.json().catch(()=>({}));
+      if(!result.ok||body.success!==true)throw Error(body.message||'Não foi possível restaurar o show.');
+      line.remove();restoreInfo.textContent='Show restaurado. Atualizando catálogo…';await R.pick(R.state.company);
+     }catch(error){alert('Falha ao restaurar show: '+error.message);}
+    }));
+    restoreRows.append(line);
+   }
+  }catch(error){restoreInfo.textContent=error.message;}
+ }));
+ root.append(admin,restorePanel);let managed=el('details','','jc-panel');managed.append(el('summary','Gerenciar lutas vinculadas · '+all.length));for(let m of all.filter(x=>x.editable)){let line=el('div','','reviewRow');line.append(el('span',m.label+(shown.includes(m)?'':' · oculta quando o show completo está disponível')),button('Editar',()=>openPartialEditor(R,m,r,()=>renderPartial(R,r))),button('Remover',async()=>{if(!confirm('Remover este vínculo de luta individual?'))return;try{await api(R,'remove',{event_id:R.watchId(r),id:m.id});renderPartial(R,r);refreshAfterPartial(R,r).catch(console.warn)}catch(e){alert(e.message)}}));managed.append(line)}root.append(managed)}
  }catch(e){if(valid()&&R.jojoIsAdmin()){root.hidden=false;root.append(el('p','Lutas individuais: '+e.message+' · confira a API Oracle.','jc-note'))}}}
 async function historicalCandidateKey(candidate){const title=String(candidate.title||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();const url=publicVideo(candidate.url);if(!url)throw Error('URL de candidato inválida');const bytes=new TextEncoder().encode(title+'\n'+url);const hash=await crypto.subtle.digest('SHA-256',bytes);return [...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,'0')).join('');}
 async function detectAlreadyLinkedCandidates(R,candidates,token){
