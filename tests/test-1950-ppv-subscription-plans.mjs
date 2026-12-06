@@ -29,8 +29,10 @@ test('event company and show/brand are editable free-text fields with required B
 });
 
 test('subscriptions are created as empty plans, then assigned from active plans on each event', () => {
-  assert.match(html, /id="jojoPpvScopeWrap" hidden/);
-  assert.match(html, /id="jojoPpvEditScopeWrap" hidden/);
+  assert.doesNotMatch(html, /id="jojoPpvScopeWrap"|id="jojoPpvEditScopeWrap"|id="jojoPpvCoverageWrap"|id="jojoPpvEditCoverageWrap"/);
+  assert.doesNotMatch(admin, /function renderCoveragePicker|Companhias inteiras|Shows \/ brands individuais|Categorias de evento/);
+  assert.match(html, /id="jojoPpvEventSubscriptionsToggle" type="button" aria-expanded="false"/);
+  assert.match(admin, /jojoPpvEventSubscriptionsToggle/);
   assert.match(html, /Assinaturas ativas que você criou/);
   assert.match(html, /Somente planos de assinatura ativos cadastrados/);
   assert.doesNotMatch(html, /Companhias inteiras|Shows \/ brands individuais|Categorias de evento/);
