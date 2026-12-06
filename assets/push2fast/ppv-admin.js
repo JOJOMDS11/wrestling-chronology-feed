@@ -102,7 +102,7 @@
         const mode=$('jojoPpvEventOfferType').value,company=String(saved.company||payload.company||'').trim().toLowerCase(),showName=String(saved.show_name||payload.show_name||'').trim();
         const price=Number(String($('jojoPpvEventOfferPrice').value||'').replace(',','.'));
         if(!company)throw Error('Evento salvo. Informe a empresa antes de criar a oferta.');
-        if(!Number.isFinite(price)||price<1)throw Error('Evento salvo. O preço mínimo da oferta é R$ 1,00.');
+        if(!Number.isFinite(price)||price<0)throw Error('Evento salvo. O preço não pode ser negativo. Use R$ 0,00 para liberar gratuitamente.');
         const subscription=mode!=='single',months=Number($('jojoPpvEventOfferMonths').value||1);
         if(mode==='show'&&!showName)throw Error('Evento salvo. Informe programa/brand para criar esta assinatura.');
         if(subscription&&(!Number.isInteger(months)||months<1||months>120))throw Error('Evento salvo. A duração da assinatura deve ser de 1 a 120 meses.');
@@ -187,7 +187,7 @@
       syncNewProductMode('init');
       const scope=$('jojoPpvScope').value,billing=$('jojoPpvBilling').value;
       const price=Number(String($('jojoPpvPrice').value).replace(',','.'));
-      if(!Number.isFinite(price)||price<1)throw Error('O preço mínimo da oferta é R$ 1,00.');
+      if(!Number.isFinite(price)||price<0)throw Error('O preço não pode ser negativo. Use R$ 0,00 para liberar gratuitamente.');
       if(billing==='single'&&!$('jojoPpvProductEvent').value)throw Error('Selecione o evento para a compra única.');
       const coverageRules=scope==='custom'?collectCoverage('jojoPpvCoverageOptions'): [];
       if(billing==='subscription'){
@@ -212,7 +212,7 @@
         image_url:httpsUrl($('jojoPpvImage')?.value||'')||null,
         price_brl:$('jojoPpvPrice').value,access_days:accessDays,access_months:billing==='subscription'?months:null
       })});
-      event.target.reset();syncNewProductMode('init');await load();status('Oferta criada e vinculada à programação.');
+      event.target.reset();syncNewProductMode('init');await load();status(price===0?'Oferta gratuita criada. Qualquer membro JOJO ativo poderá liberar o acesso sem PIX.':'Oferta criada e vinculada à programação.');
     }catch(e){status(e.message,true)}finally{if(b)b.disabled=false}
   });
   ['jojoPpvProductName','jojoPpvProductEvent','jojoPpvScopeKey','jojoPpvPrice','jojoPpvDays','jojoPpvMonths','jojoPpvProductDescription','jojoPpvImage'].forEach(id=>{
