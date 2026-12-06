@@ -7,6 +7,7 @@ Python 3.6 compatible.
 import datetime
 import html
 import re
+from html.parser import HTMLParser
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -37,6 +38,15 @@ COMPANY_NAMES = {
     'basara': 'BASARA wrestling',
     'ganbare': 'Ganbare Pro Wrestling',
     'cmll': 'CMLL Consejo Mundial de Lucha Libre'
+}
+
+# Stable CAGEMATCH promotion IDs, verified against each promotion profile.
+# Promotions not listed here continue to use the Google News fallback.
+CAGEMATCH_PROMOTION_IDS = {
+    'wwe': 1, 'nxt': 1, 'wcw': 2, 'roh': 4, 'tna': 5,
+    'ajpw': 6, 'njpw': 7, 'noah': 8, 'cmll': 78,
+    'sendaigirls': 154, 'ddt': 118, 'stardom': 745,
+    'tjpw': 1467, 'aew': 2287, 'marigold': 3918,
 }
 
 OFFICIAL_DOMAINS = {
@@ -315,7 +325,258 @@ def _infer_venue(company, texts, hint):
     return ''
 
 
-def research_event(company, source_metadata, fetcher=None, now=None):
+
+
+class _CagematchListingParser(HTMLParser):
+    """Collect event rows and their event-detail links from CAGEMATCH HTML."""
+    def __init__(self):
+        HTMLParser.__init__(self)
+        self.rows = []
+        self.row = None
+        self.link = None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == 'tr' and self.row is None:
+            self.row = {'text': [], 'links': []}
+        elif tag == 'a' and self.row is not None:
+            self.link = {'href': attrs.get('href', ''), 'text': []}
+
+    def handle_data(self, data):
+        if self.row is not None:
+            self.row['text'].append(data)
+            if self.link is not None:
+                self.link['text'].append(data)
+
+    def handle_endtag(self, tag):
+        if tag == 'a' and self.link is not None:
+            self.link['text'] = ' '.join(' '.join(self.link['text']).split())
+            if self.row is not None:
+                self.row['links'].append(self.link)
+            self.link = None
+        elif tag == 'tr' and self.row is not None:
+            self.row['text'] = ' '.join(' '.join(self.row['text']).split())
+            self.rows.append(self.row)
+            self.row = None
+            self.link = None
+
+
+class _CagematchTextParser(HTMLParser):
+    def __init__(self):
+        HTMLParser.__init__(self)
+        self.parts = []
+
+    def handle_data(self, data):
+        if data and data.strip():
+            self.parts.append(data.strip())
+
+
+def _decode_html(raw):
+    if isinstance(raw, bytes):
+        return raw.decode('utf-8', 'replace')
+    return str(raw or '')
+
+
+def _html_text(raw):
+    parser = _CagematchTextParser()
+    parser.feed(_decode_html(raw))
+    return ' '.join(' '.join(parser.parts).split())
+
+
+def _fetch_cagematch_url(url):
+    request = urllib.request.Request(url, headers={
+        'User-Agent': 'Mozilla/5.0 (compatible; JOJO-Library-EventResearch/1.0)',
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
+    })
+    with urllib.request.urlopen(request, timeout=10) as response:
+        raw = response.read(2_000_001)
+    if len(raw) > 2_000_000:
+        raise ValueError('Resposta CAGEMATCH acima do limite')
+    return raw
+
+
+def _event_year_alias(raw_title, source):
+    year = _year_hint({
+        'title': raw_title,
+        'description': source.get('description', ''),
+        'publishedAt': source.get('publishedAt') or source.get('uploadDate')
+    })
+    if year:
+        return year
+    match = re.search(r"['’](\d{2})\b", str(raw_title or ''))
+    if match:
+        short_year = int(match.group(1))
+        return 2000 + short_year if short_year <= 69 else 1900 + short_year
+    return None
+
+
+def _cagematch_title_score(raw_title, event_title, company, expected_year, row_text):
+    stop = set((
+        'the', 'and', 'of', 'for', 'a', 'an', 'de', 'del', 'la', 'el', 'en',
+        'event', 'events', 'date', 'results', 'result', 'wrestling', 'video',
+        'full', 'show', 'complete', 'hd', 'online', 'stream', 'broadcast',
+        'live', 'from', 'at', 'on', 'in', 'part', 'd1', 'd2'
+    ))
+    company_terms = set(_normal(COMPANY_NAMES.get(company, company)).split())
+    company_terms.add(company)
+    raw_terms = [
+        token for token in _normal(_clean_title(raw_title)).split()
+        if token not in stop and token not in company_terms
+        and not token.isdigit() and len(token) > 1
+    ]
+    event_terms = set(_normal(event_title).split())
+    event_terms = set(token for token in event_terms if token not in stop and token not in company_terms)
+    if not raw_terms:
+        return 0.0
+    hits = len(set(raw_terms).intersection(event_terms))
+    if len(raw_terms) >= 2 and hits < 2:
+        return 0.0
+    if hits < 1:
+        return 0.0
+    coverage = float(hits) / float(len(set(raw_terms)))
+    if coverage < 0.60:
+        return 0.0
+
+    row_date = re.search(r'\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b', row_text or '')
+    row_year = int(row_date.group(3)) if row_date else None
+    title_years = [int(value) for value in re.findall(r'\b(?:19|20)\d{2}\b', event_title)]
+    candidate_year = title_years[0] if title_years else row_year
+    if expected_year and candidate_year and candidate_year != expected_year:
+        return 0.0
+    if expected_year and candidate_year == expected_year:
+        coverage += 0.25
+    return coverage
+
+
+def _cagematch_detail_fields(raw):
+    text = _html_text(raw)
+
+    def value_between(label, following):
+        pattern = re.escape(label) + r'\s*(.*?)\s*(?=' + following + r')'
+        match = re.search(pattern, text, re.I)
+        return ' '.join(match.group(1).split()).strip(' :-') if match else ''
+
+    name = value_between('Name of the event:', r'Date:')
+    date_match = re.search(r'\bDate:\s*(\d{1,2})\.(\d{1,2})\.(\d{4})\b', text, re.I)
+    event_date = ''
+    if date_match:
+        day, month, year = [int(value) for value in date_match.groups()]
+        try:
+            event_date = datetime.date(year, month, day).isoformat()
+        except ValueError:
+            event_date = ''
+    event_type = value_between('Type:', r'Location:')
+    location = value_between('Location:', r'Arena:')
+    arena_match = re.search(
+        r'\bArena:\s*(.*?)\s*(?=Attendance:|Broadcast type:|Broadcast date:|TV station/network:|Commentary by:|$)',
+        text, re.I
+    )
+    arena = ' '.join(arena_match.group(1).split()).strip(' :-') if arena_match else ''
+    if _normal(arena) == 'arena mexico':
+        arena = 'Arena México'
+    elif _normal(arena) == 'arena coliseo':
+        arena = 'Arena Coliseo'
+    return {
+        'title': name,
+        'date': event_date,
+        'eventTypeLabel': event_type,
+        'location': location,
+        'venue': arena
+    }
+
+
+def _lookup_cagematch_event(company, raw_title, source, fetcher=None):
+    promotion_id = CAGEMATCH_PROMOTION_IDS.get(company)
+    if not promotion_id:
+        return None
+    expected_year = _event_year_alias(raw_title, source)
+    listing_url = 'https://www.cagematch.net/?id=8&nr=' + str(promotion_id) + '&page=4'
+    get_url = fetcher or _fetch_cagematch_url
+    listing_raw = get_url(listing_url)
+    parser = _CagematchListingParser()
+    parser.feed(_decode_html(listing_raw))
+
+    candidates = []
+    for row in parser.rows:
+        for link in row['links']:
+            href = html.unescape(link.get('href') or '')
+            try:
+                query = urllib.parse.parse_qs(urllib.parse.urlsplit(href).query)
+            except ValueError:
+                continue
+            event_ids = query.get('nr') or []
+            if (query.get('id') or [''])[0] != '1' or not event_ids:
+                continue
+            event_id = event_ids[0]
+            if not re.match(r'^\d{1,12}$', event_id):
+                continue
+            event_title = link.get('text') or ''
+            score = _cagematch_title_score(
+                raw_title, event_title, company, expected_year, row.get('text', '')
+            )
+            if score > 0:
+                row_date = re.search(
+                    r'\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b', row.get('text', '')
+                )
+                event_date = ''
+                if row_date:
+                    day, month, year = [int(value) for value in row_date.groups()]
+                    try:
+                        event_date = datetime.date(year, month, day).isoformat()
+                    except ValueError:
+                        event_date = ''
+                candidates.append({
+                    'id': event_id, 'title': event_title,
+                    'date': event_date, 'score': score
+                })
+
+    if not candidates:
+        return None
+    candidates.sort(key=lambda item: item['score'], reverse=True)
+    best = candidates[0]
+    if len(candidates) > 1 and abs(best['score'] - candidates[1]['score']) < 0.01:
+        return None
+
+    detail_url = 'https://www.cagematch.net/?id=1&nr=' + best['id']
+    detail = {}
+    try:
+        detail = _cagematch_detail_fields(get_url(detail_url))
+    except Exception:
+        # The event listing itself still provides a date and an exact event ID.
+        detail = {}
+
+    event_title = detail.get('title') or best['title']
+    event_date = detail.get('date') or best.get('date', '')
+    if not event_date:
+        return None
+    venue = detail.get('venue') or ''
+    location = detail.get('location') or ''
+    snippet_parts = ['Data: ' + event_date]
+    if venue:
+        snippet_parts.append('Arena: ' + venue)
+    elif location:
+        snippet_parts.append('Local: ' + location)
+    if detail.get('eventTypeLabel'):
+        snippet_parts.append('Tipo CAGEMATCH: ' + detail['eventTypeLabel'])
+    url = detail_url
+    return {
+        'id': best['id'],
+        'title': event_title,
+        'date': event_date,
+        'venue': venue,
+        'url': url,
+        'source': {
+            'title': 'CAGEMATCH — ' + event_title,
+            'url': url,
+            'publisher': 'CAGEMATCH',
+            'domain': 'cagematch.net',
+            'official': False,
+            'snippet': '; '.join(snippet_parts)
+        }
+    }
+
+
+def research_event(company, source_metadata, fetcher=None, now=None, cagematch_fetcher=None):
     """Search Google News RSS, rank evidence, and return conservative event suggestions."""
     company = str(company or '').strip().lower()
     if company not in COMPANY_NAMES:
@@ -343,6 +604,16 @@ def research_event(company, source_metadata, fetcher=None, now=None):
             items.extend(parsed)
         except Exception as exc:
             errors.append(type(exc).__name__)
+
+    # CAGEMATCH is a structured event database, unlike Google News RSS.
+    # Search it directly when the company's promotion profile ID is known.
+    cagematch_event = None
+    try:
+        cagematch_event = _lookup_cagematch_event(
+            company, raw_title, source_metadata, fetcher=cagematch_fetcher
+        )
+    except Exception as exc:
+        errors.append('CAGEMATCH:' + type(exc).__name__)
 
     # Deduplicate on the original article URL.
     seen = set()
@@ -404,6 +675,11 @@ def research_event(company, source_metadata, fetcher=None, now=None):
         else:
             reason = 'As fontes encontradas divergem sobre a data. A data ficará vazia.'
 
+    if cagematch_event and cagematch_event.get('date'):
+        chosen_date = cagematch_event['date']
+        confidence = 'high'
+        reason = 'Data e identidade encontradas diretamente na ficha do CAGEMATCH.'
+
     if hint:
         title = hint['title']
         if chosen_date and company == 'tjpw' and 'ALL RISE' in title:
@@ -415,7 +691,7 @@ def research_event(company, source_metadata, fetcher=None, now=None):
         category = hint['category']
         aliases = list(hint['aliases'])
     else:
-        title = _clean_title(raw_title)
+        title = (cagematch_event.get('title') if cagematch_event else '') or _clean_title(raw_title)
         # Keep a source title as an alias, not as an assumed canonical identity.
         show = ''
         event_type = 'uncertain'
@@ -440,14 +716,20 @@ def research_event(company, source_metadata, fetcher=None, now=None):
         aliases.insert(0, clean_alias)
     aliases = list(dict.fromkeys(x for x in aliases if x and x.casefold() != title.casefold()))[:12]
 
-    venue = _infer_venue(company, [entry[1]['title'] + ' ' + entry[1]['description'] for entry in relevant], hint)
+    venue = (cagematch_event.get('venue') if cagematch_event else '') or _infer_venue(
+        company, [entry[1]['title'] + ' ' + entry[1]['description'] for entry in relevant], hint
+    )
     description_out = ''
     if relevant:
         description_out = (relevant[0][1]['description'] or relevant[0][1]['title'])[:600]
 
-    cagematch_id = _extract_cagematch_id([x[1] for x in relevant])
-    cagematch_url = 'https://www.cagematch.net/?id=1&nr=' + cagematch_id if cagematch_id else ''
+    cagematch_id = (cagematch_event.get('id') if cagematch_event else '') or _extract_cagematch_id([x[1] for x in relevant])
+    cagematch_url = (cagematch_event.get('url') if cagematch_event else '') or (
+        'https://www.cagematch.net/?id=1&nr=' + cagematch_id if cagematch_id else ''
+    )
     source_rows = []
+    if cagematch_event and cagematch_event.get('source'):
+        source_rows.append(cagematch_event['source'])
     for score, item, official in relevant[:8]:
         source_rows.append({
             'title': item['title'][:220],
@@ -464,7 +746,7 @@ def research_event(company, source_metadata, fetcher=None, now=None):
         'q': 'site:cagematch.net "' + _clean_title(raw_title) + '" ' + COMPANY_NAMES[company]
     })
     return {
-        'state': 'found' if relevant else 'not_found',
+        'state': 'found' if (relevant or cagematch_event) else 'not_found',
         'company': company,
         'title': title,
         'date': chosen_date,
@@ -480,7 +762,7 @@ def research_event(company, source_metadata, fetcher=None, now=None):
         'confidenceReason': reason,
         'sources': source_rows,
         'googleSearchUrl': google_url,
-        'cagematchSearchUrl': cagematch_url_search,
+        'cagematchSearchUrl': cagematch_url or cagematch_url_search,
         'queries': queries,
         'message': ('Resultados encontrados. Confira as fontes e revise os campos antes de criar.' if relevant
                     else ('Google Notícias não retornou correspondências. Use a pesquisa completa no Google.' if not errors
