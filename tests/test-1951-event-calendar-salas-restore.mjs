@@ -1,0 +1,36 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+
+const [html, admin, watch, watchUi] = await Promise.all([
+  readFile(new URL('../index.html', import.meta.url), 'utf8'),
+  readFile(new URL('../assets/push2fast/ppv-admin.js', import.meta.url), 'utf8'),
+  readFile(new URL('../assets/push2fast/ppv-watch.js', import.meta.url), 'utf8'),
+  readFile(new URL('../assets/push2fast/watchparty-ui.js', import.meta.url), 'utf8')
+]);
+
+test('event creation keeps free-text company, show and event title', () => {
+  assert.match(html, /id="jojoPpvCompany" type="text" autocomplete="off" required/);
+  assert.match(html, /id="jojoPpvShow" type="text" autocomplete="off" maxlength/);
+  assert.doesNotMatch(html, /id="jojoPpvShow"[^>]*required/);
+  assert.match(html, /id="jojoPpvTitle" type="text" autocomplete="off" required/);
+  assert.doesNotMatch(admin, /Digite o nome do show ou brand/);
+});
+
+test('event editor restores separate native calendar date and Brasília time controls', () => {
+  assert.match(html, /Data do evento<input id="jojoPpvDate" type="date" required/);
+  assert.match(html, /Horário do evento \(Brasília\)<input id="jojoPpvStarts" type="datetime-local" required/);
+  assert.match(html, /id="jojoPpvEventDateWrap">Data e horário de início<input id="jojoPpvProductEventDate"/);
+  assert.match(admin, /jojoPpvProductEventDate'\)\.value=e\?dateTime\(e\.event_starts_at\|\|e\.event_date\)/);
+});
+
+test('SALAS create-room form remains the previous name + date/time + optional admin link flow', () => {
+  assert.match(watchUi, /Criar sala ou entrar com código/);
+  assert.match(watchUi, /Nome da Watch Party/);
+  assert.match(watchUi, /startAt\.type = 'datetime-local'/);
+  assert.match(watchUi, /DIA E HORÁRIO · BRASÍLIA/);
+  assert.match(watchUi, /if \(rt\.jojoIsAdmin\(\)\) createBox\.append\(sourceLabel\)/);
+  assert.match(watch, /watchparty-ui\.js\?v=20261206restorecreate1/);
+});
+
+console.log('PASS: free-text event entry, calendar controls and SALAS create-room form preserved.');
