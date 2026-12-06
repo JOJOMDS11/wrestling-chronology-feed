@@ -29,7 +29,7 @@ const COMPANY_PATTERNS = [
 
 export function detectCompanies1946(candidate = {}) {
   const text = [candidate.title, candidate.description, candidate.profileName,
-    candidate.author, candidate.uploader, candidate.origin, candidate.platform]
+    candidate.author, candidate.uploader, candidate.origin, candidate.platform, candidate.company]
     .filter(Boolean).join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .toLowerCase().replace(/[._-]+/g, ' ');
   return COMPANY_PATTERNS.filter(([, pattern]) => pattern.test(text)).map(([code]) => code);
