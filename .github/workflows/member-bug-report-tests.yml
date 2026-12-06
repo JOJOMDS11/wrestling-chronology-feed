@@ -1,0 +1,46 @@
+name: JOJO member bug report checks
+
+on:
+  pull_request:
+    paths:
+      - 'jojo_chat.py'
+      - 'assets/push2fast/account.js'
+      - 'assets/push2fast/core.js'
+      - 'assets/push2fast/css/community.css'
+      - 'index.html'
+      - 'tests/test_member_bug_reports.py'
+      - '.github/workflows/member-bug-report-tests.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'jojo_chat.py'
+      - 'assets/push2fast/account.js'
+      - 'assets/push2fast/core.js'
+      - 'assets/push2fast/css/community.css'
+      - 'index.html'
+      - 'tests/test_member_bug_reports.py'
+      - '.github/workflows/member-bug-report-tests.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  member-bug-reports:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Teste dos relatos de bugs
+        run: python tests/test_member_bug_reports.py
+      - name: Validar sintaxe do backend
+        run: python -m py_compile jojo_chat.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Validar sintaxe dos módulos da interface
+        run: |
+          node --check assets/push2fast/account.js
+          node --check assets/push2fast/core.js
