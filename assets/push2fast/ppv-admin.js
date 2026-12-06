@@ -530,7 +530,7 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
   }
   function openEventDialog(item){
     editEventId=item?.event_id||'';$('jojoPpvEventDialogTitle').textContent=item?'Editar evento':'Cadastrar evento';
-    $('jojoPpvCompany').value=item?.company||'aew';$('jojoPpvShow').value=item?.show_name||'';$('jojoPpvTitle').value=item?.title||'';
+    $('jojoPpvCompany').value=item?.company||'';$('jojoPpvShow').value=item?.show_name||'';$('jojoPpvTitle').value=item?.title||'';
     $('jojoPpvEventType').value=['weekly','ppv','special'].includes(item?.event_type)?item.event_type:'weekly';
     $('jojoPpvDate').value=item?.event_date?String(item.event_date).slice(0,10):'';$('jojoPpvStarts').value=toInput(item?.event_starts_at);
     $('jojoPpvPoster').value=item?.poster_url||'';$('jojoPpvWikipedia').value=item?.wikipedia_url||'';$('jojoPpvOfficial').value=item?.official_url||'';$('jojoPpvCoverResults')?.replaceChildren();$('jojoPpvEventLookupResults')?.replaceChildren();updateEventCoverPreview();
