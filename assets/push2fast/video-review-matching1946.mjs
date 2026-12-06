@@ -29,7 +29,7 @@ const COMPANY_PATTERNS = [
 
 export function detectCompanies1946(candidate = {}) {
   const text = [candidate.title, candidate.description, candidate.profileName,
-    candidate.author, candidate.uploader, candidate.origin, candidate.platform]
+    candidate.author, candidate.uploader, candidate.origin, candidate.platform, candidate.company]
     .filter(Boolean).join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .toLowerCase().replace(/[._-]+/g, ' ');
   return COMPANY_PATTERNS.filter(([, pattern]) => pattern.test(text)).map(([code]) => code);
@@ -95,6 +95,21 @@ export function parseEventDate1946(title = '') {
     const map = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
     return valid(m[3], map[m[2].toLowerCase().slice(0, 3)], m[1]);
   }
+  // Spanish and Portuguese dates: 22 de noviembre de 2026.
+  m = text.match(/\b(\d{1,2})\s+de\s+(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)\s+de\s+(19\d{2}|20\d{2})\b/i);
+  if (m) {
+    const map = { enero:1, febrero:2, marzo:3, abril:4, mayo:5, junio:6, julio:7,
+      agosto:8, septiembre:9, setiembre:9, octubre:10, noviembre:11, diciembre:12 };
+    return valid(m[3], map[m[2].toLowerCase()], m[1]);
+  }
+  m = text.match(/\b(\d{1,2})\s+(jan(?:eiro)?|fev(?:ereiro)?|mar(?:ço|co)?|abr(?:il)?|mai(?:o)?|jun(?:ho)?|jul(?:ho)?|ago(?:sto)?|set(?:embro)?|out(?:ubro)?|nov(?:embro)?|dez(?:embro)?)\s+(19\d{2}|20\d{2})\b/i);
+  if (m) {
+    const map = { jan:1, fev:2, mar:3, abr:4, mai:5, jun:6, jul:7, ago:8, set:9, out:10, nov:11, dez:12 };
+    return valid(m[3], map[m[2].toLowerCase().slice(0,3)], m[1]);
+  }
+  // Japanese official schedules: 2026年11月8日.
+  m = text.match(/(19\d{2}|20\d{2})年\s*(\d{1,2})月\s*(\d{1,2})日/);
+  if (m) return valid(m[1], m[2], m[3]);
   return '';
 }
 
@@ -160,6 +175,9 @@ export function classifyVideo1946(candidate = {}) {
   const text = [candidate.title, candidate.description].filter(Boolean).join(' ')
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   if (/\b(full match|vs|versus|single match|match)\b/.test(text)) return 'match';
+  if (detectCompanies1946(candidate).includes('cmll') && /domingo familiar|viernes espectacular|sabados? de coliseo|arena coliseo/.test(text)) return 'full_show';
+  if (detectCompanies1946(candidate).includes('tjpw') && /all rise/.test(text)) return 'special';
+  if (detectCompanies1946(candidate).includes('noah') && /junior grand prix|jr\.? grand prix|legacy rise/.test(text)) return 'tournament';
   if (/\b(interview|press conference)\b/.test(text)) return 'interview';
   if (/\b(highlights?|best moments|recap)\b/.test(text)) return 'highlights';
   if (/\b(compilation|collection of matches|match collection)\b/.test(text)) return 'match_compilation';
