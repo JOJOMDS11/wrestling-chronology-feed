@@ -263,7 +263,7 @@ function am191Organize(panel){
 }
 
 
- function reviewClassify1946(c){return classifyVideo1946(c)}
+ function reviewClassify1946(c,company){return classifyVideo1946(company?Object.assign({},c,{company:company}):c)}
  function initReviewPanel(){
  am191Organize(document.getElementById("reviewPanel"));
  const dmMonitor=mountDmMonitor(__jojoRuntime);
@@ -763,7 +763,7 @@ function am191Organize(panel){
      R.$('reviewCreateTitle').value=(hint&&hint.title)||title||'Evento a identificar';R.$('reviewCreateDate').value=date;
      R.$('reviewCreateShow').value=(hint&&hint.show)||reviewSuggestedProgramme(c,company)||title||'Outros / Especiais';
      R.$('reviewCreateVenue').value=(hint&&hint.venue)||'';
-     R.$('reviewCreateType').value=(hint&&hint.eventType)||reviewClassify1946(c);
+     R.$('reviewCreateType').value=(hint&&hint.eventType)||reviewClassify1946(c,company);
      R.$('reviewCreateAliases').value=hint?hint.aliases.join('|'):(/path of thunder/i.test(title)?'PATHOF THUNDER|PATHBOF THUNDER|Path of Thunder 2026':(/arena coliseo/i.test(title)?'Sábado de Coliseo|Sábado de Arena Coliseo':''));
      R.$('reviewCreateCategory').value=(hint&&hint.category)||'unclassified';R.$('reviewCreateCagematch').value=(hint&&hint.cagematchId)||'';R.$('reviewCreateDescription').value=String((hint&&hint.description)||c.description||'').slice(0,2000);R.$('reviewCreateThumb').value=String(c.thumbnailUrl||'');
      R.$('reviewCreateFeedback').textContent=reviewCandidateDateConflict1946(c)?'Conflito entre a data do título e o metadado do evento. Confira a data correta antes de salvar.':(hint?'Evento e data conferidos em fontes de CMLL/NJPW e CAGEMATCH; revise os campos antes de salvar.':(date?'Data extraída do título/metadado do evento; confirme antes de salvar.':'Data do evento não foi confirmada. Informe-a manualmente.'));
@@ -816,7 +816,7 @@ function am191Organize(panel){
     R.$('reviewCreateEventForm').addEventListener('submit',function(ev){
      ev.preventDefault();const key=R.$('reviewKey').value.trim(),company=R.$('reviewCompany').value,c=selectedCandidate||{},save=R.$('reviewCreateSave'),hint=currentHint;
      if(!key||!company){R.$('reviewCreateFeedback').textContent='Informe a Master Key na janela principal e selecione a companhia.';return;}
-     if(reviewClassify1946(c)==='match'||R.$('reviewCreateType').value==='match'){R.$('reviewCreateFeedback').textContent='Luta individual: não será criada como evento completo.';return;}
+     if(reviewClassify1946(c,company)==='match'||R.$('reviewCreateType').value==='match'){R.$('reviewCreateFeedback').textContent='Luta individual: não será criada como evento completo.';return;}
      if(!R.$('reviewCreateDate').value){R.$('reviewCreateFeedback').textContent='A data precisa ser revisada antes da criação.';return;}
      if(!cfg){R.$('reviewCreateFeedback').textContent='API Oracle não configurada; o evento não foi salvo.';return;}
      const url=selectedManualUrl||R.jl164Url(c)||'';
