@@ -39,6 +39,12 @@ on:
       - 'tests/test-dailymotion-tv.js'
       - 'jojovendas/server.js'
       - 'jojo_chat.py'
+      - 'assets/push2fast/admin-panels.js'
+      - 'assets/push2fast/editor-audit.js'
+      - 'assets/push2fast/video38.js'
+      - 'assets/push2fast/garimpo.js'
+      - 'assets/push2fast/ppv.js'
+      - 'api.py'
       - 'tests/test-watchparty-ui.mjs'
       - 'tests/test-party21-navigation.mjs'
       - 'tests/test_elite_referrals.py'
@@ -77,6 +83,12 @@ on:
       - 'tests/test-dailymotion-tv.js'
       - 'jojovendas/server.js'
       - 'jojo_chat.py'
+      - 'assets/push2fast/admin-panels.js'
+      - 'assets/push2fast/editor-audit.js'
+      - 'assets/push2fast/video38.js'
+      - 'assets/push2fast/garimpo.js'
+      - 'assets/push2fast/ppv.js'
+      - 'api.py'
       - 'tests/test-watchparty-ui.mjs'
       - 'tests/test_elite_referrals.py'
       - '.github/workflows/jojo-watchparty-tests.yml'
@@ -118,6 +130,11 @@ jobs:
             assets/push2fast/account.js \
             assets/push2fast/home.js \
             assets/push2fast/ppv-watch.js \
+            assets/push2fast/ppv.js \
+            assets/push2fast/admin-panels.js \
+            assets/push2fast/editor-audit.js \
+            assets/push2fast/video38.js \
+            assets/push2fast/garimpo.js \
             assets/push2fast/ppv-watch-login.js \
             assets/push2fast/dailymotion-tv.js; do
             node --check --input-type=module < "$file"
@@ -125,7 +142,7 @@ jobs:
           node --check jojovendas/server.js
       - name: Validate Python member backend
         run: |
-          python3 -m py_compile jojo_chat.py patch_jojo_ratings_token_collision.py
+          python3 -m py_compile api.py jojo_chat.py patch_jojo_ratings_token_collision.py
           python3 tests/test_ratings_token_collision.py
       - name: Run Watch Party and Elite invitations tests
         run: |
