@@ -175,5 +175,53 @@ class EventResearchTests(unittest.TestCase):
         self.assertEqual(result['sources'][0]['publisher'], 'CAGEMATCH')
 
 
+    def test_cmll_rey_del_inframundo_prefers_event_day_over_article_publication_day(self):
+        xml = (
+            '<?xml version="1.0"?><rss><channel>'
+            + rss_item(
+                'CMLL Spectacular Friday Live Show: Dia de Muertos at Arena Mexico Quick Results (10/30/2026)',
+                'https://news.google.com/rss/articles/cmll-lucha-central-1030',
+                'CMLL held Rey Del Inframundo at Arena Mexico in Mexico City on October 30, 2026.',
+                'Lucha Central', 'https://luchacentral.com'
+            )
+            + rss_item(
+                '10/30/26 CMLL Viernes Espectacular / Dia de Muertos results',
+                'https://news.google.com/rss/articles/cmll-gerweck-1030',
+                'Arena Mexico, Mexico City - October 30, 2026. CMLL Rey Del Inframundo results.',
+                'Gerweck.net', 'https://gerweck.net'
+            )
+            + rss_item(
+                'CMLL Dia de Muertos Results (10/31/2026)',
+                'https://news.google.com/rss/articles/cmll-fightful-1031',
+                'Full results for the October 30, 2026 episode of CMLL Rey del Inframundo.',
+                'Fightful', 'https://www.fightful.com'
+            )
+            + rss_item(
+                'CMLL Dia de Muertos Results (10/27/2026)',
+                'https://news.google.com/rss/articles/cmll-fightful-1027',
+                'Results from the October 27, 2026 CMLL Arena Mexico show.',
+                'Fightful', 'https://www.fightful.com'
+            )
+            + '</channel></rss>'
+        ).encode('utf-8')
+
+        queries = []
+        result = research_event(
+            'cmll',
+            {'title': "CMLL Consejo Mundial De Lucha Libre REY DEL INFRAMUNDO '26 : CMLL wrestling event date"},
+            fetcher=lambda query: (queries.append(query) or xml)
+        )
+
+        self.assertEqual(result['date'], '2026-10-30')
+        self.assertEqual(result['title'], 'CMLL Rey Del Inframundo 2026')
+        self.assertEqual(result['show'], 'Rey Del Inframundo')
+        self.assertEqual(result['eventType'], 'special')
+        self.assertEqual(result['venue'], 'Arena México')
+        self.assertEqual(result['confidence'], 'medium')
+        self.assertEqual(len(queries), 3)
+        self.assertTrue(all('Rey Del Inframundo' in query for query in queries))
+        self.assertEqual(result['cagematchId'], '')
+
+
 if __name__ == '__main__':
     unittest.main()
