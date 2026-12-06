@@ -357,7 +357,7 @@ export function mountWatchParty(rt, root, options = {}) {
         ? 'Player compatível com sincronização.'
         : 'Chat e fila funcionam mesmo sem sincronização automática.'));
     if (data.isHost) {
-      const syncAvailable = Boolean(data.sync?.syncable && options.canSync?.() && options.getPlaybackSample);
+      const syncAvailable = Boolean(options.canSync?.() && options.getPlaybackSample);
       const hostSync = B('⏱ Enviar posição aos amigos', syncNow, 'act jwpm-host-sync-button');
       hostSync.disabled = !syncAvailable;
       hostSync.title = syncAvailable ? 'Compartilha o minuto e o estado atual do player com os participantes.' : 'O player atual não oferece sincronização automática.';
