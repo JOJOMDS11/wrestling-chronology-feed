@@ -33,8 +33,8 @@ def patch_ratings(source):
     source = replace_once(
         source,
         "    raw=list(db.execute(q))\n",
-        "    raw=[(event,mid,json.loads(payload),co,day,title,label)\\n"
-        "         for event,mid,payload,co,day,title,label in db.execute(q)]\\n",
+        "    raw=[(event,mid,json.loads(payload),co,day,title,label)\n"
+        "         for event,mid,payload,co,day,title,label in db.execute(q)]\n",
         "jojo_ratings23.py parse note payload once",
     )
     source = replace_once(
