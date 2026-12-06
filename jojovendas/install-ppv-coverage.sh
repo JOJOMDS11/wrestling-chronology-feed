@@ -48,7 +48,7 @@ const required = [
   }
 })();
 NODE
-) || fail "O banco não está pronto. Faça backup e execute primeiro 20261206_ppv_subscription_coverage.sql no banco usado pela JOJOVendas."
+) || fail "A pré-verificação somente de leitura não encontrou as colunas de cobertura no PostgreSQL remoto da JOJOVendas. Aplique a migração de cobertura no servidor do banco e tente novamente."
 
 STAMP="$(date +%Y%m%d-%H%M%S)"
 BACKUP_DIR="$TARGET_DIR/backups/ppv-coverage-$STAMP"
