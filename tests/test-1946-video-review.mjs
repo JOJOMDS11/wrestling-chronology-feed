@@ -57,21 +57,48 @@ test('real Bilibili fixture: CMLL x NJPW Lucha Kingdom uses the verified local e
   assert.equal(findVerifiedEventHint1946(video, 'njpw').date, '2026-11-16');
 });
 
-test('Lucha Kingdom is present in the CMLL calendar without auto-approving the video', () => {
+test('Lucha Kingdom stays in the CMLL calendar and matching remains separate from video approval', () => {
   const updates = JSON.parse(readFileSync(new URL('../updates.json', import.meta.url), 'utf8'));
   const event = updates.events.find(x => x.id === 'reference:cmll:2026-11-16:lucha-kingdom');
   assert.ok(event);
   assert.equal(event.company, 'cmll');
   assert.equal(event.date, '2026-11-16');
   assert.equal(event.cagematchId, '456516');
-  assert.equal(event.status, 'awaiting_video');
-  assert.deepEqual(event.sources, []);
-  const panels = readFileSync(new URL('../assets/push2fast/admin-panels.js', import.meta.url), 'utf8');
-  assert.match(panels, /detectCompanies1946\(c\)/);
-  assert.match(panels, /verifiedHint\.id/);
-  assert.match(panels, /verifiedHint\?verifiedHint\.date/);
-});
 
+  const candidate = {
+    platform: 'bilibili',
+    videoId: '4801661830306305',
+    title: "LUCHA KINGDOM '26 : CMLL x NJPW"
+  };
+  const hint = findVerifiedEventHint1946(candidate);
+  assert.ok(hint);
+  assert.equal(hint.id, event.id);
+  assert.equal(hint.date, event.date);
+  assert.equal(hint.cagematchId, event.cagematchId);
+  assert.equal(Object.hasOwn(hint, 'sources'), false, 'matching must not attach a video source');
+  assert.equal(Object.hasOwn(hint, 'status'), false, 'matching must not approve the event');
+  assert.equal(Object.hasOwn(hint, 'approvedAt'), false, 'matching must not create an approval timestamp');
+
+  const hasReviewedSource = Array.isArray(event.sources) && event.sources.some(source =>
+    source.type === 'bilibili' &&
+    source.videoId === candidate.videoId &&
+    /revis[aã]o administrativa/i.test(source.label || '')
+  );
+  if (event.status === 'awaiting_video') {
+    assert.deepEqual(event.sources, []);
+    assert.equal(event.approvedAt, undefined);
+  } else {
+    assert.equal(event.status, 'video_available');
+    assert.ok(event.approvedAt, 'an approved event must retain its approval timestamp');
+    assert.ok(hasReviewedSource, 'the linked Bilibili source must be identified as administratively reviewed');
+  }
+
+  const panels = readFileSync(new URL('../assets/push2fast/admin-panels.js', import.meta.url), 'utf8');
+  assert.ok(panels.includes('Matching is only a suggestion. Never infer an event from upload date or auto-publish.'));
+  assert.ok(panels.includes('detectCompanies1946(c)'));
+  assert.ok(panels.includes('verifiedHint.id'));
+  assert.ok(panels.includes('verifiedHint?verifiedHint.date'));
+});
 test('real Bilibili fixture: STARDOM and PATHOF alias; no invented event date', () => {
   const video = realVideoFixtures[1];
   assert.equal(detectCompany1946(video), 'stardom');
