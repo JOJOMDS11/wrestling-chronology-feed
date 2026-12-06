@@ -99,8 +99,12 @@ export function mountWrestlerSearch(R,host,playMatch){
     const id=++request,token=R.jojoMemberSession?.token;
     status.textContent='Consultando cards e lutas da biblioteca…';
     try{
-      const data=await R.jojoAccount('community_mega21_explore',{q:selected,exact:true,year:year.value,company:company.value,
-        sort:scoresHidden()&&['won','cage','jojo'].includes(order.value)?'recent':order.value,videoOnly:videos.checked,offset:target});
+      let timeoutId;
+      const data=await Promise.race([
+        R.jojoAccount('community_mega21_explore',{q:selected,exact:true,year:year.value,company:company.value,
+          sort:scoresHidden()&&['won','cage','jojo'].includes(order.value)?'recent':order.value,videoOnly:videos.checked,offset:target}),
+        new Promise((_,reject)=>{timeoutId=setTimeout(()=>reject(new Error('A consulta levou mais de 20 segundos. Confira a conexão com a API e tente novamente.')),20000);})
+      ]).finally(()=>clearTimeout(timeoutId));
       if(id!==request||token!==R.jojoMemberSession?.token||!host.isConnected)return;
       offset=target;
 
