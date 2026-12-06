@@ -106,7 +106,7 @@ assert.ok(watchHtml.includes('id="jwTabChat"') && watchHtml.includes('id="jwTabR
 assert.ok(watchHtml.includes('id="jwPartyMount"'), 'standalone PC Watch needs the Watch Party UI mount');
 assert.ok(watchHtml.includes('id="jwPartySourceLink"'), 'external provider fallback link is required');
 assert.ok(watchHtml.includes('type="module"') && watchHtml.includes('watchparty-ui.css?v=20261206megapatch1'), 'standalone PC Watch must load the refreshed shared module and CSS');
-assert.ok(watchHtml.includes('ppv-watch.js?v=20261206megapatch1'), 'standalone PC Watch must load the refreshed Watch Party controller');
+assert.ok(watchHtml.includes('ppv-watch.js?v=20261206hostsync1'), 'standalone PC Watch must load the refreshed Watch Party controller');
 assert.ok(ppv.includes("import { mountWatchParty } from './watchparty-ui.js?v=20261206hostsync1'"), 'standalone Watch must import the simplified shared Watch Party module');
 assert.ok(ppv.includes("/community`,{method:"), 'standalone Watch must use the authenticated community proxy');
 assert.ok(ppv.includes("action,payload"), 'standalone Watch proxy must send action and payload');
@@ -182,6 +182,8 @@ assert.ok(!memberBackend.includes('external player links are admin-only') &&
   watchPartyBackend.includes('Somente o anfitrião da sala pode adicionar links externos.'),
   'only the room host or an administrator may add external links; backend enforces room ownership');
 assert.ok(index.includes('core.js?v=20261206hostsync1') && index.includes('watchparty-ui.css?v=20261206megapatch1'), 'Library must bust cache for the simplified room creation form');
+assert.ok(ppvAdmin.includes("eventStamp(a)-eventStamp(b)") && !ppvAdmin.includes("liveA-liveB"),
+  'PPV administration must sort every upcoming show strictly by its scheduled date and time');
 assert.ok(watchHtml.includes('watchparty-ui.css?v=20261206megapatch1') && ppv.includes("watchparty-ui.js?v=20261206hostsync1"), 'standalone JOJO WATCH must load the updated shared Watch Party module');
 
 
