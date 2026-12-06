@@ -166,7 +166,7 @@
         const select=$(targetId),search=$(searchId);
         if(search){search.value='';search.dispatchEvent(new Event('input',{bubbles:true}));}
         const selected=state.events.find(e=>String(e.event_id)===String(saved.event_id));
-        if(selected){fillEventSelect(select,searchId,[...futureEvents(),selected],saved.event_id);select.value=saved.event_id;setOfferEventDateTime(targetId,selected);if(targetId==='jojoPpvProductEvent')updateProductPreview();}
+        if(selected){fillEventSelect(select,searchId,[...futureEvents(),selected],saved.event_id);select.value=saved.event_id;setOfferEventDateTime(targetId,selected);if(targetId==='jojoPpvProductEvent'){renderOfferEventCoverage(selected,false);updateProductPreview();}}
         pendingProductEventSelectId='jojoPpvProductEvent';
       }
       status(createdEventOffer
@@ -607,7 +607,7 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
   }
   function fillSelects(){
     const entries=futureEvents();
-    prepareEventSearch('jojoPpvProductEvent','jojoPpvProductEventSearch',futureEvents,()=>{const chosen=state.events.find(e=>String(e.event_id)===String($('jojoPpvProductEvent').value));setOfferEventDateTime('jojoPpvProductEvent',chosen);updateProductPreview();});
+    prepareEventSearch('jojoPpvProductEvent','jojoPpvProductEventSearch',futureEvents,()=>{const chosen=state.events.find(e=>String(e.event_id)===String($('jojoPpvProductEvent').value));setOfferEventDateTime('jojoPpvProductEvent',chosen);renderOfferEventCoverage(chosen,false);updateProductPreview();});
     const select=$('jojoPpvProductEvent'),old=select.value;
     fillEventSelect(select,'jojoPpvProductEventSearch',entries,old);
     const chosen=state.events.find(e=>e.event_id===select.value);
