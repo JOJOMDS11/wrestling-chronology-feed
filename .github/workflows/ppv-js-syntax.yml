@@ -7,6 +7,7 @@ on:
       - 'assets/push2fast/ppv-watch.js'
       - 'assets/push2fast/ppv.js'
       - 'jojovendas/server.js'
+      - 'tests/test-1947-ppv-subscription-coverage.mjs'
       - 'tests/test-1948-ppv-free-access.mjs'
       - 'tests/test-1950-ppv-subscription-plans.mjs'
       - 'tests/test-1951-event-calendar-salas-restore.mjs'
@@ -18,7 +19,9 @@ on:
       - 'assets/push2fast/ppv-watch.js'
       - 'assets/push2fast/ppv.js'
       - 'jojovendas/server.js'
+      - 'tests/test-1947-ppv-subscription-coverage.mjs'
       - '.github/workflows/ppv-js-syntax.yml'
+      - 'tests/test-1947-ppv-subscription-coverage.mjs'
       - 'index.html'
       - 'tests/test-1950-ppv-subscription-plans.mjs'
       - 'tests/test-1951-event-calendar-salas-restore.mjs'
@@ -39,4 +42,4 @@ jobs:
           node --check assets/push2fast/ppv.js
           node --check assets/push2fast/ppv-watch.js
           node --check jojovendas/server.js
-          node --test tests/test-1948-ppv-free-access.mjs tests/test-1950-ppv-subscription-plans.mjs tests/test-1951-event-calendar-salas-restore.mjs
+          node --test tests/test-1947-ppv-subscription-coverage.mjs tests/test-1948-ppv-free-access.mjs tests/test-1950-ppv-subscription-plans.mjs tests/test-1951-event-calendar-salas-restore.mjs
