@@ -177,7 +177,10 @@ async function ppvSyncCatalogFromOfficial() {
         feed = feed.filter(ev => !ids.has(String(ev.id)));
         feed.push({ ...members.find(ev => String(ev.id) === String(master.id)), ...master, sources });
     }
-    let imported = 0;
+    let imported = 0, skippedPast = 0;
+    const brtToday = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).format(new Date());
     for (const ev of feed) {
         const eventId = ppvSafeText(ev.id, 220), title = ppvSafeText(ev.title || ev.show, 255);
         const date = String(ev.date || '').slice(0, 10);
@@ -189,6 +192,12 @@ async function ppvSyncCatalogFromOfficial() {
         const official = String(ev.official_url || '').startsWith('https://') ? String(ev.official_url).slice(0, 2000) : null;
         const startsRaw = ev.event_starts_at || ev.start_at || null;
         const startsAt = startsRaw && Number.isFinite(new Date(startsRaw).getTime()) ? new Date(startsRaw).toISOString() : null;
+        const startsMs = startsAt ? new Date(startsAt).getTime() : NaN;
+        if ((Number.isFinite(startsMs) && startsMs < Date.now()) ||
+            (!Number.isFinite(startsMs) && date < brtToday)) {
+            skippedPast++;
+            continue;
+        }
         await db.rows(`INSERT INTO public.ppv_events
             (event_id, company, show_name, title, event_date, event_starts_at, poster_url, official_url, source_status, imported_from, imported_at)
             VALUES ($1,$2,$3,$4,$5::date,$6::timestamptz,$7,$8,$9,'jojo_library_catalog',NOW())
@@ -202,7 +211,7 @@ async function ppvSyncCatalogFromOfficial() {
                 ppvSafeText(ev.status || (Array.isArray(ev.sources) && ev.sources.length ? 'video_available' : 'reference'), 80)]);
         imported++;
     }
-    return { imported, seen: feed.length, curated: curatedEvents.length,
+    return { imported, skipped_past: skippedPast, seen: feed.length, curated: curatedEvents.length,
         schedule_source: scheduleResult.status === 'fulfilled' ? 'available' : 'unavailable' };
 }
 
@@ -1825,7 +1834,7 @@ app.post('/api/library/ppv-admin/sync', ppvLibraryAuth(true), async (_req, res) 
     try {
         const result = await ppvSyncCatalogFromOfficial();
         res.json({ success: true, ...result,
-            note: 'Eventos importados como rascunho; ofertas e compras existentes foram preservadas.' });
+            note: 'Somente eventos futuros foram importados. Eventos passados foram ignorados; ofertas e compras existentes foram preservadas.' });
     } catch (err) {
         console.error('[PPV LIBRARY ADMIN] sync:', err.response?.data || err.message);
         res.status(502).json({ success: false, message: 'Não foi possível importar novidades da JOJO Library.' });
