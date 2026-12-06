@@ -310,7 +310,8 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     return false;
   }
   function collectCoverage(rootId,existing=[]){
-    const root=$(rootId);const rules=(Array.isArray(existing)?existing:[]).filter(r=>['event','exclude_event'].includes(r?.type));
+    const root=$(rootId);let saved=[];try{saved=JSON.parse(root?.dataset.specialRules||'[]')}catch(_){}
+    const rules=(Array.isArray(existing)&&existing.length?existing:saved).filter(r=>['event','exclude_event'].includes(r?.type));
     if(!root)return rules;
     root.querySelectorAll('[data-cov-type]:checked').forEach(input=>{
       const type=input.dataset.covType;
@@ -331,6 +332,7 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
       if(company&&show){const key=company+':'+show.toLowerCase();if(!shows.has(key))shows.set(key,{company,companyLabel:String(e.company||company).toUpperCase(),show});}
     });
     const rules=Array.isArray(selectedRules)?selectedRules:[];
+    root.dataset.specialRules=JSON.stringify(rules.filter(r=>['event','exclude_event'].includes(r?.type)));
     const isChecked=(type,company,value)=>rules.some(r=>r?.type===type&&coverageKey(r.company||'')===coverageKey(company||'')&&coverageKey(type==='show'?r.show_name||r.show:r.event_type||r.value)===coverageKey(value));
     const parts=[];
     parts.push('<div class="jojo-ppv-coverage-group"><b>Companhias inteiras</b><div class="jojo-ppv-coverage-grid">');
@@ -606,14 +608,10 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     fillGroupSelect($('jojoPpvEditScopeKey'),$('jojoPpvEditScopeKey').value,$('jojoPpvEditScope').value);
     const activeOffers=state.products.filter(p=>p.active===true&&!p.deleted_at);
     const now=Date.now();
-    const grantEntries=state.events.filter(e=>(!e.access_close_at||new Date(e.access_close_at).getTime()>now)&&activeOffers.some(p=>
-      String(p.event_id||'')===String(e.event_id)||
-      (['show','team'].includes(p.scope_type)&&String(p.scope_key||'').trim().toLowerCase()===groupKey(e))||
-      (p.scope_type==='company'&&String(p.scope_key||'').trim().toLowerCase()===companyKey(e))
-    ));
+    const grantEntries=state.events.filter(e=>(!e.archived_at)&&(!e.access_close_at||new Date(e.access_close_at).getTime()>now)&&activeOffers.some(p=>productCoversEvent(p,e)));
     const grant=$('jojoPpvGrantEvent');
     if(grant){
-      prepareEventSearch('jojoPpvGrantEvent','jojoPpvGrantEventSearch',()=>{const now=Date.now(),active=state.products.filter(p=>p.active===true&&!p.deleted_at);return state.events.filter(e=>(!e.access_close_at||new Date(e.access_close_at).getTime()>now)&&active.some(p=>String(p.event_id||'')===String(e.event_id)||( ['show','team'].includes(p.scope_type)&&String(p.scope_key||'').trim().toLowerCase()===groupKey(e))||(p.scope_type==='company'&&String(p.scope_key||'').trim().toLowerCase()===companyKey(e))));},()=>{});
+      prepareEventSearch('jojoPpvGrantEvent','jojoPpvGrantEventSearch',()=>{const now=Date.now(),active=state.products.filter(p=>p.active===true&&!p.deleted_at);return state.events.filter(e=>!e.archived_at&&(!e.access_close_at||new Date(e.access_close_at).getTime()>now)&&active.some(p=>productCoversEvent(p,e)));},()=>{});
       const oldGrant=grant.value;
       fillEventSelect(grant,'jojoPpvGrantEventSearch',grantEntries,oldGrant);
     }
