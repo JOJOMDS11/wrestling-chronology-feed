@@ -34,7 +34,8 @@ test('subscriptions are created as empty plans, then assigned from active plans 
   assert.match(html, /id="jojoPpvEventSubscriptionsToggle" type="button" aria-expanded="false"/);
   assert.match(admin, /jojoPpvEventSubscriptionsToggle/);
   assert.match(html, /Assinaturas ativas que você criou/);
-  assert.match(html, /Somente planos de assinatura ativos cadastrados/);
+  assert.match(html, /somente as assinaturas que você criou e que estão ativas/i);
+  assert.match(html, /Assinaturas que cobrem este evento/);
   assert.doesNotMatch(html, /Companhias inteiras|Shows \/ brands individuais|Categorias de evento/);
 
   const createStart = admin.indexOf("  function syncNewProductMode()");
@@ -43,7 +44,7 @@ test('subscriptions are created as empty plans, then assigned from active plans 
   assert.match(createFlow, /billing==='subscription'\?'custom':'event'/);
   assert.match(createFlow, /scope_key:billing==='subscription'\?'coverage:events':null/);
   assert.match(createFlow, /coverage_rules:\[\]/);
-  assert.match(createFlow, /Crie o plano de assinatura primeiro/);
+  assert.match(createFlow, /Crie seu plano de assinatura aqui/);
   assert.doesNotMatch(createFlow, /Marque pelo menos uma companhia|Selecione o show\/marca ou grupo/);
 
   assert.match(admin, /state\.products\.filter\(p=>p\.billing_type==='subscription'&&p\.active===true&&!p\.deleted_at\)/);
