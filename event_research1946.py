@@ -498,7 +498,7 @@ def _contextual_event_dates(text):
         r'\b(?:held|took place|event was held|event took place|results? (?:from|for|of)|'
         r'at .{0,100} on|presented on|occurred on|show on|show was on|'
         r'se celebr[oó]|se llev[oó] a cabo|se realiz[oó]|funci[oó]n del|'
-        r'celebrated .{0,50} on|on)\b', re.I
+        r'celebrated .{0,50} on|episode.{0,60} on)\b', re.I
     )
     accepted = []
     for match in re.finditer(r'(?:19|20)\d{2}', raw):
@@ -514,13 +514,13 @@ def _verified_cagematch_id(items, company, expected_year):
     """Require an indexed event-detail URL and matching title/year before using its ID."""
     for item in items:
         url = html.unescape(str(item.get('url') or ''))
-        match = re.search(r'https?://(?:www\\.)?cagematch\\.net/\\?[^#\\s]*?\\bid=1(?:&amp;|&)nr=(\\d{1,12})', url, re.I)
+        match = re.search(r'https?://(?:www\.)?cagematch\.net/\?[^#\s]*?\bid=1(?:&amp;|&)nr=(\d{1,12})', url, re.I)
         if not match:
             continue
         identity = _normal(item.get('title', '') + ' ' + item.get('description', ''))
         if company == 'cmll' and not set(('rey', 'del', 'inframundo')).issubset(set(identity.split())):
             continue
-        years = [int(y) for y in re.findall(r'\\b(?:19|20)\\d{2}\\b', identity)]
+        years = [int(y) for y in re.findall(r'\b(?:19|20)\d{2}\b', identity)]
         if expected_year and expected_year not in years:
             continue
         return match.group(1), url.replace('&amp;', '&')
@@ -1003,7 +1003,7 @@ def research_event(company, source_metadata, fetcher=None, now=None, cagematch_f
     if relevant:
         description_out = (relevant[0][1]['description'] or relevant[0][1]['title'])[:600]
 
-    cagematch_id = (cagematch_event.get('id') if cagematch_event else '') or _extract_cagematch_id([x[1] for x in relevant])
+    cagematch_id = cagematch_event.get('id') if cagematch_event else ''
     cagematch_url = (cagematch_event.get('url') if cagematch_event else '') or (
         'https://www.cagematch.net/?id=1&nr=' + cagematch_id if cagematch_id else ''
     )
