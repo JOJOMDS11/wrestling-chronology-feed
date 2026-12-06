@@ -176,7 +176,7 @@ def extract_event_dates(text):
         for match in re.finditer(pattern, raw):
             values = match.groups()
             date = _valid_date(values[0], values[1], values[2]) if order == 'ymd' else _valid_date(values[2], values[1], values[0])
-            if date:
+            if date and int(values[0]) > 12:
                 found.add(date)
 
     # US month/day/year is accepted only when the interpretation is unambiguous.
@@ -304,6 +304,7 @@ def _infer_venue(company, texts, hint):
     known = [
         ('arena méxico', 'Arena México'), ('arena mexico', 'Arena México'),
         ('arena coliseo', 'Arena Coliseo'), ('korakuen hall', 'Korakuen Hall'),
+        ('後楽園ホール', 'Korakuen Hall'),
         ('yoyogi national gymnasium', 'Yoyogi National Gymnasium'),
         ('osaka prefectural gymnasium', 'Osaka Prefectural Gymnasium'),
         ('tokyo dome', 'Tokyo Dome'), ('ryogoku kokugikan', 'Ryogoku Kokugikan')
