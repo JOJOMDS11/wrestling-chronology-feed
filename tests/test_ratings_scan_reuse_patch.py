@@ -91,3 +91,5 @@ class RatingsScanReusePatchTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+# Regression coverage for preview, approval, and batch scan reuse.
