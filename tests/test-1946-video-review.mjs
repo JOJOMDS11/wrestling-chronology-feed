@@ -137,6 +137,7 @@ test('review-create UI has authenticated Google research and only creates after 
   assert.ok(panels.includes('reviewCreateResearch'));
   assert.ok(panels.includes('/api/jojo-monitor/events/research'));
   assert.ok(panels.includes('Pesquisar no Google e preencher'));
+  assert.ok(panels.includes('reviewCreateVenue'), 'event venue field should be prefilled when a source identifies it');
   assert.ok(panels.includes('researchSources:currentResearch'));
   assert.ok(panels.includes('/api/jojo-monitor/events/create'));
   assert.ok(panels.includes('Aprovação do vídeo continua separada') || panels.includes('R.$(\'reviewRights\').checked=false'));
