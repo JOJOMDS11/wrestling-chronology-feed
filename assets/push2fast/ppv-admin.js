@@ -654,6 +654,28 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     const rows=$('jojoPpvProductsRows');rows.innerHTML=state.products.length?'':'<p class="jojo-ppv-admin-empty">Nenhuma oferta criada.</p>';
     state.products.forEach(p=>{const article=document.createElement('article');article.className='jojo-ppv-admin-row';article.innerHTML=`<div>${p.image_url?`<img src="${esc(p.image_url)}" alt="" style="width:64px;height:42px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-right:8px">`:''}<strong>${esc(p.name)}</strong><small>${esc(p.event_title||(p.scope_type==='custom'?productCoverageLabel(p):p.scope_type+': '+p.scope_key))} · ${(Number(p.price_cents)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})} · ${p.billing_type==='subscription'?Math.max(1,Number(p.access_months||Math.ceil(Number(p.access_days||30)/30)))+' mês(es)':p.access_days?esc(p.access_days)+' dias':'Sem expiração'}</small></div><span class="${p.active?'is-active':'is-paused'}">${p.active?'Ativa':'Pausada'}</span><div class="jojo-ppv-admin-actions"><button type="button" data-edit-product="${esc(p.id)}">Editar</button><button type="button" data-toggle-product="${esc(p.id)}">${p.active?'Pausar':'Ativar'}</button><button type="button" data-delete-product="${esc(p.id)}">Excluir</button></div>`;rows.append(article)});
   }
+  function auditCoverageRules(item){return Array.isArray(item?.entitlement_coverage_rules)&&item.entitlement_coverage_rules.length?item.entitlement_coverage_rules:(Array.isArray(item?.coverage_rules)?item.coverage_rules:[]);}
+  function auditMatchesKind(item,kind){
+    const rules=auditCoverageRules(item).filter(r=>r?.type!=='exclude_event');
+    if(rules.some(r=>r.type==='event_kind'&&r.event_type===kind))return true;
+    if(rules.some(r=>r.type==='company'))return true;
+    if(rules.some(r=>r.type==='show'))return kind==='weekly';
+    if(item.scope_type==='company')return true;
+    if(item.scope_type==='show'||item.scope_type==='team')return kind==='weekly';
+    return eventKind(item)===kind;
+  }
+  function auditCoverageText(item){
+    const rules=auditCoverageRules(item);
+    const labels=rules.map(r=>{
+      if(r.type==='company')return String(r.company||'').toUpperCase()+' · todos';
+      if(r.type==='show')return String(r.company||'').toUpperCase()+' · '+String(r.show_name||r.show||'');
+      if(r.type==='event_kind')return (r.company?String(r.company).toUpperCase()+' · ':'')+({weekly:'Shows semanais',ppv:'PPVs',special:'Especiais'}[r.event_type]||r.event_type);
+      if(r.type==='event')return 'Evento específico '+r.event_id;
+      if(r.type==='exclude_event')return 'Exclui '+r.event_id;
+      return '';
+    }).filter(Boolean);
+    return labels.join(' + ')||String(item.scope_type||'')+': '+String(item.scope_key||'');
+  }
   function renderGrants(){
     const rows=$('jojoPpvGrantsRows');if(!rows)return;
     const filter=$('jojoPpvAuditFilter')?.value||'all';
@@ -662,8 +684,8 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     const grants=(state.grants||[]).map(item=>({...item,_auditType:'access'}));
     let items=filter==='purchases'?purchases:filter==='access'?grants.filter(g=>g.status==='active'&&(!g.valid_until||new Date(g.valid_until).getTime()>Date.now())):
       filter==='manual'?grants.filter(g=>g.source==='manual'):
-      filter==='ppv'?purchases.concat(grants).filter(item=>eventKind(item)==='ppv'):
-      filter==='weekly'?purchases.concat(grants).filter(item=>eventKind(item)==='weekly'):
+      filter==='ppv'?purchases.concat(grants).filter(item=>auditMatchesKind(item,'ppv')):
+      filter==='weekly'?purchases.concat(grants).filter(item=>auditMatchesKind(item,'weekly')):
       purchases.concat(grants);
     if(query)items=items.filter(item=>[item.member_name,item.member_id,item.customer_email,item.event_title,item.product_name,item.scope_key,item.payment_id,item.order_id,item.id,item.source,item.note].join(' ').toLocaleLowerCase('pt-BR').includes(query));
     items.sort((x,y)=>new Date(y.paid_at||y.purchased_at||y.created_at||0)-new Date(x.paid_at||x.purchased_at||x.created_at||0));
@@ -677,12 +699,12 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
         const accessExpired=item.valid_until&&new Date(item.valid_until).getTime()<=Date.now();
         const accessLabel=item.access_status==='active'?(accessExpired?'Acesso expirado':'Acesso concedido'):item.access_status==='revoked'?'Acesso revogado':'Sem acesso entregue';
         const eventLabel=[item.company,item.show_name,item.event_title].filter(Boolean).join(' · ')||item.scope_key||'Assinatura geral';
-        article.innerHTML='<div><strong>'+esc(item.member_name||item.member_id||'Membro sem identificação')+'</strong><small>'+esc(eventLabel)+' · '+esc(item.product_name||'Oferta removida')+'</small><small>'+esc(item.member_id||'')+' · '+esc(item.customer_email||'')+'</small><small>Compra: '+esc(dateTime(bought))+' · '+esc(amount)+'</small></div><span class="'+(item.order_status==='paid'?'is-active':'is-paused')+'">'+esc(statusMap[item.order_status]||item.order_status||'Pedido')+'</span><div class="jojo-ppv-admin-actions"><span>'+esc(accessLabel)+'</span></div><details class="jojo-ppv-audit-details"><summary>Ficha completa</summary><p>Pedido: '+esc(item.order_id||'—')+'</p><p>Pagamento Mercado Pago: '+esc(item.payment_id||'—')+'</p><p>Produto: '+esc(item.product_name||'—')+' · '+esc(item.billing_type||'—')+'</p><p>Evento / cobertura: '+esc(eventLabel)+'</p><p>Tipo: '+esc(eventKind(item)==='ppv'?'PPV':eventKind(item)==='special'?'Especial':'Show semanal')+'</p><p>Pagamento: '+esc(item.order_status||'—')+' · confirmado em '+esc(dateTime(item.paid_at))+'</p><p>Acesso: '+esc(accessLabel)+' · válido até '+esc(item.valid_until?dateTime(item.valid_until):'sem validade configurada')+'</p><p>ID do membro: '+esc(item.member_id||'—')+'</p><p>E-mail de recibo: '+esc(item.customer_email||'—')+'</p></details>';
+        article.innerHTML='<div><strong>'+esc(item.member_name||item.member_id||'Membro sem identificação')+'</strong><small>'+esc(eventLabel)+' · '+esc(item.product_name||'Oferta removida')+'</small><small>'+esc(item.member_id||'')+' · '+esc(item.customer_email||'')+'</small><small>Compra: '+esc(dateTime(bought))+' · '+esc(amount)+'</small></div><span class="'+(item.order_status==='paid'?'is-active':'is-paused')+'">'+esc(statusMap[item.order_status]||item.order_status||'Pedido')+'</span><div class="jojo-ppv-admin-actions"><span>'+esc(accessLabel)+'</span></div><details class="jojo-ppv-audit-details"><summary>Ficha completa</summary><p>Pedido: '+esc(item.order_id||'—')+'</p><p>Pagamento Mercado Pago: '+esc(item.payment_id||'—')+'</p><p>Produto: '+esc(item.product_name||'—')+' · '+esc(item.billing_type||'—')+'</p><p>Evento / cobertura: '+esc(eventLabel)+'</p><p>Cobertura contratada: '+esc(auditCoverageText(item))+'</p><p>Tipo: '+esc(auditMatchesKind(item,'ppv')?'PPV / assinatura inclui PPV':auditMatchesKind(item,'weekly')?'Show semanal / assinatura inclui shows':'Especial')+'</p><p>Pagamento: '+esc(item.order_status||'—')+' · confirmado em '+esc(dateTime(item.paid_at))+'</p><p>Acesso: '+esc(accessLabel)+' · válido até '+esc(item.valid_until?dateTime(item.valid_until):'sem validade configurada')+'</p><p>ID do membro: '+esc(item.member_id||'—')+'</p><p>E-mail de recibo: '+esc(item.customer_email||'—')+'</p></details>';
       }else{
         const expired=item.valid_until&&new Date(item.valid_until).getTime()<=Date.now();
         const status=item.status==='revoked'?'Revogado':expired?'Expirado':'Ativo';
         const eventLabel=item.event_title||item.scope_key||'Cobertura da assinatura';
-        article.innerHTML='<div><strong>'+esc(item.member_name||item.member_id||'Membro')+'</strong><small>'+esc(eventLabel)+' · '+esc(item.member_id||'')+'</small><small>'+esc(item.source==='manual'?'Cortesia / autorização manual':'Acesso de compra')+' · concedido em '+esc(dateTime(item.created_at||item.valid_from))+'</small></div><span class="'+(status==='Ativo'?'is-active':'is-paused')+'">'+esc(status)+'</span><div class="jojo-ppv-admin-actions">'+(item.status==='active'&&!expired?'<button type="button" data-revoke-grant="'+esc(item.id)+'">Revogar acesso</button>':'')+'</div><details class="jojo-ppv-audit-details"><summary>Ficha completa</summary><p>Autorização: '+esc(item.id||'—')+'</p><p>Origem: '+esc(item.source||'—')+' · Responsável: '+esc(item.created_by||'sistema')+'</p><p>Evento: '+esc(eventLabel)+'</p><p>Validade: '+esc(item.valid_until?dateTime(item.valid_until):'sem validade definida')+'</p><p>Observação: '+esc(item.note||'—')+'</p><p>Produto: '+esc(item.product_name||'—')+'</p></details>';
+        article.innerHTML='<div><strong>'+esc(item.member_name||item.member_id||'Membro')+'</strong><small>'+esc(eventLabel)+' · '+esc(item.member_id||'')+'</small><small>'+esc(item.source==='manual'?'Cortesia / autorização manual':'Acesso de compra')+' · concedido em '+esc(dateTime(item.created_at||item.valid_from))+'</small></div><span class="'+(status==='Ativo'?'is-active':'is-paused')+'">'+esc(status)+'</span><div class="jojo-ppv-admin-actions">'+(item.status==='active'&&!expired?'<button type="button" data-revoke-grant="'+esc(item.id)+'">Revogar acesso</button>':'')+'</div><details class="jojo-ppv-audit-details"><summary>Ficha completa</summary><p>Autorização: '+esc(item.id||'—')+'</p><p>Origem: '+esc(item.source||'—')+' · Responsável: '+esc(item.created_by||'sistema')+'</p><p>Evento: '+esc(eventLabel)+'</p><p>Validade: '+esc(item.valid_until?dateTime(item.valid_until):'sem validade definida')+'</p><p>Observação: '+esc(item.note||'—')+'</p><p>Produto: '+esc(item.product_name||'—')+'</p><p>Cobertura: '+esc(auditCoverageText(item))+'</p></details>';
       }
       rows.append(article);
     });
