@@ -10,6 +10,7 @@ on:
       - 'assets/push2fast/css/jojo20.css'
       - 'assets/push2fast/legend-ratings.js'
       - 'assets/push2fast/catalogue.js'
+      - 'assets/push2fast/selective40.js'
       - 'assets/push2fast/live.js'
       - 'assets/push2fast/party21.js'
       - 'assets/push2fast/core.js'
