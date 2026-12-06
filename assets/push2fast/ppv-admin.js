@@ -301,10 +301,13 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     });
   }
   function productCoversEvent(p,e){
-    const rules=productCoverageRules(p);
-    if(rules.length)return coverageMatchesEvent(e,rules);
+    const rules=productCoverageRules(p),eventId=String(e?.event_id||'');
+    if(rules.some(r=>r?.type==='exclude_event'&&String(r.event_id)===eventId))return false;
+    if(rules.some(r=>r?.type==='event'&&String(r.event_id)===eventId))return true;
+    const hasBroad=rules.some(r=>['company','show','event_kind'].includes(r?.type));
+    if(hasBroad)return coverageMatchesEvent(e,rules);
     const company=coverageKey(e?.company),show=coverageKey(e?.show_name),scope=String(p?.scope_type||''),key=coverageKey(p?.scope_key);
-    if(scope==='event')return String(p.event_id||'')===String(e?.event_id||'');
+    if(scope==='event')return String(p.event_id||'')===eventId;
     if(scope==='company')return key===company;
     if(scope==='show'||scope==='team')return key===coverageKey(String(e?.company||'')+':'+String(e?.show_name||''))||key===show;
     return false;
