@@ -256,25 +256,21 @@ function mountRatingsFree(R,host){
     const reviewed=preview;
     report.textContent='Validando lote e registrando a aprovação…';
     try{
-      const before=await api(R,'ratings_status').catch(()=>null);
       const result=await api(R,'ratings_approve',{source:reviewed.source,field:reviewed.field,token:reviewed.token,document:authorization,confirmed:true});
       const approved=Number(result.approvedNow)||0;
+      const linked=Number(result.publishedNow)||0;
+      const publicationResults=Array.isArray(result.publishResults)?result.publishResults:[];
+      const deferred=publicationResults.filter(x=>!['published','no_new_link'].includes(x.state));
       preview=null;confirmUse.checked=false;doc.value='';
-      report.textContent=approved+' evidência(s) aprovada(s). Aguardando confirmação de vínculo com os cards…';
-      const baseline=before?linkedCount(before):null;
-      let after=null,linked=0;
-      for(let attempt=0;attempt<8;attempt++){
-        await new Promise(resolve=>setTimeout(resolve,1500));
-        after=await api(R,'ratings_status');
-        if(baseline!==null){linked=Math.max(0,linkedCount(after)-baseline);if(linked>0)break;}
-      }
       if(linked>0){
-        report.textContent='✅ '+approved+' evidência(s) aprovadas · '+linked+' nota(s) efetivamente vinculada(s) aos cards. Confira os recibos abaixo.';
+        report.textContent='✅ Aprovação e publicação direta concluídas: '+approved+' evidência(s) aprovada(s), '+linked+' nova(s) nota(s) vinculada(s) aos cards.';
+        if(deferred.length)report.textContent+=' Alguns eventos ficaram sem publicação imediata: '+deferred.map(x=>x.event_id+' ('+x.state+')').join(', ')+'.';
       }else{
         const blocked=Object.entries(reviewed.blocked||{}).filter(([,count])=>Number(count)>0).map(([key,count])=>(words[key]||key)+': '+count).join(' · ');
-        report.textContent='⚠️ '+approved+' evidência(s) aprovada(s)/enfileirada(s), mas o servidor ainda não confirmou novas notas vinculadas. '+(blocked?'Bloqueios da prévia: '+blocked+'. ':'')+'Não conte o lote como publicado até o contador “Novas vinculadas” aumentar.';
+        const states=publicationResults.map(x=>x.event_id+' ('+x.state+')').join(', ');
+        report.textContent='⚠️ '+approved+' evidência(s) aprovada(s), mas nenhuma nota nova foi confirmada nos cards. '+(states?'Resultado por evento: '+states+'. ':'')+(blocked?'Bloqueios da prévia: '+blocked+'. ':'')+'As aprovações foram preservadas; use “Publicar aprovações já registradas” para tentar novamente.';
       }
-      showResult(report.textContent,linked>0?'success':'warning');
+      showResult(report.textContent,linked>0&&deferred.length===0?'success':'warning');
       await load();
     }catch(e){showResult('Falha ao aprovar/publicar o lote: '+(e?.message||String(e)),'error');}
     finally{approval.disabled=!preview||!(preview.pending>0);}
@@ -282,6 +278,29 @@ function mountRatingsFree(R,host){
   approval.disabled=true;
   function invalidate(){preview=null;approval.disabled=true;confirmUse.checked=false;doc.value='';list.replaceChildren();report.textContent='';}
   source.onchange=invalidate;field.onchange=invalidate;
+  const publishApproved=B('Publicar aprovações já registradas',async()=>{
+    publishApproved.disabled=true;
+    report.textContent='Publicando as aprovações que já possuem autorização registrada…';
+    try{
+      const out=await api(R,'ratings_publish_approved');
+      const linked=Number(out.linkedNow)||0;
+      const rows=Array.isArray(out.results)?out.results:[];
+      const deferred=rows.filter(x=>!['published','no_new_link'].includes(x.state));
+      const details=rows.slice(0,20).map(x=>x.event_id+' ('+x.state+', '+(Number(x.linkedNow)||0)+' vinculada(s))').join(' · ');
+      if(linked>0){
+        report.textContent='✅ Publicação direta concluída: '+linked+' nova(s) nota(s) vinculada(s) em '+(Number(out.eventsAttempted)||rows.length)+' evento(s).';
+        if(deferred.length)report.textContent+=' Eventos que precisam de nova tentativa: '+deferred.map(x=>x.event_id+' ('+x.state+')').join(', ')+'.';
+      }else{
+        report.textContent='⚠️ Nenhuma nota nova foi confirmada como vinculada. Estado: '+(out.state||'sem resultado')+'. '+(details?'Detalhes: '+details:'Verifique se “Publicar evidências locais aprovadas” está ativado e se a Oracle está livre para publicar.');
+      }
+      showResult(report.textContent,linked>0&&deferred.length===0?'success':'warning');
+      await load();
+    }catch(error){
+      showResult('Falha na publicação direta das aprovações existentes: '+(error?.message||String(error)),'error');
+    }finally{
+      publishApproved.disabled=false;
+    }
+  });
   const previewBtn=B('Prévia do lote',async()=>{
     invalidate();
     try{
@@ -295,6 +314,6 @@ function mountRatingsFree(R,host){
       approval.disabled=!(preview.pending>0);
     }catch(e){report.textContent='Falha na prévia: '+e.message;}
   });
-  sources.append(E('h4','Revisão em lote por fonte e tipo de nota'),E('p','A licença do software não concede por si só direitos sobre dados de terceiros. Nenhuma fonte em review_required é liberada automaticamente. IDs internos dos CSVs não são referências CAGEMATCH.','jc-note'),source,field,previewBtn,report,list,docLabel,docHint,cl,approval);
+  sources.append(E('h4','Revisão em lote por fonte e tipo de nota'),E('p','A licença do software não concede por si só direitos sobre dados de terceiros. Nenhuma fonte em review_required é liberada automaticamente. IDs internos dos CSVs não são referências CAGEMATCH.','jc-note'),source,field,previewBtn,publishApproved,report,list,docLabel,docHint,cl,approval);
   panel.append(controls,stat,recent,sources);panel.addEventListener('toggle',()=>{if(panel.open)load();});host.append(panel);
 }
