@@ -43,3 +43,18 @@
 
 /* 1.9.40 */
 #jojoRefresh1940{white-space:nowrap;background:#292430;border:1px solid #655480;color:#e9c349;border-radius:5px;padding:8px 10px;font-size:12px;cursor:pointer}.ja40-preview{width:min(960px,92vw);max-height:90vh;overflow:auto;background:#17141e;color:#eee;border:1px solid #655480;border-radius:10px;padding:16px}.ja40-preview iframe,.ja40-preview video{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000;margin-top:10px}.ja40-preview button,.ja40-preview a{margin-right:8px}.ppvCoverageTable th button{font-size:12px;white-space:nowrap;padding:4px 6px}.ja39-note-coverage{flex-wrap:wrap;gap:10px}.ja39-note-coverage>div{flex:1 1 400px}
+
+/* Mega patch 2026-12-06 · notas de curadoria */
+#stAdminPage .rc6-notes-table{min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+#stAdminPage .rc6-notes-table table{width:100%;min-width:940px;border-collapse:separate;border-spacing:0;table-layout:auto}
+#stAdminPage .rc6-notes-table th,#stAdminPage .rc6-notes-table td{padding:10px 9px;vertical-align:middle}
+#stAdminPage .rc6-notes-table th{font-size:12px;white-space:nowrap}
+#stAdminPage .rc6-notes-table td:nth-child(2){min-width:310px;max-width:540px;white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+#stAdminPage .rc82-note-action{min-width:190px;white-space:nowrap}
+#stAdminPage .rc82-note-action .act{display:inline-flex;align-items:center;justify-content:center;min-width:78px;min-height:38px;margin:3px;padding:8px 11px;font-size:13px;white-space:nowrap}
+#stAdminPage .rc6-notes-filters{display:grid;grid-template-columns:minmax(220px,1.7fr) repeat(5,minmax(128px,1fr)) auto;gap:8px;align-items:center}
+#stAdminPage .rc6-notes-filters select{width:100%;min-height:38px}
+#stAdminPage .rc6-notes-filters input[type=search]{min-height:38px}
+#stAdminPage .rc6-inspector{min-width:250px}
+@media(max-width:1150px){#stAdminPage .rc6-notes-filters{grid-template-columns:repeat(3,minmax(0,1fr))}#stAdminPage .rc6-notes-filters input[type=search]{grid-column:1/-1}}
+@media(max-width:650px){#stAdminPage .rc6-notes-filters{grid-template-columns:repeat(2,minmax(0,1fr))}#stAdminPage .rc6-notes-filters input[type=search]{grid-column:1/-1}#stAdminPage .rc82-note-action{min-width:190px}}
