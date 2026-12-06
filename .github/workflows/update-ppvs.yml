@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: '17 9 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/update-ppvs.yml'
   pull_request:
     paths:
       - 'index.html'
@@ -44,7 +48,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           for attempt in 1 2 3 4 5; do
-            echo "Tentativa \${attempt}/5: revalidando a versão atual"
+            echo "Tentativa $attempt/5: revalidando a versão atual"
             git fetch origin main
             git reset --hard origin/main
             # Recalculate instead of merging stale or overwriting approved sources.
