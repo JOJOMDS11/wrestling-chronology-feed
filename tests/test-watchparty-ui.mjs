@@ -25,6 +25,7 @@ const notes = read('../assets/push2fast/notes-rc6.js');
 const explore = read('../assets/push2fast/explore21.js');
 const ppvAdmin = read('../assets/push2fast/ppv-admin.js');
 const liveAdmin = read('../assets/push2fast/live-admin1941.js');
+const notesCss = read('../assets/push2fast/css/admin1938.css');
 
 
 for (const action of ['create','join','list','state','queue_add','queue_select','queue_remove','send','sync','syncpoint','delete_message','leave','close']) {
@@ -175,6 +176,8 @@ assert.ok(ui.includes("jwpm-host-sync-button") && ui.includes("Enviar posição 
 assert.ok(community.includes("map(async({m,im,b,card})") && community.includes("jc191Resolve(m)"), 'Legendary wrestling card renderer must bind card in its async row handler');
 assert.ok(explore.includes("A consulta foi interrompida pelo navegador") && explore.includes("Não foi possível consultar as lutas"), 'wrestler search must exit loading state on abort and API errors');
 assert.ok(notes.includes("Somente com vídeo") && notes.includes("Somente sem vídeo") && notes.includes("video.value==='no'"), 'admin notes must filter records by presence or absence of match/show video');
+assert.ok(index.includes('jojoPpvProductEventCoverageToggle') && index.includes('Assinaturas que podem assistir este show'), 'single event offer form must expose the subscription coverage picker');
+assert.ok(notesCss.includes('.rc6-notes .rc82-note-action') && notesCss.includes('min-height:38px') && notesCss.includes('Somente sem vídeo')===false, 'admin note actions must be larger and readable');
 assert.ok(ppvAdmin.includes("jojoPpvProductEventCoverageToggle") && ppvAdmin.includes("billing_type==='subscription'&&p.active===true&&!p.deleted_at") && ppvAdmin.includes("saveOfferEventCoverage"), 'offer editor must list only active created subscription plans and save selected event coverage');
 assert.ok(liveAdmin.includes("status='next'") && liveAdmin.includes("status==='next'") && liveAdmin.includes("currentlyLive.slice(0,1)"), 'live admin agenda must default to the nearest live or upcoming show while keeping other views');
 
