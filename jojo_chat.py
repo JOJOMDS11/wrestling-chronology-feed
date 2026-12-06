@@ -944,7 +944,7 @@ def request(body,client_ip='local'):
             # JOJO WATCH PARTY ROOM-HOST EXTERNAL LINKS 2026-12-06
             # External-link permission is enforced against room.host_id in jojo_watchparty.queue_add.
             # JOJO COMMUNITY 1.8
-            if action in ('community_request_create','community_request_mine','community_request_list','community_request_update'):
+            if action in ('community_request_create','community_request_mine','community_request_list','community_request_update','community_bug_report_create','community_bug_report_mine','community_bug_report_list','community_bug_report_update'):
                 return member_request_action(db,body,admin,now,mid,row['name'])
             if isinstance(action,str) and action.startswith('community_'):
                 import jojo_community
