@@ -599,10 +599,16 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
   });
   function futureEvents(){
     const now=Date.now();
+    const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(now));
     return state.events.filter(e=>{
       if(e.archived_at||e.watch_ended_at)return false;
       const close=e.access_close_at?new Date(e.access_close_at).getTime():NaN;
-      return !Number.isFinite(close)||close>now;
+      if(Number.isFinite(close)&&close<=now)return false;
+      if(e.watch_enabled&&(!Number.isFinite(close)||close>now))return true;
+      const starts=e.event_starts_at?new Date(e.event_starts_at).getTime():NaN;
+      if(Number.isFinite(starts))return starts>=now;
+      const date=String(e.event_date||'').slice(0,10);
+      return /^\d{4}-\d{2}-\d{2}$/.test(date)&&date>=today;
     });
   }
   function fillSelects(){
@@ -614,10 +620,10 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     if(chosen&&!$('jojoPpvProductEventDate').value)setOfferEventDateTime('jojoPpvProductEvent',chosen);
     const activeOffers=state.products.filter(p=>p.active===true&&!p.deleted_at);
     const now=Date.now();
-    const grantEntries=state.events.filter(e=>(!e.archived_at)&&(!e.access_close_at||new Date(e.access_close_at).getTime()>now)&&activeOffers.some(p=>productCoversEvent(p,e)));
+    const grantEntries=futureEvents().filter(e=>activeOffers.some(p=>productCoversEvent(p,e)));
     const grant=$('jojoPpvGrantEvent');
     if(grant){
-      prepareEventSearch('jojoPpvGrantEvent','jojoPpvGrantEventSearch',()=>{const now=Date.now(),active=state.products.filter(p=>p.active===true&&!p.deleted_at);return state.events.filter(e=>!e.archived_at&&(!e.access_close_at||new Date(e.access_close_at).getTime()>now)&&active.some(p=>productCoversEvent(p,e)));},()=>{});
+      prepareEventSearch('jojoPpvGrantEvent','jojoPpvGrantEventSearch',()=>{const active=state.products.filter(p=>p.active===true&&!p.deleted_at);return futureEvents().filter(e=>active.some(p=>productCoversEvent(p,e)));},()=>{});
       const oldGrant=grant.value;
       fillEventSelect(grant,'jojoPpvGrantEventSearch',grantEntries,oldGrant);
     }

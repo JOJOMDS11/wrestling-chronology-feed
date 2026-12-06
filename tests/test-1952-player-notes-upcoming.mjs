@@ -1,0 +1,71 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
+const partial = read('../assets/push2fast/partial-matches.js');
+const eventView = read('../assets/push2fast/event-view1933.js');
+const catalogue = read('../assets/push2fast/catalogue.js');
+const ppvAdmin = read('../assets/push2fast/ppv-admin.js');
+const server = read('../jojovendas/server.js');
+const ratings = read('../assets/push2fast/admin-mega21.js');
+const migration = read('../jojovendas/migrations/20261206_ppv_hidden_library_events.sql');
+const core = read('../assets/push2fast/core.js');
+const index = read('../index.html');
+
+test('player exposes fight removal next to the individual fight and calls the existing Oracle remove action', () => {
+  assert.match(eventView, /video\.editable===true/);
+  assert.match(eventView, /Excluir luta/);
+  assert.match(eventView, /onRemove\(video\)/);
+  assert.match(partial, /api\(R,'remove',\{event_id:R\.watchId\(r\),id:video\.id\}\)/);
+});
+
+test('player can globally hide and restore shows without deleting the catalogue source', () => {
+  assert.match(partial, /Excluir show da Biblioteca/);
+  assert.match(partial, /hidden:true/);
+  assert.match(partial, /Restaurar shows excluídos da Biblioteca/);
+  assert.match(partial, /hidden:false/);
+  assert.match(partial, /restorePanel\.append\(restoreRows\)/);
+  assert.match(catalogue, /api\/library\/catalog\/hidden-events/);
+  assert.match(catalogue, /hiddenKeys\.has\(String\(\(0,__jojoRuntime\.watchId\)\(item\)\)\)/);
+  assert.match(server, /app\.post\('\/api\/library\/catalog\/hidden-events', ppvLibraryAuth\(true\)/);
+  assert.match(server, /app\.get\('\/api\/library\/catalog\/hidden-events'/);
+  assert.match(migration, /CREATE TABLE IF NOT EXISTS public\.ppv_library_hidden_catalog_events/);
+});
+
+test('PPV admin only lists future events and active live events, using Brasilia date/time', () => {
+  const filter = ppvAdmin.slice(ppvAdmin.indexOf('function futureEvents'), ppvAdmin.indexOf('function fillSelects'));
+  assert.match(filter, /timeZone:'America\/Sao_Paulo'/);
+  assert.match(filter, /starts>=now/);
+  assert.match(filter, /date>=today/);
+  assert.match(filter, /close<=now/);
+  assert.match(filter, /watch_enabled/);
+});
+
+test('server PPV sync imports future rows and skips past events without creating new past records', () => {
+  const start = server.indexOf('async function ppvSyncCatalogFromOfficial');
+  const end = server.indexOf('// ================== PRODUTOS', start);
+  const sync = server.slice(start, end);
+  assert.match(sync, /let imported = 0, skippedPast = 0/);
+  assert.match(sync, /timeZone: 'America\/Sao_Paulo'/);
+  assert.match(sync, /startsMs < Date\.now\(\)/);
+  assert.match(sync, /date < brtToday/);
+  assert.match(sync, /skipped_past: skippedPast/);
+  assert.match(sync, /const date = String\(ev\.date \|\| ''\)\.slice\(0, 10\)/);
+  assert.match(sync, /!\/\^\\d\{4\}-\\d\{2\}-\\d\{2\}\$\//);
+});
+
+test('Ratings FREE explains ambiguous events and distinguishes approvals from actual linked notes', () => {
+  assert.match(ratings, /ambiguous_event:'Evento duplicado\/ambíguo: exige vinculação manual'/);
+  assert.match(ratings, /Aguardando confirmação de vínculo com os cards/);
+  assert.match(ratings, /not confirmed|não confirmou novas notas vinculadas|não confirmou/);
+  assert.match(ratings, /ratings_status/);
+  assert.match(ratings, /efetivamente vinculada/);
+});
+
+test('site cache points to the updated catalogue, player, admin and PPV modules', () => {
+  assert.match(core, /catalogue\.js\?v=20261206playernotesupcoming1/);
+  assert.match(core, /partial-matches\.js\?v=20261206playernotesupcoming1/);
+  assert.match(index, /core\.js\?v=20261206playernotesupcoming1/);
+  assert.match(index, /ppv-admin\.js\?v=20261206playernotesupcoming1/);
+});

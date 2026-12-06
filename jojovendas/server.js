@@ -177,11 +177,14 @@ async function ppvSyncCatalogFromOfficial() {
         feed = feed.filter(ev => !ids.has(String(ev.id)));
         feed.push({ ...members.find(ev => String(ev.id) === String(master.id)), ...master, sources });
     }
-    let imported = 0;
+    let imported = 0, skippedPast = 0;
+    const brtToday = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).format(new Date());
     for (const ev of feed) {
         const eventId = ppvSafeText(ev.id, 220), title = ppvSafeText(ev.title || ev.show, 255);
         const date = String(ev.date || '').slice(0, 10);
-        if (!eventId || !title || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) continue;
+        if (!eventId || !title || !/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
         const company = ppvSafeText(ev.company || 'other', 60).toLowerCase();
         const showName = ppvSafeText(ev.show || '', 160);
         const posterValue = ev.poster || ev.thumbnail || ev.cover_url || ev.card_url || '';
@@ -189,6 +192,12 @@ async function ppvSyncCatalogFromOfficial() {
         const official = String(ev.official_url || '').startsWith('https://') ? String(ev.official_url).slice(0, 2000) : null;
         const startsRaw = ev.event_starts_at || ev.start_at || null;
         const startsAt = startsRaw && Number.isFinite(new Date(startsRaw).getTime()) ? new Date(startsRaw).toISOString() : null;
+        const startsMs = startsAt ? new Date(startsAt).getTime() : NaN;
+        if ((Number.isFinite(startsMs) && startsMs < Date.now()) ||
+            (!Number.isFinite(startsMs) && date < brtToday)) {
+            skippedPast++;
+            continue;
+        }
         await db.rows(`INSERT INTO public.ppv_events
             (event_id, company, show_name, title, event_date, event_starts_at, poster_url, official_url, source_status, imported_from, imported_at)
             VALUES ($1,$2,$3,$4,$5::date,$6::timestamptz,$7,$8,$9,'jojo_library_catalog',NOW())
@@ -202,7 +211,7 @@ async function ppvSyncCatalogFromOfficial() {
                 ppvSafeText(ev.status || (Array.isArray(ev.sources) && ev.sources.length ? 'video_available' : 'reference'), 80)]);
         imported++;
     }
-    return { imported, seen: feed.length, curated: curatedEvents.length,
+    return { imported, skipped_past: skippedPast, seen: feed.length, curated: curatedEvents.length,
         schedule_source: scheduleResult.status === 'fulfilled' ? 'available' : 'unavailable' };
 }
 
@@ -694,7 +703,8 @@ app.post('/api/ppv/session/logout', async (req, res) => {
 app.get('/api/ppv/health', async (_req, res) => {
     res.set('Cache-Control', 'no-store');
     const requiredTables = [
-        'pix_orders', 'ppv_events', 'ppv_products', 'ppv_entitlements', 'ppv_login_tickets', 'ppv_sessions'
+        'pix_orders', 'ppv_events', 'ppv_products', 'ppv_entitlements', 'ppv_login_tickets', 'ppv_sessions', 'ppv_library_hidden_catalog_events',
+        'ppv_library_hidden_catalog_events'
     ];
     const requiredColumns = {
         pix_orders: ['order_kind', 'jojo_member_id', 'ppv_product_id', 'ppv_event_id'],
@@ -702,7 +712,9 @@ app.get('/api/ppv/health', async (_req, res) => {
         ppv_login_tickets: ['ticket_hash', 'member_id', 'consumed_at', 'expires_at'],
         ppv_entitlements: ['member_id', 'event_id', 'source_order_id', 'status', 'coverage_rules'],
         ppv_products: ['id', 'active', 'event_id', 'price_cents', 'coverage_rules', 'access_months'],
-        ppv_events: ['event_id', 'sale_enabled', 'title', 'event_type']
+        ppv_events: ['event_id', 'sale_enabled', 'title', 'event_type'],
+        ppv_library_hidden_catalog_events: ['event_key', 'company', 'event_date', 'title', 'hidden_at', 'hidden_by'],
+        ppv_library_hidden_catalog_events: ['event_key', 'company', 'event_date', 'title', 'hidden_at', 'hidden_by']
     };
     try {
         const dbCheck = await db.one('SELECT NOW() AS database_time');
@@ -1787,6 +1799,47 @@ if (ppvTvSessionSweepTimer && typeof ppvTvSessionSweepTimer.unref === 'function'
     ppvTvSessionSweepTimer.unref();
 }
 
+app.get('/api/library/catalog/hidden-events', async (_req, res) => {
+    try {
+        const events = await db.rows(`SELECT event_key, company, event_date, title, hidden_at
+            FROM public.ppv_library_hidden_catalog_events ORDER BY hidden_at DESC LIMIT 5000`);
+        res.set('Cache-Control', 'no-store');
+        res.json({ success: true, events });
+    } catch (err) {
+        console.error('[JOJO LIBRARY] hidden catalog list:', err.message);
+        res.status(503).json({ success: false, message: 'Não foi possível consultar os shows excluídos.' });
+    }
+});
+
+app.post('/api/library/catalog/hidden-events', ppvLibraryAuth(true), async (req, res) => {
+    const eventKey = ppvSafeText(req.body?.event_key, 220);
+    const company = ppvSafeText(req.body?.company, 60).toLowerCase();
+    const title = ppvSafeText(req.body?.title, 255);
+    const dateRaw = String(req.body?.event_date || '').slice(0, 10);
+    const eventDate = /^\d{4}-\d{2}-\d{2}$/.test(dateRaw) ? dateRaw : null;
+    if (!eventKey || !title) return res.status(400).json({ success: false, message: 'Show inválido para exclusão.' });
+    try {
+        if (req.body?.hidden === false) {
+            const removed = await db.rows(`DELETE FROM public.ppv_library_hidden_catalog_events
+                WHERE event_key=$1 RETURNING event_key`, [eventKey]);
+            return res.json({ success: true, hidden: false, restored: removed.length > 0, event_key: eventKey });
+        }
+        const row = await db.one(`INSERT INTO public.ppv_library_hidden_catalog_events
+            (event_key, company, event_date, title, hidden_by, hidden_at)
+            VALUES ($1,$2,$3::date,$4,$5,NOW())
+            ON CONFLICT (event_key) DO UPDATE SET company=EXCLUDED.company,
+                event_date=EXCLUDED.event_date, title=EXCLUDED.title,
+                hidden_by=EXCLUDED.hidden_by, hidden_at=NOW()
+            RETURNING event_key, company, event_date, title, hidden_at`,
+            [eventKey, company, eventDate, title, String(req.ppvLibraryMember.id)]);
+        res.set('Cache-Control', 'no-store');
+        res.json({ success: true, hidden: true, event: row, message: 'Show excluído da Biblioteca para todos os membros. Histórico preservado.' });
+    } catch (err) {
+        console.error('[JOJO LIBRARY] hide catalog event:', err.message);
+        res.status(503).json({ success: false, message: 'Não foi possível excluir o show da Biblioteca.' });
+    }
+});
+
 app.get('/api/library/ppv-admin/dashboard', ppvLibraryAuth(true), async (_req, res) => {
     try {
         await ppvSweepEndedWatchSessions();
@@ -1825,7 +1878,7 @@ app.post('/api/library/ppv-admin/sync', ppvLibraryAuth(true), async (_req, res) 
     try {
         const result = await ppvSyncCatalogFromOfficial();
         res.json({ success: true, ...result,
-            note: 'Eventos importados como rascunho; ofertas e compras existentes foram preservadas.' });
+            note: 'Somente eventos futuros foram importados. Eventos passados foram ignorados; ofertas e compras existentes foram preservadas.' });
     } catch (err) {
         console.error('[PPV LIBRARY ADMIN] sync:', err.response?.data || err.message);
         res.status(502).json({ success: false, message: 'Não foi possível importar novidades da JOJO Library.' });

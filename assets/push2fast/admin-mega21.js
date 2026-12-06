@@ -166,7 +166,7 @@ function mountRatingsFree(R,host){
   const wl=E('label','WON Wikipédia · até 5 shows / 30 min');wl.prepend(won);
   const ll=E('label','Publicar evidências locais aprovadas');ll.prepend(local);
   const controls=E('div','','rc5-card-actions');controls.append(wl,ll);
-  const words={identity:'Identidade divergente',conflict:'Valores conflitantes',reference:'Referência inválida',match_reference_missing:'Sem referência individual CAGEMATCH',invalid:'Nota inválida'};
+  const words={identity:'Identidade divergente',conflict:'Valores conflitantes',reference:'Referência inválida',match_reference_missing:'Sem referência individual CAGEMATCH',invalid:'Nota inválida',ambiguous_event:'Evento duplicado/ambíguo: exige vinculação manual',missing_event:'Evento não localizado no catálogo',missing_match:'Luta não localizada no card',not_realized:'Evento ainda não realizado',no_reference:'Sem referência verificável'};
   const dict=(o={})=>Object.entries(o).map(([k,v])=>(words[k]||k)+': '+v).join(' · ');
   async function load(){try{
     const d=await api(R,'ratings_status');won.checked=d.won.enabled;local.checked=d.local.enabled;
@@ -209,9 +209,60 @@ function mountRatingsFree(R,host){
   const source=E('select'),field=E('select');for(const x of ['wrestlingbi','historical_won','extra_csv','cache','authorized_export'])source.add(new Option(x,x));for(const [x,y] of [['won','WON'],['cage','CAGEMATCH lutas']])field.add(new Option(y,x));
   const doc=E('input');doc.type='text';doc.maxLength=800;doc.placeholder='Referência da autorização/licença dos dados';doc.setAttribute('aria-label','Documento de permissão de reuso');
   const confirmUse=E('input');confirmUse.type='checkbox';const cl=E('label','Conferi a procedência e possuo permissão documentada de reutilização');cl.prepend(confirmUse);
-  let preview=null;const approval=B('Aprovar lote conferido',async()=>{if(!preview||!confirmUse.checked||doc.value.trim().length<16)return;try{const d=await api(R,'ratings_approve',{source:preview.source,field:preview.field,token:preview.token,document:doc.value.trim(),confirmed:true});report.textContent=d.approvedNow+' evidências aprovadas e enfileiradas; não são necessariamente notas novas.';preview=null;approval.disabled=true;confirmUse.checked=false;await load();}catch(e){report.textContent=e.message;}});approval.disabled=true;
-  function invalidate(){preview=null;approval.disabled=true;confirmUse.checked=false;list.replaceChildren();}source.onchange=invalidate;field.onchange=invalidate;
-  const previewBtn=B('Prévia do lote',async()=>{invalidate();try{preview=await api(R,'ratings_preview',{source:source.value,field:field.value});report.textContent=preview.pending+' elegíveis ainda não aprovadas · '+dict(preview.blocked);for(const r of preview.sample||[]){const row=E('p',[r.date,r.event,r.label,r.score].join(' · '),'jc-note');const a=E('a',' Fonte ↗');a.href=r.reference;a.target='_blank';a.rel='noopener noreferrer';row.append(a);list.append(row);}approval.disabled=!(preview.pending>0);}catch(e){report.textContent=e.message;}});
+  let preview=null;
+  const linkedCount=status=>{
+    const won=Number(status?.won?.totals?.linked)||0;
+    const local=Object.values(status?.local?.linked||{}).reduce((sum,value)=>{
+      if(Number.isFinite(Number(value)))return sum+Number(value);
+      if(value&&typeof value==='object')return sum+(Number(value.linked)||Number(value.count)||0);
+      return sum;
+    },0);
+    return won+local;
+  };
+  const approval=B('Aprovar lote conferido',async()=>{
+    if(!preview||!confirmUse.checked||doc.value.trim().length<16)return;
+    approval.disabled=true;
+    const reviewed=preview;
+    report.textContent='Validando lote e registrando a aprovação…';
+    try{
+      const before=await api(R,'ratings_status').catch(()=>null);
+      const result=await api(R,'ratings_approve',{source:reviewed.source,field:reviewed.field,token:reviewed.token,document:doc.value.trim(),confirmed:true});
+      const approved=Number(result.approvedNow)||0;
+      preview=null;confirmUse.checked=false;doc.value='';
+      report.textContent=approved+' evidência(s) aprovada(s). Aguardando confirmação de vínculo com os cards…';
+      const baseline=before?linkedCount(before):null;
+      let after=null,linked=0;
+      for(let attempt=0;attempt<8;attempt++){
+        await new Promise(resolve=>setTimeout(resolve,1500));
+        after=await api(R,'ratings_status');
+        if(baseline!==null){linked=Math.max(0,linkedCount(after)-baseline);if(linked>0)break;}
+      }
+      if(linked>0){
+        report.textContent='✅ '+approved+' evidência(s) aprovadas · '+linked+' nota(s) efetivamente vinculada(s) aos cards. Confira os recibos abaixo.';
+      }else{
+        const blocked=Object.entries(reviewed.blocked||{}).filter(([,count])=>Number(count)>0).map(([key,count])=>(words[key]||key)+': '+count).join(' · ');
+        report.textContent='⚠️ '+approved+' evidência(s) aprovada(s)/enfileirada(s), mas o servidor ainda não confirmou novas notas vinculadas. '+(blocked?'Bloqueios da prévia: '+blocked+'. ':'')+'Não conte o lote como publicado até o contador “Novas vinculadas” aumentar.';
+      }
+      await load();
+    }catch(e){report.textContent='Falha ao aprovar/publicar o lote: '+e.message;}
+    finally{approval.disabled=!preview||!(preview.pending>0);}
+  });
+  approval.disabled=true;
+  function invalidate(){preview=null;approval.disabled=true;confirmUse.checked=false;doc.value='';list.replaceChildren();report.textContent='';}
+  source.onchange=invalidate;field.onchange=invalidate;
+  const previewBtn=B('Prévia do lote',async()=>{
+    invalidate();
+    try{
+      preview=await api(R,'ratings_preview',{source:source.value,field:field.value});
+      const blocked=dict(preview.blocked);
+      report.textContent=preview.pending+' elegível(is) ainda não aprovado(s)'+(blocked?' · Bloqueios: '+blocked:'');
+      for(const r of preview.sample||[]){
+        const row=E('p',[r.date,r.event,r.label,r.score].join(' · '),'jc-note');
+        const a=E('a',' Fonte ↗');a.href=r.reference;a.target='_blank';a.rel='noopener noreferrer';row.append(a);list.append(row);
+      }
+      approval.disabled=!(preview.pending>0);
+    }catch(e){report.textContent='Falha na prévia: '+e.message;}
+  });
   sources.append(E('h4','Revisão em lote por fonte e tipo de nota'),E('p','A licença do software não concede por si só direitos sobre dados de terceiros. Nenhuma fonte em review_required é liberada automaticamente. IDs internos dos CSVs não são referências CAGEMATCH.','jc-note'),source,field,previewBtn,report,list,doc,cl,approval);
   panel.append(controls,stat,recent,sources);panel.addEventListener('toggle',()=>{if(panel.open)load();});host.append(panel);
 }
