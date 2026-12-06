@@ -322,3 +322,42 @@
 .jojo-ppv-audit-details summary{cursor:pointer;color:#e5d7fb;font-weight:700}
 .jojo-ppv-audit-details p{margin:6px 0;overflow-wrap:anywhere}
 @media(max-width:620px){.jojo-ppv-coverage-grid{grid-template-columns:1fr}.jojo-ppv-audit-tools label{min-width:100%}}
+
+
+/* PPV purchase offer: calendar date and Brasília start time side by side. */
+#jojoPpvAdminManager .jojo-ppv-event-date-pair {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 10px;
+  min-width: 0;
+}
+#jojoPpvAdminManager .jojo-ppv-event-date-pair label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+#jojoPpvAdminManager .jojo-ppv-create-event-from-search {
+  display: block;
+  width: 100%;
+  margin: 0 0 9px;
+  padding: 10px 12px;
+  border: 1px solid rgba(178,142,226,.55);
+  border-radius: 8px;
+  background: rgba(112,72,164,.2);
+  color: #f4eaff;
+  text-align: left;
+  font-weight: 700;
+  cursor: pointer;
+}
+#jojoPpvAdminManager .jojo-ppv-create-event-from-search:hover {
+  background: rgba(112,72,164,.38);
+}
+@media (max-width: 620px) {
+  #jojoPpvAdminManager .jojo-ppv-event-date-pair {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
