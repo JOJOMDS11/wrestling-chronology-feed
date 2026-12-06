@@ -608,7 +608,7 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
       const starts=e.event_starts_at?new Date(e.event_starts_at).getTime():NaN;
       if(Number.isFinite(starts))return starts>=now;
       const date=String(e.event_date||'').slice(0,10);
-      return /^\\d{4}-\\d{2}-\\d{2}$/.test(date)&&date>=today;
+      return /^\d{4}-\d{2}-\d{2}$/.test(date)&&date>=today;
     });
   }
   function fillSelects(){
