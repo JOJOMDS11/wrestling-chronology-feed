@@ -3581,29 +3581,33 @@ app.put('/api/admin/ppv/products/:id', requireAdminAuth, async (req, res) => {
     const description = ppvSafeText(req.body?.description || '', 2000);
     const priceRaw = req.body?.price_brl;
     const hasPrice = priceRaw != null && String(priceRaw).trim() !== '';
-    const cents = Math.round(Number(priceRaw) * 100);
+    const cents = Math.round(Number(String(priceRaw ?? '').trim().replace(/\\s/g, '').replace(',', '.')) * 100);
     const daysRaw = req.body?.access_days;
-    const days = daysRaw === '' || daysRaw == null ? null : Number(daysRaw);
-
+    const requestedDays = daysRaw === '' || daysRaw == null ? null : Number(daysRaw);
+    const monthsRaw = req.body?.access_months;
     if (!/^[0-9a-f-]{36}$/i.test(id)) {
         return res.status(400).json({ success: false, message: 'Produto inválido.' });
     }
     if (!name || !hasPrice || !Number.isInteger(cents) || cents < 0 || cents > 1000000 ||
-        (days != null && (!Number.isInteger(days) || days < 1 || days > 3650))) {
-        return res.status(400).json({ success: false, message: 'Informe nome e preço não negativo (R$ 0,00 = gratuito), com validade entre 1 e 3650 dias (ou deixe vazia quando permitido).' });
+        (requestedDays != null && (!Number.isInteger(requestedDays) || requestedDays < 1 || requestedDays > 3650))) {
+        return res.status(400).json({ success: false, message: 'Informe nome e preço igual ou maior que R$ 0,00, com validade em dias válida quando aplicável.' });
     }
 
     try {
         const current = await db.one('SELECT id, billing_type FROM public.ppv_products WHERE id=$1::uuid', [id]);
         if (!current) return res.status(404).json({ success: false, message: 'Oferta não encontrada.' });
-        if (current.billing_type === 'subscription' && days == null) {
-            return res.status(400).json({ success: false, message: 'Assinaturas precisam manter uma validade em dias.' });
+        const months = monthsRaw === '' || monthsRaw == null
+            ? (current.billing_type === 'subscription' && Number.isInteger(requestedDays) ? Math.ceil(requestedDays / 30) : null)
+            : Number.parseInt(monthsRaw, 10);
+        if (current.billing_type === 'subscription' && (!Number.isInteger(months) || months < 1 || months > 120)) {
+            return res.status(400).json({ success: false, message: 'Assinaturas precisam ter duração de 1 a 120 meses.' });
         }
+        const accessDays = current.billing_type === 'subscription' ? null : requestedDays;
         const product = await db.one(`UPDATE public.ppv_products
-            SET name=$2, description=$3, price_cents=$4, access_days=$5, updated_at=NOW()
+            SET name=$2, description=$3, price_cents=$4, access_days=$5, access_months=$6, updated_at=NOW()
             WHERE id=$1::uuid
-            RETURNING id, name, description, billing_type, scope_type, scope_key, event_id, price_cents, access_days, active`,
-            [id, name, description, cents, days]);
+            RETURNING id, name, description, billing_type, scope_type, scope_key, event_id, price_cents, access_days, access_months, active`,
+            [id, name, description, cents, accessDays, current.billing_type === 'subscription' ? months : null]);
         return res.json({ success: true, product });
     } catch (err) {
         console.error('[ADMIN PPV] edit product:', err.message);
