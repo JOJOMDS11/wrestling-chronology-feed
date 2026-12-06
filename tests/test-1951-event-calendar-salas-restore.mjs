@@ -39,7 +39,8 @@ test('an event outside the catalog can be typed, created from the offer search a
 
 test('SALAS create-room form remains the previous name + date/time + optional admin link flow', () => {
   assert.match(watchUi, /Criar sala ou entrar com código/);
-  assert.match(watchUi, /Nome da Watch Party/);
+  assert.match(watchUi, /NOME DA SALA/);
+  assert.match(watchUi, /nameLabel\.append\(E\('span', '', 'NOME DA SALA'\), name\)/);
   assert.match(watchUi, /startAt\.type = 'datetime-local'/);
   assert.match(watchUi, /DIA E HORÁRIO · BRASÍLIA/);
   assert.match(watchUi, /if \(rt\.jojoIsAdmin\(\)\) createBox\.append\(sourceLabel\)/);
