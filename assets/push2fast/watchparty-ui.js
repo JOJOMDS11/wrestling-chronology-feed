@@ -3,7 +3,6 @@ export function mountWatchParty(rt, root, options = {}) {
   const B = (label, fn, cls = 'act') => rt.jcButton(label, fn, cls);
   const api = (action, data = {}) => rt.jcCall('jojo_watchparty_' + action, data);
   const token = rt.jojoMemberSession?.token;
-  const schedulePrefix = '[[JOJO_WATCHPARTY_SCHEDULE]]';
   let room = '', party = null, alive = true, busy = false, tab = 'chat', timer = null, listTimer = null;
   let catalog = null, catalogPromise = null, query = '', draft = '', follow = false, hostSyncAt = 0, activeItemKey = '', roomSignal = '', searchRenderGeneration = 0, searchPageState = 1, searchCompany = '', searchYear = '';
   let autoAdvanceBusy = false;
@@ -492,50 +491,16 @@ export function mountWatchParty(rt, root, options = {}) {
     name.setAttribute('aria-label', 'Nome da Watch Party');
     const nameLabel = E('label', 'jwpm-create-label');
     nameLabel.append(E('span', '', 'NOME DA SALA'), name);
-    const startAt = E('input'); startAt.type = 'datetime-local'; startAt.required = true;
-    startAt.setAttribute('aria-label', 'Data e horário da transmissão');
-    const startLabel = E('label', 'jwpm-create-label');
-    startLabel.append(E('span', '', 'DIA E HORÁRIO · BRASÍLIA'), startAt);
-    const source = E('input'); source.type = 'url'; source.maxLength = 1500;
-    source.placeholder = 'Cole o link do YouTube ou de outro player (opcional)';
-    source.setAttribute('aria-label', 'Link da transmissão');
-    const sourceLabel = E('label', 'jwpm-create-label');
-    sourceLabel.append(E('span', '', 'LINK DA TRANSMISSÃO'), source);
     const create = E('button', 'act primary', '＋ Nova Watch Party'); create.type = 'submit';
     createBox.append(
       E('h3', '', 'Nova Watch Party'),
-      E('p', 'jc-note', 'Informe o nome e o horário. Cole um link para começar por ele ou deixe em branco e escolha um vídeo do acervo depois de abrir a sala.'),
-      nameLabel, startLabel
+      E('p', 'jc-note', 'Informe apenas o nome da sala. Depois de abrir, escolha um vídeo do acervo e convide seus amigos pelo código.'),
+      nameLabel,
+      create
     );
-    if (rt.jojoIsAdmin()) createBox.append(sourceLabel);
-    createBox.append(create);
     createBox.onsubmit = async event => {
       event.preventDefault();
       if (busy) return;
-      let sourceUrl = '';
-      if (source.value.trim()) {
-        try {
-          const parsed = new URL(source.value.trim());
-          if (parsed.protocol !== 'https:' || parsed.username || parsed.password) throw new Error();
-          sourceUrl = parsed.href;
-        } catch (_) {
-          say('Cole um link HTTPS válido do YouTube ou de um player público.');
-          return;
-        }
-      }
-      if (sourceUrl && !rt.jojoIsAdmin()) {
-        say('Links externos são adicionados pelo administrador. Você pode escolher um vídeo do acervo depois de abrir a sala.');
-        return;
-      }
-      let scheduledAt;
-      try {
-        const parsedDate = new Date(startAt.value + ':00-03:00');
-        if (!startAt.value || !Number.isFinite(parsedDate.getTime())) throw new Error();
-        scheduledAt = parsedDate.toISOString();
-      } catch (_) {
-        say('Informe a data e o horário da transmissão.');
-        return;
-      }
       busy = true; create.disabled = true;
       try {
         const created = await api('create', {
@@ -543,36 +508,11 @@ export function mountWatchParty(rt, root, options = {}) {
           is_private: true,
           password: ''
         });
-        let nextParty = created.party;
+        const nextParty = created.party;
         const roomId = String(nextParty?.room || '');
         if (!roomId) throw new Error('A Oracle criou a sala, mas não retornou o código.');
-        let scheduleError = '';
-        try {
-          const scheduled = await api('send', { room: roomId, text: schedulePrefix + scheduledAt });
-          nextParty = scheduled.party || nextParty;
-        } catch (error) {
-          scheduleError = error.message;
-        }
-        if (sourceUrl) {
-          try {
-            const queued = await api('queue_add', {
-              room: roomId, type: 'external',
-              title: name.value.trim().slice(0, 180) || 'Transmissão',
-              source_url: sourceUrl
-            });
-            nextParty = queued.party || nextParty;
-          } catch (error) {
-            enter(nextParty);
-            say('A sala foi criada, mas o link não entrou na fila: ' + error.message);
-            return;
-          }
-        }
         enter(nextParty);
-        say(scheduleError
-          ? 'Sala criada, mas o horário não foi salvo: ' + scheduleError
-          : sourceUrl
-            ? 'Watch Party criada. O link já entrou na fila para todos.'
-            : 'Watch Party criada. Agora escolha um vídeo do acervo na fila ou adicione uma fonte.');
+        say('Sala criada. Agora escolha um vídeo do acervo na fila e compartilhe o código com seus amigos.');
       } catch (error) {
         say(error.message);
       } finally {
