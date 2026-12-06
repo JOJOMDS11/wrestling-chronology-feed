@@ -900,7 +900,7 @@ function ppvLibraryAuth(adminOnly = false) {
         }
     };
 }
-async async function ppvMemberHasEventAccess(memberId, event) {
+async function ppvMemberHasEventAccess(memberId, event) {
     if (!event || event.archived_at ||
         (event.access_close_at && new Date(event.access_close_at).getTime() <= Date.now()) ||
         (event.watch_ended_at && new Date(event.watch_ended_at).getTime() <= Date.now())) return null;
