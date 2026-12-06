@@ -54,8 +54,9 @@ def process(db,idx,e,card,known,approved,refs,now):
 
 def refresh(db,eid,now,queue_on_busy=True):
     with lock:
-        result=process(db,idx,e,card,known,approved,refs,now)
-        return result
+        with closing(index):
+            result=process(db,idx,e,card,known,approved,refs,now)
+            return result
 """
 
 
