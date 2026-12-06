@@ -611,7 +611,7 @@ app.post('/api/ppv/session/exchange', async (req, res) => {
         if (productId) {
             const product = await db.one(`SELECT p.id FROM public.ppv_products p
                 LEFT JOIN public.ppv_events e ON e.event_id = p.event_id
-                WHERE p.id = $1::uuid AND p.active = TRUE AND (p.event_id IS NULL OR e.sale_enabled = TRUE)`, [productId]);
+                WHERE p.id = $1::uuid AND p.active = TRUE AND p.deleted_at IS NULL AND (p.event_id IS NULL OR e.sale_enabled = TRUE)`, [productId]);
             if (!product) return res.status(404).json({ success: false, message: 'Este produto PPV não está disponível.' });
         }
         const ticket = ppvRandomToken();
@@ -751,6 +751,10 @@ app.get('/api/ppv/catalog', async (_req, res) => {
             FROM public.ppv_products p LEFT JOIN public.ppv_events e ON e.event_id = p.event_id
             WHERE p.active = TRUE AND p.deleted_at IS NULL AND (p.event_id IS NULL OR e.sale_enabled = TRUE)
               AND (e.publish_at IS NULL OR e.publish_at <= NOW())
+              AND (p.billing_type <> 'subscription' OR p.scope_type <> 'custom' OR EXISTS (
+                  SELECT 1 FROM jsonb_array_elements(p.coverage_rules) AS rule
+                  WHERE rule->>'type' IN ('company','show','event_kind','event')
+              ))
             ORDER BY e.featured DESC, e.display_order ASC, e.event_starts_at ASC NULLS LAST, e.event_date ASC NULLS LAST, p.created_at DESC`);
         res.set('Cache-Control', 'public, max-age=30, stale-while-revalidate=60');
         res.json({ success: true, products: products.map(p => ({ ...p, price_brl: Number(p.price_cents) / 100 })) });
@@ -762,9 +766,12 @@ app.get('/api/ppv/catalog', async (_req, res) => {
 
 app.get('/api/ppv/my-access', ppvRequireSession, async (req, res) => {
     try {
-        const rows = await db.rows(`SELECT a.id, a.event_id, a.scope_type, a.scope_key, a.source,
-                a.valid_from, a.valid_until, a.status, a.note, e.title AS event_title, e.event_date, e.poster_url
+        const rows = await db.rows(`SELECT a.id, a.event_id, a.scope_type, a.scope_key, a.source, a.product_id,
+                a.coverage_rules, a.valid_from, a.valid_until, a.status, a.note,
+                p.name AS product_name, p.billing_type, p.coverage_rules AS product_coverage_rules,
+                e.title AS event_title, e.event_date, e.poster_url
             FROM public.ppv_entitlements a LEFT JOIN public.ppv_events e ON e.event_id = a.event_id
+            LEFT JOIN public.ppv_products p ON p.id = a.product_id
             WHERE a.member_id = $1 AND a.status = 'active' AND a.valid_from <= NOW()
               AND (a.valid_until IS NULL OR a.valid_until > NOW())
             ORDER BY a.created_at DESC`, [req.ppvSession.member_id]);
@@ -1353,10 +1360,13 @@ app.post('/api/tv/purchase/start', ppvTvRequireDevice, async (req, res) => {
     const productId = String(req.body?.product_id || '');
     if (!/^[0-9a-f-]{36}$/i.test(productId)) return res.status(400).json({ success: false, message: 'Oferta PPV inválida.' });
     try {
-        const product = await db.one(`SELECT p.id, p.name, p.event_id FROM public.ppv_products p
+        const product = await db.one(`SELECT p.id, p.name, p.event_id, p.price_cents FROM public.ppv_products p
             LEFT JOIN public.ppv_events e ON e.event_id=p.event_id
-            WHERE p.id=$1::uuid AND p.active=TRUE AND (p.event_id IS NULL OR e.sale_enabled=TRUE)`, [productId]);
+            WHERE p.id=$1::uuid AND p.active=TRUE AND p.deleted_at IS NULL AND (p.event_id IS NULL OR e.sale_enabled=TRUE)`, [productId]);
         if (!product) return res.status(404).json({ success: false, message: 'Esta oferta PPV não está disponível.' });
+        if (Number(product.price_cents) <= 0) {
+            return res.status(409).json({ success: false, code: 'PPV_FREE_ACCESS', message: 'Esta oferta é gratuita e não precisa de PIX. Libere o acesso pela JOJO Library.' });
+        }
         const ticket = ppvRandomToken();
         await db.rows(`INSERT INTO public.ppv_login_tickets
             (ticket_hash, member_id, member_name, product_id, oracle_token_ciphertext, expires_at)
@@ -2367,7 +2377,7 @@ app.post('/api/ppv/library/free-access', ppvLibraryAuth(false), async (req, res)
             return res.status(409).json({ success: false, message: 'Esta oferta não é gratuita.' });
         }
         const coverage = normalizePpvCoverageRules(product.coverage_rules);
-        if (product.scope_type === 'custom' && coverage.length === 0) {
+        if (product.scope_type === 'custom' && !coverage.some(rule => ['company', 'show', 'event_kind', 'event'].includes(rule.type))) {
             return res.status(409).json({ success: false, message: 'Este plano ainda não foi vinculado a nenhum evento.' });
         }
         const result = await db.tx(async client => {
