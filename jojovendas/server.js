@@ -190,11 +190,15 @@ function ppvCoverageMatches(event, rules) {
 }
 function ppvEntitlementCoversEvent(entitlement, event) {
     const rules = ppvCoverageRules(entitlement?.coverage_rules);
-    if (rules.length) return ppvCoverageMatches(event, rules);
+    const eventId = String(event?.event_id || '');
+    if (rules.some(rule => rule.type === 'exclude_event' && rule.event_id === eventId)) return false;
+    if (rules.some(rule => rule.type === 'event' && rule.event_id === eventId)) return true;
+    const hasBroadRules = rules.some(rule => ['company','show','event_kind'].includes(rule.type));
+    if (hasBroadRules) return ppvCoverageMatches(event, rules);
     const key = ppvNormalizeKey(entitlement?.scope_key);
     const company = ppvNormalizeKey(event?.company);
     const show = ppvNormalizeKey(event?.show_name);
-    if (entitlement?.scope_type === 'event') return String(entitlement?.event_id || '') === String(event?.event_id || '');
+    if (entitlement?.scope_type === 'event') return String(entitlement?.event_id || '') === eventId;
     if (entitlement?.scope_type === 'company') return key === company;
     if (['show','team'].includes(String(entitlement?.scope_type || ''))) {
         return key === ppvNormalizeKey(String(event?.company || '') + ':' + String(event?.show_name || '')) || key === show;
