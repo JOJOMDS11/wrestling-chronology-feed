@@ -187,9 +187,12 @@
           id:`owned-${access.id}`,event_id:access.event_id,name:access.product_name||access.event_title||'Acesso PPV',
           company:access.company||'',event_title:access.event_title||access.product_name||'Acesso PPV',description:access.product_description||access.note||'Acesso adquirido e vinculado à sua conta JOJO.',
           billing_type:access.billing_type||'single',scope_type:access.scope_type,scope_key:access.scope_key,
-          price_cents:access.price_cents,poster_url:access.poster_url||access.event_poster_url||access.image_url||'',event_date:access.event_date,
-          event_starts_at:access.event_starts_at,access_open_at:access.access_open_at,access_close_at:access.access_close_at,
-          watch_enabled:access.watch_enabled,featured:access.featured,library_card_id:access.library_card_id||'',wikipedia_url:access.wikipedia_url||'',isOwnedHistory:true
+          price_cents:access.price_cents,image_url:access.image_url||access.product_image_url||'',
+          poster_url:access.poster_url||access.event_poster_url||access.image_url||'',event_date:access.event_date,
+          event_starts_at:access.event_starts_at,event_type:access.event_type,
+          access_open_at:access.access_open_at,access_close_at:access.access_close_at,
+          watch_enabled:access.watch_enabled,watch_ended_at:access.watch_ended_at,archived_at:access.archived_at,
+          featured:access.featured,library_card_id:access.library_card_id||'',wikipedia_url:access.wikipedia_url||'',isOwnedHistory:true
         });
       }
       // Recover event artwork from the shared event feed when a PPV product has no saved cover.
