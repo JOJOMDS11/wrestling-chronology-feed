@@ -184,7 +184,7 @@ async function ppvSyncCatalogFromOfficial() {
     for (const ev of feed) {
         const eventId = ppvSafeText(ev.id, 220), title = ppvSafeText(ev.title || ev.show, 255);
         const date = String(ev.date || '').slice(0, 10);
-        if (!eventId || !title || !/^\d{4}-\\d{2}-\\d{2}$/.test(date)) continue;
+        if (!eventId || !title || !/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
         const company = ppvSafeText(ev.company || 'other', 60).toLowerCase();
         const showName = ppvSafeText(ev.show || '', 160);
         const posterValue = ev.poster || ev.thumbnail || ev.cover_url || ev.card_url || '';
