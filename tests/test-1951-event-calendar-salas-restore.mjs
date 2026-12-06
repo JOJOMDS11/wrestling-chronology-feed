@@ -54,7 +54,7 @@ test('SALAS creates a simple friend room with only its name; videos are selected
   assert.match(watchUi, /Agora escolha um vídeo do acervo/);
   assert.match(watchUi, /password: secret/);
   assert.match(watchUi, /password: joinPassword\.value/);
-  assert.match(watch, /watchparty-ui\.js\?v=20261206megapatch1/);
+  assert.match(watch, /watchparty-ui\.js\?v=20261206hostsync1/);
 });
 
 test('PPVs ended by auto-close move to the public archive and are removed from active offers', () => {
