@@ -608,12 +608,13 @@ def research_event(company, source_metadata, fetcher=None, now=None, cagematch_f
     # CAGEMATCH is a structured event database, unlike Google News RSS.
     # Search it directly when the company's promotion profile ID is known.
     cagematch_event = None
-    try:
-        cagematch_event = _lookup_cagematch_event(
-            company, raw_title, source_metadata, fetcher=cagematch_fetcher
-        )
-    except Exception as exc:
-        errors.append('CAGEMATCH:' + type(exc).__name__)
+    if cagematch_fetcher is not None or fetcher is None:
+        try:
+            cagematch_event = _lookup_cagematch_event(
+                company, raw_title, source_metadata, fetcher=cagematch_fetcher
+            )
+        except Exception as exc:
+            errors.append('CAGEMATCH:' + type(exc).__name__)
 
     # Deduplicate on the original article URL.
     seen = set()
