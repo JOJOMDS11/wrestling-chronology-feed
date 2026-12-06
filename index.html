@@ -127,9 +127,9 @@
   <section class="jojo-ppv-admin-block"><h3>🖥️ Sessões JOJO WATCH ativas</h3><p class="jojo-ppv-admin-help">Até duas sessões de visualização por membro. Sessões administrativas de configuração não consomem esse limite.</p><div id="jojoPpvSessionsRows"></div></section>
   <dialog id="jojoPpvEventDialog"><form id="jojoPpvEventForm">
     <p class="eyebrow">JOJO PPV · EVENTO</p><h2 id="jojoPpvEventDialogTitle">Cadastrar evento</h2>
-    <label>Empresa<input id="jojoPpvCompany" type="text" autocomplete="off" required maxlength="60" placeholder="Digite qualquer empresa"></label>
-    <label>Show / marca<input id="jojoPpvShow" type="text" autocomplete="off" maxlength="160" placeholder="Digite livremente o show ou deixe em branco"></label>
-    <label class="wide">Nome do evento<input id="jojoPpvTitle" type="text" autocomplete="off" required maxlength="255" placeholder="Digite qualquer nome: Dynamite, Collision, PPV, especial, luta…"></label>
+    <label>Empresa<input id="jojoPpvCompany" type="text" autocomplete="off" required maxlength="60" placeholder="Digite a empresa ou competição (ex.: WWE, Brasileirão)"></label>
+    <label>Show / marca<input id="jojoPpvShow" type="text" autocomplete="off" maxlength="160" placeholder="Digite o show, marca ou confronto (ex.: Inter x Aimoré)"></label>
+    <label class="wide">Nome do evento<input id="jojoPpvTitle" type="text" autocomplete="off" required maxlength="255" placeholder="Ex.: Inter x Aimoré, Dynamite, Collision, PPV…"></label>
     <p class="wide jojo-ppv-admin-help">O nome é livre: digite diretamente qualquer evento. A busca de dados abaixo é opcional e não limita o que você pode cadastrar.</p>
     <label>Tipo de evento<select id="jojoPpvEventType"><option value="weekly">Show semanal</option><option value="ppv">PPV / Premium Live Event</option><option value="special">Especial</option></select></label>
     <div class="wide jojo-ppv-cover-tools"><button type="button" id="jojoPpvLookupEvent">🔎 Buscar dados pelo nome</button><div id="jojoPpvEventLookupResults" aria-live="polite"></div></div>
