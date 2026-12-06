@@ -145,7 +145,8 @@ class EventResearchEvidenceTests(unittest.TestCase):
             raise urllib.error.HTTPError(url, 307, 'Redirect', {}, None)
         result = research_event('cmll', {'title': TITLE},
                                 fetcher=lambda query: empty,
-                                cagematch_fetcher=blocked)
+                                cagematch_fetcher=blocked,
+                                allow_verified_records=True)
         self.assertEqual(result['title'], 'CMLL Rey Del Inframundo 2026')
         self.assertEqual(result['date'], '2026-10-30')
         self.assertEqual(result['venue'], 'Arena México')
