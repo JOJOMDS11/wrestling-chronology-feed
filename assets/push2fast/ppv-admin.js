@@ -101,7 +101,9 @@
       let createdEventOffer=false,createdFreeEventOffer=false;
       if($('jojoPpvCreateOffer')?.checked){
         const mode=$('jojoPpvEventOfferType').value,company=String(saved.company||payload.company||'').trim().toLowerCase(),showName=String(saved.show_name||payload.show_name||'').trim();
-        const price=Number(String($('jojoPpvEventOfferPrice').value||'').replace(',','.'));
+        const rawPrice=String($('jojoPpvEventOfferPrice').value||'').trim();
+        if(!rawPrice)throw Error('Evento salvo. Informe o preço. Use 0,00 para liberar gratuitamente.');
+        const price=Number(rawPrice.replace(',','.'));
         if(!company)throw Error('Evento salvo. Informe a empresa antes de criar a oferta.');
         if(!Number.isFinite(price)||price<0)throw Error('Evento salvo. O preço não pode ser negativo. Use R$ 0,00 para liberar gratuitamente.');
         const subscription=mode!=='single',months=Number($('jojoPpvEventOfferMonths').value||1);
@@ -190,7 +192,9 @@
     try{
       syncNewProductMode('init');
       const scope=$('jojoPpvScope').value,billing=$('jojoPpvBilling').value;
-      const price=Number(String($('jojoPpvPrice').value).replace(',','.'));
+      const rawPrice=String($('jojoPpvPrice').value||'').trim();
+      if(!rawPrice)throw Error('Informe o preço. Use 0,00 para liberar gratuitamente.');
+      const price=Number(rawPrice.replace(',','.'));
       if(!Number.isFinite(price)||price<0)throw Error('O preço não pode ser negativo. Use R$ 0,00 para liberar gratuitamente.');
       if(billing==='single'&&!$('jojoPpvProductEvent').value)throw Error('Selecione o evento para a compra única.');
       const coverageRules=scope==='custom'?collectCoverage('jojoPpvCoverageOptions'): [];
