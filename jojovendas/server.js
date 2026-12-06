@@ -3554,7 +3554,9 @@ app.put('/api/admin/ppv/products/:id', requireAdminAuth, async (req, res) => {
     const id = String(req.params.id || '');
     const name = ppvSafeText(req.body?.name, 255);
     const description = ppvSafeText(req.body?.description || '', 2000);
-    const cents = Math.round(Number(req.body?.price_brl) * 100);
+    const priceRaw = req.body?.price_brl;
+    const hasPrice = priceRaw != null && String(priceRaw).trim() !== '';
+    const cents = Math.round(Number(priceRaw) * 100);
     const daysRaw = req.body?.access_days;
     const days = daysRaw === '' || daysRaw == null ? null : Number(daysRaw);
 
