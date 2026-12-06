@@ -616,13 +616,9 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
       const date=String(e.event_date||'').slice(0,10);
       return /^\d{4}-\d{2}-\d{2}$/.test(date)?Date.parse(date+'T00:00:00-03:00'):Number.MAX_SAFE_INTEGER;
     };
-    // Keep a live transmission visible first, then show the next event by
-    // its real Brasília start time instead of relying on the API's insert order.
-    return events.sort((a,b)=>{
-      const liveA=a.watch_enabled===true?0:1,liveB=b.watch_enabled===true?0:1;
-      return liveA-liveB||eventStamp(a)-eventStamp(b)||
-        String(a.title||'').localeCompare(String(b.title||''),'pt-BR');
-    });
+    // Strict chronological order: the soonest upcoming show always comes first.
+    return events.sort((a,b)=>eventStamp(a)-eventStamp(b)||
+      String(a.title||'').localeCompare(String(b.title||''),'pt-BR'));
   }
   function fillSelects(){
     const entries=futureEvents();
