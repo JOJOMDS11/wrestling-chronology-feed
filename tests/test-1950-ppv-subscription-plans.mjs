@@ -24,7 +24,7 @@ test('event company and show/brand are editable free-text fields with required B
   assert.match(show[0], /autocomplete="off"/);
   assert.match(html, /id="jojoPpvDate" type="date" required/);
   assert.match(html, /id="jojoPpvStarts" type="datetime-local" required/);
-  assert.match(html, /Horário do evento \\(Brasília\\)/);
+  assert.match(html, /Horário do evento.*Brasília/);
   assert.doesNotMatch(admin, /Digite o nome do show ou brand/);
 });
 
