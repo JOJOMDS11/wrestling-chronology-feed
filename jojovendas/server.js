@@ -1453,7 +1453,7 @@ app.get('/api/ppv/library/my-access', ppvLibraryAuth(false), async (req, res) =>
         const grants = await db.rows(\`SELECT a.id, a.member_id, a.member_name, a.event_id, a.scope_type, a.scope_key,
                 a.coverage_rules, a.source, a.valid_from, a.valid_until, a.status, a.note, a.product_id,
                 p.name AS product_name, p.description AS product_description, p.price_cents,
-                p.billing_type, p.image_url AS product_image_url
+                p.billing_type, p.image_url, p.image_url AS product_image_url
             FROM public.ppv_entitlements a LEFT JOIN public.ppv_products p ON p.id=a.product_id
             WHERE a.member_id=$1 AND a.status='active'
             ORDER BY a.created_at DESC LIMIT 2000\`, [String(req.ppvLibraryMember.id)]);
