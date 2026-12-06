@@ -30,6 +30,8 @@ test('server saves zero-cent PPV products and blocks negative prices', () => {
   assert.match(admin, /if\(!rawPrice\)/);
   assert.match(server, /cents < 0/);
   assert.doesNotMatch(server, /cents < 100/);
+  const legacy = server.slice(server.indexOf("app.post('/api/admin/ppv/products'"), server.indexOf("app.post('/api/admin/ppv/products/:id/toggle'"));
+  assert.equal((legacy.match(/const hasPrice = priceRaw/g)||[]).length, 2, 'legacy create and edit handlers must both validate explicit prices');
 });
 
 test('active members can claim zero-price offers without generating a PIX order', () => {
