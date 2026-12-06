@@ -1532,8 +1532,8 @@ app.get('/api/library/ppv-admin/dashboard', ppvLibraryAuth(true), async (_req, r
         const purchases = await db.rows(\`SELECT o.id AS order_id, o.jojo_member_id AS member_id,
                 o.customer_name AS member_name, o.customer_email, o.status AS order_status,
                 o.price_brl, o.payment_id, o.created_at AS purchased_at, o.paid_at,
-                p.id AS product_id, p.name AS product_name, p.billing_type, p.scope_type, p.scope_key,
-                e.event_id, e.title AS event_title, e.event_type, e.company, e.show_name,
+                p.id AS product_id, p.name AS product_name, p.billing_type, p.scope_type, p.scope_key, p.coverage_rules,
+                a.coverage_rules AS entitlement_coverage_rules, e.event_id, e.title AS event_title, e.event_type, e.company, e.show_name,
                 a.id AS entitlement_id, a.status AS access_status, a.valid_from, a.valid_until
             FROM public.pix_orders o
             LEFT JOIN public.ppv_products p ON p.id = o.ppv_product_id
