@@ -819,6 +819,13 @@ app.post('/api/ppv/create-order', ppvRequireSession, async (req, res) => {
             (product.watch_ended_at && new Date(product.watch_ended_at).getTime() <= Date.now())))) {
             return res.status(404).json({ success: false, message: 'Produto PPV indisponível ou evento encerrado.' });
         }
+        if (Number(product.price_cents) <= 0) {
+            return res.status(409).json({
+                success: false,
+                code: 'PPV_FREE_ACCESS',
+                message: 'Esta oferta é gratuita. Use “Acessar gratuitamente” na JOJO Library; nenhum PIX será criado.'
+            });
+        }
         await db.rows('SELECT id, order_kind, jojo_member_id, ppv_product_id, ppv_event_id FROM public.pix_orders LIMIT 0');
         await db.rows('SELECT id, source_order_id FROM public.ppv_entitlements LIMIT 0');
         const orderId = crypto.randomUUID();
@@ -1786,14 +1793,14 @@ app.post('/api/library/ppv-admin/products/save', ppvLibraryAuth(true), async (re
     const months = monthsRaw === '' || monthsRaw == null ? null : Number.parseInt(monthsRaw, 10);
     const imageUrl = String(req.body?.image_url || '').trim();
     const eventDate = String(req.body?.event_date || '').trim();
-    if (!name || !scope || !scopeKey || !Number.isInteger(cents) || cents < 100 || cents > 1000000 ||
+    if (!name || !scope || !scopeKey || !Number.isInteger(cents) || cents < 0 || cents > 1000000 ||
         (days != null && (!Number.isInteger(days) || days < 1 || days > 3650)) ||
         (billing === 'single' && (scope !== 'event' || months != null)) ||
         (billing === 'subscription' && (scope === 'event' || days != null || !Number.isInteger(months) || months < 1 || months > 120)) ||
         (imageUrl && (!/^https:\/\//i.test(imageUrl) || imageUrl.length > 2000)) ||
         (scope === 'event' && !eventId) ||
         (scope === 'custom' && (billing !== 'subscription' || !coverageRules.some(rule => !['event','exclude_event'].includes(rule.type))))) {
-        return res.status(400).json({ success: false, message: 'Dados inválidos. Compra única exige evento; assinatura exige duração de 1 a 120 meses e cobertura selecionada.' });
+        return res.status(400).json({ success: false, message: 'Dados inválidos. O preço não pode ser negativo; R$ 0,00 representa uma oferta gratuita. Compra única exige evento; assinatura exige duração de 1 a 120 meses e cobertura selecionada.' });
     }
     try {
         if (eventId) {
@@ -1981,6 +1988,61 @@ app.post('/api/library/ppv-admin/grants/revoke', ppvLibraryAuth(true), async (re
     } catch (err) {
         console.error('[PPV LIBRARY ADMIN] revoke:', err.message);
         res.status(500).json({ success: false, message: 'Não foi possível revogar o acesso.' });
+    }
+});
+
+// Free PPV offer claim. Any active JOJO Library member can claim a R$ 0.00 offer without PIX.
+app.post('/api/ppv/library/free-access', ppvLibraryAuth(false), async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    const productId = String(req.body?.product_id || '');
+    if (!/^[0-9a-f-]{36}$/i.test(productId)) {
+        return res.status(400).json({ success: false, message: 'Oferta gratuita inválida.' });
+    }
+    try {
+        await ppvEnsureCoverageSchema();
+        await ppvArchiveEndedEvents();
+        const product = await db.one(`SELECT p.id,p.name,p.price_cents,p.billing_type,p.scope_type,p.scope_key,
+                p.event_id,p.access_days,p.access_months,p.coverage_rules,p.active,p.deleted_at,
+                e.sale_enabled,e.archived_at,e.access_close_at,e.watch_ended_at
+            FROM public.ppv_products p
+            LEFT JOIN public.ppv_events e ON e.event_id=p.event_id
+            WHERE p.id=$1::uuid AND p.active=TRUE AND p.deleted_at IS NULL`, [productId]);
+        if (!product || Number(product.price_cents) !== 0) {
+            return res.status(409).json({ success: false, message: 'Esta oferta não é gratuita ou não está disponível.' });
+        }
+        if (product.event_id && (!product.sale_enabled || product.archived_at ||
+            (product.access_close_at && new Date(product.access_close_at).getTime() <= Date.now()) ||
+            (product.watch_ended_at && new Date(product.watch_ended_at).getTime() <= Date.now()))) {
+            return res.status(410).json({ success: false, message: 'Este evento gratuito já foi encerrado.' });
+        }
+        const memberId = String(req.ppvLibraryMember.id);
+        const memberName = ppvSafeText(req.ppvLibraryMember.name, 120);
+        const result = await db.tx(async client => {
+            await client.query('SELECT pg_advisory_xact_lock(hashtext($1)::bigint)', [`ppv-free:${memberId}:${productId}`]);
+            const existing = await client.query(`SELECT id,valid_until FROM public.ppv_entitlements
+                WHERE member_id=$1 AND product_id=$2::uuid AND status='active'
+                  AND valid_from<=NOW() AND (valid_until IS NULL OR valid_until>NOW())
+                ORDER BY created_at DESC LIMIT 1`, [memberId,productId]);
+            if (existing.rows.length) return { grant:existing.rows[0], already:true };
+            const inserted = await client.query(`INSERT INTO public.ppv_entitlements
+                (id,member_id,member_name,event_id,scope_type,scope_key,source,product_id,
+                 coverage_rules,valid_from,valid_until,created_by,note)
+                VALUES ($1,$2,$3,$4,$5,$6,'manual',$7,$8::jsonb,NOW(),
+                    CASE WHEN $9::integer IS NOT NULL THEN NOW()+($9 || ' months')::interval
+                         WHEN $10::integer IS NOT NULL THEN NOW()+($10 || ' days')::interval
+                         ELSE NULL END,
+                    'FREE_OFFER',$11)
+                RETURNING id,member_id,event_id,scope_type,scope_key,valid_from,valid_until,status`,
+                [crypto.randomUUID(),memberId,memberName,product.event_id,product.scope_type,product.scope_key,
+                 product.id,JSON.stringify(product.coverage_rules||[]),product.access_months,product.access_days,
+                 'Acesso gratuito R$ 0,00 · '+ppvSafeText(product.name,180)]);
+            return { grant:inserted.rows[0], already:false };
+        });
+        return res.json({ success:true, already:result.already, grant:result.grant,
+            message:result.already?'Acesso gratuito já estava liberado.':'Acesso gratuito liberado sem pagamento.' });
+    } catch (err) {
+        console.error('[PPV FREE ACCESS] claim:', err.message);
+        return res.status(503).json({ success:false, message:'Não foi possível registrar o acesso gratuito. Tente novamente.' });
     }
 });
 
