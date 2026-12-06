@@ -1005,8 +1005,20 @@ async function ppvTvResolveDeviceToken(rawToken) {
     if (!device) return null;
 
     const oracleToken = ppvDecryptOracleToken(device.oracle_token_ciphertext);
-    const member = await ppvVerifyLibraryMember(oracleToken);
-    if (!member || String(member.id) !== String(device.member_id) || member.active === false) {
+    // A device-token lookup must not revoke the TV when Oracle is temporarily
+    // unavailable or returns an incomplete payload. Only a confirmed inactive
+    // member or a different member_id is grounds for actual device revocation.
+    const oracleResponse = await axios.post(PPV_ORACLE_API, {
+        action: 'me',
+        token: oracleToken,
+    }, { timeout: 12000, headers: ppvOracleServiceHeaders() });
+    const member = oracleResponse.data?.member;
+    if (!member || member.id == null) {
+        const error = new Error('A Oracle não confirmou os dados do membro para esta TV.');
+        error.code = 'PPV_TV_ORACLE_UNVERIFIED';
+        throw error;
+    }
+    if (String(member.id) !== String(device.member_id) || member.active === false) {
         await db.rows(`UPDATE public.jojo_tv_devices SET revoked_at = NOW()
             WHERE device_id = $1 AND revoked_at IS NULL`, [device.device_id]);
         return null;
@@ -1022,18 +1034,30 @@ async function ppvTvResolveDeviceToken(rawToken) {
 async function ppvTvRequireDevice(req, res, next) {
     res.set('Cache-Control', 'no-store');
     const bearer = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
-    if (!bearer) return res.status(401).json({ success: false, message: 'Conecte esta televisão à sua conta JOJO.' });
+    if (!bearer) return res.status(401).json({
+        success: false, code: 'TV_DEVICE_TOKEN_REQUIRED',
+        message: 'Conecte esta televisão à sua conta JOJO.'
+    });
     try {
         const device = await ppvTvResolveDeviceToken(bearer);
-        if (!device) return res.status(401).json({ success: false, message: 'Sessão desta TV inválida ou expirada. Conecte novamente.' });
+        if (!device) return res.status(401).json({
+            success: false, code: 'TV_DEVICE_INVALID',
+            message: 'O vínculo desta TV foi revogado ou expirou. Conecte novamente.'
+        });
         req.ppvTvDevice = device;
         next();
     } catch (err) {
-        if ([401, 403].includes(err.response?.status)) {
-            return res.status(401).json({ success: false, message: 'Sua conta JOJO precisa ser conectada novamente.' });
+        if ([401, 403].includes(err.response?.status) || err.code === 'PPV_TV_ORACLE_UNVERIFIED') {
+            return res.status(503).json({
+                success: false, code: 'JOJO_ORACLE_VALIDATION_UNAVAILABLE',
+                message: 'A Oracle não conseguiu validar a conta agora. O vínculo desta TV foi preservado; tente novamente.'
+            });
         }
-        console.error('[JOJO TV] device auth unavailable:', Number(err.response?.status || 0) || 'upstream_error');
-        return res.status(503).json({ success: false, message: 'Não foi possível validar a sessão desta TV agora.' });
+        console.error('[JOJO TV] device auth unavailable:', Number(err.response?.status || 0) || err.code || 'upstream_error');
+        return res.status(503).json({
+            success: false, code: 'TV_AUTH_BACKEND_UNAVAILABLE',
+            message: 'Não foi possível validar a sessão desta TV agora. O vínculo foi preservado.'
+        });
     }
 }
 
@@ -1492,7 +1516,10 @@ app.get('/api/tv/legendary', ppvTvRateLimit('legendary', 40, 15 * 60 * 1000), pp
     res.set('Cache-Control', 'no-store');
     const oracleToken = String(req.ppvTvDevice?.oracle_token || '');
     if (!/^jm1_[A-Za-z0-9_-]{43}$/.test(oracleToken)) {
-        return res.status(401).json({ success: false, message: 'A conta JOJO desta TV precisa ser conectada novamente.' });
+        return res.status(503).json({
+            success: false, code: 'LEGENDARY_ORACLE_TOKEN_UNAVAILABLE',
+            message: 'A consulta Oracle não está disponível. O vínculo desta TV foi preservado.'
+        });
     }
     try {
         const critic = await axios.post(PPV_ORACLE_API, {
@@ -1500,7 +1527,7 @@ app.get('/api/tv/legendary', ppvTvRateLimit('legendary', 40, 15 * 60 * 1000), pp
             token: oracleToken,
         }, {
             timeout: 20000,
-            headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+            headers: ppvOracleServiceHeaders(),
         });
         const rows = Array.isArray(critic.data?.rows) ? critic.data.rows : null;
         if (!rows) {
@@ -1516,14 +1543,13 @@ app.get('/api/tv/legendary', ppvTvRateLimit('legendary', 40, 15 * 60 * 1000), pp
                 token: oracleToken,
             }, {
                 timeout: 15000,
-                headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+                headers: ppvOracleServiceHeaders(),
             });
             if (Array.isArray(notes.data?.rows)) communityNotes = notes.data.rows;
         } catch (notesError) {
+            // Community notes are optional. A permission/feature error here must
+            // not invalidate the TV or hide the main critic ratings.
             const status = Number(notesError.response?.status || 0);
-            if ([401, 403].includes(status)) {
-                return res.status(401).json({ success: false, message: 'A conta JOJO desta TV precisa ser conectada novamente.' });
-            }
             console.warn('[JOJO TV] community notes unavailable:', status || 'upstream_error');
         }
 
@@ -1536,10 +1562,17 @@ app.get('/api/tv/legendary', ppvTvRateLimit('legendary', 40, 15 * 60 * 1000), pp
     } catch (err) {
         const status = Number(err.response?.status || 0);
         if ([401, 403].includes(status)) {
-            return res.status(401).json({ success: false, message: 'A conta JOJO desta TV precisa ser conectada novamente.' });
+            console.warn('[JOJO TV] Oracle recusou a consulta do catálogo lendário:', status);
+            return res.status(503).json({
+                success: false, code: 'LEGENDARY_ORACLE_REJECTED',
+                message: 'A Oracle recusou a consulta das notas. O vínculo desta TV continua ativo; tente atualizar mais tarde.'
+            });
         }
         console.error('[JOJO TV] legendary feed unavailable:', status || 'upstream_error');
-        return res.status(503).json({ success: false, message: 'Não foi possível carregar as lutas lendárias agora.' });
+        return res.status(503).json({
+            success: false, code: 'LEGENDARY_FEED_UNAVAILABLE',
+            message: 'Não foi possível carregar as lutas lendárias agora. O vínculo desta TV foi preservado.'
+        });
     }
 });
 
