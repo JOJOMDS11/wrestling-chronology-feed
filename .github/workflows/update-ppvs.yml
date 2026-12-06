@@ -26,7 +26,6 @@ jobs:
       - name: Baixar repositório
         uses: actions/checkout@v4
         with:
-          ref: main
           fetch-depth: 0
           persist-credentials: true
       - name: Preparar Python
