@@ -77,7 +77,7 @@
   function accessFor(product) {
     const eventId = String(product.event_id || '');
     const scopeKey = String(product.scope_key || '').trim().toLowerCase();
-    return accesses.find(a => {
+    const matches=accesses.filter(a => {
       if (eventId && String(a.event_id || '') === eventId) return true;
       if (String(a.scope_type || '') === String(product.scope_type || '') && String(a.scope_key || '').trim().toLowerCase() === scopeKey) return true;
       const rules=Array.isArray(a.coverage_rules)?a.coverage_rules:[];
@@ -91,7 +91,9 @@
         if(r?.type==='event')return eventId===String(r.event_id);
         return false;
       });
-    }) || null;
+    });
+    const now=Date.now();
+    return matches.find(a=>!a.valid_until||new Date(a.valid_until).getTime()>now)||matches[0]||null;
   }
   function ppvEventKind(product){
     const explicit=normCompany(product?.event_type||'');
