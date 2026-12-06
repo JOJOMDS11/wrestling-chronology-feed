@@ -144,11 +144,9 @@ export function createParty21(R){
     if(!R.jojoIsAdmin())return;
     const adminDialog=R.$('jl17AdminDialog');
     if(adminDialog?.open)adminDialog.close();
-    if(typeof R.jcOpenWatchPartyPage!=='function'){
-      window.alert('A tela SALAS da Watch Party ainda não carregou. Atualize a JOJO Library e tente novamente.');
-      return;
-    }
-    R.jcOpenWatchPartyPage();
+    // Community owns the page and registers this event during startup.
+    // Dispatching avoids relying on a function that is not part of the runtime object.
+    document.dispatchEvent(new Event('jojo:open-watchparty'));
   }
 
   return {open,refresh,admin};
