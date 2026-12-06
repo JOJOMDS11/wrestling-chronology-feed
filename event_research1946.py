@@ -483,7 +483,10 @@ def _fetch_google_search(query, opener=None):
             raw = response.read(1200001)
     if len(raw) > 1200000:
         raise ValueError('Resposta Google Search acima do limite')
-    return _parse_google_search(raw)
+    items = _parse_google_search(raw)
+    if not items and b'httpservice/retry/enablejs' in raw:
+        raise ValueError('Google Search HTML depende de JavaScript e não contém resultados estáticos')
+    return items
 
 
 class _ArticleParser(HTMLParser):
@@ -549,6 +552,8 @@ def _fetch_article(url, _depth=0):
                 continue
             if _safe_http_url(candidate) and not (parsed.hostname or '').lower().endswith('google.com'):
                 return _fetch_article(candidate, _depth + 1)
+    if final_domain.endswith('google.com') and not parser.parts:
+        raise ValueError('Google News não expôs conteúdo público da matéria')
     return {
         'text': ' '.join(parser.parts)[:30000],
         'title': ' '.join(parser.title)[:300],
@@ -1183,5 +1188,5 @@ def research_event(company, source_metadata, fetcher=None, now=None, cagematch_f
         'message': ('Resultados encontrados. Confira as fontes e revise os campos antes de criar.' if relevant
                     else ('Google Notícias não retornou correspondências. Use a pesquisa completa no Google.' if not errors
                           else 'A pesquisa automática está temporariamente indisponível. Use os links de pesquisa manual.')),
-        'errors': errors[:3]
+        'errors': list(dict.fromkeys(errors))[:6]
     }
