@@ -6,6 +6,7 @@ on:
     paths:
       - 'patch_jojo_ratings_direct_publish.py'
       - 'tests/test_ratings_direct_publish_patch.py'
+      - 'tests/test-1952-player-notes-upcoming.mjs'
       - 'assets/push2fast/admin-mega21.js'
       - 'assets/push2fast/admin1937.js'
       - 'assets/push2fast/notes-rc6.js'
