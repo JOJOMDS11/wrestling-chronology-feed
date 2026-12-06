@@ -470,7 +470,7 @@ export function mountWatchParty(rt, root, options = {}) {
           if (rt.isPpv?.(row) === true) return true;
           const kind = String(row.event_type || row.event_kind || '').toLowerCase();
           const title = String(row.title || '');
-          return ['ppv','ple','premium live event'].includes(kind) || /\\b(ppv|pay per view|premium live event|ple)\\b/i.test(title);
+          return ['ppv','ple','premium live event'].includes(kind) || /\b(ppv|pay per view|premium live event|ple)\b/i.test(title);
         };
         const filtered = historical.filter(row =>
           (!searchCompany || String(row._company || row.company || '') === searchCompany) &&
