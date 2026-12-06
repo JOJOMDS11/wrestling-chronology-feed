@@ -68,12 +68,13 @@ test('application installer never executes SQL and waits for the restarted API',
   assert.doesNotMatch(health, /ppv_library_hidden_catalog_events/);
 });
 
-test('Ratings FREE explains ambiguous events and distinguishes approvals from actual linked notes', () => {
+test('Ratings FREE distinguishes direct publication from saved approvals and exposes recovery for approved rows', () => {
   assert.match(ratings, /ambiguous_event:'Evento duplicado\/ambíguo: exige vinculação manual'/);
-  assert.match(ratings, /Aguardando confirmação de vínculo com os cards/);
-  assert.match(ratings, /not confirmed|não confirmou novas notas vinculadas|não confirmou/);
+  assert.match(ratings, /Aprovação e publicação direta concluídas/);
+  assert.match(ratings, /nenhuma nota nova foi confirmada nos cards/);
+  assert.match(ratings, /Publicar aprovações já registradas/);
+  assert.match(ratings, /ratings_publish_approved/);
   assert.match(ratings, /ratings_status/);
-  assert.match(ratings, /efetivamente vinculada/);
 });
 
 test('Ratings approval authenticates with member_token and preserves the preview token', () => {
