@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: '17 9 * * *'
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'assets/push2fast/**'
+      - 'scripts/**'
+      - '.github/workflows/update-ppvs.yml'
 
 permissions:
   contents: write
@@ -32,13 +38,14 @@ jobs:
       - name: Validar os monitores
         run: python -m unittest discover -s scripts/tests -v
       - name: Publicar agenda com sincronização e tentativas
+        if: github.event_name != 'pull_request'
         shell: bash
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           for attempt in 1 2 3 4 5; do
-            echo "Tentativa ${attempt}/5: revalidando a versão atual"
+            echo "Tentativa \${attempt}/5: revalidando a versão atual"
             git fetch origin main
             git reset --hard origin/main
             # Recalculate instead of merging stale or overwriting approved sources.
