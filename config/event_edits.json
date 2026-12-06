@@ -2088,6 +2088,45 @@
       "sourceEmbeds": {},
       "thumbnailUrl": "https://www.allelitewrestling.com/imgproxy/tySjHJaijzSJCnVJ1b6RLnIrt1CJhvm61iEpKNWtFHw/rs:fit:3000:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTIvMDYvZGU5ZjI3MmQtMjJkMi00MjA2LTljNGMtYWI5NGU4MWI4MTQ2LmpwZw.jpg",
       "updatedAt": "2026-12-06T13:17:00Z"
+    },
+    "manual:roh:2017-10-14:671fd76ae9cbaff0": {
+      "revision": 2,
+      "removed": [],
+      "added": [],
+      "sourceThumbnails": {},
+      "sourceParts": {
+        "bilibili|BV12x411M7LL": {
+          "part": 0,
+          "partTotal": 0
+        }
+      },
+      "sourceEmbeds": {},
+      "thumbnailUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgWJo7U0Rxxb40xksUCV1vTOwhq304ORm5_5HBN-J7Kg&s=10",
+      "updatedAt": "2026-12-06T23:17:15Z"
+    },
+    "roh:2022-12-10:ppv:finalbattle": {
+      "revision": 1,
+      "removed": [],
+      "added": [
+        {
+          "type": "bilibili",
+          "videoId": "BV1fm4y1z72c",
+          "url": "https://player.bilibili.com/player.html?isOutside=true&bvid=BV1fm4y1z72c&aid=696998332&cid=1081378732&p=1&autoplay=0",
+          "label": "Adição manual · bilibili",
+          "part": 0,
+          "partTotal": 0
+        }
+      ],
+      "sourceThumbnails": {},
+      "sourceParts": {
+        "archive|https://archive.org/download/roh-final-battle-2022-10-12-22/ROH%20Final%20Battle%202022%2010-12-22.mp4": {
+          "part": 0,
+          "partTotal": 0
+        }
+      },
+      "sourceEmbeds": {},
+      "thumbnailUrl": "",
+      "updatedAt": "2026-12-06T23:18:19Z"
     }
   },
   "manualEvents": {
@@ -2378,6 +2417,100 @@
         "description": ""
       },
       "createdAt": "2026-12-06T14:19:32Z"
+    },
+    "manual:tjpw:2026-11-27:a25e12a60e974ee8": {
+      "id": "manual:tjpw:2026-11-27:a25e12a60e974ee8",
+      "company": "tjpw",
+      "date": "2026-11-27",
+      "year": 2026,
+      "title": "KAMIYU & HER FRIENDS ( SPECIAL GRADED CURSED OBJECTS MET IN THE SQUARED CIRCLE : TJPW",
+      "aliases": [],
+      "show": "Tokyo Joshi Pro-Wrestling",
+      "category": "TJPW",
+      "eventType": "special",
+      "description": "",
+      "venue": "",
+      "cagematchId": "468737",
+      "cagematchUrl": "",
+      "sources": [],
+      "thumbnail": "https://pic.bstarstatic.com/ugc/e0269bc1ecf5e417a1163a951573616b.jpg@720w_405h_1e_1c_90q",
+      "sourceThumbnail": "https://pic.bstarstatic.com/ugc/e0269bc1ecf5e417a1163a951573616b.jpg@720w_405h_1e_1c_90q",
+      "thumbnailSource": "video_source",
+      "scheduled": false,
+      "manual": true,
+      "identificationStatus": "pending_review",
+      "sourceMetadata": {
+        "platform": "bilibili",
+        "videoId": "4801832398756352",
+        "url": "https://www.bilibili.tv/en/video/4801832398756352",
+        "title": "KAMIYU & HER FRIENDS ( SPECIAL GRADED CURSED OBJECTS MET IN THE SQUARED CIRCLE : TJPW",
+        "profile": "",
+        "publishedAt": "",
+        "duration": "",
+        "description": "",
+        "research": {
+          "confidence": "low",
+          "sources": []
+        }
+      },
+      "createdAt": "2026-12-06T19:52:15Z"
+    },
+    "manual:tjpw:2026-10-03:f57571eb6cf32431": {
+      "id": "manual:tjpw:2026-10-03:f57571eb6cf32431",
+      "company": "tjpw",
+      "date": "2026-10-03",
+      "year": 2026,
+      "title": "WRESTLE PRINCES VII : TJPW",
+      "aliases": [],
+      "show": "Tokyo Joshi Pro-Wrestling",
+      "category": "TJPW",
+      "eventType": "ppv",
+      "description": "",
+      "venue": "",
+      "cagematchId": "464466",
+      "cagematchUrl": "",
+      "sources": [],
+      "thumbnail": "https://pic.bstarstatic.com/ugc/3e63111a90a0507d0b8a121011470d34.jpg@720w_405h_1e_1c_90q",
+      "sourceThumbnail": "https://pic.bstarstatic.com/ugc/3e63111a90a0507d0b8a121011470d34.jpg@720w_405h_1e_1c_90q",
+      "thumbnailSource": "video_source",
+      "scheduled": false,
+      "manual": true,
+      "identificationStatus": "pending_review",
+      "sourceMetadata": {
+        "platform": "bilibili",
+        "videoId": "4801164498180608",
+        "url": "https://www.bilibili.tv/en/video/4801164498180608",
+        "title": "WRESTLE PRINCES VII : TJPW",
+        "profile": "",
+        "publishedAt": "",
+        "duration": "",
+        "description": "",
+        "research": {
+          "confidence": "low",
+          "sources": []
+        }
+      },
+      "createdAt": "2026-12-06T23:04:09Z"
+    },
+    "manual:roh:2017-10-14:671fd76ae9cbaff0": {
+      "id": "manual:roh:2017-10-14:671fd76ae9cbaff0",
+      "company": "roh",
+      "date": "2017-10-14",
+      "year": 2017,
+      "title": "Global Wars",
+      "show": "PPV",
+      "sources": [
+        {
+          "type": "bilibili",
+          "videoId": "BV12x411M7LL",
+          "url": "https://player.bilibili.com/player.html?isOutside=true&bvid=BV12x411M7LL&p=1&autoplay=0",
+          "label": "Adição manual · bilibili"
+        }
+      ],
+      "thumbnail": "",
+      "scheduled": false,
+      "manual": true,
+      "createdAt": "2026-12-06T23:14:54Z"
     }
   }
 }
