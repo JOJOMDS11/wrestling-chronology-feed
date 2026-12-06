@@ -25,6 +25,7 @@ test('player can globally hide and restore shows without deleting the catalogue 
   assert.match(partial, /hidden:true/);
   assert.match(partial, /Restaurar shows excluídos da Biblioteca/);
   assert.match(partial, /hidden:false/);
+  assert.match(partial, /restorePanel\\.append\\(restoreRows\\)/);
   assert.match(catalogue, /api\/library\/catalog\/hidden-events/);
   assert.match(catalogue, /hiddenKeys\.has\(String\(\(0,__jojoRuntime\.watchId\)\(item\)\)\)/);
   assert.match(server, /app\.post\('\/api\/library\/catalog\/hidden-events', ppvLibraryAuth\(true\)/);
