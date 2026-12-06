@@ -9,8 +9,6 @@ fail() { echo "ERRO: $*" >&2; exit 1; }
 [[ "${EUID}" -eq 0 ]] || fail "Execute com sudo/root."
 [[ -f "$BUNDLE_DIR/server.js" ]] || fail "server.js não encontrado no pacote."
 [[ -f "$BUNDLE_DIR/ppv-coverage.js" ]] || fail "ppv-coverage.js não encontrado no pacote."
-[[ -f "$BUNDLE_DIR/20261206_ppv_subscription_coverage.sql" ]] || fail "Migração SQL PPV não encontrada no pacote."
-[[ -f "$BUNDLE_DIR/20261206_ppv_hidden_library_events.sql" ]] || fail "Migração de shows excluídos não encontrada no pacote."
 [[ -f "$TARGET_DIR/server.js" ]] || fail "Backend não encontrado em $TARGET_DIR."
 [[ -f "$TARGET_DIR/db.js" ]] || fail "db.js não encontrado em $TARGET_DIR. Não substitua a instalação errada."
 
@@ -61,39 +59,7 @@ if [[ -f "$TARGET_DIR/ppv-coverage.js" ]]; then
 fi
 echo "Backup dos arquivos criado em: $BACKUP_DIR"
 
-echo "== Aplicando migração aditiva de exclusão de shows =="
-(
-  cd "$TARGET_DIR"
-  JOJO_HIDDEN_EVENTS_MIGRATION="$BUNDLE_DIR/20261206_ppv_hidden_library_events.sql" node <<'NODE'
-require('dotenv').config();
-const fs = require('fs');
-const db = require('./db');
-(async () => {
-  try {
-    const path = process.env.JOJO_HIDDEN_EVENTS_MIGRATION;
-    if (!path) throw new Error('Arquivo de migração não informado.');
-    const sql = fs.readFileSync(path, 'utf8')
-      .replace(/^\s*BEGIN;\s*$/gmi, '')
-      .replace(/^\s*COMMIT;\s*$/gmi, '')
-      .replace(/^\s*--.*$/gm, '');
-    const statements = sql.split(';').map(value => value.trim()).filter(Boolean);
-    if (!statements.length) throw new Error('Migração vazia.');
-    await db.tx(async client => {
-      for (const statement of statements) await client.query(statement);
-    });
-    const table = await db.one("SELECT to_regclass('public.ppv_library_hidden_catalog_events') AS name");
-    if (!table?.name) throw new Error('Tabela ppv_library_hidden_catalog_events não foi criada.');
-    console.log('OK: tabela de exclusão global criada/verificada no PostgreSQL.');
-  } catch (error) {
-    console.error('Falha na migração de exclusão:', error.message);
-    process.exitCode = 2;
-  } finally {
-    await db.close().catch(() => {});
-  }
-})();
-NODE
-) || fail "Não foi possível aplicar 20261206_ppv_hidden_library_events.sql no PostgreSQL da JOJOVENDAS."
-
+# O SQL fica separado e deve ser aplicado manualmente no servidor PostgreSQL.
 ROLLBACK_ON_EXIT=1
 rollback_on_exit() {
   local status=$?
@@ -124,7 +90,14 @@ systemctl is-active --quiet "$SERVICE_NAME" || fail "Serviço não ficou ativo."
 PORT_VALUE="$(cd "$TARGET_DIR" && node -e "require('dotenv').config(); process.stdout.write(String(process.env.PORT || 3200))")"
 [[ "$PORT_VALUE" =~ ^[0-9]+$ ]] || fail "PORT inválida no .env."
 HEALTH_URL="http://127.0.0.1:$PORT_VALUE/api/ppv/health"
-HEALTH_JSON="$(curl --silent --show-error --fail --max-time 15 "$HEALTH_URL")"
+HEALTH_JSON=""
+for attempt in $(seq 1 30); do
+  if HEALTH_JSON="$(curl --silent --fail --max-time 5 "$HEALTH_URL" 2>/dev/null)"; then
+    break
+  fi
+  sleep 2
+done
+[[ -n "$HEALTH_JSON" ]] || fail "API não respondeu ao health check após até 60 segundos."
 node -e "const x=JSON.parse(process.argv[1]); if(x.success!==true || x.migration!=='ready') process.exit(1)" "$HEALTH_JSON" || fail "Health check PPV não confirmou migration=ready."
 ROLLBACK_ON_EXIT=0
 trap - EXIT
