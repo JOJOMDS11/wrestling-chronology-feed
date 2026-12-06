@@ -29,8 +29,8 @@ assert.match(roomUi, /Nova Watch Party/);
 assert.match(roomUi, /NOME DA SALA/);
 assert.doesNotMatch(roomUi, /DIA E HORÁRIO · BRASÍLIA|LINK DA TRANSMISSÃO|datetime-local/);
 assert.doesNotMatch(party, /jojo:open-watchparty|jcOpenWatchPartyPage/);
-assert.match(core, /live\.js\?v=20261206liveparty1/);
+assert.match(core, /live\.js\?v=20261206megapatch1/);
 assert.match(live, /party21\.js\?v=20261206liveparty1/);
-assert.match(index, /core\.js\?v=20261206partyrooms2/);
+assert.match(index, /core\.js\?v=20261206megapatch1/);
 
 console.log('PASS: AO VIVO Watch Party shares the active broadcast; SALAS remains independent.');
