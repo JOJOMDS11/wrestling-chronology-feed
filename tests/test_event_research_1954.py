@@ -143,7 +143,7 @@ class EventResearchEvidenceTests(unittest.TestCase):
         empty = b'<?xml version="1.0"?><rss><channel></channel></rss>'
         def blocked(url):
             raise urllib.error.HTTPError(url, 307, 'Redirect', {}, None)
-        result = research_event('cmll', {'title': TITLE},
+        result = research_event('cmll', {'title': TITLE, 'publishedAt': '2026-10-31'},
                                 fetcher=lambda query: empty,
                                 cagematch_fetcher=blocked,
                                 allow_verified_records=True)
@@ -154,6 +154,9 @@ class EventResearchEvidenceTests(unittest.TestCase):
         self.assertEqual(result['country'], 'México')
         self.assertEqual(result['cagematchId'], '466308')
         self.assertEqual(result['confidence'], 'high')
+        self.assertIn('corroborado', result['confidenceReason'])
+        self.assertNotIn('diretamente na ficha', result['confidenceReason'])
+        self.assertEqual(result['uploadDate'], '2026-10-31')
         self.assertEqual(result['eventType'], 'tournament')
         self.assertTrue(any(s['publisher'] == 'CAGEMATCH'
                             and s['eventDate'] == '2026-10-30'
