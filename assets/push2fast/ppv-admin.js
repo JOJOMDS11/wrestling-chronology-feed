@@ -9,7 +9,7 @@
   const PAGE_SIZE = 5, MEMBER_PAGE_SIZE = 10;
   const EVENT_METADATA_BASE = 'https://raw.githubusercontent.com/JOJOMDS11/wrestling-chronology-feed/main/';
   let eventMetadataCatalogPromise = null;
-  let state = { events: [], products: [], grants: [], purchases: [], sessions: [] }, page = 1, editEventId = '', editProductId = '', members = [], memberPage = 1, selectedGrantMember = null, pendingProductEventTitle = '';
+  let state = { events: [], products: [], grants: [], purchases: [], sessions: [] }, page = 1, editEventId = '', editProductId = '', members = [], memberPage = 1, selectedGrantMember = null, pendingProductEventTitle = '', pendingProductEventSelectId = 'jojoPpvProductEvent';
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function token() {
     // account.js writes the authenticated member session to sessionStorage
@@ -51,11 +51,12 @@
       const query=String(input.value||'').trim();
       const matches=query.length>=2&&entriesFn().some(e=>eventSearchText(e).includes(query.toLocaleLowerCase('pt-BR')));
       let action=$(actionId);
-      if(query.length>=2&&!matches){
+      if(['jojoPpvProductEvent','jojoPpvEditEvent'].includes(selectId)&&query.length>=2&&!matches){
         if(!action){action=document.createElement('button');action.type='button';action.id=actionId;action.className='jojo-ppv-create-event-from-search';select.insertAdjacentElement('afterend',action);}
         action.textContent='＋ Cadastrar evento novo: '+query;
         action.onclick=()=>{
           pendingProductEventTitle=query;
+          pendingProductEventSelectId=selectId;
           openEventDialog(null);
           $('jojoPpvCompany').value='';
           $('jojoPpvShow').value='';
@@ -153,10 +154,13 @@
       pendingProductEventTitle='';
       $('jojoPpvEventDialog').close();await load();
       if(shouldSelectCreatedEvent){
-        const select=$('jojoPpvProductEvent'),search=$('jojoPpvProductEventSearch');
+        const targetId=pendingProductEventSelectId||'jojoPpvProductEvent';
+        const searchId=targetId==='jojoPpvEditEvent'?'jojoPpvEditEventSearch':'jojoPpvProductEventSearch';
+        const select=$(targetId),search=$(searchId);
         if(search)search.value='';
         const selected=state.events.find(e=>String(e.event_id)===String(saved.event_id));
-        if(selected){fillEventSelect(select,'jojoPpvProductEventSearch',[...futureEvents(),selected],saved.event_id);select.value=saved.event_id;setOfferEventDateTime('jojoPpvProductEvent',selected);updateProductPreview();}
+        if(selected){fillEventSelect(select,searchId,[...futureEvents(),selected],saved.event_id);select.value=saved.event_id;setOfferEventDateTime(targetId,selected);if(targetId==='jojoPpvProductEvent')updateProductPreview();}
+        pendingProductEventSelectId='jojoPpvProductEvent';
       }
       status(createdEventOffer
         ? (createdFreeEventOffer?'Evento salvo e oferta gratuita criada. Qualquer membro ativo da JOJO Library poderá liberar o acesso sem PIX. Configure/inicie a transmissão separadamente.':'Evento salvo e oferta criada. Configure/inicie a transmissão separadamente.')
