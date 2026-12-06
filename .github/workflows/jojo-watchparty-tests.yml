@@ -39,6 +39,10 @@ on:
       - 'tests/test-dailymotion-tv.js'
       - 'jojovendas/server.js'
       - 'jojo_chat.py'
+      - 'jojo_watchparty.py.gz'
+      - 'install_jojo_watchparty.py.gz'
+      - 'tests/test_jojo_watchparty.py.gz'
+      - 'tests/fixtures/jojo_community_dispatcher_fixture.py'
       - 'assets/push2fast/admin-panels.js'
       - 'assets/push2fast/editor-audit.js'
       - 'assets/push2fast/video38.js'
@@ -83,6 +87,10 @@ on:
       - 'tests/test-dailymotion-tv.js'
       - 'jojovendas/server.js'
       - 'jojo_chat.py'
+      - 'jojo_watchparty.py.gz'
+      - 'install_jojo_watchparty.py.gz'
+      - 'tests/test_jojo_watchparty.py.gz'
+      - 'tests/fixtures/jojo_community_dispatcher_fixture.py'
       - 'assets/push2fast/admin-panels.js'
       - 'assets/push2fast/editor-audit.js'
       - 'assets/push2fast/video38.js'
@@ -140,10 +148,21 @@ jobs:
             node --check --input-type=module < "$file"
           done
           node --check jojovendas/server.js
-      - name: Validate Python member backend
+      - name: Validate Python member and Watch Party backends
         run: |
-          python3 -m py_compile api.py jojo_chat.py patch_jojo_ratings_token_collision.py
+          python3 - <<'PY'
+          import gzip
+          from pathlib import Path
+          for source, target in (
+              ('jojo_watchparty.py.gz', 'jojo_watchparty.py'),
+              ('install_jojo_watchparty.py.gz', 'install_jojo_watchparty.py'),
+              ('tests/test_jojo_watchparty.py.gz', 'tests/test_jojo_watchparty.py'),
+          ):
+              Path(target).write_bytes(gzip.open(source, 'rb').read())
+          PY
+          python3 -m py_compile api.py jojo_chat.py jojo_watchparty.py install_jojo_watchparty.py patch_jojo_ratings_token_collision.py
           python3 tests/test_ratings_token_collision.py
+          python3 -m unittest discover -s tests -p 'test_jojo_watchparty.py' -v
       - name: Run Watch Party and Elite invitations tests
         run: |
           node tests/test-watchparty-ui.mjs
