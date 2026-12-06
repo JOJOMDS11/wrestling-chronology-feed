@@ -128,5 +128,52 @@ class EventResearchTests(unittest.TestCase):
         self.assertTrue(result['googleSearchUrl'].startswith('https://www.google.com/search?'))
 
 
+    def test_cmll_rey_del_inframundo_uses_direct_cagematch_event_record(self):
+        empty_news = b'<?xml version="1.0"?><rss><channel></channel></rss>'
+        listing = (
+            '<html><table>'
+            '<tr><td>60</td><td>30.10.2025</td><td>'
+            '<a href="?id=1&amp;nr=455001">CMLL Rey Del Inframundo 2025</a>'
+            '</td><td>Mexico City, Distrito Federal, Mexiko</td></tr>'
+            '<tr><td>61</td><td>30.10.2026</td><td>'
+            '<a href="?id=1&amp;nr=466308">CMLL Rey Del Inframundo 2026</a>'
+            '</td><td>Mexico City, Distrito Federal, Mexiko</td></tr>'
+            '</table></html>'
+        ).encode('utf-8')
+        detail = (
+            '<html><body>'
+            '<div>Name of the event:</div><div>CMLL Rey Del Inframundo 2026</div>'
+            '<div>Date:</div><div>30.10.2026</div>'
+            '<div>Promotion:</div><div>Consejo Mundial De Lucha Libre</div>'
+            '<div>Type:</div><div>Online Stream</div>'
+            '<div>Location:</div><div>Mexico City, Distrito Federal, Mexiko</div>'
+            '<div>Arena:</div><div>Arena Mexico</div>'
+            '<div>Attendance:</div><div>ca. 13.200</div>'
+            '</body></html>'
+        ).encode('utf-8')
+
+        def cagematch_fetcher(url):
+            if 'id=8' in url:
+                return listing
+            self.assertIn('id=1&nr=466308', url)
+            return detail
+
+        result = research_event(
+            'cmll',
+            {'title': "CMLL Consejo Mundial De Lucha Libre REY DEL INFRAMUNDO '26 : CMLL wrestling event date"},
+            fetcher=lambda query: empty_news,
+            cagematch_fetcher=cagematch_fetcher
+        )
+
+        self.assertEqual(result['date'], '2026-10-30')
+        self.assertEqual(result['title'], 'CMLL Rey Del Inframundo 2026')
+        self.assertEqual(result['venue'], 'Arena México')
+        self.assertEqual(result['cagematchId'], '466308')
+        self.assertEqual(result['confidence'], 'high')
+        self.assertEqual(result['state'], 'found')
+        self.assertIn('nr=466308', result['cagematchUrl'])
+        self.assertEqual(result['sources'][0]['publisher'], 'CAGEMATCH')
+
+
 if __name__ == '__main__':
     unittest.main()
