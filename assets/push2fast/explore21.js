@@ -109,7 +109,11 @@ export function mountWrestlerSearch(R,host,playMatch){
         ?data.total+' lutas encontradas · página '+(Math.floor(offset/25)+1)
         :'Nenhuma luta corresponde aos filtros.';
       nav.hidden=data.total<=25;prev.disabled=offset===0;next.disabled=offset+25>=data.total;
-    }catch(error){if(id===request&&host.isConnected&&!aborted(error))status.textContent=error.message;}
+    }catch(error){if(id===request&&host.isConnected){
+        if(token!==R.jojoMemberSession?.token)status.textContent='Sua sessão mudou durante a consulta. Entre novamente e tente buscar as lutas.';
+        else if(aborted(error))status.textContent='A consulta foi interrompida pelo navegador. Clique em “Buscar lutas” para tentar novamente.';
+        else status.textContent=error?.message||'Não foi possível consultar as lutas. Tente novamente.';
+      }}
   }
   form.onsubmit=event=>{event.preventDefault();fetchRows()};
   const aborted=error=>error?.name==='AbortError'||/^signal is aborted(?: without reason)?$/i.test(error?.message||'');
