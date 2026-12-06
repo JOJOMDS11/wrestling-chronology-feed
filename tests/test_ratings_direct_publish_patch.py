@@ -78,6 +78,7 @@ def request(db,task,body,now,admin):
         self.assertIn("pub.refresh(db,eid,now,queue_on_busy=False)", patched)
         self.assertIn("ratings_publish_approved", patched)
         self.assertNotIn("INSERT OR IGNORE INTO mass14_requests", patched)
+        self.assertLess(patched.index("added+=1"), patched.index("event_ids.add(row['event_id'])"))
         ast.parse(patched)
         second, changed_again = patch_ratings(patched)
         self.assertFalse(changed_again)
