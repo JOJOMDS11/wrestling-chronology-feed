@@ -10,19 +10,20 @@ const roomUi = await readFile(new URL('watchparty-ui.js', base), 'utf8');
 const core = await readFile(new URL('core.js', base), 'utf8');
 const index = await readFile(new URL('../../index.html', import.meta.url), 'utf8');
 
-// AO VIVO must use the active broadcast and its own player/chat, not a recording manager.
+// AO VIVO Watch Party uses the actual active show and its existing broadcast player/chat.
 assert.match(party, /liveNow\(data\)/);
 assert.match(party, /jojo_live_party/);
 assert.match(party, /jojoLiveSwitch\(true\)/);
 assert.match(party, /jojoLiveScreen/);
 assert.match(party, /Entrar na transmissão/);
 assert.match(party, /Copiar convite/);
-assert.match(party, /Mesmo player e chat da aba AO VIVO|Transmissão em andamento · mesmo player e chat da aba AO VIVO/);
+assert.match(party, /Transmissão em andamento · mesmo player e chat da aba AO VIVO/);
 assert.doesNotMatch(party, /archive\.org|community_mega21_party_|<video|video\.play\(/i);
 assert.match(live, /party:watchParty21\.admin/);
+assert.match(live, /new URLSearchParams\(window\.location\.search\)\.has\('jojo_live_party'\)\)jojoLiveSwitch\(true\)/);
 assert.match(admin, /Watch Party · AO VIVO/);
 
-// SALAS remains its own separate feature and is not opened by the live manager.
+// The invite opens the AO VIVO tab, while SALAS keeps its own creator and navigation.
 assert.match(community, /document\.addEventListener\('jojo:open-watchparty',jcOpenWatchPartyPage\)/);
 assert.match(roomUi, /Nova Watch Party/);
 assert.match(roomUi, /DIA E HORÁRIO · BRASÍLIA/);
