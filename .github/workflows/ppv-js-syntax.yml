@@ -18,6 +18,8 @@ on:
       - 'assets/push2fast/ppv.js'
       - 'jojovendas/server.js'
       - '.github/workflows/ppv-js-syntax.yml'
+      - 'index.html'
+      - 'tests/test-1950-ppv-subscription-plans.mjs'
   workflow_dispatch:
 permissions:
   contents: read
