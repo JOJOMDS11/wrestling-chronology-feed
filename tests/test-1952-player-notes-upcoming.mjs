@@ -78,6 +78,6 @@ test('Ratings FREE explains ambiguous events and distinguishes approvals from ac
 test('site cache points to the updated catalogue, player, admin and PPV modules', () => {
   assert.match(core, /catalogue\.js\?v=20261206playernotesupcoming1/);
   assert.match(core, /partial-matches\.js\?v=20261206playernotesupcoming1/);
-  assert.match(index, /core\.js\?v=20261206playernotesupcoming1/);
+  assert.match(index, /core\.js\?v=20261206ratingsfeedback1/);
   assert.match(index, /ppv-admin\.js\?v=20261206playernotesupcoming1/);
 });
