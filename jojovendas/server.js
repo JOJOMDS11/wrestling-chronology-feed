@@ -1440,23 +1440,34 @@ app.post('/api/tv/cleanup-pairings', requireCleanupAuth, async (_req, res) => {
 // Library: the member can see their entitlements without creating a separate PPV cookie.
 app.get('/api/ppv/library/my-access', ppvLibraryAuth(false), async (req, res) => {
     try {
-        const access = await db.rows(`SELECT a.id, e.event_id AS event_id, a.scope_type, a.scope_key, a.source,
-                a.valid_from, a.valid_until, a.status, a.note, a.product_id,
-                e.company, e.show_name, e.title AS event_title, e.event_date, e.event_starts_at,
-                e.access_open_at, e.access_close_at, COALESCE(p.poster_url, e.poster_url) AS poster_url, e.library_card_id, e.wikipedia_url, e.watch_enabled, e.featured,
-                p.name AS product_name, p.description AS product_description,
-                p.price_cents, p.billing_type
-            FROM public.ppv_entitlements a
-            JOIN public.ppv_events e ON (
-                (a.scope_type='event' AND e.event_id=a.event_id)
-                OR (a.scope_type IN ('show','team') AND lower(a.scope_key)=lower(e.company || ':' || COALESCE(e.show_name,'')))
-                OR (a.scope_type='company' AND lower(a.scope_key)=lower(e.company))
-            )
-            LEFT JOIN public.ppv_products p ON p.id = a.product_id
-            WHERE a.member_id = $1 AND a.status = 'active' AND a.valid_from <= NOW()
-              AND (a.valid_until IS NULL OR a.valid_until > NOW()) AND e.archived_at IS NULL
-            ORDER BY COALESCE(e.event_starts_at, e.event_date::timestamptz) ASC NULLS LAST`,
-            [String(req.ppvLibraryMember.id)]);
+        await ppvArchiveEndedEvents();
+        const grants = await db.rows(\`SELECT a.id, a.member_id, a.member_name, a.event_id, a.scope_type, a.scope_key,
+                a.coverage_rules, a.source, a.valid_from, a.valid_until, a.status, a.note, a.product_id,
+                p.name AS product_name, p.description AS product_description, p.price_cents,
+                p.billing_type, p.image_url AS product_image_url
+            FROM public.ppv_entitlements a LEFT JOIN public.ppv_products p ON p.id=a.product_id
+            WHERE a.member_id=$1 AND a.status='active'
+            ORDER BY a.created_at DESC LIMIT 2000\`, [String(req.ppvLibraryMember.id)]);
+        const events = await db.rows(\`SELECT event_id, company, show_name, title AS event_title, event_date,
+                event_starts_at, event_type, poster_url, access_open_at, access_close_at,
+                watch_ended_at, watch_enabled, featured, library_card_id, wikipedia_url, archived_at
+            FROM public.ppv_events ORDER BY event_starts_at ASC NULLS LAST, event_date ASC NULLS LAST LIMIT 3000\`);
+        const access = [];
+        for (const grant of grants) {
+            const base = { ...grant };
+            if (grant.event_id) {
+                const event = events.find(item => String(item.event_id) === String(grant.event_id));
+                access.push(event ? { ...base, ...event, event_id: event.event_id } : base);
+                continue;
+            }
+            // The generic row keeps the subscription itself marked as owned.
+            access.push(base);
+            for (const event of events) {
+                if (ppvEntitlementCoversEvent(grant, event)) {
+                    access.push({ ...base, ...event, event_id: event.event_id });
+                }
+            }
+        }
         res.set('Cache-Control', 'no-store');
         res.json({ success: true, access });
     } catch (err) {
