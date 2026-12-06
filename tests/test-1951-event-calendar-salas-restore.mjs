@@ -15,6 +15,9 @@ test('event creation keeps free-text company, show and event title', () => {
   assert.match(html, /id="jojoPpvShow" type="text" autocomplete="off" maxlength/);
   assert.doesNotMatch(html, /id="jojoPpvShow"[^>]*required/);
   assert.match(html, /id="jojoPpvTitle" type="text" autocomplete="off" required/);
+  assert.match(html, /placeholder="Digite a empresa ou competição \(ex\.: WWE, Brasileirão\)"/);
+  assert.match(html, /placeholder="Digite o show, marca ou confronto \(ex\.: Inter x Aimoré\)"/);
+  assert.match(admin, /jojoPpvCompany'\)\.value=item\?\.company\|\|''/);
   assert.doesNotMatch(admin, /Digite o nome do show ou brand/);
 });
 
@@ -44,7 +47,7 @@ test('SALAS create-room form remains the previous name + date/time + optional ad
   assert.match(watchUi, /startAt\.type = 'datetime-local'/);
   assert.match(watchUi, /DIA E HORÁRIO · BRASÍLIA/);
   assert.match(watchUi, /if \(rt\.jojoIsAdmin\(\)\) createBox\.append\(sourceLabel\)/);
-  assert.match(watch, /watchparty-ui\.js\?v=20261206restorecreate1/);
+  assert.match(watch, /watchparty-ui\.js\?v=20261206subscriptioneventflow2/);
 });
 
 console.log('PASS: free-text event entry, calendar controls and SALAS create-room form preserved.');
