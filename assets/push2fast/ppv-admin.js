@@ -101,6 +101,14 @@
   $('jojoPpvPoster')?.addEventListener('input',updateEventCoverPreview);
   $('jojoPpvWikipedia')?.addEventListener('change',()=>{const url=httpsUrl($('jojoPpvWikipedia').value);if(url)$('jojoPpvWikipedia').value=url;});
 
+  $('jojoPpvEventSubscriptionsToggle')?.addEventListener('click',()=>{
+    const button=$('jojoPpvEventSubscriptionsToggle'),panel=$('jojoPpvEventSubscriptionsWrap');
+    if(!button||!panel)return;
+    panel.hidden=!panel.hidden;
+    const expanded=!panel.hidden;
+    button.setAttribute('aria-expanded',String(expanded));
+    button.textContent=expanded?'− Ocultar assinaturas':'＋ Assinaturas que cobrem este evento';
+  });
   $('jojoPpvEventCancel')?.addEventListener('click',()=> $('jojoPpvEventDialog').close());
   $('jojoPpvEventDialog')?.addEventListener('close',()=>{editEventId='';$('jojoPpvEventForm').reset();if(pendingProductEventTitle){pendingProductEventTitle='';pendingProductEventSelectId='jojoPpvProductEvent';}});
   ['jojoPpvCompany','jojoPpvShow','jojoPpvEventType'].forEach(id=>{
@@ -129,23 +137,16 @@
       if(subscriptionLinks.length)await request('/api/library/ppv-admin/events/coverage',{method:'POST',body:JSON.stringify({event_id:saved.event_id,subscriptions:subscriptionLinks})});
       let createdEventOffer=false,createdFreeEventOffer=false;
       if($('jojoPpvCreateOffer')?.checked){
-        const mode=$('jojoPpvEventOfferType').value,company=String(saved.company||payload.company||'').trim().toLowerCase(),showName=String(saved.show_name||payload.show_name||'').trim();
         const rawPrice=String($('jojoPpvEventOfferPrice').value||'').trim();
         if(!rawPrice)throw Error('Evento salvo. Informe o preço. Use 0,00 para liberar gratuitamente.');
-        const price=Number(rawPrice.replace(',','.'));
-        if(!company)throw Error('Evento salvo. Informe a empresa antes de criar a oferta.');
-        if(!Number.isFinite(price)||price<0)throw Error('Evento salvo. O preço não pode ser negativo. Use R$ 0,00 para liberar gratuitamente.');
-        const subscription=mode!=='single',months=Number($('jojoPpvEventOfferMonths').value||1);
-        if(mode==='show'&&!showName)throw Error('Evento salvo. Informe programa/brand para criar esta assinatura.');
-        if(subscription&&(!Number.isInteger(months)||months<1||months>120))throw Error('Evento salvo. A duração da assinatura deve ser de 1 a 120 meses.');
-        const scope=mode==='single'?'event':mode==='company'?'company':'show';
-        const scopeKey=mode==='single'?saved.event_id:mode==='company'?company:(company+':'+showName.toLowerCase());
-        const offerName=mode==='single'?saved.title:mode==='company'?(company.toUpperCase()+' · Todos os shows'):(company.toUpperCase()+' · '+showName+' · Assinatura');
-        const description=$('jojoPpvEventOfferDescription').value.trim()||(mode==='single'?'Acesso individual a '+saved.title+'.':'Assinatura de '+months+' mês(es) com acesso aos eventos futuros cadastrados para '+(mode==='company'?company.toUpperCase():(company.toUpperCase()+' · '+showName))+'.');
+        const price=Number(rawPrice.replace(/\\s/g,'').replace(',','.'));
+        if(!Number.isFinite(price)||price<0)throw Error('Evento salvo. O preço não pode ser negativo. R$ 0,00 é permitido.');
+        const eventDate=String(saved.event_date||payload.event_date).slice(0,10);
+        const eventStartsAt=saved.event_starts_at||payload.event_starts_at;
         await request('/api/library/ppv-admin/products/save',{method:'POST',body:JSON.stringify({
-          name:offerName,description,billing_type:subscription?'subscription':'single',scope_type:scope,
-          event_id:mode==='single'?saved.event_id:null,event_date:mode==='single'?String(saved.event_date||payload.event_date).slice(0,10):null,
-          scope_key:scopeKey,price_brl:price,access_days:null,access_months:subscription?months:null,image_url:saved.poster_url||payload.poster_url||null
+          name:saved.title,description:$('jojoPpvEventOfferDescription').value.trim()||'Acesso individual a '+saved.title+'.',
+          billing_type:'single',scope_type:'event',event_id:saved.event_id,event_date:eventDate,event_starts_at:eventStartsAt,
+          scope_key:saved.event_id,price_brl:price,access_days:null,access_months:null,image_url:saved.poster_url||payload.poster_url||null
         })});
         createdEventOffer=true;createdFreeEventOffer=price===0;
       }
@@ -191,26 +192,21 @@
     $('jojoPpvGrantFeedback').textContent='';$('jojoPpvGrantEvent').value='';$('jojoPpvGrantDialog').showModal();
   });
   function syncNewProductMode(){
-    const scope=$('jojoPpvScope'),billing=$('jojoPpvBilling');
-    if(!scope||!billing)return;
+    const billing=$('jojoPpvBilling');
+    if(!billing)return;
     const subscription=billing.value==='subscription';
-    scope.value=subscription?'custom':'event';
-    $('jojoPpvScopeWrap').hidden=true;
     $('jojoPpvEventWrap').hidden=subscription;
     $('jojoPpvEventDateWrap').hidden=subscription;
-    $('jojoPpvScopeKeyWrap').hidden=true;
-    $('jojoPpvCoverageWrap').hidden=true;
     $('jojoPpvProductEvent').required=!subscription;
     $('jojoPpvProductEventDate').required=!subscription;
     $('jojoPpvProductEventTime').required=!subscription;
-    $('jojoPpvScopeKey').required=false;
     $('jojoPpvDaysWrap').hidden=subscription;
     $('jojoPpvMonthsWrap').hidden=!subscription;
     $('jojoPpvMonths').required=subscription;
     $('jojoPpvProductDescription').required=subscription;
     $('jojoPpvScopeScheduleHelp').textContent=subscription
-      ? 'Crie o plano de assinatura primeiro. Depois ele aparecerá em “Assinaturas que cobrem este evento” ao cadastrar/editar um evento. Lá você poderá marcar quais assinaturas ativas incluem cada show. Empresa, show/brand, data e horário são digitados no cadastro do evento.'
-      : 'Compra única: selecione um evento já cadastrado. Para criar um show novo, use “Novo evento” em Eventos e programação e informe empresa, show/brand, data e horário de Brasília.';
+      ? 'Crie seu plano de assinatura aqui. Depois, ao cadastrar ou editar cada evento, use “Assinaturas que cobrem este evento” para marcar quais planos ativos liberam aquele evento. Nenhuma empresa, show ou categoria é escolhida na criação do plano.'
+      : 'Compra única: escolha um evento existente ou pesquise um nome novo para cadastrá-lo. Informe a data e o horário de Brasília no calendário.';
     updateProductPreview();
   }
   $('jojoPpvBilling')?.addEventListener('change',syncNewProductMode);
@@ -286,15 +282,10 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
       syncEditMode('init');
       const billing=$('jojoPpvEditBilling').value;
       const original=state.products.find(p=>String(p.id)===String(editProductId));
-      const scope=billing==='single'?'event':(
-        original?.billing_type==='subscription'&&['show','team','company','custom'].includes(original.scope_type)
-          ? original.scope_type : 'custom'
-      );
-      const scopeKey=billing==='single'?null:(
-        original?.billing_type==='subscription'?(original.scope_key||'coverage:events'):'coverage:events'
-      );
+      const scope=billing==='single'?'event':'custom';
+      const scopeKey=billing==='single'?null:'coverage:events';
       const coverageRules=billing==='subscription'&&original?.billing_type==='subscription'
-        ? productCoverageRules(original) : [];
+        ? productCoverageRules(original).filter(rule=>['event','exclude_event'].includes(rule?.type)) : [];
       const months=Number($('jojoPpvEditMonths').value||1);
       if(billing==='subscription'){
         if(!Number.isInteger(months)||months<1||months>120)throw Error('A duração da assinatura deve ser de 1 a 120 meses.');
@@ -367,52 +358,6 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     if(scope==='show'||scope==='team')return key===coverageKey(String(e?.company||'')+':'+String(e?.show_name||''))||key===show;
     return false;
   }
-  function collectCoverage(rootId,existing=[]){
-    const root=$(rootId);let saved=[];try{saved=JSON.parse(root?.dataset.specialRules||'[]')}catch(_){}
-    const rules=(Array.isArray(existing)&&existing.length?existing:saved).filter(r=>['event','exclude_event'].includes(r?.type));
-    if(!root)return rules;
-    root.querySelectorAll('[data-cov-type]:checked').forEach(input=>{
-      const type=input.dataset.covType;
-      if(type==='company')rules.push({type,company:input.dataset.company});
-      else if(type==='show')rules.push({type,company:input.dataset.company,show_name:input.dataset.show});
-      else if(type==='event_kind')rules.push({type,event_type:input.dataset.eventKind,...(input.dataset.company?{company:input.dataset.company}:{})});
-    });
-    return rules;
-  }
-  function renderCoveragePicker(rootId,selectedRules=[]){
-    const root=$(rootId);if(!root)return;
-    const events=state.events.filter(e=>!e.archived_at);
-    const companies=new Map(),shows=new Map();
-    events.forEach(e=>{
-      const company=String(e.company||'').trim().toLowerCase();
-      const show=String(e.show_name||'').trim();
-      if(company&&!companies.has(company))companies.set(company,String(e.company||company).toUpperCase());
-      if(company&&show){const key=company+':'+show.toLowerCase();if(!shows.has(key))shows.set(key,{company,companyLabel:String(e.company||company).toUpperCase(),show});}
-    });
-    const rules=Array.isArray(selectedRules)?selectedRules:[];
-    root.dataset.specialRules=JSON.stringify(rules.filter(r=>['event','exclude_event'].includes(r?.type)));
-    const isChecked=(type,company,value)=>rules.some(r=>r?.type===type&&coverageKey(r.company||'')===coverageKey(company||'')&&coverageKey(type==='show'?r.show_name||r.show:r.event_type||r.value)===coverageKey(value));
-    const parts=[];
-    parts.push('<div class="jojo-ppv-coverage-group"><b>Companhias inteiras</b><div class="jojo-ppv-coverage-grid">');
-    [...companies].sort((a,b)=>a[1].localeCompare(b[1])).forEach(([company,label])=>{
-      parts.push('<label class="jojo-ppv-coverage-option"><input type="checkbox" data-cov-type="company" data-company="'+esc(company)+'" '+(isChecked('company',company,company)?'checked':'')+'><span>'+esc(label)+' · tudo</span></label>');
-    });
-    parts.push('</div></div><div class="jojo-ppv-coverage-group"><b>Shows / brands individuais</b><div class="jojo-ppv-coverage-grid">');
-    [...shows.values()].sort((a,b)=>a.companyLabel.localeCompare(b.companyLabel)||a.show.localeCompare(b.show)).forEach(item=>{
-      parts.push('<label class="jojo-ppv-coverage-option"><input type="checkbox" data-cov-type="show" data-company="'+esc(item.company)+'" data-show="'+esc(item.show)+'" '+(isChecked('show',item.company,item.show)?'checked':'')+'><span>'+esc(item.companyLabel+' · '+item.show)+'</span></label>');
-    });
-    parts.push('</div></div><div class="jojo-ppv-coverage-group"><b>Categorias de evento</b><div class="jojo-ppv-coverage-grid">');
-    [['weekly','Shows semanais · todas as empresas'],['ppv','PPVs · todas as empresas'],['special','Especiais · todas as empresas']].forEach(([kind,label])=>{
-      parts.push('<label class="jojo-ppv-coverage-option"><input type="checkbox" data-cov-type="event_kind" data-event-kind="'+kind+'" '+(isChecked('event_kind','',kind)?'checked':'')+'><span>'+label+'</span></label>');
-    });
-    [...companies].sort((a,b)=>a[1].localeCompare(b[1])).forEach(([company,label])=>{
-      [['ppv','PPVs / Premium Live Events'],['special','Especiais']].forEach(([kind,caption])=>{
-        parts.push('<label class="jojo-ppv-coverage-option"><input type="checkbox" data-cov-type="event_kind" data-company="'+esc(company)+'" data-event-kind="'+kind+'" '+(isChecked('event_kind',company,kind)?'checked':'')+'><span>'+esc(label)+' · '+caption+'</span></label>');
-      });
-    });
-    parts.push('</div></div>');
-    root.innerHTML=parts.join('');
-  }
   function renderEventSubscriptionPicker(item,preserve=true){
     const root=$('jojoPpvEventSubscriptions');if(!root)return;
     const existing=new Map([...root.querySelectorAll('[data-event-subscription]')].map(input=>[input.dataset.eventSubscription,{checked:input.checked,initial:input.dataset.initialChecked}]));
@@ -424,8 +369,9 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
       const saved=existing.get(String(p.id));
       const checked=preserve&&saved?saved.checked:initial;
       const baseline=preserve&&saved?saved.initial:String(initial);
-      const scope=productCoverageLabel(p);
-      return '<label class="jojo-ppv-coverage-option"><input type="checkbox" data-event-subscription="'+esc(p.id)+'" data-initial-checked="'+esc(baseline)+'" '+(checked?'checked':'')+'><span><b>'+esc(p.name)+'</b><small>'+esc(scope)+' · '+esc((Number(p.price_cents)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}))+'</small></span></label>';
+      const months=Math.max(1,Number(p.access_months||1));
+      const detail=months+' '+(months===1?'mês':'meses')+' · '+(Number(p.price_cents)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+      return '<label class="jojo-ppv-coverage-option"><input type="checkbox" data-event-subscription="'+esc(p.id)+'" data-initial-checked="'+esc(baseline)+'" '+(checked?'checked':'')+'><span><b>'+esc(p.name)+'</b><small>'+esc(detail)+'</small></span></label>';
     }).join('');
   }
   function eventScheduleText(e){return `${dateTime(e.event_starts_at||e.event_date)} · ${e.title}`;}
@@ -457,72 +403,6 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
         : (event?'Programação do evento: '+eventScheduleText(event):'A programação e o horário vêm do evento selecionado.');
     }
   }
-  function fillGroupSelect(select, selected='', scope='show'){
-    if(!select)return;
-    if(scope==='company'){
-      const companies=new Map();
-      futureEvents().forEach(e=>{const key=companyKey(e);if(!key)return;if(!companies.has(key))companies.set(key,{label:String(e.company||key).toUpperCase(),count:0});companies.get(key).count++;});
-      select.replaceChildren(new Option('Selecione a empresa — todos os shows',''));
-      [...companies.entries()].sort((a,b)=>a[1].label.localeCompare(b[1].label)).forEach(([key,g])=>select.add(new Option(`${g.label} · Todos os shows (${g.count} evento(s) futuro(s))`,key)));
-      if(companies.has(selected))select.value=selected;
-      return;
-    }
-    const groups=new Map();
-    futureEvents().forEach(e=>{
-      const key=groupKey(e);if(!key||key.endsWith(':'))return;
-      if(!groups.has(key))groups.set(key,{company:e.company||'',show:e.show_name||'',count:0,next:e.event_starts_at||e.event_date});
-      groups.get(key).count++;
-    });
-    select.replaceChildren(new Option('Selecione o show / marca / grupo',''));
-    [...groups.entries()].sort((a,b)=>a[1].company.localeCompare(b[1].company)||a[1].show.localeCompare(b[1].show)).forEach(([key,g])=>{
-      const label=`${g.company.toUpperCase()} · ${g.show} (${g.count} evento(s) futuro(s))`;
-      select.add(new Option(label,key));
-    });
-    if(groups.has(selected))select.value=selected;
-  }
-  function syncEditMode(){
-    const scope=$('jojoPpvEditScope'),billing=$('jojoPpvEditBilling');if(!scope||!billing)return;
-    const subscription=billing.value==='subscription';
-    if(!subscription)scope.value='event';
-    else if(scope.value==='event')scope.value='custom';
-    $('jojoPpvEditScopeWrap').hidden=true;
-    $('jojoPpvEditEventWrap').hidden=subscription;
-    $('jojoPpvEditEventDateWrap').hidden=subscription;
-    $('jojoPpvEditScopeKeyWrap').hidden=true;
-    $('jojoPpvEditCoverageWrap').hidden=true;
-    $('jojoPpvEditEvent').required=!subscription;
-    $('jojoPpvEditEventDate').required=!subscription;
-    $('jojoPpvEditEventTime').required=!subscription;
-    $('jojoPpvEditScopeKey').required=false;
-    $('jojoPpvEditDaysWrap').hidden=subscription;
-    $('jojoPpvEditMonthsWrap').hidden=!subscription;
-    $('jojoPpvEditDays').required=false;
-    $('jojoPpvEditMonths').required=subscription;
-    $('jojoPpvEditDescription').required=subscription;
-  }
-  $('jojoPpvEditBilling')?.addEventListener('change',()=>syncEditMode());
-  $('jojoPpvEditEvent')?.addEventListener('change',()=>{const e=state.events.find(x=>String(x.event_id)===String($('jojoPpvEditEvent').value));setOfferEventDateTime('jojoPpvEditEvent',e);});
-  function openProductDialog(p){
-    editProductId=p.id;
-    $('jojoPpvEditName').value=p.name||'';
-    $('jojoPpvEditBilling').value=p.billing_type||'single';
-    $('jojoPpvEditScope').value=p.scope_type||'event';
-    if(p.billing_type==='subscription'&&$('jojoPpvEditScope').value==='event')$('jojoPpvEditScope').value='show';
-    const select=$('jojoPpvEditEvent');
-    const entries=[...futureEvents()];const linked=state.events.find(e=>e.event_id===p.event_id);
-    if(linked&&!entries.some(e=>e.event_id===linked.event_id))entries.unshift(linked);
-    prepareEventSearch('jojoPpvEditEvent','jojoPpvEditEventSearch',()=>{const list=[...futureEvents()];const current=state.events.find(e=>e.event_id===select.value);if(current&&!list.some(x=>x.event_id===current.event_id))list.unshift(current);return list;},()=>{const chosen=state.events.find(e=>e.event_id===select.value);setOfferEventDateTime('jojoPpvEditEvent',chosen);});
-    fillEventSelect(select,'jojoPpvEditEventSearch',entries,p.event_id||'');
-    fillGroupSelect($('jojoPpvEditScopeKey'),p.scope_key||'',p.scope_type||'show');
-    $('jojoPpvEditPrice').value=(Number(p.price_cents||0)/100).toFixed(2);
-    $('jojoPpvEditDays').value=p.billing_type==='subscription'?'':(p.access_days||'');
-    $('jojoPpvEditMonths').value=p.billing_type==='subscription'?Math.max(1,Number(p.access_months||Math.ceil(Number(p.access_days||30)/30))):1;
-    $('jojoPpvEditImage').value=p.image_url||'';
-    setOfferEventDateTime('jojoPpvEditEvent',linked);
-    $('jojoPpvEditDescription').value=p.description||'';
-    $('jojoPpvEditCoverageOptions').dataset.specialRules=JSON.stringify(p.coverage_rules||[]);
-    $('jojoPpvProductEditFeedback').textContent='';syncEditMode();$('jojoPpvProductDialog').showModal();
-  }
   function filteredMembers(){const q=$('jojoPpvMemberSearch')?.value.trim().toLocaleLowerCase('pt-BR')||'';return members.filter(m=>!q||String(m.name||'').toLocaleLowerCase('pt-BR').includes(q)||String(m.id||'').toLocaleLowerCase('pt-BR').includes(q));}
   function renderMembers(){
     const rows=$('jojoPpvMembersRows');if(!rows)return;const list=filteredMembers(),max=Math.max(1,Math.ceil(list.length/MEMBER_PAGE_SIZE));memberPage=Math.min(memberPage,max);const part=list.slice((memberPage-1)*MEMBER_PAGE_SIZE,memberPage*MEMBER_PAGE_SIZE);rows.replaceChildren();
@@ -533,11 +413,10 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
   async function loadMembers(){const label=$('jojoPpvMembersStatus');if(label)label.textContent='Carregando membros JOJO Library…';const button=$('jojoPpvMembersRefresh');if(button)button.disabled=true;try{const d=await request('/api/library/ppv-admin/members');members=Array.isArray(d.members)?d.members:[];memberPage=1;renderMembers();if(label)label.textContent=`${members.length} membro(s) disponível(is) para concessão de acesso.`;}catch(e){if(label)label.textContent=e.message;}finally{if(button)button.disabled=false}}
 
   function syncEventOfferFields(){
-    const enabled=$('jojoPpvCreateOffer')?.checked===true,mode=$('jojoPpvEventOfferType')?.value||'single';
+    const enabled=$('jojoPpvCreateOffer')?.checked===true;
     const fields=$('jojoPpvEventOfferFields');if(fields)fields.hidden=!enabled;
-    const months=$('jojoPpvEventOfferMonthsWrap');if(months)months.hidden=!enabled||mode==='single';
     const help=$('jojoPpvEventOfferHelp');
-    if(help)help.textContent=mode==='company'?'Cria uma assinatura da empresa inteira: WWE · Todos os shows. Inclui os eventos futuros dessa empresa cadastrados no JOJO WATCH.':mode==='show'?'Cria uma assinatura somente desta brand/programa, por exemplo WWE · SmackDown.':'Cria uma compra única vinculada somente ao evento que você está cadastrando.';
+    if(help)help.textContent='Cria somente uma compra avulsa vinculada a este evento. Assinaturas são criadas separadamente em “Ofertas e assinaturas” e vinculadas aqui pelo botão de cobertura.';
   }
   function updateEventCoverPreview(){
     const input=$('jojoPpvPoster'),results=$('jojoPpvCoverResults');if(!input||!results)return;
@@ -660,7 +539,10 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     $('jojoPpvClose').value=toInput(item?.access_close_at);$('jojoPpvFeatured').checked=item?.featured===true;
     $('jojoPpvOrder').value=item?.display_order??0;$('jojoPpvEventFeedback').textContent='';
     $('jojoPpvCreateOffer').checked=false;$('jojoPpvCreateOfferWrap').hidden=!!item;$('jojoPpvEventOfferFields').hidden=true;
-    $('jojoPpvEventOfferType').value='single';$('jojoPpvEventOfferPrice').value='1.00';$('jojoPpvEventOfferMonths').value='1';$('jojoPpvEventOfferDescription').value='';syncEventOfferFields();
+    $('jojoPpvEventOfferPrice').value='1.00';$('jojoPpvEventOfferDescription').value='';syncEventOfferFields();
+    const subscriptionsPanel=$('jojoPpvEventSubscriptionsWrap'),subscriptionsButton=$('jojoPpvEventSubscriptionsToggle');
+    if(subscriptionsPanel)subscriptionsPanel.hidden=true;
+    if(subscriptionsButton){subscriptionsButton.textContent='＋ Assinaturas que cobrem este evento';subscriptionsButton.setAttribute('aria-expanded','false');}
     renderEventSubscriptionPicker(item,false);
     $('jojoPpvEventDialog').showModal();
   }
@@ -672,8 +554,6 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     fillEventSelect(select,'jojoPpvProductEventSearch',entries,old);
     const chosen=state.events.find(e=>e.event_id===select.value);
     if(chosen&&!$('jojoPpvProductEventDate').value)setOfferEventDateTime('jojoPpvProductEvent',chosen);
-    fillGroupSelect($('jojoPpvScopeKey'),$('jojoPpvScopeKey').value,$('jojoPpvScope').value);
-    fillGroupSelect($('jojoPpvEditScopeKey'),$('jojoPpvEditScopeKey').value,$('jojoPpvEditScope').value);
     const activeOffers=state.products.filter(p=>p.active===true&&!p.deleted_at);
     const now=Date.now();
     const grantEntries=state.events.filter(e=>(!e.archived_at)&&(!e.access_close_at||new Date(e.access_close_at).getTime()>now)&&activeOffers.some(p=>productCoversEvent(p,e)));
