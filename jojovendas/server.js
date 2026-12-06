@@ -1667,6 +1667,7 @@ app.post('/api/library/ppv-admin/events/save', ppvLibraryAuth(true), async (req,
     const official = String(req.body?.official_url || '').trim();
     const wikipediaUrl = String(req.body?.wikipedia_url || '').trim();
     const libraryCardId = ppvSafeText(req.body?.library_card_id, 220);
+    const eventType = ['weekly','ppv','special'].includes(String(req.body?.event_type || '')) ? String(req.body.event_type) : ppvEventKind({show_name:showName,title});
     let wikipediaValid = true;
     if (wikipediaUrl) { try { const wu = new URL(wikipediaUrl); wikipediaValid = wu.protocol === 'https:' && !wu.username && !wu.password && !wu.port && /^[a-z]{2,3}\.wikipedia\.org$/i.test(wu.hostname) && wu.pathname.startsWith('/wiki/'); } catch (_) { wikipediaValid = false; } }
     if (!company || !title || !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
@@ -1690,26 +1691,27 @@ app.post('/api/library/ppv-admin/events/save', ppvLibraryAuth(true), async (req,
         const watchPath = crypto.randomBytes(18).toString('base64url');
         let row;
         if (eventId) {
-            row = await db.one(`UPDATE public.ppv_events SET company=$2, show_name=$3, title=$4,
-                event_date=$5::date, event_starts_at=$6::timestamptz,
-                publish_at=$7::timestamptz, access_open_at=$8::timestamptz,
-                access_close_at=$9::timestamptz, featured=$10, display_order=$11,
-                poster_url=$12, official_url=$13, library_card_id=$14, wikipedia_url=$15, updated_at=NOW(),
-                watch_host_token=COALESCE(watch_host_token,$16),
-                watch_path_token=COALESCE(watch_path_token,$17)
-                WHERE event_id=$1 RETURNING *`,
-                [eventId, company, showName, title, date, eventStarts, publishAt, accessOpen,
+            row = await db.one(\`UPDATE public.ppv_events SET company=$2, show_name=$3, title=$4,
+                event_date=$5::date, event_starts_at=$6::timestamptz, event_type=$7,
+                publish_at=$8::timestamptz, access_open_at=$9::timestamptz,
+                access_close_at=$10::timestamptz, featured=$11, display_order=$12,
+                poster_url=$13, official_url=$14, library_card_id=$15, wikipedia_url=$16,
+                imported_from='manual', updated_at=NOW(),
+                watch_host_token=COALESCE(watch_host_token,$17),
+                watch_path_token=COALESCE(watch_path_token,$18)
+                WHERE event_id=$1 RETURNING *\`,
+                [eventId, company, showName, title, date, eventStarts, eventType, publishAt, accessOpen,
                  accessClose, featured, displayOrder, poster || null, official || null, libraryCardId || null, wikipediaUrl || null, watchHost, watchPath]);
             if (!row) return res.status(404).json({ success: false, message: 'Evento não encontrado.' });
         } else {
-            const id = `manual:${crypto.randomUUID()}`;
-            row = await db.one(`INSERT INTO public.ppv_events
-                (event_id, company, show_name, title, event_date, event_starts_at, publish_at,
-                 access_open_at, access_close_at, featured, display_order, poster_url, official_url, library_card_id, wikipedia_url,
-                 imported_from, watch_host_token, watch_path_token)
-                VALUES ($1,$2,$3,$4,$5::date,$6::timestamptz,$7::timestamptz,$8::timestamptz,
-                    $9::timestamptz,$10,$11,$12,$13,$14,$15,'manual',$16,$17) RETURNING *`,
-                [id, company, showName, title, date, eventStarts, publishAt, accessOpen,
+            const id = 'manual:' + crypto.randomUUID();
+            row = await db.one(\`INSERT INTO public.ppv_events
+                (event_id, company, show_name, title, event_date, event_starts_at, event_type, publish_at,
+                 access_open_at, access_close_at, featured, display_order, poster_url, official_url, library_card_id,
+                 wikipedia_url, imported_from, watch_host_token, watch_path_token)
+                VALUES ($1,$2,$3,$4,$5::date,$6::timestamptz,$7,$8::timestamptz,$9::timestamptz,
+                    $10::timestamptz,$11,$12,$13,$14,$15,$16,'manual',$17,$18) RETURNING *\`,
+                [id, company, showName, title, date, eventStarts, eventType, publishAt, accessOpen,
                  accessClose, featured, displayOrder, poster || null, official || null, libraryCardId || null, wikipediaUrl || null, watchHost, watchPath]);
         }
         res.json({ success: true, event: { ...row, watch_url: ppvWatchUrl(row) } });
