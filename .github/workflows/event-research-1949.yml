@@ -1,0 +1,45 @@
+name: JOJO smart event research checks
+
+on:
+  push:
+    paths:
+      - 'api.py'
+      - 'event_research1946.py'
+      - 'assets/push2fast/admin-panels.js'
+      - 'assets/push2fast/video-review-matching1946.mjs'
+      - 'assets/push2fast/core.js'
+      - 'tests/test_event_research_1949.py'
+      - 'tests/test-1946-video-review.mjs'
+      - '.github/workflows/event-research-1949.yml'
+  pull_request:
+    paths:
+      - 'api.py'
+      - 'event_research1946.py'
+      - 'assets/push2fast/admin-panels.js'
+      - 'assets/push2fast/video-review-matching1946.mjs'
+      - 'assets/push2fast/core.js'
+      - 'tests/test_event_research_1949.py'
+      - 'tests/test-1946-video-review.mjs'
+
+jobs:
+  test-event-research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test Google-indexed research, promotion patterns and date confidence
+        run: python -m unittest discover -s tests -p 'test_event_research_1949.py' -v
+      - name: Check Python syntax
+        run: python -m py_compile api.py event_research1946.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Test existing video review and multilingual date matching
+        run: node --test tests/test-1946-video-review.mjs
+      - name: Check frontend syntax
+        run: |
+          node --input-type=module --check < assets/push2fast/admin-panels.js
+          node --input-type=module --check < assets/push2fast/video-review-matching1946.mjs
+          node --input-type=module --check < assets/push2fast/core.js
