@@ -13,6 +13,7 @@ const ratings = read('../assets/push2fast/admin-mega21.js');
 const oracleChat = read('../jojo_chat.py');
 const migration = read('../jojovendas/migrations/20261206_ppv_hidden_library_events.sql');
 const core = read('../assets/push2fast/core.js');
+const account = read('../assets/push2fast/account.js');
 const index = read('../index.html');
 const installer = read('../jojovendas/install-ppv-coverage.sh');
 
@@ -91,6 +92,14 @@ test('Ratings approval authenticates with member_token and preserves the preview
 test('site cache points to the updated catalogue, player, admin and PPV modules', () => {
   assert.match(core, /catalogue\.js\?v=20261206playernotesupcoming1/);
   assert.match(core, /partial-matches\.js\?v=20261206playernotesupcoming1/);
-  assert.match(index, /core\.js\?v=20261206ratingsauthfix1/);
+  assert.match(index, /core\.js\?v=20261206ratingslongtimeout1/);
+  assert.match(core, /admin1937\.js\?v=20261206ratingsdirect1/);
+  assert.match(core, /account\.js\?v=20261206ratingslongtimeout1/);
   assert.match(index, /ppv-admin\.js\?v=20261206playernotesupcoming1/);
+});
+test('historical Ratings operations get a longer request timeout than ordinary account calls', () => {
+  assert.match(account, /community_mega21_ratings_preview/);
+  assert.match(account, /community_mega21_ratings_approve/);
+  assert.match(account, /community_mega21_ratings_publish_approved/);
+  assert.match(account, /longRatings\?180000/);
 });
