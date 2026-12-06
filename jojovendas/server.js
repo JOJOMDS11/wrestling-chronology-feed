@@ -5,7 +5,6 @@ const axios = require('axios');
 const crypto = require('crypto');
 require('dotenv').config();
 const db = require('./db');
-const { normalizeKey: ppvNormalizeKey, eventKind: ppvEventKind, coverageRules: ppvCoverageRules, coverageMatches: ppvCoverageMatches, entitlementCoversEvent: ppvEntitlementCoversEvent } = require('./ppv-coverage');
 const { sendReceipt, isEmailConfigured } = require('./lib/order-email');
 
 // Captura erros não tratados para debug local e logs mais claros
@@ -109,7 +108,7 @@ async function ppvGetSession(req) {
             await db.rows('UPDATE public.ppv_sessions SET revoked_at = NOW() WHERE session_hash = $1 AND revoked_at IS NULL', [session.session_hash]);
             return null;
         }
-        return { ...session, member_role: member.role || 'member' };
+        return { ...session, member_role: member.role || 'member', library_is_admin: member.is_admin === true };
     } catch (err) {
         if ([401, 403].includes(err.response?.status)) {
             await db.rows('UPDATE public.ppv_sessions SET revoked_at = NOW() WHERE session_hash = $1 AND revoked_at IS NULL', [session.session_hash]).catch(() => {});
@@ -117,6 +116,16 @@ async function ppvGetSession(req) {
         }
         throw err;
     }
+}
+
+async function ppvGetWatchSession(req) {
+    const raw = ppvRequestSessionToken(req);
+    if (!/^[A-Za-z0-9_-]{43}$/.test(raw)) return null;
+    return db.one(`SELECT session_hash, member_id, member_name, expires_at,
+            event_id, is_admin, member_role
+        FROM public.ppv_sessions
+        WHERE session_hash = $1 AND revoked_at IS NULL AND expires_at > NOW()
+        LIMIT 1`, [ppvHash(raw)]);
 }
 function ppvSetCookie(res, token, maxAgeSeconds) {
     const secure = IS_PRODUCTION ? 'Secure; ' : '';
@@ -135,39 +144,6 @@ async function ppvRequireSession(req, res, next) {
     }
 }
 function ppvSafeText(v, max = 255) { return String(v || '').trim().slice(0, max); }
-
-let ppvCoverageSchemaReady = false;
-let ppvCoverageSchemaPromise = null;
-async function ppvEnsureCoverageSchema() {
-    if (ppvCoverageSchemaReady) return true;
-    if (ppvCoverageSchemaPromise) return ppvCoverageSchemaPromise;
-    ppvCoverageSchemaPromise = db.tx(async client => {
-        await client.query("ALTER TABLE public.ppv_events ADD COLUMN IF NOT EXISTS event_type VARCHAR(20) NOT NULL DEFAULT 'weekly'");
-        await client.query("ALTER TABLE public.ppv_products ADD COLUMN IF NOT EXISTS coverage_rules JSONB NOT NULL DEFAULT '[]'::jsonb");
-        await client.query("ALTER TABLE public.ppv_entitlements ADD COLUMN IF NOT EXISTS coverage_rules JSONB NOT NULL DEFAULT '[]'::jsonb");
-        await client.query("UPDATE public.ppv_events SET event_type='ppv' WHERE event_type='weekly' AND lower(concat_ws(' ',show_name,title)) ~* '(ppv|pay per view|premium live event)'");
-        await client.query("ALTER TABLE public.ppv_products DROP CONSTRAINT IF EXISTS ppv_products_scope_type_check");
-        await client.query("ALTER TABLE public.ppv_products ADD CONSTRAINT ppv_products_scope_type_check CHECK (scope_type IN ('event','show','team','company','custom'))");
-        await client.query("ALTER TABLE public.ppv_entitlements DROP CONSTRAINT IF EXISTS ppv_entitlements_scope_type_check");
-        await client.query("ALTER TABLE public.ppv_entitlements ADD CONSTRAINT ppv_entitlements_scope_type_check CHECK (scope_type IN ('event','show','team','company','custom'))");
-        await client.query("CREATE INDEX IF NOT EXISTS idx_ppv_products_coverage_rules ON public.ppv_products USING GIN (coverage_rules)");
-        await client.query("CREATE INDEX IF NOT EXISTS idx_ppv_entitlements_coverage_rules ON public.ppv_entitlements USING GIN (coverage_rules)");
-    }).then(() => {
-        ppvCoverageSchemaReady = true;
-        return true;
-    }).catch(err => {
-        console.error('[PPV] Não foi possível aplicar a migração de cobertura:', err.message);
-        throw err;
-    }).finally(() => {
-        ppvCoverageSchemaPromise = null;
-    });
-    return ppvCoverageSchemaPromise;
-}
-
-async function ppvArchiveEndedEvents() {
-    const rows = await db.rows("UPDATE public.ppv_events SET sale_enabled=FALSE,watch_enabled=FALSE,archived_at=COALESCE(archived_at,access_close_at,watch_ended_at,NOW()),updated_at=NOW() WHERE archived_at IS NULL AND ((access_close_at IS NOT NULL AND access_close_at<=NOW()) OR (watch_ended_at IS NOT NULL AND watch_ended_at<=NOW())) RETURNING event_id");
-    return rows.length;
-}
 function ppvValidEmail(v) { return typeof v === 'string' && v.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
 
 async function ppvSyncCatalogFromOfficial() {
@@ -207,23 +183,21 @@ async function ppvSyncCatalogFromOfficial() {
         if (!eventId || !title || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) continue;
         const company = ppvSafeText(ev.company || 'other', 60).toLowerCase();
         const showName = ppvSafeText(ev.show || '', 160);
-        const eventType = ['weekly','ppv','special'].includes(String(ev.event_type || ev.kind || '')) ? String(ev.event_type || ev.kind) : ppvEventKind({ show_name: showName, title });
         const posterValue = ev.poster || ev.thumbnail || ev.cover_url || ev.card_url || '';
         const poster = String(posterValue).startsWith('https://') ? String(posterValue).slice(0, 2000) : null;
         const official = String(ev.official_url || '').startsWith('https://') ? String(ev.official_url).slice(0, 2000) : null;
         const startsRaw = ev.event_starts_at || ev.start_at || null;
         const startsAt = startsRaw && Number.isFinite(new Date(startsRaw).getTime()) ? new Date(startsRaw).toISOString() : null;
         await db.rows(`INSERT INTO public.ppv_events
-            (event_id, company, show_name, title, event_date, event_starts_at, event_type, poster_url, official_url, source_status, imported_from, imported_at)
-            VALUES ($1,$2,$3,$4,$5::date,$6::timestamptz,$7,$8,$9,$10,'jojo_library_catalog',NOW())
+            (event_id, company, show_name, title, event_date, event_starts_at, poster_url, official_url, source_status, imported_from, imported_at)
+            VALUES ($1,$2,$3,$4,$5::date,$6::timestamptz,$7,$8,$9,'jojo_library_catalog',NOW())
             ON CONFLICT (event_id) DO UPDATE SET company=EXCLUDED.company, show_name=EXCLUDED.show_name,
                 title=EXCLUDED.title, event_date=EXCLUDED.event_date,
                 event_starts_at=COALESCE(EXCLUDED.event_starts_at, ppv_events.event_starts_at),
-                event_type=CASE WHEN ppv_events.imported_from='manual' THEN ppv_events.event_type ELSE EXCLUDED.event_type END,
                 poster_url=COALESCE(EXCLUDED.poster_url, ppv_events.poster_url),
                 official_url=COALESCE(EXCLUDED.official_url, ppv_events.official_url),
                 source_status=EXCLUDED.source_status, imported_at=NOW(), updated_at=NOW()`,
-            [eventId, company, showName, title, date, startsAt, eventType, poster, official,
+            [eventId, company, showName, title, date, startsAt, poster, official,
                 ppvSafeText(ev.status || (Array.isArray(ev.sources) && ev.sources.length ? 'video_available' : 'reference'), 80)]);
         imported++;
     }
@@ -708,7 +682,7 @@ app.get('/api/ppv/session/me', ppvRequireSession, (req, res) => {
 });
 app.post('/api/ppv/session/logout', async (req, res) => {
     try {
-        const raw = ppvCookieValue(req);
+        const raw = ppvRequestSessionToken(req);
         if (raw) await db.rows('UPDATE public.ppv_sessions SET revoked_at = NOW() WHERE session_hash = $1 AND revoked_at IS NULL', [ppvHash(raw)]);
     } catch (err) { console.error('[PPV] Logout:', err.message); }
     res.setHeader('Set-Cookie', `${PPV_COOKIE}=; HttpOnly; Secure; SameSite=Lax; Path=/api/ppv; Max-Age=0`);
@@ -725,9 +699,9 @@ app.get('/api/ppv/health', async (_req, res) => {
         pix_orders: ['order_kind', 'jojo_member_id', 'ppv_product_id', 'ppv_event_id'],
         ppv_sessions: ['session_hash', 'member_id', 'revoked_at', 'expires_at'],
         ppv_login_tickets: ['ticket_hash', 'member_id', 'consumed_at', 'expires_at'],
-        ppv_entitlements: ['member_id', 'event_id', 'source_order_id', 'status', 'coverage_rules'],
-        ppv_products: ['id', 'active', 'event_id', 'price_cents', 'coverage_rules', 'access_months'],
-        ppv_events: ['event_id', 'sale_enabled', 'title', 'event_type', 'access_close_at', 'watch_ended_at', 'archived_at']
+        ppv_entitlements: ['member_id', 'event_id', 'source_order_id', 'status'],
+        ppv_products: ['id', 'active', 'event_id', 'price_cents'],
+        ppv_events: ['event_id', 'sale_enabled', 'title']
     };
     try {
         const dbCheck = await db.one('SELECT NOW() AS database_time');
@@ -770,9 +744,13 @@ app.get('/api/ppv/health', async (_req, res) => {
 
 app.get('/api/ppv/catalog', async (_req, res) => {
     try {
-        await ppvEnsureCoverageSchema();
-        await ppvArchiveEndedEvents();
-        const products = await db.rows("SELECT p.id,p.product_code,p.name,p.description,p.billing_type,p.scope_type,p.scope_key,p.event_id,p.price_cents,p.access_days,p.access_months,p.coverage_rules,p.image_url AS product_image_url,p.image_url,e.company,e.show_name,e.event_type,e.title AS event_title,e.event_date,e.event_starts_at,e.access_open_at,e.access_close_at,e.watch_ended_at,e.archived_at,e.publish_at,e.featured,e.display_order,e.watch_enabled,COALESCE(p.poster_url,e.poster_url) AS poster_url,e.library_card_id,e.wikipedia_url,e.source_status FROM public.ppv_products p LEFT JOIN public.ppv_events e ON e.event_id=p.event_id WHERE p.active=TRUE AND p.deleted_at IS NULL AND (p.event_id IS NULL OR (e.sale_enabled=TRUE AND e.archived_at IS NULL AND (e.access_close_at IS NULL OR e.access_close_at>NOW()) AND (e.watch_ended_at IS NULL OR e.watch_ended_at>NOW()))) AND (e.publish_at IS NULL OR e.publish_at<=NOW()) ORDER BY e.featured DESC,e.display_order ASC,e.event_starts_at ASC NULLS LAST,e.event_date ASC NULLS LAST,p.created_at DESC");
+        const products = await db.rows(`SELECT p.id, p.product_code, p.name, p.description, p.billing_type,
+                p.scope_type, p.scope_key, p.event_id, p.price_cents, p.access_days, p.access_months, p.image_url AS product_image_url,
+                e.company, e.show_name, e.title AS event_title, e.event_date, e.event_starts_at, e.access_open_at, e.access_close_at, e.publish_at, e.featured, e.display_order, e.watch_enabled, COALESCE(p.poster_url, e.poster_url) AS poster_url, e.library_card_id, e.wikipedia_url, e.source_status
+            FROM public.ppv_products p LEFT JOIN public.ppv_events e ON e.event_id = p.event_id
+            WHERE p.active = TRUE AND (p.event_id IS NULL OR e.sale_enabled = TRUE)
+              AND (e.publish_at IS NULL OR e.publish_at <= NOW())
+            ORDER BY e.featured DESC, e.display_order ASC, e.event_starts_at ASC NULLS LAST, e.event_date ASC NULLS LAST, p.created_at DESC`);
         res.set('Cache-Control', 'public, max-age=30, stale-while-revalidate=60');
         res.json({ success: true, products: products.map(p => ({ ...p, price_brl: Number(p.price_cents) / 100 })) });
     } catch (err) {
@@ -795,11 +773,18 @@ app.get('/api/ppv/my-access', ppvRequireSession, async (req, res) => {
 
 app.get('/api/ppv/access-check/:event_id', ppvRequireSession, async (req, res) => {
     try {
-        const event = await db.one("SELECT event_id,company,show_name,event_type,title,access_close_at,watch_ended_at,archived_at FROM public.ppv_events WHERE event_id=$1", [String(req.params.event_id)]);
+        const event = await db.one('SELECT event_id, company, show_name FROM public.ppv_events WHERE event_id = $1', [String(req.params.event_id)]);
         if (!event) return res.status(404).json({ success: false, access: false });
-        const grant = await ppvMemberHasEventAccess(req.ppvSession.member_id, event);
-        res.json({ success: true, access: !!grant, grant_id: grant?.id || null,
-            reason: grant ? null : (event.archived_at || event.access_close_at || event.watch_ended_at ? 'event_ended' : 'no_entitlement') });
+        const scopeKey = `${String(event.company).toLowerCase()}:${String(event.show_name || '').trim().toLowerCase()}`;
+        const grant = await db.one(`SELECT id FROM public.ppv_entitlements
+            WHERE member_id = $1 AND status = 'active' AND valid_from <= NOW()
+              AND (valid_until IS NULL OR valid_until > NOW())
+              AND ((scope_type = 'event' AND event_id = $2)
+                OR (scope_type = 'show' AND lower(scope_key) = $3)
+                OR (scope_type = 'team' AND lower(scope_key) = $3)
+                OR (scope_type = 'company' AND lower(scope_key) = lower($4)))
+            LIMIT 1`, [req.ppvSession.member_id, event.event_id, scopeKey, String(event.company||'')]);
+        res.json({ success: true, access: !!grant });
     } catch (err) { res.status(503).json({ success: false, access: false, message: 'Falha ao verificar acesso.' }); }
 });
 
@@ -810,22 +795,10 @@ app.post('/api/ppv/create-order', ppvRequireSession, async (req, res) => {
         return res.status(400).json({ success: false, message: 'Selecione um produto e informe um e-mail válido para o recibo.' });
     }
     try {
-        const product = await db.one(`SELECT p.*, e.title AS event_title, e.sale_enabled, e.archived_at,
-                e.access_close_at, e.watch_ended_at
+        const product = await db.one(`SELECT p.*, e.title AS event_title, e.sale_enabled
             FROM public.ppv_products p LEFT JOIN public.ppv_events e ON e.event_id = p.event_id
-            WHERE p.id = $1::uuid AND p.active = TRUE AND p.deleted_at IS NULL`, [productId]);
-        if (!product || (product.event_id && (!product.sale_enabled || product.archived_at ||
-            (product.access_close_at && new Date(product.access_close_at).getTime() <= Date.now()) ||
-            (product.watch_ended_at && new Date(product.watch_ended_at).getTime() <= Date.now())))) {
-            return res.status(404).json({ success: false, message: 'Produto PPV indisponível ou evento encerrado.' });
-        }
-        if (Number(product.price_cents) <= 0) {
-            return res.status(409).json({
-                success: false,
-                code: 'PPV_FREE_ACCESS',
-                message: 'Esta oferta é gratuita. Use “Acessar gratuitamente” na JOJO Library; nenhum PIX será criado.'
-            });
-        }
+            WHERE p.id = $1::uuid AND p.active = TRUE`, [productId]);
+        if (!product || (product.event_id && !product.sale_enabled)) return res.status(404).json({ success: false, message: 'Produto PPV indisponível.' });
         await db.rows('SELECT id, order_kind, jojo_member_id, ppv_product_id, ppv_event_id FROM public.pix_orders LIMIT 0');
         await db.rows('SELECT id, source_order_id FROM public.ppv_entitlements LIMIT 0');
         const orderId = crypto.randomUUID();
@@ -894,7 +867,7 @@ function ppvLibraryAuth(adminOnly = false) {
         try {
             const member = await ppvVerifyLibraryMember(token);
             if (!member) return res.status(401).json({ success: false, message: 'Entre novamente na JOJO Library.' });
-            if (adminOnly && !['owner', 'admin'].includes(String(member.role || '').toLowerCase())) {
+            if (adminOnly && !(['owner', 'admin'].includes(String(member.role || '').trim().toLowerCase()) || member.is_admin === true)) {
                 return res.status(403).json({ success: false, message: 'Apenas administradores da JOJO Library.' });
             }
             req.ppvLibraryMember = member;
@@ -908,11 +881,16 @@ function ppvLibraryAuth(adminOnly = false) {
     };
 }
 async function ppvMemberHasEventAccess(memberId, event) {
-    if (!event || event.archived_at ||
-        (event.access_close_at && new Date(event.access_close_at).getTime() <= Date.now()) ||
-        (event.watch_ended_at && new Date(event.watch_ended_at).getTime() <= Date.now())) return null;
-    const grants = await db.rows("SELECT id,event_id,valid_from,valid_until,scope_type,scope_key,coverage_rules FROM public.ppv_entitlements WHERE member_id=$1 AND status='active' AND valid_from<=NOW() AND (valid_until IS NULL OR valid_until>NOW()) ORDER BY created_at DESC LIMIT 1000", [String(memberId)]);
-    return grants.find(grant => ppvEntitlementCoversEvent(grant, event)) || null;
+    const scopeKey = `${String(event.company || '').toLowerCase()}:${String(event.show_name || '').trim().toLowerCase()}`;
+    return db.one(`SELECT id, valid_from, valid_until, scope_type, scope_key
+        FROM public.ppv_entitlements
+        WHERE member_id = $1 AND status = 'active' AND valid_from <= NOW()
+          AND (valid_until IS NULL OR valid_until > NOW())
+          AND ((scope_type = 'event' AND event_id = $2)
+            OR (scope_type = 'show' AND lower(scope_key) = lower($3))
+            OR (scope_type = 'team' AND lower(scope_key) = lower($3))
+            OR (scope_type = 'company' AND lower(scope_key) = lower($4)))
+        ORDER BY created_at DESC LIMIT 1`, [String(memberId), event.event_id, scopeKey, String(event.company||'')]);
 }
 async function ppvFindWatchEvent(_req, hostToken, pathToken) {
     if (!ppvWatchBaseUrl()) return null;
@@ -926,14 +904,18 @@ async function ppvWatchContext(req, res, hostToken, pathToken) {
         res.status(404).json({ success: false, message: 'Evento não encontrado.' });
         return null;
     }
-    const session = await ppvGetSession(req);
+    const session = await ppvGetWatchSession(req);
     if (!session) {
         res.status(401).json({ success: false, message: 'Entre pela sua conta JOJO Library para continuar.' });
         return null;
     }
-    const isAdmin = ['owner', 'admin'].includes(String(session.member_role || '').trim().toLowerCase()) || session.is_admin === true;
-    // Owner/admin pode configurar e testar o evento sem comprar acesso.
-    // Espectadores comuns continuam obrigados a possuir compra ou cortesia ativa.
+    if (String(session.event_id || '') !== String(event.event_id)) {
+        res.status(403).json({ success: false, message: 'Esta sessão JOJO WATCH não pertence a este evento.' });
+        return null;
+    }
+    const isAdmin = session.is_admin === true;
+    // Apenas o ticket emitido por /api/library/ppv-admin/watch-ticket permite configuração.
+    // Owner/admin que entra pelo QR/código normal continua sendo espectador e exige entitlement.
     const grant = isAdmin ? null : await ppvMemberHasEventAccess(session.member_id, event);
     if (!isAdmin && !grant) {
         res.status(403).json({ success: false, message: 'Sua conta não possui compra ou liberação ativa para este evento.' });
@@ -1229,6 +1211,17 @@ app.post('/api/tv/pair/poll', ppvTvRateLimit('pair-poll', 180, 15 * 60 * 1000), 
             if (pair.status !== 'approved' || !pair.member_id || !pair.oracle_token_ciphertext) return { status: 'invalid' };
 
             if (!pair.device_token_ciphertext) {
+                await client.query('SELECT pg_advisory_xact_lock(hashtext($1)::bigint)', [String(pair.member_id)]);
+    await client.query(`UPDATE public.ppv_sessions s SET revoked_at=NOW()
+        FROM public.jojo_tv_devices d
+        WHERE d.member_id=$1 AND d.revoked_at IS NULL
+          AND s.member_id=$1 AND s.revoked_at IS NULL
+          AND (s.tv_device_id=d.device_id
+            OR (s.tv_device_id IS NULL AND s.oracle_token_ciphertext=d.oracle_token_ciphertext))`,
+        [String(pair.member_id)]);
+    await client.query(`UPDATE public.jojo_tv_devices SET revoked_at=NOW()
+        WHERE member_id=$1 AND revoked_at IS NULL`, [String(pair.member_id)]);
+
                 const deviceToken = ppvRandomToken();
                 const deviceId = crypto.randomUUID();
                 const deviceTokenCiphertext = ppvEncryptOracleToken(deviceToken);
@@ -1261,7 +1254,7 @@ app.get('/api/tv/me/access', ppvTvRequireDevice, async (req, res) => {
         const rows = await db.rows(`SELECT a.id, e.event_id AS event_id, a.scope_type, a.scope_key, a.source,
                 a.valid_from, a.valid_until, a.status, a.note,
                 e.company, e.show_name, e.title AS event_title, e.event_date, e.event_starts_at,
-                COALESCE(p.image_url, p.poster_url, e.poster_url) AS poster_url, e.watch_enabled,
+                COALESCE(p.poster_url, e.poster_url) AS poster_url, e.watch_enabled,
                 p.name AS product_name, p.description AS product_description,
                 p.price_cents, p.billing_type
             FROM public.ppv_entitlements a
@@ -1315,11 +1308,18 @@ app.post('/api/tv/purchase/start', ppvTvRequireDevice, async (req, res) => {
 // Only the configured HTTPS source is returned; the APK cannot submit a URL.
 app.get('/api/tv/watch/:eventId', ppvTvRequireDevice, async (req, res) => {
     const eventId = ppvSafeText(req.params.eventId, 220);
+    const memberId = String(req.ppvTvDevice.member_id);
+    const deviceId = String(req.ppvTvDevice.device_id);
+    const resumeToken = String(req.headers['x-jojo-watch-session'] || '').trim();
+    const hasResumeToken = /^[A-Za-z0-9_-]{43}$/.test(resumeToken);
+    const sessionToken = ppvRandomToken();
+    const isAdminSession = false;
     try {
+        await ppvTvSweepInactiveWatchSessions();
         const event = await db.one('SELECT * FROM public.ppv_events WHERE event_id=$1', [eventId]);
         if (!event) return res.status(404).json({ success: false, message: 'Evento não encontrado.' });
         if (!event.watch_enabled) return res.status(404).json({ success: false, message: 'Este JOJO WATCH ainda não está disponível.' });
-        const grant = await ppvMemberHasEventAccess(req.ppvTvDevice.member_id, event);
+        const grant = await ppvMemberHasEventAccess(memberId, event);
         if (!grant) return res.status(403).json({ success: false, message: 'Sua conta não possui compra ou cortesia ativa para este evento.' });
         const openAt = event.access_open_at || event.event_starts_at;
         if (openAt && Date.now() < new Date(openAt).getTime()) {
@@ -1337,21 +1337,65 @@ app.get('/api/tv/watch/:eventId', ppvTvRequireDevice, async (req, res) => {
             return res.status(409).json({ success: false, message: 'O player deste evento ainda não possui uma fonte HTTPS válida.' });
         }
 
-        const isAdmin = ['owner', 'admin'].includes(String(req.ppvTvDevice.member_role || '').toLowerCase());
-        const sessionToken = ppvRandomToken();
         const outcome = await db.tx(async client => {
-            await client.query('SELECT pg_advisory_xact_lock(hashtext($1)::bigint)', [String(req.ppvTvDevice.member_id)]);
-            const active = await client.query(`SELECT COUNT(*)::int AS total FROM public.ppv_sessions
-                WHERE member_id=$1 AND revoked_at IS NULL AND expires_at>NOW()`, [String(req.ppvTvDevice.member_id)]);
+            await client.query('SELECT pg_advisory_xact_lock(hashtext($1)::bigint)', [memberId]);
+
+            // Link older native-TV sessions to their device using the exact encrypted
+            // credential copied from jojo_tv_devices. Browser sessions use independent
+            // encrypted credentials and are deliberately not captured by this update.
+            await client.query(`UPDATE public.ppv_sessions s
+                SET tv_device_id=$1,
+                    last_heartbeat_at=COALESCE(s.last_heartbeat_at,s.created_at)
+                FROM public.jojo_tv_devices d
+                WHERE d.device_id=$1 AND d.member_id=$2 AND d.revoked_at IS NULL
+                  AND s.member_id=$2 AND s.tv_device_id IS NULL
+                  AND s.oracle_token_ciphertext=d.oracle_token_ciphertext
+                  AND s.revoked_at IS NULL AND s.expires_at>NOW()
+                  AND COALESCE(s.is_admin,FALSE)=FALSE`, [deviceId, memberId]);
+
+            if (hasResumeToken) {
+                const resumed = await client.query(`UPDATE public.ppv_sessions
+                    SET tv_device_id=$4,last_heartbeat_at=NOW()
+                    WHERE session_hash=$1 AND member_id=$2 AND event_id=$3
+                      AND tv_device_id=$4 AND revoked_at IS NULL AND expires_at>NOW()
+                      AND COALESCE(is_admin,FALSE)=FALSE
+                      AND last_heartbeat_at>NOW()-INTERVAL '4 minutes'
+                    RETURNING session_hash`,
+                    [ppvHash(resumeToken), memberId, event.event_id, deviceId]);
+                if (resumed.rows.length) {
+                    return { status: 'ok', session_token: resumeToken, resumed: true };
+                }
+                // A stale or mismatched resume token is retired only if it belongs
+                // to this member/device. It cannot revoke a browser or another TV.
+                await client.query(`UPDATE public.ppv_sessions SET revoked_at=NOW()
+                    WHERE session_hash=$1 AND member_id=$2 AND tv_device_id=$3
+                      AND revoked_at IS NULL`, [ppvHash(resumeToken), memberId, deviceId]);
+            }
+
+            // This TV can have only one active Watch playback at a time. Replace its
+            // own previous row even when the older APK did not persist a resume token.
+            await client.query(`UPDATE public.ppv_sessions SET revoked_at=NOW()
+                WHERE member_id=$1 AND tv_device_id=$2 AND revoked_at IS NULL
+                  AND expires_at>NOW() AND COALESCE(is_admin,FALSE)=FALSE`, [memberId, deviceId]);
+
+            const active = await client.query(`SELECT COUNT(*)::int AS total
+                FROM public.ppv_sessions
+                WHERE member_id=$1 AND revoked_at IS NULL AND expires_at>NOW()
+                  AND COALESCE(is_admin,FALSE)=FALSE
+                  AND (tv_device_id IS NULL OR last_heartbeat_at>NOW()-INTERVAL '4 minutes')`, [memberId]);
             const count = Number(active.rows[0]?.total || 0);
             if (count >= PPV_MAX_SESSIONS_PER_MEMBER) return { status: 'limit', count };
+
             await client.query(`INSERT INTO public.ppv_sessions
-                (session_hash, member_id, member_name, oracle_token_ciphertext, expires_at, is_admin, event_id)
-                VALUES ($1,$2,$3,$4,NOW()+($5 || ' hours')::interval,$6,$7)`,
-                [ppvHash(sessionToken), String(req.ppvTvDevice.member_id), String(req.ppvTvDevice.member_name),
-                 req.ppvTvDevice.oracle_token_ciphertext, String(PPV_SESSION_HOURS), isAdmin, event.event_id]);
-            return { status: 'ok' };
+                (session_hash,member_id,member_name,oracle_token_ciphertext,expires_at,
+                 is_admin,event_id,member_role,tv_device_id,last_heartbeat_at)
+                VALUES ($1,$2,$3,$4,NOW()+($5 || ' hours')::interval,$6,$7,$8,$9,NOW())`,
+                [ppvHash(sessionToken), memberId, String(req.ppvTvDevice.member_name),
+                 req.ppvTvDevice.oracle_token_ciphertext, String(PPV_SESSION_HOURS), isAdminSession,
+                 event.event_id, String(req.ppvTvDevice.member_role || 'member'), deviceId]);
+            return { status: 'ok', session_token: sessionToken, resumed: false };
         });
+
         if (outcome.status === 'limit') {
             return res.status(409).json({ success: false, code: 'PPV_SESSION_LIMIT', limit: PPV_MAX_SESSIONS_PER_MEMBER,
                 active_sessions: outcome.count, message: 'Limite de duas sessões PPV simultâneas atingido. Encerre outra sessão e tente novamente.' });
@@ -1360,15 +1404,46 @@ app.get('/api/tv/watch/:eventId', ppvTvRequireDevice, async (req, res) => {
         return res.json({ success: true,
             event: { event_id: event.event_id, title: event.watch_title || event.title },
             player: { type, url: parsedSource.toString(), allowed_hosts: [parsedSource.hostname.toLowerCase()] },
-            session_token: sessionToken, expires_in: PPV_SESSION_HOURS * 3600
+            session_token: outcome.session_token,
+            resumed: outcome.resumed === true,
+            expires_in: PPV_SESSION_HOURS * 3600
         });
     } catch (err) {
-        console.error('[JOJO TV] watch start:', err.message);
+        console.error('[JOJO TV] watch start/resume:', err.message);
         return res.status(503).json({ success: false, message: 'Não foi possível liberar o JOJO WATCH nesta TV.' });
     }
 });
 
-// Release a TV playback session immediately when the viewer exits the player.
+
+app.post('/api/tv/watch/heartbeat', ppvTvRequireDevice, async (req, res) => {
+    const sessionToken = String(req.body?.session_token || '');
+    if (!/^[A-Za-z0-9_-]{43}$/.test(sessionToken)) {
+        return res.status(400).json({ success: false, message: 'Sessão de reprodução inválida.' });
+    }
+    try {
+        const rows = await db.rows(`UPDATE public.ppv_sessions SET last_heartbeat_at=NOW()
+            WHERE session_hash=$1 AND member_id=$2 AND tv_device_id=$3
+              AND revoked_at IS NULL AND expires_at>NOW()
+              AND last_heartbeat_at>NOW()-INTERVAL '4 minutes'
+            RETURNING session_hash`,
+            [ppvHash(sessionToken), String(req.ppvTvDevice.member_id), String(req.ppvTvDevice.device_id)]);
+        if (!rows.length) {
+            await db.rows(`UPDATE public.ppv_sessions SET revoked_at=NOW()
+                WHERE session_hash=$1 AND member_id=$2 AND tv_device_id=$3
+                  AND revoked_at IS NULL AND (expires_at<=NOW()
+                    OR last_heartbeat_at IS NULL
+                    OR last_heartbeat_at<=NOW()-INTERVAL '4 minutes')`,
+                [ppvHash(sessionToken), String(req.ppvTvDevice.member_id), String(req.ppvTvDevice.device_id)]);
+            return res.status(410).json({ success: false, code: 'WATCH_SESSION_EXPIRED', message: 'A sessão de reprodução expirou. Abra o evento novamente.' });
+        }
+        res.set('Cache-Control', 'no-store');
+        return res.json({ success: true, heartbeat_at: new Date().toISOString() });
+    } catch (err) {
+        console.error('[JOJO TV] watch heartbeat:', err.message);
+        return res.status(503).json({ success: false, message: 'Não foi possível renovar a sessão da TV agora.' });
+    }
+});
+
 app.post('/api/tv/watch/close', ppvTvRequireDevice, async (req, res) => {
     const sessionToken = String(req.body?.session_token || '');
     if (sessionToken.length < 40 || sessionToken.length > 128) {
@@ -1376,8 +1451,8 @@ app.post('/api/tv/watch/close', ppvTvRequireDevice, async (req, res) => {
     }
     try {
         const rows = await db.rows(`UPDATE public.ppv_sessions SET revoked_at=NOW()
-            WHERE session_hash=$1 AND member_id=$2 AND revoked_at IS NULL AND expires_at>NOW()
-            RETURNING session_hash`, [ppvHash(sessionToken), String(req.ppvTvDevice.member_id)]);
+            WHERE session_hash=$1 AND member_id=$2 AND tv_device_id=$3 AND revoked_at IS NULL AND expires_at>NOW()
+            RETURNING session_hash`, [ppvHash(sessionToken), String(req.ppvTvDevice.member_id), String(req.ppvTvDevice.device_id)]);
         return res.json({ success: true, closed: rows.length > 0 });
     } catch (err) {
         console.error('[JOJO TV] watch close:', err.message);
@@ -1411,44 +1486,86 @@ app.post('/api/tv/cleanup-pairings', requireCleanupAuth, async (_req, res) => {
 });
 
 // ================== END JOJO TV — DEVICE PAIRING + ACCESS ==================
+// JOJO TV — proxy privado da seção pública/curada "Lutas lendárias".
+// O APK apresenta somente o device token; o Oracle token nunca sai do servidor.
+app.get('/api/tv/legendary', ppvTvRateLimit('legendary', 40, 15 * 60 * 1000), ppvTvRequireDevice, async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    const oracleToken = String(req.ppvTvDevice?.oracle_token || '');
+    if (!/^jm1_[A-Za-z0-9_-]{43}$/.test(oracleToken)) {
+        return res.status(401).json({ success: false, message: 'A conta JOJO desta TV precisa ser conectada novamente.' });
+    }
+    try {
+        const critic = await axios.post(PPV_ORACLE_API, {
+            action: 'community_critic_list',
+            token: oracleToken,
+        }, {
+            timeout: 20000,
+            headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+        });
+        const rows = Array.isArray(critic.data?.rows) ? critic.data.rows : null;
+        if (!rows) {
+            return res.status(502).json({ success: false, message: 'O catálogo de notas não retornou uma lista válida.' });
+        }
+
+        // As notas complementares são opcionais no site: a lista principal continua
+        // disponível quando a conta ainda não tem lotes de comunidade importados.
+        let communityNotes = [];
+        try {
+            const notes = await axios.post(PPV_ORACLE_API, {
+                action: 'community_notes1929_ratings',
+                token: oracleToken,
+            }, {
+                timeout: 15000,
+                headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+            });
+            if (Array.isArray(notes.data?.rows)) communityNotes = notes.data.rows;
+        } catch (notesError) {
+            const status = Number(notesError.response?.status || 0);
+            if ([401, 403].includes(status)) {
+                return res.status(401).json({ success: false, message: 'A conta JOJO desta TV precisa ser conectada novamente.' });
+            }
+            console.warn('[JOJO TV] community notes unavailable:', status || 'upstream_error');
+        }
+
+        return res.json({
+            success: true,
+            rows,
+            community_notes: communityNotes,
+            generated_at: new Date().toISOString(),
+        });
+    } catch (err) {
+        const status = Number(err.response?.status || 0);
+        if ([401, 403].includes(status)) {
+            return res.status(401).json({ success: false, message: 'A conta JOJO desta TV precisa ser conectada novamente.' });
+        }
+        console.error('[JOJO TV] legendary feed unavailable:', status || 'upstream_error');
+        return res.status(503).json({ success: false, message: 'Não foi possível carregar as lutas lendárias agora.' });
+    }
+});
+
+// JOJO TV LEGENDARY FEED 2026-12-05
 // JOJO_TV_DEVICE_API_END
 
 // Library: the member can see their entitlements without creating a separate PPV cookie.
 app.get('/api/ppv/library/my-access', ppvLibraryAuth(false), async (req, res) => {
     try {
-        await ppvEnsureCoverageSchema();
-        await ppvArchiveEndedEvents();
-        const grants = await db.rows(`SELECT a.id, a.member_id, a.member_name, a.event_id, a.scope_type, a.scope_key,
-                a.coverage_rules, a.source, a.valid_from, a.valid_until, a.status, a.note, a.product_id,
-                p.name AS product_name, p.description AS product_description, p.price_cents,
-                p.billing_type, p.image_url, p.image_url AS product_image_url, COALESCE(p.image_url,p.poster_url) AS poster_url
-            FROM public.ppv_entitlements a LEFT JOIN public.ppv_products p ON p.id=a.product_id
-            WHERE a.member_id=$1 AND a.status='active'
-            ORDER BY a.created_at DESC LIMIT 2000`, [String(req.ppvLibraryMember.id)]);
-        const events = await db.rows(`SELECT event_id, company, show_name, title AS event_title, event_date,
-                event_starts_at, event_type, poster_url, access_open_at, access_close_at,
-                watch_ended_at, watch_enabled, featured, library_card_id, wikipedia_url, archived_at
-            FROM public.ppv_events ORDER BY event_starts_at ASC NULLS LAST, event_date ASC NULLS LAST LIMIT 3000`);
-        const access = [];
-        for (const grant of grants) {
-            const base = { ...grant };
-            if (grant.event_id) {
-                const event = events.find(item => String(item.event_id) === String(grant.event_id));
-                access.push(event ? { ...base, ...event, event_id: event.event_id } : base);
-                continue;
-            }
-            // The generic row keeps the subscription itself marked as owned.
-            access.push(base);
-            for (const event of events) {
-                const eventTime = new Date(event.event_starts_at || event.event_date || 0).getTime();
-                const validFrom = grant.valid_from ? new Date(grant.valid_from).getTime() : 0;
-                const validUntil = grant.valid_until ? new Date(grant.valid_until).getTime() : Infinity;
-                if (Number.isFinite(eventTime) && eventTime && (eventTime < validFrom || eventTime > validUntil)) continue;
-                if (ppvEntitlementCoversEvent(grant, event)) {
-                    access.push({ ...base, ...event, event_id: event.event_id });
-                }
-            }
-        }
+        const access = await db.rows(`SELECT a.id, e.event_id AS event_id, a.scope_type, a.scope_key, a.source,
+                a.valid_from, a.valid_until, a.status, a.note, a.product_id,
+                e.company, e.show_name, e.title AS event_title, e.event_date, e.event_starts_at,
+                e.access_open_at, e.access_close_at, COALESCE(p.poster_url, e.poster_url) AS poster_url, e.library_card_id, e.wikipedia_url, e.watch_enabled, e.featured,
+                p.name AS product_name, p.description AS product_description,
+                p.price_cents, p.billing_type
+            FROM public.ppv_entitlements a
+            JOIN public.ppv_events e ON (
+                (a.scope_type='event' AND e.event_id=a.event_id)
+                OR (a.scope_type IN ('show','team') AND lower(a.scope_key)=lower(e.company || ':' || COALESCE(e.show_name,'')))
+                OR (a.scope_type='company' AND lower(a.scope_key)=lower(e.company))
+            )
+            LEFT JOIN public.ppv_products p ON p.id = a.product_id
+            WHERE a.member_id = $1 AND a.status = 'active' AND a.valid_from <= NOW()
+              AND (a.valid_until IS NULL OR a.valid_until > NOW()) AND e.archived_at IS NULL
+            ORDER BY COALESCE(e.event_starts_at, e.event_date::timestamptz) ASC NULLS LAST`,
+            [String(req.ppvLibraryMember.id)]);
         res.set('Cache-Control', 'no-store');
         res.json({ success: true, access });
     } catch (err) {
@@ -1474,50 +1591,99 @@ app.get('/api/library/events/catalog', async (_req, res) => {
     }
 });
 
+// JOJO WATCH: finish an event and revoke only playback sessions linked to it.
+// Session rows are revoked (not deleted); purchases and entitlement history remain intact.
+async function ppvEndWatchEvent(eventId, { archive = false } = {}) {
+    const id = String(eventId || '');
+    if (!id) throw new Error('Evento inválido para encerramento.');
+    return db.tx(async client => {
+        const ended = await client.query(`UPDATE public.ppv_events SET
+            watch_enabled=FALSE,
+            watch_ended_at=COALESCE(watch_ended_at,NOW()),
+            access_close_at=NOW(),
+            archived_at=CASE WHEN $2::boolean THEN COALESCE(archived_at,NOW()) ELSE archived_at END,
+            sale_enabled=CASE WHEN $2::boolean THEN FALSE ELSE sale_enabled END,
+            updated_at=NOW()
+            WHERE event_id=$1 AND (NOT $2::boolean OR archived_at IS NULL)
+            RETURNING event_id,title,watch_enabled,watch_ended_at,archived_at`, [id, !!archive]);
+        if (!ended.rows.length) return null;
+        const revoked = await client.query(`UPDATE public.ppv_sessions SET revoked_at=NOW()
+            WHERE event_id=$1 AND revoked_at IS NULL RETURNING session_hash`, [id]);
+        return { event: ended.rows[0], revoked_sessions: Number(revoked.rowCount ?? revoked.rows.length) };
+    });
+}
+
+// Dashboard also performs the scheduled close sweep, so sessions disappear even
+// when nobody opens the Watch page after access_close_at.
+async function ppvSweepEndedWatchSessions() {
+    return db.tx(async client => {
+        const ended = await client.query(`UPDATE public.ppv_events SET
+            watch_enabled=FALSE,
+            watch_ended_at=COALESCE(watch_ended_at,NOW()),
+            updated_at=NOW()
+            WHERE archived_at IS NULL AND watch_ended_at IS NULL
+              AND access_close_at IS NOT NULL AND access_close_at<=NOW()
+            RETURNING event_id`);
+        const revoked = await client.query(`UPDATE public.ppv_sessions s SET revoked_at=NOW()
+            FROM public.ppv_events e
+            WHERE s.event_id=e.event_id AND s.revoked_at IS NULL
+              AND (e.watch_ended_at IS NOT NULL OR e.archived_at IS NOT NULL
+                   OR (e.access_close_at IS NOT NULL AND e.access_close_at<=NOW()))
+            RETURNING s.session_hash`);
+        return {
+            ended_events: Number(ended.rowCount ?? ended.rows.length),
+            revoked_sessions: Number(revoked.rowCount ?? revoked.rows.length)
+        };
+    });
+}
+
 // Library Admin: dashboard, event scheduling, offers, access history and random Watch links.
+// JOJO TV: revoke only native-TV playback rows after four minutes without a heartbeat.
+// Browser Watch sessions have tv_device_id=NULL and are never touched by this cleanup.
+async function ppvTvSweepInactiveWatchSessions() {
+    return db.rows(`UPDATE public.ppv_sessions SET revoked_at=NOW()
+        WHERE tv_device_id IS NOT NULL AND revoked_at IS NULL AND expires_at>NOW()
+          AND COALESCE(is_admin,FALSE)=FALSE
+          AND (last_heartbeat_at IS NULL OR last_heartbeat_at<=NOW()-INTERVAL '4 minutes')
+        RETURNING session_hash`);
+}
+
+const ppvTvSessionSweepTimer = setInterval(() => {
+    ppvTvSweepInactiveWatchSessions().catch(err =>
+        console.error('[JOJO TV] inactive-session sweep:', err.message));
+}, 30_000);
+if (ppvTvSessionSweepTimer && typeof ppvTvSessionSweepTimer.unref === 'function') {
+    ppvTvSessionSweepTimer.unref();
+}
+
 app.get('/api/library/ppv-admin/dashboard', ppvLibraryAuth(true), async (_req, res) => {
     try {
-        await ppvEnsureCoverageSchema();
-        await ppvArchiveEndedEvents();
+        await ppvSweepEndedWatchSessions();
+        await ppvTvSweepInactiveWatchSessions();
         const events = await db.rows(`SELECT e.*, COUNT(DISTINCT p.id) FILTER (WHERE p.deleted_at IS NULL)::int AS product_count
             FROM public.ppv_events e LEFT JOIN public.ppv_products p ON p.event_id = e.event_id
             WHERE e.archived_at IS NULL
             GROUP BY e.event_id
             ORDER BY e.featured DESC, e.display_order ASC, e.event_starts_at ASC NULLS LAST,
                      e.event_date ASC NULLS LAST, e.title ASC LIMIT 1000`);
-        const products = await db.rows(`SELECT p.*, e.title AS event_title, e.event_date, e.event_starts_at,
-                e.event_type, e.company, e.show_name
+        const products = await db.rows(`SELECT p.*, e.title AS event_title, e.event_date, e.event_starts_at
             FROM public.ppv_products p LEFT JOIN public.ppv_events e ON e.event_id = p.event_id
             WHERE p.deleted_at IS NULL
-            ORDER BY p.created_at DESC LIMIT 1000`);
+            ORDER BY p.created_at DESC LIMIT 500`);
         const grants = await db.rows(`SELECT a.id, a.member_id, a.member_name, a.event_id, a.scope_type,
-                a.scope_key, a.coverage_rules, a.source, a.status, a.valid_from, a.valid_until, a.note,
-                a.created_by, a.created_at, e.title AS event_title, e.event_type, e.company, e.show_name,
-                p.name AS product_name, p.billing_type AS product_billing_type
-            FROM public.ppv_entitlements a
+                a.scope_key, a.source, a.status, a.valid_from, a.valid_until, a.note,
+                e.title AS event_title FROM public.ppv_entitlements a
             LEFT JOIN public.ppv_events e ON e.event_id = a.event_id
-            LEFT JOIN public.ppv_products p ON p.id = a.product_id
-            ORDER BY a.created_at DESC LIMIT 2000`);
-        const purchases = await db.rows(`SELECT o.id AS order_id, o.jojo_member_id AS member_id,
-                o.customer_name AS member_name, o.customer_email, o.status AS order_status,
-                o.price_brl, o.payment_id, o.created_at AS purchased_at, o.paid_at,
-                p.id AS product_id, p.name AS product_name, p.billing_type, p.scope_type, p.scope_key, p.coverage_rules,
-                a.coverage_rules AS entitlement_coverage_rules, e.event_id, e.title AS event_title, e.event_type, e.company, e.show_name,
-                a.id AS entitlement_id, a.status AS access_status, a.valid_from, a.valid_until
-            FROM public.pix_orders o
-            LEFT JOIN public.ppv_products p ON p.id = o.ppv_product_id
-            LEFT JOIN public.ppv_events e ON e.event_id = COALESCE(o.ppv_event_id, p.event_id)
-            LEFT JOIN public.ppv_entitlements a ON a.source_order_id = o.id
-            WHERE o.order_kind = 'ppv' OR o.package_type = 'ppv_access'
-            ORDER BY COALESCE(o.paid_at, o.created_at) DESC LIMIT 2000`);
+            ORDER BY a.created_at DESC LIMIT 500`);
         const sessions = await db.rows(`SELECT s.session_hash AS session_id, s.member_id, s.member_name,
                 s.event_id, s.created_at, s.expires_at, s.is_admin, e.title AS event_title
             FROM public.ppv_sessions s LEFT JOIN public.ppv_events e ON e.event_id = s.event_id
             WHERE s.revoked_at IS NULL AND s.expires_at > NOW()
             ORDER BY s.created_at DESC LIMIT 300`);
         res.set('Cache-Control', 'no-store');
-        res.json({ success: true, events: events.map(e => ({ ...e, watch_url: ppvWatchUrl(e) })),
-            products, grants, purchases, sessions });
+        res.json({ success: true,
+            events: events.map(e => ({ ...e, watch_url: ppvWatchUrl(e) })),
+            products, grants, sessions });
     } catch (err) {
         console.error('[PPV LIBRARY ADMIN] dashboard:', err.message);
         res.status(503).json({ success: false, message: 'Não foi possível carregar a administração PPV. Confira a migração.' });
@@ -1621,7 +1787,7 @@ app.post('/api/library/ppv-admin/live-link/create', ppvLibraryAuth(true), async 
                      imported_from, sale_enabled, watch_host_token, watch_path_token, watch_enabled,
                      watch_title, watch_poster_url, watch_source_type, watch_source_url, watch_chat_enabled)
                     VALUES ($1,$2,$3,$4,$5,$6,$7,$8::date,$9::timestamptz,$10::timestamptz,$11::timestamptz,
-                     $12,'jojo_library_live',FALSE,$13,$14,TRUE,$7,$12,$15,$16,FALSE)
+                     $12,'jojo_library_live',FALSE,$13,$14,TRUE,$7,$12,$15,$16,TRUE)
                     RETURNING *`, [stableEventId, liveEventId, liveSourceId, sourceLabel, company, showName,
                     title, eventDate, eventStartsAt, accessOpenAt, accessCloseAt, poster || null,
                     hostToken, pathToken, sourceType, sourceUrl]);
@@ -1676,7 +1842,6 @@ app.post('/api/library/ppv-admin/events/save', ppvLibraryAuth(true), async (req,
     const official = String(req.body?.official_url || '').trim();
     const wikipediaUrl = String(req.body?.wikipedia_url || '').trim();
     const libraryCardId = ppvSafeText(req.body?.library_card_id, 220);
-    const eventType = ['weekly','ppv','special'].includes(String(req.body?.event_type || '')) ? String(req.body.event_type) : ppvEventKind({show_name:showName,title});
     let wikipediaValid = true;
     if (wikipediaUrl) { try { const wu = new URL(wikipediaUrl); wikipediaValid = wu.protocol === 'https:' && !wu.username && !wu.password && !wu.port && /^[a-z]{2,3}\.wikipedia\.org$/i.test(wu.hostname) && wu.pathname.startsWith('/wiki/'); } catch (_) { wikipediaValid = false; } }
     if (!company || !title || !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
@@ -1701,78 +1866,31 @@ app.post('/api/library/ppv-admin/events/save', ppvLibraryAuth(true), async (req,
         let row;
         if (eventId) {
             row = await db.one(`UPDATE public.ppv_events SET company=$2, show_name=$3, title=$4,
-                event_date=$5::date, event_starts_at=$6::timestamptz, event_type=$7,
-                publish_at=$8::timestamptz, access_open_at=$9::timestamptz,
-                access_close_at=$10::timestamptz, featured=$11, display_order=$12,
-                poster_url=$13, official_url=$14, library_card_id=$15, wikipedia_url=$16,
-                imported_from='manual', updated_at=NOW(),
-                watch_host_token=COALESCE(watch_host_token,$17),
-                watch_path_token=COALESCE(watch_path_token,$18)
+                event_date=$5::date, event_starts_at=$6::timestamptz,
+                publish_at=$7::timestamptz, access_open_at=$8::timestamptz,
+                access_close_at=$9::timestamptz, featured=$10, display_order=$11,
+                poster_url=$12, official_url=$13, library_card_id=$14, wikipedia_url=$15, updated_at=NOW(),
+                watch_host_token=COALESCE(watch_host_token,$16),
+                watch_path_token=COALESCE(watch_path_token,$17)
                 WHERE event_id=$1 RETURNING *`,
-                [eventId, company, showName, title, date, eventStarts, eventType, publishAt, accessOpen,
+                [eventId, company, showName, title, date, eventStarts, publishAt, accessOpen,
                  accessClose, featured, displayOrder, poster || null, official || null, libraryCardId || null, wikipediaUrl || null, watchHost, watchPath]);
             if (!row) return res.status(404).json({ success: false, message: 'Evento não encontrado.' });
         } else {
-            const id = 'manual:' + crypto.randomUUID();
+            const id = `manual:${crypto.randomUUID()}`;
             row = await db.one(`INSERT INTO public.ppv_events
-                (event_id, company, show_name, title, event_date, event_starts_at, event_type, publish_at,
-                 access_open_at, access_close_at, featured, display_order, poster_url, official_url, library_card_id,
-                 wikipedia_url, imported_from, watch_host_token, watch_path_token)
-                VALUES ($1,$2,$3,$4,$5::date,$6::timestamptz,$7,$8::timestamptz,$9::timestamptz,
-                    $10::timestamptz,$11,$12,$13,$14,$15,$16,'manual',$17,$18) RETURNING *`,
-                [id, company, showName, title, date, eventStarts, eventType, publishAt, accessOpen,
+                (event_id, company, show_name, title, event_date, event_starts_at, publish_at,
+                 access_open_at, access_close_at, featured, display_order, poster_url, official_url, library_card_id, wikipedia_url,
+                 imported_from, watch_host_token, watch_path_token)
+                VALUES ($1,$2,$3,$4,$5::date,$6::timestamptz,$7::timestamptz,$8::timestamptz,
+                    $9::timestamptz,$10,$11,$12,$13,$14,$15,'manual',$16,$17) RETURNING *`,
+                [id, company, showName, title, date, eventStarts, publishAt, accessOpen,
                  accessClose, featured, displayOrder, poster || null, official || null, libraryCardId || null, wikipediaUrl || null, watchHost, watchPath]);
         }
         res.json({ success: true, event: { ...row, watch_url: ppvWatchUrl(row) } });
     } catch (err) {
         console.error('[PPV LIBRARY ADMIN] save event:', err.message);
         res.status(500).json({ success: false, message: 'Não foi possível salvar o evento.' });
-    }
-});
-
-app.post('/api/library/ppv-admin/events/coverage', ppvLibraryAuth(true), async (req, res) => {
-    const eventId = ppvSafeText(req.body?.event_id, 220);
-    const selections = Array.isArray(req.body?.subscriptions) ? req.body.subscriptions : [];
-    if (!eventId || selections.length > 500) return res.status(400).json({ success: false, message: 'Seleção de assinaturas inválida.' });
-    try {
-        const event = await db.one('SELECT event_id FROM public.ppv_events WHERE event_id=$1', [eventId]);
-        if (!event) return res.status(404).json({ success: false, message: 'Evento não encontrado.' });
-        const result = await db.tx(async client => {
-            let productsUpdated = 0, entitlementsUpdated = 0;
-            for (const item of selections) {
-                const productId = String(item?.product_id || '');
-                if (!/^[0-9a-f-]{36}$/i.test(productId)) continue;
-                const found = await client.query(`SELECT id, coverage_rules FROM public.ppv_products
-                    WHERE id=$1::uuid AND billing_type='subscription' AND active=TRUE AND deleted_at IS NULL
-                    FOR UPDATE`, [productId]);
-                if (!found.rows.length) continue;
-                const rule = { type: item.include === true ? 'event' : 'exclude_event', event_id: eventId };
-                const rules = ppvCoverageRules(found.rows[0].coverage_rules)
-                    .filter(existing => !(['event','exclude_event'].includes(existing.type) && existing.event_id === eventId));
-                rules.push(rule);
-                await client.query('UPDATE public.ppv_products SET coverage_rules=$2::jsonb,updated_at=NOW() WHERE id=$1::uuid',
-                    [productId, JSON.stringify(rules)]);
-                productsUpdated++;
-
-                // Memberships bought/claimed before this event was added must receive the same change.
-                const grants = await client.query(`SELECT id, coverage_rules FROM public.ppv_entitlements
-                    WHERE product_id=$1::uuid AND status='active'
-                    FOR UPDATE`, [productId]);
-                for (const grant of grants.rows) {
-                    const grantRules = ppvCoverageRules(grant.coverage_rules)
-                        .filter(existing => !(['event','exclude_event'].includes(existing.type) && existing.event_id === eventId));
-                    grantRules.push(rule);
-                    await client.query('UPDATE public.ppv_entitlements SET coverage_rules=$2::jsonb WHERE id=$1',
-                        [grant.id, JSON.stringify(grantRules)]);
-                    entitlementsUpdated++;
-                }
-            }
-            return { productsUpdated, entitlementsUpdated };
-        });
-        res.json({ success: true, updated: result.productsUpdated, entitlements_updated: result.entitlementsUpdated });
-    } catch (err) {
-        console.error('[PPV LIBRARY ADMIN] event coverage:', err.message);
-        res.status(500).json({ success: false, message: 'Não foi possível vincular as assinaturas ao evento.' });
     }
 });
 
@@ -1796,39 +1914,31 @@ app.post('/api/library/ppv-admin/products/save', ppvLibraryAuth(true), async (re
     const name = ppvSafeText(req.body?.name, 255);
     const description = ppvSafeText(req.body?.description, 2000);
     const billing = req.body?.billing_type === 'subscription' ? 'subscription' : 'single';
-    const scope = ['event','show','team','company','custom'].includes(req.body?.scope_type) ? req.body.scope_type : '';
+    const scope = ['event','show','team','company'].includes(req.body?.scope_type) ? req.body.scope_type : '';
     const eventId = scope === 'event' ? ppvSafeText(req.body?.event_id, 220) : null;
-    const coverageRules = ppvCoverageRules(req.body?.coverage_rules);
-    const scopeKey = scope === 'event' ? eventId : scope === 'custom' ? 'coverage:custom' : ppvSafeText(req.body?.scope_key, 255);
-    const priceRaw = req.body?.price_brl;
-    const hasPrice = priceRaw != null && String(priceRaw).trim() !== '';
-    const normalizedPrice = priceRaw == null ? '' : String(priceRaw).trim().replace(/\s/g, '').replace(',', '.');
-    const cents = Math.round(Number(normalizedPrice) * 100);
+    const scopeKey = scope === 'event' ? eventId : ppvSafeText(req.body?.scope_key, 255);
+    const cents = Math.round(Number(req.body?.price_brl) * 100);
     const daysRaw = req.body?.access_days;
     const days = daysRaw === '' || daysRaw == null ? null : Number.parseInt(daysRaw, 10);
     const monthsRaw = req.body?.access_months;
     const months = monthsRaw === '' || monthsRaw == null ? null : Number.parseInt(monthsRaw, 10);
     const imageUrl = String(req.body?.image_url || '').trim();
     const eventDate = String(req.body?.event_date || '').trim();
-    const eventStartsAt = String(req.body?.event_starts_at || '').trim();
-    const validEventStartsAt = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/.test(eventStartsAt) && Number.isFinite(Date.parse(eventStartsAt));
-    if (!name || !scope || !scopeKey || !hasPrice || !Number.isInteger(cents) || cents < 0 || cents > 1000000 ||
+    if (!name || !scope || !scopeKey || !Number.isInteger(cents) || cents < 100 || cents > 1000000 ||
         (days != null && (!Number.isInteger(days) || days < 1 || days > 3650)) ||
         (billing === 'single' && (scope !== 'event' || months != null)) ||
         (billing === 'subscription' && (scope === 'event' || days != null || !Number.isInteger(months) || months < 1 || months > 120)) ||
         (imageUrl && (!/^https:\/\//i.test(imageUrl) || imageUrl.length > 2000)) ||
-        (scope === 'event' && !eventId) ||
-        (scope === 'custom' && billing !== 'subscription')) {
-        return res.status(400).json({ success: false, message: 'Dados inválidos. O preço deve ser igual ou maior que R$ 0,00. Compra única exige evento; assinatura exige duração de 1 a 120 meses. Depois de criar o plano, vincule os eventos na programação.' });
+        (scope === 'event' && !eventId)) {
+        return res.status(400).json({ success: false, message: 'Dados inválidos. Compra única exige evento; assinatura exige show/time e duração de 1 a 120 meses. Preço mínimo R$ 1,00.' });
     }
     try {
         if (eventId) {
-            const event = await db.one('SELECT event_id, event_date, archived_at FROM public.ppv_events WHERE event_id=$1', [eventId]);
-            if (!event || event.archived_at) return res.status(404).json({ success: false, message: 'Evento não encontrado ou arquivado.' });
+            const event = await db.one('SELECT event_id, event_date FROM public.ppv_events WHERE event_id=$1', [eventId]);
+            if (!event) return res.status(404).json({ success: false, message: 'Evento não encontrado.' });
+
             const validEventDate = /^\d{4}-\d{2}-\d{2}$/.test(eventDate);
-            if (validEventDate && validEventStartsAt) {
-                await db.rows('UPDATE public.ppv_events SET event_date=$2::date, event_starts_at=$3::timestamptz, sale_enabled=TRUE, updated_at=NOW() WHERE event_id=$1', [eventId,eventDate,eventStartsAt]);
-            } else if (validEventDate) {
+            if (validEventDate) {
                 await db.rows('UPDATE public.ppv_events SET event_date=$2::date, sale_enabled=TRUE, updated_at=NOW() WHERE event_id=$1', [eventId,eventDate]);
             } else {
                 await db.rows('UPDATE public.ppv_events SET sale_enabled=TRUE, updated_at=NOW() WHERE event_id=$1', [eventId]);
@@ -1838,16 +1948,15 @@ app.post('/api/library/ppv-admin/products/save', ppvLibraryAuth(true), async (re
         if (productId) {
             row = await db.one(`UPDATE public.ppv_products SET name=$2, description=$3, billing_type=$4,
                 scope_type=$5, scope_key=$6, event_id=$7, price_cents=$8, access_days=$9,
-                access_months=$10, image_url=$11, coverage_rules=$12::jsonb, updated_at=NOW()
-                WHERE id=$1::uuid AND deleted_at IS NULL RETURNING *`,
-                [productId,name,description,billing,scope,scopeKey,eventId,cents,days,months,imageUrl||null,JSON.stringify(coverageRules)]);
+                access_months=$10, image_url=$11, updated_at=NOW() WHERE id=$1::uuid RETURNING *`,
+                [productId,name,description,billing,scope,scopeKey,eventId,cents,days,months,imageUrl||null]);
             if (!row) return res.status(404).json({ success: false, message: 'Oferta não encontrada.' });
         } else {
-            const id=crypto.randomUUID(), code=`PPV-\${id.slice(0,8)}`.toUpperCase();
+            const id=crypto.randomUUID(), code=`PPV-${id.slice(0,8)}`.toUpperCase();
             row = await db.one(`INSERT INTO public.ppv_products
-                (id,product_code,name,description,billing_type,scope_type,scope_key,event_id,price_cents,access_days,access_months,image_url,coverage_rules,active)
-                VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13::jsonb,TRUE) RETURNING *`,
-                [id,code,name,description,billing,scope,scopeKey,eventId,cents,days,months,imageUrl||null,JSON.stringify(coverageRules)]);
+                (id,product_code,name,description,billing_type,scope_type,scope_key,event_id,price_cents,access_days,access_months,image_url,active)
+                VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,TRUE) RETURNING *`,
+                [id,code,name,description,billing,scope,scopeKey,eventId,cents,days,months,imageUrl||null]);
         }
         res.json({ success:true, product:row });
     } catch(err) {
@@ -2012,61 +2121,6 @@ app.post('/api/library/ppv-admin/grants/revoke', ppvLibraryAuth(true), async (re
     }
 });
 
-// Free PPV offer claim. Any active JOJO Library member can claim a R$ 0.00 offer without PIX.
-app.post('/api/ppv/library/free-access', ppvLibraryAuth(false), async (req, res) => {
-    res.set('Cache-Control', 'no-store');
-    const productId = String(req.body?.product_id || '');
-    if (!/^[0-9a-f-]{36}$/i.test(productId)) {
-        return res.status(400).json({ success: false, message: 'Oferta gratuita inválida.' });
-    }
-    try {
-        await ppvEnsureCoverageSchema();
-        await ppvArchiveEndedEvents();
-        const product = await db.one(`SELECT p.id,p.name,p.price_cents,p.billing_type,p.scope_type,p.scope_key,
-                p.event_id,p.access_days,p.access_months,p.coverage_rules,p.active,p.deleted_at,
-                e.sale_enabled,e.archived_at,e.access_close_at,e.watch_ended_at
-            FROM public.ppv_products p
-            LEFT JOIN public.ppv_events e ON e.event_id=p.event_id
-            WHERE p.id=$1::uuid AND p.active=TRUE AND p.deleted_at IS NULL`, [productId]);
-        if (!product || Number(product.price_cents) !== 0) {
-            return res.status(409).json({ success: false, message: 'Esta oferta não é gratuita ou não está disponível.' });
-        }
-        if (product.event_id && (!product.sale_enabled || product.archived_at ||
-            (product.access_close_at && new Date(product.access_close_at).getTime() <= Date.now()) ||
-            (product.watch_ended_at && new Date(product.watch_ended_at).getTime() <= Date.now()))) {
-            return res.status(410).json({ success: false, message: 'Este evento gratuito já foi encerrado.' });
-        }
-        const memberId = String(req.ppvLibraryMember.id);
-        const memberName = ppvSafeText(req.ppvLibraryMember.name, 120);
-        const result = await db.tx(async client => {
-            await client.query('SELECT pg_advisory_xact_lock(hashtext($1)::bigint)', [`ppv-free:${memberId}:${productId}`]);
-            const existing = await client.query(`SELECT id,valid_until FROM public.ppv_entitlements
-                WHERE member_id=$1 AND product_id=$2::uuid AND status='active'
-                  AND valid_from<=NOW() AND (valid_until IS NULL OR valid_until>NOW())
-                ORDER BY created_at DESC LIMIT 1`, [memberId,productId]);
-            if (existing.rows.length) return { grant:existing.rows[0], already:true };
-            const inserted = await client.query(`INSERT INTO public.ppv_entitlements
-                (id,member_id,member_name,event_id,scope_type,scope_key,source,product_id,
-                 coverage_rules,valid_from,valid_until,created_by,note)
-                VALUES ($1,$2,$3,$4,$5,$6,'manual',$7,$8::jsonb,NOW(),
-                    CASE WHEN $9::integer IS NOT NULL THEN NOW()+($9 || ' months')::interval
-                         WHEN $10::integer IS NOT NULL THEN NOW()+($10 || ' days')::interval
-                         ELSE NULL END,
-                    'FREE_OFFER',$11)
-                RETURNING id,member_id,event_id,scope_type,scope_key,valid_from,valid_until,status`,
-                [crypto.randomUUID(),memberId,memberName,product.event_id,product.scope_type,product.scope_key,
-                 product.id,JSON.stringify(product.coverage_rules||[]),product.access_months,product.access_days,
-                 'Acesso gratuito R$ 0,00 · '+ppvSafeText(product.name,180)]);
-            return { grant:inserted.rows[0], already:false };
-        });
-        return res.json({ success:true, already:result.already, grant:result.grant,
-            message:result.already?'Acesso gratuito já estava liberado.':'Acesso gratuito liberado sem pagamento.' });
-    } catch (err) {
-        console.error('[PPV FREE ACCESS] claim:', err.message);
-        return res.status(503).json({ success:false, message:'Não foi possível registrar o acesso gratuito. Tente novamente.' });
-    }
-});
-
 // Library -> Watch: short-lived, single-use ticket. Only issued for an active entitlement and open window.
 app.post('/api/ppv/library/watch-ticket', ppvLibraryAuth(false), async (req, res) => {
     const eventId = ppvSafeText(req.body?.event_id, 220);
@@ -2086,8 +2140,8 @@ app.post('/api/ppv/library/watch-ticket', ppvLibraryAuth(false), async (req, res
         }
         const ticket = ppvRandomToken();
         await db.rows(`INSERT INTO public.ppv_watch_tickets
-            (ticket_hash, member_id, member_name, event_id, oracle_token_ciphertext, expires_at)
-            VALUES ($1,$2,$3,$4,$5,NOW()+INTERVAL '90 seconds')`,
+            (ticket_hash, member_id, member_name, event_id, oracle_token_ciphertext, expires_at, is_admin)
+            VALUES ($1,$2,$3,$4,$5,NOW()+INTERVAL '90 seconds', FALSE)`,
             [ppvHash(ticket), String(req.ppvLibraryMember.id), ppvSafeText(req.ppvLibraryMember.name, 120),
              event.event_id, ppvEncryptOracleToken(String(req.headers.authorization).replace(/^Bearer\s+/i, ''))]);
         const url = ppvWatchUrl(event);
@@ -2114,8 +2168,8 @@ app.post('/api/library/ppv-admin/watch-ticket', ppvLibraryAuth(true), async (req
         if (!isAdmin && !grant) return res.status(403).json({ success: false, message: 'Conceda uma compra ou liberação ativa para sua conta antes de abrir o Watch.' });
         const ticket = ppvRandomToken();
         await db.rows(`INSERT INTO public.ppv_watch_tickets
-            (ticket_hash, member_id, member_name, event_id, oracle_token_ciphertext, expires_at)
-            VALUES ($1,$2,$3,$4,$5,NOW()+INTERVAL '90 seconds')`,
+            (ticket_hash, member_id, member_name, event_id, oracle_token_ciphertext, expires_at, is_admin)
+            VALUES ($1,$2,$3,$4,$5,NOW()+INTERVAL '90 seconds', TRUE)`,
             [ppvHash(ticket), String(req.ppvLibraryMember.id), ppvSafeText(req.ppvLibraryMember.name, 120),
              event.event_id, ppvEncryptOracleToken(String(req.headers.authorization).replace(/^Bearer\s+/i, ''))]);
         const url = ppvWatchUrl(event);
@@ -2173,12 +2227,15 @@ app.post('/api/ppv/watch/login', async (req, res) => {
         if (!member || member.active === false) {
             return res.status(401).json({ success: false, message: 'Não foi possível confirmar sua conta JOJO Library.' });
         }
-        const isAdmin = ['owner', 'admin'].includes(String(member.role || '').toLowerCase());
+        
+        const adminRole = String(member.role || '').trim().toLowerCase();
+        const isAdmin = ['owner', 'admin'].includes(adminRole) || member.is_admin === true;
+
         if (!event.watch_enabled && !isAdmin) {
             return res.status(404).json({ success: false, message: 'Esta transmissão ainda não está disponível.' });
         }
 
-        // Owner/admin can configure and test without entitlement; regular viewers cannot.
+        // Owner/admin can configure and test without entitlement; regular viewers receive real checkout offers.
         const grant = isAdmin ? null : await ppvMemberHasEventAccess(member.id, event);
         if (!isAdmin && !grant) {
             const scopeKey = `${String(event.company || '').toLowerCase()}:${String(event.show_name || '').trim().toLowerCase()}`;
@@ -2194,15 +2251,18 @@ app.post('/api/ppv/watch/login', async (req, res) => {
                   )
                 ORDER BY (p.event_id=$1) DESC,p.created_at DESC
                 LIMIT 8`, [event.event_id, scopeKey, String(event.company || '')]);
+
             const base = PPV_SITE_URL || `${req.protocol}://${req.get('host')}`;
             const encryptedOracleToken = ppvEncryptOracleToken(oracleToken);
             const purchaseOffers = [];
+
             for (const product of products) {
                 const checkoutTicket = ppvRandomToken();
                 await db.rows(`INSERT INTO public.ppv_login_tickets
                     (ticket_hash,member_id,member_name,product_id,oracle_token_ciphertext,expires_at)
                     VALUES ($1,$2,$3,$4,$5,NOW()+INTERVAL '15 minutes')`,
                     [ppvHash(checkoutTicket),String(member.id),ppvSafeText(member.name,120),product.id,encryptedOracleToken]);
+
                 purchaseOffers.push({
                     product_id: product.id,
                     name: ppvSafeText(product.name,120),
@@ -2212,9 +2272,7 @@ app.post('/api/ppv/watch/login', async (req, res) => {
                 });
             }
 
-            // A separate short-lived ticket lets this Watch page re-check the
-            // same member's entitlement after checkout, without exposing the
-            // Oracle token or treating a checkout ticket as video authorization.
+            // Separate token: it only checks entitlement and can never redeem a PPV session.
             const accessStatusToken = 'jwac_' + ppvRandomToken();
             await db.rows(`INSERT INTO public.ppv_login_tickets
                 (ticket_hash,member_id,member_name,product_id,oracle_token_ciphertext,expires_at)
@@ -2230,6 +2288,7 @@ app.post('/api/ppv/watch/login', async (req, res) => {
                 access_status_token:accessStatusToken
             });
         }
+
         const openAt = event.access_open_at || event.event_starts_at;
         if (!isAdmin && openAt && Date.now() < new Date(openAt).getTime()) {
             return res.status(409).json({ success: false, opens_at: openAt, message: 'Seu acesso está confirmado, mas a transmissão ainda não foi liberada.' });
@@ -2240,10 +2299,10 @@ app.post('/api/ppv/watch/login', async (req, res) => {
 
         const ticket = ppvRandomToken();
         await db.rows(`INSERT INTO public.ppv_watch_tickets
-            (ticket_hash, member_id, member_name, event_id, oracle_token_ciphertext, expires_at)
-            VALUES ($1,$2,$3,$4,$5,NOW()+INTERVAL '90 seconds')`,
+            (ticket_hash, member_id, member_name, event_id, oracle_token_ciphertext, expires_at, is_admin)
+            VALUES ($1,$2,$3,$4,$5,NOW()+INTERVAL '90 seconds',$6)`,
             [ppvHash(ticket), String(member.id), ppvSafeText(member.name, 120), event.event_id,
-             ppvEncryptOracleToken(oracleToken)]);
+             ppvEncryptOracleToken(oracleToken), isAdmin]);
         return res.json({ success: true, ticket, expires_in: 90,
             member: { name: ppvSafeText(member.name, 120) } });
     } catch (err) {
@@ -2256,30 +2315,39 @@ app.post('/api/ppv/watch/login', async (req, res) => {
     }
 });
 
+
 app.post('/api/ppv/watch/access-status', async (req, res) => {
     res.set('Cache-Control', 'no-store');
     const hostToken = String(req.body?.host_token || '');
     const pathToken = String(req.body?.path_token || '');
     const statusToken = String(req.body?.access_status_token || '');
+
     if (!/^[a-f0-9]{16}$/.test(hostToken) ||
         !/^[A-Za-z0-9_-]{20,64}$/.test(pathToken) ||
         !/^jwac_[A-Za-z0-9_-]{40,100}$/.test(statusToken)) {
         return res.status(400).json({ success:false, message:'Verificação de acesso inválida.' });
     }
+
     try {
         const event = await ppvFindWatchEvent(req, hostToken, pathToken);
         if (!event) return res.status(404).json({ success:false, message:'Evento JOJO WATCH não encontrado.' });
+
         const pending = await db.one(`SELECT member_id,member_name,oracle_token_ciphertext
             FROM public.ppv_login_tickets
             WHERE ticket_hash=$1 AND product_id IS NULL AND consumed_at IS NULL AND expires_at>NOW()
             LIMIT 1`, [ppvHash(statusToken)]);
-        if (!pending) return res.status(410).json({ success:false, message:'A verificação automática expirou. Entre novamente no JOJO WATCH.' });
+
+        if (!pending) {
+            return res.status(410).json({ success:false, message:'A verificação automática expirou. Entre novamente no JOJO WATCH.' });
+        }
 
         const grant = await ppvMemberHasEventAccess(pending.member_id, event);
         if (!grant || !event.watch_enabled) return res.json({ success:true, access:false });
 
         const openAt = event.access_open_at || event.event_starts_at;
-        if (openAt && Date.now() < new Date(openAt).getTime()) return res.json({ success:true, access:false });
+        if (openAt && Date.now() < new Date(openAt).getTime()) {
+            return res.json({ success:true, access:false });
+        }
         if (event.access_close_at && Date.now() > new Date(event.access_close_at).getTime()) {
             return res.status(410).json({ success:false, message:'O período de acesso deste evento terminou.' });
         }
@@ -2295,14 +2363,21 @@ app.post('/api/ppv/watch/access-status', async (req, res) => {
             const locked = await client.query(`UPDATE public.ppv_login_tickets SET consumed_at=NOW()
                 WHERE ticket_hash=$1 AND product_id IS NULL AND consumed_at IS NULL AND expires_at>NOW()
                 RETURNING ticket_hash`, [ppvHash(statusToken)]);
+
             if (!locked.rows.length) return false;
+
             await client.query(`INSERT INTO public.ppv_watch_tickets
                 (ticket_hash,member_id,member_name,event_id,oracle_token_ciphertext,expires_at)
                 VALUES ($1,$2,$3,$4,$5,NOW()+INTERVAL '90 seconds')`,
                 [ppvHash(ticket),String(member.id),ppvSafeText(member.name,120),event.event_id,pending.oracle_token_ciphertext]);
+
             return true;
         });
-        if (!issued) return res.status(410).json({ success:false, message:'Esta verificação já foi utilizada. Entre novamente no JOJO WATCH.' });
+
+        if (!issued) {
+            return res.status(410).json({ success:false, message:'Esta verificação já foi utilizada. Entre novamente no JOJO WATCH.' });
+        }
+
         return res.json({ success:true, access:true, ticket });
     } catch (err) {
         console.error('[PPV WATCH] entitlement recheck:', err.response?.data || err.message);
@@ -2314,7 +2389,7 @@ app.post('/api/ppv/watch/redeem', async (req, res) => {
     const hostToken = String(req.body?.host_token || '');
     const pathToken = String(req.body?.path_token || '');
     const ticket = String(req.body?.ticket || '');
-    if (!/^[a-f0-9]{12,32}$/.test(hostToken) || !/^[A-Za-z0-9_-]{16,64}$/.test(pathToken) || ticket.length < 40 || ticket.length > 100) {
+    if (!/^[a-f0-9]{12,32}$/.test(hostToken) || !/^[A-Za-z0-9_-]{16,64}$/.test(pathToken) || ticket.length < 40 || ticket.length > 100 || ticket.startsWith('jwac_')) {
         return res.status(400).json({ success: false, message: 'Convite JOJO WATCH inválido.' });
     }
     try {
@@ -2329,15 +2404,15 @@ app.post('/api/ppv/watch/redeem', async (req, res) => {
         if (!member || String(member.id) !== String(found.member_id)) {
             return res.status(401).json({ success: false, message: 'A sessão JOJO Library expirou. Entre novamente.' });
         }
-        const isAdmin = ['owner', 'admin'].includes(String(member.role || '').trim().toLowerCase()) || member.is_admin === true;
-        if (!event.watch_enabled && !isAdmin) return res.status(404).json({ success: false, message: 'Transmissão não encontrada.' });
-        const grant = isAdmin ? null : await ppvMemberHasEventAccess(found.member_id, event);
-        if (!isAdmin && !grant) return res.status(403).json({ success: false, message: 'A compra ou liberação não está mais autorizada.' });
+        const isAdminSession = found.is_admin === true;
+        if (!event.watch_enabled && !isAdminSession) return res.status(404).json({ success: false, message: 'Transmissão não encontrada.' });
+        const grant = isAdminSession ? null : await ppvMemberHasEventAccess(found.member_id, event);
+        if (!isAdminSession && !grant) return res.status(403).json({ success: false, message: 'A compra ou liberação não está mais autorizada.' });
         const openAt = event.access_open_at || event.event_starts_at;
-        if (!isAdmin && openAt && Date.now() < new Date(openAt).getTime()) {
+        if (!isAdminSession && openAt && Date.now() < new Date(openAt).getTime()) {
             return res.status(409).json({ success: false, opens_at: openAt, message: 'A transmissão ainda não foi liberada.' });
         }
-        if (!isAdmin && event.access_close_at && Date.now() > new Date(event.access_close_at).getTime()) {
+        if (!isAdminSession && event.access_close_at && Date.now() > new Date(event.access_close_at).getTime()) {
             return res.status(410).json({ success: false, message: 'O período de acesso terminou.' });
         }
         const sessionToken = ppvRandomToken();
@@ -2347,7 +2422,7 @@ app.post('/api/ppv/watch/redeem', async (req, res) => {
                 [ppvHash(ticket), event.event_id]);
             if (!locked.rows.length) return { status: 'expired' };
             await client.query('SELECT pg_advisory_xact_lock(hashtext($1)::bigint)', [String(found.member_id)]);
-            if (!isAdmin) {
+            if (!isAdminSession) {
                 const active = await client.query(`SELECT COUNT(*)::int AS total FROM public.ppv_sessions
                     WHERE member_id=$1 AND revoked_at IS NULL AND expires_at>NOW()
                       AND COALESCE(is_admin,FALSE)=FALSE`, [String(found.member_id)]);
@@ -2356,10 +2431,10 @@ app.post('/api/ppv/watch/redeem', async (req, res) => {
             }
             await client.query(`UPDATE public.ppv_watch_tickets SET consumed_at=NOW() WHERE ticket_hash=$1`, [ppvHash(ticket)]);
             await client.query(`INSERT INTO public.ppv_sessions
-                (session_hash,member_id,member_name,oracle_token_ciphertext,expires_at,is_admin,event_id)
-                VALUES ($1,$2,$3,$4,NOW()+($5 || ' hours')::interval,$6,$7)`,
+                (session_hash,member_id,member_name,oracle_token_ciphertext,expires_at,is_admin,event_id,member_role)
+                VALUES ($1,$2,$3,$4,NOW()+($5 || ' hours')::interval,$6,$7,$8)`,
                 [ppvHash(sessionToken), String(found.member_id), String(found.member_name),
-                 found.oracle_token_ciphertext, String(PPV_SESSION_HOURS), isAdmin, event.event_id]);
+                 found.oracle_token_ciphertext, String(PPV_SESSION_HOURS), isAdminSession, event.event_id, String(member.role || 'member')]);
             return { status: 'ok' };
         });
         if (outcome.status === 'limit') return res.status(409).json({ success: false, code: 'PPV_SESSION_LIMIT', limit: PPV_MAX_SESSIONS_PER_MEMBER, active_sessions: outcome.count, message: 'Limite de duas sessões PPV simultâneas atingido.' });
@@ -2369,6 +2444,145 @@ app.post('/api/ppv/watch/redeem', async (req, res) => {
     } catch (err) {
         console.error('[PPV WATCH] redeem:', err.response?.data || err.message);
         res.status(503).json({ success: false, message: 'Não foi possível validar a sessão do JOJO WATCH.' });
+    }
+});
+
+// JOJO WATCH BROWSER SESSION HEARTBEAT + COMPANY PPV SCOPE 2026-12-05
+// Browser Watch sessions heartbeat independently from native Android TV devices.
+app.post('/api/ppv/watch/heartbeat', async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    const token = ppvRequestSessionToken(req);
+    if (!/^[A-Za-z0-9_-]{43}$/.test(token)) {
+        return res.status(401).json({ success: false, message: 'Sessão JOJO WATCH inválida.' });
+    }
+    try {
+        const row = await db.one(`UPDATE public.ppv_sessions
+            SET last_heartbeat_at = NOW()
+            WHERE session_hash = $1 AND revoked_at IS NULL AND expires_at > NOW()
+              AND event_id IS NOT NULL AND tv_device_id IS NULL
+            RETURNING session_hash`, [ppvHash(token)]);
+        if (!row) return res.status(410).json({ success: false, message: 'Esta sessão de visualização expirou. Abra o evento novamente.' });
+        return res.json({ success: true, heartbeat: new Date().toISOString() });
+    } catch (err) {
+        console.error('[PPV WATCH] browser heartbeat:', err.message);
+        return res.status(503).json({ success: false, message: 'Não foi possível renovar a sessão de visualização.' });
+    }
+});
+
+app.post('/api/ppv/watch/close', async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    const token = ppvRequestSessionToken(req);
+    if (!/^[A-Za-z0-9_-]{43}$/.test(token)) {
+        return res.status(400).json({ success: false, message: 'Sessão JOJO WATCH inválida.' });
+    }
+    try {
+        // Close only this browser's Watch row; never touch another device or Oracle login.
+        await db.rows(`UPDATE public.ppv_sessions SET revoked_at = NOW()
+            WHERE session_hash = $1 AND event_id IS NOT NULL AND tv_device_id IS NULL
+              AND revoked_at IS NULL`, [ppvHash(token)]);
+        return res.json({ success: true });
+    } catch (err) {
+        console.error('[PPV WATCH] browser close:', err.message);
+        return res.status(503).json({ success: false, message: 'Não foi possível encerrar esta sessão.' });
+    }
+});
+
+// Only stale non-admin browser viewer rows are swept. Native TV uses tv_device_id
+// and its own heartbeat; PPV login rows without event_id are deliberately excluded.
+const ppvWatchBrowserSweep = async () => {
+    try {
+        const rows = await db.rows(`UPDATE public.ppv_sessions SET revoked_at = NOW()
+            WHERE revoked_at IS NULL AND expires_at > NOW() AND event_id IS NOT NULL
+              AND tv_device_id IS NULL AND COALESCE(is_admin, FALSE) = FALSE
+              AND ((last_heartbeat_at IS NOT NULL AND last_heartbeat_at <= NOW() - INTERVAL '4 minutes')
+                OR (last_heartbeat_at IS NULL AND created_at <= NOW() - INTERVAL '4 minutes'))
+            RETURNING session_hash`);
+        if (rows.length) console.log('[PPV WATCH] sessões de navegador inativas encerradas:', rows.length);
+    } catch (err) {
+        console.error('[PPV WATCH] browser session sweep:', err.message);
+    }
+};
+ppvWatchBrowserSweep();
+const ppvWatchBrowserSweepTimer = setInterval(ppvWatchBrowserSweep, 30_000);
+if (ppvWatchBrowserSweepTimer && typeof ppvWatchBrowserSweepTimer.unref === 'function') ppvWatchBrowserSweepTimer.unref();
+
+
+async function ppvWatchAdminCapability(req, res, hostToken, pathToken) {
+    const event = await ppvFindWatchEvent(req, hostToken, pathToken);
+    if (!event) {
+        res.status(404).json({ success: false, message: 'Transmissão não encontrada.' });
+        return null;
+    }
+
+    // Revalida a sessão diretamente na JOJO Library antes de liberar administração.
+    const verified = await ppvGetSession(req);
+    if (!verified) {
+        res.status(401).json({ success: false, message: 'Entre novamente na JOJO Library.' });
+        return null;
+    }
+
+    const watchSession = await db.one(`SELECT event_id, is_admin
+        FROM public.ppv_sessions
+        WHERE session_hash=$1 AND revoked_at IS NULL AND expires_at>NOW()
+        LIMIT 1`, [verified.session_hash]);
+
+    if (!watchSession || String(watchSession.event_id || '') !== String(event.event_id)) {
+        res.status(403).json({ success: false, message: 'Esta sessão não pertence a esta transmissão.' });
+        return null;
+    }
+
+    const role = String(verified.member_role || '').trim().toLowerCase();
+    const canAdmin = watchSession.is_admin === true ||
+        ['owner', 'admin'].includes(role) ||
+        verified.library_is_admin === true;
+
+    return { event, verified, watchSession, canAdmin };
+}
+
+app.get('/api/ppv/watch/:hostToken/:pathToken/admin-status', async (req, res) => {
+    try {
+        const context = await ppvWatchAdminCapability(
+            req, res, req.params.hostToken, req.params.pathToken
+        );
+        if (!context) return;
+        res.set('Cache-Control', 'no-store');
+        res.json({
+            success: true,
+            can_admin: context.canAdmin,
+            is_admin: context.watchSession.is_admin === true
+        });
+    } catch (err) {
+        console.error('[PPV WATCH] admin status:', err.response?.data || err.message);
+        res.status(503).json({ success: false, message: 'Não foi possível validar o perfil administrativo.' });
+    }
+});
+
+app.post('/api/ppv/watch/:hostToken/:pathToken/admin-activate', async (req, res) => {
+    try {
+        const context = await ppvWatchAdminCapability(
+            req, res, req.params.hostToken, req.params.pathToken
+        );
+        if (!context) return;
+        if (!context.canAdmin) {
+            return res.status(403).json({ success: false, message: 'Sua conta não possui permissão administrativa na JOJO Library.' });
+        }
+
+        await db.rows(`UPDATE public.ppv_sessions
+            SET is_admin=TRUE, member_role=$3
+            WHERE session_hash=$1 AND event_id=$2
+              AND revoked_at IS NULL AND expires_at>NOW()`,
+            [
+                context.verified.session_hash,
+                context.event.event_id,
+                String(context.verified.member_role || 'member')
+            ]
+        );
+
+        res.set('Cache-Control', 'no-store');
+        res.json({ success: true, is_admin: true });
+    } catch (err) {
+        console.error('[PPV WATCH] admin activate:', err.response?.data || err.message);
+        res.status(503).json({ success: false, message: 'Não foi possível ativar os controles administrativos.' });
     }
 });
 
@@ -2383,11 +2597,11 @@ app.get('/api/ppv/watch/:hostToken/:pathToken', async (req, res) => {
         const schedulePassed = !!e.access_close_at && now >= new Date(e.access_close_at).getTime();
         const closed = !!e.watch_ended_at || schedulePassed;
         if (schedulePassed && !e.watch_ended_at) {
-            await db.rows(`UPDATE public.ppv_events SET watch_enabled=FALSE,watch_ended_at=COALESCE(watch_ended_at,NOW()),updated_at=NOW() WHERE event_id=$1`,[e.event_id]).catch(err=>console.error('[PPV WATCH] auto-end:',err.message));
+            await ppvEndWatchEvent(e.event_id).catch(err=>console.error('[PPV WATCH] auto-end/session cleanup:',err.message));
         }
         const streamReady = !waiting && !closed && !!e.watch_source_url && (e.watch_enabled || context.isAdmin);
         res.set('Cache-Control', 'no-store');
-        res.json({ success: true, is_admin: context.isAdmin, member_id: String(context.session.member_id),
+        res.json({ success: true, is_admin: context.isAdmin,
             event: { event_id: e.event_id, title: e.watch_title || e.title,
                 description: e.watch_description || '', poster_url: e.watch_poster_url || e.poster_url,
                 event_starts_at: e.event_starts_at, access_open_at: e.access_open_at,
@@ -2454,21 +2668,21 @@ app.post('/api/ppv/library/watch/login-ticket', ppvLibraryAuth(false), async (re
             WHERE watch_host_token=$1 AND watch_path_token=$2`, [hostToken, pathToken]);
         if (!event) return res.status(404).json({ success:false, message:'Evento não encontrado.' });
         const member = req.ppvLibraryMember;
-        const isAdmin = ['owner','admin'].includes(String(member.role || '').trim().toLowerCase()) || member.is_admin === true;
-        const grant = isAdmin ? null : await ppvMemberHasEventAccess(member.id, event);
-        if (!isAdmin && !grant) return res.status(403).json({success:false, message:'Sua conta não possui compra ou cortesia ativa para este evento.'});
-        if (!isAdmin && !event.watch_enabled) return res.status(404).json({ success:false, message:'Esta transmissão ainda não está disponível.' });
+        
+        const grant = await ppvMemberHasEventAccess(member.id, event);
+        if (!grant) return res.status(403).json({success:false, message:'Sua conta não possui compra ou cortesia ativa para este evento.'});
+        if (!event.watch_enabled) return res.status(404).json({ success:false, message:'Esta transmissão ainda não está disponível.' });
         const openAt = event.access_open_at || event.event_starts_at;
-        if (!isAdmin && openAt && Date.now() < new Date(openAt).getTime()) {
+        if (openAt && Date.now() < new Date(openAt).getTime()) {
             return res.status(409).json({ success:false, message:'O acesso ainda não foi liberado.' });
         }
-        if (!isAdmin && event.access_close_at && Date.now() > new Date(event.access_close_at).getTime()) {
+        if (event.access_close_at && Date.now() > new Date(event.access_close_at).getTime()) {
             return res.status(410).json({ success:false, message:'O período de acesso deste evento terminou.' });
         }
         const ticket = ppvRandomToken();
         await db.rows(`INSERT INTO public.ppv_watch_tickets
-            (ticket_hash,member_id,member_name,event_id,oracle_token_ciphertext,expires_at)
-            VALUES($1,$2,$3,$4,$5,NOW()+INTERVAL '90 seconds')`,
+            (ticket_hash,member_id,member_name,event_id,oracle_token_ciphertext,expires_at, is_admin)
+            VALUES($1,$2,$3,$4,$5,NOW()+INTERVAL '90 seconds', FALSE)`,
             [ppvHash(ticket), String(member.id), ppvSafeText(member.name,120), event.event_id,
              ppvEncryptOracleToken(ppvRequestSessionToken(req))]);
         const url = ppvWatchUrl(event);
@@ -2666,9 +2880,9 @@ app.post('/api/ppv/watch/:hostToken/:pathToken/community', async (req, res) => {
         const watchPartyActions = new Set([
             'jojo_watchparty_create','jojo_watchparty_join','jojo_watchparty_list',
             'jojo_watchparty_state','jojo_watchparty_queue_add','jojo_watchparty_queue_select',
-            'jojo_watchparty_queue_remove','jojo_watchparty_send','jojo_watchparty_send_gif',
-            'jojo_watchparty_invite','jojo_watchparty_sync','jojo_watchparty_syncpoint',
-            'jojo_watchparty_delete_message','jojo_watchparty_leave','jojo_watchparty_close'
+            'jojo_watchparty_queue_remove','jojo_watchparty_send','jojo_watchparty_sync',
+            'jojo_watchparty_syncpoint','jojo_watchparty_delete_message',
+            'jojo_watchparty_leave','jojo_watchparty_close'
         ]);
         const isWatchParty = watchPartyActions.has(action);
         if (!gifActions.has(action) && !isWatchParty) return res.status(400).json({ success:false, message:'Ação comunitária não permitida nesta rota.' });
@@ -2677,25 +2891,6 @@ app.post('/api/ppv/watch/:hostToken/:pathToken/community', async (req, res) => {
         if (isWatchParty) {
             const fields = ['room','name','type','event_id','title','company','event_date','source_url','cover_url','item_id','text','position','playing','timecode','message_id'];
             for (const key of fields) if (Object.prototype.hasOwnProperty.call(input,key)) payload[key] = input[key];
-            if (Object.prototype.hasOwnProperty.call(input,'is_private')) {
-                if (typeof input.is_private !== 'boolean') return res.status(400).json({ success:false, message:'Tipo de privacidade inválido.' });
-                payload.is_private = input.is_private;
-            }
-            if (Object.prototype.hasOwnProperty.call(input,'password')) {
-                const password = String(input.password || '');
-                if (password.length > 128 || /[\u0000-\u001f\u007f]/.test(password)) return res.status(400).json({ success:false, message:'Senha da sala inválida.' });
-                payload.password = password;
-            }
-            if (Object.prototype.hasOwnProperty.call(input,'member_id')) {
-                const memberId = String(input.member_id || '').trim();
-                if (!memberId || memberId.length > 80) return res.status(400).json({ success:false, message:'Membro para convite inválido.' });
-                payload.member_id = memberId;
-            }
-            if (Object.prototype.hasOwnProperty.call(input,'gif_id')) {
-                const gifId = ppvSafeText(input.gif_id,120);
-                if (!gifId) return res.status(400).json({ success:false, message:'GIF da sala inválido.' });
-                payload.gif_id = gifId;
-            }
         } else if (action === 'gif_favorite') {
             const id = ppvSafeText(input.id,120);
             if (!id || typeof input.enabled !== 'boolean') return res.status(400).json({ success:false, message:'Favorito de GIF inválido.' });
@@ -2709,7 +2904,7 @@ app.post('/api/ppv/watch/:hostToken/:pathToken/community', async (req, res) => {
         const upstream=await axios.post(ppvWatchOracleChatUrl(),
             { token, action:`community_${action}`, ...payload },
             { timeout:isWatchParty ? 20000 : 15000, headers:ppvWatchOracleChatHeaders() });
-        if (upstream.data?.success === false) return res.status(400).json({ success:false, message:upstream.data.message || 'A Oracle recusou a ação de GIF.' });
+        if (upstream.data?.success === false) return res.status(400).json({ success:false, message:upstream.data.message || 'A Oracle recusou a ação comunitária.' });
         res.set('Cache-Control','no-store');
         return res.json({ success:true, result:upstream.data || {} });
     } catch (err) {
@@ -2862,11 +3057,9 @@ app.post('/api/library/ppv-admin/events/delete', ppvLibraryAuth(true), async (re
     const eventId=ppvSafeText(req.body?.event_id,220);
     if(!eventId)return res.status(400).json({success:false,message:'Evento inválido.'});
     try {
-        const row=await db.one(`UPDATE public.ppv_events SET archived_at=COALESCE(archived_at,NOW()),
-          sale_enabled=FALSE,watch_enabled=FALSE,watch_ended_at=COALESCE(watch_ended_at,NOW()),updated_at=NOW()
-          WHERE event_id=$1 AND archived_at IS NULL RETURNING event_id,title`,[eventId]);
-        if(!row)return res.status(404).json({success:false,message:'Evento não encontrado ou já excluído.'});
-        return res.json({success:true,archived:true,event:row,message:'Evento removido da programação. Compras e histórico foram preservados.'});
+        const outcome=await ppvEndWatchEvent(eventId,{archive:true});
+        if(!outcome)return res.status(404).json({success:false,message:'Evento não encontrado ou já excluído.'});
+        return res.json({success:true,archived:true,event:outcome.event,revoked_sessions:outcome.revoked_sessions,message:'Evento removido da programação. Sessões encerradas; compras e histórico foram preservados.'});
     }catch(err){console.error('[PPV ADMIN] archive event:',err.message);return res.status(500).json({success:false,message:'Não foi possível excluir o evento.'});}
 });
 
@@ -2880,11 +3073,9 @@ app.post('/api/library/ppv-admin/events/control', ppvLibraryAuth(true), async (r
             if(!row)return res.status(409).json({success:false,message:'Configure e salve um player autorizado antes de iniciar a transmissão.'});
             return res.json({success:true,event:row,message:'Transmissão iniciada.'});
         }
-        const row=await db.one(`UPDATE public.ppv_events SET watch_enabled=FALSE,watch_ended_at=NOW(),access_close_at=NOW(),
-          sale_enabled=FALSE,archived_at=COALESCE(archived_at,NOW()),updated_at=NOW()
-          WHERE event_id=$1 AND archived_at IS NULL RETURNING event_id,title,watch_enabled,watch_ended_at,archived_at`,[eventId]);
-        if(!row)return res.status(404).json({success:false,message:'Evento não encontrado.'});
-        return res.json({success:true,event:row,message:'Evento encerrado manualmente.'});
+        const outcome=await ppvEndWatchEvent(eventId);
+        if(!outcome)return res.status(404).json({success:false,message:'Evento não encontrado.'});
+        return res.json({success:true,event:outcome.event,revoked_sessions:outcome.revoked_sessions,message:'Evento encerrado; sessões de visualização e administração deste PPV foram encerradas.'});
     }catch(err){console.error('[PPV ADMIN] event control:',err.message);return res.status(500).json({success:false,message:'Não foi possível alterar o estado do evento.'});}
 });
 
@@ -2982,8 +3173,8 @@ app.post('/api/ppv/watch/:hostToken/:pathToken/end',async(req,res)=>{
     try{
         const c=await ppvWatchContext(req,res,req.params.hostToken,req.params.pathToken);if(!c)return;
         if(!c.isAdmin)return res.status(403).json({success:false,message:'Apenas administradores podem encerrar o evento.'});
-        await db.rows(`UPDATE public.ppv_events SET watch_enabled=FALSE,watch_ended_at=NOW(),access_close_at=NOW(),updated_at=NOW() WHERE event_id=$1`,[c.event.event_id]);
-        res.json({success:true,message:'Evento encerrado manualmente.'});
+        const outcome=await ppvEndWatchEvent(c.event.event_id);
+        res.json({success:true,revoked_sessions:outcome?.revoked_sessions||0,message:'Evento encerrado; todas as sessões deste PPV foram encerradas.'});
     }catch(err){console.error('[PPV WATCH] end:',err.message);res.status(500).json({success:false,message:'Não foi possível encerrar o evento.'});}
 });
 
@@ -3246,21 +3437,20 @@ async function deliverPaidOrder(paymentId) {
         // ---------- JOJO PAY-PER-VIEW ----------
         if (order.order_kind === 'ppv' || order.package_type === 'ppv_access') {
             if (!order.jojo_member_id || !order.ppv_product_id) throw new Error('Pedido PPV sem conta JOJO ou produto vinculado.');
-            const p = await client.query(`SELECT id, scope_type, scope_key, event_id, access_days, access_months, coverage_rules
+            const p = await client.query(`SELECT id, scope_type, scope_key, event_id, access_days, access_months
                 FROM public.ppv_products WHERE id = $1::uuid FOR SHARE`, [order.ppv_product_id]);
             if (!p.rows.length) throw new Error('Produto PPV não encontrado; pedido preservado para revisão.');
             const product = p.rows[0];
             await client.query(`INSERT INTO public.ppv_entitlements (
                     id, member_id, member_name, event_id, scope_type, scope_key, source,
-                    source_order_id, product_id, coverage_rules, valid_from, valid_until, note
-                ) VALUES ($1, $2, $3, $4, $5, $6, 'purchase', $7, $8, $9::jsonb, NOW(),
-                    CASE WHEN $11::integer IS NOT NULL THEN NOW() + ($11 || ' months')::interval
-                         WHEN $10::integer IS NOT NULL THEN NOW() + ($10 || ' days')::interval ELSE NULL END,
+                    source_order_id, product_id, valid_from, valid_until, note
+                ) VALUES ($1, $2, $3, $4, $5, $6, 'purchase', $7, $8, NOW(),
+                    CASE WHEN $10::integer IS NOT NULL THEN NOW() + ($10 || ' months')::interval
+                         WHEN $9::integer IS NOT NULL THEN NOW() + ($9 || ' days')::interval ELSE NULL END,
                     'Liberado após confirmação do Mercado Pago')
                 ON CONFLICT (source_order_id) DO NOTHING`, [crypto.randomUUID(), order.jojo_member_id,
                 ppvSafeText(order.customer_name, 120), product.event_id, product.scope_type,
-                product.scope_key, order.id, product.id, JSON.stringify(product.coverage_rules || []),
-                product.access_days, product.access_months]);
+                product.scope_key, order.id, product.id, product.access_days, product.access_months]);
             await client.query(`UPDATE pix_orders SET status = 'paid', purple_coin_code = NULL,
                 paid_at = COALESCE(paid_at, NOW()) WHERE payment_id = $1`, [String(paymentId)]);
             console.log(`✅ Acesso PPV liberado para membro ${order.jojo_member_id} · ${product.scope_key}`);
@@ -3541,27 +3731,16 @@ app.post('/api/admin/ppv/products', requireAdminAuth, async (req, res) => {
     const name = ppvSafeText(req.body?.name, 255);
     const description = ppvSafeText(req.body?.description, 2000);
     const billing = req.body?.billing_type === 'subscription' ? 'subscription' : 'single';
-    const scope = ['event','show','team','company','custom'].includes(req.body?.scope_type) ? req.body.scope_type : '';
+    const scope = ['event','show','team'].includes(req.body?.scope_type) ? req.body.scope_type : '';
     const eventId = scope === 'event' ? ppvSafeText(req.body?.event_id, 220) : null;
-    const scopeKey = scope === 'event' ? eventId : scope === 'custom' ? 'coverage:events' : ppvSafeText(req.body?.scope_key, 255);
-    const priceRaw = req.body?.price_brl;
-    const hasPrice = priceRaw != null && String(priceRaw).trim() !== '';
-    const cents = Math.round(Number(String(priceRaw ?? '').trim().replace(/\s/g, '').replace(',', '.')) * 100);
+    const scopeKey = scope === 'event' ? eventId : ppvSafeText(req.body?.scope_key, 255);
+    const cents = Math.round(Number(req.body?.price_brl) * 100);
     const daysRaw = req.body?.access_days;
-    const requestedDays = daysRaw === '' || daysRaw == null ? null : Number.parseInt(daysRaw, 10);
-    const monthsRaw = req.body?.access_months;
-    const requestedMonths = monthsRaw === '' || monthsRaw == null
-        ? (billing === 'subscription' && Number.isInteger(requestedDays) ? Math.ceil(requestedDays / 30) : null)
-        : Number.parseInt(monthsRaw, 10);
-    const accessDays = billing === 'subscription' ? null : requestedDays;
-    const coverageRules = ppvCoverageRules(req.body?.coverage_rules);
-    if (!name || !scope || !scopeKey || !hasPrice || !Number.isInteger(cents) || cents < 0 || cents > 1000000 ||
-        (accessDays != null && (!Number.isInteger(accessDays) || accessDays < 1 || accessDays > 3650)) ||
-        (scope === 'event' && !eventId) ||
-        (billing === 'single' && (scope !== 'event' || monthsRaw != null)) ||
-        (billing === 'subscription' && (scope === 'event' || !Number.isInteger(requestedMonths) || requestedMonths < 1 || requestedMonths > 120)) ||
-        (scope === 'custom' && billing !== 'subscription')) {
-        return res.status(400).json({ success: false, message: 'Dados inválidos. O preço mínimo é R$ 0,00. Compra única exige evento; assinatura exige duração de 1 a 120 meses. Vincule os eventos depois, no cadastro da programação.' });
+    const days = daysRaw === '' || daysRaw == null ? null : Number.parseInt(daysRaw, 10);
+    if (!name || !scope || !scopeKey || !Number.isInteger(cents) || cents < 100 || cents > 1000000 ||
+        (days != null && (!Number.isInteger(days) || days < 1 || days > 3650)) || (scope === 'event' && !eventId) ||
+        (billing === 'single' && scope !== 'event') || (billing === 'subscription' && (scope === 'event' || days == null))) {
+        return res.status(400).json({ success: false, message: 'Dados inválidos. Preço mínimo R$ 1,00; validade opcional de 1 a 3650 dias.' });
     }
     try {
         if (eventId && !(await db.one('SELECT event_id FROM public.ppv_events WHERE event_id=$1', [eventId]))) {
@@ -3570,10 +3749,9 @@ app.post('/api/admin/ppv/products', requireAdminAuth, async (req, res) => {
         const id = crypto.randomUUID();
         const code = ppvSafeText(req.body?.product_code || `PPV-${id.slice(0,8)}`, 100).toUpperCase().replace(/[^A-Z0-9_-]/g,'-');
         const row = await db.one(`INSERT INTO public.ppv_products
-            (id, product_code, name, description, billing_type, scope_type, scope_key, event_id, price_cents, access_days, access_months, coverage_rules, active)
-            VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb,TRUE) RETURNING *`,
-            [id, code, name, description, billing, scope, scopeKey, eventId, cents, accessDays,
-                billing === 'subscription' ? requestedMonths : null, JSON.stringify(coverageRules)]);
+            (id, product_code, name, description, billing_type, scope_type, scope_key, event_id, price_cents, access_days, active)
+            VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,TRUE) RETURNING *`,
+            [id, code, name, description, billing, scope, scopeKey, eventId, cents, days]);
         if (eventId) await db.rows('UPDATE public.ppv_events SET sale_enabled=TRUE, updated_at=NOW() WHERE event_id=$1', [eventId]);
         res.json({ success: true, product: row });
     } catch (err) { console.error('[ADMIN PPV] create product:', err.message); res.status(500).json({ success: false, message: 'Não foi possível criar o produto (verifique se o código já existe).' }); }
@@ -3583,35 +3761,29 @@ app.put('/api/admin/ppv/products/:id', requireAdminAuth, async (req, res) => {
     const id = String(req.params.id || '');
     const name = ppvSafeText(req.body?.name, 255);
     const description = ppvSafeText(req.body?.description || '', 2000);
-    const priceRaw = req.body?.price_brl;
-    const hasPrice = priceRaw != null && String(priceRaw).trim() !== '';
-    const cents = Math.round(Number(String(priceRaw ?? '').trim().replace(/\s/g, '').replace(',', '.')) * 100);
+    const cents = Math.round(Number(req.body?.price_brl) * 100);
     const daysRaw = req.body?.access_days;
-    const requestedDays = daysRaw === '' || daysRaw == null ? null : Number(daysRaw);
-    const monthsRaw = req.body?.access_months;
+    const days = daysRaw === '' || daysRaw == null ? null : Number(daysRaw);
+
     if (!/^[0-9a-f-]{36}$/i.test(id)) {
         return res.status(400).json({ success: false, message: 'Produto inválido.' });
     }
-    if (!name || !hasPrice || !Number.isInteger(cents) || cents < 0 || cents > 1000000 ||
-        (requestedDays != null && (!Number.isInteger(requestedDays) || requestedDays < 1 || requestedDays > 3650))) {
-        return res.status(400).json({ success: false, message: 'Informe nome e preço igual ou maior que R$ 0,00, com validade em dias válida quando aplicável.' });
+    if (!name || !Number.isInteger(cents) || cents < 100 || cents > 1000000 ||
+        (days != null && (!Number.isInteger(days) || days < 1 || days > 3650))) {
+        return res.status(400).json({ success: false, message: 'Informe nome, preço entre R$ 1,00 e R$ 10.000,00 e validade entre 1 e 3650 dias (ou deixe vazia quando permitido).' });
     }
 
     try {
         const current = await db.one('SELECT id, billing_type FROM public.ppv_products WHERE id=$1::uuid', [id]);
         if (!current) return res.status(404).json({ success: false, message: 'Oferta não encontrada.' });
-        const months = monthsRaw === '' || monthsRaw == null
-            ? (current.billing_type === 'subscription' && Number.isInteger(requestedDays) ? Math.ceil(requestedDays / 30) : null)
-            : Number.parseInt(monthsRaw, 10);
-        if (current.billing_type === 'subscription' && (!Number.isInteger(months) || months < 1 || months > 120)) {
-            return res.status(400).json({ success: false, message: 'Assinaturas precisam ter duração de 1 a 120 meses.' });
+        if (current.billing_type === 'subscription' && days == null) {
+            return res.status(400).json({ success: false, message: 'Assinaturas precisam manter uma validade em dias.' });
         }
-        const accessDays = current.billing_type === 'subscription' ? null : requestedDays;
         const product = await db.one(`UPDATE public.ppv_products
-            SET name=$2, description=$3, price_cents=$4, access_days=$5, access_months=$6, updated_at=NOW()
+            SET name=$2, description=$3, price_cents=$4, access_days=$5, updated_at=NOW()
             WHERE id=$1::uuid
-            RETURNING id, name, description, billing_type, scope_type, scope_key, event_id, price_cents, access_days, access_months, active`,
-            [id, name, description, cents, accessDays, current.billing_type === 'subscription' ? months : null]);
+            RETURNING id, name, description, billing_type, scope_type, scope_key, event_id, price_cents, access_days, active`,
+            [id, name, description, cents, days]);
         return res.json({ success: true, product });
     } catch (err) {
         console.error('[ADMIN PPV] edit product:', err.message);
@@ -3809,3 +3981,8 @@ if (!process.env.VERCEL) {
 module.exports = app;
 
 // JOJO WATCH MULTI PLAYER + CHAT ORIGIN/GIF + DEVICE BINDING 2026-12-04 INSTALLED
+// JOJO WATCH INDEPENDENT SESSION V2 2026-12-05
+
+// JOJO WATCH PC CHAT + EVENT SESSION CLEANUP 2026-12-05
+
+// JOJO WATCH TV SESSION LIFECYCLE 2026-12-05
