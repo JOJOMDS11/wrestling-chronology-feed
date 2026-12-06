@@ -3,7 +3,7 @@ import {scoreBadge} from './ratings30.js?v=2026120230';
 import {ratingButton} from './ratings-preference-rc9.js?v=20116';
 import {matchIdentity} from './legend-sync.js?v=2026120242';
 // Render only approved catalogue data. No demo scores, results or portraits.
-export function renderEventRegistry(R,root,r,available,ratings,full,onPlay,onSearch,valid){
+export function renderEventRegistry(R,root,r,available,ratings,full,onPlay,onSearch,valid,onRemove=()=>{}){
  const E=(tag,c='',t='')=>{let n=document.createElement(tag);n.className=c;n.textContent=t;return n},B=(t,fn,c='act')=>{let b=E('button',c,t);b.type='button';b.onclick=fn;return b};
  const norm=s=>matchIdentity(s,r)||String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().split(/\s+vs\.?\s+/).map(x=>x.replace(/[^\p{L}\p{N}]+/gu,' ').trim()).sort().join('|');
  const scores=m=>{
@@ -36,6 +36,16 @@ export function renderEventRegistry(R,root,r,available,ratings,full,onPlay,onSea
   body.append(E('strong','',m.label));
   if(m.stipulation)body.append(E('small','jc-note',m.stipulation));
   actions.append(scores(m),B('▶ Assistir luta',()=>{if(valid())onPlay(video)},'act primary'));
+  if(R.jojoIsAdmin()&&video.editable===true){
+   actions.append(B('🗑 Excluir luta',async()=>{
+    if(!valid()||!confirm('Excluir esta luta individual vinculada ao show? Esta ação remove o vínculo do card da biblioteca.'))return;
+    const removeButton=actions.querySelector('[data-remove-match="'+String(video.id).replace(/["\\]/g,'')+'"]');
+    if(removeButton)removeButton.disabled=true;
+    try{await onRemove(video);}
+    catch(error){if(valid())alert('Não foi possível excluir a luta: '+(error?.message||error));if(removeButton)removeButton.disabled=false;}
+   },'act danger'));
+   actions.lastElementChild.dataset.removeMatch=String(video.id);
+  }
   row.append(thumb,body,actions);list.append(row);
  }
 }
