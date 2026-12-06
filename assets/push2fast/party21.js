@@ -51,7 +51,7 @@ function focusBroadcast(R){
 }
 
 export function createParty21(R){
-  let panel=null,flag=null,inviteHandled=false,lastEventId='';
+  let panel=null,flag=null,inviteHandled=false;
   function publicPanel(){
     if(panel)return;
     panel=E('section','','jojoLivePlayer mega21-party mega21-live-party');
@@ -110,7 +110,6 @@ export function createParty21(R){
       }
       panel.scrollIntoView({behavior:'smooth',block:'center'});
     }
-    lastEventId=String(current?.id||selected.id||'');
   }
   function refresh(data){
     render(data||R.jojoLiveRemote||null);
