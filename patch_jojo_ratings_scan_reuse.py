@@ -92,6 +92,8 @@ def preview(db,source,field):
     doc=body.get('document')
     if body.get('confirmed') is not True or not isinstance(doc,str) or not 16<=len(doc.strip())<=800:
         raise ValueError('Informe evidência documentada de permissão de reuso, não apenas a licença do código')
+    if source not in SOURCES or field not in FIELDS:
+        raise ValueError('Fonte/campo inválido')
 
     # Validate the supplied preview token from one scan, then reuse the exact same
     # validated rows for approval, direct publication and the refreshed preview.
