@@ -413,10 +413,59 @@ class _GoogleSearchParser(HTMLParser):
         self.heading = False
 
 
+
+class _GoogleLooseParser(HTMLParser):
+    """Fallback for Google result markup variants that omit known container classes."""
+    def __init__(self):
+        HTMLParser.__init__(self)
+        self.items = []
+        self.anchor = None
+        self.heading = False
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == 'a':
+            self.anchor = {'href': attrs.get('href', ''), 'title': []}
+        elif tag in ('h3', 'h2') and self.anchor is not None:
+            self.heading = True
+
+    def handle_data(self, data):
+        if self.anchor is not None and self.heading and data.strip():
+            self.anchor['title'].append(data.strip())
+
+    def handle_endtag(self, tag):
+        if tag in ('h3', 'h2'):
+            self.heading = False
+        elif tag == 'a' and self.anchor is not None:
+            title = ' '.join(self.anchor.get('title', []))
+            href = html.unescape(self.anchor.get('href') or '')
+            try:
+                parsed = urllib.parse.urlsplit(href)
+                if parsed.path == '/url':
+                    params = urllib.parse.parse_qs(parsed.query)
+                    href = (params.get('q') or params.get('url') or [''])[0]
+            except ValueError:
+                href = ''
+            if title and _safe_http_url(href) and _domain(href) not in ('google.com', 'www.google.com'):
+                self.items.append({
+                    'title': title[:300], 'description': '',
+                    'url': href[:1000], 'publisher': _domain(href),
+                    'publisherUrl': '', 'domain': _domain(href),
+                    'publicationDate': '', 'eventDate': '',
+                    'searchSource': 'Google Search'
+                })
+            self.anchor = None
+
+
 def _parse_google_search(raw):
+    raw_text = _decode_html(raw)
     parser = _GoogleSearchParser()
-    parser.feed(_decode_html(raw))
-    return parser.items
+    parser.feed(raw_text)
+    if parser.items:
+        return parser.items
+    fallback = _GoogleLooseParser()
+    fallback.feed(raw_text)
+    return fallback.items
 
 
 def _fetch_google_search(query, opener=None):
@@ -444,6 +493,8 @@ class _ArticleParser(HTMLParser):
         self.publication = ''
         self.title = []
         self.in_title = False
+        self.ignored_depth = 0
+        self.links = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -453,11 +504,15 @@ class _ArticleParser(HTMLParser):
                 self.publication = attrs.get('content', '') or self.publication
         elif tag == 'time':
             self.publication = attrs.get('datetime', '') or self.publication
+        elif tag == 'a':
+            self.links.append(attrs.get('href', ''))
+        elif tag in ('script', 'style', 'noscript', 'svg'):
+            self.ignored_depth += 1
         elif tag == 'title':
             self.in_title = True
 
     def handle_data(self, data):
-        if not data or not data.strip():
+        if not data or not data.strip() or self.ignored_depth:
             return
         if self.in_title:
             self.title.append(data.strip())
@@ -466,9 +521,11 @@ class _ArticleParser(HTMLParser):
     def handle_endtag(self, tag):
         if tag == 'title':
             self.in_title = False
+        elif tag in ('script', 'style', 'noscript', 'svg') and self.ignored_depth:
+            self.ignored_depth -= 1
 
 
-def _fetch_article(url):
+def _fetch_article(url, _depth=0):
     if not _safe_http_url(url):
         raise ValueError('URL de artigo inválida')
     request = urllib.request.Request(url, headers={
@@ -476,11 +533,22 @@ def _fetch_article(url):
         'Accept': 'text/html,application/xhtml+xml'
     })
     with urllib.request.urlopen(request, timeout=7) as response:
+        final_url = response.geturl()
         raw = response.read(800001)
     if len(raw) > 800000:
         raise ValueError('Artigo acima do limite')
     parser = _ArticleParser()
     parser.feed(_decode_html(raw))
+    final_domain = _domain(final_url)
+    if _depth < 1 and final_domain.endswith('google.com'):
+        for link in parser.links:
+            try:
+                candidate = urllib.parse.urljoin(final_url, html.unescape(link))
+                parsed = urllib.parse.urlsplit(candidate)
+            except ValueError:
+                continue
+            if _safe_http_url(candidate) and not (parsed.hostname or '').lower().endswith('google.com'):
+                return _fetch_article(candidate, _depth + 1)
     return {
         'text': ' '.join(parser.parts)[:30000],
         'title': ' '.join(parser.title)[:300],
