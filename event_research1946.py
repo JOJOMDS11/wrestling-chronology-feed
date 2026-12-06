@@ -374,7 +374,7 @@ def research_event(company, source_metadata, fetcher=None, now=None):
             score += 25
         ranked.append((score, item, official))
     ranked.sort(key=lambda entry: entry[0], reverse=True)
-    relevant = [entry for entry in ranked if entry[0] >= 25][:10]
+    relevant = [entry for entry in ranked if entry[0] >= 25 and (entry[1]['title'] and (entry[0] >= 25)) and (entry[0] - (25 if entry[2] else 0) > 0)][:10]
 
     date_votes = {}
     date_sources = {}
