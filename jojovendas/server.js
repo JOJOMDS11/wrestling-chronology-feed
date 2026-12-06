@@ -1786,14 +1786,16 @@ app.post('/api/library/ppv-admin/products/save', ppvLibraryAuth(true), async (re
     const eventId = scope === 'event' ? ppvSafeText(req.body?.event_id, 220) : null;
     const coverageRules = ppvCoverageRules(req.body?.coverage_rules);
     const scopeKey = scope === 'event' ? eventId : scope === 'custom' ? 'coverage:custom' : ppvSafeText(req.body?.scope_key, 255);
-    const cents = Math.round(Number(req.body?.price_brl) * 100);
+    const priceRaw = req.body?.price_brl;
+    const hasPrice = priceRaw != null && String(priceRaw).trim() !== '';
+    const cents = Math.round(Number(priceRaw) * 100);
     const daysRaw = req.body?.access_days;
     const days = daysRaw === '' || daysRaw == null ? null : Number.parseInt(daysRaw, 10);
     const monthsRaw = req.body?.access_months;
     const months = monthsRaw === '' || monthsRaw == null ? null : Number.parseInt(monthsRaw, 10);
     const imageUrl = String(req.body?.image_url || '').trim();
     const eventDate = String(req.body?.event_date || '').trim();
-    if (!name || !scope || !scopeKey || !Number.isInteger(cents) || cents < 0 || cents > 1000000 ||
+    if (!name || !scope || !scopeKey || !hasPrice || !Number.isInteger(cents) || cents < 0 || cents > 1000000 ||
         (days != null && (!Number.isInteger(days) || days < 1 || days > 3650)) ||
         (billing === 'single' && (scope !== 'event' || months != null)) ||
         (billing === 'subscription' && (scope === 'event' || days != null || !Number.isInteger(months) || months < 1 || months > 120)) ||
