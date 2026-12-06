@@ -78,11 +78,15 @@
   $('jojoPpvEventCancel')?.addEventListener('click',()=> $('jojoPpvEventDialog').close());
   $('jojoPpvEventDialog')?.addEventListener('close',()=>{editEventId='';$('jojoPpvEventForm').reset()});
   ['jojoPpvCompany','jojoPpvShow','jojoPpvEventType'].forEach(id=>{
+    $(id)?.addEventListener('input',()=>renderEventSubscriptionPicker(null,false));
     $(id)?.addEventListener('change',()=>renderEventSubscriptionPicker(null,false));
   });
   $('jojoPpvEventForm')?.addEventListener('submit',async event=>{
     event.preventDefault();const b=event.submitter||event.target.querySelector('[type=submit]');if(b)b.disabled=true;
     try{
+      if(!$('jojoPpvCompany').value.trim())throw Error('Digite a empresa do evento.');
+      if(!$('jojoPpvShow').value.trim())throw Error('Digite o nome do show ou brand.');
+      if(!$('jojoPpvTitle').value.trim())throw Error('Digite o nome do evento.');
       if(!$('jojoPpvDate').value||!$('jojoPpvStarts').value)throw Error('Informe a data e o horário de Brasília do evento. A busca automática não inventa horários ausentes.');
       const payload={event_id:editEventId||null,company:$('jojoPpvCompany').value,show_name:$('jojoPpvShow').value,
         title:$('jojoPpvTitle').value,event_date:$('jojoPpvDate').value,event_starts_at:fromInput($('jojoPpvStarts').value),
@@ -150,77 +154,64 @@
     $('jojoPpvGrantMemberLabel').textContent=`${selectedGrantMember.name} · ${selectedGrantMember.id}`;
     $('jojoPpvGrantFeedback').textContent='';$('jojoPpvGrantEvent').value='';$('jojoPpvGrantDialog').showModal();
   });
-  function syncNewProductMode(changedBy='init'){
+  function syncNewProductMode(){
     const scope=$('jojoPpvScope'),billing=$('jojoPpvBilling');
     if(!scope||!billing)return;
-    if(changedBy==='scope') billing.value=scope.value==='event'?'single':'subscription';
-    else if(changedBy==='billing') scope.value=billing.value==='single'?'event':(scope.value==='event'?'show':scope.value);
-    else if(scope.value==='event') billing.value='single';
-    else billing.value='subscription';
-    const eventMode=scope.value==='event',custom=scope.value==='custom',sub=billing.value==='subscription';
-    fillGroupSelect($('jojoPpvScopeKey'),$('jojoPpvScopeKey').value,scope.value==='company'?'company':'show');
-    $('jojoPpvEventWrap').hidden=!eventMode;
-    $('jojoPpvEventDateWrap').hidden=!eventMode;
-    $('jojoPpvScopeKeyWrap').hidden=eventMode||custom;
-    $('jojoPpvCoverageWrap').hidden=!sub||!custom;
-    if(custom)renderCoveragePicker('jojoPpvCoverageOptions',collectCoverage('jojoPpvCoverageOptions'));
-    $('jojoPpvProductEvent').required=eventMode;
+    const subscription=billing.value==='subscription';
+    scope.value=subscription?'custom':'event';
+    $('jojoPpvScopeWrap').hidden=true;
+    $('jojoPpvEventWrap').hidden=subscription;
+    $('jojoPpvEventDateWrap').hidden=subscription;
+    $('jojoPpvScopeKeyWrap').hidden=true;
+    $('jojoPpvCoverageWrap').hidden=true;
+    $('jojoPpvProductEvent').required=!subscription;
     $('jojoPpvProductEventDate').required=false;
-    $('jojoPpvScopeKey').required=!eventMode&&!custom;
-    $('jojoPpvDaysWrap').hidden=sub;
-    $('jojoPpvMonthsWrap').hidden=!sub;
-    $('jojoPpvMonths').required=sub;
-    $('jojoPpvProductDescription').required=sub;
-    $('jojoPpvScopeScheduleHelp').textContent = custom
-      ? 'Marque várias companhias, shows e categorias. A assinatura libera somente os eventos que corresponderem às opções selecionadas.'
-      : scope.value==='company'
-        ? 'Esta assinatura cobre todos os shows e PPVs futuros cadastrados para a empresa selecionada.'
-        : scope.value==='team'
-          ? 'Este grupo cobre os eventos futuros associados à empresa/show selecionado.'
-          : scope.value==='show'
-            ? 'A assinatura cobre os próximos eventos cadastrados para esta marca/programa durante o período contratado.'
-            : 'A compra única libera somente o evento selecionado, na data e horário cadastrados em Eventos e programação.';
+    $('jojoPpvScopeKey').required=false;
+    $('jojoPpvDaysWrap').hidden=subscription;
+    $('jojoPpvMonthsWrap').hidden=!subscription;
+    $('jojoPpvMonths').required=subscription;
+    $('jojoPpvProductDescription').required=subscription;
+    $('jojoPpvScopeScheduleHelp').textContent=subscription
+      ? 'Crie o plano de assinatura primeiro. Depois ele aparecerá em “Assinaturas que cobrem este evento” ao cadastrar/editar um evento. Lá você poderá marcar quais assinaturas ativas incluem cada show. Empresa, show/brand, data e horário são digitados no cadastro do evento.'
+      : 'Compra única: selecione um evento já cadastrado. Para criar um show novo, use “Novo evento” em Eventos e programação e informe empresa, show/brand, data e horário de Brasília.';
     updateProductPreview();
   }
-  $('jojoPpvScope')?.addEventListener('change',()=>syncNewProductMode('scope'));
-  $('jojoPpvBilling')?.addEventListener('change',()=>syncNewProductMode('billing'));
-  $('jojoPpvCoverageOptions')?.addEventListener('change',updateProductPreview);
-  syncNewProductMode('init');
+  $('jojoPpvBilling')?.addEventListener('change',syncNewProductMode);
+  syncNewProductMode();
 
   $('jojoPpvProductForm')?.addEventListener('submit',async event=>{
     event.preventDefault();const b=event.submitter;if(b)b.disabled=true;
     try{
-      syncNewProductMode('init');
-      const scope=$('jojoPpvScope').value,billing=$('jojoPpvBilling').value;
+      syncNewProductMode();
+      const billing=$('jojoPpvBilling').value;
+      const scope=billing==='subscription'?'custom':'event';
       const rawPrice=String($('jojoPpvPrice').value||'').trim();
-      if(!rawPrice)throw Error('Informe o preço. Use 0,00 para liberar gratuitamente.');
-      const price=Number(rawPrice.replace(',','.'));
-      if(!Number.isFinite(price)||price<0)throw Error('O preço não pode ser negativo. Use R$ 0,00 para liberar gratuitamente.');
-      if(billing==='single'&&!$('jojoPpvProductEvent').value)throw Error('Selecione o evento para a compra única.');
-      const coverageRules=scope==='custom'?collectCoverage('jojoPpvCoverageOptions'): [];
+      if(!rawPrice)throw Error('Informe o preço. Use 0,00 para criar um plano gratuito.');
+      const price=Number(rawPrice.replace(/\s/g,'').replace(',','.'));
+      if(!Number.isFinite(price)||price<0)throw Error('O preço não pode ser negativo. R$ 0,00 é permitido e cria acesso gratuito.');
+      const months=Number($('jojoPpvMonths').value||1);
       if(billing==='subscription'){
-        if(scope==='custom'&&!coverageRules.some(r=>!['event','exclude_event'].includes(r.type)))throw Error('Marque pelo menos uma companhia, show ou categoria para esta assinatura.');
-        if(scope!=='custom'&&!$('jojoPpvScopeKey').value)throw Error('Selecione o show/marca ou grupo que a assinatura vai cobrir.');
-        const months=Number($('jojoPpvMonths').value);
         if(!Number.isInteger(months)||months<1||months>120)throw Error('A duração da assinatura deve ser de 1 a 120 meses.');
         if(!$('jojoPpvProductDescription').value.trim())throw Error('Explique o que o comprador vai receber nesta assinatura.');
       }
-      const months=Number($('jojoPpvMonths').value||1);
-      // Subscription duration is stored in access_months; single-event validity uses access_days.
-      const accessDays=billing==='subscription'?null:($('jojoPpvDays').value||null);
       const selectedEvent=scope==='event'?state.events.find(e=>String(e.event_id)===$('jojoPpvProductEvent').value):null;
       const eventDate=selectedEvent?String(selectedEvent.event_date||selectedEvent.event_starts_at||'').slice(0,10):'';
-      if(scope==='event'&&!/^\d{4}-\d{2}-\d{2}$/.test(eventDate))throw Error('O evento selecionado não possui uma data válida. Edite o evento e salve a data antes de criar a oferta.');
+      if(scope==='event'&&!$('jojoPpvProductEvent').value)throw Error('Selecione o evento para a compra única.');
+      if(scope==='event'&&!/^\d{4}-\d{2}-\d{2}$/.test(eventDate))throw Error('O evento selecionado não possui uma data válida. Edite o evento e salve a data e o horário.');
       await request('/api/library/ppv-admin/products/save',{method:'POST',body:JSON.stringify({
         name:$('jojoPpvProductName').value.trim(),description:$('jojoPpvProductDescription').value.trim(),
         billing_type:billing,scope_type:scope,event_id:scope==='event'?$('jojoPpvProductEvent').value:null,
         event_date:scope==='event'?eventDate:null,
-        scope_key:scope==='event'||scope==='custom'?null:$('jojoPpvScopeKey').value,
-        coverage_rules:coverageRules,
+        scope_key:billing==='subscription'?'coverage:events':null,
+        coverage_rules:[],
         image_url:httpsUrl($('jojoPpvImage')?.value||'')||null,
-        price_brl:$('jojoPpvPrice').value,access_days:accessDays,access_months:billing==='subscription'?months:null
+        price_brl:price,access_days:billing==='subscription'?null:($('jojoPpvDays').value||null),
+        access_months:billing==='subscription'?months:null
       })});
-      event.target.reset();syncNewProductMode('init');await load();status(price===0?'Oferta gratuita criada. Qualquer membro JOJO ativo poderá liberar o acesso sem PIX.':'Oferta criada e vinculada à programação.');
+      event.target.reset();syncNewProductMode();await load();
+      status(price===0
+        ? (billing==='subscription'?'Plano de assinatura gratuito criado. Vincule-o aos shows no cadastro de cada evento.':'Oferta gratuita criada. Qualquer membro ativo da JOJO Library poderá liberar o acesso sem PIX.')
+        : (billing==='subscription'?'Assinatura criada. Agora cadastre os eventos e marque este plano nas assinaturas ativas.':'Oferta criada e vinculada à programação.'));
     }catch(e){status(e.message,true)}finally{if(b)b.disabled=false}
   });
   ['jojoPpvProductName','jojoPpvProductEvent','jojoPpvScopeKey','jojoPpvPrice','jojoPpvDays','jojoPpvMonths','jojoPpvProductDescription','jojoPpvImage'].forEach(id=>{
@@ -254,23 +245,37 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     event.preventDefault();const b=event.submitter;b.disabled=true;
     try{
       syncEditMode('init');
-      const scope=$('jojoPpvEditScope').value,billing=$('jojoPpvEditBilling').value;
-      const coverageRules=scope==='custom'?collectCoverage('jojoPpvEditCoverageOptions'): [];
+      const billing=$('jojoPpvEditBilling').value;
+      const original=state.products.find(p=>String(p.id)===String(editProductId));
+      const scope=billing==='single'?'event':(
+        original?.billing_type==='subscription'&&['show','team','company','custom'].includes(original.scope_type)
+          ? original.scope_type : 'custom'
+      );
+      const scopeKey=billing==='single'?null:(
+        original?.billing_type==='subscription'?(original.scope_key||'coverage:events'):'coverage:events'
+      );
+      const coverageRules=billing==='subscription'&&original?.billing_type==='subscription'
+        ? productCoverageRules(original) : [];
+      const months=Number($('jojoPpvEditMonths').value||1);
       if(billing==='subscription'){
-        if(scope==='custom'&&!coverageRules.some(r=>!['event','exclude_event'].includes(r.type)))throw Error('Marque pelo menos uma companhia, show ou categoria para esta assinatura.');
-        if(scope!=='custom'&&!$('jojoPpvEditScopeKey').value)throw Error('Selecione o show/marca ou grupo que a assinatura vai cobrir.');
-        const months=Number($('jojoPpvEditMonths').value);
         if(!Number.isInteger(months)||months<1||months>120)throw Error('A duração da assinatura deve ser de 1 a 120 meses.');
         if(!$('jojoPpvEditDescription').value.trim())throw Error('Explique o que o comprador vai receber nesta assinatura.');
       }
       if(billing==='single'&&!$('jojoPpvEditEvent').value)throw Error('Selecione o evento para a compra única.');
+      const selectedEvent=billing==='single'?state.events.find(e=>String(e.event_id)===$('jojoPpvEditEvent').value):null;
+      const eventDate=selectedEvent?String(selectedEvent.event_date||selectedEvent.event_starts_at||'').slice(0,10):'';
+      if(billing==='single'&&!/^\d{4}-\d{2}-\d{2}$/.test(eventDate))throw Error('O evento selecionado não possui uma data válida.');
+      const rawPrice=String($('jojoPpvEditPrice').value||'').trim();
+      if(!rawPrice)throw Error('Informe o preço. Use 0,00 para criar uma oferta gratuita.');
+      const price=Number(rawPrice.replace(/\s/g,'').replace(',','.'));
+      if(!Number.isFinite(price)||price<0)throw Error('O preço não pode ser negativo. R$ 0,00 é permitido.');
       await request('/api/library/ppv-admin/products/save',{method:'POST',body:JSON.stringify({
         product_id:editProductId,name:$('jojoPpvEditName').value.trim(),description:$('jojoPpvEditDescription').value.trim(),
-        billing_type:$('jojoPpvEditBilling').value,scope_type:scope,event_id:scope==='event'?$('jojoPpvEditEvent').value:null,
-        scope_key:scope==='event'||scope==='custom'?null:$('jojoPpvEditScopeKey').value.trim(),coverage_rules:coverageRules,
-        image_url:httpsUrl($('jojoPpvEditImage').value)||null,price_brl:$('jojoPpvEditPrice').value,
-        access_days:$('jojoPpvEditBilling').value==='subscription'?null:($('jojoPpvEditDays').value||null),
-        access_months:$('jojoPpvEditBilling').value==='subscription'?Number($('jojoPpvEditMonths').value||1):null
+        billing_type:billing,scope_type:scope,event_id:billing==='single'?$('jojoPpvEditEvent').value:null,
+        event_date:billing==='single'?eventDate:null,scope_key:scopeKey,coverage_rules:coverageRules,
+        image_url:httpsUrl($('jojoPpvEditImage').value)||null,price_brl:price,
+        access_days:billing==='subscription'?null:($('jojoPpvEditDays').value||null),
+        access_months:billing==='subscription'?months:null
       })});
       $('jojoPpvProductDialog').close();await load();status('Oferta atualizada.');
     }catch(e){$('jojoPpvProductEditFeedback').textContent=e.message}finally{b.disabled=false}
@@ -371,13 +376,13 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     const existing=new Map([...root.querySelectorAll('[data-event-subscription]')].map(input=>[input.dataset.eventSubscription,{checked:input.checked,initial:input.dataset.initialChecked}]));
     const event=item||{event_id:editEventId,company:$('jojoPpvCompany')?.value,show_name:$('jojoPpvShow')?.value,title:$('jojoPpvTitle')?.value,event_type:$('jojoPpvEventType')?.value};
     const offers=state.products.filter(p=>p.billing_type==='subscription'&&p.active===true&&!p.deleted_at);
-    if(!offers.length){root.innerHTML='<p class="jojo-ppv-admin-empty">Nenhuma assinatura ativa criada ainda. Crie uma oferta em Ofertas e assinaturas para vinculá-la aqui.</p>';return;}
+    if(!offers.length){root.innerHTML='<p class="jojo-ppv-admin-empty">Nenhum plano ativo criado ainda. Crie primeiro uma assinatura em “Ofertas e assinaturas”; depois ela aparecerá aqui para você marcar este evento.</p>';return;}
     root.innerHTML=offers.map(p=>{
       const initial=productCoversEvent(p,event);
       const saved=existing.get(String(p.id));
       const checked=preserve&&saved?saved.checked:initial;
       const baseline=preserve&&saved?saved.initial:String(initial);
-      const scope=productCoverageRules(p).length?productCoverageLabel(p):(p.scope_type+': '+p.scope_key);
+      const scope=productCoverageLabel(p);
       return '<label class="jojo-ppv-coverage-option"><input type="checkbox" data-event-subscription="'+esc(p.id)+'" data-initial-checked="'+esc(baseline)+'" '+(checked?'checked':'')+'><span><b>'+esc(p.name)+'</b><small>'+esc(scope)+' · '+esc((Number(p.price_cents)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}))+'</small></span></label>';
     }).join('');
   }
@@ -386,30 +391,28 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
   function matchingCompanyEvents(key){return futureEvents().filter(e=>companyKey(e)===String(key||'').toLowerCase()).sort((a,b)=>new Date(a.event_starts_at||a.event_date)-new Date(b.event_starts_at||b.event_date));}
   function updateProductPreview(){
     if(!$('jojoPpvPreviewName'))return;
-    const scope=$('jojoPpvScope')?.value||'event',billing=$('jojoPpvBilling')?.value||'single';
-    const event=state.events.find(e=>e.event_id===$('jojoPpvProductEvent')?.value);
-    const key=$('jojoPpvScopeKey')?.value||'';
-    const customRules=collectCoverage('jojoPpvCoverageOptions');
-    const groupEvents=scope==='event'?(event?[event]:[]):scope==='custom'?futureEvents().filter(e=>coverageMatchesEvent(e,customRules)):scope==='company'?matchingCompanyEvents(key):matchingGroupEvents(key);
-    const target=scope==='event'?(event?event.title:'Selecione um evento'):scope==='custom'?'Cobertura personalizada':($('jojoPpvScopeKey')?.selectedOptions?.[0]?.textContent||'Selecione um grupo');
-    const price=Number(String($('jojoPpvPrice')?.value||'0').replace(',','.'));
+    const billing=$('jojoPpvBilling')?.value||'single';
+    const subscription=billing==='subscription';
+    const event=subscription?null:state.events.find(e=>e.event_id===$('jojoPpvProductEvent')?.value);
+    const price=Number(String($('jojoPpvPrice')?.value||'0').replace(/\s/g,'').replace(',','.'));
     const days=$('jojoPpvDays')?.value,months=$('jojoPpvMonths')?.value||'1';
     const description=$('jojoPpvProductDescription')?.value.trim();
-    const automatic=scope==='event'
-      ? (event?'Compra única: acesso ao evento '+event.title+', com início em '+eventScheduleText(event)+'.':'Selecione um evento para ver o que será liberado.')
-      : 'Assinatura de '+months+' mês(es): acesso aos '+groupEvents.length+' evento(s) futuro(s) cadastrados para '+target+'.';
+    const automatic=subscription
+      ? 'Plano de assinatura. Depois de criar, selecione este plano nos eventos que ele deve liberar.'
+      : (event?'Compra única: acesso ao evento '+event.title+', com início em '+eventScheduleText(event)+'.':'Selecione um evento para ver o que será liberado.');
     $('jojoPpvPreviewName').textContent=$('jojoPpvProductName').value.trim()||'Nome da oferta';
     $('jojoPpvPreviewDescription').textContent=description||automatic;
-    $('jojoPpvPreviewBilling').textContent=billing==='subscription'?'ASSINATURA':'COMPRA ÚNICA';
-    $('jojoPpvPreviewScope').textContent=scope==='event'?'EVENTO INDIVIDUAL':scope==='company'?'TODOS OS SHOWS DA EMPRESA':scope==='custom'?'COBERTURA PERSONALIZADA':scope==='show'?'SHOW / MARCA':'TIME / GRUPO';
-    $('jojoPpvPreviewTarget').textContent=target;
+    $('jojoPpvPreviewBilling').textContent=subscription?'ASSINATURA':'COMPRA ÚNICA';
+    $('jojoPpvPreviewScope').textContent=subscription?'PLANO VINCULADO A EVENTOS':'EVENTO INDIVIDUAL';
+    $('jojoPpvPreviewTarget').textContent=subscription?'Eventos escolhidos no cadastro de cada show':(event?event.title:'Selecione um evento');
     $('jojoPpvPreviewPrice').textContent=Number.isFinite(price)?price.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'R$ 0,00';
-    $('jojoPpvPreviewValidity').textContent=billing==='subscription'?'Duração: '+months+' mês(es) · '+(Number(months)*30)+' dias':(days?'Validade: '+days+' dia(s)':'Sem expiração');
+    $('jojoPpvPreviewValidity').textContent=subscription?'Duração: '+months+' mês(es) · '+(Number(months)*30)+' dias':(days?'Validade: '+days+' dia(s)':'Sem expiração');
     const poster=$('jojoPpvPreviewPoster');if(poster){const url=httpsUrl(event?.poster_url||event?.event_poster_url||'');poster.hidden=!url;poster.style.display=url?'block':'none';if(url){poster.src=url;poster.onerror=()=>{poster.hidden=true;poster.style.display='none';};}else poster.removeAttribute('src');}
     const schedule=$('jojoPpvPreviewSchedule');
     if(schedule){
-      if(!groupEvents.length)schedule.textContent=scope==='custom'?'Marque as companhias, shows ou PPVs incluídos nesta assinatura.':'Nenhum evento futuro encontrado para este grupo.';
-      else schedule.innerHTML='<strong>Programação incluída</strong><ul>'+groupEvents.slice(0,12).map(e=>'<li>'+esc(eventScheduleText(e))+'</li>').join('')+'</ul>'+(groupEvents.length>12?'<small>+ '+(groupEvents.length-12)+' evento(s) futuro(s)</small>':'');
+      schedule.textContent=subscription
+        ? 'Nenhum evento é incluído automaticamente. Ao cadastrar/editar um evento, marque as assinaturas ativas que devem liberar aquele show.'
+        : (event?'Programação do evento: '+eventScheduleText(event):'A programação e o horário vêm do evento selecionado.');
     }
   }
   function fillGroupSelect(select, selected='', scope='show'){
@@ -435,23 +438,26 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     });
     if(groups.has(selected))select.value=selected;
   }
-  function syncEditMode(changedBy='init'){
+  function syncEditMode(){
     const scope=$('jojoPpvEditScope'),billing=$('jojoPpvEditBilling');if(!scope||!billing)return;
-    if(changedBy==='scope')billing.value=scope.value==='event'?'single':'subscription';
-    else if(changedBy==='billing')scope.value=billing.value==='single'?'event':(scope.value==='event'?'show':scope.value);
-    else if(scope.value==='event')billing.value='single';else billing.value='subscription';
-    const eventMode=scope.value==='event',custom=scope.value==='custom',sub=billing.value==='subscription';
-    if(!custom)fillGroupSelect($('jojoPpvEditScopeKey'),$('jojoPpvEditScopeKey').value,scope.value==='company'?'company':'show');
-    $('jojoPpvEditEventWrap').hidden=!eventMode;$('jojoPpvEditEventDateWrap').hidden=!eventMode;$('jojoPpvEditScopeKeyWrap').hidden=eventMode||custom;
-    $('jojoPpvEditCoverageWrap').hidden=!sub||!custom;
-    if(custom)renderCoveragePicker('jojoPpvEditCoverageOptions',collectCoverage('jojoPpvEditCoverageOptions'));
-    $('jojoPpvEditEvent').required=eventMode;$('jojoPpvEditEventDate').required=false;$('jojoPpvEditScopeKey').required=!eventMode&&!custom;
-    $('jojoPpvEditDaysWrap').hidden=sub;$('jojoPpvEditMonthsWrap').hidden=!sub;
-    $('jojoPpvEditDays').required=false;$('jojoPpvEditMonths').required=sub;$('jojoPpvEditDescription').required=sub;
+    const subscription=billing.value==='subscription';
+    if(!subscription)scope.value='event';
+    else if(scope.value==='event')scope.value='custom';
+    $('jojoPpvEditScopeWrap').hidden=true;
+    $('jojoPpvEditEventWrap').hidden=subscription;
+    $('jojoPpvEditEventDateWrap').hidden=subscription;
+    $('jojoPpvEditScopeKeyWrap').hidden=true;
+    $('jojoPpvEditCoverageWrap').hidden=true;
+    $('jojoPpvEditEvent').required=!subscription;
+    $('jojoPpvEditEventDate').required=false;
+    $('jojoPpvEditScopeKey').required=false;
+    $('jojoPpvEditDaysWrap').hidden=subscription;
+    $('jojoPpvEditMonthsWrap').hidden=!subscription;
+    $('jojoPpvEditDays').required=false;
+    $('jojoPpvEditMonths').required=subscription;
+    $('jojoPpvEditDescription').required=subscription;
   }
-  $('jojoPpvEditScope')?.addEventListener('change',()=>syncEditMode('scope'));
-  $('jojoPpvEditBilling')?.addEventListener('change',()=>syncEditMode('billing'));
-  $('jojoPpvEditCoverageOptions')?.addEventListener('change',()=>{});
+  $('jojoPpvEditBilling')?.addEventListener('change',()=>syncEditMode());
   $('jojoPpvEditEvent')?.addEventListener('change',()=>{const e=state.events.find(x=>x.event_id===$('jojoPpvEditEvent').value);$('jojoPpvEditEventDate').value=e?dateTime(e.event_starts_at||e.event_date):'';});
   function openProductDialog(p){
     editProductId=p.id;
@@ -471,8 +477,8 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     $('jojoPpvEditImage').value=p.image_url||'';
     $('jojoPpvEditEventDate').value=linked?dateTime(linked.event_starts_at||linked.event_date):'';
     $('jojoPpvEditDescription').value=p.description||'';
-    renderCoveragePicker('jojoPpvEditCoverageOptions',p.coverage_rules||[]);
-    $('jojoPpvProductEditFeedback').textContent='';syncEditMode('init');$('jojoPpvProductDialog').showModal();
+    $('jojoPpvEditCoverageOptions').dataset.specialRules=JSON.stringify(p.coverage_rules||[]);
+    $('jojoPpvProductEditFeedback').textContent='';syncEditMode();$('jojoPpvProductDialog').showModal();
   }
   function filteredMembers(){const q=$('jojoPpvMemberSearch')?.value.trim().toLocaleLowerCase('pt-BR')||'';return members.filter(m=>!q||String(m.name||'').toLocaleLowerCase('pt-BR').includes(q)||String(m.id||'').toLocaleLowerCase('pt-BR').includes(q));}
   function renderMembers(){
@@ -651,11 +657,19 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     $('jojoPpvEventPrev').disabled=page<=1;$('jojoPpvEventNext').disabled=page>=max;
   }
   function productCoverageLabel(p){
-    const rules=productCoverageRules(p).filter(r=>!['event','exclude_event'].includes(r.type));
-    return rules.map(r=>r.type==='company'?String(r.company||'').toUpperCase()+' · todos':
-      r.type==='show'?String(r.company||'').toUpperCase()+' · '+String(r.show_name||r.show||''):
-      r.type==='event_kind'?({weekly:'Shows semanais',ppv:'PPVs / Premium Live Events',special:'Especiais'}[r.event_type]||r.event_type):
-      '').filter(Boolean).join(' + ')||'Cobertura personalizada';
+    const rules=productCoverageRules(p);
+    const labels=rules.map(r=>{
+      if(r.type==='company')return String(r.company||'').toUpperCase()+' · todos os shows';
+      if(r.type==='show')return String(r.company||'').toUpperCase()+' · '+String(r.show_name||r.show||'');
+      if(r.type==='event_kind')return (r.company?String(r.company).toUpperCase()+' · ':'')+({weekly:'Shows semanais',ppv:'PPVs / Premium Live Events',special:'Especiais'}[r.event_type]||r.event_type);
+      if(r.type==='event'){const e=state.events.find(item=>String(item.event_id)===String(r.event_id));return e?e.title:'Evento específico vinculado';}
+      if(r.type==='exclude_event'){const e=state.events.find(item=>String(item.event_id)===String(r.event_id));return 'Exclui '+(e?e.title:'um evento');}
+      return '';
+    }).filter(Boolean);
+    if(labels.length)return labels.join(' + ');
+    if(p.scope_type==='company'&&p.scope_key)return String(p.scope_key).toUpperCase()+' · todos os shows';
+    if(['show','team'].includes(p.scope_type)&&p.scope_key)return String(p.scope_key);
+    return 'Nenhum evento associado ainda';
   }
   function renderProducts(){
     const rows=$('jojoPpvProductsRows');rows.innerHTML=state.products.length?'':'<p class="jojo-ppv-admin-empty">Nenhuma oferta criada.</p>';

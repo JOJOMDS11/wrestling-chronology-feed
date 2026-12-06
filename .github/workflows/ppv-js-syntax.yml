@@ -8,6 +8,8 @@ on:
       - 'assets/push2fast/ppv.js'
       - 'jojovendas/server.js'
       - 'tests/test-1948-ppv-free-access.mjs'
+      - 'tests/test-1950-ppv-subscription-plans.mjs'
+      - 'index.html'
       - '.github/workflows/ppv-js-syntax.yml'
   pull_request:
     paths:
@@ -16,6 +18,8 @@ on:
       - 'assets/push2fast/ppv.js'
       - 'jojovendas/server.js'
       - '.github/workflows/ppv-js-syntax.yml'
+      - 'index.html'
+      - 'tests/test-1950-ppv-subscription-plans.mjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,4 +37,4 @@ jobs:
           node --check assets/push2fast/ppv.js
           node --check assets/push2fast/ppv-watch.js
           node --check jojovendas/server.js
-          node --test tests/test-1948-ppv-free-access.mjs
+          node --test tests/test-1948-ppv-free-access.mjs tests/test-1950-ppv-subscription-plans.mjs

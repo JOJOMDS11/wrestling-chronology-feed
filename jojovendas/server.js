@@ -1737,8 +1737,8 @@ app.post('/api/library/ppv-admin/events/coverage', ppvLibraryAuth(true), async (
     try {
         const event = await db.one('SELECT event_id FROM public.ppv_events WHERE event_id=$1', [eventId]);
         if (!event) return res.status(404).json({ success: false, message: 'Evento não encontrado.' });
-        const updated = await db.tx(async client => {
-            let count = 0;
+        const result = await db.tx(async client => {
+            let productsUpdated = 0, entitlementsUpdated = 0;
             for (const item of selections) {
                 const productId = String(item?.product_id || '');
                 if (!/^[0-9a-f-]{36}$/i.test(productId)) continue;
@@ -1746,16 +1746,30 @@ app.post('/api/library/ppv-admin/events/coverage', ppvLibraryAuth(true), async (
                     WHERE id=$1::uuid AND billing_type='subscription' AND active=TRUE AND deleted_at IS NULL
                     FOR UPDATE`, [productId]);
                 if (!found.rows.length) continue;
+                const rule = { type: item.include === true ? 'event' : 'exclude_event', event_id: eventId };
                 const rules = ppvCoverageRules(found.rows[0].coverage_rules)
-                    .filter(rule => !(['event','exclude_event'].includes(rule.type) && rule.event_id === eventId));
-                rules.push({ type: item.include === true ? 'event' : 'exclude_event', event_id: eventId });
+                    .filter(existing => !(['event','exclude_event'].includes(existing.type) && existing.event_id === eventId));
+                rules.push(rule);
                 await client.query('UPDATE public.ppv_products SET coverage_rules=$2::jsonb,updated_at=NOW() WHERE id=$1::uuid',
                     [productId, JSON.stringify(rules)]);
-                count++;
+                productsUpdated++;
+
+                // Memberships bought/claimed before this event was added must receive the same change.
+                const grants = await client.query(`SELECT id, coverage_rules FROM public.ppv_entitlements
+                    WHERE product_id=$1::uuid AND status='active'
+                    FOR UPDATE`, [productId]);
+                for (const grant of grants.rows) {
+                    const grantRules = ppvCoverageRules(grant.coverage_rules)
+                        .filter(existing => !(['event','exclude_event'].includes(existing.type) && existing.event_id === eventId));
+                    grantRules.push(rule);
+                    await client.query('UPDATE public.ppv_entitlements SET coverage_rules=$2::jsonb WHERE id=$1',
+                        [grant.id, JSON.stringify(grantRules)]);
+                    entitlementsUpdated++;
+                }
             }
-            return count;
+            return { productsUpdated, entitlementsUpdated };
         });
-        res.json({ success: true, updated });
+        res.json({ success: true, updated: result.productsUpdated, entitlements_updated: result.entitlementsUpdated });
     } catch (err) {
         console.error('[PPV LIBRARY ADMIN] event coverage:', err.message);
         res.status(500).json({ success: false, message: 'Não foi possível vincular as assinaturas ao evento.' });
@@ -1788,7 +1802,8 @@ app.post('/api/library/ppv-admin/products/save', ppvLibraryAuth(true), async (re
     const scopeKey = scope === 'event' ? eventId : scope === 'custom' ? 'coverage:custom' : ppvSafeText(req.body?.scope_key, 255);
     const priceRaw = req.body?.price_brl;
     const hasPrice = priceRaw != null && String(priceRaw).trim() !== '';
-    const cents = Math.round(Number(priceRaw) * 100);
+    const normalizedPrice = priceRaw == null ? '' : String(priceRaw).trim().replace(/\s/g, '').replace(',', '.');
+    const cents = Math.round(Number(normalizedPrice) * 100);
     const daysRaw = req.body?.access_days;
     const days = daysRaw === '' || daysRaw == null ? null : Number.parseInt(daysRaw, 10);
     const monthsRaw = req.body?.access_months;
@@ -1801,8 +1816,8 @@ app.post('/api/library/ppv-admin/products/save', ppvLibraryAuth(true), async (re
         (billing === 'subscription' && (scope === 'event' || days != null || !Number.isInteger(months) || months < 1 || months > 120)) ||
         (imageUrl && (!/^https:\/\//i.test(imageUrl) || imageUrl.length > 2000)) ||
         (scope === 'event' && !eventId) ||
-        (scope === 'custom' && (billing !== 'subscription' || !coverageRules.some(rule => !['event','exclude_event'].includes(rule.type))))) {
-        return res.status(400).json({ success: false, message: 'Dados inválidos. O preço não pode ser negativo; R$ 0,00 representa uma oferta gratuita. Compra única exige evento; assinatura exige duração de 1 a 120 meses e cobertura selecionada.' });
+        (scope === 'custom' && billing !== 'subscription')) {
+        return res.status(400).json({ success: false, message: 'Dados inválidos. O preço deve ser igual ou maior que R$ 0,00. Compra única exige evento; assinatura exige duração de 1 a 120 meses. Depois de criar o plano, vincule os eventos na programação.' });
     }
     try {
         if (eventId) {
@@ -3522,18 +3537,27 @@ app.post('/api/admin/ppv/products', requireAdminAuth, async (req, res) => {
     const name = ppvSafeText(req.body?.name, 255);
     const description = ppvSafeText(req.body?.description, 2000);
     const billing = req.body?.billing_type === 'subscription' ? 'subscription' : 'single';
-    const scope = ['event','show','team'].includes(req.body?.scope_type) ? req.body.scope_type : '';
+    const scope = ['event','show','team','company','custom'].includes(req.body?.scope_type) ? req.body.scope_type : '';
     const eventId = scope === 'event' ? ppvSafeText(req.body?.event_id, 220) : null;
-    const scopeKey = scope === 'event' ? eventId : ppvSafeText(req.body?.scope_key, 255);
+    const scopeKey = scope === 'event' ? eventId : scope === 'custom' ? 'coverage:events' : ppvSafeText(req.body?.scope_key, 255);
     const priceRaw = req.body?.price_brl;
     const hasPrice = priceRaw != null && String(priceRaw).trim() !== '';
-    const cents = Math.round(Number(priceRaw) * 100);
+    const cents = Math.round(Number(String(priceRaw ?? '').trim().replace(/\s/g, '').replace(',', '.')) * 100);
     const daysRaw = req.body?.access_days;
-    const days = daysRaw === '' || daysRaw == null ? null : Number.parseInt(daysRaw, 10);
+    const requestedDays = daysRaw === '' || daysRaw == null ? null : Number.parseInt(daysRaw, 10);
+    const monthsRaw = req.body?.access_months;
+    const requestedMonths = monthsRaw === '' || monthsRaw == null
+        ? (billing === 'subscription' && Number.isInteger(requestedDays) ? Math.ceil(requestedDays / 30) : null)
+        : Number.parseInt(monthsRaw, 10);
+    const accessDays = billing === 'subscription' ? null : requestedDays;
+    const coverageRules = ppvCoverageRules(req.body?.coverage_rules);
     if (!name || !scope || !scopeKey || !hasPrice || !Number.isInteger(cents) || cents < 0 || cents > 1000000 ||
-        (days != null && (!Number.isInteger(days) || days < 1 || days > 3650)) || (scope === 'event' && !eventId) ||
-        (billing === 'single' && scope !== 'event') || (billing === 'subscription' && (scope === 'event' || days == null))) {
-        return res.status(400).json({ success: false, message: 'Dados inválidos. O preço não pode ser negativo; R$ 0,00 libera gratuitamente. Validade opcional de 1 a 3650 dias.' });
+        (accessDays != null && (!Number.isInteger(accessDays) || accessDays < 1 || accessDays > 3650)) ||
+        (scope === 'event' && !eventId) ||
+        (billing === 'single' && (scope !== 'event' || monthsRaw != null)) ||
+        (billing === 'subscription' && (scope === 'event' || !Number.isInteger(requestedMonths) || requestedMonths < 1 || requestedMonths > 120)) ||
+        (scope === 'custom' && billing !== 'subscription')) {
+        return res.status(400).json({ success: false, message: 'Dados inválidos. O preço mínimo é R$ 0,00. Compra única exige evento; assinatura exige duração de 1 a 120 meses. Vincule os eventos depois, no cadastro da programação.' });
     }
     try {
         if (eventId && !(await db.one('SELECT event_id FROM public.ppv_events WHERE event_id=$1', [eventId]))) {
@@ -3542,9 +3566,10 @@ app.post('/api/admin/ppv/products', requireAdminAuth, async (req, res) => {
         const id = crypto.randomUUID();
         const code = ppvSafeText(req.body?.product_code || `PPV-${id.slice(0,8)}`, 100).toUpperCase().replace(/[^A-Z0-9_-]/g,'-');
         const row = await db.one(`INSERT INTO public.ppv_products
-            (id, product_code, name, description, billing_type, scope_type, scope_key, event_id, price_cents, access_days, active)
-            VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,TRUE) RETURNING *`,
-            [id, code, name, description, billing, scope, scopeKey, eventId, cents, days]);
+            (id, product_code, name, description, billing_type, scope_type, scope_key, event_id, price_cents, access_days, access_months, coverage_rules, active)
+            VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb,TRUE) RETURNING *`,
+            [id, code, name, description, billing, scope, scopeKey, eventId, cents, accessDays,
+                billing === 'subscription' ? requestedMonths : null, JSON.stringify(coverageRules)]);
         if (eventId) await db.rows('UPDATE public.ppv_events SET sale_enabled=TRUE, updated_at=NOW() WHERE event_id=$1', [eventId]);
         res.json({ success: true, product: row });
     } catch (err) { console.error('[ADMIN PPV] create product:', err.message); res.status(500).json({ success: false, message: 'Não foi possível criar o produto (verifique se o código já existe).' }); }
@@ -3556,29 +3581,33 @@ app.put('/api/admin/ppv/products/:id', requireAdminAuth, async (req, res) => {
     const description = ppvSafeText(req.body?.description || '', 2000);
     const priceRaw = req.body?.price_brl;
     const hasPrice = priceRaw != null && String(priceRaw).trim() !== '';
-    const cents = Math.round(Number(priceRaw) * 100);
+    const cents = Math.round(Number(String(priceRaw ?? '').trim().replace(/\s/g, '').replace(',', '.')) * 100);
     const daysRaw = req.body?.access_days;
-    const days = daysRaw === '' || daysRaw == null ? null : Number(daysRaw);
-
+    const requestedDays = daysRaw === '' || daysRaw == null ? null : Number(daysRaw);
+    const monthsRaw = req.body?.access_months;
     if (!/^[0-9a-f-]{36}$/i.test(id)) {
         return res.status(400).json({ success: false, message: 'Produto inválido.' });
     }
     if (!name || !hasPrice || !Number.isInteger(cents) || cents < 0 || cents > 1000000 ||
-        (days != null && (!Number.isInteger(days) || days < 1 || days > 3650))) {
-        return res.status(400).json({ success: false, message: 'Informe nome e preço não negativo (R$ 0,00 = gratuito), com validade entre 1 e 3650 dias (ou deixe vazia quando permitido).' });
+        (requestedDays != null && (!Number.isInteger(requestedDays) || requestedDays < 1 || requestedDays > 3650))) {
+        return res.status(400).json({ success: false, message: 'Informe nome e preço igual ou maior que R$ 0,00, com validade em dias válida quando aplicável.' });
     }
 
     try {
         const current = await db.one('SELECT id, billing_type FROM public.ppv_products WHERE id=$1::uuid', [id]);
         if (!current) return res.status(404).json({ success: false, message: 'Oferta não encontrada.' });
-        if (current.billing_type === 'subscription' && days == null) {
-            return res.status(400).json({ success: false, message: 'Assinaturas precisam manter uma validade em dias.' });
+        const months = monthsRaw === '' || monthsRaw == null
+            ? (current.billing_type === 'subscription' && Number.isInteger(requestedDays) ? Math.ceil(requestedDays / 30) : null)
+            : Number.parseInt(monthsRaw, 10);
+        if (current.billing_type === 'subscription' && (!Number.isInteger(months) || months < 1 || months > 120)) {
+            return res.status(400).json({ success: false, message: 'Assinaturas precisam ter duração de 1 a 120 meses.' });
         }
+        const accessDays = current.billing_type === 'subscription' ? null : requestedDays;
         const product = await db.one(`UPDATE public.ppv_products
-            SET name=$2, description=$3, price_cents=$4, access_days=$5, updated_at=NOW()
+            SET name=$2, description=$3, price_cents=$4, access_days=$5, access_months=$6, updated_at=NOW()
             WHERE id=$1::uuid
-            RETURNING id, name, description, billing_type, scope_type, scope_key, event_id, price_cents, access_days, active`,
-            [id, name, description, cents, days]);
+            RETURNING id, name, description, billing_type, scope_type, scope_key, event_id, price_cents, access_days, access_months, active`,
+            [id, name, description, cents, accessDays, current.billing_type === 'subscription' ? months : null]);
         return res.json({ success: true, product });
     } catch (err) {
         console.error('[ADMIN PPV] edit product:', err.message);
