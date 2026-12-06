@@ -1,4 +1,4 @@
-import {isSelective,configureSelectiveFilter} from './selective40.js?v=2026120240';
+import {isSelective,configureSelectiveFilter} from './selective40.js?v=20261206selective404fix1';
 import {youkuSpec,youkuSource,biliSpec,biliSource,vkSource,normalizedVideo,mountVideoSelector} from './video38.js?v=2026120401';
 import {addCoverStatus} from './cover-status21.js?v=2026120122';
 import {multipartLabel} from './multipart1943.js?v=20116';
