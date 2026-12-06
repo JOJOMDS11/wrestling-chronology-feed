@@ -937,7 +937,8 @@ def _verified_cmll_known_event(company, raw_title, source):
 
 
 def research_event(company, source_metadata, fetcher=None, now=None, cagematch_fetcher=None,
-                   search_fetcher=None, article_fetcher=None):
+                   search_fetcher=None, article_fetcher=None,
+                   allow_verified_records=None):
     """Search web/news evidence, separating event dates from publication dates."""
     company = str(company or '').strip().lower()
     if company not in COMPANY_NAMES:
@@ -984,7 +985,9 @@ def research_event(company, source_metadata, fetcher=None, now=None, cagematch_f
         except Exception as exc:
             errors.append('CAGEMATCH:' + type(exc).__name__)
 
-    if cagematch_event is None:
+    if allow_verified_records is None:
+        allow_verified_records = fetcher is None
+    if cagematch_event is None and allow_verified_records:
         cagematch_event = _verified_cmll_known_event(company, raw_title, source_metadata)
 
     # Deduplicate on the original article URL.
