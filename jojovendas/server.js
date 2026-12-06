@@ -1485,30 +1485,46 @@ app.get('/api/library/events/catalog', async (_req, res) => {
 // Library Admin: dashboard, event scheduling, offers, access history and random Watch links.
 app.get('/api/library/ppv-admin/dashboard', ppvLibraryAuth(true), async (_req, res) => {
     try {
-        const events = await db.rows(`SELECT e.*, COUNT(DISTINCT p.id) FILTER (WHERE p.deleted_at IS NULL)::int AS product_count
+        await ppvArchiveEndedEvents();
+        const events = await db.rows(\`SELECT e.*, COUNT(DISTINCT p.id) FILTER (WHERE p.deleted_at IS NULL)::int AS product_count
             FROM public.ppv_events e LEFT JOIN public.ppv_products p ON p.event_id = e.event_id
             WHERE e.archived_at IS NULL
             GROUP BY e.event_id
             ORDER BY e.featured DESC, e.display_order ASC, e.event_starts_at ASC NULLS LAST,
-                     e.event_date ASC NULLS LAST, e.title ASC LIMIT 1000`);
-        const products = await db.rows(`SELECT p.*, e.title AS event_title, e.event_date, e.event_starts_at
+                     e.event_date ASC NULLS LAST, e.title ASC LIMIT 1000\`);
+        const products = await db.rows(\`SELECT p.*, e.title AS event_title, e.event_date, e.event_starts_at,
+                e.event_type, e.company, e.show_name
             FROM public.ppv_products p LEFT JOIN public.ppv_events e ON e.event_id = p.event_id
             WHERE p.deleted_at IS NULL
-            ORDER BY p.created_at DESC LIMIT 500`);
-        const grants = await db.rows(`SELECT a.id, a.member_id, a.member_name, a.event_id, a.scope_type,
-                a.scope_key, a.source, a.status, a.valid_from, a.valid_until, a.note,
-                e.title AS event_title FROM public.ppv_entitlements a
+            ORDER BY p.created_at DESC LIMIT 1000\`);
+        const grants = await db.rows(\`SELECT a.id, a.member_id, a.member_name, a.event_id, a.scope_type,
+                a.scope_key, a.coverage_rules, a.source, a.status, a.valid_from, a.valid_until, a.note,
+                a.created_by, a.created_at, e.title AS event_title, e.event_type, e.company, e.show_name,
+                p.name AS product_name, p.billing_type AS product_billing_type
+            FROM public.ppv_entitlements a
             LEFT JOIN public.ppv_events e ON e.event_id = a.event_id
-            ORDER BY a.created_at DESC LIMIT 500`);
-        const sessions = await db.rows(`SELECT s.session_hash AS session_id, s.member_id, s.member_name,
+            LEFT JOIN public.ppv_products p ON p.id = a.product_id
+            ORDER BY a.created_at DESC LIMIT 2000\`);
+        const purchases = await db.rows(\`SELECT o.id AS order_id, o.jojo_member_id AS member_id,
+                o.customer_name AS member_name, o.customer_email, o.status AS order_status,
+                o.price_brl, o.payment_id, o.created_at AS purchased_at, o.paid_at,
+                p.id AS product_id, p.name AS product_name, p.billing_type, p.scope_type, p.scope_key,
+                e.event_id, e.title AS event_title, e.event_type, e.company, e.show_name,
+                a.id AS entitlement_id, a.status AS access_status, a.valid_from, a.valid_until
+            FROM public.pix_orders o
+            LEFT JOIN public.ppv_products p ON p.id = o.ppv_product_id
+            LEFT JOIN public.ppv_events e ON e.event_id = COALESCE(o.ppv_event_id, p.event_id)
+            LEFT JOIN public.ppv_entitlements a ON a.source_order_id = o.id
+            WHERE o.order_kind = 'ppv' OR o.package_type = 'ppv_access'
+            ORDER BY COALESCE(o.paid_at, o.created_at) DESC LIMIT 2000\`);
+        const sessions = await db.rows(\`SELECT s.session_hash AS session_id, s.member_id, s.member_name,
                 s.event_id, s.created_at, s.expires_at, s.is_admin, e.title AS event_title
             FROM public.ppv_sessions s LEFT JOIN public.ppv_events e ON e.event_id = s.event_id
             WHERE s.revoked_at IS NULL AND s.expires_at > NOW()
-            ORDER BY s.created_at DESC LIMIT 300`);
+            ORDER BY s.created_at DESC LIMIT 300\`);
         res.set('Cache-Control', 'no-store');
-        res.json({ success: true,
-            events: events.map(e => ({ ...e, watch_url: ppvWatchUrl(e) })),
-            products, grants, sessions });
+        res.json({ success: true, events: events.map(e => ({ ...e, watch_url: ppvWatchUrl(e) })),
+            products, grants, purchases, sessions });
     } catch (err) {
         console.error('[PPV LIBRARY ADMIN] dashboard:', err.message);
         res.status(503).json({ success: false, message: 'Não foi possível carregar a administração PPV. Confira a migração.' });
