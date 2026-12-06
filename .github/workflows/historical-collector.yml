@@ -1,0 +1,63 @@
+name: Coletor histórico · lutas avulsas e vídeos incertos
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */3 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jojo-historical-collector
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Validar coletor e regressões
+        run: |
+          python3 -m py_compile scripts/historical_collector.py
+          python3 -m unittest discover -s scripts/tests -p 'test_historical_collector.py'
+
+      - name: Atualizar um grupo histórico e consultar fontes autorizadas
+        run: python3 scripts/historical_collector.py --live
+
+      - name: Publicar relatório sem sobrescrever alterações concorrentes
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git diff --quiet -- historical_candidates.json; then
+            echo 'Nenhuma alteração no relatório histórico.'
+            exit 0
+          fi
+          git add historical_candidates.json
+          git commit -m 'JOJO: atualizar candidatos do coletor histórico'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              echo 'Relatório histórico publicado.'
+              exit 0
+            fi
+            echo "Push concorrente recusado; tentativa $attempt/3."
+            sleep "$((attempt * 2))"
+          done
+          echo 'Não foi possível publicar após três tentativas.' >&2
+          exit 1
