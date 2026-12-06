@@ -9,6 +9,7 @@ on:
       - 'jojovendas/server.js'
       - 'tests/test-1948-ppv-free-access.mjs'
       - 'tests/test-1950-ppv-subscription-plans.mjs'
+      - 'tests/test-1951-event-calendar-salas-restore.mjs'
       - 'index.html'
       - '.github/workflows/ppv-js-syntax.yml'
   pull_request:
@@ -37,4 +38,4 @@ jobs:
           node --check assets/push2fast/ppv.js
           node --check assets/push2fast/ppv-watch.js
           node --check jojovendas/server.js
-          node --test tests/test-1948-ppv-free-access.mjs tests/test-1950-ppv-subscription-plans.mjs
+          node --test tests/test-1948-ppv-free-access.mjs tests/test-1950-ppv-subscription-plans.mjs tests/test-1951-event-calendar-salas-restore.mjs
