@@ -1986,16 +1986,25 @@
       "updatedAt": "2026-12-05T15:36:50Z"
     },
     "manual:roh:2026-12-04:d0c8fd7c0e858c4a": {
-      "revision": 3,
+      "revision": 4,
       "removed": [
         "okru|16694273706574"
       ],
-      "added": [],
+      "added": [
+        {
+          "type": "okru",
+          "videoId": "16694273706574",
+          "url": "https://ok.ru/video/16694273706574",
+          "label": "Adição manual · okru",
+          "part": 0,
+          "partTotal": 0
+        }
+      ],
       "sourceThumbnails": {},
       "sourceParts": {},
       "sourceEmbeds": {},
       "thumbnailUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpy97Zs3Ohajoo8rjj5iRaEbTgFT3tCr8fk7VfQjxK-OjVSNO--Yk0hXQ&s=10",
-      "updatedAt": "2026-12-05T19:53:54Z"
+      "updatedAt": "2026-12-05T22:41:27Z"
     },
     "tna:2005-11-13:ppv:genesis": {
       "revision": 1,
@@ -2218,6 +2227,42 @@
         "description": ""
       },
       "createdAt": "2026-12-05T18:05:30Z"
+    },
+    "manual:cmll:2026-10-17:9309596c28b7f7d7": {
+      "id": "manual:cmll:2026-10-17:9309596c28b7f7d7",
+      "company": "cmll",
+      "date": "2026-10-17",
+      "year": 2026,
+      "title": "CMLL Sábados De Coliseo",
+      "aliases": [
+        "Arena Coliseo",
+        "Sábados de Coliseo",
+        "CMLL Sabados De Coliseo"
+      ],
+      "show": "Arena Coliseo",
+      "category": "CMLL / Arena Coliseo",
+      "eventType": "full_show",
+      "description": "",
+      "cagematchId": "465294",
+      "cagematchUrl": "https://www.cagematch.net/?id=1&nr=465294",
+      "sources": [],
+      "thumbnail": "https://pic.bstarstatic.com/ugc/6416069ceef491fabd4eaf3006483f1d.jpg@720w_405h_1e_1c_90q",
+      "sourceThumbnail": "https://pic.bstarstatic.com/ugc/6416069ceef491fabd4eaf3006483f1d.jpg@720w_405h_1e_1c_90q",
+      "thumbnailSource": "video_source",
+      "scheduled": false,
+      "manual": true,
+      "identificationStatus": "pending_review",
+      "sourceMetadata": {
+        "platform": "bilibili",
+        "videoId": "4801330102410240",
+        "url": "https://www.bilibili.tv/en/video/4801330102410240",
+        "title": "ARENA COLISEO 10-17-26 : CMLL",
+        "profile": "",
+        "publishedAt": "",
+        "duration": "",
+        "description": ""
+      },
+      "createdAt": "2026-12-05T22:40:12Z"
     }
   }
 }

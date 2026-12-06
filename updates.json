@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T17:57:17.982768Z",
+  "generatedAt": "2026-12-06T00:01:41.240684Z",
   "events": [
     {
       "id": "aew:2025-10-22:dynamite",
@@ -2965,10 +2965,20 @@
       "arena": "Arena México",
       "location": "Mexico City, Mexico",
       "description": "Evento conjunto de CMLL e NJPW realizado em 16/11/2026 na Arena México, Cidade do México.",
-      "sources": [],
-      "status": "awaiting_video",
+      "sources": [
+        {
+          "type": "bilibili",
+          "videoId": "4801661830306305",
+          "url": "https://www.bilibili.tv/en/video/4801661830306305",
+          "label": "Bilibili · Revisão administrativa",
+          "thumbnail": "https://pic.bstarstatic.com/ugc/525bd3b1159c320a9ab2fdf297b25657.jpg@720w_405h_1e_1c_90q"
+        }
+      ],
+      "status": "video_available",
       "referenceOnly": true,
-      "provisional": false
+      "provisional": false,
+      "approvedAt": "2026-12-05T22:39:37Z",
+      "thumbnail": "https://pic.bstarstatic.com/ugc/525bd3b1159c320a9ab2fdf297b25657.jpg@720w_405h_1e_1c_90q"
     }
   ],
   "sources": [
