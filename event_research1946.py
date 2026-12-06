@@ -131,6 +131,17 @@ def _program_hint(company, raw_title):
                 'aliases': ['Arena Coliseo', 'Sábados de Coliseo', 'Sabados de Coliseo'],
                 'venue': 'Arena Coliseo'
             }
+        if 'rey del inframundo' in text:
+            year = _event_year_alias(raw_title, {})
+            suffix = ' ' + str(year) if year else ''
+            return {
+                'title': 'CMLL Rey Del Inframundo' + suffix,
+                'show': 'Rey Del Inframundo',
+                'eventType': 'special',
+                'category': 'CMLL / Arena México',
+                'aliases': ['Rey Del Inframundo', 'CMLL Rey Del Inframundo'],
+                'venue': 'Arena México'
+            }
     if company == 'tjpw' and 'all rise' in text:
         year = _year_hint({'title': raw_title})
         suffix = (" '" + str(year)[-2:]) if year else ''
@@ -268,8 +279,16 @@ def _queries(company, raw_title, source):
     hint = _program_hint(company, raw_title)
     year = _year_hint(source)
     terms = []
-    if clean:
-        terms.append('"' + clean[:120] + '" "' + label + '"' + ((' ' + str(year)) if year else ''))
+    # The upload title may contain channel/promotion boilerplate. For this
+    # CMLL event, search the unique event name first, not the entire video title.
+    if company == 'cmll' and 'rey del inframundo' in _normal(raw_title):
+        event_year = _event_year_alias(raw_title, source)
+        year_text = str(event_year) if event_year else ''
+        terms.append('"Rey Del Inframundo" CMLL' + ((' ' + year_text) if year_text else '') + ' results date')
+        terms.append('"CMLL Rey Del Inframundo"' + ((' ' + year_text) if year_text else '') + ' Arena Mexico results')
+        terms.append('"Rey Del Inframundo" "Arena Mexico"' + ((' ' + year_text) if year_text else '') + ' CMLL')
+        return list(dict.fromkeys(terms))
+
     if hint:
         core = hint['show'] if hint['show'] != 'TJPW' else 'ALL RISE'
         query = '"' + core + '" "' + label + '"'
@@ -277,9 +296,11 @@ def _queries(company, raw_title, source):
             query += ' ' + str(year)
         query += ' event date results'
         terms.append(query)
-    elif clean:
+    if clean:
+        terms.append('"' + clean[:120] + '" "' + label + '"' + ((' ' + str(year)) if year else ''))
+    if not hint and clean:
         terms.append('"' + clean[:100] + '" ' + label + ' event date results')
-    return list(dict.fromkeys(terms))[:2]
+    return list(dict.fromkeys(terms))[:3]
 
 
 def _fetch_google_news(query, opener=None):
@@ -634,8 +655,18 @@ def research_event(company, source_metadata, fetcher=None, now=None, cagematch_f
         text = _normal(item['title'] + ' ' + item['description'])
         company_word = _normal(COMPANY_NAMES[company]).split()
         company_match = any(word in text for word in company_word if len(word) > 2)
-        raw_tokens = [x for x in raw_norm.split() if len(x) > 2 and not x.isdigit()]
-        title_hits = sum(1 for token in raw_tokens if token in text)
+        score_stop = set((
+            'the', 'and', 'of', 'for', 'a', 'an', 'de', 'del', 'la', 'el', 'en',
+            'event', 'events', 'date', 'results', 'result', 'wrestling', 'video',
+            'full', 'show', 'complete', 'hd', 'online', 'stream', 'broadcast',
+            'live', 'from', 'at', 'on', 'in', 'part'
+        ))
+        raw_tokens = [
+            x for x in raw_norm.split()
+            if len(x) > 2 and not x.isdigit()
+            and x not in score_stop and x not in company_word
+        ]
+        title_hits = sum(1 for token in set(raw_tokens) if token in text)
         title_ratio = float(title_hits) / max(1, len(raw_tokens))
         hint_tokens = [x for x in hint_terms.split() if len(x) > 2]
         hint_hits = sum(1 for token in hint_tokens if token in text)
