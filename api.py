@@ -44,6 +44,9 @@ LOCK_SECONDS = 15 * 60
 MAX_IP_FAILURES = 5
 MAX_GLOBAL_FAILURES = 30
 BR_TZ = dt.timezone(dt.timedelta(hours=-3))
+EVENT_RESEARCH_CACHE_FILE = DIR / 'event_research_cache.json'
+EVENT_RESEARCH_LOCK = threading.Lock()
+EVENT_RESEARCH_LAST = {}
 SYNC_FILE = DIR / 'github_sync.json'
 GITHUB_TOKEN_FILE = Path(os.environ.get('JOJO_GITHUB_TOKEN_FILE', str(DIR / 'github_token')))
 GITHUB_REPO = 'JOJOMDS11/wrestling-chronology-feed'
@@ -1185,6 +1188,55 @@ REVIEW_EVENT_COMPANIES = frozenset((
 ))
 
 
+def research_review_event(now, body, ip):
+    """Search Google-indexed wrestling news to prefill an event; never creates or approves it."""
+    error = _authenticated_edit(now, body, ip)
+    if error:
+        return error
+    company = str(body.get('company') or '').strip().lower()
+    source_meta = body.get('sourceMetadata') or {}
+    if not isinstance(source_meta, dict):
+        return 400, {'message': 'Metadados do vídeo inválidos'}
+    title = str(source_meta.get('title') or '').strip()
+    if company not in REVIEW_EVENT_COMPANIES:
+        return 400, {'message': 'Companhia não reconhecida'}
+    if not 3 <= len(title) <= 220:
+        return 400, {'message': 'Título original do vídeo ausente ou curto demais'}
+
+    cache_key = hashlib.sha256((company + '\n' + title + '\n' + str(source_meta.get('description') or '')[:1200]).encode('utf-8')).hexdigest()
+    seconds = int(now / 1000) if now > 100000000000 else int(now)
+    try:
+        with EVENT_RESEARCH_LOCK:
+            cache = read_json(EVENT_RESEARCH_CACHE_FILE, {})
+            if not isinstance(cache, dict):
+                cache = {}
+            old = cache.get(cache_key)
+            if isinstance(old, dict) and seconds - int(old.get('at') or 0) < 6 * 3600:
+                return 200, dict(old.get('result') or {}, cached=True,
+                                 message='Pesquisa recente reutilizada; confira as fontes antes de criar.')
+            last = float(EVENT_RESEARCH_LAST.get(ip, 0) or 0)
+            if time.time() - last < 8:
+                return 429, {'message': 'Aguarde alguns segundos antes de pesquisar outro vídeo.'}
+            EVENT_RESEARCH_LAST[ip] = time.time()
+
+        import event_research1946
+        result = event_research1946.research_event(company, source_meta)
+        result['cached'] = False
+        with EVENT_RESEARCH_LOCK:
+            cache = read_json(EVENT_RESEARCH_CACHE_FILE, {})
+            if not isinstance(cache, dict):
+                cache = {}
+            cache[cache_key] = {'at': seconds, 'result': result}
+            if len(cache) > 300:
+                ordered = sorted(cache.items(), key=lambda row: int((row[1] or {}).get('at') or 0), reverse=True)
+                cache = dict(ordered[:250])
+            write_json(EVENT_RESEARCH_CACHE_FILE, cache)
+        return 200, result
+    except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
+        return 502, {'message': 'Pesquisa Google indisponível: ' + str(exc)[:180],
+                     'state': 'unavailable'}
+
+
 def create_review_event(now, body, ip):
     """Create a normal chronology row in the existing manualEvents overlay.
     No video is approved here; source approval remains a separate operation.
@@ -1235,6 +1287,32 @@ def create_review_event(now, body, ip):
         thumb = editor_thumbnail(body.get('sourceThumbnail') or '')
         if not thumb:
             thumb = ''
+        venue = body.get('venue') or ''
+        if not isinstance(venue, str) or len(venue.strip()) > 140 or any(ord(c) < 32 for c in venue):
+            raise ValueError('Local/arena inválido')
+        venue = venue.strip()
+        research_confidence = str(body.get('researchConfidence') or '')[:20]
+        if research_confidence not in ('', 'high', 'medium', 'low'):
+            raise ValueError('Confiança da pesquisa inválida')
+        research_sources = body.get('researchSources') or []
+        if not isinstance(research_sources, list) or len(research_sources) > 8:
+            raise ValueError('Fontes da pesquisa inválidas')
+        clean_research_sources = []
+        for item in research_sources:
+            if not isinstance(item, dict):
+                raise ValueError('Fonte da pesquisa inválida')
+            source_url = str(item.get('url') or '').strip()
+            parsed_source = urlsplit(source_url)
+            if parsed_source.scheme not in ('http', 'https') or not parsed_source.hostname or parsed_source.username or parsed_source.password:
+                raise ValueError('URL da pesquisa inválida')
+            clean_research_sources.append({
+                'title': str(item.get('title') or '')[:220],
+                'url': source_url[:1000],
+                'publisher': str(item.get('publisher') or '')[:120],
+                'domain': str(item.get('domain') or '')[:160],
+                'official': item.get('official') is True,
+                'snippet': str(item.get('snippet') or '')[:500]
+            })
         source_meta = body.get('sourceMetadata') or {}
         if not isinstance(source_meta, dict):
             raise ValueError('Metadados da fonte inválidos')
@@ -1252,7 +1330,11 @@ def create_review_event(now, body, ip):
             'profile': str(source_meta.get('profile') or '')[:180],
             'publishedAt': str(source_meta.get('publishedAt') or '')[:80],
             'duration': str(source_meta.get('duration') or '')[:40],
-            'description': str(source_meta.get('description') or '')[:1200]
+            'description': str(source_meta.get('description') or '')[:1200],
+            'research': {
+                'confidence': research_confidence,
+                'sources': clean_research_sources
+            }
         }
         canonical_title = re.sub(r'[^a-z0-9]+', '-', title.casefold()).strip('-')
         canonical = (company + '|' + date + '|' + canonical_title).encode('utf-8')
@@ -1277,7 +1359,8 @@ def create_review_event(now, body, ip):
         record = {
             'id': event_id, 'company': company, 'date': date, 'year': parsed_date.year,
             'title': title, 'aliases': clean_aliases, 'show': show, 'category': category,
-            'eventType': event_type, 'description': description, 'cagematchId': cagematch_id, 'cagematchUrl': cagematch_url, 'sources': [],
+            'eventType': event_type, 'description': description, 'venue': venue,
+            'cagematchId': cagematch_id, 'cagematchUrl': cagematch_url, 'sources': [],
             'thumbnail': thumb, 'sourceThumbnail': thumb,
             'thumbnailSource': 'video_source' if thumb else '',
             'scheduled': False, 'manual': True, 'identificationStatus': 'pending_review',
@@ -1289,7 +1372,10 @@ def create_review_event(now, body, ip):
         with os.fdopen(fd, 'a', encoding='utf-8') as f:
             f.write(json.dumps({'at': iso_utc(now), 'action': 'review_event_create',
                                 'eventId': event_id, 'company': company, 'date': date,
-                                'source': source_meta, 'cagematchId': cagematch_id}, ensure_ascii=False) + '\n')
+                                'source': source_meta, 'venue': venue,
+                                'researchConfidence': research_confidence,
+                                'researchSources': clean_research_sources,
+                                'cagematchId': cagematch_id}, ensure_ascii=False) + '\n')
         return 201, {'message': 'Evento criado na cronologia da Oracle; a fonte ainda precisa de aprovação separada', 'event': record}
     except (ValueError, TypeError, OSError) as exc:
         if isinstance(exc, OSError):
@@ -2186,6 +2272,20 @@ class Handler(BaseHTTPRequestHandler):
                 code, result = change_ppv_resolution(now_ms(), body, self.client_ip())
             else:
                 code, result = change_review_metadata(now_ms(), body, self.client_ip())
+            return self.respond(code, result)
+        if self.path == '/api/jojo-monitor/events/research':
+            if not self.origin_ok():
+                return self.respond(403, {'message': 'Origem não autorizada'})
+            try:
+                length = int(self.headers.get('Content-Length', '-1'))
+                if not 1 <= length <= 10000 or self.headers.get('Content-Type', '').split(';')[0].strip().lower() != 'application/json':
+                    raise ValueError()
+                body = json.loads(self.rfile.read(length).decode('utf-8'))
+                if not isinstance(body, dict):
+                    raise ValueError()
+            except (ValueError, TypeError, AttributeError, UnicodeError):
+                return self.respond(400, {'message': 'Pedido inválido'})
+            code, result = research_review_event(now_ms(), body, self.client_ip())
             return self.respond(code, result)
         if self.path == '/api/jojo-monitor/events/create':
             if not self.origin_ok():
@@ -3534,6 +3634,55 @@ REVIEW_EVENT_COMPANIES = frozenset((
 ))
 
 
+def research_review_event(now, body, ip):
+    """Search Google-indexed wrestling news to prefill an event; never creates or approves it."""
+    error = _authenticated_edit(now, body, ip)
+    if error:
+        return error
+    company = str(body.get('company') or '').strip().lower()
+    source_meta = body.get('sourceMetadata') or {}
+    if not isinstance(source_meta, dict):
+        return 400, {'message': 'Metadados do vídeo inválidos'}
+    title = str(source_meta.get('title') or '').strip()
+    if company not in REVIEW_EVENT_COMPANIES:
+        return 400, {'message': 'Companhia não reconhecida'}
+    if not 3 <= len(title) <= 220:
+        return 400, {'message': 'Título original do vídeo ausente ou curto demais'}
+
+    cache_key = hashlib.sha256((company + '\n' + title + '\n' + str(source_meta.get('description') or '')[:1200]).encode('utf-8')).hexdigest()
+    seconds = int(now / 1000) if now > 100000000000 else int(now)
+    try:
+        with EVENT_RESEARCH_LOCK:
+            cache = read_json(EVENT_RESEARCH_CACHE_FILE, {})
+            if not isinstance(cache, dict):
+                cache = {}
+            old = cache.get(cache_key)
+            if isinstance(old, dict) and seconds - int(old.get('at') or 0) < 6 * 3600:
+                return 200, dict(old.get('result') or {}, cached=True,
+                                 message='Pesquisa recente reutilizada; confira as fontes antes de criar.')
+            last = float(EVENT_RESEARCH_LAST.get(ip, 0) or 0)
+            if time.time() - last < 8:
+                return 429, {'message': 'Aguarde alguns segundos antes de pesquisar outro vídeo.'}
+            EVENT_RESEARCH_LAST[ip] = time.time()
+
+        import event_research1946
+        result = event_research1946.research_event(company, source_meta)
+        result['cached'] = False
+        with EVENT_RESEARCH_LOCK:
+            cache = read_json(EVENT_RESEARCH_CACHE_FILE, {})
+            if not isinstance(cache, dict):
+                cache = {}
+            cache[cache_key] = {'at': seconds, 'result': result}
+            if len(cache) > 300:
+                ordered = sorted(cache.items(), key=lambda row: int((row[1] or {}).get('at') or 0), reverse=True)
+                cache = dict(ordered[:250])
+            write_json(EVENT_RESEARCH_CACHE_FILE, cache)
+        return 200, result
+    except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
+        return 502, {'message': 'Pesquisa Google indisponível: ' + str(exc)[:180],
+                     'state': 'unavailable'}
+
+
 def create_review_event(now, body, ip):
     """Create a normal chronology row in the existing manualEvents overlay.
     No video is approved here; source approval remains a separate operation.
@@ -3584,6 +3733,32 @@ def create_review_event(now, body, ip):
         thumb = editor_thumbnail(body.get('sourceThumbnail') or '')
         if not thumb:
             thumb = ''
+        venue = body.get('venue') or ''
+        if not isinstance(venue, str) or len(venue.strip()) > 140 or any(ord(c) < 32 for c in venue):
+            raise ValueError('Local/arena inválido')
+        venue = venue.strip()
+        research_confidence = str(body.get('researchConfidence') or '')[:20]
+        if research_confidence not in ('', 'high', 'medium', 'low'):
+            raise ValueError('Confiança da pesquisa inválida')
+        research_sources = body.get('researchSources') or []
+        if not isinstance(research_sources, list) or len(research_sources) > 8:
+            raise ValueError('Fontes da pesquisa inválidas')
+        clean_research_sources = []
+        for item in research_sources:
+            if not isinstance(item, dict):
+                raise ValueError('Fonte da pesquisa inválida')
+            source_url = str(item.get('url') or '').strip()
+            parsed_source = urlsplit(source_url)
+            if parsed_source.scheme not in ('http', 'https') or not parsed_source.hostname or parsed_source.username or parsed_source.password:
+                raise ValueError('URL da pesquisa inválida')
+            clean_research_sources.append({
+                'title': str(item.get('title') or '')[:220],
+                'url': source_url[:1000],
+                'publisher': str(item.get('publisher') or '')[:120],
+                'domain': str(item.get('domain') or '')[:160],
+                'official': item.get('official') is True,
+                'snippet': str(item.get('snippet') or '')[:500]
+            })
         source_meta = body.get('sourceMetadata') or {}
         if not isinstance(source_meta, dict):
             raise ValueError('Metadados da fonte inválidos')
@@ -3601,7 +3776,11 @@ def create_review_event(now, body, ip):
             'profile': str(source_meta.get('profile') or '')[:180],
             'publishedAt': str(source_meta.get('publishedAt') or '')[:80],
             'duration': str(source_meta.get('duration') or '')[:40],
-            'description': str(source_meta.get('description') or '')[:1200]
+            'description': str(source_meta.get('description') or '')[:1200],
+            'research': {
+                'confidence': research_confidence,
+                'sources': clean_research_sources
+            }
         }
         canonical_title = re.sub(r'[^a-z0-9]+', '-', title.casefold()).strip('-')
         canonical = (company + '|' + date + '|' + canonical_title).encode('utf-8')
@@ -3626,7 +3805,8 @@ def create_review_event(now, body, ip):
         record = {
             'id': event_id, 'company': company, 'date': date, 'year': parsed_date.year,
             'title': title, 'aliases': clean_aliases, 'show': show, 'category': category,
-            'eventType': event_type, 'description': description, 'cagematchId': cagematch_id, 'cagematchUrl': cagematch_url, 'sources': [],
+            'eventType': event_type, 'description': description, 'venue': venue,
+            'cagematchId': cagematch_id, 'cagematchUrl': cagematch_url, 'sources': [],
             'thumbnail': thumb, 'sourceThumbnail': thumb,
             'thumbnailSource': 'video_source' if thumb else '',
             'scheduled': False, 'manual': True, 'identificationStatus': 'pending_review',
@@ -3638,7 +3818,10 @@ def create_review_event(now, body, ip):
         with os.fdopen(fd, 'a', encoding='utf-8') as f:
             f.write(json.dumps({'at': iso_utc(now), 'action': 'review_event_create',
                                 'eventId': event_id, 'company': company, 'date': date,
-                                'source': source_meta, 'cagematchId': cagematch_id}, ensure_ascii=False) + '\n')
+                                'source': source_meta, 'venue': venue,
+                                'researchConfidence': research_confidence,
+                                'researchSources': clean_research_sources,
+                                'cagematchId': cagematch_id}, ensure_ascii=False) + '\n')
         return 201, {'message': 'Evento criado na cronologia da Oracle; a fonte ainda precisa de aprovação separada', 'event': record}
     except (ValueError, TypeError, OSError) as exc:
         if isinstance(exc, OSError):
@@ -4567,6 +4750,20 @@ class Handler(BaseHTTPRequestHandler):
                 code, result = change_ppv_resolution(now_ms(), body, self.client_ip())
             else:
                 code, result = change_review_metadata(now_ms(), body, self.client_ip())
+            return self.respond(code, result)
+        if self.path == '/api/jojo-monitor/events/research':
+            if not self.origin_ok():
+                return self.respond(403, {'message': 'Origem não autorizada'})
+            try:
+                length = int(self.headers.get('Content-Length', '-1'))
+                if not 1 <= length <= 10000 or self.headers.get('Content-Type', '').split(';')[0].strip().lower() != 'application/json':
+                    raise ValueError()
+                body = json.loads(self.rfile.read(length).decode('utf-8'))
+                if not isinstance(body, dict):
+                    raise ValueError()
+            except (ValueError, TypeError, AttributeError, UnicodeError):
+                return self.respond(400, {'message': 'Pedido inválido'})
+            code, result = research_review_event(now_ms(), body, self.client_ip())
             return self.respond(code, result)
         if self.path == '/api/jojo-monitor/events/create':
             if not self.origin_ok():
