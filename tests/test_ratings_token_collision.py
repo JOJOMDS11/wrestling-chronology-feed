@@ -13,9 +13,10 @@ module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 
 fixture = """def request(body):
-    action=body.get('action')
-    row=session(db,body.get('token'),now)
-    return row
+    if True:
+            action=body.get('action')
+            row=session(db,body.get('token'),now)
+            return row
 """
 patched, changed = module.patch_source(fixture)
 assert changed is True
