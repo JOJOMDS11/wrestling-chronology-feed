@@ -101,10 +101,12 @@
   <section class="jojo-ppv-admin-block"><h3>＄ Ofertas e assinaturas</h3><form id="jojoPpvProductForm">
     <label>Nome da oferta<input id="jojoPpvProductName" required maxlength="255" placeholder="AEW Worlds End — acesso individual"></label>
     <label>Tipo de cobrança<select id="jojoPpvBilling"><option value="single">Compra única</option><option value="subscription">Assinatura</option></select></label>
-    <label>Escopo<select id="jojoPpvScope"><option value="event">Evento individual</option><option value="show">Show / marca</option><option value="company">Empresa inteira · todos os shows</option><option value="team">Time</option></select></label>
+    <label>Escopo<select id="jojoPpvScope"><option value="event">Evento individual</option><option value="show">Show / marca</option><option value="company">Empresa inteira · todos os shows</option><option value="team">Time</option><option value="custom">Selecionar várias coberturas</option></select></label>
     <label id="jojoPpvEventWrap">Evento<select id="jojoPpvProductEvent" required></select></label>
     <label id="jojoPpvEventDateWrap">Data e horário de início<input id="jojoPpvProductEventDate" type="text" placeholder="Selecione um evento" readonly></label>
-    <label id="jojoPpvScopeKeyWrap" hidden>Show / marca / grupo<select id="jojoPpvScopeKey"><option value="">Selecione o grupo</option></select></label><p class="jojo-ppv-admin-help wide" id="jojoPpvScopeScheduleHelp">Compra única: libera somente o evento selecionado. Assinatura: libera os eventos futuros do grupo selecionado durante o período contratado. O horário vem do calendário cadastrado acima.</p>
+    <label id="jojoPpvScopeKeyWrap" hidden>Show / marca / grupo<select id="jojoPpvScopeKey"><option value="">Selecione o grupo</option></select></label>
+    <div class="wide jojo-ppv-coverage-picker" id="jojoPpvCoverageWrap" hidden><strong>O que esta assinatura inclui?</strong><p>Marque uma ou várias opções. A assinatura poderá cobrir, por exemplo, WWE + RAW + SmackDown + PPVs.</p><div id="jojoPpvCoverageOptions"></div></div>
+    <p class="jojo-ppv-admin-help wide" id="jojoPpvScopeScheduleHelp">Compra única: libera somente o evento selecionado. Assinatura: libera os eventos futuros do grupo selecionado durante o período contratado. O horário vem do calendário cadastrado acima.</p>
     <label>Preço (R$)<input id="jojoPpvPrice" type="number" min="1" max="10000" step="0.01" value="1.00" required></label>
     <label id="jojoPpvDaysWrap">Validade em dias (vazio = sem expiração)<input id="jojoPpvDays" type="number" min="1" max="3650"></label>
     <label id="jojoPpvMonthsWrap" hidden>Duração da assinatura (meses)<input id="jojoPpvMonths" type="number" min="1" max="120" value="1"></label>
@@ -122,13 +124,16 @@
     <div id="jojoPpvMembersRows"></div>
     <div class="jojo-ppv-admin-pager"><button id="jojoPpvMemberPrev" type="button" disabled>← Anterior</button><span id="jojoPpvMemberPageLabel">Página 1</span><button id="jojoPpvMemberNext" type="button" disabled>Próxima →</button></div>
   </section>
-  <section class="jojo-ppv-admin-block"><h3>👥 Compras e autorizações</h3><div id="jojoPpvGrantsRows"></div></section>
+  <section class="jojo-ppv-admin-block"><h3>👥 Compras e autorizações</h3>
+    <div class="jojo-ppv-audit-tools"><label>Filtrar por <select id="jojoPpvAuditFilter"><option value="all">Tudo</option><option value="purchases">Compras</option><option value="ppv">PPVs</option><option value="weekly">Shows semanais</option><option value="access">Quem tem acesso</option><option value="manual">Cortesias / autorizações manuais</option></select></label><input id="jojoPpvAuditSearch" type="search" placeholder="Buscar membro, evento, produto, ID ou pagamento…"></div>
+    <div id="jojoPpvGrantsRows"></div></section>
   <section class="jojo-ppv-admin-block"><h3>🖥️ Sessões JOJO WATCH ativas</h3><p class="jojo-ppv-admin-help">Até duas sessões de visualização por membro. Sessões administrativas de configuração não consomem esse limite.</p><div id="jojoPpvSessionsRows"></div></section>
   <dialog id="jojoPpvEventDialog"><form id="jojoPpvEventForm">
     <p class="eyebrow">JOJO PPV · EVENTO</p><h2 id="jojoPpvEventDialogTitle">Cadastrar evento</h2>
     <label>Empresa<input id="jojoPpvCompany" required maxlength="60" placeholder="aew"></label>
     <label>Programa / brand<input id="jojoPpvShow" maxlength="160" placeholder="Dynamite / PPV"></label>
     <label class="wide">Nome do evento<input id="jojoPpvTitle" required maxlength="255" placeholder="Ex.: WWE Royal Rumble 2027"></label>
+    <label>Tipo de evento<select id="jojoPpvEventType"><option value="weekly">Show semanal</option><option value="ppv">PPV / Premium Live Event</option><option value="special">Especial</option></select></label>
     <div class="wide jojo-ppv-cover-tools"><button type="button" id="jojoPpvLookupEvent">🔎 Buscar dados pelo nome</button><div id="jojoPpvEventLookupResults" aria-live="polite"></div></div>
     <label>Data do evento<input id="jojoPpvDate" type="date" required></label>
     <label>Horário do evento<input id="jojoPpvStarts" type="datetime-local" required></label>
@@ -141,6 +146,7 @@
     <label>Encerramento automático (horário de Brasília)<input id="jojoPpvClose" type="datetime-local"></label>
     <label>Ordem de exibição<input id="jojoPpvOrder" type="number" value="0" min="-10000" max="10000"></label>
     <label class="checklabel wide"><input type="checkbox" id="jojoPpvFeatured"> Colocar este evento em destaque</label>
+    <div class="wide jojo-ppv-coverage-picker" id="jojoPpvEventSubscriptionsWrap"><strong>Assinaturas que cobrem este evento</strong><p>Marque as assinaturas que devem liberar este show. As coberturas gerais continuam valendo; esta seleção inclui ou exclui especificamente este evento.</p><div id="jojoPpvEventSubscriptions"></div></div>
     <div class="wide jojo-ppv-inline-offer" id="jojoPpvCreateOfferWrap">
       <label class="checklabel"><input type="checkbox" id="jojoPpvCreateOffer"> Criar oferta junto com este evento</label>
       <div id="jojoPpvEventOfferFields" hidden>
@@ -159,10 +165,11 @@
       <p class="eyebrow">JOJO PPV · OFERTA</p><h2>Editar oferta</h2>
       <label>Nome da oferta<input id="jojoPpvEditName" maxlength="255" required></label>
       <label>Tipo de cobrança<select id="jojoPpvEditBilling"><option value="single">Compra única</option><option value="subscription">Assinatura</option></select></label>
-      <label>Escopo<select id="jojoPpvEditScope"><option value="event">Evento individual</option><option value="show">Show / marca</option><option value="company">Empresa inteira · todos os shows</option><option value="team">Time</option></select></label>
+      <label>Escopo<select id="jojoPpvEditScope"><option value="event">Evento individual</option><option value="show">Show / marca</option><option value="company">Empresa inteira · todos os shows</option><option value="team">Time</option><option value="custom">Selecionar várias coberturas</option></select></label>
       <label id="jojoPpvEditEventWrap">Evento<select id="jojoPpvEditEvent"></select></label>
       <label id="jojoPpvEditEventDateWrap">Data e horário de início<input id="jojoPpvEditEventDate" type="text" placeholder="Selecione um evento" readonly></label>
       <label id="jojoPpvEditScopeKeyWrap" hidden>Show / marca / grupo<select id="jojoPpvEditScopeKey"><option value="">Selecione o grupo</option></select></label>
+      <div class="wide jojo-ppv-coverage-picker" id="jojoPpvEditCoverageWrap" hidden><strong>O que esta assinatura inclui?</strong><p>Marque todas as companhias, shows e categorias que fazem parte do plano.</p><div id="jojoPpvEditCoverageOptions"></div></div>
       <label>Preço (R$)<input id="jojoPpvEditPrice" type="number" min="1" max="10000" step="0.01" required></label>
       <label id="jojoPpvEditDaysWrap">Validade em dias (vazio = sem expiração)<input id="jojoPpvEditDays" type="number" min="1" max="3650"></label>
       <label id="jojoPpvEditMonthsWrap" hidden>Duração da assinatura (meses)<input id="jojoPpvEditMonths" type="number" min="1" max="120"></label>
