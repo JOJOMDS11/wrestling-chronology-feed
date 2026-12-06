@@ -134,6 +134,77 @@ async function ppvRequireSession(req, res, next) {
     }
 }
 function ppvSafeText(v, max = 255) { return String(v || '').trim().slice(0, max); }
+
+function ppvNormalizeKey(value) {
+    return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+function ppvEventKind(event) {
+    const explicit = ppvNormalizeKey(event?.event_type || event?.event_kind || '');
+    if (['ppv','ple','premium live event'].includes(explicit)) return 'ppv';
+    if (['special','especial','special event'].includes(explicit)) return 'special';
+    const haystack = ppvNormalizeKey([event?.show_name, event?.title].join(' '));
+    if (/\b(ppv|pay per view|premium live event|ple)\b/.test(haystack)) return 'ppv';
+    if (/\b(special|especiais|especial)\b/.test(haystack)) return 'special';
+    return 'weekly';
+}
+function ppvCoverageRules(value) {
+    if (!Array.isArray(value)) return [];
+    return value.slice(0, 100).flatMap(rule => {
+        if (!rule || typeof rule !== 'object') return [];
+        const type = String(rule.type || '');
+        if (type === 'company') {
+            const company = ppvSafeText(rule.company || rule.value, 60).toLowerCase();
+            return company ? [{ type, company }] : [];
+        }
+        if (type === 'show') {
+            const company = ppvSafeText(rule.company, 60).toLowerCase();
+            const show_name = ppvSafeText(rule.show_name || rule.show, 160);
+            return company && show_name ? [{ type, company, show_name }] : [];
+        }
+        if (type === 'event_kind') {
+            const event_type = ['weekly','ppv','special'].includes(String(rule.event_type || rule.value)) ? String(rule.event_type || rule.value) : '';
+            const company = ppvSafeText(rule.company || '', 60).toLowerCase();
+            return event_type ? [{ type, event_type, ...(company ? { company } : {}) }] : [];
+        }
+        if (type === 'event' || type === 'exclude_event') {
+            const event_id = ppvSafeText(rule.event_id, 220);
+            return event_id ? [{ type, event_id }] : [];
+        }
+        return [];
+    });
+}
+function ppvCoverageMatches(event, rules) {
+    const company = ppvNormalizeKey(event?.company);
+    const show = ppvNormalizeKey(event?.show_name);
+    const kind = ppvEventKind(event);
+    const eventId = String(event?.event_id || '');
+    const normalized = ppvCoverageRules(rules);
+    if (normalized.some(rule => rule.type === 'exclude_event' && rule.event_id === eventId)) return false;
+    return normalized.some(rule => {
+        if (rule.type === 'company') return company === ppvNormalizeKey(rule.company);
+        if (rule.type === 'show') return company === ppvNormalizeKey(rule.company) && show === ppvNormalizeKey(rule.show_name);
+        if (rule.type === 'event_kind') return kind === rule.event_type && (!rule.company || company === ppvNormalizeKey(rule.company));
+        if (rule.type === 'event') return eventId === rule.event_id;
+        return false;
+    });
+}
+function ppvEntitlementCoversEvent(entitlement, event) {
+    const rules = ppvCoverageRules(entitlement?.coverage_rules);
+    if (rules.length) return ppvCoverageMatches(event, rules);
+    const key = ppvNormalizeKey(entitlement?.scope_key);
+    const company = ppvNormalizeKey(event?.company);
+    const show = ppvNormalizeKey(event?.show_name);
+    if (entitlement?.scope_type === 'event') return String(entitlement?.event_id || '') === String(event?.event_id || '');
+    if (entitlement?.scope_type === 'company') return key === company;
+    if (['show','team'].includes(String(entitlement?.scope_type || ''))) {
+        return key === ppvNormalizeKey(String(event?.company || '') + ':' + String(event?.show_name || '')) || key === show;
+    }
+    return false;
+}
+async function ppvArchiveEndedEvents() {
+    const rows = await db.rows("UPDATE public.ppv_events SET sale_enabled=FALSE,watch_enabled=FALSE,archived_at=COALESCE(archived_at,access_close_at,watch_ended_at,NOW()),updated_at=NOW() WHERE archived_at IS NULL AND ((access_close_at IS NOT NULL AND access_close_at<=NOW()) OR (watch_ended_at IS NOT NULL AND watch_ended_at<=NOW())) RETURNING event_id");
+    return rows.length;
+}
 function ppvValidEmail(v) { return typeof v === 'string' && v.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
 
 async function ppvSyncCatalogFromOfficial() {
@@ -173,21 +244,23 @@ async function ppvSyncCatalogFromOfficial() {
         if (!eventId || !title || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) continue;
         const company = ppvSafeText(ev.company || 'other', 60).toLowerCase();
         const showName = ppvSafeText(ev.show || '', 160);
+        const eventType = ['weekly','ppv','special'].includes(String(ev.event_type || ev.kind || '')) ? String(ev.event_type || ev.kind) : ppvEventKind({ show_name: showName, title });
         const posterValue = ev.poster || ev.thumbnail || ev.cover_url || ev.card_url || '';
         const poster = String(posterValue).startsWith('https://') ? String(posterValue).slice(0, 2000) : null;
         const official = String(ev.official_url || '').startsWith('https://') ? String(ev.official_url).slice(0, 2000) : null;
         const startsRaw = ev.event_starts_at || ev.start_at || null;
         const startsAt = startsRaw && Number.isFinite(new Date(startsRaw).getTime()) ? new Date(startsRaw).toISOString() : null;
         await db.rows(`INSERT INTO public.ppv_events
-            (event_id, company, show_name, title, event_date, event_starts_at, poster_url, official_url, source_status, imported_from, imported_at)
-            VALUES ($1,$2,$3,$4,$5::date,$6::timestamptz,$7,$8,$9,'jojo_library_catalog',NOW())
+            (event_id, company, show_name, title, event_date, event_starts_at, event_type, poster_url, official_url, source_status, imported_from, imported_at)
+            VALUES ($1,$2,$3,$4,$5::date,$6::timestamptz,$7,$8,$9,$10,'jojo_library_catalog',NOW())
             ON CONFLICT (event_id) DO UPDATE SET company=EXCLUDED.company, show_name=EXCLUDED.show_name,
                 title=EXCLUDED.title, event_date=EXCLUDED.event_date,
                 event_starts_at=COALESCE(EXCLUDED.event_starts_at, ppv_events.event_starts_at),
+                event_type=CASE WHEN ppv_events.imported_from='manual' THEN ppv_events.event_type ELSE EXCLUDED.event_type END,
                 poster_url=COALESCE(EXCLUDED.poster_url, ppv_events.poster_url),
                 official_url=COALESCE(EXCLUDED.official_url, ppv_events.official_url),
                 source_status=EXCLUDED.source_status, imported_at=NOW(), updated_at=NOW()`,
-            [eventId, company, showName, title, date, startsAt, poster, official,
+            [eventId, company, showName, title, date, startsAt, eventType, poster, official,
                 ppvSafeText(ev.status || (Array.isArray(ev.sources) && ev.sources.length ? 'video_available' : 'reference'), 80)]);
         imported++;
     }
@@ -734,13 +807,8 @@ app.get('/api/ppv/health', async (_req, res) => {
 
 app.get('/api/ppv/catalog', async (_req, res) => {
     try {
-        const products = await db.rows(`SELECT p.id, p.product_code, p.name, p.description, p.billing_type,
-                p.scope_type, p.scope_key, p.event_id, p.price_cents, p.access_days, p.access_months, p.image_url AS product_image_url,
-                e.company, e.show_name, e.title AS event_title, e.event_date, e.event_starts_at, e.access_open_at, e.access_close_at, e.publish_at, e.featured, e.display_order, e.watch_enabled, COALESCE(p.poster_url, e.poster_url) AS poster_url, e.library_card_id, e.wikipedia_url, e.source_status
-            FROM public.ppv_products p LEFT JOIN public.ppv_events e ON e.event_id = p.event_id
-            WHERE p.active = TRUE AND (p.event_id IS NULL OR e.sale_enabled = TRUE)
-              AND (e.publish_at IS NULL OR e.publish_at <= NOW())
-            ORDER BY e.featured DESC, e.display_order ASC, e.event_starts_at ASC NULLS LAST, e.event_date ASC NULLS LAST, p.created_at DESC`);
+        await ppvArchiveEndedEvents();
+        const products = await db.rows("SELECT p.id,p.product_code,p.name,p.description,p.billing_type,p.scope_type,p.scope_key,p.event_id,p.price_cents,p.access_days,p.access_months,p.coverage_rules,p.image_url AS product_image_url,p.image_url,e.company,e.show_name,e.event_type,e.title AS event_title,e.event_date,e.event_starts_at,e.access_open_at,e.access_close_at,e.watch_ended_at,e.archived_at,e.publish_at,e.featured,e.display_order,e.watch_enabled,COALESCE(p.poster_url,e.poster_url) AS poster_url,e.library_card_id,e.wikipedia_url,e.source_status FROM public.ppv_products p LEFT JOIN public.ppv_events e ON e.event_id=p.event_id WHERE p.active=TRUE AND p.deleted_at IS NULL AND (p.event_id IS NULL OR (e.sale_enabled=TRUE AND e.archived_at IS NULL AND (e.access_close_at IS NULL OR e.access_close_at>NOW()) AND (e.watch_ended_at IS NULL OR e.watch_ended_at>NOW()))) AND (e.publish_at IS NULL OR e.publish_at<=NOW()) ORDER BY e.featured DESC,e.display_order ASC,e.event_starts_at ASC NULLS LAST,e.event_date ASC NULLS LAST,p.created_at DESC");
         res.set('Cache-Control', 'public, max-age=30, stale-while-revalidate=60');
         res.json({ success: true, products: products.map(p => ({ ...p, price_brl: Number(p.price_cents) / 100 })) });
     } catch (err) {
@@ -763,18 +831,11 @@ app.get('/api/ppv/my-access', ppvRequireSession, async (req, res) => {
 
 app.get('/api/ppv/access-check/:event_id', ppvRequireSession, async (req, res) => {
     try {
-        const event = await db.one('SELECT event_id, company, show_name FROM public.ppv_events WHERE event_id = $1', [String(req.params.event_id)]);
+        const event = await db.one("SELECT event_id,company,show_name,event_type,title,access_close_at,watch_ended_at,archived_at FROM public.ppv_events WHERE event_id=$1", [String(req.params.event_id)]);
         if (!event) return res.status(404).json({ success: false, access: false });
-        const scopeKey = `${String(event.company).toLowerCase()}:${String(event.show_name || '').trim().toLowerCase()}`;
-        const grant = await db.one(`SELECT id FROM public.ppv_entitlements
-            WHERE member_id = $1 AND status = 'active' AND valid_from <= NOW()
-              AND (valid_until IS NULL OR valid_until > NOW())
-              AND ((scope_type = 'event' AND event_id = $2)
-                OR (scope_type = 'show' AND lower(scope_key) = $3)
-                OR (scope_type = 'team' AND lower(scope_key) = $3)
-                OR (scope_type = 'company' AND lower(scope_key) = lower($4)))
-            LIMIT 1`, [req.ppvSession.member_id, event.event_id, scopeKey, String(event.company||'')]);
-        res.json({ success: true, access: !!grant });
+        const grant = await ppvMemberHasEventAccess(req.ppvSession.member_id, event);
+        res.json({ success: true, access: !!grant, grant_id: grant?.id || null,
+            reason: grant ? null : (event.archived_at || event.access_close_at || event.watch_ended_at ? 'event_ended' : 'no_entitlement') });
     } catch (err) { res.status(503).json({ success: false, access: false, message: 'Falha ao verificar acesso.' }); }
 });
 
@@ -870,17 +931,12 @@ function ppvLibraryAuth(adminOnly = false) {
         }
     };
 }
-async function ppvMemberHasEventAccess(memberId, event) {
-    const scopeKey = `${String(event.company || '').toLowerCase()}:${String(event.show_name || '').trim().toLowerCase()}`;
-    return db.one(`SELECT id, valid_from, valid_until, scope_type, scope_key
-        FROM public.ppv_entitlements
-        WHERE member_id = $1 AND status = 'active' AND valid_from <= NOW()
-          AND (valid_until IS NULL OR valid_until > NOW())
-          AND ((scope_type = 'event' AND event_id = $2)
-            OR (scope_type = 'show' AND lower(scope_key) = lower($3))
-            OR (scope_type = 'team' AND lower(scope_key) = lower($3))
-            OR (scope_type = 'company' AND lower(scope_key) = lower($4)))
-        ORDER BY created_at DESC LIMIT 1`, [String(memberId), event.event_id, scopeKey, String(event.company||'')]);
+async async function ppvMemberHasEventAccess(memberId, event) {
+    if (!event || event.archived_at ||
+        (event.access_close_at && new Date(event.access_close_at).getTime() <= Date.now()) ||
+        (event.watch_ended_at && new Date(event.watch_ended_at).getTime() <= Date.now())) return null;
+    const grants = await db.rows("SELECT id,event_id,valid_from,valid_until,scope_type,scope_key,coverage_rules FROM public.ppv_entitlements WHERE member_id=$1 AND status='active' AND valid_from<=NOW() AND (valid_until IS NULL OR valid_until>NOW()) ORDER BY created_at DESC LIMIT 1000", [String(memberId)]);
+    return grants.find(grant => ppvEntitlementCoversEvent(grant, event)) || null;
 }
 async function ppvFindWatchEvent(_req, hostToken, pathToken) {
     if (!ppvWatchBaseUrl()) return null;
