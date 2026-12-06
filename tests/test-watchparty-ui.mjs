@@ -203,7 +203,7 @@ assert.ok(archiveApi.includes("'videoFileCount': len(detail['files'])"), 'Archiv
 assert.ok(garimpo.includes('search.bilibili.com/all?keyword='), 'Garimpo must expose Bilibili public search shortcuts');
 assert.ok(adminPanels.includes("['with_video','Eventos com vídeo']") && adminPanels.includes("['without_video','Eventos sem vídeo']"), 'cover audit must filter events with/without video');
 assert.ok(ppvStorefront.includes('function orderedProducts(rows, archived=false)') && ppvStorefront.includes('eventOrderStamp'), 'PPV catalog must sort upcoming events chronologically');
-assert.ok(ppvLibraryBackend.includes('ppvEndedWatchSweepTimer') && ppvLibraryBackend.includes("'event_ended'"), 'JOJOVENDAS must sweep ended Watch events and expose ended entitlements');
+assert.ok(ppvLibraryBackend.includes('ppvEndedWatchSweepTimer') && ppvLibraryBackend.includes('AS event_ended'), 'JOJOVENDAS must sweep ended Watch events and expose ended entitlements');
 assert.ok(ppvLibraryBackend.includes('página JOJO WATCH não está mais disponível'), 'ended Watch event pages must return a closed state');
 assert.ok(ppvAdminUi.includes('currentGrants=grants.filter(g=>g.event_ended!==true)'), 'ended event grants must disappear from active access filters');
 assert.ok(index.includes('tinyurl.com/jojostv</strong>'), 'TV instructions must show the TinyURL as typed text');
