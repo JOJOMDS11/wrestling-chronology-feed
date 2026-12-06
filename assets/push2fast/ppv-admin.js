@@ -78,7 +78,7 @@
   $('jojoPpvEventCancel')?.addEventListener('click',()=> $('jojoPpvEventDialog').close());
   $('jojoPpvEventDialog')?.addEventListener('close',()=>{editEventId='';$('jojoPpvEventForm').reset()});
   ['jojoPpvCompany','jojoPpvShow','jojoPpvEventType'].forEach(id=>{
-    $(id)?.addEventListener('change',()=>renderEventSubscriptionPicker(null,true));
+    $(id)?.addEventListener('change',()=>renderEventSubscriptionPicker(null,false));
   });
   $('jojoPpvEventForm')?.addEventListener('submit',async event=>{
     event.preventDefault();const b=event.submitter||event.target.querySelector('[type=submit]');if(b)b.disabled=true;
