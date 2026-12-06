@@ -121,7 +121,7 @@ export function createLiveAdmin1941(R, helpers) {
   function init(){if(controls)return;const dialog=$('jl17AdminDialog'),admin=$('jlAdmin');if(!dialog||!admin)return;dialog.classList.add('la41-admin');
     const heading=dialog.querySelector('.jl17-admin-head');heading.querySelector('small').textContent='CENTRO DE OPERAÇÕES DE TRANSMISSÃO';heading.querySelector('h2').textContent='Central Administrativa de Transmissões e Agenda';
     const summary=node('p','la41-summary','Aguardando dados da Oracle…');heading.firstElementChild.append(summary);
-    const actions=node('div','la41-actions');heading.append(actions);actions.append(btn('↻ Recarregar agenda',()=>R.jojoLiveFetch()),btn('◉ Testar players',()=>R.jl17AdminTabs('sources')),btn('Watch Party',helpers.party),btn('+ Agendar nova transmissão',()=>{R.jl17AdminTabs('windows');scheduleOpen=true;syncVisibility();$('jlEvent').focus();},'la41-gold'));
+    const actions=node('div','la41-actions');heading.append(actions);actions.append(btn('↻ Recarregar agenda',()=>R.jojoLiveFetch()),btn('◉ Testar players',()=>R.jl17AdminTabs('sources')),btn('Watch Party · AO VIVO',helpers.party),btn('+ Agendar nova transmissão',()=>{R.jl17AdminTabs('windows');scheduleOpen=true;syncVisibility();$('jlEvent').focus();},'la41-gold'));
     const oldClose=$('jl17AdminClose');oldClose.hidden=true;
     const settings=node('details','la41-settings');settings.append(node('summary','','Configurações da transmissão e agenda automática'));for(const id of ['jlSettings','jlCalendarInfo','jlTest','jlTestStop','jlRestore'])settings.append($(id));
     const schedule=$('jlWindow');schedule.classList.add('la41-new');const cancel=btn('Cancelar',()=>{scheduleOpen=false;syncVisibility()});schedule.append(cancel);

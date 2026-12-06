@@ -4,23 +4,32 @@ import { readFile } from 'node:fs/promises';
 const base = new URL('../assets/push2fast/', import.meta.url);
 const party = await readFile(new URL('party21.js', base), 'utf8');
 const live = await readFile(new URL('live.js', base), 'utf8');
+const admin = await readFile(new URL('live-admin1941.js', base), 'utf8');
 const community = await readFile(new URL('community.js', base), 'utf8');
 const roomUi = await readFile(new URL('watchparty-ui.js', base), 'utf8');
 const core = await readFile(new URL('core.js', base), 'utf8');
+const index = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 
-const admin = party.match(/  function admin\(\)\{([\s\S]*?)\n  \}/)?.[1] || '';
-
-assert.match(admin, /if\(!R\.jojoIsAdmin\(\)\)return;/);
-assert.match(admin, /Gravação direta HTTPS \(Archive\)/);
-assert.match(admin, /Confirmo os direitos de compartilhamento/);
-assert.match(admin, /Abrir preview/);
-assert.match(admin, /Validar play, pausa e avanço/);
-assert.match(admin, /Salvar Watch Party/);
-assert.doesNotMatch(admin, /jojo:open-watchparty|jcOpenWatchPartyPage/);
+// AO VIVO Watch Party uses the actual active show and its existing broadcast player/chat.
+assert.match(party, /liveNow\(data\)/);
+assert.match(party, /jojo_live_party/);
+assert.match(party, /jojoLiveSwitch\(true\)/);
+assert.match(party, /jojoLiveScreen/);
+assert.match(party, /Entrar na transmissão/);
+assert.match(party, /Copiar convite/);
+assert.match(party, /Transmissão em andamento · mesmo player e chat da aba AO VIVO/);
+assert.doesNotMatch(party, /archive\.org|community_mega21_party_|<video|video\.play\(/i);
 assert.match(live, /party:watchParty21\.admin/);
+assert.match(live, /new URLSearchParams\(window\.location\.search\)\.has\('jojo_live_party'\)\)jojoLiveSwitch\(true\)/);
+assert.match(admin, /Watch Party · AO VIVO/);
+
+// The invite opens the AO VIVO tab, while SALAS keeps its own creator and navigation.
 assert.match(community, /document\.addEventListener\('jojo:open-watchparty',jcOpenWatchPartyPage\)/);
 assert.match(roomUi, /Nova Watch Party/);
 assert.match(roomUi, /DIA E HORÁRIO · BRASÍLIA/);
-assert.match(core, /live\.js\?v=20261206wplivemgrrestore1/);
+assert.doesNotMatch(party, /jojo:open-watchparty|jcOpenWatchPartyPage/);
+assert.match(core, /live\.js\?v=20261206liveparty1/);
+assert.match(live, /party21\.js\?v=20261206liveparty1/);
+assert.match(index, /core\.js\?v=20261206liveparty1/);
 
-console.log('Live Broadcast keeps its Archive manager; Library SALAS keeps the separate simple room creator.');
+console.log('PASS: AO VIVO Watch Party shares the active broadcast; SALAS remains independent.');
