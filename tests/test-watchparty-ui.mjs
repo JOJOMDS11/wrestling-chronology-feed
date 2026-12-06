@@ -13,6 +13,7 @@ const playerCss = read('../assets/push2fast/css/player-readable.css');
 const ppv = read('../assets/push2fast/ppv-watch.js');
 const server = read('../jojovendas/server.js');
 const memberBackend = read('../jojo_chat.py');
+const watchPartyBackend = read('../jojo_watchparty.py');
 const watchHtml = read('../jojo-watch.html');
 const core = read('../assets/push2fast/core.js');
 const live = read('../assets/push2fast/live.js');
@@ -42,6 +43,9 @@ assert.ok(ui.includes("rt.jcCall('jojo_watchparty_' + action"), 'UI must use the
 assert.ok(ui.includes("type: 'external'"), 'external links must be queue items');
 assert.ok(ui.includes("url.protocol !== 'https:'"), 'external links must require HTTPS');
 assert.ok(ui.includes("url.username || url.password"), 'external links must reject embedded credentials');
+assert.ok(ui.includes('function canAddExternal()') && ui.includes('party?.isHost || rt.jojoIsAdmin()') &&
+  ui.includes('O anfitrião da sala pode adicionar links externos. O JOJO não hospeda o vídeo.'),
+  'room host may add HTTPS player links without video upload');
 
 assert.ok(ui.includes("is_private: privacy.value !== 'public'") && ui.includes("password: secret") && ui.includes("NOME DA SALA") && ui.includes("Pública · aparece na lista de salas") && ui.includes("SENHA (OPCIONAL)") && !ui.includes("startAt.type = 'datetime-local'"), 'room creation supports private/public visibility, optional password, name-only flow and no date/time');
 assert.ok(!ui.includes("source.placeholder = 'Cole o link do YouTube ou de outro player (opcional)'") && !ui.includes("text: schedulePrefix + scheduledAt") && ui.includes("Agora escolha um vídeo do acervo"), 'room creation must not ask for a date/time or provider link; videos are selected after entering');
@@ -61,11 +65,11 @@ assert.ok(ui.includes('nextItemKey !== activeItemKey'), 'queue selection changes
 assert.ok(ui.includes('if (follow && data.sync?.syncable && !data.isHost) applyRemote(data.sync)'), 'followers must receive sync updates while polling');
 assert.ok(community.includes("jcCall('jojo_watchparty_list')") && community.includes('jc1913StartInvitePolling') && community.includes('jwpm-has-pending-invites'), 'Library must poll incoming room invitations and badge Salas outside the room page');
 assert.ok(ppv.includes("action: 'jojo_watchparty_list'") && ppv.includes('partyInvitePollTimer') && ppv.includes('setPpvPartyInviteCount'), 'standalone JOJO WATCH must poll invitations and badge SALAS while CHAT PRINCIPAL is active');
-assert.ok(ui.includes("if (data.isHost)") && ui.includes("'⏱ Enviar posição aos amigos'") && ui.includes("api('sync', { room") && ui.includes("'⏱ Sincronizar com anfitrião'") && ui.includes('Este player incorporado não permite sincronização automática.'), 'host can explicitly share playback position and viewers can follow the host');
+assert.ok(ui.includes("if (data.isHost)") && ui.includes("'⏱ Ativar sincronização para amigos'") && ui.includes("'⏱ Enviar posição aos amigos'") && ui.includes("api('sync', { room") && ui.includes("'⏱ Sync disponível · Sincronizar com anfitrião'") && ui.includes("'⏳ Aguardando o anfitrião ativar'"), 'host activation must make sync explicitly available to compatible friends');
 assert.ok(ui.includes("await api('leave',{room:previous})"), 'returning to room list must leave the previous room');
 assert.ok(ui.includes("NOME DA SALA") && ui.includes("nameLabel.append"), 'SALAS must show the room name label above the input');
 
-assert.ok(community.includes("import {mountWatchParty} from './watchparty-ui.js?v=20261206megapatch1'"), 'Library must load the refreshed Watch Party UI');
+assert.ok(community.includes("import {mountWatchParty} from './watchparty-ui.js?v=20261206hostsync1'"), 'Library must load the refreshed Watch Party sync UI');
 assert.ok(!community.includes("id='jcWatchPartyNav'"), 'duplicate top-level SALAS navigation button must be removed');
 assert.ok(community.includes("jc191Btn('Salas',jcOpenWatchPartyPage") && community.includes("b.textContent='Salas'") && community.includes("refresh.after(b)"), 'header room button must read Salas and sit beside Atualizar site');
 assert.ok(community.includes("if(label==='SALAS')item.remove()"), 'duplicate SALAS navigation entry must be removed');
@@ -93,7 +97,7 @@ assert.ok(ui.includes('addThumb(row, item.cover_url'), 'shared queue items must 
 assert.ok(css.includes('.jwpm-lobby-grid') && css.includes('.jwpm-search-result'), 'Watch Party redesign styles are incomplete');
 assert.ok(playerCss.includes('.j20-player-left .actions .act') && playerCss.includes('.st11-source-strip') && playerCss.includes('.j20-player-right #videoSubtitle'), 'player readability stylesheet is incomplete');
 assert.ok(index.includes('player-readable.css?v=20261205r3') && index.includes('base.css?v=192'), 'Library must load the current readability and member-admin stylesheets');
-assert.ok(index.includes('watchparty-ui.css?v=20261206megapatch1') && index.includes('core.js?v=20261206ppvwatchcleanup1'), 'Library must load the simplified room form and current referral hub');
+assert.ok(index.includes('watchparty-ui.css?v=20261206megapatch1') && index.includes('core.js?v=20261206hostsync1'), 'Library must load the simplified room form and current referral hub');
 assert.ok(index.includes('id="jojoCommunityInviteCount"') && index.includes('id="jojoCommunityInvites"'), 'Community must show the member invitation counter and section');
 assert.ok(account.includes('jojoCommunityInviteHistory') && account.includes('createdAccounts'), 'member referral view must include the invited-account history');
 assert.ok(account.includes('remaining<=0'), 'the Community invite counter must disappear when no slots remain');
@@ -102,8 +106,8 @@ assert.ok(watchHtml.includes('id="jwTabChat"') && watchHtml.includes('id="jwTabR
 assert.ok(watchHtml.includes('id="jwPartyMount"'), 'standalone PC Watch needs the Watch Party UI mount');
 assert.ok(watchHtml.includes('id="jwPartySourceLink"'), 'external provider fallback link is required');
 assert.ok(watchHtml.includes('type="module"') && watchHtml.includes('watchparty-ui.css?v=20261206megapatch1'), 'standalone PC Watch must load the refreshed shared module and CSS');
-assert.ok(watchHtml.includes('ppv-watch.js?v=20261206megapatch1'), 'standalone PC Watch must load the refreshed Watch Party controller');
-assert.ok(ppv.includes("import { mountWatchParty } from './watchparty-ui.js?v=20261206megapatch1'"), 'standalone Watch must import the simplified shared Watch Party module');
+assert.ok(watchHtml.includes('ppv-watch.js?v=20261206hostsync1'), 'standalone PC Watch must load the refreshed Watch Party controller');
+assert.ok(ppv.includes("import { mountWatchParty } from './watchparty-ui.js?v=20261206hostsync1'"), 'standalone Watch must import the simplified shared Watch Party module');
 assert.ok(ppv.includes("/community`,{method:"), 'standalone Watch must use the authenticated community proxy');
 assert.ok(ppv.includes("action,payload"), 'standalone Watch proxy must send action and payload');
 assert.ok(ppv.includes('memberId = String(data.member_id'), 'Watch Party identity must come from the authenticated PPV session');
@@ -160,7 +164,7 @@ assert.ok(community.includes('new YT.Player') && community.includes("https://www
 assert.ok(css.includes('.jwpm-page.is-room .jwpm-chat-view .jwpm-messages { flex:1 1 auto') && css.includes('grid-template-columns:minmax(0,1fr) auto auto auto'), 'chat must fill the player-height side column and keep all four composer controls aligned');
 
 
-// 2026-12-05 · Explore requests, historic Watch Party library, compact rooms and admin-only external links.
+// 2026-12-06 · Explore requests, historic Watch Party library, compact rooms and host-only external links.
 assert.ok(community.includes("jc197SaveRank({kind:'legendary',source:'all',company:'',year:'',type:'',videoOnly:true})"), 'Explorar shortcut must default to video-only');
 assert.ok(community.includes("videoOnly=jc191Select(f,'Somente com vídeo'") && community.includes(",'on')"), 'Legendary matches must open with video-only enabled');
 assert.ok(community.includes("'📩 Pedir esta luta'") && community.includes("requestType:'match'") && community.includes("request_create"), 'unlinked legendary matches must create a member match request');
@@ -173,13 +177,21 @@ assert.ok(!ui.includes("Adicionar player externo") && !ui.includes("Cole um link
 assert.ok(css.includes('"queue queue"') && css.includes('minmax(300px,340px)'), 'chat must align with the player, not stretch beside the queue');
 assert.ok(css.includes('height:18px!important') && css.includes('.jwpm-private-toggle span'), 'room creation checkbox must remain compact and its label readable');
 assert.ok(css.includes('.jwpm-catalog-filters') && css.includes('.jwpm-has-pending-invites'), 'company/year chips and invitation highlight styles must be present');
-assert.ok(memberBackend.includes("action.endswith('_queue_add') and body.get('type')=='external' and not admin"), 'backend must reject external queue links from non-admin members');
-assert.ok(index.includes('core.js?v=20261206ppvwatchcleanup1') && index.includes('watchparty-ui.css?v=20261206megapatch1'), 'Library must bust cache for the simplified room creation form');
-assert.ok(watchHtml.includes('watchparty-ui.css?v=20261206megapatch1') && ppv.includes("watchparty-ui.js?v=20261206megapatch1"), 'standalone JOJO WATCH must load the updated shared Watch Party module');
+assert.ok(!memberBackend.includes('external player links are admin-only') &&
+  watchPartyBackend.includes("item_type == 'external' and room['host_id'] != member_id and not admin") &&
+  watchPartyBackend.includes('Somente o anfitrião da sala pode adicionar links externos.'),
+  'only the room host or an administrator may add external links; backend enforces room ownership');
+assert.ok(index.includes('core.js?v=20261206hostsync1') && index.includes('watchparty-ui.css?v=20261206megapatch1'), 'Library must bust cache for the simplified room creation form');
+assert.ok(ppvAdmin.includes("eventStamp(a)-eventStamp(b)") && !ppvAdmin.includes("liveA-liveB"),
+  'PPV administration must sort every upcoming show strictly by its scheduled date and time');
+assert.ok(watchHtml.includes('watchparty-ui.css?v=20261206megapatch1') && ppv.includes("watchparty-ui.js?v=20261206hostsync1"), 'standalone JOJO WATCH must load the updated shared Watch Party module');
 
 
 assert.ok(ui.includes("searchPpvOnly") && ui.includes("Somente PPVs") && ui.includes("isPpv(row)"), 'Watch Party historic catalog must filter only PPVs while retaining company and year filters');
-assert.ok(ui.includes("jwpm-host-sync-button") && ui.includes("Enviar posição aos amigos"), 'room UI must render a visible host synchronization button');
+assert.ok(ui.includes("jwpm-host-sync-button") && ui.includes("Ativar sincronização para amigos") && ui.includes("syncActive"), 'room UI must let the host activate shared synchronization before friends can follow');
+assert.ok(watchPartyBackend.includes("'sync_enabled'") && watchPartyBackend.includes("bool(current and room.get('sync_enabled'))") &&
+  watchPartyBackend.includes("sync_enabled=1") && watchPartyBackend.includes("sync_enabled=0"),
+  'server must publish sync availability only after a host sync sample and reset it when the current video changes');
 assert.ok(community.includes("map(async({m,im,b,card})") && community.includes("jc191Resolve(m)"), 'Legendary wrestling card renderer must bind card in its async row handler');
 assert.ok(explore.includes("A consulta foi interrompida pelo navegador") && explore.includes("Não foi possível consultar as lutas"), 'wrestler search must exit loading state on abort and API errors');
 assert.ok(notes.includes("Somente com vídeo") && notes.includes("Somente sem vídeo") && notes.includes("video.value==='no'"), 'admin notes must filter records by presence or absence of match/show video');

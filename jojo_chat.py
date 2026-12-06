@@ -873,10 +873,8 @@ def request(body,client_ip='local'):
             if isinstance(action,str) and action.startswith('live_'): return jl177_member_live(db,body,admin,now,mid)
             if isinstance(action, str) and action.startswith('historical_submitted_candidate_'):
                 return historical_submitted_candidate_action(db, body, admin, now, mid)
-            # JOJO WATCH PARTY SECURITY: external player links are admin-only.
-            # Queueing catalogued events remains available under the existing room permissions.
-            if isinstance(action,str) and action.endswith('_queue_add') and body.get('type')=='external' and not admin:
-                return 403, {'message':'Somente administradores podem adicionar links externos à sala.'}
+            # JOJO WATCH PARTY ROOM-HOST EXTERNAL LINKS 2026-12-06
+            # External-link permission is enforced against room.host_id in jojo_watchparty.queue_add.
             # JOJO COMMUNITY 1.8
             if action in ('community_request_create','community_request_mine','community_request_list','community_request_update'):
                 return member_request_action(db,body,admin,now,mid,row['name'])

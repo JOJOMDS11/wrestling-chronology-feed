@@ -81,8 +81,10 @@ export function mountWatchParty(rt, root, options = {}) {
     } catch (error) { say(error.message); } finally { busy = false; }
   }
 
+  function canAddExternal() { return Boolean(party?.isHost || rt.jojoIsAdmin()); }
+
   async function addExternal(title, input) {
-    if (!rt.jojoIsAdmin()) { say('Apenas administradores podem adicionar links externos.'); return false; }
+    if (!canAddExternal()) { say('Somente o anfitrião da sala pode adicionar links externos.'); return false; }
     if (!room || busy) return false;
     let url;
     try { url = new URL(input.value.trim()); } catch (_) { say('Cole um link HTTPS válido do player.'); return false; }
@@ -97,7 +99,7 @@ export function mountWatchParty(rt, root, options = {}) {
   }
 
   function openAddLinkDialog() {
-    if (!rt.jojoIsAdmin()) { say('Apenas administradores podem adicionar links externos.'); return; }
+    if (!canAddExternal()) { say('Somente o anfitrião da sala pode adicionar links externos.'); return; }
     if (!room) { say('Entre em uma sala antes de adicionar um link.'); return; }
     const body = rt.jcDialog?.('jwpmAddExternalDialog', 'Adicionar link à fila');
     if (!body) { say('O formulário de links não está disponível.'); return; }
@@ -106,7 +108,7 @@ export function mountWatchParty(rt, root, options = {}) {
     const title = E('input'); title.maxLength = 180; title.placeholder = 'Nome do conteúdo (opcional)';
     const input = E('input'); input.type = 'url'; input.required = true; input.placeholder = 'https://site.com/player…';
     const submit = E('button', 'act primary', '＋ Adicionar link à fila'); submit.type = 'submit';
-    const note = E('p', 'jc-note', 'Somente administradores podem adicionar links externos. O JOJO não hospeda o vídeo.');
+    const note = E('p', 'jc-note', 'O anfitrião da sala pode adicionar links externos. O JOJO não hospeda o vídeo.');
     form.append(note, title, input, submit);
     form.onsubmit = async event => {
       event.preventDefault();
@@ -352,29 +354,42 @@ export function mountWatchParty(rt, root, options = {}) {
     const syncButton = B('⏱ Sync Point', syncPoint, 'act jwpm-sync-button');
     form.append(input, gifButton, send, syncButton);
     form.onsubmit = event => { event.preventDefault(); sendMessage(input); };
+    const localSyncAvailable = Boolean(options.canSync?.() && options.getPlaybackSample);
     chat.append(roster, messages, form,
-      E('p', 'jc-note', data.sync?.syncable && options.canSync?.()
-        ? 'Player compatível com sincronização.'
+      E('p', 'jc-note', localSyncAvailable
+        ? (data.sync?.syncable
+          ? 'Sincronização ativa: o anfitrião está compartilhando a posição do player.'
+          : 'Player compatível com sincronização. Aguardando o anfitrião ativar para os amigos.')
         : 'Chat e fila funcionam mesmo sem sincronização automática.'));
     if (data.isHost) {
-      const syncAvailable = Boolean(options.canSync?.() && options.getPlaybackSample);
-      const hostSync = B('⏱ Enviar posição aos amigos', syncNow, 'act jwpm-host-sync-button');
-      hostSync.disabled = !syncAvailable;
-      hostSync.title = syncAvailable ? 'Compartilha o minuto e o estado atual do player com os participantes.' : 'O player atual não oferece sincronização automática.';
+      const syncActive = Boolean(data.sync?.syncable);
+      const hostSync = B(syncActive ? '⏱ Enviar posição aos amigos' : '⏱ Ativar sincronização para amigos', syncNow, 'act jwpm-host-sync-button');
+      hostSync.disabled = !localSyncAvailable;
+      hostSync.title = !localSyncAvailable
+        ? 'O player atual não permite sincronização automática.'
+        : syncActive
+          ? 'Compartilha a posição e o estado atual do player com os participantes.'
+          : 'Ative a sincronização; os amigos verão a opção de acompanhar quando o primeiro ponto for enviado.';
       chat.append(hostSync);
     } else {
-      const syncAvailable = Boolean(data.sync?.syncable && options.canSync?.());
-      chat.append(B(follow ? 'Parar de acompanhar' : '⏱ Sincronizar com anfitrião', () => {
-        if (!syncAvailable) {
-          say(data.sync?.syncable
-            ? 'Este player incorporado não permite sincronização automática. Use um player direto ou YouTube compatível.'
-            : 'A sincronização do anfitrião ainda não está disponível nesta sala.');
-          return;
-        }
+      const syncAvailable = Boolean(data.sync?.syncable && localSyncAvailable);
+      const syncLabel = follow ? 'Parar de acompanhar'
+        : syncAvailable ? '⏱ Sync disponível · Sincronizar com anfitrião'
+        : data.sync?.syncable ? '⚠ Player sem suporte a sincronização'
+        : '⏳ Aguardando o anfitrião ativar';
+      const followButton = B(syncLabel, () => {
+        if (!syncAvailable && !follow) return;
         follow = !follow;
         if (follow && data.sync) applyRemote(data.sync);
         renderParty(party);
-      }, 'act jwpm-follow-button'));
+      }, 'act jwpm-follow-button');
+      followButton.disabled = !syncAvailable && !follow;
+      followButton.title = syncAvailable
+        ? 'Acompanhe automaticamente a posição compartilhada pelo anfitrião.'
+        : data.sync?.syncable
+          ? 'O player aberto neste dispositivo não permite sincronização.'
+          : 'O anfitrião precisa ativar a sincronização primeiro.';
+      chat.append(followButton);
     }
 
     const pendingInvites = Array.isArray(data.pendingInvites) ? data.pendingInvites : [];

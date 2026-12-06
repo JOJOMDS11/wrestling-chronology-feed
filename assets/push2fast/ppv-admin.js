@@ -600,7 +600,7 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
   function futureEvents(){
     const now=Date.now();
     const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(now));
-    return state.events.filter(e=>{
+    const events=state.events.filter(e=>{
       if(e.archived_at||e.watch_ended_at)return false;
       const close=e.access_close_at?new Date(e.access_close_at).getTime():NaN;
       if(Number.isFinite(close)&&close<=now)return false;
@@ -610,6 +610,15 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
       const date=String(e.event_date||'').slice(0,10);
       return /^\d{4}-\d{2}-\d{2}$/.test(date)&&date>=today;
     });
+    const eventStamp=e=>{
+      const starts=e.event_starts_at?Date.parse(e.event_starts_at):NaN;
+      if(Number.isFinite(starts))return starts;
+      const date=String(e.event_date||'').slice(0,10);
+      return /^\d{4}-\d{2}-\d{2}$/.test(date)?Date.parse(date+'T00:00:00-03:00'):Number.MAX_SAFE_INTEGER;
+    };
+    // Strict chronological order: the soonest upcoming show always comes first.
+    return events.sort((a,b)=>eventStamp(a)-eventStamp(b)||
+      String(a.title||'').localeCompare(String(b.title||''),'pt-BR'));
   }
   function fillSelects(){
     const entries=futureEvents();

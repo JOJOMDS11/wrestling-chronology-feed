@@ -1,5 +1,5 @@
 import {isSelective,companyPrograms} from './selective40.js?v=20261205reviewfix1';
-import {youkuSpec,youkuSource,biliSpec,vkSpec,normalizedVideo} from './video38.js?v=2026120401';
+import {youkuSpec,youkuSource,biliSpec,vkSpec,normalizedVideo} from './video38.js?v=20261206embednormalize1';
 import {dailymotionSpec as manualDm38} from './dailymotion.js?v=20116';
 import {linkGroup,searchOptions} from './free-search.js?v=2026120238';
 import {cageControls} from './cage2001.js?v=20261201auth17';
@@ -1207,6 +1207,8 @@ function initPpvAudit(){
   if(!(0,__jojoRuntime.jojoIsAdmin)())return;missingTarget=it;
   (0,__jojoRuntime.txt)((0,__jojoRuntime.$)('ppvMissingCreateTitle'),it.title+' · '+(0,__jojoRuntime.cardDateBR)(it.date)+' · '+(__jojoRuntime.names[it.company]||it.company));
   (0,__jojoRuntime.$)('ppvMissingCreateUrls').value='';(0,__jojoRuntime.$)('ppvMissingCreateThumb').value='';(0,__jojoRuntime.$)('ppvMissingCreateKey').value='';(0,__jojoRuntime.$)('ppvMissingCreateRights').checked=false;
+  (0,__jojoRuntime.$)('ppvMissingCreatePhotoResults')?.replaceChildren();
+  (0,__jojoRuntime.$)('ppvMissingCreateSearchPhotos').disabled=false;
   (0,__jojoRuntime.txt)((0,__jojoRuntime.$)('ppvMissingCreateFeedback'),'');(0,__jojoRuntime.$)('ppvMissingCreateDialog').showModal();(0,__jojoRuntime.$)('ppvMissingCreateUrls').focus();
  }
  __jojoRuntime.jl162CreateMissing=openMissingCreate;
@@ -1327,10 +1329,35 @@ function initPpvAudit(){
  var createDlg=(0,__jojoRuntime.$)('ppvMissingCreateDialog');
  (0,__jojoRuntime.$)('ppvMissingCreateCancel').addEventListener('click',function(){createDlg.close()});
  createDlg.addEventListener('close',function(){missingTarget=null;(0,__jojoRuntime.$)('ppvMissingCreateKey').value='';if(__jojoRuntime.jl162CreateBack){__jojoRuntime.jl162CreateBack=false;if((0,__jojoRuntime.jojoIsAdmin)()&&!(0,__jojoRuntime.$)('reviewPanel').open)(0,__jojoRuntime.$)('reviewPanel').showModal();(0,__jojoRuntime.jl15Refresh)()}});
+ (0,__jojoRuntime.$)('ppvMissingCreateSearchPhotos').addEventListener('click',function(){
+  var it=missingTarget,button=(0,__jojoRuntime.$)('ppvMissingCreateSearchPhotos'),box=(0,__jojoRuntime.$)('ppvMissingCreatePhotoResults');
+  if(!it||button.disabled)return;
+  button.disabled=true;box.replaceChildren((0,__jojoRuntime.el)('p','ppvAuditNote','Pesquisando capas no Wikimedia Commons e Openverse…'));
+  Promise.resolve((0,__jojoRuntime.stSearchImages)({title:it.title,show:it.title,date:it.date,year:String(it.date||'').slice(0,4),company:it.company,_company:it.company}))
+   .then(function(items){
+    box.replaceChildren();
+    var photos=(Array.isArray(items)?items:[]).filter(function(item){return item&&(0,__jojoRuntime.https)(item.url)&&(0,__jojoRuntime.https)(item.reference)&&String(item.label||'').trim()}).slice(0,12);
+    if(!photos.length){box.append((0,__jojoRuntime.el)('p','ppvAuditNote','Nenhuma capa licenciada foi encontrada para esta referência. Você ainda pode colar uma miniatura HTTPS ou enviar sua própria imagem.'));return}
+    photos.forEach(function(item){
+     var card=(0,__jojoRuntime.el)('article','ppvMissingPhotoCandidate'),img=document.createElement('img');
+     img.src=(0,__jojoRuntime.https)(item.url);img.alt='Prévia de '+String(item.label||'capa').slice(0,120);img.loading='lazy';img.referrerPolicy='no-referrer';
+     var meta=(0,__jojoRuntime.el)('small','',item.label);
+     var choose=(0,__jojoRuntime.el)('button','act secondary','Usar esta capa');choose.type='button';choose.addEventListener('click',function(){
+      (0,__jojoRuntime.$)('ppvMissingCreateThumb').value=(0,__jojoRuntime.https)(item.url);
+      (0,__jojoRuntime.txt)((0,__jojoRuntime.$)('ppvMissingCreateFeedback'),'Capa selecionada. Confira a origem/licença antes de cadastrar.');
+     });
+     var source=(0,__jojoRuntime.el)('a','act','Ver origem/licença ↗');source.href=(0,__jojoRuntime.https)(item.reference);source.target='_blank';source.rel='noopener noreferrer';
+     card.append(img,meta,choose,source);box.append(card);
+    });
+   })
+   .catch(function(error){box.replaceChildren((0,__jojoRuntime.el)('p','ppvAuditNote','Falha na pesquisa de capas: '+(error.message||'erro desconhecido')));})
+   .finally(function(){button.disabled=false});
+ });
  (0,__jojoRuntime.$)('ppvMissingCreateForm').addEventListener('submit',function(e){e.preventDefault();var it=missingTarget;if(!it)return;
-  var urls=(0,__jojoRuntime.$)('ppvMissingCreateUrls').value.split(/\r?\n/).map(function(x){return x.trim()}).filter(Boolean),thumb=(0,__jojoRuntime.$)('ppvMissingCreateThumb').value.trim();
-  if(urls.length<1||urls.length>6){(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('ppvMissingCreateFeedback'),'Informe de 1 a 6 URLs (uma por linha).');return}
-  if(urls.some(function(url){return !(0,__jojoRuntime.editKeyForUrl)(url)})){(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('ppvMissingCreateFeedback'),'Uma das URLs não é de um provedor permitido. Use OK.ru, Archive, YouTube, Bilibili, Youku ou Dailymotion.');return}
+  var rawUrls=(0,__jojoRuntime.$)('ppvMissingCreateUrls').value.split(/\r?\n/).map(function(x){return x.trim()}).filter(Boolean),urls=rawUrls.map(function(url){return normalizedVideo(url)}),thumb=(0,__jojoRuntime.$)('ppvMissingCreateThumb').value.trim();
+  if(urls.length<1||urls.length>6){(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('ppvMissingCreateFeedback'),'Informe de 1 a 6 links ou códigos iframe oficiais (um por linha, até seis).');return}
+  if(urls.some(function(url){return !url||!(0,__jojoRuntime.editKeyForUrl)(url)})){(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('ppvMissingCreateFeedback'),'Link ou embed não reconhecido. Use HTTPS ou o código iframe oficial de OK.ru, Archive, YouTube, Bilibili, Youku ou Dailymotion.');return}
+  if(new Set(urls.map(function(url){return (0,__jojoRuntime.editKeyForUrl)(url)})).size!==urls.length){(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('ppvMissingCreateFeedback'),'A mesma fonte aparece mais de uma vez.');return}
   if(thumb&&!(0,__jojoRuntime.https)(thumb)){(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('ppvMissingCreateFeedback'),'A miniatura precisa usar HTTPS.');return}
   var key=(0,__jojoRuntime.$)('ppvMissingCreateKey').value,save=(0,__jojoRuntime.$)('ppvMissingCreateSave');save.disabled=true;(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('ppvMissingCreateFeedback'),'Salvando show na Oracle…');
   getBase().then(function(url){return fetch(url+'/api/jojo-monitor/ppvs/create',{method:'POST',cache:'no-store',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:key,company:it.company,date:it.date,title:it.title,sources:urls,thumbnailUrl:thumb,rightsConfirmed:(0,__jojoRuntime.$)('ppvMissingCreateRights').checked})})})
