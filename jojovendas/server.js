@@ -1815,7 +1815,7 @@ app.post('/api/library/catalog/hidden-events', ppvLibraryAuth(true), async (req,
     const company = ppvSafeText(req.body?.company, 60).toLowerCase();
     const title = ppvSafeText(req.body?.title, 255);
     const dateRaw = String(req.body?.event_date || '').slice(0, 10);
-    const eventDate = /^\\d{4}-\\d{2}-\\d{2}$/.test(dateRaw) ? dateRaw : null;
+    const eventDate = /^\d{4}-\d{2}-\d{2}$/.test(dateRaw) ? dateRaw : null;
     if (!eventKey || !title) return res.status(400).json({ success: false, message: 'Show inválido para exclusão.' });
     try {
         if (req.body?.hidden === false) {
