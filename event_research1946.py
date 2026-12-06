@@ -498,7 +498,7 @@ def _contextual_event_dates(text):
         r'\b(?:held|took place|event was held|event took place|results? (?:from|for|of)|'
         r'at .{0,100} on|presented on|occurred on|show on|show was on|'
         r'se celebr[oó]|se llev[oó] a cabo|se realiz[oó]|funci[oó]n del|'
-        r'celebrated .{0,50} on|episode.{0,60} on)\b', re.I
+        r'celebrated .{0,50} on|episode.{0,60} on|開催|会場|大会|後楽園ホール)\b', re.I
     )
     accepted = []
     for match in re.finditer(r'(?:19|20)\d{2}', raw):
