@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+import sys
+import tempfile
+import types
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+# Member bug reports do not use these live-only modules.
+sys.modules.setdefault('jojo_live_agenda', types.ModuleType('jojo_live_agenda'))
+sys.modules.setdefault('jojo_live_nv', types.ModuleType('jojo_live_nv'))
+
+import jojo_chat
+
+
+class MemberBugReportTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        jojo_chat.DIR = Path(self.temp.name)
+        jojo_chat.DB = jojo_chat.DIR / 'live_chat.sqlite3'
+        self.db = jojo_chat.connect()
+        self.now = 1800000000
+        self.owner_id, _ = jojo_chat.create_member(self.db, 'JOJO Owner', 'owner')
+        self.member_id, _ = jojo_chat.create_member(self.db, 'Tester', 'member')
+        self.db.commit()
+
+    def tearDown(self):
+        self.db.close()
+        self.temp.cleanup()
+
+    def call(self, action, admin=False, member_id=None, member_name=None, **extra):
+        body = {'action': action}
+        body.update(extra)
+        return jojo_chat.member_request_action(
+            self.db, body, admin, self.now,
+            member_id or self.member_id,
+            member_name or ('JOJO Owner' if admin else 'Tester')
+        )
+
+    def create_report(self, **extra):
+        data = {
+            'title': 'Player não carrega na Biblioteca',
+            'area': 'Biblioteca',
+            'details': 'Ao abrir o vídeo, o player fica carregando e não inicia.',
+            'screenshotUrl': 'https://i.ibb.co/example/bug.png'
+        }
+        data.update(extra)
+        return self.call('community_bug_report_create', **data)
+
+    def test_member_can_create_and_only_see_own_reports(self):
+        with self.db:
+            status, created = self.create_report()
+            self.assertEqual(status, 201)
+            self.assertRegex(created['id'], r'^[a-f0-9]{24}$')
+
+            status, mine = self.call('community_bug_report_mine')
+            self.assertEqual(status, 200)
+            self.assertEqual(len(mine['reports']), 1)
+            report = mine['reports'][0]
+            self.assertEqual(report['title'], 'Player não carrega na Biblioteca')
+            self.assertEqual(report['area'], 'Biblioteca')
+            self.assertEqual(report['status'], 'open')
+            self.assertEqual(report['screenshot_url'], 'https://i.ibb.co/example/bug.png')
+
+            status, owner_mine = self.call(
+                'community_bug_report_mine', member_id=self.owner_id,
+                member_name='JOJO Owner'
+            )
+            self.assertEqual(status, 200)
+            self.assertEqual(owner_mine['reports'], [])
+
+    def test_report_fields_and_screenshot_url_are_validated(self):
+        with self.db:
+            cases = [
+                ({'title': 'x'}, 'Informe um resumo'),
+                ({'area': 'Área inventada'}, 'Selecione onde'),
+                ({'details': 'curto'}, 'Descreva o problema'),
+                ({'screenshotUrl': 'http://example.com/bug.png'}, 'link HTTPS'),
+                ({'screenshotUrl': 'javascript:alert(1)'}, 'link HTTPS'),
+                ({'screenshotUrl': 'https://user:pass@example.com/bug.png'}, 'link HTTPS'),
+            ]
+            for changes, expected in cases:
+                status, result = self.create_report(**changes)
+                self.assertEqual(status, 400)
+                self.assertIn(expected, result['message'])
+
+    def test_pending_limit_is_enforced(self):
+        with self.db:
+            for number in range(10):
+                status, result = self.create_report(
+                    title='Problema de teste ' + str(number),
+                    screenshotUrl=''
+                )
+                self.assertEqual(status, 201, result)
+            status, result = self.create_report(title='Décimo primeiro problema')
+            self.assertEqual(status, 429)
+            self.assertIn('10 relatos', result['message'])
+
+    def test_only_admin_can_list_and_update_reports(self):
+        with self.db:
+            status, created = self.create_report(screenshotUrl='')
+            self.assertEqual(status, 201)
+
+            status, denied = self.call('community_bug_report_list', admin=False)
+            self.assertEqual(status, 403)
+
+            status, denied = self.call(
+                'community_bug_report_update', admin=False,
+                id=created['id'], status='resolved'
+            )
+            self.assertEqual(status, 403)
+
+            status, listing = self.call('community_bug_report_list', admin=True)
+            self.assertEqual(status, 200)
+            self.assertEqual(len(listing['reports']), 1)
+            self.assertEqual(listing['reports'][0]['member_name'], 'Tester')
+
+            status, updated = self.call(
+                'community_bug_report_update', admin=True,
+                id=created['id'], status='resolved',
+                adminNote='Corrigido na última atualização.'
+            )
+            self.assertEqual(status, 200)
+
+            status, mine = self.call('community_bug_report_mine')
+            self.assertEqual(mine['reports'][0]['status'], 'resolved')
+            self.assertEqual(mine['reports'][0]['admin_note'],
+                             'Corrigido na última atualização.')
+
+    def test_admin_update_rejects_unknown_status_and_bad_id(self):
+        with self.db:
+            status, result = self.call(
+                'community_bug_report_update', admin=True,
+                id='not-an-id', status='resolved'
+            )
+            self.assertEqual(status, 400)
+            status, result = self.call(
+                'community_bug_report_update', admin=True,
+                id='a' * 24, status='invented'
+            )
+            self.assertEqual(status, 400)
+
+
+if __name__ == '__main__':
+    unittest.main()
