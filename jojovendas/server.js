@@ -747,9 +747,9 @@ app.get('/api/ppv/catalog', async (_req, res) => {
     try {
         const products = await db.rows(`SELECT p.id, p.product_code, p.name, p.description, p.billing_type,
                 p.scope_type, p.scope_key, p.event_id, p.price_cents, p.access_days, p.access_months, p.coverage_rules, p.image_url AS product_image_url,
-                e.company, e.show_name, e.title AS event_title, e.event_type, e.event_date, e.event_starts_at, e.access_open_at, e.access_close_at, e.publish_at, e.featured, e.display_order, e.watch_enabled, COALESCE(p.poster_url, e.poster_url) AS poster_url, e.library_card_id, e.wikipedia_url, e.source_status
+                e.company, e.show_name, e.title AS event_title, e.event_type, e.event_date, e.event_starts_at, e.access_open_at, e.access_close_at, e.publish_at, e.featured, e.display_order, e.watch_enabled, e.watch_ended_at, e.archived_at, COALESCE(p.poster_url, e.poster_url) AS poster_url, e.library_card_id, e.wikipedia_url, e.source_status
             FROM public.ppv_products p LEFT JOIN public.ppv_events e ON e.event_id = p.event_id
-            WHERE p.active = TRUE AND p.deleted_at IS NULL AND (p.event_id IS NULL OR e.sale_enabled = TRUE)
+            WHERE p.active = TRUE AND p.deleted_at IS NULL AND (p.event_id IS NULL OR e.sale_enabled = TRUE OR e.watch_ended_at IS NOT NULL OR e.archived_at IS NOT NULL OR (e.access_close_at IS NOT NULL AND e.access_close_at<=NOW()))
               AND (e.publish_at IS NULL OR e.publish_at <= NOW())
               AND (p.billing_type <> 'subscription' OR p.scope_type <> 'custom' OR EXISTS (
                   SELECT 1 FROM jsonb_array_elements(p.coverage_rules) AS rule
