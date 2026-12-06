@@ -52,6 +52,7 @@ test('store labels zero-price products as free and provides a no-checkout claim 
   assert.match(shop, /claimFreeAccess\(product,action\)/);
   assert.match(shop, /\/api\/ppv\/library\/free-access/);
   assert.match(shop, /GRÁTIS/);
+  assert.match(shop, /a\.product_id\)===String\(product\.id\)/);
   assert.doesNotMatch(shop, /if\(state\.state==='free'\).*beginCheckout/);
 });
 console.log('PASS: R$ 0,00 offers are free-claimable; paid PPV checkout stays protected.');
