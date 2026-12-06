@@ -44,6 +44,8 @@ test('PPV admin only lists future events and active live events, using Brasilia 
   assert.match(filter, /date>=today/);
   assert.match(filter, /close<=now/);
   assert.match(filter, /watch_enabled/);
+  assert.match(filter, /eventStamp\(a\)-eventStamp\(b\)/);
+  assert.doesNotMatch(filter, /liveA-liveB/);
 });
 
 test('server PPV sync imports future rows and skips past events without creating new past records', () => {
