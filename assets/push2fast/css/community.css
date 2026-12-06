@@ -62,3 +62,31 @@
 .jc-individual-source-variants summary{cursor:pointer;color:#d4b9fa;font-size:.86rem}
 .jc-individual-source-variants button{margin:5px 5px 0 0}
 @media(max-width:600px){.jc-individual-source-match{align-items:stretch}.jc-individual-source-match>.act{width:100%}.jc-individual-source-variants button{width:100%}}
+
+
+/* JOJO COMMUNITY BUG REPORTS */
+.jojo-bug-report-launch{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:16px 0;padding:14px;border:1px solid #675580;border-radius:12px;background:#211e29}
+.jojo-bug-report-launch>div{display:grid;gap:4px}
+.jojo-bug-report-launch small,.jojo-bug-admin-heading small{color:#bdb4c9}
+.jojo-bug-report-panel{margin:12px 0;padding:16px;border:1px solid #8066a9;border-radius:12px;background:#1e1b25}
+.jojo-bug-report-panel[hidden],.jojo-bug-admin[hidden]{display:none!important}
+.jojo-bug-report-panel h3{margin:0 0 12px}
+.jojo-bug-report-panel form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.jojo-bug-report-panel label{display:grid;gap:6px;min-width:0}
+.jojo-bug-report-panel label.wide,.jojo-bug-report-actions{grid-column:1/-1}
+.jojo-bug-report-panel input,.jojo-bug-report-panel select,.jojo-bug-report-panel textarea{width:100%;max-width:100%;box-sizing:border-box}
+.jojo-bug-report-panel textarea{min-height:104px;resize:vertical}
+.jojo-bug-report-panel small{color:#bdb4c9}
+.jojo-bug-report-actions{display:flex;gap:8px;flex-wrap:wrap}
+.jojo-bug-row,.jojo-bug-admin-row{display:grid;gap:7px;margin:10px 0;padding:12px;border:1px solid #51475e;border-radius:10px;background:#1a1720;overflow-wrap:anywhere}
+.jojo-bug-row small,.jojo-bug-admin-row small{color:#bdb4c9}
+.jojo-bug-row p,.jojo-bug-admin-row p{margin:0;white-space:pre-wrap}
+.jojo-bug-note{color:#e9c349}
+.jojo-bug-screenshot{width:max-content;color:#d3bdff;text-decoration:underline}
+.jojo-bug-admin-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.jojo-bug-admin-heading h3{margin:0 0 4px}
+.jojo-bug-admin-controls{display:grid;grid-template-columns:minmax(130px,190px) minmax(180px,1fr) auto;gap:8px;align-items:start}
+.jojo-bug-admin-controls select,.jojo-bug-admin-controls textarea{width:100%;min-width:0;box-sizing:border-box}
+.jojo-bug-admin-controls textarea{min-height:40px;resize:vertical}
+.jojo-bug-admin-head{display:grid;gap:4px}
+@media(max-width:640px){.jojo-bug-report-panel form{grid-template-columns:1fr}.jojo-bug-admin-controls{grid-template-columns:1fr}.jojo-bug-admin-controls button{width:100%}.jojo-bug-report-actions button{flex:1 1 150px}}

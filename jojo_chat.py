@@ -67,6 +67,20 @@ def connect():
     db.execute("CREATE TABLE IF NOT EXISTS member_referral_uses(id INTEGER PRIMARY KEY AUTOINCREMENT, owner_id TEXT NOT NULL REFERENCES members(id), member_id TEXT NOT NULL UNIQUE REFERENCES members(id) ON DELETE CASCADE, created_at INTEGER NOT NULL)")
     db.execute("CREATE TABLE IF NOT EXISTS member_requests(id TEXT PRIMARY KEY, member_id TEXT NOT NULL REFERENCES members(id) ON DELETE CASCADE, member_name TEXT NOT NULL, request_type TEXT NOT NULL CHECK(request_type IN ('show','ppv','match')), company TEXT NOT NULL DEFAULT '', title TEXT NOT NULL, event_date TEXT NOT NULL DEFAULT '', details TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','processing','completed','declined')), admin_note TEXT NOT NULL DEFAULT '', created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL)")
     db.execute('CREATE INDEX IF NOT EXISTS member_requests_status_created_idx ON member_requests(status, created_at DESC)')
+    db.execute("""CREATE TABLE IF NOT EXISTS member_bug_reports(
+        id TEXT PRIMARY KEY,
+        member_id TEXT NOT NULL REFERENCES members(id) ON DELETE CASCADE,
+        member_name TEXT NOT NULL,
+        title TEXT NOT NULL,
+        area TEXT NOT NULL,
+        details TEXT NOT NULL,
+        screenshot_url TEXT NOT NULL DEFAULT '',
+        status TEXT NOT NULL DEFAULT 'open' CHECK(status IN ('open','reviewing','resolved','wont_fix')),
+        admin_note TEXT NOT NULL DEFAULT '',
+        created_at INTEGER NOT NULL,
+        updated_at INTEGER NOT NULL
+    )""")
+    db.execute('CREATE INDEX IF NOT EXISTS member_bug_reports_status_created_idx ON member_bug_reports(status, created_at DESC)')
     # JOJO_AUTOMATCH_ALREADY_ADDED_V1 — anotações de revisão, sem aprovar/publicar candidatos.
     db.execute('CREATE TABLE IF NOT EXISTS historical_candidate_done(candidate_key TEXT PRIMARY KEY CHECK(length(candidate_key)=64), member_id TEXT NOT NULL REFERENCES members(id) ON DELETE CASCADE, created_at INTEGER NOT NULL)')
     db.execute('CREATE INDEX IF NOT EXISTS historical_candidate_done_created_idx ON historical_candidate_done(created_at DESC)')
@@ -648,6 +662,60 @@ def member_request_action(db, body, admin, now, member_id, member_name):
         if changed.rowcount != 1:
             return 404, {'message': 'Pedido não encontrado.'}
         return 200, {'message': 'Pedido atualizado.'}
+    if action == 'community_bug_report_create':
+        title = body.get('title')
+        if not isinstance(title, str) or not 3 <= len(title.strip()) <= 120 or any(ord(c) < 32 for c in title):
+            return 400, {'message': 'Informe um resumo do problema (3 a 120 caracteres).'}
+        area = body.get('area')
+        allowed_areas = ('Biblioteca', 'Pedidos', 'Minha lista', 'Perfil/conta', 'Ao Vivo/player', 'Comunidade', 'Outro')
+        if area not in allowed_areas:
+            return 400, {'message': 'Selecione onde o problema aconteceu.'}
+        details = body.get('details')
+        if not isinstance(details, str) or not 15 <= len(details.strip()) <= 2000 or any(ord(c) < 9 for c in details):
+            return 400, {'message': 'Descreva o problema (15 a 2.000 caracteres).'}
+        screenshot_url = body.get('screenshotUrl', '')
+        if not isinstance(screenshot_url, str) or len(screenshot_url) > 1800:
+            return 400, {'message': 'Link da captura inválido.'}
+        screenshot_url = screenshot_url.strip()
+        if screenshot_url:
+            try:
+                screenshot = urlsplit(screenshot_url)
+                if screenshot.scheme != 'https' or not screenshot.hostname or screenshot.username or screenshot.password:
+                    raise ValueError()
+            except (TypeError, ValueError):
+                return 400, {'message': 'A captura deve usar um link HTTPS público válido.'}
+        pending = db.execute("SELECT COUNT(*) FROM member_bug_reports WHERE member_id=? AND status IN ('open','reviewing')", (member_id,)).fetchone()[0]
+        if pending >= 10:
+            return 429, {'message': 'Você já possui 10 relatos aguardando análise.'}
+        ident = secrets.token_hex(12)
+        db.execute('INSERT INTO member_bug_reports(id,member_id,member_name,title,area,details,screenshot_url,status,created_at,updated_at) VALUES(?,?,?,?,?,?,?,\'open\',?,?)',
+                   (ident, member_id, member_name, title.strip(), area, details.strip(), screenshot_url, now, now))
+        return 201, {'message': 'Relato enviado para a Administração. Obrigado por ajudar a melhorar a JOJO Library.', 'id': ident}
+    if action == 'community_bug_report_mine':
+        rows = db.execute('SELECT id,title,area,details,screenshot_url,status,admin_note,created_at,updated_at FROM member_bug_reports WHERE member_id=? ORDER BY created_at DESC LIMIT 50', (member_id,)).fetchall()
+        return 200, {'reports': [dict(r) for r in rows]}
+    if action == 'community_bug_report_list':
+        if not admin:
+            return 403, {'message': 'Apenas administradores.'}
+        rows = db.execute("SELECT id,member_id,member_name,title,area,details,screenshot_url,status,admin_note,created_at,updated_at FROM member_bug_reports ORDER BY CASE status WHEN 'open' THEN 0 WHEN 'reviewing' THEN 1 ELSE 2 END, created_at DESC LIMIT 300").fetchall()
+        return 200, {'reports': [dict(r) for r in rows]}
+    if action == 'community_bug_report_update':
+        if not admin:
+            return 403, {'message': 'Apenas administradores.'}
+        ident = body.get('id')
+        status = body.get('status')
+        note = body.get('adminNote', '')
+        if not isinstance(ident, str) or not re.fullmatch(r'[a-f0-9]{24}', ident):
+            return 400, {'message': 'Relato de bug inválido.'}
+        if status not in ('open', 'reviewing', 'resolved', 'wont_fix'):
+            return 400, {'message': 'Status do relato inválido.'}
+        if not isinstance(note, str) or len(note) > 500 or any(ord(c) < 9 for c in note):
+            return 400, {'message': 'Observação acima de 500 caracteres.'}
+        changed = db.execute('UPDATE member_bug_reports SET status=?,admin_note=?,updated_at=? WHERE id=?',
+                             (status, note.strip(), now, ident))
+        if changed.rowcount != 1:
+            return 404, {'message': 'Relato de bug não encontrado.'}
+        return 200, {'message': 'Relato atualizado.'}
     return 400, {'message': 'Ação de pedidos inválida.'}
 
 
@@ -876,7 +944,7 @@ def request(body,client_ip='local'):
             # JOJO WATCH PARTY ROOM-HOST EXTERNAL LINKS 2026-12-06
             # External-link permission is enforced against room.host_id in jojo_watchparty.queue_add.
             # JOJO COMMUNITY 1.8
-            if action in ('community_request_create','community_request_mine','community_request_list','community_request_update'):
+            if action in ('community_request_create','community_request_mine','community_request_list','community_request_update','community_bug_report_create','community_bug_report_mine','community_bug_report_list','community_bug_report_update'):
                 return member_request_action(db,body,admin,now,mid,row['name'])
             if isinstance(action,str) and action.startswith('community_'):
                 import jojo_community
