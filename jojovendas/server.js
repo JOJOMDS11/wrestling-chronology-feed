@@ -1748,6 +1748,38 @@ app.post('/api/library/ppv-admin/events/save', ppvLibraryAuth(true), async (req,
     }
 });
 
+app.post('/api/library/ppv-admin/events/coverage', ppvLibraryAuth(true), async (req, res) => {
+    const eventId = ppvSafeText(req.body?.event_id, 220);
+    const selections = Array.isArray(req.body?.subscriptions) ? req.body.subscriptions : [];
+    if (!eventId || selections.length > 500) return res.status(400).json({ success: false, message: 'Seleção de assinaturas inválida.' });
+    try {
+        const event = await db.one('SELECT event_id FROM public.ppv_events WHERE event_id=$1', [eventId]);
+        if (!event) return res.status(404).json({ success: false, message: 'Evento não encontrado.' });
+        const updated = await db.tx(async client => {
+            let count = 0;
+            for (const item of selections) {
+                const productId = String(item?.product_id || '');
+                if (!/^[0-9a-f-]{36}$/i.test(productId)) continue;
+                const found = await client.query(\`SELECT id, coverage_rules FROM public.ppv_products
+                    WHERE id=$1::uuid AND billing_type='subscription' AND active=TRUE AND deleted_at IS NULL
+                    FOR UPDATE\`, [productId]);
+                if (!found.rows.length) continue;
+                const rules = ppvCoverageRules(found.rows[0].coverage_rules)
+                    .filter(rule => !(['event','exclude_event'].includes(rule.type) && rule.event_id === eventId));
+                rules.push({ type: item.include === true ? 'event' : 'exclude_event', event_id: eventId });
+                await client.query('UPDATE public.ppv_products SET coverage_rules=$2::jsonb,updated_at=NOW() WHERE id=$1::uuid',
+                    [productId, JSON.stringify(rules)]);
+                count++;
+            }
+            return count;
+        });
+        res.json({ success: true, updated });
+    } catch (err) {
+        console.error('[PPV LIBRARY ADMIN] event coverage:', err.message);
+        res.status(500).json({ success: false, message: 'Não foi possível vincular as assinaturas ao evento.' });
+    }
+});
+
 app.post('/api/library/ppv-admin/watch/rotate', ppvLibraryAuth(true), async (req, res) => {
     const eventId = ppvSafeText(req.body?.event_id, 220);
     if (!eventId) return res.status(400).json({ success: false, message: 'Evento inválido.' });
@@ -2790,8 +2822,9 @@ app.post('/api/library/ppv-admin/events/control', ppvLibraryAuth(true), async (r
             if(!row)return res.status(409).json({success:false,message:'Configure e salve um player autorizado antes de iniciar a transmissão.'});
             return res.json({success:true,event:row,message:'Transmissão iniciada.'});
         }
-        const row=await db.one(`UPDATE public.ppv_events SET watch_enabled=FALSE,watch_ended_at=NOW(),access_close_at=NOW(),updated_at=NOW()
-          WHERE event_id=$1 AND archived_at IS NULL RETURNING event_id,title,watch_enabled,watch_ended_at`,[eventId]);
+        const row=await db.one(`UPDATE public.ppv_events SET watch_enabled=FALSE,watch_ended_at=NOW(),access_close_at=NOW(),
+          sale_enabled=FALSE,archived_at=COALESCE(archived_at,NOW()),updated_at=NOW()
+          WHERE event_id=$1 AND archived_at IS NULL RETURNING event_id,title,watch_enabled,watch_ended_at,archived_at`,[eventId]);
         if(!row)return res.status(404).json({success:false,message:'Evento não encontrado.'});
         return res.json({success:true,event:row,message:'Evento encerrado manualmente.'});
     }catch(err){console.error('[PPV ADMIN] event control:',err.message);return res.status(500).json({success:false,message:'Não foi possível alterar o estado do evento.'});}
