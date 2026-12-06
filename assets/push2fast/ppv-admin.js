@@ -94,9 +94,9 @@
       const saved=d.event;
       if(!saved?.event_id)throw Error('A API não retornou o identificador do evento salvo.');
       editEventId=saved.event_id;
-      const selectedSubscriptions=new Set([...($('jojoPpvEventSubscriptions')?.querySelectorAll('[data-event-subscription]:checked')||[])].map(input=>input.dataset.eventSubscription));
-      const subscriptionLinks=state.products.filter(p=>p.billing_type==='subscription'&&p.active===true&&!p.deleted_at)
-        .map(p=>({product_id:p.id,include:selectedSubscriptions.has(String(p.id))}));
+      const subscriptionLinks=[...($('jojoPpvEventSubscriptions')?.querySelectorAll('[data-event-subscription]')||[])]
+        .filter(input=>input.checked!==(input.dataset.initialChecked==='true'))
+        .map(input=>({product_id:input.dataset.eventSubscription,include:input.checked}));
       if(subscriptionLinks.length)await request('/api/library/ppv-admin/events/coverage',{method:'POST',body:JSON.stringify({event_id:saved.event_id,subscriptions:subscriptionLinks})});
       if($('jojoPpvCreateOffer')?.checked){
         const mode=$('jojoPpvEventOfferType').value,company=String(saved.company||payload.company||'').trim().toLowerCase(),showName=String(saved.show_name||payload.show_name||'').trim();
@@ -352,15 +352,19 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
   }
   function renderEventSubscriptionPicker(item,preserve=true){
     const root=$('jojoPpvEventSubscriptions');if(!root)return;
-    const existing=new Map([...root.querySelectorAll('[data-event-subscription]')].map(input=>[input.dataset.eventSubscription,input.checked]));
+    const existing=new Map([...root.querySelectorAll('[data-event-subscription]')].map(input=>[input.dataset.eventSubscription,{checked:input.checked,initial:input.dataset.initialChecked}]));
     const event=item||{event_id:editEventId,company:$('jojoPpvCompany')?.value,show_name:$('jojoPpvShow')?.value,title:$('jojoPpvTitle')?.value,event_type:$('jojoPpvEventType')?.value};
     const offers=state.products.filter(p=>p.billing_type==='subscription'&&p.active===true&&!p.deleted_at);
     if(!offers.length){root.innerHTML='<p class="jojo-ppv-admin-empty">Nenhuma assinatura ativa criada ainda. Crie uma oferta em Ofertas e assinaturas para vinculá-la aqui.</p>';return;}
     root.innerHTML=offers.map(p=>{
-      const checked=preserve&&existing.has(String(p.id))?existing.get(String(p.id)):productCoversEvent(p,event);
+      const initial=productCoversEvent(p,event);
+      const saved=existing.get(String(p.id));
+      const checked=preserve&&saved?saved.checked:initial;
+      const baseline=preserve&&saved?saved.initial:String(initial);
       const scope=productCoverageRules(p).length?'Cobertura personalizada':(p.scope_type+': '+p.scope_key);
-      return '<label class="jojo-ppv-coverage-option"><input type="checkbox" data-event-subscription="'+esc(p.id)+'" '+(checked?'checked':'')+'><span><b>'+esc(p.name)+'</b><small>'+esc(scope)+' · '+esc((Number(p.price_cents)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}))+'</small></span></label>';
+      return '<label class="jojo-ppv-coverage-option"><input type="checkbox" data-event-subscription="'+esc(p.id)+'" data-initial-checked="'+esc(baseline)+'" '+(checked?'checked':'')+'><span><b>'+esc(p.name)+'</b><small>'+esc(scope)+' · '+esc((Number(p.price_cents)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}))+'</small></span></label>';
     }).join('');
+  }
   }
   function eventScheduleText(e){return `${dateTime(e.event_starts_at||e.event_date)} · ${e.title}`;}
   function matchingGroupEvents(key){return futureEvents().filter(e=>groupKey(e)===String(key||'').toLowerCase()).sort((a,b)=>new Date(a.event_starts_at||a.event_date)-new Date(b.event_starts_at||b.event_date));}
