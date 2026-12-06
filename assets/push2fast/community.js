@@ -2,7 +2,7 @@ import {mountCardCapture} from './card-capture38.js?v=2026120242';
 import {youkuSpec,youkuSource,biliSpec,biliSource,normalizedVideo,mountVideoSelector} from './video38.js?v=2026120239';
 import {scoreBadge,scoreLevel} from './ratings30.js?v=2026120230';
 import {mountShowRank} from './show-rank30.js?v=2026120232';
-import {mountWrestlerSearch} from './explore21.js?v=2026120231';
+import {mountWrestlerSearch} from './explore21.js?v=20261206megapatch1';
 import {linkGroup,searchOptions} from './free-search.js?v=2026120238';
 import {openCardLink} from './rc116-link-match.js?v=2026120242';
 import {openWebNotes,bindShowSearch,searchCardNotes} from './web-notes-rc112.js?v=2026120242';
@@ -16,7 +16,7 @@ import {cageReference} from './cage2001.js?v=20261201auth17';
 import {mergeRatings,filterRatings,sortRatings,cageRows} from './legend-ratings.js?v=20116';
 import {dailymotionSpec,dmPlayback,dmShared,dmSaveShared,roomCode} from './dailymotion.js?v=20116';
 import {dmToolParse} from './admin-tools.js?v=20116';
-import {mountWatchParty} from './watchparty-ui.js?v=20261206roomcreate1';
+import {mountWatchParty} from './watchparty-ui.js?v=20261206megapatch1';
 // JOJO PUSH 2 FAST — community
 // Shared state is passed explicitly through the runtime; no globals or eval.
 export function create_community(__jojoRuntime){
