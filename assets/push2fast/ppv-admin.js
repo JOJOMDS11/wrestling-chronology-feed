@@ -98,6 +98,7 @@
         .filter(input=>input.checked!==(input.dataset.initialChecked==='true'))
         .map(input=>({product_id:input.dataset.eventSubscription,include:input.checked}));
       if(subscriptionLinks.length)await request('/api/library/ppv-admin/events/coverage',{method:'POST',body:JSON.stringify({event_id:saved.event_id,subscriptions:subscriptionLinks})});
+      let createdEventOffer=false,createdFreeEventOffer=false;
       if($('jojoPpvCreateOffer')?.checked){
         const mode=$('jojoPpvEventOfferType').value,company=String(saved.company||payload.company||'').trim().toLowerCase(),showName=String(saved.show_name||payload.show_name||'').trim();
         const price=Number(String($('jojoPpvEventOfferPrice').value||'').replace(',','.'));
@@ -115,9 +116,12 @@
           event_id:mode==='single'?saved.event_id:null,event_date:mode==='single'?String(saved.event_date||payload.event_date).slice(0,10):null,
           scope_key:scopeKey,price_brl:price,access_days:null,access_months:subscription?months:null,image_url:saved.poster_url||payload.poster_url||null
         })});
+        createdEventOffer=true;createdFreeEventOffer=price===0;
       }
       $('jojoPpvEventDialog').close();await load();
-      status($('jojoPpvCreateOffer')?.checked?'Evento salvo e oferta criada. Configure/inicie a transmissão separadamente.':(saved.watch_url?'Evento salvo. Link reservado: '+saved.watch_url:'Evento salvo. Configure JOJO_WATCH_URL no backend para gerar o endereço do Watch.'));
+      status(createdEventOffer
+        ? (createdFreeEventOffer?'Evento salvo e oferta gratuita criada. Qualquer membro ativo da JOJO Library poderá liberar o acesso sem PIX. Configure/inicie a transmissão separadamente.':'Evento salvo e oferta criada. Configure/inicie a transmissão separadamente.')
+        : (saved.watch_url?'Evento salvo. Link reservado: '+saved.watch_url:'Evento salvo. Configure JOJO_WATCH_URL no backend para gerar o endereço do Watch.'));
     }catch(e){$('jojoPpvEventFeedback').textContent=e.message}finally{if(b)b.disabled=false}
   });
   $('jojoPpvGrantCancel')?.addEventListener('click',()=> $('jojoPpvGrantDialog').close());
