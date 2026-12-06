@@ -11,6 +11,7 @@ on:
       - 'assets/push2fast/legend-ratings.js'
       - 'assets/push2fast/catalogue.js'
       - 'assets/push2fast/live.js'
+      - 'assets/push2fast/party21.js'
       - 'assets/push2fast/core.js'
       - '.assetsignore'
       - 'assets/push2fast/css/watchparty-ui.css'
@@ -30,11 +31,13 @@ on:
       - 'jojovendas/server.js'
       - 'jojo_chat.py'
       - 'tests/test-watchparty-ui.mjs'
+      - 'tests/test-party21-navigation.mjs'
       - 'tests/test_elite_referrals.py'
       - '.github/workflows/jojo-watchparty-tests.yml'
   pull_request:
     paths:
       - 'assets/push2fast/watchparty-ui.js'
+      - 'assets/push2fast/party21.js'
       - 'assets/push2fast/css/watchparty-ui.css'
       - 'assets/push2fast/css/player-readable.css'
       - 'assets/push2fast/community.js'
@@ -76,6 +79,7 @@ jobs:
             assets/push2fast/community.js \
             assets/push2fast/core.js \
             assets/push2fast/live.js \
+            assets/push2fast/party21.js \
             assets/push2fast/catalogue.js \
             assets/push2fast/legend-ratings.js \
             assets/push2fast/watch-room.js \
@@ -92,5 +96,6 @@ jobs:
       - name: Run Watch Party and Elite invitations tests
         run: |
           node tests/test-watchparty-ui.mjs
+          node tests/test-party21-navigation.mjs
           node tests/test-dailymotion-tv.js
           python3 tests/test_elite_referrals.py
