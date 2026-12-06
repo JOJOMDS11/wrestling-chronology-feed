@@ -120,6 +120,28 @@ test('recognizes the requested date formats', () => {
   ]) assert.equal(parseEventDate1946(title), '2026-10-17', title);
 });
 
+test('review parser recognizes Spanish and Japanese event dates without using upload dates', () => {
+  assert.equal(parseEventDate1946('CMLL Domingo Familiar 22 de noviembre de 2026'), '2026-11-22');
+  assert.equal(parseEventDate1946('TJPW ALL RISE 2026年11月8日'), '2026-11-08');
+  assert.equal(parseEventDate1946('CMLL Viernes Espectacular 20 de noviembre de 2026'), '2026-11-20');
+});
+
+test('review classification understands CMLL weekly shows, TJPW specials and NOAH tournaments', () => {
+  assert.equal(classifyVideo1946({title:'Domingo Familiar 11 22 720p', company:'cmll'}), 'full_show');
+  assert.equal(classifyVideo1946({title:'ALL RISE TJPW'}), 'special');
+  assert.equal(classifyVideo1946({title:'NOAH JUNIOR GRAND PRIX 2 ~ LEGACY RISE'}), 'tournament');
+});
+
+test('review-create UI has authenticated Google research and only creates after administrator confirmation', () => {
+  const panels = readFileSync(new URL('../assets/push2fast/admin-panels.js', import.meta.url), 'utf8');
+  assert.ok(panels.includes('reviewCreateResearch'));
+  assert.ok(panels.includes('/api/jojo-monitor/events/research'));
+  assert.ok(panels.includes('Pesquisar no Google e preencher'));
+  assert.ok(panels.includes('researchSources:currentResearch'));
+  assert.ok(panels.includes('/api/jojo-monitor/events/create'));
+  assert.ok(panels.includes('Aprovação do vídeo continua separada') || panels.includes('R.$(\'reviewRights\').checked=false'));
+});
+
 test('does not silently guess ambiguous numeric dates', () => {
   assert.equal(parseEventDate1946('Show 10/11/26'), '');
   assert.equal(parseEventDate1946('Show 11-12-2026'), '');
