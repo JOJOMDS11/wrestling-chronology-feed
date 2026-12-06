@@ -1,5 +1,5 @@
 import {isSelective,companyPrograms} from './selective40.js?v=20261205reviewfix1';
-import {youkuSpec,youkuSource,biliSpec,vkSpec,normalizedVideo} from './video38.js?v=2026120401';
+import {youkuSpec,youkuSource,biliSpec,vkSpec,normalizedVideo} from './video38.js?v=20261206embednormalize1';
 import {dailymotionSpec as manualDm38} from './dailymotion.js?v=20116';
 import {linkGroup,searchOptions} from './free-search.js?v=2026120238';
 import {cageControls} from './cage2001.js?v=20261201auth17';
