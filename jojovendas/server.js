@@ -1811,7 +1811,7 @@ app.post('/api/library/ppv-admin/products/save', ppvLibraryAuth(true), async (re
     const imageUrl = String(req.body?.image_url || '').trim();
     const eventDate = String(req.body?.event_date || '').trim();
     const eventStartsAt = String(req.body?.event_starts_at || '').trim();
-    const validEventStartsAt = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$/.test(eventStartsAt) && Number.isFinite(Date.parse(eventStartsAt));
+    const validEventStartsAt = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/.test(eventStartsAt) && Number.isFinite(Date.parse(eventStartsAt));
     if (!name || !scope || !scopeKey || !hasPrice || !Number.isInteger(cents) || cents < 0 || cents > 1000000 ||
         (days != null && (!Number.isInteger(days) || days < 1 || days > 3650)) ||
         (billing === 'single' && (scope !== 'event' || months != null)) ||
