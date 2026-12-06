@@ -85,7 +85,6 @@
     event.preventDefault();const b=event.submitter||event.target.querySelector('[type=submit]');if(b)b.disabled=true;
     try{
       if(!$('jojoPpvCompany').value.trim())throw Error('Digite a empresa do evento.');
-      if(!$('jojoPpvShow').value.trim())throw Error('Digite o nome do show ou brand.');
       if(!$('jojoPpvTitle').value.trim())throw Error('Digite o nome do evento.');
       if(!$('jojoPpvDate').value||!$('jojoPpvStarts').value)throw Error('Informe a data e o horário de Brasília do evento. A busca automática não inventa horários ausentes.');
       const payload={event_id:editEventId||null,company:$('jojoPpvCompany').value,show_name:$('jojoPpvShow').value,
