@@ -5,6 +5,7 @@ const axios = require('axios');
 const crypto = require('crypto');
 require('dotenv').config();
 const db = require('./db');
+const { normalizeKey: ppvNormalizeKey, eventKind: ppvEventKind, coverageRules: ppvCoverageRules, coverageMatches: ppvCoverageMatches, entitlementCoversEvent: ppvEntitlementCoversEvent } = require('./ppv-coverage');
 const { sendReceipt, isEmailConfigured } = require('./lib/order-email');
 
 // Captura erros não tratados para debug local e logs mais claros
@@ -135,76 +136,6 @@ async function ppvRequireSession(req, res, next) {
 }
 function ppvSafeText(v, max = 255) { return String(v || '').trim().slice(0, max); }
 
-function ppvNormalizeKey(value) {
-    return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-}
-function ppvEventKind(event) {
-    const explicit = ppvNormalizeKey(event?.event_type || event?.event_kind || '');
-    if (['ppv','ple','premium live event'].includes(explicit)) return 'ppv';
-    if (['special','especial','special event'].includes(explicit)) return 'special';
-    const haystack = ppvNormalizeKey([event?.show_name, event?.title].join(' '));
-    if (/\b(ppv|pay per view|premium live event|ple)\b/.test(haystack)) return 'ppv';
-    if (/\b(special|especiais|especial)\b/.test(haystack)) return 'special';
-    return 'weekly';
-}
-function ppvCoverageRules(value) {
-    if (!Array.isArray(value)) return [];
-    return value.slice(0, 100).flatMap(rule => {
-        if (!rule || typeof rule !== 'object') return [];
-        const type = String(rule.type || '');
-        if (type === 'company') {
-            const company = ppvSafeText(rule.company || rule.value, 60).toLowerCase();
-            return company ? [{ type, company }] : [];
-        }
-        if (type === 'show') {
-            const company = ppvSafeText(rule.company, 60).toLowerCase();
-            const show_name = ppvSafeText(rule.show_name || rule.show, 160);
-            return company && show_name ? [{ type, company, show_name }] : [];
-        }
-        if (type === 'event_kind') {
-            const event_type = ['weekly','ppv','special'].includes(String(rule.event_type || rule.value)) ? String(rule.event_type || rule.value) : '';
-            const company = ppvSafeText(rule.company || '', 60).toLowerCase();
-            return event_type ? [{ type, event_type, ...(company ? { company } : {}) }] : [];
-        }
-        if (type === 'event' || type === 'exclude_event') {
-            const event_id = ppvSafeText(rule.event_id, 220);
-            return event_id ? [{ type, event_id }] : [];
-        }
-        return [];
-    });
-}
-function ppvCoverageMatches(event, rules) {
-    const company = ppvNormalizeKey(event?.company);
-    const show = ppvNormalizeKey(event?.show_name);
-    const kind = ppvEventKind(event);
-    const eventId = String(event?.event_id || '');
-    const normalized = ppvCoverageRules(rules);
-    if (normalized.some(rule => rule.type === 'exclude_event' && rule.event_id === eventId)) return false;
-    return normalized.some(rule => {
-        if (rule.type === 'company') return company === ppvNormalizeKey(rule.company);
-        if (rule.type === 'show') return company === ppvNormalizeKey(rule.company) && show === ppvNormalizeKey(rule.show_name);
-        if (rule.type === 'event_kind') return kind === rule.event_type && (!rule.company || company === ppvNormalizeKey(rule.company));
-        if (rule.type === 'event') return eventId === rule.event_id;
-        return false;
-    });
-}
-function ppvEntitlementCoversEvent(entitlement, event) {
-    const rules = ppvCoverageRules(entitlement?.coverage_rules);
-    const eventId = String(event?.event_id || '');
-    if (rules.some(rule => rule.type === 'exclude_event' && rule.event_id === eventId)) return false;
-    if (rules.some(rule => rule.type === 'event' && rule.event_id === eventId)) return true;
-    const hasBroadRules = rules.some(rule => ['company','show','event_kind'].includes(rule.type));
-    if (hasBroadRules) return ppvCoverageMatches(event, rules);
-    const key = ppvNormalizeKey(entitlement?.scope_key);
-    const company = ppvNormalizeKey(event?.company);
-    const show = ppvNormalizeKey(event?.show_name);
-    if (entitlement?.scope_type === 'event') return String(entitlement?.event_id || '') === eventId;
-    if (entitlement?.scope_type === 'company') return key === company;
-    if (['show','team'].includes(String(entitlement?.scope_type || ''))) {
-        return key === ppvNormalizeKey(String(event?.company || '') + ':' + String(event?.show_name || '')) || key === show;
-    }
-    return false;
-}
 async function ppvArchiveEndedEvents() {
     const rows = await db.rows("UPDATE public.ppv_events SET sale_enabled=FALSE,watch_enabled=FALSE,archived_at=COALESCE(archived_at,access_close_at,watch_ended_at,NOW()),updated_at=NOW() WHERE archived_at IS NULL AND ((access_close_at IS NOT NULL AND access_close_at<=NOW()) OR (watch_ended_at IS NOT NULL AND watch_ended_at<=NOW())) RETURNING event_id");
     return rows.length;
