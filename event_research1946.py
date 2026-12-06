@@ -440,7 +440,7 @@ def research_event(company, source_metadata, fetcher=None, now=None):
         aliases.insert(0, clean_alias)
     aliases = list(dict.fromkeys(x for x in aliases if x and x.casefold() != title.casefold()))[:12]
 
-    venue = _infer_venue(company, [x['title'] + ' ' + x['description'] for x in relevant], hint)
+    venue = _infer_venue(company, [entry[1]['title'] + ' ' + entry[1]['description'] for entry in relevant], hint)
     description_out = ''
     if relevant:
         description_out = (relevant[0]['description'] or relevant[0]['title'])[:600]
