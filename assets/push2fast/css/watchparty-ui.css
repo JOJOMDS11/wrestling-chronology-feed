@@ -584,3 +584,10 @@
   .jwpm-filter-line { grid-template-columns:1fr; gap:4px; }
   .jwpm-filter-label { padding-top:0; }
 }
+
+/* New Watch Party: name, scheduled start and source link. */
+.jwpm-create-label{display:grid;gap:7px;min-width:0;width:100%;color:#e6d9f2;font-size:12px;font-weight:800;letter-spacing:.06em}
+.jwpm-create-label>span{display:block;overflow-wrap:anywhere}
+.jwpm-create-label>input{display:block;width:100%;min-width:0;min-height:48px;padding:12px 14px;border:1px solid #65517b;border-radius:8px;background:#100d16;color:#fff;font:inherit;font-size:15px;letter-spacing:normal}
+.jwpm-create-label>input:focus{outline:2px solid #a887d3;outline-offset:1px}
+.jwpm-schedule-note{margin:4px 0 0;padding:9px 12px;border:1px solid #715a37;border-radius:8px;background:#211a22;color:#f2d995;font-weight:700}

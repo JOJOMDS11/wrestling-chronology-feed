@@ -1,4 +1,4 @@
-import { mountWatchParty } from './watchparty-ui.js?v=20261205wp8';
+import { mountWatchParty } from './watchparty-ui.js?v=20261205wpcreate3';
 
 // JOJO WATCH static player shell. The page is served at the edge; all video bytes
 // are requested by the viewer's browser directly from the authorized provider.
@@ -14,7 +14,7 @@ import { mountWatchParty } from './watchparty-ui.js?v=20261205wp8';
   const hostToken = String(workersRoute ? routeParts[1] : (location.hostname.split('.')[0] || '')).toLowerCase();
   const pathToken = String(workersRoute ? routeParts[2] : (routeParts[0] || ''));
   const sessionKey = `jojo_watch_session:${hostToken}:${pathToken}`;
-  let sessionToken = '', eventInfo = null, memberId = '', isAdmin = false, activeHls = null, activeDash = null, pollTimer = null, countdownTimer = null, chatTimer = null, fallbackWatchTimer = null, sessionHeartbeatTimer = null, activePlayers = [], activePlayerId = '', mountedPlayerKey = '', playerLoadEpoch = 0, autoFallbackEnabled = true, fallbackPending = false, chatHidden = false, theaterEnabled = false, partyMount = null, partyBasePlayer = null, partyBaseFallback = true, partyActive = false, partyCatalogRows = [];
+  let sessionToken = '', eventInfo = null, memberId = '', isAdmin = false, activeHls = null, activeDash = null, pollTimer = null, countdownTimer = null, chatTimer = null, fallbackWatchTimer = null, sessionHeartbeatTimer = null, activePlayers = [], activePlayerId = '', mountedPlayerKey = '', playerLoadEpoch = 0, autoFallbackEnabled = true, fallbackPending = false, chatHidden = false, theaterEnabled = false, partyMount = null, partyBasePlayer = null, partyBaseFallback = true, partyActive = false, partyCatalogRows = [], partyInvitePollTimer = null, partyInvitePollBusy = false;
   const fallbackTried = new Set();
   const playerKey = p => p ? `${String(p.id||'')}|${String(p.type||'')}|${String(p.url||'')}` : '';
   const deviceStorageKey = 'jojo_watch_device_v1';
@@ -190,9 +190,10 @@ import { mountWatchParty } from './watchparty-ui.js?v=20261205wp8';
     updatePlaybackMetrics();
     if (type === 'iframe' || type === 'youtube') {
       const frame = $('jwFrame'); frame.hidden = false; frame.title = eventInfo?.title || 'JOJO WATCH player';
-      frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation');
-      frame.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
-      frame.referrerPolicy = ['player.vimeo.com','geo.dailymotion.com','rumble.com','www.rumble.com','vk.ru','vkvideo.ru'].includes(parsed.hostname) ? 'strict-origin-when-cross-origin' : 'no-referrer';
+      if (type === 'youtube') frame.removeAttribute('sandbox');
+      else frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation');
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
       frame.src = type === 'youtube' ? youtubeEmbedUrl(url) : url;
       mountedPlayerKey = playerKey(player); $('jwStage').classList.add('jlPlaying');
       showPlayerMessage('Player incorporado carregado. A maioria dos iframes não permite detectar falhas internas automaticamente; use os servidores alternativos se necessário.');
@@ -274,21 +275,48 @@ import { mountWatchParty } from './watchparty-ui.js?v=20261205wp8';
     if(type!=='auto') return type;
     try {
       const u=new URL(url), host=u.hostname.toLowerCase(), path=u.pathname.toLowerCase();
-      if(host==='youtu.be'||host.endsWith('youtube.com')||host.endsWith('youtube-nocookie.com')) return 'youtube';
-      if(/\\.m3u8$/i.test(path)) return 'hls';
-      if(/\\.(mp4|m4v|webm|mov)$/i.test(path)) return 'mp4';
-      if(/\\.(mpd)$/i.test(path)) return 'dash';
+      if(['youtu.be','youtube.com','www.youtube.com','m.youtube.com','music.youtube.com','youtube-nocookie.com','www.youtube-nocookie.com'].includes(host)) return 'youtube';
+      if(/\.m3u8$/i.test(path)) return 'hls';
+      if(/\.(mp4|m4v|webm|mov|ogv)$/i.test(path)) return 'mp4';
+      if(/\.mpd$/i.test(path)) return 'dash';
       return 'iframe';
     } catch (_) { return 'iframe'; }
   }
   function youtubeEmbedUrl(raw) {
     const u=new URL(raw); let id='';
-    if(u.hostname==='youtu.be') id=u.pathname.split('/').filter(Boolean)[0]||'';
-    else if(u.pathname.startsWith('/embed/')) id=u.pathname.split('/')[2]||'';
-    else if(u.pathname.startsWith('/shorts/')) id=u.pathname.split('/')[2]||'';
-    else id=u.searchParams.get('v')||'';
-    if(!/^[A-Za-z0-9_-]{11}$/.test(id)) throw new Error('URL do YouTube inválida. Informe um vídeo público que permita incorporação.');
-    return 'https://www.youtube-nocookie.com/embed/'+id+'?enablejsapi=1&playsinline=1';
+    const host=u.hostname.toLowerCase();
+    if(host==='youtu.be') id=u.pathname.split('/').filter(Boolean)[0]||'';
+    else if(u.pathname==='/watch') id=u.searchParams.get('v')||'';
+    else id=(u.pathname.match(/^\/(?:embed|shorts|live|v)\/([A-Za-z0-9_-]{11})(?:\/|$)/)||[])[1]||'';
+    if(!/^[A-Za-z0-9_-]{11}$/.test(id)) throw new Error('URL do YouTube inválida. Cole o link de um vídeo, Short ou transmissão.');
+    const params=new URLSearchParams({enablejsapi:'1',playsinline:'1',origin:location.origin});
+    const start=u.searchParams.get('start')||u.searchParams.get('t')||'';
+    if(/^\d+$/.test(start)) params.set('start',start);
+    else if(start){const parts=start.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/i);if(parts)params.set('start',String((Number(parts[1])||0)*3600+(Number(parts[2])||0)*60+(Number(parts[3])||0)));}
+    return 'https://www.youtube-nocookie.com/embed/'+id+'?'+params.toString();
+  }
+  function normalizePartySource(raw) {
+    const u=new URL(raw), host=u.hostname.toLowerCase(), path=u.pathname;
+    const ytHosts=['youtu.be','youtube.com','www.youtube.com','m.youtube.com','music.youtube.com','youtube-nocookie.com','www.youtube-nocookie.com'];
+    if(ytHosts.includes(host)) return {type:'youtube',url:u.href};
+    let match;
+    if((host==='dai.ly'||host==='www.dailymotion.com'||host==='dailymotion.com') &&
+       (match=(host.endsWith('dailymotion.com')?path.match(/^\/(?:video|embed\/video)\/([A-Za-z0-9]+)(?:_|\/|$)/):path.match(/^\/([A-Za-z0-9]+)\/?$/)))) {
+      return {type:'iframe',url:'https://www.dailymotion.com/embed/video/'+match[1]};
+    }
+    if((host==='ok.ru'||host==='www.ok.ru') && (match=path.match(/^\/video(?:embed)?\/(\d{6,20})\/?$/))) {
+      return {type:'iframe',url:'https://ok.ru/videoembed/'+match[1]};
+    }
+    if(['vimeo.com','www.vimeo.com','player.vimeo.com'].includes(host) && (match=path.match(/\/(?:video\/)?(\d{6,14})(?:\/|$)/))) {
+      const embed=new URL('https://player.vimeo.com/video/'+match[1]);
+      const unlisted=path.match(/^\/(\d{6,14})\/([A-Za-z0-9]+)\/?$/);
+      if(unlisted)embed.searchParams.set('h',unlisted[2]);
+      return {type:'iframe',url:embed.href};
+    }
+    if(['archive.org','www.archive.org'].includes(host) && (match=path.match(/^\/(?:details|embed)\/([A-Za-z0-9_.-]+)\/?$/))) {
+      return {type:'iframe',url:'https://archive.org/embed/'+encodeURIComponent(match[1])};
+    }
+    return {type:detectPlayerType('auto',u.href),url:u.href};
   }
   function normalizePlayers(rows, fallback) {
     const list = Array.isArray(rows) ? rows : [];
@@ -422,10 +450,40 @@ import { mountWatchParty } from './watchparty-ui.js?v=20261205wp8';
     partyActive=true;autoFallbackEnabled=false;
     $('jwPlayerChoices').hidden=true;
     const link=$('jwPartySourceLink');if(link){link.href=parsed.href;link.classList.add('is-active');}
-    const type=detectPlayerType('auto',parsed.href);
-    await mountPlayer({id:'jw-party-'+String(item.id),label:String(item.title||'Watch Party'),type,url:parsed.href,primary:true});
+    const normalized=normalizePartySource(parsed.href);
+    await mountPlayer({id:'jw-party-'+String(item.id),label:String(item.title||'Watch Party'),type:normalized.type,url:normalized.url,primary:true});
     showPlayerMessage('Watch Party: '+String(item.title||'item da fila')+'. Se o fornecedor bloquear a incorporação, use “Abrir fonte da sala”.');
   }
+  function setPpvPartyInviteCount(count) {
+    const tab = $('jwTabRooms');
+    if (!tab) return;
+    const pending = Math.max(0, Number(count) || 0);
+    tab.textContent = pending ? 'SALAS (' + pending + ')' : 'SALAS';
+    tab.classList.toggle('jwpm-has-pending-invites', pending > 0);
+    tab.setAttribute('aria-label', pending ? 'Salas, ' + pending + ' convite(s) pendente(s)' : 'Salas');
+    tab.title = pending ? pending + ' convite(s) pendente(s) · abrir SALAS' : 'Abrir salas e convites';
+  }
+
+  async function refreshPpvPartyInvites() {
+    const token = sessionToken;
+    if (!token || !hostToken || !pathToken || partyInvitePollBusy) return;
+    partyInvitePollBusy = true;
+    try {
+      const data = await api('/api/ppv/watch/' + encodeURIComponent(hostToken) + '/' +
+        encodeURIComponent(pathToken) + '/community', {
+          method: 'POST',
+          body: JSON.stringify({ action: 'jojo_watchparty_list', payload: {} })
+        });
+      if (token !== sessionToken) return;
+      const rooms = Array.isArray(data?.result?.rooms) ? data.result.rooms : [];
+      setPpvPartyInviteCount(rooms.filter(item => item && item.invited).length);
+    } catch (_) {
+      // Invitation polling must not interrupt playback or spam the player status.
+    } finally {
+      partyInvitePollBusy = false;
+    }
+  }
+
   async function mountPpvWatchParty(currentMemberId){
     if(partyMount)return partyMount;
     if(!sessionToken)throw new Error('Sua sessão JOJO WATCH expirou. Entre novamente.');
@@ -466,6 +524,7 @@ import { mountWatchParty } from './watchparty-ui.js?v=20261205wp8';
           if($('jwActiveRoomPanel')&&!$('jwActiveRoomPanel').hidden)setSidebarTab('rooms');
         }
       },
+      onInviteCount:setPpvPartyInviteCount,
       onPlayItem:playPpvPartyItem,
       onClearPlayer:clearPartyPlayback,
       canSync:()=>!$('jwVideo').hidden&&$('jwVideo').readyState>=1&&Number.isFinite($('jwVideo').currentTime),
@@ -761,6 +820,9 @@ import { mountWatchParty } from './watchparty-ui.js?v=20261205wp8';
     try {
       await loadEvent();
       startSessionHeartbeat();
+      clearInterval(partyInvitePollTimer);
+      refreshPpvPartyInvites();
+      partyInvitePollTimer = setInterval(() => { if (!document.hidden) refreshPpvPartyInvites(); }, 15000);
       const mode=new URLSearchParams(location.search).get('configure');
       if(isAdmin && mode==='edit') $('jwAdminDialog').showModal();
       if(isAdmin && mode==='start') {
@@ -796,6 +858,6 @@ import { mountWatchParty } from './watchparty-ui.js?v=20261205wp8';
     }catch(error){showPlayerMessage(error.message||'Não foi possível voltar à Library.');button.disabled=false;}
   });
   $('jwStop').addEventListener('click', () => { stopPlayer(); showPlayerMessage('Reprodução parada neste dispositivo.'); setState('PARADO'); });
-  window.addEventListener('pagehide', event => { clearInterval(pollTimer); clearInterval(countdownTimer); clearInterval(chatTimer); clearInterval(roomTimer); clearInterval(fallbackWatchTimer); if (!event.persisted) { closeViewerSession(); clearInterval(sessionHeartbeatTimer); stopPlayer(); } });
+  window.addEventListener('pagehide', event => { clearInterval(pollTimer); clearInterval(countdownTimer); clearInterval(chatTimer); clearInterval(roomTimer); clearInterval(fallbackWatchTimer); clearInterval(partyInvitePollTimer); if (!event.persisted) { closeViewerSession(); clearInterval(sessionHeartbeatTimer); stopPlayer(); } });
   start();
 })();
