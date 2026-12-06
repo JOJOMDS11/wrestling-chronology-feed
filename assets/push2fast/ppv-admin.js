@@ -156,7 +156,7 @@
         const targetId=pendingProductEventSelectId||'jojoPpvProductEvent';
         const searchId=targetId==='jojoPpvEditEvent'?'jojoPpvEditEventSearch':'jojoPpvProductEventSearch';
         const select=$(targetId),search=$(searchId);
-        if(search)search.value='';
+        if(search){search.value='';search.dispatchEvent(new Event('input',{bubbles:true}));}
         const selected=state.events.find(e=>String(e.event_id)===String(saved.event_id));
         if(selected){fillEventSelect(select,searchId,[...futureEvents(),selected],saved.event_id);select.value=saved.event_id;setOfferEventDateTime(targetId,selected);if(targetId==='jojoPpvProductEvent')updateProductPreview();}
         pendingProductEventSelectId='jojoPpvProductEvent';
