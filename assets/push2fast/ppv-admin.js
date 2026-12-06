@@ -100,6 +100,14 @@
   $('jojoPpvPoster')?.addEventListener('input',updateEventCoverPreview);
   $('jojoPpvWikipedia')?.addEventListener('change',()=>{const url=httpsUrl($('jojoPpvWikipedia').value);if(url)$('jojoPpvWikipedia').value=url;});
 
+  $('jojoPpvProductEventCoverageToggle')?.addEventListener('click',()=>{
+    const button=$('jojoPpvProductEventCoverageToggle'),panel=$('jojoPpvProductEventCoveragePanel');
+    if(!button||!panel)return;
+    panel.hidden=!panel.hidden;
+    const expanded=!panel.hidden;
+    button.setAttribute('aria-expanded',String(expanded));
+    button.textContent=expanded?'− Ocultar assinaturas':'＋ Assinaturas que podem assistir este show';
+  });
   $('jojoPpvEventSubscriptionsToggle')?.addEventListener('click',()=>{
     const button=$('jojoPpvEventSubscriptionsToggle'),panel=$('jojoPpvEventSubscriptionsWrap');
     if(!button||!panel)return;
@@ -195,6 +203,8 @@
     if(!billing)return;
     const subscription=billing.value==='subscription';
     $('jojoPpvEventWrap').hidden=subscription;
+    const offerCoverageWrap=$('jojoPpvProductEventCoverageWrap');
+    if(offerCoverageWrap)offerCoverageWrap.hidden=subscription;
     const customEventWrap=$('jojoPpvCreateEventFromOfferWrap');
     if(customEventWrap)customEventWrap.hidden=subscription;
     $('jojoPpvEventDateWrap').hidden=subscription;
@@ -206,8 +216,9 @@
     $('jojoPpvMonths').required=subscription;
     $('jojoPpvProductDescription').required=subscription;
     $('jojoPpvScopeScheduleHelp').textContent=subscription
-      ? 'Crie seu plano de assinatura aqui. Depois, ao cadastrar ou editar cada evento, use “Assinaturas que cobrem este evento” para marcar quais planos ativos liberam aquele evento. Nenhuma empresa, show ou categoria é escolhida na criação do plano.'
-      : 'Compra única: selecione um evento, digite um nome na busca ou use “Criar evento personalizado”. Empresa, show/brand, data e horário são editáveis.';
+      ? 'Crie seu plano de assinatura aqui. Depois, ao cadastrar ou editar cada evento, escolha os planos ativos que liberam aquele evento. Nenhuma empresa, show ou categoria é escolhida na criação do plano.'
+      : 'Compra única: selecione um evento, digite um nome na busca ou use “Criar evento personalizado”. Depois abra “Assinaturas que podem assistir este show” e marque Bronze, Prata, Ouro ou os planos ativos que você criou.';
+    renderOfferEventCoverage(state.events.find(e=>String(e.event_id)===String($('jojoPpvProductEvent')?.value)),true);
     updateProductPreview();
   }
   $('jojoPpvBilling')?.addEventListener('change',syncNewProductMode);
@@ -244,6 +255,7 @@
         price_brl:price,access_days:billing==='subscription'?null:($('jojoPpvDays').value||null),
         access_months:billing==='subscription'?months:null
       })});
+      if(scope==='event')await saveOfferEventCoverage($('jojoPpvProductEvent').value);
       event.target.reset();syncNewProductMode();await load();
       status(price===0
         ? (billing==='subscription'?'Plano de assinatura gratuito criado. Vincule-o aos shows no cadastro de cada evento.':'Oferta gratuita criada. Qualquer membro ativo da JOJO Library poderá liberar o acesso sem PIX.')
@@ -256,6 +268,7 @@
   $('jojoPpvProductEvent')?.addEventListener('change',()=>{
     const e=state.events.find(x=>String(x.event_id)===String($('jojoPpvProductEvent').value));
     setOfferEventDateTime('jojoPpvProductEvent',e);
+    renderOfferEventCoverage(e,false);
     updateProductPreview();
   });
 
@@ -358,6 +371,34 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     if(scope==='company')return key===company;
     if(scope==='show'||scope==='team')return key===coverageKey(String(e?.company||'')+':'+String(e?.show_name||''))||key===show;
     return false;
+  }
+  function renderOfferEventCoverage(event,preserve=true){
+    const root=$('jojoPpvProductEventCoverage');if(!root)return;
+    const previous=new Map([...root.querySelectorAll('[data-offer-event-subscription]')].map(input=>[input.dataset.offerEventSubscription,{checked:input.checked,initial:input.dataset.initialChecked}]));
+    const button=$('jojoPpvProductEventCoverageToggle');
+    if(!event){
+      root.innerHTML='<p class="jojo-ppv-admin-empty">Selecione um evento primeiro para escolher quais assinaturas podem assistir.</p>';
+      if(button)button.disabled=true;
+      return;
+    }
+    if(button)button.disabled=false;
+    const plans=state.products.filter(p=>p.billing_type==='subscription'&&p.active===true&&!p.deleted_at);
+    if(!plans.length){root.innerHTML='<p class="jojo-ppv-admin-empty">Nenhuma assinatura ativa criada. Crie primeiro Bronze, Prata ou Ouro em “Ofertas e assinaturas”; depois volte aqui para selecionar os planos que cobrem este evento.</p>';return;}
+    root.innerHTML=plans.map(p=>{
+      const initial=productCoversEvent(p,event),saved=previous.get(String(p.id));
+      const checked=preserve&&saved?saved.checked:initial;
+      const baseline=preserve&&saved?saved.initial:String(initial);
+      const months=Math.max(1,Number(p.access_months||1));
+      const detail=months+' '+(months===1?'mês':'meses')+' · '+(Number(p.price_cents)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+      return '<label class="jojo-ppv-coverage-option"><input type="checkbox" data-offer-event-subscription="'+esc(p.id)+'" data-initial-checked="'+esc(baseline)+'" '+(checked?'checked':'')+'><span><b>'+esc(p.name)+'</b><small>'+esc(detail)+'</small></span></label>';
+    }).join('');
+  }
+  async function saveOfferEventCoverage(eventId){
+    const root=$('jojoPpvProductEventCoverage');if(!root||!eventId)return;
+    const subscriptions=[...root.querySelectorAll('[data-offer-event-subscription]')]
+      .filter(input=>input.checked!==(input.dataset.initialChecked==='true'))
+      .map(input=>({product_id:input.dataset.offerEventSubscription,include:input.checked}));
+    if(subscriptions.length)await request('/api/library/ppv-admin/events/coverage',{method:'POST',body:JSON.stringify({event_id:eventId,subscriptions})});
   }
   function renderEventSubscriptionPicker(item,preserve=true){
     const root=$('jojoPpvEventSubscriptions');if(!root)return;
