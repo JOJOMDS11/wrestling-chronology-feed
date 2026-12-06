@@ -142,83 +142,13 @@ export function createParty21(R){
 
   function admin(){
     if(!R.jojoIsAdmin())return;
-    const dialog=E('dialog','','jc-dialog mega21-party-dialog'),form=E('form','','jc-body');
-    const title=E('input'),source=E('input'),cover=E('input'),starts=E('input'),sourceId=E('input');
-    starts.type='datetime-local';source.type='url';cover.type='url';
-    title.required=true;title.maxLength=150;source.required=true;
-    const rights=E('input');rights.type='checkbox';rights.required=true;
-    const status=E('p','','jc-note');status.setAttribute('role','status');
-    const listing=E('div');const video=E('video');video.controls=true;video.playsInline=true;video.preload='metadata';
-    const save=E('button','Salvar Watch Party','act primary');save.type='submit';save.disabled=true;
-    const position=E('input');position.type='number';position.min='0';position.step='any';position.value='0';position.setAttribute('aria-label','Posição em segundos');
-    let edited=null,verified=null;
-    form.append(E('h2','Gerenciar Watch Party'),listing);
-    const fields=[['Título',title],['Gravação direta HTTPS (Archive)',source],['ID de sala/fonte da Biblioteca (opcional)',sourceId],['Capa (opcional)',cover],['Horário local (opcional)',starts],['Confirmo os direitos de compartilhamento',rights]];
-    for(const [name,input] of fields){const label=E('label',name,'jc-field');label.append(input);form.append(label);}
-    function setChecking(){
-      verified=null;save.disabled=true;
+    const adminDialog=R.$('jl17AdminDialog');
+    if(adminDialog?.open)adminDialog.close();
+    if(typeof R.jcOpenWatchPartyPage!=='function'){
+      window.alert('A tela SALAS da Watch Party ainda não carregou. Atualize a JOJO Library e tente novamente.');
+      return;
     }
-    function preview(){
-      setChecking();
-      const url=safeUrl(source.value);
-      if(url){video.src=url;status.textContent='Aguarde o carregamento e valide o player.';}
-      else status.textContent='Informe um MP4/WebM direto e autorizado.';
-    }
-    const verify=B('Validar play, pausa e avanço',async()=>{
-      const url=safeUrl(source.value);
-      if(!url||video.src!==url||!allowed(video)){status.textContent='A mídia ainda não oferece duração e avanço verificáveis.';return;}
-      try{
-        await video.play();video.pause();
-        const target=Math.min(video.duration-.2,Math.max(.4,video.duration/3));
-        await new Promise((resolve,reject)=>{
-          const fail=setTimeout(()=>{video.removeEventListener('seeked',done);reject(Error('Avanço não confirmado.'));},4000);
-          function done(){clearTimeout(fail);Math.abs(video.currentTime-target)<.5?resolve():reject(Error('Avanço não confirmado.'));}
-          video.addEventListener('seeked',done,{once:true});
-          video.currentTime=target;
-        });
-        verified={url,duration:video.duration};save.disabled=false;
-        status.textContent='Reprodução, pausa e avanço confirmados neste navegador.';
-      }catch(error){status.textContent=error.message;setChecking();}
-    });
-    source.oninput=setChecking;
-    form.append(B('Abrir preview',preview),verify,video,save,status,
-      B('Nova sessão',()=>{edited=null;form.reset();video.removeAttribute('src');video.load();setChecking();}),
-      B('Fechar',()=>dialog.close()));
-    async function reload(){
-      try{
-        const data=await call('list');
-        if(!dialog.open)return;
-        listing.replaceChildren();
-        for(const p of data.rows||[]){
-          const row=E('div','','mega21-party-row'),text=E('strong',p.title+' · '+p.state);
-          const select=B('Editar',()=>{
-            edited=p;title.value=p.title;source.value=p.url||'';sourceId.value=p.source_id||'';cover.value=p.cover||'';
-            starts.value='';rights.checked=false;preview();
-          });
-          const change=mode=>B({play:'Iniciar/retomar',pause:'Pausar',seek:'Avançar',end:'Encerrar'}[mode],async()=>{
-            try{
-              await call('control',{id:p.id,revision:p.revision,mode,position:Number(position.value)});
-              status.textContent='Estado da sessão salvo.';await reload();await refresh(R.jojoLiveRemote);
-            }catch(error){status.textContent=error.message;await reload();}
-          });
-          row.append(text,select,change('play'),change('pause'),change('seek'),change('end'));listing.append(row);
-        }
-        listing.append(position);
-      }catch(error){status.textContent=error.message;}
-    }
-    form.onsubmit=async event=>{
-      event.preventDefault();
-      if(!verified||verified.url!==safeUrl(source.value))return;
-      const start=starts.value?Math.floor(new Date(starts.value).getTime()/1000):Math.floor(Date.now()/1000);
-      save.disabled=true;
-      try{
-        const res=await call('save',{...verified,id:edited?.id,revision:edited?.revision,
-          title:title.value,cover:cover.value,source_id:sourceId.value.trim(),starts:start,authorized:rights.checked,tested:true});
-        edited=res.party;status.textContent='Watch Party salva.';await reload();await refresh(R.jojoLiveRemote);
-      }catch(error){status.textContent=error.message;}finally{save.disabled=false;}
-    };
-    dialog.append(form);document.body.append(dialog);
-    dialog.addEventListener('close',()=>{video.pause();dialog.remove();},{once:true});dialog.showModal();reload();
+    R.jcOpenWatchPartyPage();
   }
 
   return {open,refresh,admin};

@@ -1,5 +1,5 @@
 import {attachDash} from './live-dash30.js?v=2026120230';
-import {createParty21} from './party21.js?v=20261204watchsync1';
+import {createParty21} from './party21.js?v=20261206wprootfix1';
 import {createLiveAdmin1941} from './live-admin1941.js?v=20261204eventedit1';
 import {configureCardButton} from './card-button.js?v=20116';
 // JOJO PUSH 2 FAST — live
