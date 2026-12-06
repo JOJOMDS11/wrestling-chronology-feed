@@ -264,6 +264,7 @@ export async function renderPartial(R,r){let root=R.$('jl1921Partial'),empty=R.$
    }
   }catch(error){restoreInfo.textContent=error.message;}
  }));
+ restorePanel.append(restoreRows);
  root.append(admin,restorePanel);let managed=el('details','','jc-panel');managed.append(el('summary','Gerenciar lutas vinculadas · '+all.length));for(let m of all.filter(x=>x.editable)){let line=el('div','','reviewRow');line.append(el('span',m.label+(shown.includes(m)?'':' · oculta quando o show completo está disponível')),button('Editar',()=>openPartialEditor(R,m,r,()=>renderPartial(R,r))),button('Remover',async()=>{if(!confirm('Remover este vínculo de luta individual?'))return;try{await api(R,'remove',{event_id:R.watchId(r),id:m.id});renderPartial(R,r);refreshAfterPartial(R,r).catch(console.warn)}catch(e){alert(e.message)}}));managed.append(line)}root.append(managed)}
  }catch(e){if(valid()&&R.jojoIsAdmin()){root.hidden=false;root.append(el('p','Lutas individuais: '+e.message+' · confira a API Oracle.','jc-note'))}}}
 async function historicalCandidateKey(candidate){const title=String(candidate.title||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();const url=publicVideo(candidate.url);if(!url)throw Error('URL de candidato inválida');const bytes=new TextEncoder().encode(title+'\n'+url);const hash=await crypto.subtle.digest('SHA-256',bytes);return [...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,'0')).join('');}
