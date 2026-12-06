@@ -1802,7 +1802,7 @@ app.post('/api/library/ppv-admin/products/save', ppvLibraryAuth(true), async (re
     const scopeKey = scope === 'event' ? eventId : scope === 'custom' ? 'coverage:custom' : ppvSafeText(req.body?.scope_key, 255);
     const priceRaw = req.body?.price_brl;
     const hasPrice = priceRaw != null && String(priceRaw).trim() !== '';
-    const normalizedPrice = priceRaw == null ? '' : String(priceRaw).trim().replace(/\\s/g, '').replace(',', '.');
+    const normalizedPrice = priceRaw == null ? '' : String(priceRaw).trim().replace(/\s/g, '').replace(',', '.');
     const cents = Math.round(Number(normalizedPrice) * 100);
     const daysRaw = req.body?.access_days;
     const days = daysRaw === '' || daysRaw == null ? null : Number.parseInt(daysRaw, 10);
@@ -3542,7 +3542,7 @@ app.post('/api/admin/ppv/products', requireAdminAuth, async (req, res) => {
     const scopeKey = scope === 'event' ? eventId : scope === 'custom' ? 'coverage:events' : ppvSafeText(req.body?.scope_key, 255);
     const priceRaw = req.body?.price_brl;
     const hasPrice = priceRaw != null && String(priceRaw).trim() !== '';
-    const cents = Math.round(Number(String(priceRaw ?? '').trim().replace(/\\s/g, '').replace(',', '.')) * 100);
+    const cents = Math.round(Number(String(priceRaw ?? '').trim().replace(/\s/g, '').replace(',', '.')) * 100);
     const daysRaw = req.body?.access_days;
     const requestedDays = daysRaw === '' || daysRaw == null ? null : Number.parseInt(daysRaw, 10);
     const monthsRaw = req.body?.access_months;
@@ -3581,7 +3581,7 @@ app.put('/api/admin/ppv/products/:id', requireAdminAuth, async (req, res) => {
     const description = ppvSafeText(req.body?.description || '', 2000);
     const priceRaw = req.body?.price_brl;
     const hasPrice = priceRaw != null && String(priceRaw).trim() !== '';
-    const cents = Math.round(Number(String(priceRaw ?? '').trim().replace(/\\s/g, '').replace(',', '.')) * 100);
+    const cents = Math.round(Number(String(priceRaw ?? '').trim().replace(/\s/g, '').replace(',', '.')) * 100);
     const daysRaw = req.body?.access_days;
     const requestedDays = daysRaw === '' || daysRaw == null ? null : Number(daysRaw);
     const monthsRaw = req.body?.access_months;
