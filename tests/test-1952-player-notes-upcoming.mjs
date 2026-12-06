@@ -57,12 +57,12 @@ test('server PPV sync imports future rows and skips past events without creating
 });
 
 test('application installer never executes SQL and waits for the restarted API', () => {
-  assert.doesNotMatch(installer, /20261206_ppv_hidden_library_events\\.sql/);
-  assert.doesNotMatch(installer, /db\\.tx\\(/);
-  assert.match(installer, /for attempt in \\(\\$\\(seq 1 30\\)\\)/);
-  assert.match(installer, /--max-time 5/);
-  assert.match(installer, /sleep 2/);
-  assert.match(installer, /after até 60 segundos/);
+  assert.equal(installer.includes('20261206_ppv_hidden_library_events.sql'), false);
+  assert.equal(installer.includes('db.tx('), false);
+  assert.ok(installer.includes('for attempt in $(seq 1 30);'));
+  assert.ok(installer.includes('--max-time 5'));
+  assert.ok(installer.includes('sleep 2'));
+  assert.ok(installer.includes('após até 60 segundos'));
   const health = server.slice(server.indexOf("app.get('/api/ppv/health'"), server.indexOf("app.get('/api/ppv/health'")+5000);
   assert.doesNotMatch(health, /ppv_library_hidden_catalog_events/);
 });
