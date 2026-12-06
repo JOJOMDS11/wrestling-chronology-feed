@@ -95,9 +95,9 @@ test('Lucha Kingdom stays in the CMLL calendar and matching remains separate fro
 
   const panels = readFileSync(new URL('../assets/push2fast/admin-panels.js', import.meta.url), 'utf8');
   assert.ok(panels.includes('Matching is only a suggestion. Never infer an event from upload date or auto-publish.'));
-  assert.match(panels, /detectCompanies1946\\(c\\)/);
-  assert.match(panels, /verifiedHint\\.id/);
-  assert.match(panels, /verifiedHint\\?verifiedHint\\.date/);
+  assert.ok(panels.includes('detectCompanies1946(c)'));
+  assert.ok(panels.includes('verifiedHint.id'));
+  assert.ok(panels.includes('verifiedHint?verifiedHint.date'));
 });
 test('real Bilibili fixture: STARDOM and PATHOF alias; no invented event date', () => {
   const video = realVideoFixtures[1];
