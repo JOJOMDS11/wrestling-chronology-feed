@@ -1739,9 +1739,10 @@ app.post('/api/library/ppv-admin/products/save', ppvLibraryAuth(true), async (re
     const name = ppvSafeText(req.body?.name, 255);
     const description = ppvSafeText(req.body?.description, 2000);
     const billing = req.body?.billing_type === 'subscription' ? 'subscription' : 'single';
-    const scope = ['event','show','team','company'].includes(req.body?.scope_type) ? req.body.scope_type : '';
+    const scope = ['event','show','team','company','custom'].includes(req.body?.scope_type) ? req.body.scope_type : '';
     const eventId = scope === 'event' ? ppvSafeText(req.body?.event_id, 220) : null;
-    const scopeKey = scope === 'event' ? eventId : ppvSafeText(req.body?.scope_key, 255);
+    const coverageRules = ppvCoverageRules(req.body?.coverage_rules);
+    const scopeKey = scope === 'event' ? eventId : scope === 'custom' ? 'coverage:custom' : ppvSafeText(req.body?.scope_key, 255);
     const cents = Math.round(Number(req.body?.price_brl) * 100);
     const daysRaw = req.body?.access_days;
     const days = daysRaw === '' || daysRaw == null ? null : Number.parseInt(daysRaw, 10);
@@ -1754,14 +1755,14 @@ app.post('/api/library/ppv-admin/products/save', ppvLibraryAuth(true), async (re
         (billing === 'single' && (scope !== 'event' || months != null)) ||
         (billing === 'subscription' && (scope === 'event' || days != null || !Number.isInteger(months) || months < 1 || months > 120)) ||
         (imageUrl && (!/^https:\/\//i.test(imageUrl) || imageUrl.length > 2000)) ||
-        (scope === 'event' && !eventId)) {
-        return res.status(400).json({ success: false, message: 'Dados inválidos. Compra única exige evento; assinatura exige show/empresa/time e duração de 1 a 120 meses. Preço mínimo R$ 1,00.' });
+        (scope === 'event' && !eventId) ||
+        (scope === 'custom' && (billing !== 'subscription' || !coverageRules.some(rule => !['event','exclude_event'].includes(rule.type))))) {
+        return res.status(400).json({ success: false, message: 'Dados inválidos. Compra única exige evento; assinatura exige duração de 1 a 120 meses e cobertura selecionada.' });
     }
     try {
         if (eventId) {
-            const event = await db.one('SELECT event_id, event_date FROM public.ppv_events WHERE event_id=$1', [eventId]);
-            if (!event) return res.status(404).json({ success: false, message: 'Evento não encontrado.' });
-
+            const event = await db.one('SELECT event_id, event_date, archived_at FROM public.ppv_events WHERE event_id=$1', [eventId]);
+            if (!event || event.archived_at) return res.status(404).json({ success: false, message: 'Evento não encontrado ou arquivado.' });
             const validEventDate = /^\d{4}-\d{2}-\d{2}$/.test(eventDate);
             if (validEventDate) {
                 await db.rows('UPDATE public.ppv_events SET event_date=$2::date, sale_enabled=TRUE, updated_at=NOW() WHERE event_id=$1', [eventId,eventDate]);
@@ -1771,17 +1772,18 @@ app.post('/api/library/ppv-admin/products/save', ppvLibraryAuth(true), async (re
         }
         let row;
         if (productId) {
-            row = await db.one(`UPDATE public.ppv_products SET name=$2, description=$3, billing_type=$4,
+            row = await db.one(\`UPDATE public.ppv_products SET name=$2, description=$3, billing_type=$4,
                 scope_type=$5, scope_key=$6, event_id=$7, price_cents=$8, access_days=$9,
-                access_months=$10, image_url=$11, updated_at=NOW() WHERE id=$1::uuid RETURNING *`,
-                [productId,name,description,billing,scope,scopeKey,eventId,cents,days,months,imageUrl||null]);
+                access_months=$10, image_url=$11, coverage_rules=$12::jsonb, updated_at=NOW()
+                WHERE id=$1::uuid AND deleted_at IS NULL RETURNING *\`,
+                [productId,name,description,billing,scope,scopeKey,eventId,cents,days,months,imageUrl||null,JSON.stringify(coverageRules)]);
             if (!row) return res.status(404).json({ success: false, message: 'Oferta não encontrada.' });
         } else {
-            const id=crypto.randomUUID(), code=`PPV-${id.slice(0,8)}`.toUpperCase();
-            row = await db.one(`INSERT INTO public.ppv_products
-                (id,product_code,name,description,billing_type,scope_type,scope_key,event_id,price_cents,access_days,access_months,image_url,active)
-                VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,TRUE) RETURNING *`,
-                [id,code,name,description,billing,scope,scopeKey,eventId,cents,days,months,imageUrl||null]);
+            const id=crypto.randomUUID(), code=\`PPV-\${id.slice(0,8)}\`.toUpperCase();
+            row = await db.one(\`INSERT INTO public.ppv_products
+                (id,product_code,name,description,billing_type,scope_type,scope_key,event_id,price_cents,access_days,access_months,image_url,coverage_rules,active)
+                VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13::jsonb,TRUE) RETURNING *\`,
+                [id,code,name,description,billing,scope,scopeKey,eventId,cents,days,months,imageUrl||null,JSON.stringify(coverageRules)]);
         }
         res.json({ success:true, product:row });
     } catch(err) {
