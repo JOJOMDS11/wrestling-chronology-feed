@@ -20,7 +20,7 @@ test('event company and show/brand are editable free-text fields with required B
   assert.match(company[0], /type="text"/);
   assert.match(company[0], /required/);
   assert.match(show[0], /type="text"/);
-  assert.match(show[0], /required/);
+  assert.doesNotMatch(show[0], /required/);
   assert.match(show[0], /autocomplete="off"/);
   assert.match(html, /id="jojoPpvDate" type="date" required/);
   assert.match(html, /id="jojoPpvStarts" type="datetime-local" required/);
