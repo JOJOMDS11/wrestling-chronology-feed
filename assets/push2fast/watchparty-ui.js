@@ -81,8 +81,10 @@ export function mountWatchParty(rt, root, options = {}) {
     } catch (error) { say(error.message); } finally { busy = false; }
   }
 
+  function canAddExternal() { return Boolean(party?.isHost || rt.jojoIsAdmin()); }
+
   async function addExternal(title, input) {
-    if (!rt.jojoIsAdmin()) { say('Apenas administradores podem adicionar links externos.'); return false; }
+    if (!canAddExternal()) { say('Somente o anfitrião da sala pode adicionar links externos.'); return false; }
     if (!room || busy) return false;
     let url;
     try { url = new URL(input.value.trim()); } catch (_) { say('Cole um link HTTPS válido do player.'); return false; }
@@ -97,7 +99,7 @@ export function mountWatchParty(rt, root, options = {}) {
   }
 
   function openAddLinkDialog() {
-    if (!rt.jojoIsAdmin()) { say('Apenas administradores podem adicionar links externos.'); return; }
+    if (!canAddExternal()) { say('Somente o anfitrião da sala pode adicionar links externos.'); return; }
     if (!room) { say('Entre em uma sala antes de adicionar um link.'); return; }
     const body = rt.jcDialog?.('jwpmAddExternalDialog', 'Adicionar link à fila');
     if (!body) { say('O formulário de links não está disponível.'); return; }
@@ -106,7 +108,7 @@ export function mountWatchParty(rt, root, options = {}) {
     const title = E('input'); title.maxLength = 180; title.placeholder = 'Nome do conteúdo (opcional)';
     const input = E('input'); input.type = 'url'; input.required = true; input.placeholder = 'https://site.com/player…';
     const submit = E('button', 'act primary', '＋ Adicionar link à fila'); submit.type = 'submit';
-    const note = E('p', 'jc-note', 'Somente administradores podem adicionar links externos. O JOJO não hospeda o vídeo.');
+    const note = E('p', 'jc-note', 'O anfitrião da sala pode adicionar links externos. O JOJO não hospeda o vídeo.');
     form.append(note, title, input, submit);
     form.onsubmit = async event => {
       event.preventDefault();
