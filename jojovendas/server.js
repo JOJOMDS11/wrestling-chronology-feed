@@ -1468,6 +1468,10 @@ app.get('/api/ppv/library/my-access', ppvLibraryAuth(false), async (req, res) =>
             // The generic row keeps the subscription itself marked as owned.
             access.push(base);
             for (const event of events) {
+                const eventTime = new Date(event.event_starts_at || event.event_date || 0).getTime();
+                const validFrom = grant.valid_from ? new Date(grant.valid_from).getTime() : 0;
+                const validUntil = grant.valid_until ? new Date(grant.valid_until).getTime() : Infinity;
+                if (Number.isFinite(eventTime) && eventTime && (eventTime < validFrom || eventTime > validUntil)) continue;
                 if (ppvEntitlementCoversEvent(grant, event)) {
                     access.push({ ...base, ...event, event_id: event.event_id });
                 }
