@@ -1287,30 +1287,66 @@ app.post('/api/tv/pair/poll', ppvTvRateLimit('pair-poll', 180, 15 * 60 * 1000), 
 // The TV gets only currently valid entitlements for the account linked to this device.
 app.get('/api/tv/me/access', ppvTvRequireDevice, async (req, res) => {
     try {
-        const rows = await db.rows(`SELECT a.id, e.event_id AS event_id, a.scope_type, a.scope_key, a.source,
-                a.valid_from, a.valid_until, a.status, a.note,
-                e.company, e.show_name, e.title AS event_title, e.event_date, e.event_starts_at,
-                COALESCE(p.poster_url, e.poster_url) AS poster_url, e.watch_enabled,
-                p.name AS product_name, p.description AS product_description,
-                p.price_cents, p.billing_type
-            FROM public.ppv_entitlements a
-            JOIN public.ppv_events e ON (
-                (a.scope_type='event' AND e.event_id=a.event_id)
-                OR (a.scope_type IN ('show','team') AND lower(a.scope_key)=lower(e.company || ':' || COALESCE(e.show_name,'')))
-                OR (a.scope_type='company' AND lower(a.scope_key)=lower(e.company))
-            )
-            LEFT JOIN public.ppv_products p ON p.id=a.product_id
-            WHERE a.member_id=$1 AND a.status='active' AND a.valid_from<=NOW()
-              AND (a.valid_until IS NULL OR a.valid_until>NOW()) AND e.archived_at IS NULL
-            ORDER BY COALESCE(e.event_starts_at, e.event_date::timestamptz) ASC NULLS LAST`,
-            [String(req.ppvTvDevice.member_id)]);
-        return res.json({ success: true, access: rows });
+        const [grants, events] = await Promise.all([
+            db.rows(`SELECT a.id, a.member_id, a.member_name, a.event_id, a.scope_type, a.scope_key,
+                    a.source, a.valid_from, a.valid_until, a.status, a.note, a.product_id,
+                    a.coverage_rules AS entitlement_coverage_rules,
+                    p.scope_type AS product_scope_type, p.scope_key AS product_scope_key,
+                    p.event_id AS product_event_id, p.coverage_rules AS product_coverage_rules,
+                    p.name AS product_name, p.description AS product_description,
+                    p.price_cents, p.billing_type
+                FROM public.ppv_entitlements a
+                LEFT JOIN public.ppv_products p ON p.id = a.product_id
+                WHERE a.member_id=$1 AND a.status='active' AND a.valid_from<=NOW()
+                  AND (a.valid_until IS NULL OR a.valid_until>NOW())
+                ORDER BY a.created_at DESC LIMIT 500`, [String(req.ppvTvDevice.member_id)]),
+            db.rows(`SELECT * FROM public.ppv_events
+                WHERE archived_at IS NULL
+                ORDER BY COALESCE(event_starts_at, event_date::timestamptz) ASC NULLS LAST
+                LIMIT 1000`)
+        ]);
+        const access = [];
+        for (const event of events) {
+            const grant = grants.find(item => {
+                const snapshot = { ...item, coverage_rules: item.entitlement_coverage_rules };
+                const currentPlan = {
+                    ...item,
+                    scope_type: item.product_scope_type || item.scope_type,
+                    scope_key: item.product_scope_key || item.scope_key,
+                    event_id: item.product_event_id || item.event_id,
+                    coverage_rules: item.product_coverage_rules
+                };
+                return ppvEntitlementCoversEvent(snapshot, event) || ppvEntitlementCoversEvent(currentPlan, event);
+            });
+            if (!grant) continue;
+            access.push({
+                ...grant,
+                coverage_rules: normalizePpvCoverageRules(
+                    Array.isArray(grant.entitlement_coverage_rules) && grant.entitlement_coverage_rules.length
+                        ? grant.entitlement_coverage_rules : grant.product_coverage_rules
+                ),
+                event_id: event.event_id,
+                company: event.company,
+                show_name: event.show_name,
+                event_title: event.title,
+                event_type: event.event_type,
+                event_date: event.event_date,
+                event_starts_at: event.event_starts_at,
+                access_open_at: event.access_open_at,
+                access_close_at: event.access_close_at,
+                poster_url: event.poster_url,
+                watch_enabled: event.watch_enabled,
+                watch_ended_at: event.watch_ended_at,
+                archived_at: event.archived_at
+            });
+        }
+        res.set('Cache-Control', 'no-store');
+        return res.json({ success: true, access });
     } catch (err) {
         console.error('[JOJO TV] my access:', err.message);
         return res.status(503).json({ success: false, message: 'Não foi possível consultar os acessos desta conta.' });
     }
 });
-
 // Create the normal JOJOVendas PPV entry ticket for the linked member. Checkout,
 // price selection and payment confirmation remain on the existing purchase flow.
 app.post('/api/tv/purchase/start', ppvTvRequireDevice, async (req, res) => {
