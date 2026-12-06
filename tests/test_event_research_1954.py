@@ -167,6 +167,100 @@ class EventResearchEvidenceTests(unittest.TestCase):
                             and s['eventDate'] == '2026-10-30'
                             for s in result['sources']))
 
+    def test_tjpw_all_rise_yearless_article_date_ignores_premiere_and_publication(self):
+        title = "TJPW ALL RISE '26"
+        news = rss(
+            rss_item('Yuki Arai Gains Early Momentum Heading into All Rise',
+                     'https://news.google.com/rss/articles/arai-preview',
+                     'TJPW holds a preliminary show in Kasukabe on October 24 ahead of All Rise.',
+                     'Monthly Puroresu', 'monthlypuroresu.com',
+                     'Sat, 24 Oct 2026 10:00:00 GMT'),
+            rss_item('Uta Takami Challenges Suzume for the International Princess Title at TJPW All Rise',
+                     'https://news.google.com/rss/articles/uta-all-rise',
+                     'At TJPW All Rise, the title match is scheduled for November 8 at Korakuen Hall.',
+                     'Monthly Puroresu', 'monthlypuroresu.com',
+                     'Thu, 15 Oct 2026 08:00:00 GMT'),
+            rss_item('Shoko Nakajima Wins Princess of Princess Title at TJPW All Rise',
+                     'https://news.google.com/rss/articles/shoko-all-rise',
+                     'Results from TJPW All Rise on November 8, 2026 at Korakuen Hall in Tokyo.',
+                     'WrestlingNews', 'wrestlingnews.com',
+                     'Mon, 09 Nov 2026 08:00:00 GMT')
+        )
+        search_html = (
+            '<div class="MjjYud"><a href="https://www.cagematch.net/?id=1&amp;nr=467274">'
+            '<h3>TJPW All Rise &#39;26</h3></a><div>Korakuen Hall Tokyo</div></div>'
+        ).encode('utf-8')
+
+        def article(url):
+            if 'arai-preview' in url:
+                return {'text': 'Yuki Arai faces a rival at the preliminary TJPW event in Kasukabe on October 24. '
+                                'TJPW All Rise is upcoming in November.',
+                        'publicationDate': '2026-10-24'}
+            if 'uta-all-rise' in url:
+                return {'text': 'At TJPW All Rise, Uta Takami challenges Suzume for the title on November 8 at Korakuen Hall.',
+                        'publicationDate': '2026-10-15'}
+            return {'text': 'Results from TJPW All Rise on November 8, 2026 at Korakuen Hall in Tokyo.',
+                    'publicationDate': '2026-11-09'}
+
+        def blocked(url):
+            raise urllib.error.HTTPError(url, 307, 'Redirect', {}, None)
+
+        result = research_event(
+            'tjpw', {'title': title, 'publishedAt': '2026-10-15'},
+            fetcher=lambda query: news, search_fetcher=lambda query: search_html,
+            article_fetcher=article, cagematch_fetcher=blocked,
+            allow_verified_records=False
+        )
+        self.assertEqual(result['title'], "TJPW ALL RISE '26")
+        self.assertEqual(result['date'], '2026-11-08')
+        self.assertEqual(result['eventDate'], '2026-11-08')
+        self.assertEqual(result['uploadDate'], '2026-10-15')
+        self.assertEqual(result['venue'], 'Korakuen Hall')
+        self.assertEqual(result['city'], 'Tokyo')
+        self.assertEqual(result['country'], 'Japan')
+        self.assertEqual(result['cagematchId'], '467274')
+        self.assertEqual(result['eventType'], 'special')
+        self.assertNotEqual(result['date'], '2026-10-15')
+        self.assertNotEqual(result['date'], '2026-10-24')
+        self.assertTrue(any(s.get('publicationDate') == '2026-10-15'
+                            and s.get('eventDate') == '2026-11-08'
+                            for s in result['sources']))
+        self.assertFalse(any(s.get('eventDate') == '2026-10-24'
+                             for s in result['sources']))
+        self.assertTrue(any(error.startswith('CAGEMATCH:HTTPError')
+                            for error in result['errors']))
+
+    def test_tjpw_verified_record_fallback_requires_matching_edition(self):
+        empty = b'<?xml version="1.0"?><rss><channel></channel></rss>'
+        def blocked(url):
+            raise urllib.error.HTTPError(url, 307, 'Redirect', {}, None)
+        result = research_event(
+            'tjpw', {'title': "TJPW ALL RISE '26", 'publishedAt': '2026-10-15'},
+            fetcher=lambda query: empty, cagematch_fetcher=blocked,
+            allow_verified_records=True
+        )
+        self.assertEqual(result['date'], '2026-11-08')
+        self.assertEqual(result['venue'], 'Korakuen Hall')
+        self.assertEqual(result['city'], 'Tokyo')
+        self.assertEqual(result['country'], 'Japan')
+        self.assertEqual(result['cagematchId'], '467274')
+        self.assertEqual(result['confidence'], 'high')
+        self.assertTrue(any(s.get('domain', '').endswith('tjpw.jp')
+                            and s.get('eventDate') == '2026-11-08'
+                            for s in result['sources']))
+
+        other = research_event(
+            'tjpw', {'title': "TJPW ALL RISE '25"},
+            fetcher=lambda query: empty, cagematch_fetcher=blocked,
+            allow_verified_records=True
+        )
+        self.assertEqual(other['date'], '')
+        self.assertEqual(other['cagematchId'], '')
+
+    def test_yearless_date_requires_an_explicit_default_year(self):
+        self.assertEqual(extract_event_dates('November 8'), [])
+        self.assertEqual(extract_event_dates('November 8', 2026), ['2026-11-08'])
+
     def test_supported_explicit_date_formats(self):
         self.assertEqual(extract_event_dates('Held on October 30th, 2026'), ['2026-10-30'])
         self.assertEqual(extract_event_dates('30 October 2026'), ['2026-10-30'])
