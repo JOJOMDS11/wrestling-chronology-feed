@@ -21,6 +21,7 @@ on:
       - '.github/workflows/ppv-js-syntax.yml'
       - 'index.html'
       - 'tests/test-1950-ppv-subscription-plans.mjs'
+      - 'tests/test-1951-event-calendar-salas-restore.mjs'
   workflow_dispatch:
 permissions:
   contents: read
