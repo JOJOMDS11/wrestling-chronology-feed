@@ -78,6 +78,7 @@
     const eventId = String(product.event_id || '');
     const scopeKey = String(product.scope_key || '').trim().toLowerCase();
     const matches=accesses.filter(a => {
+      if (product.id && a.product_id && String(a.product_id)===String(product.id)) return true;
       if (eventId && String(a.event_id || '') === eventId) return true;
       if (String(a.scope_type || '') === String(product.scope_type || '') && String(a.scope_key || '').trim().toLowerCase() === scopeKey) return true;
       const rules=Array.isArray(a.coverage_rules)?a.coverage_rules:[];
@@ -118,7 +119,7 @@
   }
   function stateFor(product) {
     const grant = accessFor(product);
-    if (!grant) return { owned:false, state:'buy', grant:null };
+    if (!grant) return Number(product.price_cents)===0 ? { owned:false, state:'free', grant:null } : { owned:false, state:'buy', grant:null };
     const open = opensAt(product);
     const closes = [product.access_close_at, grant.valid_until].filter(Boolean)
       .map(value=>({value,stamp:new Date(value).getTime()})).filter(item=>Number.isFinite(item.stamp)).sort((a,b)=>a.stamp-b.stamp);
@@ -246,7 +247,7 @@
     const label=document.createElement('span');label.textContent=`Página ${page} de ${max}`;
     const next=document.createElement('button');next.type='button';next.textContent='Próxima →';next.disabled=page>=max;next.addEventListener('click',()=>{page++;render()});
     pager.append(prev,label,next);content.append(pager);
-    const note=document.createElement('p');note.className='jojo-ppv-legal';note.textContent='O pagamento é processado pela JOJOVendas. O acesso é vinculado à sua conta JOJO Library e liberado somente após a confirmação do Mercado Pago.';content.append(note);
+    const note=document.createElement('p');note.className='jojo-ppv-legal';note.textContent='Ofertas pagas: acesso liberado após confirmação do Mercado Pago. Ofertas R$ 0,00: qualquer membro ativo da JOJO Library pode liberar sem pagamento.';content.append(note);
     timer=setInterval(updateCountdowns,1000);
   }
   function makeCard(product) {
@@ -266,9 +267,10 @@
     const description=document.createElement('p');description.className='jojo-ppv-description';description.textContent=product.description||'Acesso digital vinculado à sua conta JOJO.';
     const eventTimer=eventCountdown(product);if(eventTimer){const eventCountdownEl=document.createElement('p');eventCountdownEl.className='jojo-ppv-event-countdown';eventCountdownEl.dataset.eventCountdown=String(product.id||'');eventCountdownEl.textContent='⏳ '+eventTimer;body.append(eventCountdownEl);}
     const footer=document.createElement('div');footer.className='jojo-ppv-footer';
-    const price=document.createElement('strong');price.className='jojo-ppv-price';price.textContent=product.isOwnedHistory?'Acesso ativo':money(product.price_cents);
+    const price=document.createElement('strong');price.className='jojo-ppv-price';price.textContent=product.isOwnedHistory?'Acesso ativo':Number(product.price_cents)===0?'GRÁTIS':money(product.price_cents);
     const action=document.createElement('button');action.type='button';action.className='jojo-ppv-action';action.dataset.action=state.state;
     if(state.state==='buy'){action.textContent='Comprar acesso';action.addEventListener('click',()=>beginCheckout(product,action));}
+    else if(state.state==='free'){action.textContent='Acessar gratuitamente';action.addEventListener('click',()=>claimFreeAccess(product,action));}
     else if(state.state==='waiting'){action.textContent='Acesso adquirido';action.disabled=true;}
     else if(state.state==='watch'){action.textContent='▶ Assistir agora';action.addEventListener('click',()=>openWatch(product,action));}
     else if(state.state==='closed'){action.textContent='Acesso encerrado';action.disabled=true;}
@@ -277,7 +279,8 @@
     footer.append(price,action);body.append(title,details,description);
     const status=document.createElement('div');status.className='jojo-ppv-access-state';
     if(isLiveNow(product)){const live=document.createElement('span');live.className='jojo-ppv-live-inline';live.textContent='● TRANSMISSÃO AO VIVO AGORA';status.append(live);}
-    if(state.state==='waiting'){status.innerHTML=`<span class="jojo-ppv-owned-badge">✓ Compra confirmada</span><span class="jojo-ppv-timer" data-countdown="${esc(state.opensAt)}">${esc(countdown(state.opensAt))}</span><small>Até a abertura do acesso</small>`;}
+    if(state.state==='free'){status.innerHTML='<span class="jojo-ppv-owned-badge">✓ Gratuito para membros JOJO</span><small>Sem PIX e sem cobrança. Clique em “Acessar gratuitamente” para liberar na sua conta.</small>';}
+    else if(state.state==='waiting'){status.innerHTML=`<span class="jojo-ppv-owned-badge">✓ Compra confirmada</span><span class="jojo-ppv-timer" data-countdown="${esc(state.opensAt)}">${esc(countdown(state.opensAt))}</span><small>Até a abertura do acesso</small>`;}
     else if(state.state==='watch')status.innerHTML=`<span class="jojo-ppv-owned-badge">✓ Acesso adquirido</span>${state.closesAt?`<span class="jojo-ppv-timer" data-access-countdown="${esc(state.closesAt)}">${esc(countdown(state.closesAt))}</span><small>Tempo restante do acesso</small>`:''}`;
     else if(state.state==='closed')status.innerHTML='<span class="jojo-ppv-closed-badge">Período de acesso encerrado</span>';
     else if(state.state==='owned')status.innerHTML=`<span class="jojo-ppv-owned-badge">✓ Compra confirmada</span>${state.closesAt?`<span class="jojo-ppv-timer" data-access-countdown="${esc(state.closesAt)}">${esc(countdown(state.closesAt))}</span><small>Tempo restante do acesso</small>`:'<small>A oferta está sem expiração configurada; não há contagem regressiva de término.</small>'}<small>O JOJO WATCH deste evento ainda está sendo configurado.</small>`;
@@ -301,6 +304,25 @@
       if(product && (card.dataset.accessState!==stateFor(product).state || card.classList.contains('is-live')!==isLiveNow(product)))transition=true;
     });
     if(transition)render();
+  }
+  async function claimFreeAccess(product,button){
+    const token=memberToken();
+    if(!token){alert('Entre na sua conta JOJO Library para liberar o acesso gratuito.');return;}
+    const old=button.textContent;button.disabled=true;button.textContent='Liberando acesso grátis…';
+    try{
+      const data=await request('/api/ppv/library/free-access',{
+        method:'POST',
+        headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},
+        body:JSON.stringify({product_id:product.id})
+      });
+      await loadCatalog();
+      alert(data.already
+        ? 'Este acesso gratuito já estava liberado na sua conta.'
+        : 'Acesso gratuito liberado! Não foi gerado PIX nem cobrança. O botão de assistir ficará disponível conforme o horário e a configuração do JOJO WATCH.');
+    }catch(error){
+      alert(error.message||'Não foi possível liberar o acesso gratuito.');
+      button.disabled=false;button.textContent=old;
+    }
   }
   async function beginCheckout(product,button){
     const token=memberToken();if(!token){alert('Sua sessão JOJO Library não está válida. Saia e entre novamente.');return;}

@@ -98,11 +98,14 @@
         .filter(input=>input.checked!==(input.dataset.initialChecked==='true'))
         .map(input=>({product_id:input.dataset.eventSubscription,include:input.checked}));
       if(subscriptionLinks.length)await request('/api/library/ppv-admin/events/coverage',{method:'POST',body:JSON.stringify({event_id:saved.event_id,subscriptions:subscriptionLinks})});
+      let createdEventOffer=false,createdFreeEventOffer=false;
       if($('jojoPpvCreateOffer')?.checked){
         const mode=$('jojoPpvEventOfferType').value,company=String(saved.company||payload.company||'').trim().toLowerCase(),showName=String(saved.show_name||payload.show_name||'').trim();
-        const price=Number(String($('jojoPpvEventOfferPrice').value||'').replace(',','.'));
+        const rawPrice=String($('jojoPpvEventOfferPrice').value||'').trim();
+        if(!rawPrice)throw Error('Evento salvo. Informe o preço. Use 0,00 para liberar gratuitamente.');
+        const price=Number(rawPrice.replace(',','.'));
         if(!company)throw Error('Evento salvo. Informe a empresa antes de criar a oferta.');
-        if(!Number.isFinite(price)||price<1)throw Error('Evento salvo. O preço mínimo da oferta é R$ 1,00.');
+        if(!Number.isFinite(price)||price<0)throw Error('Evento salvo. O preço não pode ser negativo. Use R$ 0,00 para liberar gratuitamente.');
         const subscription=mode!=='single',months=Number($('jojoPpvEventOfferMonths').value||1);
         if(mode==='show'&&!showName)throw Error('Evento salvo. Informe programa/brand para criar esta assinatura.');
         if(subscription&&(!Number.isInteger(months)||months<1||months>120))throw Error('Evento salvo. A duração da assinatura deve ser de 1 a 120 meses.');
@@ -115,9 +118,12 @@
           event_id:mode==='single'?saved.event_id:null,event_date:mode==='single'?String(saved.event_date||payload.event_date).slice(0,10):null,
           scope_key:scopeKey,price_brl:price,access_days:null,access_months:subscription?months:null,image_url:saved.poster_url||payload.poster_url||null
         })});
+        createdEventOffer=true;createdFreeEventOffer=price===0;
       }
       $('jojoPpvEventDialog').close();await load();
-      status($('jojoPpvCreateOffer')?.checked?'Evento salvo e oferta criada. Configure/inicie a transmissão separadamente.':(saved.watch_url?'Evento salvo. Link reservado: '+saved.watch_url:'Evento salvo. Configure JOJO_WATCH_URL no backend para gerar o endereço do Watch.'));
+      status(createdEventOffer
+        ? (createdFreeEventOffer?'Evento salvo e oferta gratuita criada. Qualquer membro ativo da JOJO Library poderá liberar o acesso sem PIX. Configure/inicie a transmissão separadamente.':'Evento salvo e oferta criada. Configure/inicie a transmissão separadamente.')
+        : (saved.watch_url?'Evento salvo. Link reservado: '+saved.watch_url:'Evento salvo. Configure JOJO_WATCH_URL no backend para gerar o endereço do Watch.'));
     }catch(e){$('jojoPpvEventFeedback').textContent=e.message}finally{if(b)b.disabled=false}
   });
   $('jojoPpvGrantCancel')?.addEventListener('click',()=> $('jojoPpvGrantDialog').close());
@@ -186,8 +192,10 @@
     try{
       syncNewProductMode('init');
       const scope=$('jojoPpvScope').value,billing=$('jojoPpvBilling').value;
-      const price=Number(String($('jojoPpvPrice').value).replace(',','.'));
-      if(!Number.isFinite(price)||price<1)throw Error('O preço mínimo da oferta é R$ 1,00.');
+      const rawPrice=String($('jojoPpvPrice').value||'').trim();
+      if(!rawPrice)throw Error('Informe o preço. Use 0,00 para liberar gratuitamente.');
+      const price=Number(rawPrice.replace(',','.'));
+      if(!Number.isFinite(price)||price<0)throw Error('O preço não pode ser negativo. Use R$ 0,00 para liberar gratuitamente.');
       if(billing==='single'&&!$('jojoPpvProductEvent').value)throw Error('Selecione o evento para a compra única.');
       const coverageRules=scope==='custom'?collectCoverage('jojoPpvCoverageOptions'): [];
       if(billing==='subscription'){
@@ -212,7 +220,7 @@
         image_url:httpsUrl($('jojoPpvImage')?.value||'')||null,
         price_brl:$('jojoPpvPrice').value,access_days:accessDays,access_months:billing==='subscription'?months:null
       })});
-      event.target.reset();syncNewProductMode('init');await load();status('Oferta criada e vinculada à programação.');
+      event.target.reset();syncNewProductMode('init');await load();status(price===0?'Oferta gratuita criada. Qualquer membro JOJO ativo poderá liberar o acesso sem PIX.':'Oferta criada e vinculada à programação.');
     }catch(e){status(e.message,true)}finally{if(b)b.disabled=false}
   });
   ['jojoPpvProductName','jojoPpvProductEvent','jojoPpvScopeKey','jojoPpvPrice','jojoPpvDays','jojoPpvMonths','jojoPpvProductDescription','jojoPpvImage'].forEach(id=>{
