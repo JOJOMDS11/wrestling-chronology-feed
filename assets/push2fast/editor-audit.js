@@ -1,4 +1,4 @@
-import {youkuSpec,youkuSource,biliSpec,biliSource,vkSpec,vkSource,normalizedVideo,mountVideoSelector} from './video38.js?v=2026120401';
+import {youkuSpec,youkuSource,biliSpec,biliSource,vkSpec,vkSource,normalizedVideo,mountVideoSelector} from './video38.js?v=20261206bilibiliarchive1';
 import {linkGroup,searchOptions} from './free-search.js?v=2026120242';
 import {dailymotionSpec} from './dailymotion.js?v=20116';
 import {mountDmTools,previewDmCandidate} from './partial-matches.js?v=2026120242';
