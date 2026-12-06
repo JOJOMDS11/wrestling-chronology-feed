@@ -37,6 +37,12 @@ on:
   pull_request:
     paths:
       - 'assets/push2fast/watchparty-ui.js'
+      - 'assets/push2fast/explore21.js'
+      - 'assets/push2fast/notes-rc6.js'
+      - 'assets/push2fast/live-admin1941.js'
+      - 'assets/push2fast/ppv-admin.js'
+      - 'assets/push2fast/admin1937.js'
+      - 'assets/push2fast/css/admin1938.css'
       - 'assets/push2fast/party21.js'
       - 'assets/push2fast/css/watchparty-ui.css'
       - 'assets/push2fast/css/player-readable.css'
@@ -76,6 +82,11 @@ jobs:
           set -euo pipefail
           for file in \
             assets/push2fast/watchparty-ui.js \
+            assets/push2fast/explore21.js \
+            assets/push2fast/notes-rc6.js \
+            assets/push2fast/live-admin1941.js \
+            assets/push2fast/ppv-admin.js \
+            assets/push2fast/admin1937.js \
             assets/push2fast/community.js \
             assets/push2fast/core.js \
             assets/push2fast/live.js \

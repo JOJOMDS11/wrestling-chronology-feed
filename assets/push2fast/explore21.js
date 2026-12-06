@@ -99,8 +99,12 @@ export function mountWrestlerSearch(R,host,playMatch){
     const id=++request,token=R.jojoMemberSession?.token;
     status.textContent='Consultando cards e lutas da biblioteca…';
     try{
-      const data=await R.jojoAccount('community_mega21_explore',{q:selected,exact:true,year:year.value,company:company.value,
-        sort:scoresHidden()&&['won','cage','jojo'].includes(order.value)?'recent':order.value,videoOnly:videos.checked,offset:target});
+      let timeoutId;
+      const data=await Promise.race([
+        R.jojoAccount('community_mega21_explore',{q:selected,exact:true,year:year.value,company:company.value,
+          sort:scoresHidden()&&['won','cage','jojo'].includes(order.value)?'recent':order.value,videoOnly:videos.checked,offset:target}),
+        new Promise((_,reject)=>{timeoutId=setTimeout(()=>reject(new Error('A consulta levou mais de 20 segundos. Confira a conexão com a API e tente novamente.')),20000);})
+      ]).finally(()=>clearTimeout(timeoutId));
       if(id!==request||token!==R.jojoMemberSession?.token||!host.isConnected)return;
       offset=target;
 
@@ -109,7 +113,11 @@ export function mountWrestlerSearch(R,host,playMatch){
         ?data.total+' lutas encontradas · página '+(Math.floor(offset/25)+1)
         :'Nenhuma luta corresponde aos filtros.';
       nav.hidden=data.total<=25;prev.disabled=offset===0;next.disabled=offset+25>=data.total;
-    }catch(error){if(id===request&&host.isConnected&&!aborted(error))status.textContent=error.message;}
+    }catch(error){if(id===request&&host.isConnected){
+        if(token!==R.jojoMemberSession?.token)status.textContent='Sua sessão mudou durante a consulta. Entre novamente e tente buscar as lutas.';
+        else if(aborted(error))status.textContent='A consulta foi interrompida pelo navegador. Clique em “Buscar lutas” para tentar novamente.';
+        else status.textContent=error?.message||'Não foi possível consultar as lutas. Tente novamente.';
+      }}
   }
   form.onsubmit=event=>{event.preventDefault();fetchRows()};
   const aborted=error=>error?.name==='AbortError'||/^signal is aborted(?: without reason)?$/i.test(error?.message||'');

@@ -48,11 +48,13 @@ test('SALAS creates a simple friend room with only its name; videos are selected
   assert.match(watchUi, /NOME DA SALA/);
   assert.match(watchUi, /nameLabel\.append\(E\('span', '', 'NOME DA SALA'\), name\)/);
   assert.doesNotMatch(watchUi, /startAt\.type = 'datetime-local'|DIA E HORÁRIO · BRASÍLIA|source\.placeholder = 'Cole o link do YouTube/);
-  assert.match(watchUi, /is_private: true/);
+  assert.match(watchUi, /is_private: privacy\.value !== 'public'/);
+  assert.match(watchUi, /Pública · aparece na lista de salas/);
+  assert.match(watchUi, /SENHA \(OPCIONAL\)/);
   assert.match(watchUi, /Agora escolha um vídeo do acervo/);
-  assert.match(watchUi, /password: ''/);
+  assert.match(watchUi, /password: secret/);
   assert.match(watchUi, /password: joinPassword\.value/);
-  assert.match(watch, /watchparty-ui\.js\?v=20261206roomcreate1/);
+  assert.match(watch, /watchparty-ui\.js\?v=20261206megapatch1/);
 });
 
 test('PPVs ended by auto-close move to the public archive and are removed from active offers', () => {

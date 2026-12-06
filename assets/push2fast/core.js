@@ -1,6 +1,6 @@
 import {selectiveCompanies} from './selective40.js?v=20261205reviewfix1';
 import {installSpoilerGuard} from './spoiler32.js?v=2026120232';
-import {mountAdmin1937} from './admin1937.js?v=2026120402';
+import {mountAdmin1937} from './admin1937.js?v=20261206megapatch1';
 import {installShare,incomingLink} from './share.js?v=20116';
 import {installGarimpo} from './garimpo.js?v=2026120242';
 import {installPartial} from './partial-matches.js?v=20261204autolink2';
@@ -10,9 +10,9 @@ import {create_home} from './home.js?v=20261205configpaths1';
 import {create_player} from './player.js?v=20261205configpaths1';
 import {create_catalogue} from './catalogue.js?v=20261205eventthumb1';
 import {create_editor_audit} from './editor-audit.js?v=20261205configpaths1';
-import {create_live} from './live.js?v=20261206liveparty1';
+import {create_live} from './live.js?v=20261206megapatch1';
 import {create_account} from './account.js?v=20261205referralhub3';
-import {create_community} from './community.js?v=20261205wpcreate3';
+import {create_community} from './community.js?v=20261206megapatch1';
 
 installSpoilerGuard();
 (function(){'use strict';
