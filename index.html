@@ -151,7 +151,7 @@
       <label class="checklabel"><input type="checkbox" id="jojoPpvCreateOffer"> Criar oferta junto com este evento</label>
       <div id="jojoPpvEventOfferFields" hidden>
         <label>Tipo de oferta<select id="jojoPpvEventOfferType"><option value="single">PPV avulso · somente este evento</option><option value="show">Assinatura desta brand/programa</option><option value="company">Assinatura da empresa · todos os shows</option></select></label>
-        <label>Preço (R$)<input id="jojoPpvEventOfferPrice" type="number" min="0" max="10000" step="0.01" value="1.00" placeholder="0,00 = gratuito"></label>
+        <label>Preço (R$)<input id="jojoPpvEventOfferPrice" type="number" min="0" max="10000" step="0.01" value="1.00" placeholder="0,00 = gratuito" required></label>
         <label id="jojoPpvEventOfferMonthsWrap" hidden>Duração da assinatura (meses)<input id="jojoPpvEventOfferMonths" type="number" min="1" max="120" value="1"></label>
         <label class="wide">Descrição da oferta (opcional)<textarea id="jojoPpvEventOfferDescription" maxlength="2000" rows="2" placeholder="A descrição padrão será montada automaticamente."></textarea></label>
         <p class="wide jojo-ppv-admin-help" id="jojoPpvEventOfferHelp">Cria uma compra única vinculada somente ao evento que você está cadastrando.</p>
