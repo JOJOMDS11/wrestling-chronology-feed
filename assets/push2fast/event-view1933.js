@@ -37,14 +37,14 @@ export function renderEventRegistry(R,root,r,available,ratings,full,onPlay,onSea
   if(m.stipulation)body.append(E('small','jc-note',m.stipulation));
   actions.append(scores(m),B('▶ Assistir luta',()=>{if(valid())onPlay(video)},'act primary'));
   if(R.jojoIsAdmin()&&video.editable===true){
-   actions.append(B('🗑 Excluir luta',async()=>{
+   const removeButton=B('🗑 Excluir luta',async()=>{
     if(!valid()||!confirm('Excluir esta luta individual vinculada ao show? Esta ação remove o vínculo do card da biblioteca.'))return;
-    const removeButton=actions.querySelector('[data-remove-match="'+String(video.id).replace(/["\\]/g,'')+'"]');
-    if(removeButton)removeButton.disabled=true;
+    removeButton.disabled=true;
     try{await onRemove(video);}
-    catch(error){if(valid())alert('Não foi possível excluir a luta: '+(error?.message||error));if(removeButton)removeButton.disabled=false;}
-   },'act danger'));
-   actions.lastElementChild.dataset.removeMatch=String(video.id);
+    catch(error){if(valid())alert('Não foi possível excluir a luta: '+(error?.message||error));removeButton.disabled=false;}
+   },'act danger');
+   removeButton.dataset.removeMatch=String(video.id);
+   actions.append(removeButton);
   }
   row.append(thumb,body,actions);list.append(row);
  }
