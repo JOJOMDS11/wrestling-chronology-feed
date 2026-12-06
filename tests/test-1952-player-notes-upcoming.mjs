@@ -25,7 +25,7 @@ test('player can globally hide and restore shows without deleting the catalogue 
   assert.match(partial, /hidden:true/);
   assert.match(partial, /Restaurar shows excluídos da Biblioteca/);
   assert.match(partial, /hidden:false/);
-  assert.match(partial, /restorePanel\\.append\\(restoreRows\\)/);
+  assert.match(partial, /restorePanel\.append\(restoreRows\)/);
   assert.match(catalogue, /api\/library\/catalog\/hidden-events/);
   assert.match(catalogue, /hiddenKeys\.has\(String\(\(0,__jojoRuntime\.watchId\)\(item\)\)\)/);
   assert.match(server, /app\.post\('\/api\/library\/catalog\/hidden-events', ppvLibraryAuth\(true\)/);
@@ -57,7 +57,7 @@ test('server PPV sync imports future rows and skips past events without creating
 
 test('Ratings FREE explains ambiguous events and distinguishes approvals from actual linked notes', () => {
   assert.match(ratings, /ambiguous_event:'Evento duplicado\/ambíguo: exige vinculação manual'/);
-  assert.match(ratings, /Aguardar[a-zA-Z ]*confirmação de vínculo com os cards/);
+  assert.match(ratings, /Aguardando confirmação de vínculo com os cards/);
   assert.match(ratings, /not confirmed|não confirmou novas notas vinculadas|não confirmou/);
   assert.match(ratings, /ratings_status/);
   assert.match(ratings, /efetivamente vinculada/);
