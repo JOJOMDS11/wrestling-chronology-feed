@@ -26,6 +26,8 @@ test('admin forms reject only negative prices, not free offers', () => {
 });
 
 test('server saves zero-cent PPV products and blocks negative prices', () => {
+  assert.match(server, /const hasPrice = priceRaw != null && String\(priceRaw\)\.trim\(\) !== ''/);
+  assert.match(admin, /if\(!rawPrice\)/);
   assert.match(server, /cents < 0/);
   assert.doesNotMatch(server, /cents < 100/);
 });
