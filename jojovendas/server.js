@@ -136,6 +136,34 @@ async function ppvRequireSession(req, res, next) {
 }
 function ppvSafeText(v, max = 255) { return String(v || '').trim().slice(0, max); }
 
+let ppvCoverageSchemaReady = false;
+let ppvCoverageSchemaPromise = null;
+async function ppvEnsureCoverageSchema() {
+    if (ppvCoverageSchemaReady) return true;
+    if (ppvCoverageSchemaPromise) return ppvCoverageSchemaPromise;
+    ppvCoverageSchemaPromise = db.tx(async client => {
+        await client.query("ALTER TABLE public.ppv_events ADD COLUMN IF NOT EXISTS event_type VARCHAR(20) NOT NULL DEFAULT 'weekly'");
+        await client.query("ALTER TABLE public.ppv_products ADD COLUMN IF NOT EXISTS coverage_rules JSONB NOT NULL DEFAULT '[]'::jsonb");
+        await client.query("ALTER TABLE public.ppv_entitlements ADD COLUMN IF NOT EXISTS coverage_rules JSONB NOT NULL DEFAULT '[]'::jsonb");
+        await client.query("UPDATE public.ppv_events SET event_type='ppv' WHERE event_type='weekly' AND lower(concat_ws(' ',show_name,title)) ~* '(ppv|pay per view|premium live event|\\\\mple\\\\M)'");
+        await client.query("ALTER TABLE public.ppv_products DROP CONSTRAINT IF EXISTS ppv_products_scope_type_check");
+        await client.query("ALTER TABLE public.ppv_products ADD CONSTRAINT ppv_products_scope_type_check CHECK (scope_type IN ('event','show','team','company','custom'))");
+        await client.query("ALTER TABLE public.ppv_entitlements DROP CONSTRAINT IF EXISTS ppv_entitlements_scope_type_check");
+        await client.query("ALTER TABLE public.ppv_entitlements ADD CONSTRAINT ppv_entitlements_scope_type_check CHECK (scope_type IN ('event','show','team','company','custom'))");
+        await client.query("CREATE INDEX IF NOT EXISTS idx_ppv_products_coverage_rules ON public.ppv_products USING GIN (coverage_rules)");
+        await client.query("CREATE INDEX IF NOT EXISTS idx_ppv_entitlements_coverage_rules ON public.ppv_entitlements USING GIN (coverage_rules)");
+    }).then(() => {
+        ppvCoverageSchemaReady = true;
+        return true;
+    }).catch(err => {
+        console.error('[PPV] Não foi possível aplicar a migração de cobertura:', err.message);
+        throw err;
+    }).finally(() => {
+        ppvCoverageSchemaPromise = null;
+    });
+    return ppvCoverageSchemaPromise;
+}
+
 async function ppvArchiveEndedEvents() {
     const rows = await db.rows("UPDATE public.ppv_events SET sale_enabled=FALSE,watch_enabled=FALSE,archived_at=COALESCE(archived_at,access_close_at,watch_ended_at,NOW()),updated_at=NOW() WHERE archived_at IS NULL AND ((access_close_at IS NOT NULL AND access_close_at<=NOW()) OR (watch_ended_at IS NOT NULL AND watch_ended_at<=NOW())) RETURNING event_id");
     return rows.length;
@@ -742,6 +770,7 @@ app.get('/api/ppv/health', async (_req, res) => {
 
 app.get('/api/ppv/catalog', async (_req, res) => {
     try {
+        await ppvEnsureCoverageSchema();
         await ppvArchiveEndedEvents();
         const products = await db.rows("SELECT p.id,p.product_code,p.name,p.description,p.billing_type,p.scope_type,p.scope_key,p.event_id,p.price_cents,p.access_days,p.access_months,p.coverage_rules,p.image_url AS product_image_url,p.image_url,e.company,e.show_name,e.event_type,e.title AS event_title,e.event_date,e.event_starts_at,e.access_open_at,e.access_close_at,e.watch_ended_at,e.archived_at,e.publish_at,e.featured,e.display_order,e.watch_enabled,COALESCE(p.poster_url,e.poster_url) AS poster_url,e.library_card_id,e.wikipedia_url,e.source_status FROM public.ppv_products p LEFT JOIN public.ppv_events e ON e.event_id=p.event_id WHERE p.active=TRUE AND p.deleted_at IS NULL AND (p.event_id IS NULL OR (e.sale_enabled=TRUE AND e.archived_at IS NULL AND (e.access_close_at IS NULL OR e.access_close_at>NOW()) AND (e.watch_ended_at IS NULL OR e.watch_ended_at>NOW()))) AND (e.publish_at IS NULL OR e.publish_at<=NOW()) ORDER BY e.featured DESC,e.display_order ASC,e.event_starts_at ASC NULLS LAST,e.event_date ASC NULLS LAST,p.created_at DESC");
         res.set('Cache-Control', 'public, max-age=30, stale-while-revalidate=60');
@@ -1380,6 +1409,7 @@ app.post('/api/tv/cleanup-pairings', requireCleanupAuth, async (_req, res) => {
 // Library: the member can see their entitlements without creating a separate PPV cookie.
 app.get('/api/ppv/library/my-access', ppvLibraryAuth(false), async (req, res) => {
     try {
+        await ppvEnsureCoverageSchema();
         await ppvArchiveEndedEvents();
         const grants = await db.rows(\`SELECT a.id, a.member_id, a.member_name, a.event_id, a.scope_type, a.scope_key,
                 a.coverage_rules, a.source, a.valid_from, a.valid_until, a.status, a.note, a.product_id,
@@ -1440,6 +1470,7 @@ app.get('/api/library/events/catalog', async (_req, res) => {
 // Library Admin: dashboard, event scheduling, offers, access history and random Watch links.
 app.get('/api/library/ppv-admin/dashboard', ppvLibraryAuth(true), async (_req, res) => {
     try {
+        await ppvEnsureCoverageSchema();
         await ppvArchiveEndedEvents();
         const events = await db.rows(\`SELECT e.*, COUNT(DISTINCT p.id) FILTER (WHERE p.deleted_at IS NULL)::int AS product_count
             FROM public.ppv_events e LEFT JOIN public.ppv_products p ON p.event_id = e.event_id
