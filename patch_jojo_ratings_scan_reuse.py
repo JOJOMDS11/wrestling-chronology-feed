@@ -28,6 +28,28 @@ def patch_ratings(source):
     if RATINGS_MARK in source:
         return source, False
 
+    # scan() used to JSON-decode every mass10_notes payload twice. Preview is
+    # still one global identity scan, so decode once and reuse the parsed object.
+    source = replace_once(
+        source,
+        "    raw=list(db.execute(q))\n",
+        "    raw=[(event,mid,json.loads(payload),co,day,title,label)\\n"
+        "         for event,mid,payload,co,day,title,label in db.execute(q)]\\n",
+        "jojo_ratings23.py parse note payload once",
+    )
+    source = replace_once(
+        source,
+        "        for ev in json.loads(payload).get('evidence',[]):\n",
+        "        for ev in payload.get('evidence',[]):\n",
+        "jojo_ratings23.py reuse parsed payload for identity pass",
+    )
+    source = replace_once(
+        source,
+        "        p=json.loads(payload)\n",
+        "        p=payload\n",
+        "jojo_ratings23.py reuse parsed payload for candidate pass",
+    )
+
     start = "def preview(db,source,field):\n"
     end = "\n\n# JOJO_RATINGS_DIRECT_PUBLISH_V1\n"
     if source.count(start) != 1 or source.count(end) != 1:
