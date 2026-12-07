@@ -94,7 +94,8 @@ function titleScore(expected,found,company){
  const rightSet=new Set(right),intersection=new Set(left.filter(token=>rightSet.has(token))).size;
  const coverage=intersection/left.length;
  const dice=(2*intersection)/(left.length+right.length);
- return Math.max(coverage,dice*.85);
+ const reverseCoverage=intersection/right.length;
+ return Math.max(coverage,reverseCoverage,dice*.85);
 }
 function ratedKey(item){
  const company=String(item.company||item._company||'').toLowerCase();
@@ -117,11 +118,35 @@ function hasSavedCagematchEventRating(item){
    url.searchParams.get('id')==='1'&&/^\d+$/.test(url.searchParams.get('nr')||'');
  }catch{return false;}
 }
+
+function top100ProgressKey(listName){
+ const slug=norm(listName||'Top 100 - only Pay Per Views').replace(/\s+/g,'-').slice(0,90)||'top-100';
+ return 'jojo_cagematch_top100_saved_v1_'+slug;
+}
+export function loadCagematchTop100SavedIds(listName,storage=globalThis.localStorage){
+ try{
+  const saved=JSON.parse(storage?.getItem(top100ProgressKey(listName))||'{}')?.saved||{};
+  return new Set(Object.keys(saved).filter(id=>/^\d+$/.test(id)));
+ }catch{return new Set();}
+}
+export function rememberCagematchTop100Saved(listName,item,storage=globalThis.localStorage){
+ const id=String(item?.cagematchEventId||'');
+ if(!/^\d+$/.test(id))return false;
+ try{
+  const key=top100ProgressKey(listName),data=JSON.parse(storage?.getItem(key)||'{}');
+  data.version=1;data.list=String(listName||'Top 100 - only Pay Per Views');
+  data.saved=data.saved&&typeof data.saved==='object'?data.saved:{};
+  data.saved[id]={eventId:String(item.event_id||''),company:String(item.company||''),date:String(item.date||''),
+   title:String(item.title||''),score:Number(item.score),votes:Number(item.votes),savedAt:new Date().toISOString()};
+  storage?.setItem(key,JSON.stringify(data));return true;
+ }catch{return false;}
+}
+
 function isPpv(item,R){
  try{if(typeof R?.isPpv==='function'&&R.isPpv(item))return true;}catch{}
  return String([item.kind,item.type,item.show,item.title,item.description].join(' ')).toLowerCase().match(/\b(ppv|ple|pay per view|premium live event)\b/)!==null;
 }
-export function selectCagematchTop100Candidates(records,catalogRows,existingRows,codes,limit=20,watchIdFn=null){
+export function selectCagematchTop100Candidates(records,catalogRows,existingRows,codes,limit=20,watchIdFn=null,savedCagematchIds=new Set()){
  const ratedRows=(existingRows||[]).filter(isCagematchEventRating);
  const ratedIds=new Set(),ratedKeys=new Set(),ratedCagematchIds=new Set();
  for(const item of ratedRows){
@@ -143,6 +168,7 @@ export function selectCagematchTop100Candidates(records,catalogRows,existingRows
   const cageId=String(record.cagematchEventId||'');
   if(!cageId||usedCagematch.has(cageId))continue;
   usedCagematch.add(cageId);
+  if(savedCagematchIds?.has?.(cageId)){alreadyRated++;continue;}
   const company=companyForRecord(record,codes);
   const date=toIsoDate(record.date);
   if(!company||!date){notInCatalog++;continue;}
@@ -163,9 +189,10 @@ export function selectCagematchTop100Candidates(records,catalogRows,existingRows
   const dedupeKey=company+'|'+date+'|'+cmNorm(event.title);
   if(usedEvents.has(dedupeKey)){alreadyRated++;continue;}
   usedEvents.add(dedupeKey);
-  eligible.push({id,company,title:String(event.title),date});
+  eligible.push({id,company,title:String(event.title),date,cagematchEventId:cageId,sourceTitle:record.title,sourceDate:record.date});
  }
- return {events:eligible.slice(0,Math.max(1,Math.min(20,Number(limit)||20))),eligibleTotal:eligible.length,alreadyRated,notInCatalog,ambiguous,scanned:records.length};
+ const cap=Math.max(1,Math.min(20,Number(limit)||20));
+ return {events:eligible.slice(0,cap),allEvents:eligible,eligibleTotal:eligible.length,alreadyRated,notInCatalog,ambiguous,scanned:records.length};
 }
 async function loadCatalog(R,records,status){
  const codes=[...new Set(records.map(record=>companyForRecord(record,R.codes||[])).filter(Boolean))];
@@ -194,6 +221,32 @@ export async function syncCagematchEventThenSave(R,event,item){
   votes:item.votes,cageVotes:item.votes,provider:'CAGEMATCH',cagematchEventId:item.cagematchEventId
  });
 }
+
+export async function filterPreviouslySavedCagematchEvents(R,candidates,listName,savedIds=new Set(),limit=20,storage=globalThis.localStorage){
+ const selected=[],known=new Set(savedIds||[]);let remoteSaved=0,checked=0;
+ for(const item of candidates||[]){
+  const cageId=String(item.cagematchEventId||'');
+  if(!cageId||known.has(cageId))continue;
+  let detail=null;
+  try{detail=await R.jcCall('event',{id:item.id});}
+  catch(error){
+   const message=String(error?.message||error||'');
+   if(!/evento não sincronizado|evento não encontrado|event not found|not synchronized/i.test(message))throw error;
+  }
+  checked++;
+  const eventDetail=detail?.event||detail;
+  if(eventDetail&&hasSavedCagematchEventRating(eventDetail)){
+   known.add(cageId);remoteSaved++;
+   rememberCagematchTop100Saved(listName,{cagematchEventId:cageId,event_id:item.id,
+    company:item.company,date:item.date,title:item.title,score:eventDetail.cage?.score,votes:eventDetail.cage?.votes},storage);
+   continue;
+  }
+  selected.push(item);
+  if(selected.length>=Math.max(1,Math.min(20,Number(limit)||20)))break;
+ }
+ return {events:selected,remoteSaved,checked,savedIds:known};
+}
+
 export function prepareCagematchEventApprovals(found){
  const rows=[],seen=new Set();
  for(const item of Array.isArray(found)?found:[]){
