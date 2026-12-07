@@ -1,0 +1,79 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { normalizeCagematchTop100, selectCagematchTop100Candidates } from '../assets/push2fast/cagematch-top100.js';
+
+const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
+
+test('CAGEMATCH export accepts the 10–100 record browser format and normalizes its dates', () => {
+  const records = Array.from({length:10},(_,i)=>({
+    cagematchEventId:String(1000+i),title:'PPV Event '+i,promotion:'WWE',
+    date:'01.01.2025',rating:'8,25',votes:'1500'
+  }));
+  records.push({...records[0],title:'duplicate'});
+  const normalized = normalizeCagematchTop100({source:'CAGEMATCH',records});
+  assert.equal(normalized.length,10);
+  assert.equal(normalized[0].date,'01.01.2025');
+  assert.equal(normalized[0].rating,8.25);
+  assert.equal(normalized[0].sourceUrl,'https://www.cagematch.net/?id=1&nr=1000');
+});
+
+test('Top 100 matching searches the Library first and skips only existing CAGEMATCH event notes', () => {
+  const records = [
+    {cagematchEventId:'11',title:'Royal Rumble',promotion:'WWE',date:'31.01.2026',rating:8.2,votes:5000},
+    {cagematchEventId:'12',title:'Royal Rumble',promotion:'WWE',date:'01.02.2025',rating:8.1,votes:4000},
+    {cagematchEventId:'13',title:'WrestleMania 41',promotion:'WWE',date:'01.01.2025',rating:8.7,votes:3000}
+  ];
+  const catalogue = [
+    {id:'rr26',company:'wwe',title:'Royal Rumble',date:'2026-01-31',kind:'ppv'},
+    {id:'rr25',company:'wwe',title:'Royal Rumble',date:'2025-02-01',kind:'ppv'},
+    {id:'wm41',company:'wwe',title:'WrestleMania 41',date:'2025-01-01',kind:'ppv'}
+  ];
+  const existing = [
+    {event_id:'rr26',company:'wwe',title:'Royal Rumble',date:'2026-01-31',ratingType:'event',provider:'WON',stars:4.5,source:'https://example.com/won'},
+    {event_id:'rr25',company:'wwe',title:'Royal Rumble',date:'2025-02-01',ratingType:'event',provider:'CAGEMATCH',cage:8.1,cageSource:'https://www.cagematch.net/?id=1&nr=12',cagematchEventId:'12'}
+  ];
+  const result = selectCagematchTop100Candidates(records,catalogue,existing,['wwe'],20);
+  assert.deepEqual(result.events.map(item=>item.id),['rr26','wm41']);
+  assert.equal(result.alreadyRated,1);
+  assert.equal(result.notInCatalog,0);
+  assert.equal(result.ambiguous,0);
+});
+
+test('Top 100 resolves NXT-labelled events to the NXT sub-catalogue even when CAGEMATCH credits WWE', () => {
+  const records = [{cagematchEventId:'77',title:'NXT TakeOver Toronto',promotion:'World Wrestling Entertainment',date:'01.01.2025',rating:8.4,votes:900}];
+  const catalogue = [{id:'nxt-1',company:'nxt',title:'NXT TakeOver Toronto',date:'2025-01-01',kind:'ppv'}];
+  const result = selectCagematchTop100Candidates(records,catalogue,[],['wwe','nxt'],20);
+  assert.deepEqual(result.events.map(item=>item.id),['nxt-1']);
+});
+
+test('Top 100 batches cap each round at 20 and report all remaining candidates', () => {
+  const records = Array.from({length:25},(_,i)=>({
+    cagematchEventId:String(2000+i),title:'Event '+i,promotion:'WWE',
+    date:'01.01.2025',rating:8,votes:100
+  }));
+  const catalogue = records.map((record,i)=>({
+    id:'event-'+i,company:'wwe',title:record.title,date:'2025-01-01',kind:'ppv'
+  }));
+  const result = selectCagematchTop100Candidates(records,catalogue,[],['wwe'],20);
+  assert.equal(result.events.length,20);
+  assert.equal(result.eligibleTotal,25);
+});
+
+test('Royal Rumble curator hides participant rows and keeps the approval flow explicit', () => {
+  const cards = read('../assets/push2fast/cards-admin-rc7.js');
+  const editor = read('../assets/push2fast/card-admin-rc5.js');
+  assert.match(cards,/normalizeRoyalRumbleMatches/);
+  assert.match(cards,/Aprovar e mesclar card/);
+  assert.match(cards,/card-admin-rc5\.js\?v=20261207cardsreviewtop100/);
+  assert.match(cards,/initialMatches:matches,initialSource:d\.source,rumbleMode:isRumble/);
+  assert.match(cards,/nomes de participantes e linhas com spoilers foram ocultados/);
+  assert.match(cards,/Detalhes de participantes ocultados para evitar spoilers da Royal Rumble/);
+  assert.match(cards,/Men's Royal Rumble Match \(30-Man\)/);
+  assert.match(cards,/Women's Royal Rumble Match \(30-Woman\)/);
+  assert.match(cards,/if\(e\.status==='review'\)type\.append\(B\('Conferir'/);
+  assert.match(editor,/rumbleMode=false/);
+  assert.match(editor,/if\(rumbleMode\)/);
+  assert.match(editor,/detalhes ocultos para evitar spoilers/i);
+  assert.match(editor,/Detalhes de participantes ocultados para evitar spoilers da Royal Rumble/);
+});

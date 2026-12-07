@@ -15,6 +15,14 @@ on:
       - 'assets/push2fast/ppv.js'
       - 'assets/push2fast/ppv-watch.js'
       - 'assets/push2fast/core.js'
+      - 'assets/push2fast/admin-mega21.js'
+      - 'assets/push2fast/admin1937.js'
+      - 'assets/push2fast/cards-admin-rc7.js'
+      - 'assets/push2fast/card-admin-rc5.js'
+      - 'assets/push2fast/cagematch-top100.js'
+      - 'assets/push2fast/notes-rc6.js'
+      - 'tests/test-ratings-admin-queue-ui.mjs'
+      - 'tests/test-1956-admin-review-cagematch.mjs'
       - 'tests/test-1952-player-notes-upcoming.mjs'
       - 'tests/test-1955-live-ppv-shortcuts.mjs'
       - 'tests/test-party21-navigation.mjs'
@@ -61,12 +69,16 @@ jobs:
           node --check --input-type=module < assets/push2fast/partial-matches.js
           node --check --input-type=module < assets/push2fast/event-view1933.js
           node --check --input-type=module < assets/push2fast/admin-mega21.js
+          node --check --input-type=module < assets/push2fast/cards-admin-rc7.js
+          node --check --input-type=module < assets/push2fast/card-admin-rc5.js
+          node --check --input-type=module < assets/push2fast/cagematch-top100.js
+          node --check --input-type=module < assets/push2fast/admin1937.js
           node --check --input-type=module < assets/push2fast/catalogue.js
           node --check --input-type=module < assets/push2fast/core.js
           node --check assets/push2fast/ppv.js
           node --check assets/push2fast/ppv-watch.js
           node --check jojovendas/server.js
-          node --test tests/test-1947-ppv-subscription-coverage.mjs tests/test-1948-ppv-free-access.mjs tests/test-1950-ppv-subscription-plans.mjs tests/test-1951-event-calendar-salas-restore.mjs tests/test-1952-player-notes-upcoming.mjs tests/test-1955-live-ppv-shortcuts.mjs
+          node --test tests/test-1947-ppv-subscription-coverage.mjs tests/test-1948-ppv-free-access.mjs tests/test-1950-ppv-subscription-plans.mjs tests/test-1951-event-calendar-salas-restore.mjs tests/test-1952-player-notes-upcoming.mjs tests/test-1955-live-ppv-shortcuts.mjs tests/test-ratings-admin-queue-ui.mjs tests/test-1956-admin-review-cagematch.mjs
       - name: Test CAGEMATCH JSON request size is narrowly scoped
         run: |
           python3 -m py_compile jojo_chat.py tests/test_jojo_chat_body_limit.py scripts/historical_collector.py

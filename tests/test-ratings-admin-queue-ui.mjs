@@ -48,7 +48,7 @@ test('imported show notes can be selected and sent to the existing catalog sync 
 });
 
 test('all entry-point imports and the page use the new cache version', () => {
-  const version = '20261207cagematchbatch2';
+  const version = '20261207cardsreviewtop100';
   assert.ok(adminEntry.includes("admin-mega21.js?v=" + version));
   assert.ok(adminEntry.includes("notes-rc6.js?v=" + version));
   assert.ok(notes.includes("admin-mega21.js?v=" + version));
@@ -56,8 +56,8 @@ test('all entry-point imports and the page use the new cache version', () => {
   assert.ok(core.includes("account.js?v=20261207cagematchbatch2"));
   assert.ok(core.includes("community.js?v=20261207onlineonly52"));
   assert.ok(notes.includes("admin-mega21.js?v=" + version));
-  assert.ok(index.includes("core.js?v=20261207storegarimpo53"));
-  assert.ok(index.includes("ratings-rc9.css?v=" + version));
+  assert.ok(index.includes("core.js?v=20261207cardsreviewtop100"));
+  assert.ok(index.includes("ratings-rc9.css?v=20261207cagematchbatch2"));
 });
 
 test('publication and synchronization progress stay inline in the page', () => {
@@ -82,4 +82,30 @@ test('profile member list shows every member to admins and only online members t
   assert.match(community, /members\.filter\(m=>m&&m\.active!==false&&\(isAdmin\|\|m\.online===true\)\)/);
   assert.match(community, /m\.name\+\(m\.online\?' · online':isAdmin\?' · offline':''\)/);
   assert.match(community, /somente perfis de pessoas online/);
+});
+
+
+test('Top 100 CAGEMATCH checks the catalogue first and is no longer a separate batch-import panel', () => {
+  const collector = readFileSync('assets/push2fast/cagematch-top100.js', 'utf8');
+  assert.match(admin, /mountCagematchTop100\(R,showsPanel\)/);
+  assert.match(admin, /cagematch-top100\.js\?v=20261207cardsreviewtop100/);
+  assert.doesNotMatch(admin, /Importação em lote do CAGEMATCH · Top 100 PPVs/);
+  assert.doesNotMatch(admin, /buildCagematchSample|scanCagematch|importCagematchBatch/);
+  assert.match(collector, /selectCagematchTop100Candidates/);
+  assert.match(collector, /community_rc9_ratings_rows/);
+  assert.match(collector, /community_mega21_ratings_cagematch_stats_scan/);
+  assert.match(collector, /Conferir e importar próximos 20/);
+  assert.match(collector, /Este foi o último lote seguro encontrado nesta exportação/);
+});
+
+test('Card curator offers a quick Conferir action and explicit approval, hiding Royal Rumble spoilers', () => {
+  const cards = readFileSync('assets/push2fast/cards-admin-rc7.js', 'utf8');
+  assert.match(cards, /if\(e\.status==='review'\)type\.append\(B\('Conferir'/);
+  assert.match(cards, /Aprovar e mesclar card/);
+  assert.match(cards, /normalizeRoyalRumbleMatches/);
+  assert.match(cards, /Men's Royal Rumble Match \(30-Man\)/);
+  assert.match(cards, /Women's Royal Rumble Match \(30-Woman\)/);
+  assert.match(cards, /nomes de participantes e linhas com spoilers foram ocultados/);
+  assert.match(cards, /Detalhes de participantes ocultados para evitar spoilers da Royal Rumble/);
+  assert.match(cards, /initialMatches:matches/);
 });
