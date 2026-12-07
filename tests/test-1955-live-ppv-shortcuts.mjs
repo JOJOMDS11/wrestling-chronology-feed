@@ -55,4 +55,47 @@ test('community profile list filters offline members for non-admin roles only',(
   assert.match(community,/const visible=members\.filter\(m=>m&&m\.active!==false&&\(isAdmin\|\|m\.online===true\)\)/);
 });
 
-console.log('PASS: Live broadcast visibility, PPV promotion presets, weekly date guard and member visibility.');
+
+test('offer editing is wired and brand shortcut artwork is reused by offers',()=>{
+  assert.match(ppvAdmin,/function openProductDialog\(product\)/);
+  assert.match(ppvAdmin,/function syncEditMode\(\)/);
+  assert.match(ppvAdmin,/data-edit-product/);
+  assert.match(ppvAdmin,/poster\.value=logo/);
+  assert.match(ppvAdmin,/scope==='event'\?state\.events\.find/);
+  assert.match(ppvAdmin,/function renderProducts\(\)[\s\S]*const image=httpsUrl\(p\.image_url\|\|p\.event_poster_url\|\|p\.poster_url\|\|event\?\.poster_url/);
+});
+test('Store removes Archives and exposes all requested product categories in chronological order',()=>{
+  assert.match(ppv,/categoryFilter = 'all'/);
+  for(const name of ['Todas','PPVs','Semanais','Grátis','Assinaturas'])assert.ok(ppv.includes(name));
+  assert.doesNotMatch(ppv,/▣ Arquivos/);
+  assert.doesNotMatch(ppv,/archiveView/);
+  assert.match(ppv,/const delta=eventOrderStamp\(a\)-eventOrderStamp\(b\)/);
+});
+test('Ao Vivo badge checks the actual Oracle active state instead of counting scheduled shows',()=>{
+  assert.match(live,/const state=await \(0,__jojoRuntime\.jojoAccount\)\('live_state'\)/);
+  assert.match(live,/state\?\.active===true/);
+  assert.match(live,/jl171Sources/);
+  assert.doesNotMatch(live,/jojoLiveAgenda\(config/);
+});
+test('CAGEMATCH large batch request gets a scoped size exception only',()=>{
+  assert.match(chatBackend,/size > max_size/);
+  assert.match(chatBackend,/action\.endswith\('ratings_cagematch_stats_scan'\)/);
+  assert.match(chatBackend,/max_size = 524288/);
+});
+test('historical candidates have Google rating research and persistent URL exclusions',()=>{
+  const historical=readFileSync(new URL('../assets/push2fast/partial-matches.js',import.meta.url),'utf8');
+  assert.match(historical,/Google · nota CAGEMATCH/);
+  assert.match(historical,/Google · nota WON/);
+  assert.match(historical,/Excluir fonte definitivamente/);
+  assert.match(historical,/JOJO-HISTORICAL-SOURCE-V2/);
+  assert.match(historical,/legacyHistoricalCandidateKey/);
+});
+test('Garimpo defaults to all companies and years and has an episode-aware Lucha preset',()=>{
+  const garimpo=readFileSync(new URL('../assets/push2fast/garimpo.js',import.meta.url),'utf8');
+  assert.match(garimpo,/co\.value=''/);
+  assert.match(garimpo,/yr\.value=''/);
+  assert.match(garimpo,/Lucha Underground · episódios S1–S4/);
+  assert.match(garimpo,/round-robin companies/);
+});
+
+console.log('PASS: Live badge, PPV editing/categories, CAGEMATCH batch size, collector research/exclusions and Garimpo defaults.');
