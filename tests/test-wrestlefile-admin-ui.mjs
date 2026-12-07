@@ -43,5 +43,5 @@ test('all updated entry points use the CAGEMATCH cache token', () => {
   assert.ok(core.includes("community.js?v=" + version));
   assert.ok(index.includes("core.js?v=" + version));
   assert.ok(core.includes("account.js?v=" + version));
-  assert.match(account, /community_mega21_ratings_wrestlefile_scan'?\?300000/);
+  assert.match(account, /community_mega21_ratings_cagematch_stats_scan.*300000/);
 });
