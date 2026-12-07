@@ -1119,9 +1119,19 @@ def handle(handler):
 
     try:
         size = int(handler.headers.get('Content-Length', '-1'))
-        if not 1 <= size <= 16384 or handler.headers.get('Content-Type', '').split(';')[0].strip().lower() != 'application/json':
+        content_type = handler.headers.get('Content-Type', '').split(';')[0].strip().lower()
+        # Read up to 512 KiB so the 100-row CAGEMATCH JSON export can be analysed.
+        # All other member actions retain their original 16 KiB request ceiling.
+        if not 1 <= size <= 524288 or content_type != 'application/json':
             raise ValueError()
-        body = json.loads(handler.rfile.read(size).decode('utf-8'))
+        raw_body = handler.rfile.read(size)
+        if len(raw_body) != size:
+            raise ValueError()
+        body = json.loads(raw_body.decode('utf-8'))
+        action = body.get('action') if isinstance(body, dict) else ''
+        max_size = 524288 if isinstance(action, str) and action.endswith('ratings_cagematch_stats_scan') else 16384
+        if size > max_size:
+            raise ValueError()
     except (ValueError, TypeError, UnicodeError, OSError):
         return handler.respond(400, {'message': 'Pedido inválido'})
 
