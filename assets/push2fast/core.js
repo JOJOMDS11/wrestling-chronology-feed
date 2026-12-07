@@ -1,7 +1,7 @@
 // Runtime cache keys include the current synchronous Ratings publication flow and retry-safe checks.
 import {selectiveCompanies} from './selective40.js?v=20261206selective404fix1';
 import {installSpoilerGuard} from './spoiler32.js?v=2026120232';
-import {mountAdmin1937} from './admin1937.js?v=20261207ratingsadminqueue1';
+import {mountAdmin1937} from './admin1937.js?v=20261207ratingsinline2';
 import {installShare,incomingLink} from './share.js?v=20116';
 import {installGarimpo} from './garimpo.js?v=20261206bilibiliarchive1';
 import {installPartial} from './partial-matches.js?v=20261206playernotesupcoming1';
@@ -12,8 +12,8 @@ import {create_player} from './player.js?v=20261206playernotesupcoming1';
 import {create_catalogue} from './catalogue.js?v=20261206playernotesupcoming1';
 import {create_editor_audit} from './editor-audit.js?v=20261206ppvmissingeditor1';
 import {create_live} from './live.js?v=20261206megapatch1';
-import {create_account} from './account.js?v=20261206bugreports2';
-import {create_community} from './community.js?v=20261206hostsync1';
+import {create_account} from './account.js?v=20261207ratingsinline2';
+import {create_community} from './community.js?v=20261207ratingsinline2';
 
 installSpoilerGuard();
 (function(){'use strict';
