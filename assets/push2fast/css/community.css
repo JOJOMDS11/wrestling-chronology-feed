@@ -90,3 +90,6 @@
 .jojo-bug-admin-controls textarea{min-height:40px;resize:vertical}
 .jojo-bug-admin-head{display:grid;gap:4px}
 @media(max-width:640px){.jojo-bug-report-panel form{grid-template-columns:1fr}.jojo-bug-admin-controls{grid-template-columns:1fr}.jojo-bug-admin-controls button{width:100%}.jojo-bug-report-actions button{flex:1 1 150px}}
+
+/* JOJO BUG REPORT HEADER + MEMBER DELETION */
+.jojoBugHeaderTab{white-space:nowrap}.jojoMemberDelete{border-color:#8b4b55!important;color:#ffb8c0!important}.jojoMemberDelete:hover{border-color:#e0717e!important;background:#3a2028!important}
