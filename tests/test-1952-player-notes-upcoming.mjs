@@ -94,10 +94,10 @@ test('Ratings approval authenticates with member_token and preserves the preview
 test('site cache points to the updated catalogue, player, admin and PPV modules', () => {
   assert.match(core, /catalogue\.js\?v=20261206playernotesupcoming1/);
   assert.match(core, /partial-matches\.js\?v=20261206playernotesupcoming1/);
-  assert.match(index, /core\.js\?v=(20261206hostsync1|20261206bugreports1|20261207ratingsadminqueue1|20261207ratingsinline2|20261207wrestlefileaudit1|20261207cagematchstats1|20261207cagematchbatch2)/);
-  assert.match(core, /admin1937\.js\?v=(20261207cagematchstats1|20261207cagematchbatch2)/);
-  assert.match(core, /account\.js\?v=(20261206ratingslongtimeout1|20261206bugreports1|20261206bugreports2|20261207wrestlefileaudit1|20261207cagematchstats1|20261207cagematchbatch2)/);
-  assert.match(index, /ppv-admin\.js\?v=(20261206ppv-sort1|20261207brandshortcuts1)/);
+  assert.match(index, /core\.js\?v=(20261206hostsync1|20261206bugreports1|20261207ratingsadminqueue1|20261207ratingsinline2|20261207wrestlefileaudit1|20261207cagematchstats1|20261207cagematchbatch2|20261207complete52b)/);
+  assert.match(core, /admin1937\.js\?v=(20261207cagematchstats1|20261207cagematchbatch2|20261207complete52b)/);
+  assert.match(core, /account\.js\?v=(20261206ratingslongtimeout1|20261206bugreports1|20261206bugreports2|20261207wrestlefileaudit1|20261207cagematchstats1|20261207cagematchbatch2|20261207complete52b)/);
+  assert.match(index, /ppv-admin\.js\?v=(20261206ppv-sort1|20261207brandshortcuts1|20261207logosnxt52)/);
 });
 test('historical Ratings operations get a longer request timeout than ordinary account calls', () => {
   assert.match(account, /community_mega21_ratings_preview/);
