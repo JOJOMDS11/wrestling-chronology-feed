@@ -2,12 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const [html,live,ppvAdmin,community,account]=await Promise.all([
+const [html,live,ppvAdmin,community,account,ppv,chatBackend]=await Promise.all([
   readFile(new URL('../index.html',import.meta.url),'utf8'),
   readFile(new URL('../assets/push2fast/live.js',import.meta.url),'utf8'),
   readFile(new URL('../assets/push2fast/ppv-admin.js',import.meta.url),'utf8'),
   readFile(new URL('../assets/push2fast/community.js',import.meta.url),'utf8'),
-  readFile(new URL('../assets/push2fast/account.js',import.meta.url),'utf8')
+  readFile(new URL('../assets/push2fast/account.js',import.meta.url),'utf8'),
+  readFile(new URL('../assets/push2fast/ppv.js',import.meta.url),'utf8'),
+  readFile(new URL('../jojo_chat.py',import.meta.url),'utf8')
 ]);
 
 test('JOJO Live only exposes player and public chat when a real active event has an event-scoped playable source',()=>{
@@ -44,8 +46,8 @@ test('Store counts unseen individual offers until the member opens the Store tab
 
 test('community profile list filters offline members for non-admin roles only',()=>{
   assert.match(account,/function jojoIsAdmin\(\)\{return !!\(__jojoRuntime\.jojoMember&&\['owner','admin'\]\.includes\(__jojoRuntime\.jojoMember\.role\)\)\}/);
-  assert.match(await readFile(new URL('../jojo_chat.py',import.meta.url),'utf8'),/def community_member_list_visibility\(payload, admin\)/);
-  assert.match(await readFile(new URL('../jojo_chat.py',import.meta.url),'utf8'),/def community_profile_is_visible\(db, target_id, member_id, admin, now\)/);
+  assert.match(chatBackend,/def community_member_list_visibility\(payload, admin\)/);
+  assert.match(chatBackend,/def community_profile_is_visible\(db, target_id, member_id, admin, now\)/);
   assert.match(community,/const visible=members\.filter\(m=>m&&m\.active!==false&&\(isAdmin\|\|m\.online===true\)\)/);
 });
 
