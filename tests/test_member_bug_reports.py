@@ -86,6 +86,43 @@ class MemberBugReportTests(unittest.TestCase):
                 self.assertEqual(status, 400)
                 self.assertIn(expected, result['message'])
 
+
+    def test_member_and_elite_see_only_active_online_members(self):
+        with self.db:
+            self.db.execute('UPDATE members SET seen=? WHERE id=?', (self.now, self.member_id))
+            offline_id, _ = jojo_chat.create_member(self.db, 'Offline Member', 'member')
+            self.db.execute('UPDATE members SET seen=? WHERE id=?', (self.now - 120, offline_id))
+            inactive_id, _ = jojo_chat.create_member(self.db, 'Inactive Member', 'member')
+            self.db.execute('UPDATE members SET active=0,seen=? WHERE id=?', (self.now, inactive_id))
+            payload = {'members': [
+                {'id': self.member_id, 'active': True, 'online': True},
+                {'id': offline_id, 'active': True, 'online': False},
+                {'id': inactive_id, 'active': False, 'online': True}
+            ]}
+            visible = jojo_chat.community_member_list_visibility(payload, False)
+            self.assertEqual([m['id'] for m in visible['members']], [self.member_id])
+            # Elite is a member role, not an admin privilege: it gets the same filter.
+            visible_elite = jojo_chat.community_member_list_visibility(payload, False)
+            self.assertEqual([m['id'] for m in visible_elite['members']], [self.member_id])
+            admin_payload = jojo_chat.community_member_list_visibility(payload, True)
+            self.assertEqual(len(admin_payload['members']), 3)
+
+    def test_member_cannot_open_offline_profile_but_admin_can(self):
+        with self.db:
+            self.db.execute('UPDATE members SET seen=? WHERE id=?', (self.now, self.member_id))
+            online_id, _ = jojo_chat.create_member(self.db, 'Online Member', 'member')
+            self.db.execute('UPDATE members SET seen=? WHERE id=?', (self.now, online_id))
+            offline_id, _ = jojo_chat.create_member(self.db, 'Offline Member', 'member')
+            self.db.execute('UPDATE members SET seen=? WHERE id=?', (self.now - 120, offline_id))
+            self.assertTrue(jojo_chat.community_profile_is_visible(
+                self.db, self.member_id, self.member_id, False, self.now))
+            self.assertTrue(jojo_chat.community_profile_is_visible(
+                self.db, online_id, self.member_id, False, self.now))
+            self.assertFalse(jojo_chat.community_profile_is_visible(
+                self.db, offline_id, self.member_id, False, self.now))
+            self.assertTrue(jojo_chat.community_profile_is_visible(
+                self.db, offline_id, self.member_id, True, self.now))
+
     def test_pending_limit_is_enforced(self):
         with self.db:
             for number in range(10):
