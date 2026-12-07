@@ -783,7 +783,7 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
   async function repairKnownNxtDate(data){
     const events=Array.isArray(data?.events)?data.events:[];
     const products=(Array.isArray(data?.products)?data.products:[]).filter(p=>!p.deleted_at);
-    const normal=value=>String(value||'').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+    const normal=value=>String(value||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
     const event=events.find(item=>normal(item.company)==='wwe'&&
       (normal(item.show_name)==='nxt'||normal(item.title)==='wwe nxt')&&
       normal(item.event_type)==='weekly'&&eventDateInput(item)==='2026-12-07'&&eventTimeInput(item)==='21:00');
