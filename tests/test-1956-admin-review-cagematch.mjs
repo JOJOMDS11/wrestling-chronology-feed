@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { normalizeCagematchTop100, selectCagematchTop100Candidates, prepareCagematchEventApprovals, syncCagematchEventThenSave, loadCagematchTop100SavedIds, rememberCagematchTop100Saved, filterPreviouslySavedCagematchEvents, seedPreviouslySavedPageFourBatch, loadCagematchTop100Missing, saveCagematchTop100Missing } from '../assets/push2fast/cagematch-top100.js';
+import { normalizeCagematchTop100, selectCagematchTop100Candidates, prepareCagematchEventApprovals, syncCagematchEventThenSave, loadCagematchTop100SavedIds, rememberCagematchTop100Saved, filterPreviouslySavedCagematchEvents, seedPreviouslySavedPageFourBatch, loadCagematchTop100Missing, saveCagematchTop100Missing, CAGEMATCH_MIN_EVENT_VOTES } from '../assets/push2fast/cagematch-top100.js';
 import { normalizeCardCandidateMatches, parseWikipediaCardPaste } from '../assets/push2fast/card-admin-rc5.js';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -217,6 +217,33 @@ test('Top 100 returns missing CAGEMATCH events with the full identity, rating, v
   });
 });
 
+test('CAGEMATCH event imports use a 25-vote minimum while preserving low-vote records in the source data', () => {
+  assert.equal(CAGEMATCH_MIN_EVENT_VOTES, 25);
+  const records = [
+    {cagematchEventId:'8001',title:'Low Vote Special',promotion:'WWE',date:'01.01.2025',rating:9.1,votes:8},
+    {cagematchEventId:'8002',title:'Qualified Special',promotion:'WWE',date:'02.01.2025',rating:8.8,votes:25}
+  ];
+  const catalogue = [
+    {id:'low',company:'wwe',_company:'wwe',title:'Low Vote Special',date:'2025-01-01',kind:'special'},
+    {id:'qualified',company:'wwe',_company:'wwe',title:'Qualified Special',date:'2025-01-02',kind:'special'}
+  ];
+  const result = selectCagematchTop100Candidates(records,catalogue,[],['wwe'],20);
+  assert.deepEqual(result.events.map(item=>item.id),['qualified']);
+  assert.equal(result.lowVotes,1);
+  assert.equal(result.scanned,2);
+});
+
+test('CAGEMATCH missing-event tabs accumulate records across separate statistics uploads', () => {
+  const values = new Map();
+  const storage = {getItem(key){return values.has(key)?values.get(key):null;},setItem(key,value){values.set(key,String(value));}};
+  const list='Top 100 - 2010s';
+  const first={cagematchEventId:'5001',title:'First absent',company:'njpw',date:'2010-01-01',rating:8.5,votes:100};
+  const second={cagematchEventId:'5002',title:'Second absent',company:'aew',date:'2011-01-01',rating:8.4,votes:90};
+  assert.equal(saveCagematchTop100Missing(list,[first],storage),true);
+  assert.equal(saveCagematchTop100Missing(list,[second],storage),true);
+  assert.deepEqual(loadCagematchTop100Missing(list,storage).map(item=>item.cagematchEventId),['5001','5002']);
+});
+
 test('Top 100 missing shows are saved and loaded under their own list tab', () => {
   const values = new Map();
   const storage = {
@@ -286,6 +313,34 @@ test('Wikipedia fallback provides the article link, paste converter and raw JSON
   assert.match(editor,/input\.value=JSON\.stringify/);
   assert.match(editor,/inlineEditor=el\('section'/);
   assert.match(editor,/Importação manual assistida/);
+});
+
+test('CAGEMATCH Matchguide paste keeps Matchguide votes, WON stars, source links and fight duration', () => {
+  const pasted = [
+    '**Matchguide Rating: 5.38 based on 25 votes.** [source](https://www.cagematch.net/?id=111\\&nr=28218)',
+    '**G1 Climax 2013 Block B Match**',
+    '[Toru Yano](https://www.cagematch.net/?id=2\\&nr=1298) [2] defeats [Yujiro Takahashi](https://www.cagematch.net/?id=2\\&nr=1621) [6] (7:04)',
+    ':::: **Matchguide Rating: 6.60 based on 47 votes.** [source](https://www.cagematch.net/?id=111\\&nr=5721) :: **WON: \\*\\*\\*1/2 ::::**',
+    '**G1 Climax 2013 Block B Match**',
+    '[Karl Anderson](https://www.cagematch.net/?id=2\\&nr=2571) [6] defeats [Hiroyoshi Tenzan](https://www.cagematch.net/?id=2\\&nr=671) [2] (9:55)',
+    '**Matchguide Rating: 6.24 based on 45 votes.** [source](https://www.cagematch.net/?id=111\\&nr=5722)',
+    '**G1 Climax 2013 Block B Match**',
+    '[Shelton Benjamin](https://www.cagematch.net/?id=2\\&nr=823) [4] defeats [Yuji Nagata](https://www.cagematch.net/?id=2\\&nr=952) [4] (8:17)'
+  ].join('\\n::::\\n');
+  const rows = parseWikipediaCardPaste(pasted);
+  assert.equal(rows.length, 3);
+  assert.equal(rows[0].label, 'Toru Yano vs. Yujiro Takahashi');
+  assert.equal(rows[0].stipulation, 'G1 Climax 2013 Block B Match');
+  assert.equal(rows[0].duration, 424);
+  assert.equal(rows[0].cage, 5.38);
+  assert.equal(rows[0].cageVotes, 25);
+  assert.equal(rows[0].cageSource, 'https://www.cagematch.net/?id=111&nr=28218');
+  assert.equal(rows[1].cage, 6.6);
+  assert.equal(rows[1].cageVotes, 47);
+  assert.equal(rows[1].stars, 3.5);
+  assert.equal(rows[1].source, 'https://www.cagematch.net/?id=111&nr=5721');
+  assert.equal(rows[2].cage, 6.24);
+  assert.equal(rows[2].cageVotes, 45);
 });
 
 test('Royal Rumble curator hides participant rows and keeps the approval flow explicit', () => {
