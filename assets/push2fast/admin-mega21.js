@@ -724,7 +724,7 @@ function mountRatingsFree(R,host){
     try{
       const row={
         event_id:item.event_id,company:item.company,date:item.date,title:item.title,
-        label:'WrestleFile · avaliação editorial do show',
+        label:'WrestleFile · nota editorial '+String(item.grade||'sem conceito'),
         cage:Number(item.score),cageSource:item.sourceUrl,
         provider:'WrestleFile',ratingType:'event'
       };
