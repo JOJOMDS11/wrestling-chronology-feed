@@ -18,7 +18,11 @@ test('CAGEMATCH Top 100 scans the Library first and imports no more than 20 conf
   assert.match(collector, /selectCagematchTop100Candidates/);
   assert.match(collector, /community_rc9_ratings_rows/);
   assert.match(collector, /community_mega21_ratings_cagematch_stats_scan/);
-  assert.match(collector, /slice\(0,Math\.max\(1,Math\.min\(20/);
+  assert.match(collector, /allEvents:eligible/);
+  assert.match(collector, /filterPreviouslySavedCagematchEvents/);
+  assert.match(collector, /Math\.min\(20/);
+  assert.match(collector, /loadCagematchTop100SavedIds/);
+  assert.match(collector, /seedPreviouslySavedPageFourBatch/);
   assert.match(collector, /community_sync1928_event_cage_set/);
   assert.match(collector, /reference:item\.sourceUrl/);
   assert.match(collector, /votes:item\.votes/);
