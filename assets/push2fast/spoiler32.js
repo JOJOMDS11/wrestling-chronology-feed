@@ -9,8 +9,9 @@ export function isSpoilerReference(a){
   if(/^(?:·\s*)?(?:(?:ver|conferir)\s+(?:a\s+)?(?:fonte|referência)|fonte\s+da\s+nota\s+WON\b|fonte\s+CAGEMATCH\b|fonte(?:\s+local)?\s*↗|CAGEMATCH\s*·\s*nota|(?:consultar|pesquisar|buscar).*(?:CAGEMATCH|WON))/i.test(label))return true;
   return /(^|\.)cagematch\.net$/i.test(u.hostname)||/\bspoilers\b/i.test(label);
 }
-export function installSpoilerGuard(){
+export function installSpoilerGuard(isAdmin=()=>false){
   const guard=e=>{
+    try{if(typeof isAdmin==='function'&&isAdmin())return;}catch{}
     const a=e.target?.closest?.('a[href]');
     if(!isSpoilerReference(a)||e.defaultPrevented)return;
     if(e.type==='auxclick'&&e.button!==1)return;
