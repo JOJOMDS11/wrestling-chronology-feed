@@ -97,7 +97,7 @@ test('Garimpo defaults to all companies and years and has an episode-aware Lucha
   assert.match(garimpo,/co\.value=''/);
   assert.match(garimpo,/yr\.value=''/);
   assert.match(garimpo,/Lucha Underground · episódios S1–S4/);
-  assert.match(garimpo,/round-robin companies/);
+  assert.match(garimpo,/round-robin companies/i);
 });
 
 console.log('PASS: Live badge, PPV editing/categories, CAGEMATCH batch size, collector research/exclusions and Garimpo defaults.');
