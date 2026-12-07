@@ -159,13 +159,63 @@ function jc1916NextEvent(screen,d){
  const future=rows.filter(e=>Number(e.start)>now).sort((a,b)=>a.start-b.start),unknown=rows.filter(e=>!Number(e.start)&&e.date>=__jojoRuntime.jojoLiveDate(0));let e=future[0];if(unknown.length&&(!e||unknown[0].date<e.date))e=unknown[0];if(!e)return false;__jojoRuntime.txt(__jojoRuntime.$('jojoLiveTitle'),e.title);
  const el=__jojoRuntime.el,root=el('section','jc1916-next'),img=el('img'),body=el('div'),clock=el('strong','jc1916-clock st11-countdown');img.alt=e.title;__jojoRuntime.jlRollbackArt(img,e);clock.dataset.start=e.start||'';clock.dataset.end=e.end||'';__jojoRuntime.st11Countdown(clock);body.append(el('small','jc-kicker','PRÓXIMO EVENTO'),el('h2','',e.title),el('p','',__jojoRuntime.jl13Time(e)),clock,el('p','jc-note','Horário de programação · não confirma que o player estará disponível.'));let actions=el('div','jc1916-live-actions');const r=__jojoRuntime.jl13Match(e);actions.append(configureCardButton(__jojoRuntime,__jojoRuntime.jcButton('📋 Ver card',()=>{},'act secondary'),r));if(r)actions.append(__jojoRuntime.jcButton('⭐ Avaliar',()=>__jojoRuntime.jcOpenEvent(r)));body.append(actions);root.append(img,body);screen.replaceChildren(root);screen.classList.add('jc1916-idle');return true;
 }
-function jojoLiveBroadcastReady(){const d=__jojoRuntime.jojoLiveRemote;if(!d?.active||!Array.isArray(d.current)||!d.current.length)return false;const available=(0,__jojoRuntime.jlV5Available)(d);return d.current.some(event=>!event.test&&available.some(source=>(0,__jojoRuntime.jlV5Matching)(source,event)))}
+function jojoLiveBroadcastReady(){const d=__jojoRuntime.jojoLiveRemote;if(!d?.active||!Array.isArray(d.current)||!d.current.length)return false;return d.current.some(event=>{if(!event||event.test)return false;const sources=(0,__jojoRuntime.jl171Sources)(event,d);return sources.some(source=>['hls','iframe','mp4','dash'].includes(String(source.player||'').toLowerCase())&&!!(0,__jojoRuntime.jlPlayerURL)(source.url,source.player))})}
 function jojoLiveBroadcastSync(){const ready=jojoLiveBroadcastReady(),head=(0,__jojoRuntime.$)('jojoLiveBroadcastHead'),grid=(0,__jojoRuntime.$)('jojoLiveGrid');if(head)head.hidden=!ready;if(grid)grid.hidden=!ready;if(ready===jojoLiveChatActive)return;jojoLiveChatActive=ready;if(ready)(0,__jojoRuntime.jojoChatDraw)();else{clearInterval(__jojoRuntime.jojoChatTimer);__jojoRuntime.jojoChatTimer=null;__jojoRuntime.jojoChatToken='';(0,__jojoRuntime.$)('jojoLiveChatBody')?.replaceChildren()}}
 function jojoRenderChannel(){let screen=(0,__jojoRuntime.$)('jojoLiveScreen'),select=(0,__jojoRuntime.$)('jojoLiveChannel'),d=__jojoRuntime.jojoLiveRemote,available=(0,__jojoRuntime.jlV5Available)(d),event=(0,__jojoRuntime.jlV5Selected)();if(__jojoRuntime.jlPlayerCurrent&&!__jojoRuntime.jlPlayerCurrent.demo&&(!available.some(s=>s.id===__jojoRuntime.jlPlayerCurrent.id&&(0,__jojoRuntime.jlPlayerURL)(s.url,s.player)===__jojoRuntime.jlPlayerCurrent.url&&s.player===__jojoRuntime.jlPlayerCurrent.player)||(__jojoRuntime.jlPlayerCurrent.automatic&&(!(0,__jojoRuntime.jlV5Current)(event,d)||!(0,__jojoRuntime.jlV5Matching)(available.find(s=>s.id===__jojoRuntime.jlPlayerCurrent.id),event)))))(0,__jojoRuntime.jlPlayerStop)();if(__jojoRuntime.jlPlayerCurrent&&__jojoRuntime.jlPlayerCurrent.demo&&(!d||!d.admin))(0,__jojoRuntime.jlPlayerStop)();select.replaceChildren(new Option(available.length?'Escolher servidor':'Nenhum player cadastrado',''));available.forEach(s=>select.append(new Option(((0,__jojoRuntime.jlV5Matching)(s,event)?'✓ ':'')+s.category+' · '+s.label,s.id)));select.disabled=!available.length;select.value=available.some(s=>s.id===__jojoRuntime.jlPlayerChoice)?__jojoRuntime.jlPlayerChoice:'';(0,__jojoRuntime.jl17ServerButtons)(available,event);(0,__jojoRuntime.jl172Update)(d,event);(0,__jojoRuntime.jl175DrawRating)();jc1916LiveActions(event);screen.classList.remove('jc1916-idle');if(__jojoRuntime.jlPlayerCurrent)return;if(__jojoRuntime.jlV5Retry)return;if(!available.length&&jc1916NextEvent(screen,d))return;screen.replaceChildren((0,__jojoRuntime.el)('strong','',available.length?'Escolha um player acima':(0,__jojoRuntime.jl171CurrentSources)(d,event).some(s=>s.player==='external'&&(0,__jojoRuntime.jlPlayerURL)(s.url,s.player))?'Escolha uma fonte acima':'Aguardando transmissão'));(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('jojoLiveNote'),'');(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('jojoLiveTitle'),event?.title||'Nenhum evento agendado');let chosen=available.find(s=>s.id===select.value);(0,__jojoRuntime.jlV5AutoNext)()}
 
 function jojoChatDraw(){var chat=(0,__jojoRuntime.$)('jojoLiveChatBody');chat.replaceChildren();if(!__jojoRuntime.jojoMemberSession)return;__jojoRuntime.jojoChatToken=__jojoRuntime.jojoMemberSession.token;var feedback=(0,__jojoRuntime.el)('p','','Conectando…');feedback.id='jojoChatFeedback';feedback.setAttribute('role','status');var messages=(0,__jojoRuntime.el)('div','jojoChatMessages');messages.id='jojoChatMessages';messages.setAttribute('role','log');var form=(0,__jojoRuntime.el)('form','jojoChatForm'),input=(0,__jojoRuntime.el)('input'),send=(0,__jojoRuntime.el)('button','act primary','Enviar');input.maxLength=500;input.required=true;input.placeholder='Escreva uma mensagem';send.type='submit';form.append(input,send);form.onsubmit=async e=>{e.preventDefault();var value=input.value;send.disabled=true;if(await (0,__jojoRuntime.jojoChatRequest)('send',value)&&input.value===value)input.value='';send.disabled=false};chat.append(feedback,messages,form);(0,__jojoRuntime.jojoChatRequest)('read');clearInterval(__jojoRuntime.jojoChatTimer);__jojoRuntime.jojoChatTimer=setInterval(()=>{if(!document.hidden)(0,__jojoRuntime.jojoChatRequest)('read')},5000)}
 
-async function jojoChatRequest(action,text,id){if(!__jojoRuntime.jojoChatToken)return false;if(__jojoRuntime.jojoChatPending){if(action==='read')return false;await __jojoRuntime.jojoChatPending;if(!__jojoRuntime.jojoChatToken||(0,__jojoRuntime.$)('jojoLivePanel').hidden||__jojoRuntime.jojoChatPending)return false}var epoch=__jojoRuntime.jojoChatEpoch,token=__jojoRuntime.jojoChatToken;var p=(async()=>{try{var api=await (0,__jojoRuntime.jojoGetChatApi)();if(epoch!==__jojoRuntime.jojoChatEpoch)return false;var controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);var r;try{r=await fetch(api,{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:token,action:action,text:text,id:id,compactAvatars:true}),signal:controller.signal})}finally{clearTimeout(timer)}var d=await r.json();if(epoch!==__jojoRuntime.jojoChatEpoch||token!==__jojoRuntime.jojoChatToken)return false;if(r.status===403){(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('jojoChatFeedback'),d.message||'Chat sem permissão; sua sessão JOJO continua ativa.');return false}if(!r.ok)throw Error(d.message||'Chat indisponível');var list=(0,__jojoRuntime.$)('jojoChatMessages'),bottom=list.scrollHeight-list.scrollTop-list.clientHeight<40;var signature=JSON.stringify([d.messages||[],d.avatars||{}]);if(list.dataset.signature!==signature){list.replaceChildren();(d.messages||[]).forEach(m=>{var row=(0,__jojoRuntime.el)('div','jojoChatLine');row.append((0,__jojoRuntime.el)('small','',m.name+' · '+new Date(m.at*1000).toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'})),(m.gif?(0,__jojoRuntime.jcGifMessage)(m.gif):(0,__jojoRuntime.jojoChatText)(m.text)));var avatar=m.avatar||(d.avatars||{})[m.avatarKey];if(avatar)row.prepend((0,__jojoRuntime.jojoAvatarImage)(avatar,'jojoChatAvatar'));if((0,__jojoRuntime.jojoIsAdmin)()){var del=(0,__jojoRuntime.el)('button','act','Excluir');del.type='button';del.onclick=()=>{if(confirm('Excluir mensagem?'))(0,__jojoRuntime.jojoChatRequest)('delete',null,m.id)};row.append(del)}list.append(row)});list.dataset.signature=signature;if(bottom||action==='send'||action==='send_gif')list.scrollTop=list.scrollHeight}(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('jojoChatFeedback'),'Conectado como '+d.name+' · Online: '+(d.online||[]).map(m=>m.name).join(', '));return true}catch(e){if(epoch===__jojoRuntime.jojoChatEpoch&&token===__jojoRuntime.jojoChatToken)(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('jojoChatFeedback'),e.name==='AbortError'?'Oracle demorou a responder. Tente novamente.':e.message||'Chat indisponível');return false}})();__jojoRuntime.jojoChatPending=p;try{return await p}finally{if(__jojoRuntime.jojoChatPending===p)__jojoRuntime.jojoChatPending=null}}
+async function jojoChatRequest(action,text,id){
+ if(!__jojoRuntime.jojoChatToken)return false;
+ if(__jojoRuntime.jojoChatPending){
+  if(action==='read')return false;
+  await __jojoRuntime.jojoChatPending;
+  if(!__jojoRuntime.jojoChatToken||(0,__jojoRuntime.$)('jojoLivePanel').hidden||__jojoRuntime.jojoChatPending)return false;
+ }
+ var epoch=__jojoRuntime.jojoChatEpoch,token=__jojoRuntime.jojoChatToken;
+ var p=(async()=>{
+  try{
+   const d=await (0,__jojoRuntime.jojoAccount)(action,{text:text,id:id,compactAvatars:true});
+   if(epoch!==__jojoRuntime.jojoChatEpoch||token!==__jojoRuntime.jojoChatToken)return false;
+   const list=(0,__jojoRuntime.$)('jojoChatMessages');
+   if(!list)return false;
+   const bottom=list.scrollHeight-list.scrollTop-list.clientHeight<40;
+   const signature=JSON.stringify([d.messages||[],d.avatars||{}]);
+   if(list.dataset.signature!==signature){
+    list.replaceChildren();
+    (d.messages||[]).forEach(m=>{
+     const row=(0,__jojoRuntime.el)('div','jojoChatLine');
+     row.append((0,__jojoRuntime.el)('small','',m.name+' · '+new Date(m.at*1000).toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'})),
+       (m.gif?(0,__jojoRuntime.jcGifMessage)(m.gif):(0,__jojoRuntime.jojoChatText)(m.text)));
+     const avatar=m.avatar||(d.avatars||{})[m.avatarKey];
+     if(avatar)row.prepend((0,__jojoRuntime.jojoAvatarImage)(avatar,'jojoChatAvatar'));
+     if((0,__jojoRuntime.jojoIsAdmin)()){
+      const del=(0,__jojoRuntime.el)('button','act','Excluir');del.type='button';
+      del.onclick=()=>{if(confirm('Excluir mensagem?'))(0,__jojoRuntime.jojoChatRequest)('delete',null,m.id)};
+      row.append(del);
+     }
+     list.append(row);
+    });
+    list.dataset.signature=signature;
+    if(bottom||action==='send'||action==='send_gif')list.scrollTop=list.scrollHeight;
+   }
+   (0,__jojoRuntime.txt)((0,__jojoRuntime.$)('jojoChatFeedback'),'Conectado como '+d.name+' · Online: '+(d.online||[]).map(m=>m.name).join(', '));
+   return true;
+  }catch(e){
+   if(epoch===__jojoRuntime.jojoChatEpoch&&token===__jojoRuntime.jojoChatToken){
+    const message=e.status===403?(e.message||'Chat sem permissão.'):e.name==='AbortError'
+      ?'A Oracle demorou a responder. Tente novamente.'
+      :e instanceof TypeError||e.message==='Failed to fetch'
+        ?'Não foi possível conectar ao serviço do chat da Oracle. Atualize o Ao Vivo e tente novamente.'
+        :(e.message||'Chat indisponível');
+    (0,__jojoRuntime.txt)((0,__jojoRuntime.$)('jojoChatFeedback'),message);
+   }
+   return false;
+  }
+ })();
+ __jojoRuntime.jojoChatPending=p;
+ try{return await p}finally{if(__jojoRuntime.jojoChatPending===p)__jojoRuntime.jojoChatPending=null}
+}
 
 function jl13Company(e){let c=(0,__jojoRuntime.clean)(e._company||e.company||e.promotion||''),t=(0,__jojoRuntime.clean)(e.title||'');if(/\b(nxt)\b/.test(t)||c==='nxt')return 'nxt';if(['wwe','aew','njpw','tna','roh','stardom'].includes(c))return c;if(c&& !['jojo library','jojo','unknown'].includes(c))return '';if(/\b(aew|all elite wrestling|dynamite|collision|rampage)\b/.test(t))return 'aew';if(/\b(njpw|new japan|wrestle kingdom|g1 climax|new japan cup|best of the super juniors)\b/.test(t))return 'njpw';if(/\b(wwe|raw|smackdown|survivor series|wrestlemania|royal rumble|summerslam|wrestlepalooza|elimination chamber|money in the bank|crown jewel|backlash)\b/.test(t))return 'wwe';return ''}
 
