@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { normalizeCagematchTop100, selectCagematchTop100Candidates, prepareCagematchEventApprovals, syncCagematchEventThenSave, loadCagematchTop100SavedIds, rememberCagematchTop100Saved, filterPreviouslySavedCagematchEvents } from '../assets/push2fast/cagematch-top100.js';
+import { normalizeCagematchTop100, selectCagematchTop100Candidates, prepareCagematchEventApprovals, syncCagematchEventThenSave, loadCagematchTop100SavedIds, rememberCagematchTop100Saved, filterPreviouslySavedCagematchEvents, seedPreviouslySavedPageFourBatch } from '../assets/push2fast/cagematch-top100.js';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 
@@ -129,6 +129,26 @@ test('Top 100 persists saved CAGEMATCH IDs by list name across repeated uploads'
   },storage),true);
   assert.deepEqual([...loadCagematchTop100SavedIds(list,storage)],['401915']);
   assert.deepEqual([...loadCagematchTop100SavedIds('Different CAGEMATCH list',storage)],[]);
+});
+
+test('Top 100 page 4 resumes after the 20 shows already confirmed in the previous run', () => {
+  const values = new Map();
+  const storage = {
+    getItem(key) { return values.has(key) ? values.get(key) : null; },
+    setItem(key, value) { values.set(key, String(value)); }
+  };
+  const ids = ['97751','120240','2196','66471','381208','458185','85354','369565','2390','356443',
+    '392376','97756','49360','440700','2850','401915','374482','2326','2341','374493'];
+  const records = ids.map((id,index)=>({
+    cagematchEventId:id,title:'Previously saved show '+index,promotion:'WWE',
+    date:'01.01.2000',rating:9,votes:100
+  }));
+  const saved = seedPreviouslySavedPageFourBatch({
+    source:'CAGEMATCH',list:'Top 100 - only Pay Per Views',
+    pageUrl:'https://www.cagematch.net/?id=1&view=statistics&page=4'
+  },records,storage);
+  assert.equal(saved.size,20);
+  assert.ok(ids.every(id=>saved.has(id)));
 });
 
 test('Top 100 detects two All In shows as separate events by company, exact date and CAGEMATCH ID', () => {
