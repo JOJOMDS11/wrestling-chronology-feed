@@ -1,11 +1,15 @@
 import io
 import json
 import sys
+import types
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+# Oracle-side modules are deployed beside jojo_chat.py, not stored in this site repo.
+for module_name in ('jojo_live_agenda', 'jojo_live_nv'):
+    sys.modules.setdefault(module_name, types.ModuleType(module_name))
 import jojo_chat
 
 
