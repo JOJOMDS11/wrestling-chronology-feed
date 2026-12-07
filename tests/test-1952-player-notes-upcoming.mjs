@@ -95,7 +95,7 @@ test('site cache points to the updated catalogue, player, admin and PPV modules'
   assert.match(core, /catalogue\.js\?v=20261206playernotesupcoming1/);
   assert.match(core, /partial-matches\.js\?v=20261206playernotesupcoming1/);
   assert.match(index, /core\.js\?v=(20261206hostsync1|20261206bugreports1|20261207ratingsadminqueue1|20261207ratingsinline2|20261207wrestlefileaudit1|20261207cagematchstats1)/);
-  assert.match(core, /admin1937\.js\?v=20261207wrestlefileaudit1/);
+  assert.match(core, /admin1937\.js\?v=20261207cagematchstats1/);
   assert.match(core, /account\.js\?v=(20261206ratingslongtimeout1|20261206bugreports1|20261206bugreports2|20261207wrestlefileaudit1|20261207cagematchstats1)/);
   assert.match(index, /ppv-admin\.js\?v=20261206ppv-sort1/);
 });
