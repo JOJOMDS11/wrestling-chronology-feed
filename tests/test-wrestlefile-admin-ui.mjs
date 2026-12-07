@@ -17,6 +17,10 @@ test('CAGEMATCH Top 100 scans the Library first and imports no more than 20 conf
   assert.doesNotMatch(admin, /buildCagematchSample|scanCagematch|importCagematchBatch/);
   assert.match(collector, /selectCagematchTop100Candidates/);
   assert.match(collector, /community_rc9_ratings_rows/);
+  assert.match(collector, /loadCagematchTop100Missing/);
+  assert.match(collector, /saveCagematchTop100Missing/);
+  assert.match(collector, /Fora do acervo/);
+  assert.match(collector, /missingEvents=batch\.missingEvents/);
   assert.match(collector, /community_mega21_ratings_cagematch_stats_scan/);
   assert.match(collector, /allEvents:eligible/);
   assert.match(collector, /filterPreviouslySavedCagematchEvents/);
@@ -48,6 +52,7 @@ test('all updated entry points use the CAGEMATCH cache token', () => {
   const version = '20261207top100cardedit1';
   assert.ok(entry.includes("admin-mega21.js?v=" + version));
   assert.ok(entry.includes("notes-rc6.js?v=" + version));
+  assert.ok(entry.includes("cards-admin-rc7.js?v=" + version));
   assert.ok(core.includes("admin1937.js?v=" + version));
   assert.ok(core.includes("community.js?v=20261207top100cardedit1"));
   assert.ok(index.includes("core.js?v=20261207top100cardedit1"));
