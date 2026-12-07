@@ -295,6 +295,15 @@ function mountRatingsFree(R,host){
   const resultClose=B('Fechar',()=>resultDialog.close());
   resultBody.append(resultTitle,resultMessage,resultClose);resultDialog.append(resultBody);
   document.body.append(resultDialog);
+  const publishDialog=E('dialog','','jc-dialog'),publishBody=E('div','','jc-body');
+  const publishTitle=E('h2','PUBLICAÇÃO DIRETA · WON E BASES LOCAIS');
+  const publishText=E('p','','jc-note');publishText.setAttribute('role','status');publishText.setAttribute('aria-live','polite');
+  const publishBar=E('progress');publishBar.max=100;publishBar.removeAttribute('value');
+  publishBar.setAttribute('aria-label','Progresso da publicação das notas');
+  const publishRows=E('div');
+  const publishClose=B('Fechar',()=>publishDialog.close());publishClose.disabled=true;
+  publishBody.append(publishTitle,publishText,publishBar,publishRows,publishClose);
+  publishDialog.append(publishBody);document.body.append(publishDialog);
   function showResult(message,kind='info'){
     report.textContent=message;resultMessage.textContent=message;
     resultTitle.textContent=kind==='success'?'Lote aprovado':kind==='warning'?'Aprovação recebida, vínculo pendente':'Não foi possível concluir a aprovação';
@@ -307,6 +316,8 @@ function mountRatingsFree(R,host){
   const wl=E('label','WON Wikipédia · até 5 shows / 30 min');wl.prepend(won);
   const ll=E('label','Publicar evidências locais aprovadas');ll.prepend(local);
   const controls=E('div','','rc5-card-actions');controls.append(wl,ll);
+  const publishDirect=B('PUBLICAR DIRETO',publishExisting);
+  controls.append(B('Salvar configuração',saveConfig),publishDirect,B('Atualizar progresso',load));
   const words={identity:'Identidade divergente',conflict:'Valores conflitantes',reference:'Referência inválida',match_reference_missing:'Sem referência individual CAGEMATCH',invalid:'Nota inválida',ambiguous_event:'Evento duplicado/ambíguo: exige vinculação manual',missing_event:'Evento não localizado no catálogo',missing_match:'Luta não localizada no card',not_realized:'Evento ainda não realizado',no_reference:'Sem referência verificável'};
   const dict=(o={})=>Object.entries(o).map(([k,v])=>(words[k]||k)+': '+v).join(' · ');
   async function load(){try{
@@ -346,7 +357,6 @@ function mountRatingsFree(R,host){
   duplicates.append(summary,dupeRows,prev,next);
   duplicates.addEventListener('toggle',()=>{if(duplicates.open)audit(dupeOffset)});
   host.append(duplicates);
-  controls.append(B('Salvar WON',()=>config('won',won.checked)),B('Salvar bases locais',()=>config('local',local.checked)),B('Atualizar progresso',load));
   const source=E('select'),field=E('select');for(const x of ['wrestlingbi','historical_won','extra_csv','cache','authorized_export'])source.add(new Option(x,x));for(const [x,y] of [['won','WON'],['cage','CAGEMATCH lutas']])field.add(new Option(y,x));
   const doc=E('input');doc.type='text';doc.maxLength=800;doc.minLength=16;doc.required=true;doc.autocomplete='off';doc.placeholder='Referência da autorização/licença dos dados';doc.setAttribute('aria-label','Documento de permissão de reuso');
   const docLabel=E('label','Referência da autorização/licença (obrigatória; mínimo de 16 caracteres)');docLabel.append(doc);
@@ -394,29 +404,63 @@ function mountRatingsFree(R,host){
   approval.disabled=true;
   function invalidate(){preview=null;approval.disabled=true;confirmUse.checked=false;doc.value='';list.replaceChildren();report.textContent='';}
   source.onchange=invalidate;field.onchange=invalidate;
-  const publishApproved=B('Publicar aprovações já registradas',async()=>{
-    publishApproved.disabled=true;
-    report.textContent='Publicando as aprovações que já possuem autorização registrada…';
+  async function saveConfig(){
+    const save=controls.querySelector('button');
+    if(save)save.disabled=true;
     try{
+      await api(R,'ratings_config',{kind:'won',enabled:won.checked});
+      await api(R,'ratings_config',{kind:'local',enabled:local.checked});
+      await load();
+      report.textContent='Configuração WON e bases locais salva na Oracle.';
+    }catch(error){showResult('Falha ao salvar configuração: '+error.message,'error');}
+    finally{if(save)save.disabled=false;}
+  }
+  async function publishExisting(){
+    publishDirect.disabled=true;publishClose.disabled=true;
+    publishTitle.textContent='PUBLICAÇÃO DIRETA · WON E BASES LOCAIS';
+    publishText.textContent='Conferindo as aprovações registradas e preparando a publicação por show…';
+    publishBar.removeAttribute('value');publishRows.replaceChildren();
+    if(!publishDialog.open)publishDialog.showModal();
+    try{
+      const before=await api(R,'ratings_status');
+      const approved=Number(before.local?.approvals)||0;
+      const enabled=!!before.local?.enabled;
+      publishText.textContent=(approved+' aprovação(ões) local(is) registradas.')+
+        (enabled?' Publicação local habilitada.':' Publicação local desabilitada na configuração.')+
+        ' A Oracle está processando os shows individualmente; aguarde o resultado confirmado.';
       const out=await api(R,'ratings_publish_approved');
       const linked=Number(out.linkedNow)||0;
       const rows=Array.isArray(out.results)?out.results:[];
       const deferred=rows.filter(x=>!['published','no_new_link'].includes(x.state));
-      const details=rows.slice(0,20).map(x=>x.event_id+' ('+x.state+', '+(Number(x.linkedNow)||0)+' vinculada(s))').join(' · ');
-      if(linked>0){
-        report.textContent='✅ Publicação direta concluída: '+linked+' nova(s) nota(s) vinculada(s) em '+(Number(out.eventsAttempted)||rows.length)+' evento(s).';
-        if(deferred.length)report.textContent+=' Eventos que precisam de nova tentativa: '+deferred.map(x=>x.event_id+' ('+x.state+')').join(', ')+'.';
-      }else{
-        report.textContent='⚠️ Nenhuma nota nova foi confirmada como vinculada. Estado: '+(out.state||'sem resultado')+'. '+(details?'Detalhes: '+details:'Verifique se “Publicar evidências locais aprovadas” está ativado e se a Oracle está livre para publicar.');
+      const eventCount=Number(out.eventsAttempted)||rows.length;
+      publishBar.value=100;
+      publishText.textContent=linked+' nota(s) nova(s) efetivamente vinculada(s) em '+eventCount+
+        ' show(s) processado(s).';
+      if(out.state==='local_disabled')publishText.textContent='Nenhuma publicação iniciada: ative “Publicar evidências locais aprovadas” e salve a configuração.';
+      if(out.state==='paused')publishText.textContent='Publicação não iniciada: a pausa global está ativa.';
+      if(!rows.length&&out.state!=='local_disabled'&&out.state!=='paused')publishText.textContent='Nenhum show elegível retornado pela Oracle. Estado: '+(out.state||'sem resultado')+'.';
+      for(const item of rows){
+        const line=E('p',
+          [item.event_id,item.state,(Number(item.linkedNow)||0)+' nota(s) nova(s)',
+           item.eligible===undefined?'':item.eligible+' elegível(is)',
+           item.reason||item.error||''].filter(Boolean).join(' · '),'jc-note');
+        publishRows.append(line);
       }
+      if(deferred.length){
+        const failed=E('p','Shows que precisam de nova tentativa: '+deferred.map(x=>x.event_id+' ('+x.state+')').join(', '),'jc-note');
+        publishRows.prepend(failed);
+      }
+      report.textContent=publishText.textContent;
       showResult(report.textContent,linked>0&&deferred.length===0?'success':'warning');
       await load();
     }catch(error){
-      showResult('Falha na publicação direta das aprovações existentes: '+(error?.message||String(error)),'error');
+      publishBar.value=0;
+      publishText.textContent='Falha na publicação: '+(error?.message||String(error));
+      showResult(publishText.textContent,'error');
     }finally{
-      publishApproved.disabled=false;
+      publishClose.disabled=false;publishDirect.disabled=false;
     }
-  });
+  }
   const previewBtn=B('Prévia do lote',async()=>{
     invalidate();
     try{
@@ -430,6 +474,71 @@ function mountRatingsFree(R,host){
       approval.disabled=!(preview.pending>0);
     }catch(e){report.textContent='Falha na prévia: '+e.message;}
   });
-  sources.append(E('h4','Revisão em lote por fonte e tipo de nota'),E('p','A licença do software não concede por si só direitos sobre dados de terceiros. Nenhuma fonte em review_required é liberada automaticamente. IDs internos dos CSVs não são referências CAGEMATCH.','jc-note'),source,field,previewBtn,publishApproved,report,list,docLabel,docHint,cl,approval);
+  sources.append(E('h4','Revisão em lote por fonte e tipo de nota'),E('p','A licença do software não concede por si só direitos sobre dados de terceiros. Nenhuma fonte em review_required é liberada automaticamente. IDs internos dos CSVs não são referências CAGEMATCH.','jc-note'),source,field,previewBtn,report,list,docLabel,docHint,cl,approval);
   panel.append(controls,stat,recent,sources);panel.addEventListener('toggle',()=>{if(panel.open)load();});host.append(panel);
+
+  const showsPanel=E('details','','jc-panel'),showsSummary=E('summary','Notas de show importadas · preencher catálogo'),showsStatus=E('p','','jc-note'),showsList=E('div');
+  let importedShows=[];
+  showsStatus.setAttribute('role','status');
+  const showReload=B('Atualizar shows',loadImportedShows);
+  const showFill=B('Preencher shows selecionados',fillSelectedShows);
+  const showActions=E('div','','rc5-card-actions');showActions.append(showReload,showFill);
+  function showKey(item){return String(item.event_id||item.id||'');}
+  async function loadImportedShows(){
+    showReload.disabled=true;showsStatus.textContent='Consultando os shows importados na Oracle…';
+    try{
+      const out=await R.jojoAccount('community_rc9_ratings_rows');
+      const rows=Array.isArray(out.rows)?out.rows:[];
+      const unique=new Map();
+      for(const item of rows){
+        if(item.ratingType!=='event')continue;
+        const id=showKey(item);if(!id)continue;
+        if(!unique.has(id))unique.set(id,item);
+      }
+      importedShows=[...unique.values()].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+      showsStatus.textContent=importedShows.length+' show(s) já importados. Selecione quais deseja enviar para preenchimento do catálogo.';
+      showsList.replaceChildren();
+      if(!importedShows.length)showsList.append(E('p','Nenhum registro de nota geral de show foi retornado pela Oracle.','jc-note'));
+      for(const item of importedShows){
+        const row=E('div','','mega21-party-row');
+        const check=E('input');check.type='checkbox';check.dataset.showId=showKey(item);
+        const name=E('strong',item.title||item.label||showKey(item));
+        const meta=E('small',[
+          String(item.company||'').toUpperCase(),item.date,
+          Number.isFinite(Number(item.cage))?'CAGEMATCH '+item.cage+'/10':'Nota de show importada'
+        ].filter(Boolean).join(' · '));
+        const text=E('div');text.append(name,meta);
+        row.append(check,text,B('Preencher',()=>fillShows([item])));
+        showsList.append(row);
+      }
+    }catch(error){showsStatus.textContent='Falha ao consultar shows importados: '+error.message;}
+    finally{showReload.disabled=false;}
+  }
+  async function fillShows(items){
+    const events=items.map(item=>({
+      id:showKey(item),title:item.title||item.label||'',company:item.company||'',
+      date:item.date||'',kind:item.kind||''
+    })).filter(item=>item.id);
+    if(!events.length){showsStatus.textContent='Nenhum show válido foi selecionado.';return;}
+    showFill.disabled=true;showReload.disabled=true;
+    showsStatus.textContent='Enviando '+events.length+' show(s) para preenchimento do catálogo…';
+    try{
+      const out=await R.jcCall('sync',{events});
+      const accepted=Number(out.queued??out.accepted??out.requested);
+      showsStatus.textContent=(Number.isFinite(accepted)?accepted:events.length)+
+        ' show(s) enviado(s) para preenchimento. A operação foi aceita pela Oracle.';
+      if(out.message)showsStatus.textContent+=' '+out.message;
+    }catch(error){showsStatus.textContent='Falha ao solicitar preenchimento: '+error.message;}
+    finally{showFill.disabled=false;showReload.disabled=false;}
+  }
+  function fillSelectedShows(){
+    const selected=[...showsList.querySelectorAll('input[type="checkbox"]:checked')]
+      .map(input=>importedShows.find(item=>showKey(item)===input.dataset.showId)).filter(Boolean);
+    return fillShows(selected);
+  }
+  showsPanel.append(showsSummary,
+    E('p','Lista de shows com notas gerais já importadas. Use “Preencher” para um show ou selecione vários.','jc-note'),
+    showActions,showsStatus,showsList);
+  showsPanel.addEventListener('toggle',()=>{if(showsPanel.open)loadImportedShows();});
+  host.append(showsPanel);
 }
