@@ -21,9 +21,11 @@ test('CAGEMATCH Top 100 community ratings research is inline under Admin Notes a
   assert.match(admin, /ratingType:'event'/);
   assert.match(admin, /cageSource:eventUrl/);
   assert.match(admin, /state==='found'/);
-  assert.match(admin, /Importar .*nota\\(s\\) comunitárias CAGEMATCH em um único lote/);
-  assert.match(admin, /community_notes1929_import/);
+  assert.match(admin, /async function importCagematchBatch\(\)/);
+  assert.match(admin, /rows,authorized:true/);
   assert.match(admin, /records/);
+  assert.doesNotMatch(admin, /function importCagematch\(item,button\)/);
+  assert.doesNotMatch(admin, /Conferi empresa, título, data, média e votos no CAGEMATCH/);
   assert.match(admin, /state==='not_in_top100'/);
   assert.match(admin, /cageVotes:Number\(item\.votes\)/);
   assert.doesNotMatch(admin, /showModal\(/);
