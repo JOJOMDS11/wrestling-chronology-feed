@@ -34,6 +34,39 @@ def scope(raw):
     if raw.get('scope')=='show' or FULL.search(title): return 'show'
     return 'unknown'
 
+def lucha_episode_key(value):
+    """Return a normalized (season, episode) for Lucha Underground identifiers."""
+    text=str(value or '')
+    patterns=(
+        r'\\bS\\s*0*(\\d{1,2})\\s*E\\s*0*(\\d{1,2})\\b',
+        r'\\bSeason\\s*0*(\\d{1,2})\\s*(?:Episode|Ep\\.?|E)\\s*0*(\\d{1,2})\\b',
+        r'\\b0*(\\d{1,2})\\s*[xX]\\s*0*(\\d{1,2})\\b',
+    )
+    for pattern in patterns:
+        match=re.search(pattern,text,re.I)
+        if match:
+            season,episode=map(int,match.groups())
+            if 1<=season<=9 and 1<=episode<=99:
+                return season,episode
+    return None
+
+def historical_search_queries(target):
+    """Targeted public metadata searches; non-Lucha targets retain one query."""
+    company=str(target.get('company') or '').lower()
+    title=str(target.get('title') or '')
+    if company!='lucha':
+        return [' '.join([company.upper(),title,str(target.get('date') or '')]).strip()[:150]]
+    key=lucha_episode_key(title)
+    if key:
+        season,episode=key
+        return [
+            'Lucha Underground S%02dE%02d full episode'%(season,episode),
+            'Lucha Underground %dx%d full episode'%(season,episode),
+            'Lucha Underground Season %d Episode %d complete'%(season,episode),
+        ]
+    base='Lucha Underground '+title
+    return [base+' full episode',base+' complete episode',base+' Season 1 2 3 4 episode']
+
 def video(raw):
     if not isinstance(raw,dict):return None
     url=str(raw.get('url') or '');title=str(raw.get('title') or raw.get('titulo') or '')[:250].strip()
@@ -61,10 +94,13 @@ def seed(report):
 def same(t,c):
     title=norm(t['title']); ct=norm(c['title']); d=date_of(c['title']);
     if d and d!=t['date']:return False
-    # Exact season/episode match for Lucha, otherwise require explicit event date and distinctive title.
+    # Lucha Underground episodes are matched by exact episode number across
+    # SxxExx, Season/Episode and 4x21 title styles. Upload date can differ from air date.
     if t['company']=='lucha':
-        a=re.search(r's(\d+)e(\d+)',t['title'],re.I);b=re.search(r'(?:s(\d+)e(\d+)|(\d+)x(\d+))',c['title'],re.I)
-        if a and b:return tuple(map(int,a.groups()))==tuple(map(int,b.groups()[:2] if b.group(1) else b.groups()[2:])) and 'lucha underground' in ct
+        expected=lucha_episode_key(t['title'])
+        actual=lucha_episode_key(c['title'])
+        if expected:
+            return actual==expected and 'lucha underground' in ct
     if d!=t['date']:return False
     brands={'njpw':r'\b(njpw|new japan)\b','roh':r'\b(roh|ring of honor)\b','stardom':r'\bstardom\b','wwe':r'\b(wwe|wwf)\b','wcw':r'\bwcw\b','ecw':r'\becw\b','aew':r'\baew\b','tna':r'\b(tna|impact wrestling)\b','nxt':r'\bnxt\b'}
     if not re.search(brands.get(t['company'],r'(?!)'),ct):return False
@@ -146,14 +182,24 @@ def run(root,live=False):
             except (OSError,ValueError,HTTPError) as e:warnings.append('Dailymotion: consulta pausada por 24h ('+type(e).__name__+').');daily_pause=now+86400;break
     if live and config.get('enabled',True) and config.get('dailymotionSearch',False) and group and now>=daily_pause:
         batch=groups[group]; gkey='|'.join(group); start=int(search_cursor.get(gkey,0))%len(batch)
-        for i in range(min(3,len(batch))):
-            t=batch[(start+i)%len(batch)]; query=' '.join([t['company'].upper(),t['title'],t['date']])[:150]
-            if now-float(search_cache.get(query,{}).get('at',0))<7*86400:continue
-            try:
-                items=daily_search(query);search_cache[query]={'at':now,'items':[v for x in items if (v:=video({**x,'origin':'Dailymotion pesquisa'}))]}
-            except (OSError,ValueError,HTTPError) as e:
-                warnings.append('Pesquisa Dailymotion suspensa por 24h ('+type(e).__name__+').');daily_pause=now+86400;break
-        search_cursor[gkey]=(start+min(3,len(batch)))%len(batch)
+        # Rotate five target events per run; Lucha episodes get three exact-number queries.
+        batch_size=min(5,len(batch))
+        for i in range(batch_size):
+            t=batch[(start+i)%len(batch)]
+            for query in historical_search_queries(t):
+                query=query[:150]
+                if now-float(search_cache.get(query,{}).get('at',0))<7*86400:
+                    continue
+                try:
+                    items=daily_search(query)
+                    search_cache[query]={'at':now,'items':[v for x in items if (v:=video({**x,'origin':'Dailymotion pesquisa'}))]}
+                except (OSError,ValueError,HTTPError) as e:
+                    warnings.append('Pesquisa Dailymotion suspensa por 24h ('+type(e).__name__+').')
+                    daily_pause=now+86400
+                    break
+            if daily_pause>now:
+                break
+        search_cursor[gkey]=(start+batch_size)%len(batch)
     search_cache=dict(sorted(search_cache.items(),key=lambda x:x[1].get('at',0))[-500:])
     if live and config.get('enabled',True) and config.get('nvPublicAuthorized') is True and dt.datetime.now().timestamp()>=nv_pause:
         cats=[c for c in config.get('nvPublicCategories',[]) if c in NV_CATEGORIES]
