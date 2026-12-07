@@ -44,9 +44,20 @@
     let seen={};
     if(key){
       try{seen=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(_){seen={}}
-      // Do not mark the catalog as seen on first load: everything remains new
-      // until the member actually opens the Store tab.
+      // Migrate the old event-level seen state without making old offers look new.
+      if(!Object.keys(seen).length){
+        let legacy={};
+        try{legacy=JSON.parse(localStorage.getItem('jojo_person_'+memberId+'_jojo_ppv_seen_v1')||'{}')||{}}catch(_){legacy={}}
+        if(Object.keys(legacy).length){
+          products.filter(p=>p&&!isArchivedProduct(p)).forEach(product=>{
+            const event=eventKey(product),id=String(product.id||event);
+            if(event&&legacy[event])seen[id]=true;
+          });
+        }
+      }
+      // New offers remain unseen until the member actually opens the Store tab.
       if(markSeen){ids.forEach(id=>seen[id]=true);try{localStorage.setItem(key,JSON.stringify(seen))}catch(_){}}
+      else if(Object.keys(seen).length){try{localStorage.setItem(key,JSON.stringify(seen))}catch(_){}}
     }
     const count=key?ids.filter(id=>!seen[id]).length:0;
     const live=products.some(p=>!isArchivedProduct(p)&&isLiveNow(p));
