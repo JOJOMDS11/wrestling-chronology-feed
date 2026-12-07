@@ -10,28 +10,43 @@ const [html,live,ppvAdmin,community,account]=await Promise.all([
   readFile(new URL('../assets/push2fast/account.js',import.meta.url),'utf8')
 ]);
 
-test('JOJO Live only exposes player and public chat when a real active event has a matching player',()=>{
+test('JOJO Live only exposes player and public chat when a real active event has an event-scoped playable source',()=>{
   assert.match(html,/<div class="st-section-head" hidden id="jojoLiveBroadcastHead"/);
   assert.match(html,/<div class="jojoLiveGrid" hidden id="jojoLiveGrid"/);
   assert.match(live,/function jojoLiveBroadcastReady\(\)/);
   assert.match(live,/d\?\.active/);
-  assert.match(live,/available\.some\(source=>\(0,__jojoRuntime\.jlV5Matching\)\(source,event\)\)/);
+  assert.match(live,/jl171Sources\)\(event,d\)/);
   assert.match(live,/function jojoLiveBroadcastSync\(\)/);
   assert.match(live,/clearInterval\(__jojoRuntime\.jojoChatTimer\)/);
+  assert.match(live,/jojoAccount\)\(action,\{text:text,id:id,compactAvatars:true\}\)/);
 });
 
-test('PPV event form provides quick promotion presets and warns on weekly show weekday mismatch',()=>{
-  for(const mark of ['WWE RAW','SMACKDOWN','NXT','TNA','AEW','COLLISION','ROH'])assert.ok(ppvAdmin.includes("['"+mark+"'"));
+test('PPV event creation shows actual brand logos and repairs the known NXT date plus linked offers',()=>{
+  for(const mark of ['RAW','SMACKDOWN','NXT','TNA','DYNAMITE','COLLISION','ROH'])assert.ok(ppvAdmin.includes("['"+mark+"'"));
+  for(const file of ['WWE_RAW_Logo_2025.svg','WWE_SmackDown_%282024%29_Logo.svg','WWE_NXT_Logo_%282022%29.svg','TNA_Wrestling_%282024%29_Logo.svg'])assert.ok(ppvAdmin.includes(file));
   assert.match(ppvAdmin,/function mountBrandShortcuts\(\)/);
-  assert.match(ppvAdmin,/Atenção: .*normalmente acontece/);
-  assert.match(ppvAdmin,/terça-feira/);
-  assert.match(html,/jojo-ppv-brand-shortcuts/);
-  assert.match(html,/ppv-admin\.js\?v=20261207brandshortcuts1/);
+  assert.match(ppvAdmin,/function repairKnownNxtDate\(data\)/);
+  assert.match(ppvAdmin,/eventDateInput\(item\)==='2026-12-07'/);
+  assert.match(ppvAdmin,/const date='2026-12-08',time='22:00'/);
+  assert.match(ppvAdmin,/api\/library\/ppv-admin\/events\/save/);
+  assert.match(ppvAdmin,/api\/library\/ppv-admin\/products\/save/);
+  assert.match(html,/jojo-ppv-brand-preset img/);
+  assert.match(html,/ppv-admin\.js\?v=20261207logosnxt52/);
+});
+
+test('Store counts unseen individual offers until the member opens the Store tab',()=>{
+  assert.match(ppv,/jojo_ppv_seen_v2/);
+  assert.match(ppv,/map\(p=>String\(p\.id\|\|eventKey\(p\)\)\)/);
+  assert.doesNotMatch(ppv,/if\(!Object\.keys\(seen\)\.length\)\{ids\.forEach/);
+  assert.match(ppv,/if\(markSeen\)\{ids\.forEach/);
+  assert.match(html,/ppv\.js\?v=20261207storecount52/);
 });
 
 test('community profile list filters offline members for non-admin roles only',()=>{
   assert.match(account,/function jojoIsAdmin\(\)\{return !!\(__jojoRuntime\.jojoMember&&\['owner','admin'\]\.includes\(__jojoRuntime\.jojoMember\.role\)\)\}/);
-  assert.match(community,/const visible=members\.filter\(m=>isAdmin\|\|m\.online===true\)/);
+  assert.match(await readFile(new URL('../jojo_chat.py',import.meta.url),'utf8'),/def community_member_list_visibility\(payload, admin\)/);
+  assert.match(await readFile(new URL('../jojo_chat.py',import.meta.url),'utf8'),/def community_profile_is_visible\(db, target_id, member_id, admin, now\)/);
+  assert.match(community,/const visible=members\.filter\(m=>m&&m\.active!==false&&\(isAdmin\|\|m\.online===true\)\)/);
 });
 
 console.log('PASS: Live broadcast visibility, PPV promotion presets, weekly date guard and member visibility.');
