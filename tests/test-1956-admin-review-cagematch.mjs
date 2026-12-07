@@ -326,7 +326,7 @@ test('CAGEMATCH Matchguide paste keeps Matchguide votes, WON stars, source links
     '**Matchguide Rating: 6.24 based on 45 votes.** [source](https://www.cagematch.net/?id=111\\&nr=5722)',
     '**G1 Climax 2013 Block B Match**',
     '[Shelton Benjamin](https://www.cagematch.net/?id=2\\&nr=823) [4] defeats [Yuji Nagata](https://www.cagematch.net/?id=2\\&nr=952) [4] (8:17)'
-  ].join('\\n::::\\n');
+  ].join('\n::::\n');
   const rows = parseWikipediaCardPaste(pasted);
   assert.equal(rows.length, 3);
   assert.equal(rows[0].label, 'Toru Yano vs. Yujiro Takahashi');
