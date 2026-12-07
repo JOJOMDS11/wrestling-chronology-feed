@@ -65,6 +65,10 @@ export function normalizeCagematchTop100(raw){
 }
 function aliasesFor(company){return COMPANY_ALIASES[company]||[company];}
 function companyForRecord(record,codes){
+ const title=' '+norm(record.title||'')+' ';
+ // CAGEMATCH may credit NXT events to WWE. The explicit NXT brand in the event
+ // title takes precedence over the parent promotion for catalogue lookup.
+ if(codes.includes('nxt')&&title.includes(' nxt '))return 'nxt';
  const haystack=' '+norm((record.promotion||'')+' '+(record.title||''))+' ';
  const matches=[];
  for(const code of codes){
