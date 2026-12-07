@@ -185,7 +185,7 @@ export function prepareCagematchEventApprovals(found){
    validUrl=url.protocol==='https:'&&['www.cagematch.net','cagematch.net'].includes(url.hostname.toLowerCase())&&
     url.searchParams.get('id')==='1'&&url.searchParams.get('nr')===eventId&&!url.hash;
   }catch{}
-  if(!eventKey||!/^\\d+$/.test(eventId)||!validUrl||!Number.isFinite(score)||score<0||score>10||
+  if(!eventKey||!/^[0-9]+$/.test(eventId)||!validUrl||!Number.isFinite(score)||score<0||score>10||
    !Number.isInteger(votes)||votes<0||seen.has(eventId))continue;
   seen.add(eventId);
   rows.push({event_id:eventKey,company:String(item.company||''),date:String(item.date||''),title:String(item.title||item.matchedTitle||''),
