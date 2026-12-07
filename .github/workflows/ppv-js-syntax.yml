@@ -27,6 +27,9 @@ on:
       - 'index.html'
       - '.github/workflows/ppv-js-syntax.yml'
   pull_request:
+      - 'tests/test-1955-live-ppv-shortcuts.mjs'
+      - 'assets/push2fast/community.js'
+      - 'assets/push2fast/live.js'
     paths:
       - 'assets/push2fast/ppv-admin.js'
       - 'assets/push2fast/partial-matches.js'
