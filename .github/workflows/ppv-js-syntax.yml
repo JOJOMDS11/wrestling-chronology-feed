@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'assets/push2fast/ppv-admin.js'
+      - 'assets/push2fast/live.js'
+      - 'assets/push2fast/community.js'
       - 'assets/push2fast/partial-matches.js'
       - 'assets/push2fast/event-view1933.js'
       - 'assets/push2fast/admin-mega21.js'
@@ -21,6 +23,7 @@ on:
       - 'tests/test-1948-ppv-free-access.mjs'
       - 'tests/test-1950-ppv-subscription-plans.mjs'
       - 'tests/test-1951-event-calendar-salas-restore.mjs'
+      - 'tests/test-1955-live-ppv-shortcuts.mjs'
       - 'index.html'
       - '.github/workflows/ppv-js-syntax.yml'
   pull_request:
@@ -57,6 +60,8 @@ jobs:
         run: |
           bash -n jojovendas/install-ppv-coverage.sh
           node --check assets/push2fast/ppv-admin.js
+          node --check --input-type=module < assets/push2fast/live.js
+          node --check --input-type=module < assets/push2fast/community.js
           node --check --input-type=module < assets/push2fast/partial-matches.js
           node --check --input-type=module < assets/push2fast/event-view1933.js
           node --check --input-type=module < assets/push2fast/admin-mega21.js
@@ -65,4 +70,4 @@ jobs:
           node --check assets/push2fast/ppv.js
           node --check assets/push2fast/ppv-watch.js
           node --check jojovendas/server.js
-          node --test tests/test-1947-ppv-subscription-coverage.mjs tests/test-1948-ppv-free-access.mjs tests/test-1950-ppv-subscription-plans.mjs tests/test-1951-event-calendar-salas-restore.mjs tests/test-1952-player-notes-upcoming.mjs
+          node --test tests/test-1947-ppv-subscription-coverage.mjs tests/test-1948-ppv-free-access.mjs tests/test-1950-ppv-subscription-plans.mjs tests/test-1951-event-calendar-salas-restore.mjs tests/test-1952-player-notes-upcoming.mjs tests/test-1955-live-ppv-shortcuts.mjs
