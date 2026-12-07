@@ -1,4 +1,4 @@
-import {mountCagematchTop100} from './cagematch-top100.js?v=20261207cardsreviewtop100';
+import {mountCagematchTop100} from './cagematch-top100.js?v=20261207cagematchinline1';
 const E=(tag,text='',cls='')=>{
   const n=document.createElement(tag);n.textContent=text;n.className=cls;return n;
 };
