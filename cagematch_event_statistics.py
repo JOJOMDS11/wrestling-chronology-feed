@@ -181,6 +181,7 @@ def parse_statistics_page(raw):
             rating = float(numeric[-2].replace(',', '.'))
             vote_value = numeric[-1]
             votes = int(vote_value.replace(',', '').replace('.', ''))
+        except (TypeError, ValueError):
             continue
         if not (0 <= rating <= 10 and votes >= 0):
             continue
