@@ -331,7 +331,7 @@ function jcProfileOpen(member=''){
  let body=(0,__jojoRuntime.el)('div');
  root.append(bar,body);
  let gen=0;
- const isAdmin=['owner','admin'].includes(String(__jojoRuntime.jojoMember?.role||'').toLowerCase());
+ const isAdmin=(0,__jojoRuntime.jojoIsAdmin)();
  const currentId=String(__jojoRuntime.jojoMember?.id??'');
  let load=async()=>{
   let n=++gen;
