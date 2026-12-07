@@ -586,16 +586,20 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     const wrap=document.createElement('div');wrap.id='jojoPpvBrandShortcuts';wrap.className='jojo-ppv-brand-shortcuts wide';
     const heading=document.createElement('strong');heading.textContent='Atalhos rápidos · logos das marcas';wrap.append(heading);
     const presets=[
-      ['WWE RAW','WWE','Monday Night RAW','Monday Night RAW'],
-      ['SMACKDOWN','WWE','Friday Night SmackDown','Friday Night SmackDown'],
-      ['NXT','WWE','WWE NXT','WWE NXT'],
-      ['TNA','TNA','TNA iMPACT!','TNA iMPACT!'],
-      ['AEW','AEW','AEW Dynamite','AEW Dynamite'],
-      ['COLLISION','AEW','AEW Collision','AEW Collision'],
-      ['ROH','ROH','ROH HonorClub','ROH HonorClub']
+      ['RAW','WWE','Monday Night RAW','Monday Night RAW','https://commons.wikimedia.org/wiki/Special:Redirect/file/WWE_RAW_Logo_2025.svg'],
+      ['SMACKDOWN','WWE','Friday Night SmackDown','Friday Night SmackDown','https://commons.wikimedia.org/wiki/Special:Redirect/file/WWE_SmackDown_%282024%29_Logo.svg'],
+      ['NXT','WWE','WWE NXT','WWE NXT','https://commons.wikimedia.org/wiki/Special:Redirect/file/WWE_NXT_2024_Logo.svg'],
+      ['TNA','TNA','TNA iMPACT!','TNA iMPACT!','https://commons.wikimedia.org/wiki/Special:Redirect/file/TNA_Wrestling_%282024%29_Logo.svg'],
+      ['DYNAMITE','AEW','AEW Dynamite','AEW Dynamite','https://commons.wikimedia.org/wiki/Special:Redirect/file/AEW_Dynamite_logo_%28simplified%29.jpg'],
+      ['COLLISION','AEW','AEW Collision','AEW Collision','https://commons.wikimedia.org/wiki/Special:Redirect/file/All_Elite_Wrestling_logo_2024.svg'],
+      ['ROH','ROH','ROH HonorClub','ROH HonorClub','https://commons.wikimedia.org/wiki/Special:Redirect/file/RING_OF_HONOR_WRESTLING_HONOR_CLUB_TV_LOGO.jpg']
     ];
-    for(const [mark,brand,brandShow,eventTitle] of presets){
-      const button=document.createElement('button');button.type='button';button.className='jojo-ppv-brand-preset';button.innerHTML='<span aria-hidden="true">'+mark+'</span><small>'+brandShow+'</small>';
+    for(const [mark,brand,brandShow,eventTitle,logo] of presets){
+      const button=document.createElement('button');button.type='button';button.className='jojo-ppv-brand-preset';button.setAttribute('aria-label','Usar '+brandShow);
+      const image=document.createElement('img');image.src=logo;image.alt=brandShow;image.loading='lazy';image.referrerPolicy='no-referrer';
+      image.onerror=()=>{image.hidden=true;button.classList.add('jojo-ppv-brand-fallback')};
+      const label=document.createElement('span');label.textContent=mark;
+      button.append(image,label);
       button.addEventListener('click',()=>{
         company.value=brand;show.value=brandShow;title.value=eventTitle;
         $('jojoPpvEventType').value='weekly';
@@ -776,11 +780,53 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
       rows.append(article);
     });
   }
+  async function repairKnownNxtDate(data){
+    const events=Array.isArray(data?.events)?data.events:[];
+    const products=(Array.isArray(data?.products)?data.products:[]).filter(p=>!p.deleted_at);
+    const normal=value=>String(value||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+    const event=events.find(item=>normal(item.company)==='wwe'&&
+      (normal(item.show_name)==='nxt'||normal(item.title)==='wwe nxt')&&
+      normal(item.event_type)==='weekly'&&eventDateInput(item)==='2026-12-07'&&eventTimeInput(item)==='21:00');
+    if(!event)return '';
+    const date='2026-12-08',time='22:00',startsAt=fromInput(date+'T'+time);
+    try{
+      const saved=await request('/api/library/ppv-admin/events/save',{method:'POST',body:JSON.stringify({
+        event_id:event.event_id,company:event.company,show_name:event.show_name,title:event.title,
+        event_date:date,event_starts_at:startsAt,poster_url:event.poster_url||'',
+        official_url:event.official_url||'',wikipedia_url:event.wikipedia_url||'',
+        publish_at:event.publish_at||null,access_open_at:event.access_open_at||null,
+        access_close_at:event.access_close_at||null,event_type:event.event_type||'weekly',
+        featured:event.featured===true,display_order:Number(event.display_order||0)
+      })});
+      Object.assign(event,saved.event||{event_date:date,event_starts_at:startsAt});
+      let updatedOffers=0,offerErrors=0;
+      for(const product of products.filter(p=>String(p.event_id)===String(event.event_id)&&p.billing_type==='single')){
+        if(eventDateInput(product)===date&&eventTimeInput(product)===time)continue;
+        try{
+          await request('/api/library/ppv-admin/products/save',{method:'POST',body:JSON.stringify({
+            product_id:product.id,name:product.name,description:product.description||'',
+            billing_type:'single',scope_type:'event',event_id:event.event_id,
+            event_date:date,event_starts_at:startsAt,scope_key:product.scope_key||event.event_id,
+            coverage_rules:Array.isArray(product.coverage_rules)?product.coverage_rules:[],
+            image_url:product.image_url||null,price_brl:Number(product.price_cents||0)/100,
+            access_days:product.access_days||null,access_months:null
+          })});
+          product.event_date=date;product.event_starts_at=startsAt;updatedOffers++;
+        }catch(error){offerErrors++;console.error('[JOJO NXT date repair] offer',product.id,error);}
+      }
+      return 'NXT corrigido para terça-feira, 08/12/2026 às 22:00 (Brasília)'+
+        (updatedOffers?' · '+updatedOffers+' oferta(s) vinculada(s) atualizada(s)':'')+
+        (offerErrors?' · '+offerErrors+' oferta(s) precisam de conferência':'');
+    }catch(error){
+      console.error('[JOJO NXT date repair]',error);
+      return 'Não foi possível corrigir automaticamente o NXT: '+error.message;
+    }
+  }
   async function load(){
     status('Carregando administração PPV…');
-    try{const data=await request('/api/library/ppv-admin/dashboard');state={events:data.events||[],products:(data.products||[]).filter(p=>!p.deleted_at),grants:data.grants||[],purchases:data.purchases||[],sessions:data.sessions||[]};
+    try{const data=await request('/api/library/ppv-admin/dashboard');const repairNote=await repairKnownNxtDate(data);state={events:data.events||[],products:(data.products||[]).filter(p=>!p.deleted_at),grants:data.grants||[],purchases:data.purchases||[],sessions:data.sessions||[]};
       $('jojoPpvMetricEvents').textContent=futureEvents().length;$('jojoPpvMetricProducts').textContent=state.products.length;$('jojoPpvMetricAccess').textContent=state.grants.filter(x=>x.event_ended!==true&&x.status==='active'&&(!x.valid_until||new Date(x.valid_until).getTime()>Date.now())).length;
-      renderEvents();renderProducts();renderGrants();renderSessions();fillSelects();status(`Administração carregada · ${futureEvents().length} evento(s) futuro(s), ${state.products.length} oferta(s), ${state.sessions.filter(s=>s.is_admin!==true).length} sessão(ões) de visualização + ${state.sessions.filter(s=>s.is_admin===true).length} sessão(ões) administrativa(s).`);loadMembers();
+      renderEvents();renderProducts();renderGrants();renderSessions();fillSelects();status((repairNote?repairNote+' · ':'')+`Administração carregada · ${futureEvents().length} evento(s) futuro(s), ${state.products.length} oferta(s), ${state.sessions.filter(s=>s.is_admin!==true).length} sessão(ões) de visualização + ${state.sessions.filter(s=>s.is_admin===true).length} sessão(ões) administrativa(s).`);loadMembers();
     }catch(e){status(e.message,true);$('jojoPpvEventsRows').innerHTML=`<p class="jojo-ppv-admin-error">${esc(e.message)}</p>`}
   }
 })();

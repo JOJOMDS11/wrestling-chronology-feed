@@ -5,21 +5,28 @@ on:
     paths:
       - 'jojo_chat.py'
       - 'assets/push2fast/account.js'
+      - 'assets/push2fast/community.js'
+      - 'assets/push2fast/live.js'
       - 'assets/push2fast/core.js'
       - 'assets/push2fast/css/community.css'
       - 'index.html'
       - 'tests/test_member_bug_reports.py'
+      - 'tests/test-1955-live-ppv-shortcuts.mjs'
       - '.github/workflows/member-bug-report-tests.yml'
   push:
     branches: [main]
     paths:
       - 'jojo_chat.py'
       - 'assets/push2fast/account.js'
+      - 'assets/push2fast/community.js'
+      - 'assets/push2fast/live.js'
       - 'assets/push2fast/core.js'
       - 'assets/push2fast/css/community.css'
       - 'index.html'
       - 'tests/test_member_bug_reports.py'
+      - 'tests/test-1955-live-ppv-shortcuts.mjs'
       - '.github/workflows/member-bug-report-tests.yml'
+
 
 permissions:
   contents: read
@@ -43,4 +50,6 @@ jobs:
       - name: Validar sintaxe dos módulos da interface
         run: |
           node --check assets/push2fast/account.js
+          node --check --input-type=module < assets/push2fast/community.js
+          node --check --input-type=module < assets/push2fast/live.js
           node --check assets/push2fast/core.js

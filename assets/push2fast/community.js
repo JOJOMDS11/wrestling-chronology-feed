@@ -349,7 +349,7 @@ function jcProfileOpen(member=''){
  (0,__jojoRuntime.jcCall)('members').then(async d=>{
   if(!root.isConnected)return;
   const members=Array.isArray(d.members)?d.members:[];
-  const visible=members.filter(m=>isAdmin||m.online===true);
+  const visible=members.filter(m=>m&&m.active!==false&&(isAdmin||m.online===true));
   for(let m of visible){
    if(String(m.id)===currentId)continue;
    who.add(new Option(m.name+(m.online?' · online':isAdmin?' · offline':''),String(m.id)));

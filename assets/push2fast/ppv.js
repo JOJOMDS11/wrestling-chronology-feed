@@ -37,14 +37,27 @@
     return !!(companyMatch||showMatch);
   }
   function updatePpvNavIndicator(markSeen=false) {
-    const ids=[...new Set(products.filter(p=>p&&!isArchivedProduct(p)&&!p.isOwnedHistory&&!String(p.id||'').startsWith('owned-')).map(eventKey).filter(Boolean))];
-    const memberId=String(favoriteCompanyState.memberId||'');
-    const key=memberId?'jojo_person_'+memberId+'_jojo_ppv_seen_v1':'';
+    // Count each new offer/product independently, not just one per event.
+    const ids=[...new Set(products.filter(p=>p&&!isArchivedProduct(p)&&!p.isOwnedHistory&&!String(p.id||'').startsWith('owned-')).map(p=>String(p.id||eventKey(p))).filter(Boolean))];
+    const memberId=String(favoriteCompanyState.memberId||window.__jojoFavoriteCompanies?.memberId||'');
+    const key=memberId?'jojo_person_'+memberId+'_jojo_ppv_seen_v2':'';
     let seen={};
     if(key){
       try{seen=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(_){seen={}}
-      if(!Object.keys(seen).length){ids.forEach(id=>seen[id]=true);try{localStorage.setItem(key,JSON.stringify(seen))}catch(_){}}
-      else if(markSeen){ids.forEach(id=>seen[id]=true);try{localStorage.setItem(key,JSON.stringify(seen))}catch(_){}}
+      // Migrate the old event-level seen state without making old offers look new.
+      if(!Object.keys(seen).length){
+        let legacy={};
+        try{legacy=JSON.parse(localStorage.getItem('jojo_person_'+memberId+'_jojo_ppv_seen_v1')||'{}')||{}}catch(_){legacy={}}
+        if(Object.keys(legacy).length){
+          products.filter(p=>p&&!isArchivedProduct(p)).forEach(product=>{
+            const event=eventKey(product),id=String(product.id||event);
+            if(event&&legacy[event])seen[id]=true;
+          });
+        }
+      }
+      // New offers remain unseen until the member actually opens the Store tab.
+      if(markSeen){ids.forEach(id=>seen[id]=true);try{localStorage.setItem(key,JSON.stringify(seen))}catch(_){}}
+      else if(Object.keys(seen).length){try{localStorage.setItem(key,JSON.stringify(seen))}catch(_){}}
     }
     const count=key?ids.filter(id=>!seen[id]).length:0;
     const live=products.some(p=>!isArchivedProduct(p)&&isLiveNow(p));
