@@ -12,7 +12,7 @@ const account = readFileSync('assets/push2fast/account.js', 'utf8');
 test('CAGEMATCH Top 100 scans the Library first and imports no more than 20 confirmed matches per round', () => {
   const collector = readFileSync('assets/push2fast/cagematch-top100.js', 'utf8');
   assert.match(admin, /mountCagematchTop100\(R,showsPanel\)/);
-  assert.match(admin, /cagematch-top100\.js\?v=20261207cardsreviewtop100/);
+  assert.match(admin, /cagematch-top100\.js\?v=20261207cagematchinline1/);
   assert.doesNotMatch(admin, /Importação em lote do CAGEMATCH · Top 100 PPVs/);
   assert.doesNotMatch(admin, /buildCagematchSample|scanCagematch|importCagematchBatch/);
   assert.match(collector, /selectCagematchTop100Candidates/);
@@ -39,12 +39,12 @@ test('external event ratings are separated from CAGEMATCH show ratings', () => {
 });
 
 test('all updated entry points use the CAGEMATCH cache token', () => {
-  const version = '20261207cardsreviewtop100';
+  const version = '20261207cagematchinline1';
   assert.ok(entry.includes("admin-mega21.js?v=" + version));
   assert.ok(entry.includes("notes-rc6.js?v=" + version));
   assert.ok(core.includes("admin1937.js?v=" + version));
   assert.ok(core.includes("community.js?v=20261207onlineonly52"));
-  assert.ok(index.includes("core.js?v=20261207cardsreviewtop100"));
+  assert.ok(index.includes("core.js?v=20261207cagematchinline1"));
   assert.ok(core.includes("account.js?v=20261207cagematchbatch2"));
   assert.match(account, /community_mega21_ratings_cagematch_stats_scan.*300000/);
 });
