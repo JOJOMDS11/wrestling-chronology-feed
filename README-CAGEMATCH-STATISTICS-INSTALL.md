@@ -1,26 +1,33 @@
-# JOJO Library — CAGEMATCH Statistics Top 100 PPV ratings
+# JOJO Library — CAGEMATCH Statistics Top 100 PPVs
 
-This installer adds a read-only scan of CAGEMATCH's own public Events Database statistics page:
+A integração usa a página pública de estatísticas do próprio CAGEMATCH e grava a média comunitária (0–10), quantidade de votos e link do evento.
 
-- Source: https://www.cagematch.net/?id=1&view=statistics&page=4
-- Data: event title, promotion (when exposed in the row), date, community average rating, vote count and CAGEMATCH event URL.
-- Limit: the page is a Top 100 PPV index. An event missing from this index is NOT classified as unrated on CAGEMATCH.
-- Matching: exact calendar date, promotion alias and title similarity. Ambiguous candidates are sent to manual review.
-- Import: nothing is imported automatically. An administrator must open the CAGEMATCH event, check the rating and votes, tick the confirmation box and submit through the existing JOJO Library action.
+## Fluxo de coleta e importação em lote
 
-## Safe installation on Oracle X3
+1. Abra no navegador normal: https://www.cagematch.net/?id=1&view=statistics&page=4
+2. Aguarde a verificação normal do site terminar e confirme que a categoria é **Top 100 - only Pay Per Views**.
+3. Configure uma vez o favorito exportador descrito em `CAGEMATCH-EXPORT-BOOKMARKLET.txt`. Clique nele na página do CAGEMATCH; ele baixa `jojo-cagematch-top100-ppv.json`.
+4. Na área Ratings da JOJO Library, selecione o JSON e clique em **Analisar até 20 PPVs**.
+5. A Library compara até 20 PPVs locais sem nota CAGEMATCH com o arquivo exportado, considerando data, companhia e título.
+6. Clique uma única vez em **Importar correspondências seguras em lote**. Todas as correspondências de alta confiança são enviadas juntas numa só operação. Não existe aprovação individual por nota.
+7. Correspondências ambíguas são separadas da importação automática para evitar vincular a nota ao show errado. Eventos fora do Top 100 são identificados como fora do índice — isso não significa que estejam sem nota no CAGEMATCH.
 
-1. Extract this ZIP on Oracle X3.
-2. From the extracted folder, run the install script.
-3. The installer first probes the CAGEMATCH page as user ubuntu. If Sucuri/anti-bot blocks the request or the table cannot be parsed, the installer stops before modifying the running Oracle modules.
-4. If the probe succeeds, it installs a separate module, adds two read-only community actions, compiles the module, restarts jojo-okru-control-api.service and verifies that it is active.
+O favorito lê apenas as linhas públicas já exibidas no navegador. Não contorna o Sucuri, não faz login, não envia os dados a terceiros e não exige que a Oracle consiga acessar o CAGEMATCH.
 
-## Scope and safeguards
+## Instalação segura na Oracle X3
 
-- No api.py change.
-- No SQLite schema or row changes.
-- No changes to existing WON/CAGEMATCH approvals.
-- The previous WrestleFile module is left untouched; the admin panel now calls the CAGEMATCH statistics integration instead.
-- Audit JSON is stored in /var/lib/jojo-okru-control/cagematch_event_statistics_audit.json, under the ubuntu-owned private folder.
-- The scanner reads one public CAGEMATCH statistics page per scan and accepts at most 20 local PPV candidates.
-- Each candidate is checked against the Top 100. Non-matches are labeled "outside Top 100", not "no rating".
+1. Extraia o ZIP na Oracle X3.
+2. Entre na pasta extraída e execute `sudo bash install-cagematch-statistics.sh`.
+3. O instalador valida localmente os módulos Python, aplica o roteamento de duas ações autenticadas, compila o módulo e reinicia `jojo-okru-control-api.service`.
+4. A instalação não tenta acessar o CAGEMATCH pela Oracle; a consulta pública é exportada no navegador e enviada à API em lote.
+
+## Escopo e proteções
+
+- Não altera `api.py`.
+- Não altera esquema ou linhas SQLite.
+- Não altera aprovações antigas.
+- Mantém o módulo WrestleFile anterior sem modificá-lo.
+- Auditoria JSON em `/var/lib/jojo-okru-control/cagematch_event_statistics_audit.json`, dentro de pasta privada pertencente a ubuntu.
+- A pesquisa aceita até 20 PPVs locais e até 100 linhas exportadas do índice Top 100.
+- Média e votos são os valores da comunidade mostrados pelo CAGEMATCH.
+- A importação exige uma única confirmação de lote; não pede confirmação de cada show/nota.
