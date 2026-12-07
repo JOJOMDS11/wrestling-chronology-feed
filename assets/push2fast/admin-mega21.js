@@ -418,45 +418,76 @@ function mountRatingsFree(R,host){
   }
   async function publishExisting(){
     publishDirect.disabled=true;publishClose.disabled=true;
-    publishTitle.textContent='PUBLICAÇÃO DIRETA · WON E BASES LOCAIS';
-    publishText.textContent='Conferindo as aprovações registradas e preparando a publicação por show…';
-    publishBar.removeAttribute('value');publishRows.replaceChildren();
+    publishTitle.textContent='PUBLICAÇÃO DIRETA · FILA POR SHOW';
+    publishText.textContent='Consultando as aprovações existentes e preparando a fila…';
+    publishBar.value=0;publishRows.replaceChildren();
     if(!publishDialog.open)publishDialog.showModal();
+    let totalLinked=0,processed=0,failures=0;
     try{
-      const before=await api(R,'ratings_status');
-      const approved=Number(before.local?.approvals)||0;
-      const enabled=!!before.local?.enabled;
-      publishText.textContent=(approved+' aprovação(ões) local(is) registradas.')+
-        (enabled?' Publicação local habilitada.':' Publicação local desabilitada na configuração.')+
-        ' A Oracle está processando os shows individualmente; aguarde o resultado confirmado.';
-      const out=await api(R,'ratings_publish_approved');
-      const linked=Number(out.linkedNow)||0;
-      const rows=Array.isArray(out.results)?out.results:[];
-      const deferred=rows.filter(x=>!['published','no_new_link'].includes(x.state));
-      const eventCount=Number(out.eventsAttempted)||rows.length;
-      publishBar.value=100;
-      publishText.textContent=linked+' nota(s) nova(s) efetivamente vinculada(s) em '+eventCount+
-        ' show(s) processado(s).';
-      if(out.state==='local_disabled')publishText.textContent='Nenhuma publicação iniciada: ative “Publicar evidências locais aprovadas” e salve a configuração.';
-      if(out.state==='paused')publishText.textContent='Publicação não iniciada: a pausa global está ativa.';
-      if(!rows.length&&out.state!=='local_disabled'&&out.state!=='paused')publishText.textContent='Nenhum show elegível retornado pela Oracle. Estado: '+(out.state||'sem resultado')+'.';
-      for(const item of rows){
-        const line=E('p',
-          [item.event_id,item.state,(Number(item.linkedNow)||0)+' nota(s) nova(s)',
-           item.eligible===undefined?'':item.eligible+' elegível(is)',
-           item.reason||item.error||''].filter(Boolean).join(' · '),'jc-note');
-        publishRows.append(line);
+      const plan=await api(R,'ratings_publish_plan');
+      if(plan.state==='local_disabled'||plan.state==='paused'){
+        publishText.textContent=plan.state==='local_disabled'
+          ?'Publicação não iniciada: ative “Publicar evidências locais aprovadas” e salve a configuração.'
+          :'Publicação não iniciada: a pausa global está ativa.';
+        publishBar.value=0;report.textContent=publishText.textContent;
+        showResult(report.textContent,'warning');
+        return;
       }
-      if(deferred.length){
-        const failed=E('p','Shows que precisam de nova tentativa: '+deferred.map(x=>x.event_id+' ('+x.state+')').join(', '),'jc-note');
-        publishRows.prepend(failed);
+      const events=Array.isArray(plan.events)?plan.events:[];
+      const total=events.length;
+      const plannedNotes=Number(plan.notesTotal)||events.reduce((sum,item)=>sum+(Number(item.approved)||0),0);
+      if(!total){
+        publishText.textContent='Nenhum show com aprovação local pendente para publicação. Estado: '+(plan.state||'sem resultado')+'.';
+        publishBar.value=100;report.textContent=publishText.textContent;
+        showResult(report.textContent,'warning');
+        return;
+      }
+      publishText.textContent='Fila preparada: '+total+' show(s) e '+plannedNotes+
+        ' evidência(s) aprovada(s). Publicando um show por vez na Oracle…';
+      for(const item of events){
+        const current=processed+1;
+        publishText.textContent='Show '+current+' de '+total+': '+item.event_id+
+          ' · '+(Number(item.approved)||0)+' evidência(s) na fila…';
+        try{
+          const out=await api(R,'ratings_publish_event',{event_id:item.event_id});
+          const results=Array.isArray(out.results)?out.results:[];
+          const detail=results.find(row=>String(row.event_id)===String(item.event_id))||results[0]||{};
+          const linked=Number(out.linkedNow)||Number(detail.linkedNow)||0;
+          const state=detail.state||out.state||'unknown';
+          totalLinked+=linked;
+          if(!['published','no_new_link','done'].includes(state))failures++;
+          publishRows.append(E('p',[
+            item.event_id,state,linked+' nota(s) efetivamente vinculada(s)',
+            Number(item.approved||0)+' aprovada(s)',
+            detail.reason||detail.error||''
+          ].filter(Boolean).join(' · '),'jc-note'));
+          if(out.state==='local_disabled'||out.state==='paused'){
+            failures++;
+            publishText.textContent=out.state==='local_disabled'
+              ?'A publicação foi interrompida: as bases locais foram desativadas.'
+              :'A publicação foi interrompida pela pausa global.';
+            processed++;
+            publishBar.value=Math.round(processed/total*100);
+            break;
+          }
+        }catch(error){
+          failures++;
+          publishRows.append(E('p',item.event_id+' · falha: '+(error?.message||String(error)),'jc-note'));
+        }
+        processed++;
+        publishBar.value=Math.round(processed/total*100);
+        publishText.textContent=processed+' de '+total+' shows processados · '+totalLinked+
+          ' nota(s) vinculada(s) · '+failures+' show(s) com falha ou revisão.';
+      }
+      await load();
+      if(processed>=total){
+        publishText.textContent='Fila concluída: '+processed+' show(s) processados · '+
+          totalLinked+' nota(s) nova(s) confirmadas nos cards · '+failures+' resultado(s) que exigem revisão.';
       }
       report.textContent=publishText.textContent;
-      showResult(report.textContent,linked>0&&deferred.length===0?'success':'warning');
-      await load();
+      showResult(report.textContent,totalLinked>0&&failures===0?'success':'warning');
     }catch(error){
-      publishBar.value=0;
-      publishText.textContent='Falha na publicação: '+(error?.message||String(error));
+      publishText.textContent='Falha ao preparar ou processar a fila: '+(error?.message||String(error));
       showResult(publishText.textContent,'error');
     }finally{
       publishClose.disabled=false;publishDirect.disabled=false;
