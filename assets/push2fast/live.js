@@ -36,24 +36,35 @@ async function jojoLiveNavBadge(){
  const tab=__jojoRuntime.$('jojoLiveTab');if(!tab)return;
  jojoLiveNavBadgeBusy=true;
  try{
-  const [config,feed]=await Promise.all([
-   jojoFetchLiveConfig(),
-   fetch('./updates.json',{cache:'no-store'}).then(r=>r.ok?r.json():({events:[]})).catch(()=>({events:[]}))
-  ]);
-  const today=jojoLiveDate(0),count=jojoLiveAgenda(config,Array.isArray(feed.events)?feed.events:[]).filter(row=>row.date===today).length;
+  // The old badge counted events scheduled for today, even with no broadcast.
+  // Query the real Oracle live state and require at least one playable source.
+  const state=await (0,__jojoRuntime.jojoAccount)('live_state');
+  const current=Array.isArray(state?.current)?state.current:[];
+  const live=state?.active===true&&current.some(event=>{
+   if(!event||event.test||event.manualOff195)return false;
+   const sources=(0,__jojoRuntime.jl171Sources)(event,state);
+   return sources.some(source=>
+    ['hls','iframe','mp4','dash'].includes(String(source.player||'').toLowerCase())&&
+    !!(0,__jojoRuntime.jlPlayerURL)(source.url,source.player)
+   );
+  });
   let badge=tab.querySelector('.jojo-live-nav-count');
-  if(count>0){
+  if(live){
    if(!badge){badge=document.createElement('span');badge.className='jojo-live-nav-count';tab.append(badge);}
-   badge.textContent=' ('+count+')';badge.hidden=false;
+   badge.textContent=' (1)';badge.hidden=false;
    tab.classList.add('jojo-live-tab-new');
-   tab.setAttribute('aria-label','Ao Vivo · '+count+' show(s) hoje');
+   tab.setAttribute('aria-label','Ao Vivo · transmissão ativa');
   }else{
    if(badge)badge.remove();
    tab.classList.remove('jojo-live-tab-new');
    tab.setAttribute('aria-label','Ao Vivo');
   }
- }catch(error){console.warn('[JOJO Live badge]',error.message)}
- finally{jojoLiveNavBadgeBusy=false}
+ }catch(error){
+  const badge=tab.querySelector('.jojo-live-nav-count');if(badge)badge.remove();
+  tab.classList.remove('jojo-live-tab-new');
+  tab.setAttribute('aria-label','Ao Vivo');
+  console.warn('[JOJO Live badge]',error.message);
+ }finally{jojoLiveNavBadgeBusy=false}
 }
 
 function jojoClearLive(clearToken){jojoLiveChatActive=false;(0,__jojoRuntime.jlV5Reset)();__jojoRuntime.jlV5ManualEvent=false;(0,__jojoRuntime.jlPlayerStop)();__jojoRuntime.jlPlayerChoice='';__jojoRuntime.jojoLiveEpoch++;__jojoRuntime.jojoChatEpoch++;clearInterval(__jojoRuntime.jojoAgendaTimer);clearInterval(__jojoRuntime.jojoChatTimer);__jojoRuntime.jojoAgendaTimer=__jojoRuntime.jojoChatTimer=null;__jojoRuntime.jojoChatPending=null;if(clearToken===true)__jojoRuntime.jojoChatToken='';__jojoRuntime.jojoLiveConfig=null;__jojoRuntime.jojoLiveRemote=null;__jojoRuntime.jl172Snapshot=null;__jojoRuntime.jl172SidebarKey='';(0,__jojoRuntime.$)('jl172Notice').hidden=true;(0,__jojoRuntime.$)('jl172Current').replaceChildren();(0,__jojoRuntime.$)('jl172Next').replaceChildren();(0,__jojoRuntime.$)('jlCategories').replaceChildren();(0,__jojoRuntime.$)('jlSources').replaceChildren();(0,__jojoRuntime.$)('jlNV').replaceChildren();(0,__jojoRuntime.$)('jlAdminList').replaceChildren();(0,__jojoRuntime.$)('jlAdmin').hidden=true;(0,__jojoRuntime.$)('jojoLiveScreen').replaceChildren();(0,__jojoRuntime.$)('jojoLiveChatBody').replaceChildren()}
