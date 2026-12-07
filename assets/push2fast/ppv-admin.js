@@ -128,6 +128,15 @@
       if(!$('jojoPpvCompany').value.trim())throw Error('Digite a empresa do evento.');
       if(!$('jojoPpvTitle').value.trim())throw Error('Digite o nome do evento.');
       if(!$('jojoPpvDate').value||!$('jojoPpvStarts').value)throw Error('Informe a data e o horário de Brasília do evento. A busca automática não inventa horários ausentes.');
+      const companyKey=$('jojoPpvCompany').value.trim().toLowerCase(),showKey=$('jojoPpvShow').value.trim().toLowerCase();
+      const weeklyDay=companyKey==='wwe'&&/^(?:nxt)$/i.test(showKey)?2:companyKey==='wwe'&&/^(?:raw|monday night raw)$/i.test(showKey)?1:companyKey==='wwe'&&/smackdown/i.test(showKey)?5:companyKey==='aew'&&/dynamite/i.test(showKey)?3:companyKey==='aew'&&/collision/i.test(showKey)?6:null;
+      if($('jojoPpvEventType').value==='weekly'&&weeklyDay!==null){
+        const [year,month,day]=$('jojoPpvDate').value.split('-').map(Number),selectedDay=new Date(year,month-1,day,12).getDay();
+        if(selectedDay!==weeklyDay){
+          const expected=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'][weeklyDay];
+          if(!confirm('Atenção: '+$('jojoPpvShow').value+' normalmente acontece '+expected+'. A data selecionada não corresponde ao dia habitual. Confirma que deseja salvar mesmo assim?'))throw Error('Confira a data do evento antes de salvar.');
+        }
+      }
       const payload={event_id:editEventId||null,company:$('jojoPpvCompany').value,show_name:$('jojoPpvShow').value,
         title:$('jojoPpvTitle').value,event_date:$('jojoPpvDate').value,event_starts_at:fromInput($('jojoPpvStarts').value),
         poster_url:$('jojoPpvPoster').value,official_url:$('jojoPpvOfficial').value,wikipedia_url:$('jojoPpvWikipedia')?.value||'',publish_at:fromInput($('jojoPpvPublish').value),
@@ -571,7 +580,35 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     }catch(error){renderEventMetadataMatches([],'Não foi possível consultar os catálogos: '+error.message);}
     finally{if(button)button.disabled=false;}
   }
+  function mountBrandShortcuts(){
+    const company=$('jojoPpvCompany'),show=$('jojoPpvShow'),title=$('jojoPpvTitle');
+    if(!company||!show||!title||$('jojoPpvBrandShortcuts'))return;
+    const wrap=document.createElement('div');wrap.id='jojoPpvBrandShortcuts';wrap.className='jojo-ppv-brand-shortcuts wide';
+    const heading=document.createElement('strong');heading.textContent='Atalhos rápidos · logos das marcas';wrap.append(heading);
+    const presets=[
+      ['WWE RAW','WWE','Monday Night RAW','Monday Night RAW'],
+      ['SMACKDOWN','WWE','Friday Night SmackDown','Friday Night SmackDown'],
+      ['NXT','WWE','WWE NXT','WWE NXT'],
+      ['TNA','TNA','TNA iMPACT!','TNA iMPACT!'],
+      ['AEW','AEW','AEW Dynamite','AEW Dynamite'],
+      ['COLLISION','AEW','AEW Collision','AEW Collision'],
+      ['ROH','ROH','ROH HonorClub','ROH HonorClub']
+    ];
+    for(const [mark,brand,brandShow,eventTitle] of presets){
+      const button=document.createElement('button');button.type='button';button.className='jojo-ppv-brand-preset';button.innerHTML='<span aria-hidden="true">'+mark+'</span><small>'+brandShow+'</small>';
+      button.addEventListener('click',()=>{
+        company.value=brand;show.value=brandShow;title.value=eventTitle;
+        $('jojoPpvEventType').value='weekly';
+        [company,show,title].forEach(input=>input.dispatchEvent(new Event('input',{bubbles:true})));
+        button.parentElement.querySelectorAll('button').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+      });
+      wrap.append(button);
+    }
+    const showLabel=show.closest('label');
+    (showLabel||company.closest('label'))?.insertAdjacentElement('afterend',wrap);
+  }
   function openEventDialog(item){
+    mountBrandShortcuts();
     editEventId=item?.event_id||'';$('jojoPpvEventDialogTitle').textContent=item?'Editar evento':'Cadastrar evento';
     $('jojoPpvCompany').value=item?.company||'';$('jojoPpvShow').value=item?.show_name||'';$('jojoPpvTitle').value=item?.title||'';
     $('jojoPpvEventType').value=['weekly','ppv','special'].includes(item?.event_type)?item.event_type:'weekly';
