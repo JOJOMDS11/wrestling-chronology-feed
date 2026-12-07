@@ -82,6 +82,43 @@ class CagematchStatisticsTests(unittest.TestCase):
         self.assertEqual(out[0]['state'], 'not_in_top100')
         self.assertIn('não significa', out[0]['reason'])
 
+
+    def test_browser_export_records_are_normalised(self):
+        parsed = stats.parse_statistics_page(FIXTURE)
+        rows = stats.normalise_browser_records(parsed)
+        self.assertEqual(len(rows), 14)
+        self.assertEqual(rows[0]['cagematchEventId'], '419674')
+        self.assertEqual(rows[0]['rating'], 9.48)
+        self.assertEqual(rows[0]['votes'], 605)
+
+    def test_scan_matches_browser_export_without_oracle_network(self):
+        parsed = stats.parse_statistics_page(FIXTURE)
+        candidates = [{
+            'id': 'local-aew-1', 'company': 'aew',
+            'title': 'Double Or Nothing 2025', 'date': '2025-05-25'
+        }]
+        out = stats.scan(candidates, records=parsed)
+        self.assertEqual(out['state'], 'done')
+        self.assertEqual(out['counts']['found'], 1)
+        self.assertEqual(out['rows'][0]['score'], 9.48)
+        self.assertEqual(out['rows'][0]['votes'], 605)
+
+    def test_scan_without_browser_export_does_not_fetch_from_oracle(self):
+        candidates = [{
+            'id': 'local-aew-1', 'company': 'aew',
+            'title': 'Double Or Nothing 2025', 'date': '2025-05-25'
+        }]
+        out = stats.scan(candidates)
+        self.assertEqual(out['state'], 'unavailable')
+        self.assertIn('exportação JSON', out['error'])
+
+    def test_browser_export_discards_non_event_ids(self):
+        rows = stats.parse_statistics_page(FIXTURE)
+        rows[0]['cagematchEventId'] = 'javascript:alert(1)'
+        normalised = stats.normalise_browser_records(rows)
+        self.assertEqual(len(normalised), 13)
+        self.assertTrue(all(row['cagematchEventId'].isdigit() for row in normalised))
+
     def test_sucuri_response_is_rejected(self):
         with self.assertRaises(RuntimeError):
             stats.parse_statistics_page(b'<html><title>Sucuri Website Firewall</title></html>')

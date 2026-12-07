@@ -44,7 +44,7 @@ def patch_community(source):
 RATINGS_HELPERS = r'''# JOJO_CAGEMATCH_STATS_HELPERS_V1
 def cagematch_stats_scan(body):
     import cagematch_event_statistics
-    return cagematch_event_statistics.scan(body.get('events'))
+    return cagematch_event_statistics.scan(body.get('events'), records=body.get('records'))
 
 
 def cagematch_stats_last(body=None):
@@ -179,7 +179,7 @@ def main():
     print('Ações: ratings_cagematch_stats_scan e ratings_cagematch_stats_last')
     print('Fonte: CAGEMATCH Statistics page=4; média da comunidade + votos')
     print('Limite: Top 100 PPVs; fora do índice não significa sem nota no CAGEMATCH.')
-    print('Nenhuma nota importada automaticamente; conferência manual na Library.')
+    print('Importação em lote na Library: uma confirmação para todas as correspondências seguras; ambiguidades separadas.')
     print('SQLite não alterado; api.py não alterado; aprovações existentes preservadas.')
     print('Reinicie com: sudo systemctl restart jojo-okru-control-api.service')
 

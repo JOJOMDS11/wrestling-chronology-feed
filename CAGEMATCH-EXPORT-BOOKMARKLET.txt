@@ -1,0 +1,19 @@
+JOJO LIBRARY — FAVORITO EXPORTADOR DO CAGEMATCH
+
+Este favorito só lê a tabela pública já aberta no navegador. Ele não contorna o Sucuri, não faz login, não envia dados a terceiros e não acessa a Oracle.
+
+CONFIGURAÇÃO (uma vez):
+1. No navegador, crie um favorito chamado: Exportar CAGEMATCH PPVs
+2. Edite o favorito e cole a linha javascript: abaixo no campo URL/Endereço.
+3. Salve o favorito.
+
+USO:
+1. Abra https://www.cagematch.net/?id=1&view=statistics&page=4
+2. Aguarde a página carregar normalmente e confirme que está na lista Top 100 - only Pay Per Views.
+3. Clique no favorito Exportar CAGEMATCH PPVs.
+4. O navegador baixa jojo-cagematch-top100-ppv.json.
+5. No painel Ratings da JOJO Library, selecione esse JSON e clique em Analisar até 20 PPVs.
+6. A Library mostra as correspondências seguras. Um único botão importa o lote inteiro.
+
+URL DO FAVORITO (copie a linha inteira):
+javascript:(()=>{try{const host=location.hostname.split('.').slice(-2).join('.');const q=new URL(location.href).searchParams;if(host!=='cagematch.net'||q.get('id')!=='1'||q.get('view')!=='statistics'||q.get('page')!=='4')throw Error('Abra primeiro o Top 100 - only Pay Per Views (URL com id=1, view=statistics e page=4).');const clean=s=>String(s||'').replace(/[\u200b-\u200d\ufeff]/g,'').replace(/\s+/g,' ').trim();const records=[],seen=new Set();for(const tr of document.querySelectorAll('tr')){const cells=Array.from(tr.querySelectorAll('td'));const links=Array.from(tr.querySelectorAll('a[href]'));const ev=links.find(a=>{const u=new URL(a.href,location.href);return u.searchParams.get('id')==='1'&&/^([0-9]+)$/.test(u.searchParams.get('nr')||'')&&!u.searchParams.has('page');});if(!ev)continue;const parts=cells.map(td=>clean(td.innerText));const date=(parts.join(' ').match(/[0-9]{2}\.[0-9]{2}\.[0-9]{4}/)||[])[0]||'';const nums=parts.filter(v=>v&&Array.from(v).every(ch=>'0123456789.,'.includes(ch))&&v.split(/[.,]/).length<=2);if(!date||nums.length<3)continue;const rating=Number(nums[nums.length-2].replace(',','.'));const votes=Number(nums[nums.length-1].replace(/[,.]/g,''));const eu=new URL(ev.href,location.href),eventId=eu.searchParams.get('nr');const promoLink=links.find(a=>new URL(a.href,location.href).searchParams.get('id')==='8');const promotion=promoLink?clean(promoLink.innerText||promoLink.querySelector('img')?.alt||promoLink.title||''):'';const title=clean(ev.innerText||ev.textContent);if(!eventId||!title||!Number.isFinite(rating)||rating<0||rating>10||!Number.isInteger(votes)||votes<0||seen.has(eventId))continue;seen.add(eventId);records.push({cagematchEventId:eventId,title,promotion,date,rating,votes});}if(records.length<10)throw Error('Só encontrei '+records.length+' linhas válidas. Confirme que a tabela Top 100 PPVs terminou de carregar.');const payload={source:'CAGEMATCH',list:'Top 100 - only Pay Per Views',pageUrl:location.href,exportedAt:new Date().toISOString(),records};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='jojo-cagematch-top100-ppv.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);alert('Exportação concluída: '+records.length+' eventos CAGEMATCH. Agora selecione jojo-cagematch-top100-ppv.json no painel Ratings da JOJO Library.');}catch(e){alert('Exportador CAGEMATCH: '+e.message);}})()

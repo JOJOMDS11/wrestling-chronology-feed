@@ -230,6 +230,43 @@ def _fetch(url=BASE_URL):
         return raw
 
 
+
+def normalise_browser_records(records):
+    """Validate the CAGEMATCH rows exported by the user's normal browser."""
+    if not isinstance(records, list) or not (10 <= len(records) <= 100):
+        raise ValueError('A exportação deve conter de 10 a 100 eventos do Top 100 PPVs.')
+    result, seen = [], set()
+    for raw in records:
+        if not isinstance(raw, dict):
+            continue
+        event_id = str(raw.get('cagematchEventId') or raw.get('eventId') or '').strip()
+        title = _clean(raw.get('title') or '')
+        promotion = _clean(raw.get('promotion') or '')
+        date = _clean(raw.get('date') or '')
+        try:
+            rating = float(str(raw.get('rating', '')).replace(',', '.'))
+            votes = int(raw.get('votes'))
+            datetime.datetime.strptime(date, '%d.%m.%Y')
+        except (TypeError, ValueError):
+            continue
+        if (not event_id.isdigit() or not title or not (0 <= rating <= 10)
+                or votes < 0 or event_id in seen):
+            continue
+        seen.add(event_id)
+        result.append({
+            'cagematchEventId': event_id,
+            'title': title,
+            'promotion': promotion,
+            'date': date,
+            'rating': round(rating, 2),
+            'votes': votes,
+            'sourceUrl': 'https://www.cagematch.net/?id=1&nr=' + event_id,
+        })
+    if len(result) < 10:
+        raise ValueError('A exportação não contém pelo menos 10 linhas válidas do CAGEMATCH.')
+    return result
+
+
 def _company_matches(code, promotion, title):
     aliases = COMPANY_ALIASES.get(str(code or '').strip(), (str(code or ''),))
     haystack = ' ' + _normal(promotion + ' ' + title) + ' '
@@ -342,13 +379,20 @@ def _write_audit(payload):
             os.unlink(temporary)
 
 
-def scan(events, fetcher=None):
+def scan(events, fetcher=None, records=None):
     events = events if isinstance(events, list) else []
     if not events or len(events) > MAX_EVENTS:
         raise ValueError('A pesquisa aceita de 1 a {} PPVs por lote.'.format(MAX_EVENTS))
-    fetch = fetcher or _fetch
     try:
-        records = parse_statistics_page(fetch(BASE_URL))
+        # Production scans receive a browser export. Oracle never needs to
+        # solve or bypass CAGEMATCH/Sucuri challenges.
+        if records is not None:
+            records = normalise_browser_records(records)
+        elif fetcher is not None:
+            # Kept only for deterministic offline tests/backward compatibility.
+            records = parse_statistics_page(fetcher(BASE_URL))
+        else:
+            raise ValueError('Envie a exportação JSON feita no navegador após abrir o Top 100 PPVs do CAGEMATCH.')
         rows = match_events(events, records)
         state, error = 'done', ''
     except Exception as exc:

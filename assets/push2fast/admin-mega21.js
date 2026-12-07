@@ -570,56 +570,59 @@ function mountRatingsFree(R,host){
   showsPanel.addEventListener('toggle',()=>{if(showsPanel.open)loadImportedShows();});
   host.append(showsPanel);
 
+  // CAGEMATCH Top 100 browser export + one-confirmation batch import.
   const cagematchPanel=E('details','','jc-panel');
-  const cagematchSummary=E('summary','Pesquisa direta do CAGEMATCH · Top 100 PPVs');
+  const cagematchSummary=E('summary','Importação em lote do CAGEMATCH · Top 100 PPVs');
   const cagematchStatus=E('p','','jc-note');
   const cagematchProgress=E('progress');
   cagematchProgress.max=20;cagematchProgress.value=0;cagematchProgress.hidden=true;
   cagematchStatus.setAttribute('role','status');cagematchStatus.setAttribute('aria-live','polite');
   const cagematchRows=E('div');
-  const cagematchScan=B('Pesquisar 20 PPVs sem nota CAGEMATCH',scanCagematch);
-  const cagematchReload=B('Ver última pesquisa',loadCagematchLast);
+  const cagematchFile=E('input');cagematchFile.type='file';cagematchFile.accept='.json,application/json';
+  cagematchFile.setAttribute('aria-label','Arquivo JSON exportado do CAGEMATCH');
+  const cagematchFileLabel=E('label','1) Selecione o JSON exportado do CAGEMATCH ');cagematchFileLabel.append(cagematchFile);
+  const cagematchScan=B('2) Analisar até 20 PPVs',scanCagematch);
+  const cagematchImport=B('3) Importar todas as correspondências seguras',importCagematchBatch);
+  cagematchImport.disabled=true;
+  const cagematchReload=B('Ver última análise',loadCagematchLast);
   const cagematchControls=E('div','','rc5-card-actions');
-  cagematchControls.append(cagematchScan,cagematchReload);
+  cagematchControls.append(cagematchFileLabel,cagematchScan,cagematchImport,cagematchReload);
+  let cagematchLastResult=null;
 
   function paintCagematch(out){
+    cagematchLastResult=out||null;
     const counts=out?.counts||{};
     cagematchStatus.textContent=[
-      'Fonte: CAGEMATCH',
-      'Índice lido '+(out?.totalIndexRecords||0)+' / 100 PPVs',
-      'Correspondências '+(counts.found||0),
-      'Revisão necessária '+(counts.review_required||0),
+      'Fonte: CAGEMATCH · média da comunidade',
+      'Linhas válidas '+(out?.totalIndexRecords||0)+' / até 100',
+      'Correspondências seguras '+(counts.found||0),
+      'Casos ambíguos '+(counts.review_required||0),
       'Fora do Top 100 '+(counts.not_in_top100||0),
-      'Fonte indisponível '+(counts.unavailable||0),
-      'Última pesquisa '+(out?.checkedAt||'—'),
+      'Exportação indisponível '+(counts.unavailable||0),
+      'Última análise '+(out?.checkedAt||'—'),
       out?.auditWarning||''
     ].filter(Boolean).join(' · ');
     cagematchRows.replaceChildren();
+    const found=(out?.rows||[]).filter(item=>item.state==='found');
+    cagematchImport.disabled=!found.length;
+    cagematchImport.textContent='3) Importar '+found.length+' correspondência(s) segura(s) em lote';
     for(const item of out?.rows||[]){
       const row=E('div','','mega21-party-row');
       row.append(E('strong',item.title||item.event_id||'Show sem título'));
       const meta=E('small',[
         String(item.company||'').toUpperCase(),item.date,
         item.state==='found'
-          ?'CAGEMATCH '+Number(item.score).toFixed(2)+'/10 · '+item.votes+' votos'
-          :item.state==='review_required'?'Possível correspondência · exige conferência'
+          ?'CAGEMATCH '+Number(item.score).toFixed(2)+'/10 · '+item.votes+' votos · entra no lote'
+          :item.state==='review_required'?'Correspondência ambígua · fica fora do lote automático'
           :item.state==='not_in_top100'?'Fora do Top 100 consultado; não significa sem nota no CAGEMATCH'
-          :item.state==='unavailable'?'CAGEMATCH indisponível'
+          :item.state==='unavailable'?'Exportação CAGEMATCH indisponível'
           :item.state
       ].filter(Boolean).join(' · '));
       row.append(meta,E('p',item.reason||'','jc-note'));
-
       if(item.state==='found'){
         const sourceLink=E('a','Abrir evento no CAGEMATCH ↗');
         sourceLink.href=item.sourceUrl;sourceLink.target='_blank';sourceLink.rel='noopener noreferrer';
         row.append(sourceLink);
-        const confirmed=E('input');confirmed.type='checkbox';
-        const confirmLabel=E('label','Conferi empresa, título, data, média e votos no CAGEMATCH');
-        confirmLabel.prepend(confirmed);
-        const importButton=B('Importar nota CAGEMATCH verificada',()=>importCagematch(item,importButton));
-        importButton.disabled=true;
-        confirmed.addEventListener('change',()=>{importButton.disabled=!confirmed.checked;});
-        row.append(confirmLabel,importButton);
       } else if(item.state==='review_required'){
         for(const candidate of item.candidates||[]){
           const possible=E('p',candidate.title+' · '+candidate.date+' · '+candidate.rating+'/10 · '+candidate.votes+' votos','jc-note');
@@ -638,8 +641,8 @@ function mountRatingsFree(R,host){
     try{
       const out=await api(R,'ratings_cagematch_stats_last');
       if(out?.state==='done'||out?.state==='unavailable')paintCagematch(out);
-      else cagematchStatus.textContent='Nenhuma pesquisa CAGEMATCH executada ainda.';
-    }catch(error){cagematchStatus.textContent='Falha ao consultar a última pesquisa: '+error.message;}
+      else cagematchStatus.textContent='Nenhuma análise CAGEMATCH executada ainda.';
+    }catch(error){cagematchStatus.textContent='Falha ao consultar a última análise: '+error.message;}
     finally{cagematchReload.disabled=false;}
   }
 
@@ -717,54 +720,72 @@ function mountRatingsFree(R,host){
   }
 
   async function scanCagematch(){
-    cagematchScan.disabled=true;cagematchReload.disabled=true;
+    cagematchScan.disabled=true;cagematchReload.disabled=true;cagematchImport.disabled=true;
     cagematchProgress.hidden=false;cagematchProgress.removeAttribute('value');
     cagematchRows.replaceChildren();
-    cagematchStatus.textContent='Preparando até 20 PPVs sem nota CAGEMATCH. Nenhuma nota será importada automaticamente…';
+    cagematchStatus.textContent='Lendo a exportação do navegador e preparando até 20 PPVs sem nota CAGEMATCH…';
     try{
+      const file=cagematchFile.files?.[0];
+      if(!file)throw new Error('Primeiro exporte o Top 100 PPVs no CAGEMATCH e selecione o arquivo JSON aqui.');
+      const exported=JSON.parse(await file.text());
+      const records=Array.isArray(exported)?exported:exported.records;
+      if(!Array.isArray(records))throw new Error('O JSON não contém a lista de eventos do CAGEMATCH.');
       const events=await buildCagematchSample();
       if(!events.length)throw new Error('Não encontrei PPVs sem nota CAGEMATCH nos catálogos.');
       cagematchProgress.max=events.length;cagematchProgress.value=0;
-      cagematchStatus.textContent='Lendo o índice Top 100 PPVs do próprio CAGEMATCH e conferindo '+events.length+' shows…';
-      const out=await api(R,'ratings_cagematch_stats_scan',{events});
+      cagematchStatus.textContent='Comparando '+events.length+' PPVs locais com '+records.length+' linhas exportadas do Top 100…';
+      const out=await api(R,'ratings_cagematch_stats_scan',{events,records});
       cagematchProgress.value=events.length;
       paintCagematch(out);
-      if(events.length<20)cagematchStatus.textContent+=' · Amostra menor que 20 porque só '+events.length+' PPVs elegíveis foram encontrados.';
+      if(events.length<20)cagematchStatus.textContent+=' · Apenas '+events.length+' PPVs elegíveis foram encontrados.';
     }catch(error){
       cagematchProgress.value=0;
-      cagematchStatus.textContent='Falha na pesquisa direta CAGEMATCH: '+error.message;
+      cagematchStatus.textContent='Falha ao analisar exportação CAGEMATCH: '+error.message;
     }finally{cagematchScan.disabled=false;cagematchReload.disabled=false;}
   }
 
-  async function importCagematch(item,button){
-    const eventUrl=String(item?.sourceUrl||'');
-    if(!item||item.state!=='found'||!Number.isFinite(Number(item.score))||
-      Number(item.score)<0||Number(item.score)>10||
-      !Number.isFinite(Number(item.votes))||Number(item.votes)<0||
-      !/^\d+$/.test(String(item.cagematchEventId||''))||
-      !/^https:\/\/www\.cagematch\.net\/\?id=1&nr=\d+$/.test(eventUrl)){
-      cagematchStatus.textContent='Este resultado não passou na validação e não pode ser importado.';
-      return;
-    }
-    button.disabled=true;
-    try{
-      const row={
+  async function importCagematchBatch(){
+    const found=(cagematchLastResult?.rows||[]).filter(item=>item.state==='found');
+    const rows=[],seen=new Set();
+    for(const item of found){
+      const eventUrl=String(item?.sourceUrl||'');
+      const eventId=String(item?.cagematchEventId||'');
+      const eventKey=String(item?.event_id||'');
+      if(!eventKey||!Number.isFinite(Number(item.score))||
+        Number(item.score)<0||Number(item.score)>10||
+        !Number.isFinite(Number(item.votes))||Number(item.votes)<0||
+        !/^\d+$/.test(eventId)||
+        !/^https:\/\/www\.cagematch\.net\/\?id=1&nr=\d+$/.test(eventUrl)||seen.has(eventId))continue;
+      seen.add(eventId);
+      rows.push({
         event_id:item.event_id,company:item.company,date:item.date,title:item.title,
         label:'CAGEMATCH · média da comunidade · '+item.votes+' votos',
-        cage:Number(item.score),cageSource:eventUrl,cageVotes:Number(item.votes),cageChecked:true,provider:'CAGEMATCH',
-        ratingType:'event',cagematchEventId:String(item.cagematchEventId)
-      };
-      await R.jojoAccount('community_notes1929_import',{rows:[row],authorized:true});
-      button.textContent='Nota CAGEMATCH enviada';
-      cagematchStatus.textContent='Média da comunidade CAGEMATCH ('+item.score+'/10, '+item.votes+' votos) enviada com link de origem. Atualize a lista de notas para conferir o registro.';
-    }catch(error){
-      button.disabled=false;
-      cagematchStatus.textContent='Falha ao enviar esta nota CAGEMATCH: '+error.message;
+        cage:Number(item.score),cageSource:eventUrl,cageVotes:Number(item.votes),cageChecked:true,
+        provider:'CAGEMATCH',ratingType:'event',cagematchEventId:eventId
+      });
     }
+    if(!rows.length){cagematchStatus.textContent='Não há correspondências seguras válidas para importar.';return;}
+    const ambiguous=(cagematchLastResult?.rows||[]).filter(item=>item.state==='review_required').length;
+    if(!confirm('Importar '+rows.length+' notas comunitárias CAGEMATCH em um único lote?'+
+      (ambiguous?' '+ambiguous+' caso(s) ambíguo(s) ficarão separados para revisão.':'')+
+      ' Nenhuma nota será pedida individualmente.'))return;
+    cagematchImport.disabled=true;cagematchScan.disabled=true;
+    cagematchStatus.textContent='Enviando '+rows.length+' notas em uma única operação…';
+    try{
+      const result=await R.jojoAccount('community_notes1929_import',{rows,authorized:true});
+      const count=[result?.importedNow,result?.accepted,result?.imported,result?.count].find(value=>Number.isFinite(Number(value)));
+      cagematchStatus.textContent='Lote enviado: '+(count===undefined?rows.length:Number(count))+
+        ' nota(s) comunitária(s) processada(s) em uma única operação. Atualize a lista de notas para conferir os registros.';
+      cagematchImport.textContent='Lote enviado · '+rows.length+' notas';
+      await load();
+    }catch(error){
+      cagematchStatus.textContent='Falha ao importar o lote: '+error.message;
+      cagematchImport.disabled=false;
+    }finally{cagematchScan.disabled=false;}
   }
 
   cagematchPanel.append(cagematchSummary,
-    E('p','Fonte direta: CAGEMATCH Events Database · Statistics · Top 100 PPVs. O coletor lê a média 0–10 e os votos da comunidade, confere empresa, data e título e não importa nada sozinho. Um evento fora do Top 100 não é tratado como show sem nota.','jc-note'),
+    E('p','Fluxo em lote: abra o Top 100 – only Pay Per Views no CAGEMATCH, use o favorito exportador e selecione o JSON aqui. A Library compara até 20 PPVs sem nota. Um único comando importa todas as correspondências de alta confiança; casos ambíguos ficam à parte. Média e votos são os da comunidade CAGEMATCH.','jc-note'),
     cagematchControls,cagematchProgress,cagematchStatus,cagematchRows);
   cagematchPanel.addEventListener('toggle',()=>{if(cagematchPanel.open)loadCagematchLast();});
   host.append(cagematchPanel);

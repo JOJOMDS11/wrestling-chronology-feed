@@ -6,11 +6,9 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 MODULE="$SCRIPT_DIR/cagematch_event_statistics.py"
 INSTALLER="$SCRIPT_DIR/patch_jojo_cagematch_statistics.py"
 
-echo "===== PRÉ-TESTE: ACESSO DIRETO AO CAGEMATCH ====="
-if ! sudo -u ubuntu /usr/bin/python3 "$MODULE" --probe; then
-  echo
-  echo "INSTALAÇÃO CANCELADA: a Oracle X3 não conseguiu ler a página pública do CAGEMATCH."
-  echo "Nenhuma integração do serviço foi alterada."
+echo "===== PRÉ-TESTE LOCAL (SEM ACESSAR O CAGEMATCH) ====="
+if ! sudo -u ubuntu /usr/bin/python3 -c 'import ast,sys; ast.parse(open(sys.argv[1], encoding="utf-8").read()); print("Módulo Python válido.")' "$MODULE"; then
+  echo "INSTALAÇÃO CANCELADA: o módulo local não passou na validação."
   exit 1
 fi
 
