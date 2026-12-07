@@ -128,6 +128,15 @@
       if(!$('jojoPpvCompany').value.trim())throw Error('Digite a empresa do evento.');
       if(!$('jojoPpvTitle').value.trim())throw Error('Digite o nome do evento.');
       if(!$('jojoPpvDate').value||!$('jojoPpvStarts').value)throw Error('Informe a data e o horário de Brasília do evento. A busca automática não inventa horários ausentes.');
+      const companyKey=$('jojoPpvCompany').value.trim().toLowerCase(),showKey=$('jojoPpvShow').value.trim().toLowerCase();
+      const weeklyDay=companyKey==='wwe'&&/^(?:nxt)$/i.test(showKey)?2:companyKey==='wwe'&&/^(?:raw|monday night raw)$/i.test(showKey)?1:companyKey==='wwe'&&/smackdown/i.test(showKey)?5:companyKey==='aew'&&/dynamite/i.test(showKey)?3:companyKey==='aew'&&/collision/i.test(showKey)?6:null;
+      if($('jojoPpvEventType').value==='weekly'&&weeklyDay!==null){
+        const [year,month,day]=$('jojoPpvDate').value.split('-').map(Number),selectedDay=new Date(year,month-1,day,12).getDay();
+        if(selectedDay!==weeklyDay){
+          const expected=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'][weeklyDay];
+          if(!confirm('Atenção: '+$('jojoPpvShow').value+' normalmente acontece '+expected+'. A data selecionada não corresponde ao dia habitual. Confirma que deseja salvar mesmo assim?'))throw Error('Confira a data do evento antes de salvar.');
+        }
+      }
       const payload={event_id:editEventId||null,company:$('jojoPpvCompany').value,show_name:$('jojoPpvShow').value,
         title:$('jojoPpvTitle').value,event_date:$('jojoPpvDate').value,event_starts_at:fromInput($('jojoPpvStarts').value),
         poster_url:$('jojoPpvPoster').value,official_url:$('jojoPpvOfficial').value,wikipedia_url:$('jojoPpvWikipedia')?.value||'',publish_at:fromInput($('jojoPpvPublish').value),
