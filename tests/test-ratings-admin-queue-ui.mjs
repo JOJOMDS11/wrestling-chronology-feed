@@ -48,7 +48,7 @@ test('imported show notes can be selected and sent to the existing catalog sync 
 });
 
 test('all entry-point imports and the page use the new cache version', () => {
-  const version = '20261207ratingsinline2';
+  const version = '20261207wrestlefileaudit1';
   assert.ok(adminEntry.includes("admin-mega21.js?v=" + version));
   assert.ok(adminEntry.includes("notes-rc6.js?v=" + version));
   assert.ok(notes.includes("admin-mega21.js?v=" + version));
