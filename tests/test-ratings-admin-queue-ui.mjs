@@ -88,7 +88,7 @@ test('profile member list shows every member to admins and only online members t
 test('Top 100 CAGEMATCH checks the catalogue first and is no longer a separate batch-import panel', () => {
   const collector = readFileSync('assets/push2fast/cagematch-top100.js', 'utf8');
   assert.match(admin, /mountCagematchTop100\(R,showsPanel\)/);
-  assert.match(admin, /cagematch-top100\.js\?v=20261207wikicardpaste1/);
+  assert.match(admin, /cagematch-top100\.js\?v=20261207top100cardedit1/);
   assert.doesNotMatch(admin, /Importação em lote do CAGEMATCH · Top 100 PPVs/);
   assert.doesNotMatch(admin, /buildCagematchSample|scanCagematch|importCagematchBatch/);
   assert.match(collector, /selectCagematchTop100Candidates/);
