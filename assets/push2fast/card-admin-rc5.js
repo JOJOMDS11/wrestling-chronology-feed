@@ -6,9 +6,9 @@ const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textConten
 const button=(label,click)=>{const b=el('button',label,'act secondary');b.type='button';b.onclick=click;return b;};
 const field=(root,label,tag='input')=>{const l=el('label',label,'jc-field'),n=el(tag);l.append(n);root.append(l);return n;};
 export function stripParticipantScoreMarkers(value){
- return String(value??'').replace(/[\\u200b-\\u200d\\ufeff\\u00a0]/g,' ')
-  .replace(/\\s+\\(\\d+\\)(?=\\s*(?:,|&|·|\\bvs\\.?\\b|\\band\\b|$))/gi,'')
-  .replace(/\\s{2,}/g,' ').trim();
+ return String(value??'').replace(/[\u200b-\u200d\ufeff\u00a0]/g,' ')
+  .replace(/\s+\(\d+\)(?=\s*(?:,|&|·|\bvs\.?\b|\band\b|$))/gi,'')
+  .replace(/\s{2,}/g,' ').trim();
 }
 export function normalizeCardCandidateMatches(matches){
  return (Array.isArray(matches)?matches:[]).filter(item=>item&&typeof item==='object').map(item=>({
