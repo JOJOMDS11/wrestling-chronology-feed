@@ -11,7 +11,7 @@ import {create_home} from './home.js?v=20261205configpaths1';
 import {create_player} from './player.js?v=20261206playernotesupcoming1';
 import {create_catalogue} from './catalogue.js?v=20261206playernotesupcoming1';
 import {create_editor_audit} from './editor-audit.js?v=20261206ppvmissingeditor1';
-import {create_live} from './live.js?v=20261207liveemptyhide1';
+import {create_live} from './live.js?v=20261207broadcastchat52';
 import {create_account} from './account.js?v=20261207cagematchbatch2';
 import {create_community} from './community.js?v=20261207onlineonly52';
 
