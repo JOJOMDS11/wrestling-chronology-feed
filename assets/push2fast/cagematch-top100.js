@@ -106,6 +106,17 @@ function isCagematchEventRating(item){
  return [item.provider,item.source,item.sourceName,item.ratingSource,item.label,item.cageSource,item.sourceUrl,item.url]
   .some(value=>String(value||'').toLowerCase().includes('cagematch'));
 }
+function hasSavedCagematchEventRating(item){
+ const cage=item?.cage;
+ const score=Number(cage&&typeof cage==='object'?cage.score:(cage??item?.cageScore));
+ const reference=String(cage&&typeof cage==='object'?(cage.reference||cage.source||''):(item?.cageReference||item?.cagematchUrl||'')).trim();
+ if(!Number.isFinite(score)||!reference)return false;
+ try{
+  const url=new URL(reference);
+  return url.protocol==='https:'&&['www.cagematch.net','cagematch.net'].includes(url.hostname.toLowerCase())&&
+   url.searchParams.get('id')==='1'&&/^\d+$/.test(url.searchParams.get('nr')||'');
+ }catch{return false;}
+}
 function isPpv(item,R){
  try{if(typeof R?.isPpv==='function'&&R.isPpv(item))return true;}catch{}
  return String([item.kind,item.type,item.show,item.title,item.description].join(' ')).toLowerCase().match(/\b(ppv|ple|pay per view|premium live event)\b/)!==null;
@@ -147,7 +158,7 @@ export function selectCagematchTop100Candidates(records,catalogRows,existingRows
   const event=exact[0].item;
   const id=String(event.id||event.event_id||'');
   const key=ratedKey(event);
-  if(ratedIds.has(id)||ratedKeys.has(key)||ratedCagematchIds.has(cageId)){alreadyRated++;continue;}
+  if(ratedIds.has(id)||ratedKeys.has(key)||ratedCagematchIds.has(cageId)||hasSavedCagematchEventRating(event)){alreadyRated++;continue;}
   const dedupeKey=company+'|'+date+'|'+cmNorm(event.title);
   if(usedEvents.has(dedupeKey)){alreadyRated++;continue;}
   usedEvents.add(dedupeKey);
