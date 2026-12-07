@@ -570,6 +570,7 @@ function mountRatingsFree(R,host){
   showsPanel.addEventListener('toggle',()=>{if(showsPanel.open)loadImportedShows();});
   host.append(showsPanel);
 
+  // CAGEMATCH Top 100 browser export + one-confirmation batch import.
   const cagematchPanel=E('details','','jc-panel');
   const cagematchSummary=E('summary','Importação em lote do CAGEMATCH · Top 100 PPVs');
   const cagematchStatus=E('p','','jc-note');
