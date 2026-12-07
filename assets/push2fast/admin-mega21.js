@@ -39,16 +39,18 @@ export function mountNotesLibrary(R,host){
   const on=E('label','Ativar sincronização');on.prepend(enabled);
   const every=E('label','Intervalo');every.append(interval);config.append(on,every);
 
-  const progressDialog=E('dialog','','jc-dialog'),progressBody=E('div','','jc-body');
+  const progressPanel=E('section','','jc-inline-progress jc-panel');progressPanel.hidden=true;
+  const progressBody=E('div');
   const progressTitle=E('h2','Sincronização com a Biblioteca');
   const progressText=E('p','','jc-note');progressText.setAttribute('role','status');progressText.setAttribute('aria-live','polite');
   const progressBar=E('progress');progressBar.max=100;progressBar.removeAttribute('value');
   progressBar.setAttribute('aria-label','Progresso da sincronização');
   const progressDetails=E('div');
-  const progressClose=B('Fechar',()=>progressDialog.close());
+  const progressClose=B('Ocultar progresso',()=>{progressPanel.hidden=true;});
   progressClose.disabled=true;
   progressBody.append(progressTitle,progressText,progressBar,progressDetails,progressClose);
-  progressDialog.append(progressBody);document.body.append(progressDialog);
+  progressPanel.append(progressBody);
+  const showProgress=()=>{progressPanel.hidden=false;};
 
   const metric=(...values)=>{
     for(const value of values){
@@ -124,7 +126,7 @@ export function mountNotesLibrary(R,host){
     progressText.textContent='Consultando os números atuais na Oracle…';
     progressBar.removeAttribute('value');progressDetails.replaceChildren();
     progressClose.disabled=true;
-    if(!progressDialog.open)progressDialog.showModal();
+    showProgress();
     try{
       const out=await api(R,'notes_status');paint(out);
       const s=snapshot(out);
@@ -141,7 +143,7 @@ export function mountNotesLibrary(R,host){
     progressTitle.textContent='Sincronização da Biblioteca';
     progressText.textContent='Conferindo quantos itens estão pendentes antes de iniciar…';
     progressBar.removeAttribute('value');progressDetails.replaceChildren();
-    if(!progressDialog.open)progressDialog.showModal();
+    showProgress();
     try{
       const before=await api(R,'notes_status');paint(before);
       const prior=snapshot(before);
@@ -165,7 +167,7 @@ export function mountNotesLibrary(R,host){
   });
   const heading=E('summary','Sincronização automática com a Biblioteca');
   config.append(saveConfig,syncNow,updateProgress);
-  box.append(heading,config,status,history);
+  box.append(heading,config,status,history,progressPanel);
   box.addEventListener('toggle',()=>{if(box.open)run('notes_status')()});
   host.append(box);
 
@@ -290,28 +292,22 @@ export function mountSourceReview(R,host){
 function mountRatingsFree(R,host){
   const panel=E('details','','jc-panel'),stat=E('p','','jc-note'),recent=E('div'),sources=E('div'),report=E('p','','jc-note'),list=E('div');
   report.setAttribute('role','status');report.setAttribute('aria-live','polite');
-  const resultDialog=E('dialog','','jc-dialog'),resultBody=E('div','','jc-body');
-  const resultTitle=E('h2','Resultado da aprovação do lote'),resultMessage=E('p','','jc-note');
-  resultMessage.setAttribute('aria-live','assertive');
-  const resultClose=B('Fechar',()=>resultDialog.close());
-  resultBody.append(resultTitle,resultMessage,resultClose);resultDialog.append(resultBody);
-  document.body.append(resultDialog);
-  const publishDialog=E('dialog','','jc-dialog'),publishBody=E('div','','jc-body');
+  function showResult(message,kind='info'){
+    report.textContent=message;
+    report.dataset.state=kind;
+    report.setAttribute('role',kind==='error'?'alert':'status');
+  }
+  const publishPanel=E('section','','jc-inline-progress jc-panel');publishPanel.hidden=true;
+  const publishBody=E('div');
   const publishTitle=E('h2','PUBLICAÇÃO DIRETA · WON E BASES LOCAIS');
   const publishText=E('p','','jc-note');publishText.setAttribute('role','status');publishText.setAttribute('aria-live','polite');
   const publishBar=E('progress');publishBar.max=100;publishBar.removeAttribute('value');
   publishBar.setAttribute('aria-label','Progresso da publicação das notas');
   const publishRows=E('div');
-  const publishClose=B('Fechar',()=>publishDialog.close());publishClose.disabled=true;
+  const publishClose=B('Ocultar progresso',()=>{publishPanel.hidden=true;});publishClose.disabled=true;
   publishBody.append(publishTitle,publishText,publishBar,publishRows,publishClose);
-  publishDialog.append(publishBody);document.body.append(publishDialog);
-  function showResult(message,kind='info'){
-    report.textContent=message;resultMessage.textContent=message;
-    resultTitle.textContent=kind==='success'?'Lote aprovado':kind==='warning'?'Aprovação recebida, vínculo pendente':'Não foi possível concluir a aprovação';
-    resultMessage.setAttribute('role',kind==='error'?'alert':'status');
-    if(typeof resultDialog.showModal==='function'){if(!resultDialog.open)resultDialog.showModal();}
-    else window.alert(message);
-  }
+  publishPanel.append(publishBody);
+  const showPublishProgress=()=>{publishPanel.hidden=false;};
   panel.append(E('summary','Operação Ratings FREE · WON e bases locais'));
   const won=E('input');won.type='checkbox';const local=E('input');local.type='checkbox';
   const wl=E('label','WON Wikipédia · até 5 shows / 30 min');wl.prepend(won);
@@ -421,7 +417,7 @@ function mountRatingsFree(R,host){
     publishTitle.textContent='PUBLICAÇÃO DIRETA · FILA POR SHOW';
     publishText.textContent='Consultando as aprovações existentes e preparando a fila…';
     publishBar.value=0;publishRows.replaceChildren();
-    if(!publishDialog.open)publishDialog.showModal();
+    showPublishProgress();
     let totalLinked=0,processed=0,failures=0;
     try{
       const plan=await api(R,'ratings_publish_plan');
@@ -506,7 +502,7 @@ function mountRatingsFree(R,host){
     }catch(e){report.textContent='Falha na prévia: '+e.message;}
   });
   sources.append(E('h4','Revisão em lote por fonte e tipo de nota'),E('p','A licença do software não concede por si só direitos sobre dados de terceiros. Nenhuma fonte em review_required é liberada automaticamente. IDs internos dos CSVs não são referências CAGEMATCH.','jc-note'),source,field,previewBtn,report,list,docLabel,docHint,cl,approval);
-  panel.append(controls,stat,recent,sources);panel.addEventListener('toggle',()=>{if(panel.open)load();});host.append(panel);
+  panel.append(controls,stat,recent,sources,publishPanel);panel.addEventListener('toggle',()=>{if(panel.open)load();});host.append(panel);
 
   const showsPanel=E('details','','jc-panel'),showsSummary=E('summary','Notas de show importadas · preencher catálogo'),showsStatus=E('p','','jc-note'),showsList=E('div');
   let importedShows=[];
