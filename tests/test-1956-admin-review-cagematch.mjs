@@ -40,6 +40,17 @@ test('Top 100 matching searches the Library first and skips only existing CAGEMA
   assert.equal(result.ambiguous,0);
 });
 
+test('Top 100 skips an event that already carries a saved event-level CAGEMATCH rating', () => {
+  const records = [{cagematchEventId:'91',title:'Bound for Glory',promotion:'TNA',date:'11.10.2025',rating:8.4,votes:900}];
+  const catalogue = [{
+    id:'bfg-25',company:'tna',title:'Bound for Glory',date:'2025-10-11',kind:'ppv',
+    cage:{score:8.4,reference:'https://www.cagematch.net/?id=1&nr=91'}
+  }];
+  const result = selectCagematchTop100Candidates(records,catalogue,[],['tna'],20);
+  assert.deepEqual(result.events,[]);
+  assert.equal(result.alreadyRated,1);
+});
+
 test('Top 100 resolves NXT-labelled events to the NXT sub-catalogue even when CAGEMATCH credits WWE', () => {
   const records = [{cagematchEventId:'77',title:'NXT TakeOver Toronto',promotion:'World Wrestling Entertainment',date:'01.01.2025',rating:8.4,votes:900}];
   const catalogue = [{id:'nxt-1',company:'nxt',title:'NXT TakeOver Toronto',date:'2025-01-01',kind:'ppv'}];
