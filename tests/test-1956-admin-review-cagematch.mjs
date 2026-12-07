@@ -66,6 +66,7 @@ test('Royal Rumble curator hides participant rows and keeps the approval flow ex
   assert.match(cards,/Aprovar e mesclar card/);
   assert.match(cards,/initialMatches:matches/);
   assert.match(cards,/nomes de participantes e linhas com spoilers foram ocultados/);
+  assert.match(cards,/Detalhes de participantes ocultados para evitar spoilers da Royal Rumble/);
   assert.match(cards,/Men's Royal Rumble Match \(30-Man\)/);
   assert.match(cards,/Women's Royal Rumble Match \(30-Woman\)/);
   assert.match(cards,/if\(e\.status==='review'\)type\.append\(B\('Conferir'/);
