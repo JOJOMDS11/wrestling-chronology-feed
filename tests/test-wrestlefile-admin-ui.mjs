@@ -7,6 +7,7 @@ const notes = readFileSync('assets/push2fast/notes-rc6.js', 'utf8');
 const entry = readFileSync('assets/push2fast/admin1937.js', 'utf8');
 const core = readFileSync('assets/push2fast/core.js', 'utf8');
 const index = readFileSync('index.html', 'utf8');
+const account = readFileSync('assets/push2fast/account.js', 'utf8');
 
 test('WrestleFile batch research is inline under Admin Notes and limited to 20', () => {
   assert.match(admin, /Pesquisa externa de notas de shows · WrestleFile/);
@@ -39,4 +40,6 @@ test('all updated entry points use the WrestleFile cache token', () => {
   assert.ok(core.includes("admin1937.js?v=" + version));
   assert.ok(core.includes("community.js?v=" + version));
   assert.ok(index.includes("core.js?v=" + version));
+  assert.ok(core.includes("account.js?v=" + version));
+  assert.match(account, /community_mega21_ratings_wrestlefile_scan\?300000/);
 });
