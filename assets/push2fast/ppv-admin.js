@@ -571,7 +571,35 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     }catch(error){renderEventMetadataMatches([],'Não foi possível consultar os catálogos: '+error.message);}
     finally{if(button)button.disabled=false;}
   }
+  function mountBrandShortcuts(){
+    const company=$('jojoPpvCompany'),show=$('jojoPpvShow'),title=$('jojoPpvTitle');
+    if(!company||!show||!title||$('jojoPpvBrandShortcuts'))return;
+    const wrap=document.createElement('div');wrap.id='jojoPpvBrandShortcuts';wrap.className='jojo-ppv-brand-shortcuts wide';
+    const heading=document.createElement('strong');heading.textContent='Atalhos rápidos · logos das marcas';wrap.append(heading);
+    const presets=[
+      ['WWE RAW','WWE','Monday Night RAW','Monday Night RAW'],
+      ['SMACKDOWN','WWE','Friday Night SmackDown','Friday Night SmackDown'],
+      ['NXT','WWE','WWE NXT','WWE NXT'],
+      ['TNA','TNA','TNA iMPACT!','TNA iMPACT!'],
+      ['AEW','AEW','AEW Dynamite','AEW Dynamite'],
+      ['COLLISION','AEW','AEW Collision','AEW Collision'],
+      ['ROH','ROH','ROH HonorClub','ROH HonorClub']
+    ];
+    for(const [mark,brand,brandShow,eventTitle] of presets){
+      const button=document.createElement('button');button.type='button';button.className='jojo-ppv-brand-preset';button.innerHTML='<span aria-hidden="true">'+mark+'</span><small>'+brandShow+'</small>';
+      button.addEventListener('click',()=>{
+        company.value=brand;show.value=brandShow;title.value=eventTitle;
+        $('jojoPpvEventType').value='weekly';
+        [company,show,title].forEach(input=>input.dispatchEvent(new Event('input',{bubbles:true})));
+        button.parentElement.querySelectorAll('button').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+      });
+      wrap.append(button);
+    }
+    const showLabel=show.closest('label');
+    (showLabel||company.closest('label'))?.insertAdjacentElement('afterend',wrap);
+  }
   function openEventDialog(item){
+    mountBrandShortcuts();
     editEventId=item?.event_id||'';$('jojoPpvEventDialogTitle').textContent=item?'Editar evento':'Cadastrar evento';
     $('jojoPpvCompany').value=item?.company||'';$('jojoPpvShow').value=item?.show_name||'';$('jojoPpvTitle').value=item?.title||'';
     $('jojoPpvEventType').value=['weekly','ppv','special'].includes(item?.event_type)?item.event_type:'weekly';
