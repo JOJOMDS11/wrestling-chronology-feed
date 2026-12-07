@@ -71,6 +71,8 @@ test('Store removes Archives and exposes all requested product categories in chr
   for(const name of ['Todas','PPVs','Semanais','Grátis','Assinaturas'])assert.ok(ppv.includes(name));
   assert.doesNotMatch(ppv,/▣ Arquivos/);
   assert.doesNotMatch(ppv,/archiveView/);
+  assert.match(ppv,/product_image_url/);
+  assert.match(ppv,/image_url:product\.image_url\|\|product\.product_image_url/);
   assert.match(ppv,/const delta=eventOrderStamp\(a\)-eventOrderStamp\(b\)/);
 });
 test('Ao Vivo badge checks the actual Oracle active state instead of counting scheduled shows',()=>{
