@@ -18,6 +18,7 @@ on:
       - 'assets/push2fast/admin-mega21.js'
       - 'assets/push2fast/admin1937.js'
       - 'assets/push2fast/cards-admin-rc7.js'
+      - 'assets/push2fast/card-admin-rc5.js'
       - 'assets/push2fast/cagematch-top100.js'
       - 'assets/push2fast/notes-rc6.js'
       - 'tests/test-ratings-admin-queue-ui.mjs'
@@ -69,6 +70,7 @@ jobs:
           node --check --input-type=module < assets/push2fast/event-view1933.js
           node --check --input-type=module < assets/push2fast/admin-mega21.js
           node --check --input-type=module < assets/push2fast/cards-admin-rc7.js
+          node --check --input-type=module < assets/push2fast/card-admin-rc5.js
           node --check --input-type=module < assets/push2fast/cagematch-top100.js
           node --check --input-type=module < assets/push2fast/admin1937.js
           node --check --input-type=module < assets/push2fast/catalogue.js
