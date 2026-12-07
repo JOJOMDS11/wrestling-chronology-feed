@@ -146,6 +146,25 @@ function isPpv(item,R){
  try{if(typeof R?.isPpv==='function'&&R.isPpv(item))return true;}catch{}
  return String([item.kind,item.type,item.show,item.title,item.description].join(' ')).toLowerCase().match(/\b(ppv|ple|pay per view|premium live event)\b/)!==null;
 }
+
+const PAGE_FOUR_PREVIOUSLY_SAVED_IDS=new Set([
+ '97751','120240','2196','66471','381208','458185','85354','369565','2390','356443',
+ '392376','97756','49360','440700','2850','401915','374482','2326','2341','374493'
+]);
+export function seedPreviouslySavedPageFourBatch(raw,records,storage=globalThis.localStorage){
+ const listName=String(raw?.list||raw?.source||'');
+ if(listName!=='Top 100 - only Pay Per Views'||!/[?&]page=4(?:&|$)/.test(String(raw?.pageUrl||'')))return loadCagematchTop100SavedIds(listName,storage);
+ const byId=new Map((records||[]).map(item=>[String(item.cagematchEventId),item]));
+ for(const id of PAGE_FOUR_PREVIOUSLY_SAVED_IDS){
+  const item=byId.get(id);if(!item)continue;
+  rememberCagematchTop100Saved(listName,{
+   cagematchEventId:id,title:item.title,date:toIsoDate(item.date),
+   score:item.rating,votes:item.votes
+  },storage);
+ }
+ return loadCagematchTop100SavedIds(listName,storage);
+}
+
 export function selectCagematchTop100Candidates(records,catalogRows,existingRows,codes,limit=20,watchIdFn=null,savedCagematchIds=new Set()){
  const ratedRows=(existingRows||[]).filter(isCagematchEventRating);
  const ratedIds=new Set(),ratedKeys=new Set(),ratedCagematchIds=new Set();
@@ -316,7 +335,7 @@ export function mountCagematchTop100(R,host){
    const raw=JSON.parse(await selectedFile.text());
    const records=normalizeCagematchTop100(raw);
    const listName=String(raw?.list||raw?.source||'Top 100 - only Pay Per Views');
-   const savedIds=loadCagematchTop100SavedIds(listName);
+   const savedIds=seedPreviouslySavedPageFourBatch(raw,records);
    status.textContent='Progresso do Top 100: '+savedIds.size+' IDs CAGEMATCH já salvos neste navegador. Procurando os próximos shows entre '+records.length+' registros…';
    const existing=await R.jojoAccount('community_rc9_ratings_rows');
    const catalog=await loadCatalog(R,records,status);
