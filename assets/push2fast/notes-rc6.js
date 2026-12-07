@@ -1,4 +1,4 @@
-import {mountNotesLibrary,notesLink} from './admin-mega21.js?v=20261207ratingsadminqueue1';
+import {mountNotesLibrary,notesLink} from './admin-mega21.js?v=20261207ratingsinline2';
 import {linkGroup,searchOptions} from './free-search.js?v=2026120238';
 import {bindShowSearch} from './web-notes-rc112.js?v=2026120242';
 import {metadataApi} from './cards-admin-rc7.js?v=2026120242';
@@ -22,7 +22,7 @@ export function mergeHistoricalRatings(base,extra){
 const fmt=n=>Number.isFinite(n)?n.toLocaleString('pt-BR',{maximumFractionDigits:10}):'—';
 const norm=x=>String(x||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 export function mountNotesRC6(R,host){
- const section=E('section','','rc6-notes');host.prepend(section);mountNotesLibrary(R,section);let rows=[],overview={},page=0,tab='all',loaded=false,generation=0;
+ const section=E('section','','rc6-notes');host.prepend(section);mountNotesLibrary(R,section);let rows=[],overview={},page=0,tab='all',loaded=false,generation=0,loadWarning='';
  const head=E('header','','rc6-notes-head'),heading=E('div');heading.append(E('h2','Notas e Avaliações Históricas'),E('p','Base disponível · WON e CAGEMATCH · curadoria manual'));const state=E('p','Atualize para consultar a base.','jc-note');state.setAttribute('role','status');head.append(heading,B('↻ Atualizar notas',load));
  const tabs=E('nav','','rc6-tabs');for(const [k,t] of [['all','Todas as notas'],['won','Notas WON'],['cage','CAGEMATCH · Lutas'],['shows','CAGEMATCH · Shows'],['legend','Lutas lendárias']]){const b=B(t,()=>{tab=k;if(k==='all'){won.value='';cage.value=''}else if(k==='cage'||k==='shows')won.value='';else if(k==='won')cage.value='';page=0;draw()});b.dataset.noteTab=k;tabs.append(b)}
  const filters=E('div','','rc6-notes-filters'),q=E('input'),company=E('select'),year=E('select'),won=E('select'),cage=E('select'),video=E('select');q.type='search';q.placeholder='Lutador, evento ou data…';q.setAttribute('aria-label','Pesquisar notas');
@@ -67,7 +67,65 @@ export function mountNotesRC6(R,host){
  ambiguities.append(E('summary','Identidades ambíguas'));
  results.append(ambiguities,duplicatePanel);
  head.after(bar,syncStatus,sources);
- async function load(){if(!R.jojoIsAdmin())return;const g=++generation,tok=R.jojoMemberSession?.token;state.textContent='Consultando registros reais…';try{const [d,o]=await Promise.all([api('ratings_rows'),metadataApi(R,'notes_overview')]);if(g!==generation||tok!==R.jojoMemberSession?.token||!R.jojoIsAdmin())return;overview=o;rows=(d.rows||[]).concat(o.rows||[]);loaded=true;sources.textContent='WON independente (5★+): '+(o.won?.message||'sem consulta')+' · CAGEMATCH: '+(o.cage?.waiting?`${o.cage.blocked?'aguardando liberação':'aguardando intervalo'} · próxima janela ${new Date(o.cage.next_at*1000).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'})} · ${o.cage.queued||0} consultas pendentes`:o.cage?.last_status?'janela liberada · último HTTP '+o.cage.last_status:'sem bloqueio registrado')+' · '+(o.rows||[]).length+' notas gerais de shows';ambiguities.replaceChildren(E('summary',`${o.ambiguousTotal||0} identidades ambíguas · revisão necessária`));for(const m of o.ambiguous||[]){const item=E('div');item.append(E('strong',m.title+' · '+m.date+' · '+m.notes+' registro(s)'));for(const e of m.events||[]){item.append(B(e.title+' · '+e.id,async()=>{try{await R.jcCall('sync',{events:[{id:e.id,title:e.title,company:e.company,date:e.date,kind:e.kind}]});await R.jcOpenEvent(e.id);}catch(err){sources.textContent=err.message}}))}ambiguities.append(item)}const y=year.value;year.replaceChildren(new Option('Todos os anos',''));for(const n of [...new Set(rows.map(x=>String(x.date).slice(0,4)).filter(x=>/^\d{4}$/.test(x)))].sort().reverse())year.add(new Option(n,n));year.value=[...year.options].some(x=>x.value===y)?y:'';page=0;draw();}catch(e){if(g===generation)state.textContent='Não foi possível carregar: '+e.message;}}
+ async function load(){
+  if(!R.jojoIsAdmin())return;
+  const g=++generation,tok=R.jojoMemberSession?.token;
+  state.textContent='Consultando registros reais…';
+  try{
+   const settled=await Promise.allSettled([
+    api('ratings_rows'),
+    metadataApi(R,'notes_overview')
+   ]);
+   if(g!==generation||tok!==R.jojoMemberSession?.token||!R.jojoIsAdmin())return;
+   const errors=[];
+   const explain=reason=>{
+    const message=String(reason?.message||reason||'falha desconhecida');
+    return reason?.name==='AbortError'||/abort|signal is aborted/i.test(message)
+      ?'consulta cancelada ou excedeu o tempo limite'
+      :message;
+   };
+   if(settled[0].status==='rejected')errors.push('Notas WON/CAGEMATCH: '+explain(settled[0].reason));
+   if(settled[1].status==='rejected')errors.push('Visão geral e notas de show: '+explain(settled[1].reason));
+   if(errors.length===2){
+    loadWarning=errors.join(' · ');
+    state.textContent='Não foi possível carregar: '+loadWarning+'. Os dados já exibidos foram preservados.';
+    return;
+   }
+   loadWarning=errors.join(' · ');
+   const d=settled[0].status==='fulfilled'?settled[0].value:{rows:[]};
+   const o=settled[1].status==='fulfilled'?settled[1].value:{};
+   overview=o;
+   rows=(d.rows||[]).concat(o.rows||[]);
+   loaded=true;
+   if(loadWarning)state.textContent='Carregamento parcial: '+loadWarning;
+   sources.textContent='WON independente (5★+): '+(o.won?.message||'sem consulta')+' · CAGEMATCH: '+(o.cage?.waiting?(`${o.cage.blocked?'aguardando liberação':'aguardando intervalo'} · próxima janela ${new Date(o.cage.next_at*1000).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'})} · ${o.cage.queued||0} consultas pendentes`):o.cage?.last_status?'janela liberada · último HTTP '+o.cage.last_status:'sem bloqueio registrado')+' · '+(o.rows||[]).length+' notas gerais de shows';
+   ambiguities.replaceChildren(E('summary',`${o.ambiguousTotal||0} identidades ambíguas · revisão necessária`));
+   for(const m of o.ambiguous||[]){
+    const item=E('div');
+    item.append(E('strong',m.title+' · '+m.date+' · '+m.notes+' registro(s)'));
+    for(const e of m.events||[]){
+     item.append(B(e.title+' · '+e.id,async()=>{
+      try{
+       await R.jcCall('sync',{events:[{id:e.id,title:e.title,company:e.company,date:e.date,kind:e.kind}]});
+       await R.jcOpenEvent(e.id);
+      }catch(err){sources.textContent=err.message;}
+     }));
+    }
+    ambiguities.append(item);
+   }
+   const y=year.value;
+   year.replaceChildren(new Option('Todos os anos',''));
+   for(const n of [...new Set(rows.map(x=>String(x.date).slice(0,4)).filter(x=>/^\\d{4}$/.test(x)))].sort().reverse())year.add(new Option(n,n));
+   year.value=[...year.options].some(x=>x.value===y)?y:'';
+   page=0;
+   draw();
+  }catch(e){
+   if(g===generation){
+    const message=String(e?.message||e);
+    state.textContent='Não foi possível carregar: '+(/abort|signal is aborted/i.test(message)?'consulta cancelada ou excedeu o tempo limite':message)+'.';
+   }
+  }
+ }
  async function inspect(m){if(m.ratingType==='event'){
  inspector.replaceChildren(E('h3','Nota geral do show'),E('strong',m.title),E('small',m.company.toUpperCase()+' · '+m.date));const score=E('input'),ref=E('input'),check=E('input'),msg=E('p','','jc-note');score.type='number';score.min='0';score.max='10';score.step='0.01';score.value=m.cage;ref.value=m.cageSource||'';check.type='checkbox';for(const [label,x] of [['CAGEMATCH do evento (0–10)',score],['Referência exata do evento (HTTPS)',ref],['Conferi a identidade e a nota',check]]){const l=E('label',label,'jc-field');l.append(x);inspector.append(l)}inspector.append(bindShowSearch(R,{...m,id:m.event_id},score,ref,msg),B('Salvar nota geral verificada',async()=>{if(!check.checked||score.value===''){msg.textContent='Confirme os dados.';return}try{await R.jojoAccount('community_sync1928_event_cage_set',{id:m.event_id,score:Number(score.value),reference:ref.value.trim(),verified:true});R.jcRefreshSummaries?.(true);msg.textContent='Nota geral salva.';await load()}catch(e){msg.textContent=e.message}}),B('Abrir evento',async()=>{try{await R.jcOpenEvent(m.event_id)}catch(e){msg.textContent=e.message}}),msg);return}
  inspector.replaceChildren(E('h3','Painel de curadoria'),E('small',m.company.toUpperCase()+' · '+m.date),E('h3',m.title),E('strong',m.label));const fields={};for(const [name,title,initial] of [['stars','WON (estrelas)',m.stars],['source','Fonte WON (HTTPS)',m.source],['cage','CAGEMATCH (0–10)',m.cage],['cageSource','Referência exata da luta (HTTPS)',m.cageSource]]){const label=E('label',title,'jc-field'),x=E('input');x.value=initial??'';fields[name]=x;label.append(x);inspector.append(label);if(name==='source'||name==='cageSource'){try{const u=new URL(initial);if(u.protocol==='https:'){const a=E('a','Conferir fonte ↗');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';inspector.append(a)}}catch{}}}
@@ -78,6 +136,6 @@ export function mountNotesRC6(R,host){
  const hasMatchVideo=m=>Boolean(m.video_match||(m.video_scope==='match'&&m.video_url));
  const hasShowVideo=m=>Boolean(m.video_show||(m.video_scope==='show'&&m.video_url));
  const hasVideo=m=>hasMatchVideo(m)||hasShowVideo(m);
- const found=rows.filter(m=>(!query.length||query.every(w=>norm([m.title,m.label,m.date].join(' ')).replace(/[^\p{L}\p{N}]+/gu,' ').split(/\s+/).includes(w)))&&(!company.value||m.company===company.value)&&(!year.value||String(m.date).startsWith(year.value))&&(!won.value||Number.isFinite(m.stars)&&m.stars>=Number(won.value))&&(!cage.value||Number.isFinite(m.cage)&&m.cage>=Number(cage.value))&&(!video.value||video.value==='yes'&&hasVideo(m)||video.value==='no'&&!hasVideo(m))&&(tab==='all'||tab==='won'&&Number.isFinite(m.stars)||tab==='cage'&&m.ratingType!=='event'&&Number.isFinite(m.cage)||tab==='shows'&&m.ratingType==='event'||tab==='legend'&&m.ratingType!=='event'&&(m.stars>=5||m.cage>=9))).sort((a,b)=>String(b.date).localeCompare(String(a.date)));const size=20;page=Math.max(0,Math.min(page,Math.ceil(found.length/size)-1));state.textContent=found.length+' filtrados de '+rows.length+' registros disponíveis · página '+(page+1)+' de '+Math.max(1,Math.ceil(found.length/size));const t=E('table'),h=E('thead'),tr=E('tr');for(const col of ['Evento / data','Combate','WON','CAGEMATCH','Ações'])tr.append(E('th',col));h.append(tr);t.append(h);const body=E('tbody');for(const m of found.slice(page*size,(page+1)*size)){const row=E('tr'),ev=E('td'),name=E('td',(m.ratingType==='event'?'SHOW · ':'LUTA · ')+m.label),wr=E('td'),cr=E('td'),action=E('td');ev.append(E('strong',m.title),E('small',m.company.toUpperCase()+' · '+m.date));wr.append(E('span',m.wonState==='ambiguous'?'Revisar':fmt(m.stars)+(Number.isFinite(m.stars)?' ★':''),'rc6-won'));cr.append(E('span',m.cageState==='ambiguous'?'Revisar':fmt(m.cage),'rc6-cage'));action.append(B('Editar',()=>inspect(m)),notesLink(R,m,state));action.classList.add('rc82-note-action');action.dataset.hasVideo=String(hasVideo(m));row.append(ev,name,wr,cr,action);body.append(row);}t.append(body);const nav=E('div','','rc6-pagination'),prev=B('‹ Anterior',()=>{page--;draw()}),next=B('Próxima ›',()=>{page++;draw()});prev.disabled=page===0;next.disabled=(page+1)*size>=found.length;nav.append(prev,next);left.replaceChildren(t,nav);if(!found.length)left.append(E('p',tab==='shows'&&!rows.some(m=>m.ratingType==='event')?'Nenhuma nota geral verificada disponível. Notas individuais não são usadas como nota do show.':'Nenhuma nota neste filtro.'));}
+ const found=rows.filter(m=>(!query.length||query.every(w=>norm([m.title,m.label,m.date].join(' ')).replace(/[^\p{L}\p{N}]+/gu,' ').split(/\s+/).includes(w)))&&(!company.value||m.company===company.value)&&(!year.value||String(m.date).startsWith(year.value))&&(!won.value||Number.isFinite(m.stars)&&m.stars>=Number(won.value))&&(!cage.value||Number.isFinite(m.cage)&&m.cage>=Number(cage.value))&&(!video.value||video.value==='yes'&&hasVideo(m)||video.value==='no'&&!hasVideo(m))&&(tab==='all'||tab==='won'&&Number.isFinite(m.stars)||tab==='cage'&&m.ratingType!=='event'&&Number.isFinite(m.cage)||tab==='shows'&&m.ratingType==='event'||tab==='legend'&&m.ratingType!=='event'&&(m.stars>=5||m.cage>=9))).sort((a,b)=>String(b.date).localeCompare(String(a.date)));const size=20;page=Math.max(0,Math.min(page,Math.ceil(found.length/size)-1));state.textContent=(loadWarning?'Carregamento parcial: '+loadWarning+' · ':'')+found.length+' filtrados de '+rows.length+' registros disponíveis · página '+(page+1)+' de '+Math.max(1,Math.ceil(found.length/size));const t=E('table'),h=E('thead'),tr=E('tr');for(const col of ['Evento / data','Combate','WON','CAGEMATCH','Ações'])tr.append(E('th',col));h.append(tr);t.append(h);const body=E('tbody');for(const m of found.slice(page*size,(page+1)*size)){const row=E('tr'),ev=E('td'),name=E('td',(m.ratingType==='event'?'SHOW · ':'LUTA · ')+m.label),wr=E('td'),cr=E('td'),action=E('td');ev.append(E('strong',m.title),E('small',m.company.toUpperCase()+' · '+m.date));wr.append(E('span',m.wonState==='ambiguous'?'Revisar':fmt(m.stars)+(Number.isFinite(m.stars)?' ★':''),'rc6-won'));cr.append(E('span',m.cageState==='ambiguous'?'Revisar':fmt(m.cage),'rc6-cage'));action.append(B('Editar',()=>inspect(m)),notesLink(R,m,state));action.classList.add('rc82-note-action');action.dataset.hasVideo=String(hasVideo(m));row.append(ev,name,wr,cr,action);body.append(row);}t.append(body);const nav=E('div','','rc6-pagination'),prev=B('‹ Anterior',()=>{page--;draw()}),next=B('Próxima ›',()=>{page++;draw()});prev.disabled=page===0;next.disabled=(page+1)*size>=found.length;nav.append(prev,next);left.replaceChildren(t,nav);if(!found.length)left.append(E('p',tab==='shows'&&!rows.some(m=>m.ratingType==='event')?'Nenhuma nota geral verificada disponível. Notas individuais não são usadas como nota do show.':'Nenhuma nota neste filtro.'));}
  for(const x of [q,company,year,won,cage,video])x.addEventListener(x===q?'input':'change',()=>{page=0;draw()});return {load,ensure:()=>{if(!loaded)load();statusSync()}};
 }
