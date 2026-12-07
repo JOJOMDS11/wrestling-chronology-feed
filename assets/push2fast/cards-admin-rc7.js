@@ -4,6 +4,19 @@ import {mountCardAdmin} from './card-admin-rc5.js?v=2026120242';
 const E=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;return n;};
 const B=(text,fn)=>{const n=E('button',text,'act secondary');n.type='button';n.onclick=fn;return n;};
 export const metadataApi=(R,a,p={})=>R.jojoAccount('community_notes1929_rc7_'+a,p);
+export function normalizeRoyalRumbleMatches(event,matches=[]){
+ const title=String(event?.title||'');
+ if(!/\\broyal\\s+rumble\\b/i.test(title))return Array.isArray(matches)?matches:[];
+ const year=Number(String(event?.date||'').slice(0,4));
+ const safe=(Array.isArray(matches)?matches:[]).filter(match=>
+  !/(?:royal\\s+rumble|battle\\s+royal|battle\\s+royale)/i.test(String(match?.label||'')+' '+String(match?.stipulation||'')));
+ const generic=[
+  {label:"Men's Royal Rumble Match (30-Man)",stipulation:'Royal Rumble masculino · participantes ocultos'}
+ ];
+ if(year>=2018)generic.push({label:"Women's Royal Rumble Match (30-Woman)",stipulation:'Royal Rumble feminino · participantes ocultas'});
+ const labels=new Set(safe.map(match=>String(match?.label||'').trim().toLowerCase()));
+ return [...safe,...generic.filter(match=>!labels.has(match.label.toLowerCase()))];
+}
 // Individual event actions use the same immediate executor as the event modal.
 async function immediate(R,p){
  const first=await requestCage(R,p);
@@ -39,13 +52,34 @@ massBar.max=Math.max(1,v.scope_total||1);massBar.value=Math.max(0,v.scope_cards|
  const timer=setInterval(()=>{if(!root.isConnected||!R.jojoIsAdmin()){clearInterval(timer);return}if(document.visibilityState==='visible')pollMass()},20000);setTimeout(pollMass,0);
  async function open(e){inspector.replaceChildren(E('h3',e.title),E('p',`${e.company.toUpperCase()} · ${e.date} · ${e.count} lutas`),E('p',e.message||'Sem detalhes da coleta.'));const msg=E('p','','jc-note'),localBox=E('section','','jc-panel');inspector.append(localBox);massApi('detail',{id:e.id}).then(d=>{if(!localBox.isConnected)return;localBox.append(E('h3','Evidências locais do robô'));for(const src of d.local||[]){const details=E('details');details.append(E('summary',`${src.source} · ${src.matches.length} lutas · revisão obrigatória`));try{const u=new URL(src.url);if(u.protocol==='https:'){const link=E('a','Fonte local ↗');link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';details.append(link)}}catch{}for(const m of src.matches){details.append(E('p',(m.names||[]).join(' · ')||'Participantes incompletos','jc-note'))}localBox.append(details)}if(d.general?.cage!=null)localBox.append(E('p','Nota geral candidata CAGEMATCH: '+d.general.cage+'/10 · revisão obrigatória','jc-note'));for(const n of d.notes||[]){const line=E('p',n.label+' · '+['won','cage'].map(k=>k.toUpperCase()+': '+(n.fields[k]?.value??'—')+' ('+(n.fields[k]?.state||'—')+')').join(' · '),'jc-note');localBox.append(line)}if(!(d.local||[]).length&&!(d.notes||[]).length&&!d.general)localBox.append(E('p','Sem evidências locais novas.','jc-note'))}).catch(err=>{if(localBox.isConnected)localBox.textContent=err.message});inspector.append(B('Abrir evento',run(async()=>{await R.jcOpenEvent(e.id)})),B('Consultar notas locais + links grátis',async()=>{try{const box=E('section','','jc-panel');inspector.append(box);await searchCardNotes(R,e.id,box,()=>box.isConnected&&R.jojoIsAdmin(),load);}catch(err){msg.textContent=err.message;}}),msg);
  if(e.status==='review'){
-  const d=await metadataApi(R,'card_candidate',{id:e.id});if(!d.matches?.length)return;
-  const list=E('ol');for(const m of d.matches)list.append(E('li',m.label+' · '+(m.stipulation||'')));inspector.append(E('strong',d.matches.length+' lutas candidatas · confirme a cobertura'),list);if(d.evidence?.dropped?.length){const details=E('details');details.append(E('summary',d.evidence.dropped.length+' linhas para revisar (podem conter spoilers)'));for(const x of d.evidence.dropped)details.append(E('p',x.reason+' · '+(x.row||[]).join(' | ')));inspector.append(details)}
-  const dialog=E('dialog','','jc-dialog'),body=E('div','','jc-body');dialog.append(body);document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});body.append(E('h2','Revisar / complementar · '+e.title),B('Fechar',()=>dialog.close()));
-  const button=B('Revisar e mesclar',()=>{if(dialog.open)return;dialog.showModal();const token=R.jojoMemberSession?.token;const p=mountCardAdmin(R,body,{...e,id:e.id},{valid:()=>dialog.open&&token===R.jojoMemberSession?.token&&R.jojoIsAdmin(),onSaved:async()=>{dialog.close();await load();},initialMatches:d.matches,initialSource:d.source});p.open=true;});inspector.append(button);
+  const d=await metadataApi(R,'card_candidate',{id:e.id});
+  const matches=normalizeRoyalRumbleMatches(e,d.matches||[]);
+  if(!matches.length)return;
+  const isRumble=/\\broyal\\s+rumble\\b/i.test(String(e.title||''));
+  const list=E('ol');for(const m of matches)list.append(E('li',m.label+(m.stipulation?' · '+m.stipulation:'')));
+  inspector.append(E('strong',matches.length+' lutas candidatas · confira antes de aprovar'),list);
+  if(isRumble){
+   inspector.append(E('p','Royal Rumble: nomes de participantes e linhas com spoilers foram ocultados. O card usa apenas os rótulos genéricos das lutas masculina e feminina.','jc-note'));
+  }else if(d.evidence?.dropped?.length){
+   const details=E('details');details.append(E('summary',d.evidence.dropped.length+' linhas não interpretadas (podem conter spoilers)'));
+   for(const x of d.evidence.dropped)details.append(E('p',x.reason+' · '+(x.row||[]).join(' | ')));
+   inspector.append(details);
+  }
+  const dialog=E('dialog','','jc-dialog'),body=E('div','','jc-body');dialog.append(body);document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+  body.append(E('h2','Aprovar card sugerido · '+e.title),B('Fechar',()=>dialog.close()));
+  const approve=B('Aprovar e mesclar card',()=>{
+   if(dialog.open)return;dialog.showModal();const token=R.jojoMemberSession?.token;
+   const editor=mountCardAdmin(R,body,{...e,id:e.id},{
+    valid:()=>dialog.open&&token===R.jojoMemberSession?.token&&R.jojoIsAdmin(),
+    onSaved:async()=>{dialog.close();await load();},
+    initialMatches:matches,initialSource:d.source
+   });
+   editor.open=true;
+  });
+  inspector.append(approve);
  }
  if(e.coverage!=='complete'&&e.status!=='review')inspector.append(B('Abrir evento para buscar card Wikipedia',run(async()=>{await R.jcOpenEvent(e.id)})));
  }
- async function load(){if(!R.jojoIsAdmin())return;const g=++seq;status.textContent='Consultando Oracle…';const d=await metadataApi(R,'cards_events',{...scope(),offset,limit:30});if(g!==seq||!R.jojoIsAdmin())return;total=d.total;paused=d.paused;pollMass();status.textContent=`${total} eventos filtrados · ${d.counts.review||0} para revisar · ${d.counts.queued||0} na fila · ${d.counts.not_found||0} sem correspondência · ${d.counts.coverage_complete||0} completos · ${d.counts.coverage_partial||0} parciais · ${d.counts.error||0} falhas${paused?' · Coleta pausada':''}${d.worker?' · Última rodada: '+d.worker.consulted+' consultados, '+d.worker.saved+' salvos, '+d.worker.review+' revisão, '+d.worker.failed+' falhas'+(d.worker.current?' · '+d.worker.current:''):''}`;const t=E('table'),thead=E('thead'),tr=E('tr');for(const x of ['Evento / data','Tipo','Lutas','Cobertura','Notas vinculadas','Coleta','Ações'])tr.append(E('th',x));thead.append(tr);t.append(thead);const tbody=E('tbody');const labels={review:'Revisar',queued:'Na fila',not_found:'Sem correspondência',error:'Falha',unqueued:'Não consultado',published:'Publicado',dismissed:'Ignorado'},coverage={complete:'Completo',partial:'Parcial',missing:'Sem card',announced:'Anunciado'};for(const e of d.rows){const row=E('tr'),ev=E('td'),a=E('td');ev.append(E('strong',e.title),E('small',e.company.toUpperCase()+' · '+e.date));a.append(B(e.status==='review'?'Revisar':'Gerenciar',run(()=>open(e))));row.append(ev,E('td',e.kind==='ppv'?'PPV':'Semanal'),E('td',String(e.count)),E('td',coverage[e.coverage]||e.coverage),E('td',String(e.notes)),E('td',(labels[e.status]||e.status)+(e.checked?' · '+new Date(e.checked*1000).toLocaleDateString('pt-BR'):'')),a);tbody.append(row);}t.append(tbody);const nav=E('div','','rc6-pagination'),prev=B('‹ Anterior',run(async()=>{offset=Math.max(0,offset-30);await load()})),next=B('Próxima ›',run(async()=>{offset+=30;await load()}));prev.disabled=offset===0;next.disabled=offset+30>=total;nav.append(prev,E('span',`${total?offset+1:0}–${Math.min(total,offset+30)} de ${total}`),next);table.replaceChildren(t,nav);}
+ async function load(){if(!R.jojoIsAdmin())return;const g=++seq;status.textContent='Consultando Oracle…';const d=await metadataApi(R,'cards_events',{...scope(),offset,limit:30});if(g!==seq||!R.jojoIsAdmin())return;total=d.total;paused=d.paused;pollMass();status.textContent=`${total} eventos filtrados · ${d.counts.review||0} para revisar · ${d.counts.queued||0} na fila · ${d.counts.not_found||0} sem correspondência · ${d.counts.coverage_complete||0} completos · ${d.counts.coverage_partial||0} parciais · ${d.counts.error||0} falhas${paused?' · Coleta pausada':''}${d.worker?' · Última rodada: '+d.worker.consulted+' consultados, '+d.worker.saved+' salvos, '+d.worker.review+' revisão, '+d.worker.failed+' falhas'+(d.worker.current?' · '+d.worker.current:''):''}`;const t=E('table'),thead=E('thead'),tr=E('tr');for(const x of ['Evento / data','Tipo','Lutas','Cobertura','Notas vinculadas','Coleta','Ações'])tr.append(E('th',x));thead.append(tr);t.append(thead);const tbody=E('tbody');const labels={review:'Revisar',queued:'Na fila',not_found:'Sem correspondência',error:'Falha',unqueued:'Não consultado',published:'Publicado',dismissed:'Ignorado'},coverage={complete:'Completo',partial:'Parcial',missing:'Sem card',announced:'Anunciado'};for(const e of d.rows){const row=E('tr'),ev=E('td'),type=E('td',e.kind==='ppv'?'PPV':'Semanal'),a=E('td');ev.append(E('strong',e.title),E('small',e.company.toUpperCase()+' · '+e.date));if(e.status==='review')type.append(B('Conferir',run(()=>open(e))));else a.append(B('Gerenciar',run(()=>open(e))));row.append(ev,type,E('td',String(e.count)),E('td',coverage[e.coverage]||e.coverage),E('td',String(e.notes)),E('td',(labels[e.status]||e.status)+(e.checked?' · '+new Date(e.checked*1000).toLocaleDateString('pt-BR'):'')),a);tbody.append(row);}t.append(tbody);const nav=E('div','','rc6-pagination'),prev=B('‹ Anterior',run(async()=>{offset=Math.max(0,offset-30);await load()})),next=B('Próxima ›',run(async()=>{offset+=30;await load()}));prev.disabled=offset===0;next.disabled=offset+30>=total;nav.append(prev,E('span',`${total?offset+1:0}–${Math.min(total,offset+30)} de ${total}`),next);table.replaceChildren(t,nav);}
  for(const x of [co,year,kind,state,from,to])x.onchange=run(async()=>{offset=0;await load()});q.onchange=run(async()=>{offset=0;await load()});return {load:run(load)};
 }
