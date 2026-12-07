@@ -66,7 +66,91 @@ function wikiParseHtmlTables(html){
  }catch{}
  return [];
 }
+
+function wikiMarkdownPlain(value){
+ return String(value??'').replace(/\\\*/g,'*').replace(/\*\*(?=[A-Za-z])/g,'').replace(/(?<=[A-Za-z0-9.:])\*\*/g,'');
+}
+function wikiClipboardTextWithLinks(html){
+ if(!html||typeof DOMParser!=='function')return '';
+ try{
+  const doc=new DOMParser().parseFromString(String(html),'text/html');
+  for(const anchor of doc.querySelectorAll('a[href]')){
+   const href=anchor.href||anchor.getAttribute('href')||'',label=String(anchor.textContent||'').trim();
+   anchor.replaceWith(doc.createTextNode(label&&href?' ['+label+']('+href+') ':label+' '));
+  }
+  return String(doc.body.innerText||doc.body.textContent||'').trim();
+ }catch{return '';}
+}
+function parseWonStars(line){
+ const plain=wikiMarkdownPlain(line).replace(/\\\*/g,'*');
+ const match=plain.match(/\bWON\s*:\s*(\*{1,5}|★{1,5})(?:\s*(1\/4|1\/2|3\/4))?/i);
+ if(!match)return null;
+ const base=match[1].length,fraction=match[2]==='1/4'?.25:match[2]==='1/2'?.5:match[2]==='3/4'?.75:0;
+ return Number((base+fraction).toFixed(2));
+}
+function cagematchMatchguideUrl(line){
+ const urls=[...String(line||'').matchAll(/(?:\]\(|href=["'])(https?:\/\/[^)'"]+)/gi)].map(match=>match[1].replace(/\\&/g,'&'));
+ for(const value of urls){
+  try{const url=new URL(value);if(['www.cagematch.net','cagematch.net'].includes(url.hostname.toLowerCase())&&url.searchParams.get('id')==='111'&&/^\d+$/.test(url.searchParams.get('nr')||''))return url.href;}catch{}
+ }
+ return '';
+}
+function parseCagematchMatchguidePaste(text,html=''){
+ const enriched=wikiClipboardTextWithLinks(html)||String(text??'');
+ if(!/Matchguide\s+Rating|\bWON\s*:/i.test(enriched))return [];
+ const lines=enriched.replace(/\r/g,'').replace(/\\&/g,'&').split('\n').map(value=>value.trim()).filter(value=>value&&!/^[:\s|]+$/.test(value));
+ const out=[];let current=null,nextStipulation='';
+ const flush=()=>{if(current?.label)out.push(current);current=null;};
+ for(const raw of lines){
+  const plain=wikiMarkdownPlain(raw).replace(/^:+\s*/,'').trim();
+  if(!plain)continue;
+  const guide=plain.match(/Matchguide\s+Rating\s*:\s*(\d+(?:[.,]\d+)?)\s*(?:\/\s*10\s*)?based\s+on\s*(\d+)\s+votes?/i);
+  if(guide){
+   if(current?.label)flush();
+   if(!current)current={};
+   current.cage=Number(guide[1].replace(',','.'));current.cageVotes=Number(guide[2]);
+   const ref=cagematchMatchguideUrl(raw);if(ref)current.cageSource=ref;
+   const stars=parseWonStars(raw);if(stars!==null){current.stars=stars;if(current.cageSource)current.source=current.cageSource;}
+   continue;
+  }
+  const won=parseWonStars(plain);
+  if(won!==null){
+   if(!current)current={};
+   current.stars=won;if(!current.source&&current.cageSource)current.source=current.cageSource;
+   continue;
+  }
+  const heading=wikiClean(plain.replace(/\[([^\]]+)\]\((?:https?:\/\/[^)]+)\)/g,'$1'))
+   .replace(/^[#*•▪‣–—-]+\s*/,'').trim();
+  if(/\bmatch$/i.test(heading)&&!wikiMatchLike(heading)){
+   if(current?.label)flush();
+   if(!current)current={};
+   current.stipulation=heading;nextStipulation=heading;
+   continue;
+  }
+  let candidate=heading.replace(/\[\s*\d+\s*\]/g,' ').trim();
+  const durationMatch=candidate.match(/\s+\((\d{1,2}):(\d{2})(?::(\d{2}))?\)\s*$/);
+  if(durationMatch)candidate=candidate.slice(0,durationMatch.index).trim();
+  if(!wikiMatchLike(candidate))continue;
+  if(current?.label){flush();current={};}
+  if(!current)current={};
+  current.label=wikiResultToMatch(candidate);
+  if(nextStipulation&&!current.stipulation)current.stipulation=nextStipulation;
+  if(durationMatch){
+   const parts=durationMatch.slice(1).map(value=>value==null?0:Number(value));
+   current.duration=durationMatch[3]!=null?parts[0]*3600+parts[1]*60+parts[2]:parts[0]*60+parts[1];
+  }
+ }
+ flush();
+ const seen=new Set();
+ return normalizeCardCandidateMatches(out).filter(item=>{
+  const key=item.label.toLowerCase()+'|'+String(item.cageSource||'')+'|'+String(item.cage??'');
+  if(seen.has(key))return false;seen.add(key);return true;
+ });
+}
+
 export function parseWikipediaCardPaste(text,html=''){
+ const guideMatches=parseCagematchMatchguidePaste(text,html);
+ if(guideMatches.length)return guideMatches;
  const fromHtml=wikiParseHtmlTables(html);
  if(fromHtml.length)return normalizeCardCandidateMatches(fromHtml);
  const lines=String(text??'').replace(/\r/g,'').split('\n').map(value=>value.trim()).filter(Boolean);
@@ -128,7 +212,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
  const input=field(importBox,'Participantes, estipulações e notas (JSON)','textarea');
  input.placeholder='[{"label":"A vs. B","stipulation":"Luta individual"}]';input.rows=5;
  const schema=el('details');schema.append(el('summary','Campos aceitos'),
-  el('p','label, stipulation e duration em segundos. Para WON use stars e source. Para CAGEMATCH use cage e cageSource com a referência da luta (id=111).'));
+  el('p','label, stipulation e duration em segundos. Para WON use stars e source. Para CAGEMATCH use cage, cageVotes e cageSource com a referência da luta (id=111). A colagem do CAGEMATCH Matchguide reconhece automaticamente votos e WON.'));
  const complete=field(importBox,'Conferi que a fonte contém o card integral');complete.type='checkbox';
  const expected=field(importBox,'Total de lutas confirmado pela fonte');expected.type='number';expected.min=1;expected.max=60;expected.hidden=true;expected.parentElement.hidden=true;
  complete.onchange=()=>{expected.hidden=!complete.checked;expected.parentElement.hidden=!complete.checked;};
@@ -185,13 +269,13 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   const list=target.tagName==='OL'?target:el('ol');
   if(target.tagName!=='OL')target.append(el('strong','Editar lutas antes de salvar'),list);
   normalizeCardCandidateMatches(matches).forEach((match,index)=>{
-   const row=el('li'),line=el('span',match.label+(match.stipulation?' · '+match.stipulation:'')),edit=button('✎',()=>{
+   const row=el('li'),ratings=[Number.isFinite(match.stars)?'WON '+match.stars+'★':'',Number.isFinite(match.cage)?'CAGEMATCH '+match.cage+'/10'+(Number.isFinite(match.cageVotes)?' ('+match.cageVotes+' votos)':''):''].filter(Boolean).join(' · '),line=el('span',match.label+(match.stipulation?' · '+match.stipulation:'')+(ratings?' · '+ratings:'')),edit=button('✎',()=>{
     const form=el('div','','rc5-inline-match-edit'),label=field(form,'Nome da luta'),stipulation=field(form,'Tipo / estipulação');
     label.value=match.label;stipulation.value=match.stipulation||'';
     const save=button('Salvar edição',()=>{
      matches[index]={...matches[index],label:stripParticipantScoreMarkers(label.value),stipulation:stripParticipantScoreMarkers(stipulation.value)};
      if(!matches[index].stipulation)delete matches[index].stipulation;
-     input.value=JSON.stringify(normalizeCardCandidateMatches(matches).map(m=>Object.fromEntries(['label','stipulation','duration','stars','source','cage','cageSource'].filter(k=>m[k]!==undefined).map(k=>[k,m[k]]))),null,2);
+     input.value=JSON.stringify(normalizeCardCandidateMatches(matches).map(m=>Object.fromEntries(['label','stipulation','duration','stars','source','cage','cageVotes','cageSource'].filter(k=>m[k]!==undefined).map(k=>[k,m[k]]))),null,2);
      renderMatchEditor(matches,target,quick);
      preview.replaceChildren(el('p','Alteração aplicada à prévia. Confira o card atualizado antes de confirmar.','jc-note'));
      previewBtn.click();
@@ -206,7 +290,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   importBox.open=true;complete.checked=false;complete.onchange();
   source.value=url||'';
   const normalized=normalizeCardCandidateMatches(matches);
-  input.value=JSON.stringify(normalized.map(m=>Object.fromEntries(['label','stipulation','duration','stars','source','cage','cageSource'].filter(k=>m[k]!==undefined).map(k=>[k,m[k]]))),null,2);
+  input.value=JSON.stringify(normalized.map(m=>Object.fromEntries(['label','stipulation','duration','stars','source','cage','cageVotes','cageSource'].filter(k=>m[k]!==undefined).map(k=>[k,m[k]]))),null,2);
   renderMatchEditor(normalized,inlineEditor,false);
   preview.replaceChildren();if(!quickReview)input.focus();
  }
