@@ -129,6 +129,42 @@ class MemberBugReportTests(unittest.TestCase):
             self.assertEqual(mine['reports'][0]['admin_note'],
                              'Corrigido na última atualização.')
 
+    def test_delete_member_cleans_member_data_and_keeps_invited_accounts(self):
+        with self.db:
+            parent_id = self.member_id
+            child_id, _ = jojo_chat.create_member(self.db, 'Tester 2', 'member')
+            jojo_chat.create_referral_code(self.db, parent_id, 6, self.now)
+            self.db.execute(
+                'INSERT INTO member_referral_uses(owner_id,member_id,created_at) VALUES(?,?,?)',
+                (parent_id, child_id, self.now)
+            )
+            self.db.execute(
+                'INSERT INTO member_sessions(hash,member_id,expires) VALUES(?,?,?)',
+                ('session-for-tester', parent_id, self.now + 3600)
+            )
+            self.db.execute(
+                'INSERT INTO messages(name,text,at,member_id) VALUES(?,?,?,?)',
+                ('Tester', 'mensagem de teste', self.now, parent_id)
+            )
+            self.create_report(screenshotUrl='')
+            self.db.execute(
+                'INSERT INTO historical_submitted_candidates(candidate_key,platform,video_id,url,title,submitted_by,created_at,updated_at) '
+                'VALUES(?,?,?,?,?,?,?,?)',
+                ('a' * 64, 'okru', '12345678', 'https://ok.ru/video/12345678',
+                 'Show enviado pelo Tester', parent_id, self.now, self.now)
+            )
+
+            jojo_chat.delete_member_data(self.db, parent_id)
+
+            self.assertIsNone(self.db.execute('SELECT id FROM members WHERE id=?', (parent_id,)).fetchone())
+            self.assertIsNotNone(self.db.execute('SELECT id FROM members WHERE id=?', (child_id,)).fetchone())
+            self.assertEqual(self.db.execute('SELECT COUNT(*) FROM member_referral_uses').fetchone()[0], 0)
+            self.assertEqual(self.db.execute('SELECT COUNT(*) FROM member_referral_codes WHERE owner_id=?', (parent_id,)).fetchone()[0], 0)
+            self.assertEqual(self.db.execute('SELECT COUNT(*) FROM member_sessions WHERE member_id=?', (parent_id,)).fetchone()[0], 0)
+            self.assertEqual(self.db.execute('SELECT COUNT(*) FROM member_bug_reports WHERE member_id=?', (parent_id,)).fetchone()[0], 0)
+            self.assertEqual(self.db.execute('SELECT COUNT(*) FROM messages WHERE member_id=?', (parent_id,)).fetchone()[0], 0)
+            self.assertEqual(self.db.execute('SELECT COUNT(*) FROM historical_submitted_candidates WHERE submitted_by=?', (parent_id,)).fetchone()[0], 0)
+
     def test_admin_update_rejects_unknown_status_and_bad_id(self):
         with self.db:
             status, result = self.call(
