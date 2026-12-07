@@ -15,6 +15,7 @@ on:
       - 'assets/push2fast/ppv.js'
       - 'assets/push2fast/ppv-watch.js'
       - 'assets/push2fast/core.js'
+      - 'assets/push2fast/spoiler32.js'
       - 'assets/push2fast/admin-mega21.js'
       - 'assets/push2fast/admin1937.js'
       - 'assets/push2fast/cards-admin-rc7.js'
@@ -43,6 +44,7 @@ on:
       - 'assets/push2fast/ppv.js'
       - 'assets/push2fast/ppv-watch.js'
       - 'assets/push2fast/core.js'
+      - 'assets/push2fast/spoiler32.js'
       - 'tests/test-1952-player-notes-upcoming.mjs'
       - 'tests/test-1955-live-ppv-shortcuts.mjs'
       - 'tests/test-party21-navigation.mjs'
@@ -75,6 +77,7 @@ jobs:
           node --check --input-type=module < assets/push2fast/admin1937.js
           node --check --input-type=module < assets/push2fast/catalogue.js
           node --check --input-type=module < assets/push2fast/core.js
+          node --check --input-type=module < assets/push2fast/spoiler32.js
           node --check assets/push2fast/ppv.js
           node --check assets/push2fast/ppv-watch.js
           node --check jojovendas/server.js

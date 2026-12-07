@@ -94,7 +94,8 @@ function titleScore(expected,found,company){
  const rightSet=new Set(right),intersection=new Set(left.filter(token=>rightSet.has(token))).size;
  const coverage=intersection/left.length;
  const dice=(2*intersection)/(left.length+right.length);
- return Math.max(coverage,dice*.85);
+ const reverseCoverage=intersection/right.length;
+ return Math.max(coverage,reverseCoverage,dice*.85);
 }
 function ratedKey(item){
  const company=String(item.company||item._company||'').toLowerCase();
@@ -108,7 +109,8 @@ function isCagematchEventRating(item){
 }
 function hasSavedCagematchEventRating(item){
  const cage=item?.cage;
- const score=Number(cage&&typeof cage==='object'?cage.score:(cage??item?.cageScore));
+ const rawScore=cage&&typeof cage==='object'?cage.score:(cage??item?.cageScore);
+ const score=rawScore==null||rawScore===''?NaN:Number(rawScore);
  const reference=String(cage&&typeof cage==='object'?(cage.reference||cage.source||''):(item?.cageReference||item?.cagematchUrl||'')).trim();
  if(!Number.isFinite(score)||!reference)return false;
  try{
@@ -117,11 +119,54 @@ function hasSavedCagematchEventRating(item){
    url.searchParams.get('id')==='1'&&/^\d+$/.test(url.searchParams.get('nr')||'');
  }catch{return false;}
 }
+
+function top100ProgressKey(listName){
+ const slug=norm(listName||'Top 100 - only Pay Per Views').replace(/\s+/g,'-').slice(0,90)||'top-100';
+ return 'jojo_cagematch_top100_saved_v1_'+slug;
+}
+export function loadCagematchTop100SavedIds(listName,storage=globalThis.localStorage){
+ try{
+  const saved=JSON.parse(storage?.getItem(top100ProgressKey(listName))||'{}')?.saved||{};
+  return new Set(Object.keys(saved).filter(id=>/^\d+$/.test(id)));
+ }catch{return new Set();}
+}
+export function rememberCagematchTop100Saved(listName,item,storage=globalThis.localStorage){
+ const id=String(item?.cagematchEventId||'');
+ if(!/^\d+$/.test(id)||!storage?.getItem||!storage?.setItem)return false;
+ try{
+  const key=top100ProgressKey(listName),data=JSON.parse(storage?.getItem(key)||'{}');
+  data.version=1;data.list=String(listName||'Top 100 - only Pay Per Views');
+  data.saved=data.saved&&typeof data.saved==='object'?data.saved:{};
+  data.saved[id]={eventId:String(item.event_id||''),company:String(item.company||''),date:String(item.date||''),
+   title:String(item.title||''),score:Number(item.score),votes:Number(item.votes),savedAt:new Date().toISOString()};
+  storage?.setItem(key,JSON.stringify(data));return true;
+ }catch{return false;}
+}
+
 function isPpv(item,R){
  try{if(typeof R?.isPpv==='function'&&R.isPpv(item))return true;}catch{}
  return String([item.kind,item.type,item.show,item.title,item.description].join(' ')).toLowerCase().match(/\b(ppv|ple|pay per view|premium live event)\b/)!==null;
 }
-export function selectCagematchTop100Candidates(records,catalogRows,existingRows,codes,limit=20,watchIdFn=null){
+
+const PAGE_FOUR_PREVIOUSLY_SAVED_IDS=new Set([
+ '97751','120240','2196','66471','381208','458185','85354','369565','2390','356443',
+ '392376','97756','49360','440700','2850','401915','374482','2326','2341','374493'
+]);
+export function seedPreviouslySavedPageFourBatch(raw,records,storage=globalThis.localStorage){
+ const listName=String(raw?.list||raw?.source||'');
+ if(listName!=='Top 100 - only Pay Per Views'||!/[?&]page=4(?:&|$)/.test(String(raw?.pageUrl||'')))return loadCagematchTop100SavedIds(listName,storage);
+ const byId=new Map((records||[]).map(item=>[String(item.cagematchEventId),item]));
+ for(const id of PAGE_FOUR_PREVIOUSLY_SAVED_IDS){
+  const item=byId.get(id);if(!item)continue;
+  rememberCagematchTop100Saved(listName,{
+   cagematchEventId:id,title:item.title,date:toIsoDate(item.date),
+   score:item.rating,votes:item.votes
+  },storage);
+ }
+ return loadCagematchTop100SavedIds(listName,storage);
+}
+
+export function selectCagematchTop100Candidates(records,catalogRows,existingRows,codes,limit=20,watchIdFn=null,savedCagematchIds=new Set()){
  const ratedRows=(existingRows||[]).filter(isCagematchEventRating);
  const ratedIds=new Set(),ratedKeys=new Set(),ratedCagematchIds=new Set();
  for(const item of ratedRows){
@@ -143,6 +188,7 @@ export function selectCagematchTop100Candidates(records,catalogRows,existingRows
   const cageId=String(record.cagematchEventId||'');
   if(!cageId||usedCagematch.has(cageId))continue;
   usedCagematch.add(cageId);
+  if(savedCagematchIds?.has?.(cageId)){alreadyRated++;continue;}
   const company=companyForRecord(record,codes);
   const date=toIsoDate(record.date);
   if(!company||!date){notInCatalog++;continue;}
@@ -163,9 +209,10 @@ export function selectCagematchTop100Candidates(records,catalogRows,existingRows
   const dedupeKey=company+'|'+date+'|'+cmNorm(event.title);
   if(usedEvents.has(dedupeKey)){alreadyRated++;continue;}
   usedEvents.add(dedupeKey);
-  eligible.push({id,company,title:String(event.title),date});
+  eligible.push({id,company,title:String(event.title),date,cagematchEventId:cageId,sourceTitle:record.title,sourceDate:record.date});
  }
- return {events:eligible.slice(0,Math.max(1,Math.min(20,Number(limit)||20))),eligibleTotal:eligible.length,alreadyRated,notInCatalog,ambiguous,scanned:records.length};
+ const cap=Math.max(1,Math.min(20,Number(limit)||20));
+ return {events:eligible.slice(0,cap),allEvents:eligible,eligibleTotal:eligible.length,alreadyRated,notInCatalog,ambiguous,scanned:records.length};
 }
 async function loadCatalog(R,records,status){
  const codes=[...new Set(records.map(record=>companyForRecord(record,R.codes||[])).filter(Boolean))];
@@ -194,6 +241,32 @@ export async function syncCagematchEventThenSave(R,event,item){
   votes:item.votes,cageVotes:item.votes,provider:'CAGEMATCH',cagematchEventId:item.cagematchEventId
  });
 }
+
+export async function filterPreviouslySavedCagematchEvents(R,candidates,listName,savedIds=new Set(),limit=20,storage=globalThis.localStorage){
+ const selected=[],known=new Set(savedIds||[]);let remoteSaved=0,checked=0;
+ for(const item of candidates||[]){
+  const cageId=String(item.cagematchEventId||'');
+  if(!cageId||known.has(cageId))continue;
+  let detail=null;
+  try{detail=await R.jcCall('event',{id:item.id});}
+  catch(error){
+   const message=String(error?.message||error||'');
+   if(!/evento não sincronizado|evento não encontrado|event not found|not synchronized/i.test(message))throw error;
+  }
+  checked++;
+  const eventDetail=detail?.event||detail;
+  if(eventDetail&&hasSavedCagematchEventRating(eventDetail)){
+   known.add(cageId);remoteSaved++;
+   rememberCagematchTop100Saved(listName,{cagematchEventId:cageId,event_id:item.id,
+    company:item.company,date:item.date,title:item.title,score:eventDetail.cage?.score,votes:eventDetail.cage?.votes},storage);
+   continue;
+  }
+  selected.push(item);
+  if(selected.length>=Math.max(1,Math.min(20,Number(limit)||20)))break;
+ }
+ return {events:selected,remoteSaved,checked,savedIds:known};
+}
+
 export function prepareCagematchEventApprovals(found){
  const rows=[],seen=new Set();
  for(const item of Array.isArray(found)?found:[]){
@@ -225,10 +298,10 @@ export function mountCagematchTop100(R,host){
  run.disabled=true;file.addEventListener('change',()=>{run.disabled=!file.files?.length;results.replaceChildren();status.textContent='Arquivo selecionado. Clique em “Conferir próximos 20 shows”.';});
  panel.append(title,hint,fileLabel,run,status,results);host.append(panel);
  let busy=false;
- async function publishBatch(rows,summary,approve,catalogRows){
+ async function publishBatch(rows,summary,approve,catalogRows,listName){
   if(busy||!R.jojoIsAdmin?.())return;
   busy=true;approve.disabled=true;run.disabled=true;
-  let saved=0,failed=0;
+  let saved=0,failed=0,progressWarning=false;
   const log=results.querySelector('[data-cagematch-approval-log]');
   for(let index=0;index<rows.length;index++){
    const item=rows[index];
@@ -238,7 +311,8 @@ export function mountCagematchTop100(R,host){
     if(!event)throw new Error('Evento não localizado no catálogo para sincronização.');
     await syncCagematchEventThenSave(R,event,item);
     saved++;
-    const line=E('p',item.title+' · '+item.score.toFixed(2)+'/10 · '+item.votes+' votos · salva','jc-note');
+    if(!rememberCagematchTop100Saved(listName,item))progressWarning=true;
+    const line=E('p',item.title+' · '+item.company.toUpperCase()+' · '+item.date+' · '+item.score.toFixed(2)+'/10 · '+item.votes+' votos · salva','jc-note');
     line.dataset.cagematchResult='saved';log?.append(line);
    }catch(error){
     failed++;
@@ -248,7 +322,7 @@ export function mountCagematchTop100(R,host){
   }
   R.jcRefreshSummaries?.(true);
   const remaining=Math.max(0,summary.eligibleTotal-saved);
-  status.textContent='Lote finalizado: '+saved+' nota(s) geral(is) CAGEMATCH salva(s) · '+failed+' falha(s) · '+summary.alreadyRated+' já tinham nota e foram pulados · '+summary.notInCatalog+' não estão no acervo · '+(summary.ambiguous+summary.scanAmbiguous)+' ambiguidades ignoradas · '+summary.unavailable+' validações indisponíveis.'+
+  status.textContent='Lote finalizado: '+saved+' nota(s) geral(is) CAGEMATCH salva(s) · '+failed+' falha(s) · '+summary.alreadyRated+' já tinham nota e foram pulados · '+summary.notInCatalog+' não estão no acervo · '+(summary.ambiguous+summary.scanAmbiguous)+' ambiguidades ignoradas · '+summary.unavailable+' validações indisponíveis.'+(progressWarning?' AVISO: o progresso não pôde ser salvo neste navegador; o próximo lote consultará a Oracle novamente.':'')+
    (remaining?' Há até '+remaining+' PPVs ainda elegíveis; clique em “Conferir próximos 20 shows” para continuar.':' Top 100 esgotado: não há mais PPVs seguros para conferir.');
   approve.remove();
   busy=false;run.disabled=!file.files?.length;
@@ -261,17 +335,24 @@ export function mountCagematchTop100(R,host){
   try{
    const raw=JSON.parse(await selectedFile.text());
    const records=normalizeCagematchTop100(raw);
-   status.textContent='Lendo notas gerais CAGEMATCH já vinculadas e procurando os '+records.length+' registros no acervo…';
+   const listName=String(raw?.list||raw?.source||'Top 100 - only Pay Per Views');
+   const savedIds=seedPreviouslySavedPageFourBatch(raw,records);
+   status.textContent='Progresso do Top 100: '+savedIds.size+' IDs CAGEMATCH já salvos neste navegador. Procurando os próximos shows entre '+records.length+' registros…';
    const existing=await R.jojoAccount('community_rc9_ratings_rows');
    const catalog=await loadCatalog(R,records,status);
-   const batch=selectCagematchTop100Candidates(records,catalog,existing.rows||[],R.codes||[],20,R.watchId);
+   const batch=selectCagematchTop100Candidates(records,catalog,existing.rows||[],R.codes||[],20,R.watchId,savedIds);
+   status.textContent='Conferindo a Oracle para pular shows que já receberam nota geral, inclusive em rodadas anteriores…';
+   const next=await filterPreviouslySavedCagematchEvents(R,batch.allEvents,listName,savedIds,20);
+   batch.events=next.events;batch.remoteAlreadyRated=next.remoteSaved;batch.alreadyRated+=next.remoteSaved;
+   batch.eligibleTotal=Math.max(0,batch.allEvents.length-next.remoteSaved);
    if(!batch.events.length){
     status.textContent='Top 100 conferido: '+batch.alreadyRated+' já tinham nota geral CAGEMATCH · '+batch.notInCatalog+' não estão no acervo · '+batch.ambiguous+' correspondência(s) ambígua(s). Não há novos PPVs seguros para importar.';
     if(batch.ambiguous)results.append(E('p','Os casos ambíguos foram pulados para não vincular nota ao evento errado.','jc-note'));
     return;
    }
    status.textContent='Validando os '+batch.events.length+' shows candidatos com as linhas do Top 100…';
-   const checked=await R.jojoAccount('community_mega21_ratings_cagematch_stats_scan',{events:batch.events,records});
+   const scanEvents=batch.events.map(({cagematchEventId,sourceTitle,sourceDate,...event})=>event);
+   const checked=await R.jojoAccount('community_mega21_ratings_cagematch_stats_scan',{events:scanEvents,records});
    const found=(checked.rows||[]).filter(item=>item.state==='found');
    const ambiguousRows=(checked.rows||[]).filter(item=>item.state==='review_required');
    const unavailable=(checked.rows||[]).filter(item=>item.state==='unavailable'||item.state==='invalid_event');
@@ -279,7 +360,7 @@ export function mountCagematchTop100(R,host){
    batch.scanAmbiguous=ambiguousRows.length;batch.unavailable=unavailable.length;
    const list=E('div','','jc-cagematch-approval-list');
    for(const item of payload){
-    const row=E('p',item.title+' · '+item.score.toFixed(2)+'/10 · '+item.votes+' votos','jc-note');
+    const row=E('p',item.title+' · '+item.company.toUpperCase()+' · '+item.date+' · '+item.score.toFixed(2)+'/10 · '+item.votes+' votos','jc-note');
     const link=E('a',' CAGEMATCH ↗');link.href=item.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';row.append(link);
     list.append(row);
    }
@@ -288,7 +369,7 @@ export function mountCagematchTop100(R,host){
    results.replaceChildren();
    if(payload.length){
     const log=E('div');log.dataset.cagematchApprovalLog='1';
-    const approve=B('Aprovar e importar todos os shows ('+payload.length+')',()=>publishBatch(payload,batch,approve,catalog));
+    const approve=B('Aprovar e importar todos os shows ('+payload.length+')',()=>publishBatch(payload,batch,approve,catalog,listName));
     approve.classList.add('primary');approve.style.width='100%';
     results.append(E('strong',payload.length+' shows prontos para aprovação'),list,approve,log);
     status.textContent='Conferência concluída: '+payload.length+' notas gerais prontas. Revise a lista e clique em “Aprovar e importar todos os shows”. Nenhuma nota foi salva ainda.';
