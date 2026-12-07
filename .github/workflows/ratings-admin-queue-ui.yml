@@ -1,0 +1,44 @@
+name: JOJO Ratings admin queue and show fill
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/push2fast/admin-mega21.js'
+      - 'assets/push2fast/admin1937.js'
+      - 'assets/push2fast/notes-rc6.js'
+      - 'assets/push2fast/core.js'
+      - 'index.html'
+      - 'tests/test-ratings-admin-queue-ui.mjs'
+      - '.github/workflows/ratings-admin-queue-ui.yml'
+  pull_request:
+    paths:
+      - 'assets/push2fast/admin-mega21.js'
+      - 'assets/push2fast/admin1937.js'
+      - 'assets/push2fast/notes-rc6.js'
+      - 'assets/push2fast/core.js'
+      - 'index.html'
+      - 'tests/test-ratings-admin-queue-ui.mjs'
+      - '.github/workflows/ratings-admin-queue-ui.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check Admin Notes module syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check --input-type=module < assets/push2fast/admin-mega21.js
+          node --check --input-type=module < assets/push2fast/admin1937.js
+          node --check --input-type=module < assets/push2fast/notes-rc6.js
+          node --check --input-type=module < assets/push2fast/core.js
+      - name: Test Ratings publishing and show-fill controls
+        run: node --test tests/test-ratings-admin-queue-ui.mjs
