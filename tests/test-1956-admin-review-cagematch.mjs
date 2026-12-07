@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { normalizeCagematchTop100, selectCagematchTop100Candidates } from '../assets/push2fast/cagematch-top100.js';
+import { normalizeCagematchTop100, selectCagematchTop100Candidates, prepareCagematchEventApprovals } from '../assets/push2fast/cagematch-top100.js';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 
@@ -60,11 +60,30 @@ test('Top 100 batches cap each round at 20 and report all remaining candidates',
   assert.equal(result.eligibleTotal,25);
 });
 
+test('Top 100 event approvals accept event-level CAGEMATCH URLs and reject fight-only/mismatched URLs', () => {
+  const approved = prepareCagematchEventApprovals([
+    {event_id:'library-1',company:'wwe',date:'2025-01-01',title:'Royal Rumble',score:8.9,votes:1200,
+     cagematchEventId:'12345',sourceUrl:'https://www.cagematch.net/?id=1&nr=12345'},
+    {event_id:'library-2',company:'wwe',date:'2025-01-02',title:'Wrong source',score:8.1,votes:50,
+     cagematchEventId:'22222',sourceUrl:'https://www.cagematch.net/?id=111&nr=22222'},
+    {event_id:'library-3',company:'wwe',date:'2025-01-03',title:'Mismatched id',score:8.1,votes:50,
+     cagematchEventId:'33333',sourceUrl:'https://www.cagematch.net/?id=1&nr=99999'}
+  ]);
+  assert.equal(approved.length,1);
+  assert.equal(approved[0].event_id,'library-1');
+  assert.equal(approved[0].score,8.9);
+  assert.equal(approved[0].votes,1200);
+  assert.equal(approved[0].sourceUrl,'https://www.cagematch.net/?id=1&nr=12345');
+});
+
 test('Royal Rumble curator hides participant rows and keeps the approval flow explicit', () => {
   const cards = read('../assets/push2fast/cards-admin-rc7.js');
   const editor = read('../assets/push2fast/card-admin-rc5.js');
   assert.match(cards,/normalizeRoyalRumbleMatches/);
-  assert.match(cards,/Aprovar e mesclar card/);
+  assert.match(cards,/B\('Revisar card'/);
+  assert.match(cards,/mountCardAdmin\(R,inspector/);
+  assert.match(cards,/quickReview:true/);
+  assert.doesNotMatch(cards,/showModal\(|document\.body\.append\(dialog/);
   assert.match(cards,/card-admin-rc5\.js\?v=20261207cagematchinline1/);
   assert.match(cards,/initialMatches:matches,initialSource:d\.source,rumbleMode:isRumble/);
   assert.match(cards,/nomes de participantes e linhas com spoilers foram ocultados/);
@@ -73,6 +92,8 @@ test('Royal Rumble curator hides participant rows and keeps the approval flow ex
   assert.match(cards,/Women's Royal Rumble Match \(30-Woman\)/);
   assert.match(cards,/if\(e\.status==='review'\)type\.append\(B\('Conferir'/);
   assert.match(editor,/rumbleMode=false/);
+  assert.match(editor,/quickReview=false/);
+  assert.match(editor,/Confirmar e salvar card/);
   assert.match(editor,/if\(rumbleMode\)/);
   assert.match(editor,/detalhes ocultos para evitar spoilers/i);
   assert.match(editor,/Detalhes de participantes ocultados para evitar spoilers da Royal Rumble/);
