@@ -7,7 +7,6 @@ on:
       - 'install-cagematch-statistics.sh'
       - 'README-CAGEMATCH-STATISTICS-INSTALL.md'
       - 'CAGEMATCH-EXPORT-BOOKMARKLET.txt'
-      - 'CAGEMATCH-EXPORT-BOOKMARKLET.txt'
       - 'scripts/tests/test_cagematch_event_statistics.py'
       - '.github/workflows/build-cagematch-statistics-bundle.yml'
   push:
