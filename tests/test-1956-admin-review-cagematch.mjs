@@ -65,6 +65,7 @@ test('Royal Rumble curator hides participant rows and keeps the approval flow ex
   const editor = read('../assets/push2fast/card-admin-rc5.js');
   assert.match(cards,/normalizeRoyalRumbleMatches/);
   assert.match(cards,/Aprovar e mesclar card/);
+  assert.match(cards,/card-admin-rc5\.js\?v=20261207cardsreviewtop100/);
   assert.match(cards,/initialMatches:matches,initialSource:d\.source,rumbleMode:isRumble/);
   assert.match(cards,/nomes de participantes e linhas com spoilers foram ocultados/);
   assert.match(cards,/Detalhes de participantes ocultados para evitar spoilers da Royal Rumble/);
