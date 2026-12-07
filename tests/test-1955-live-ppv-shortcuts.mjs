@@ -22,11 +22,14 @@ test('JOJO Live only exposes player and public chat when a real active event has
   assert.match(live,/clearInterval\(__jojoRuntime\.jojoChatTimer\)/);
   assert.match(live,/function jojoClearLive\(clearToken\)\{jojoLiveChatActive=false;/);
   assert.match(live,/jojoAccount\)\(action,\{text:text,id:id,compactAvatars:true\}\)/);
+  assert.match(live,/Não foi possível conectar ao serviço do chat da Oracle/);
+  assert.match(chatBackend,/jojo_community\.enrich\(db,messages\)/);
+  assert.match(chatBackend,/except Exception as exc:/);
 });
 
 test('PPV event creation shows actual brand logos and repairs the known NXT date plus linked offers',()=>{
   for(const mark of ['RAW','SMACKDOWN','NXT','TNA','DYNAMITE','COLLISION','ROH'])assert.ok(ppvAdmin.includes("['"+mark+"'"));
-  for(const file of ['WWE_RAW_Logo_2025.svg','WWE_SmackDown_%282024%29_Logo.svg','WWE_NXT_Logo_%282022%29.svg','TNA_Wrestling_%282024%29_Logo.svg'])assert.ok(ppvAdmin.includes(file));
+  for(const file of ['WWE_RAW_Logo_2025.svg','WWE_SmackDown_%282024%29_Logo.svg','WWE_NXT_2024_Logo.svg','TNA_Wrestling_%282024%29_Logo.svg'])assert.ok(ppvAdmin.includes(file));
   assert.match(ppvAdmin,/function mountBrandShortcuts\(\)/);
   assert.match(ppvAdmin,/function repairKnownNxtDate\(data\)/);
   assert.match(ppvAdmin,/eventDateInput\(item\)==='2026-12-07'/);
