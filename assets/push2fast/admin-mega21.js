@@ -570,96 +570,115 @@ function mountRatingsFree(R,host){
   showsPanel.addEventListener('toggle',()=>{if(showsPanel.open)loadImportedShows();});
   host.append(showsPanel);
 
-  const wrestleFilePanel=E('details','','jc-panel');
-  const wrestleFileSummary=E('summary','Pesquisa externa de notas de shows · WrestleFile');
-  const wrestleFileStatus=E('p','','jc-note');
-  const wrestleFileProgress=E('progress');
-  wrestleFileProgress.max=20;wrestleFileProgress.value=0;wrestleFileProgress.hidden=true;
-  wrestleFileStatus.setAttribute('role','status');wrestleFileStatus.setAttribute('aria-live','polite');
-  const wrestleFileRows=E('div');
-  let wrestleFileLast=null;
-  const wrestleFileScan=B('Testar em 20 shows sem nota',scanWrestleFile);
-  const wrestleFileReload=B('Ver última pesquisa',loadWrestleFileLast);
-  const wrestleFileControls=E('div','','rc5-card-actions');
-  wrestleFileControls.append(wrestleFileScan,wrestleFileReload);
-  function paintWrestleFile(out){
-    wrestleFileLast=out||null;
+  const cagematchPanel=E('details','','jc-panel');
+  const cagematchSummary=E('summary','Pesquisa direta do CAGEMATCH · Top 100 PPVs');
+  const cagematchStatus=E('p','','jc-note');
+  const cagematchProgress=E('progress');
+  cagematchProgress.max=20;cagematchProgress.value=0;cagematchProgress.hidden=true;
+  cagematchStatus.setAttribute('role','status');cagematchStatus.setAttribute('aria-live','polite');
+  const cagematchRows=E('div');
+  const cagematchScan=B('Pesquisar 20 PPVs sem nota CAGEMATCH',scanCagematch);
+  const cagematchReload=B('Ver última pesquisa',loadCagematchLast);
+  const cagematchControls=E('div','','rc5-card-actions');
+  cagematchControls.append(cagematchScan,cagematchReload);
+
+  function paintCagematch(out){
     const counts=out?.counts||{};
-    wrestleFileStatus.textContent=[
-      'Lote '+(out?.processed||0)+' show(s)',
-      'Encontradas '+(counts.found||0),
+    cagematchStatus.textContent=[
+      'Fonte: CAGEMATCH',
+      'Índice lido '+(out?.totalIndexRecords||0)+' / 100 PPVs',
+      'Correspondências '+(counts.found||0),
       'Revisão necessária '+(counts.review_required||0),
-      'Sem nota '+(counts.not_found||0),
-      'Indisponível '+(counts.unavailable||0),
-      'Empresa não coberta '+(counts.unsupported_company||0),
-      'Última pesquisa '+(out?.checkedAt||'—')
-    ].join(' · ');
-    wrestleFileRows.replaceChildren();
+      'Fora do Top 100 '+(counts.not_in_top100||0),
+      'Fonte indisponível '+(counts.unavailable||0),
+      'Última pesquisa '+(out?.checkedAt||'—'),
+      out?.auditWarning||''
+    ].filter(Boolean).join(' · ');
+    cagematchRows.replaceChildren();
     for(const item of out?.rows||[]){
       const row=E('div','','mega21-party-row');
-      const title=E('strong',item.title||item.event_id||'Show sem título');
+      row.append(E('strong',item.title||item.event_id||'Show sem título'));
       const meta=E('small',[
         String(item.company||'').toUpperCase(),item.date,
-        item.state==='found'?'WrestleFile '+item.score+'/10 · '+item.grade:
-        item.state==='review_required'?'Correspondência exige revisão':
-        item.state==='not_found'?'Sem nota encontrada':
-        item.state==='unavailable'?'Fonte indisponível':item.state
+        item.state==='found'
+          ?'CAGEMATCH '+Number(item.score).toFixed(2)+'/10 · '+item.votes+' votos'
+          :item.state==='review_required'?'Possível correspondência · exige conferência'
+          :item.state==='not_in_top100'?'Fora do Top 100 consultado; não significa sem nota no CAGEMATCH'
+          :item.state==='unavailable'?'CAGEMATCH indisponível'
+          :item.state
       ].filter(Boolean).join(' · '));
-      const detail=E('p',item.reason||'','jc-note');
-      row.append(title,meta,detail);
-      if(item.sourceUrl){
-        const sourceLink=E('a','Abrir avaliação WrestleFile ↗');
+      row.append(meta,E('p',item.reason||'','jc-note'));
+
+      if(item.state==='found'){
+        const sourceLink=E('a','Abrir evento no CAGEMATCH ↗');
         sourceLink.href=item.sourceUrl;sourceLink.target='_blank';sourceLink.rel='noopener noreferrer';
         row.append(sourceLink);
-      }
-      if(item.viewingBasis){
-        row.append(E('small',item.viewingBasis));
-      }
-      if(item.state==='found'){
         const confirmed=E('input');confirmed.type='checkbox';
-        const confirmLabel=E('label','Conferi empresa, título, data e nota do show');
+        const confirmLabel=E('label','Conferi empresa, título, data, média e votos no CAGEMATCH');
         confirmLabel.prepend(confirmed);
-        const importButton=B('Importar nota editorial verificada',()=>importWrestleFile(item,importButton));
+        const importButton=B('Importar nota CAGEMATCH verificada',()=>importCagematch(item,importButton));
         importButton.disabled=true;
         confirmed.addEventListener('change',()=>{importButton.disabled=!confirmed.checked;});
         row.append(confirmLabel,importButton);
+      } else if(item.state==='review_required'){
+        for(const candidate of item.candidates||[]){
+          const possible=E('p',candidate.title+' · '+candidate.date+' · '+candidate.rating+'/10 · '+candidate.votes+' votos','jc-note');
+          const link=E('a','Abrir candidato ↗');
+          link.href=candidate.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';
+          possible.append(' ',link);row.append(possible);
+        }
       }
-      wrestleFileRows.append(row);
+      cagematchRows.append(row);
     }
-    if(!(out?.rows||[]).length)wrestleFileRows.append(E('p','Nenhum resultado disponível ainda.','jc-note'));
+    if(!(out?.rows||[]).length)cagematchRows.append(E('p','Nenhum resultado disponível ainda.','jc-note'));
   }
-  async function loadWrestleFileLast(){
-    wrestleFileReload.disabled=true;
+
+  async function loadCagematchLast(){
+    cagematchReload.disabled=true;
     try{
-      const out=await api(R,'ratings_wrestlefile_last');
-      if(out?.state==='done')paintWrestleFile(out);
-      else wrestleFileStatus.textContent='Nenhuma pesquisa WrestleFile executada ainda.';
-    }catch(error){wrestleFileStatus.textContent='Falha ao consultar a última pesquisa: '+error.message;}
-    finally{wrestleFileReload.disabled=false;}
+      const out=await api(R,'ratings_cagematch_stats_last');
+      if(out?.state==='done'||out?.state==='unavailable')paintCagematch(out);
+      else cagematchStatus.textContent='Nenhuma pesquisa CAGEMATCH executada ainda.';
+    }catch(error){cagematchStatus.textContent='Falha ao consultar a última pesquisa: '+error.message;}
+    finally{cagematchReload.disabled=false;}
   }
-  const wfNorm=value=>String(value||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\b(?:19|20)\d{2}\b/g,' ').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-  function wfIsPpv(item){
+
+  const cmNorm=value=>String(value||'').normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g,'').replace(/[\u200b-\u200d\ufeff]/g,'')
+    .toLowerCase().replace(/\b(?:19|20)\d{2}\b/g,' ')
+    .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+  function cmIsPpv(item){
     try{if(typeof R.isPpv==='function'&&R.isPpv(item))return true;}catch{}
-    return /\b(?:ppv|ple|pay per view|premium live event)\b/i.test(String([item.show,item.title,item.description].join(' ')));
+    return /\b(?:ppv|ple|pay per view|premium live event)\b/i.test(
+      String([item.show,item.title,item.description,item.kind].join(' ')));
   }
-  function wfRatedKey(item){
-    return [String(item.company||item._company||'').toLowerCase(),String(item.date||'').slice(0,10),wfNorm(item.title||item.label)].join('|');
+  function cmRatedKey(item){
+    return [String(item.company||item._company||'').toLowerCase(),
+      String(item.date||'').slice(0,10),cmNorm(item.title||item.label)].join('|');
   }
-  async function buildWrestleFileSample(){
-    const sourceCompanies=['wwe','tna','wcw','njpw','ecw','stardom','nxt','aew','ajpw','noah','roh'];
+  function isCagematchEventRating(item){
+    const evidence=[
+      item.provider,item.source,item.sourceName,item.ratingSource,item.label,
+      item.cageSource,item.sourceUrl,item.url
+    ].join(' ').toLowerCase();
+    return evidence.includes('cagematch');
+  }
+  async function buildCagematchSample(){
+    const sourceCompanies=['wwe','tna','wcw','njpw','ecw','stardom','nxt','aew',
+      'ajpw','noah','roh','nwa','aaa','ddt','cmll','dragongate','tjpw','gcw','wxw','mlw','ovw'];
     const companies=sourceCompanies.filter(code=>Array.isArray(R.codes)&&R.codes.includes(code));
-    if(!companies.length)throw new Error('Nenhum dos catálogos cobertos pelo WrestleFile está disponível neste runtime.');
+    if(!companies.length)throw new Error('Nenhum catálogo compatível está disponível neste runtime.');
     const existing=await R.jojoAccount('community_rc9_ratings_rows');
     const ratedIds=new Set(),ratedKeys=new Set();
     for(const item of existing.rows||[]){
-      if(item.ratingType!=='event')continue;
+      if(item.ratingType!=='event'||!isCagematchEventRating(item))continue;
       if(item.event_id||item.id)ratedIds.add(String(item.event_id||item.id));
-      ratedKeys.add(wfRatedKey(item));
+      ratedKeys.add(cmRatedKey(item));
     }
     const byCompany=[];
     let loaded=0;
     for(const code of companies){
-      wrestleFileStatus.textContent='Carregando catálogo '+(R.names?.[code]||code)+' ('+(loaded+1)+'/'+companies.length+')…';
+      cagematchStatus.textContent='Carregando catálogo '+(R.names?.[code]||code)+' ('+(loaded+1)+'/'+companies.length+')…';
       let fetchedRows=await R.fetchCompany(code);
       if(typeof R.mergeUpdates==='function')fetchedRows=R.mergeUpdates(code,fetchedRows);
       if(typeof R.mergeManualPpvs==='function')fetchedRows=R.mergeManualPpvs(code,fetchedRows);
@@ -667,8 +686,8 @@ function mountRatingsFree(R,host){
       const eligible=rows.filter(item=>{
         const company=String(item._company||item.company||code).toLowerCase();
         const id=String(item.id||'');
-        const key=wfRatedKey({...item,company});
-        return wfIsPpv(item)&&item.title&&/^\d{4}-\d{2}-\d{2}$/.test(String(item.date||''))&&
+        const key=cmRatedKey({...item,company});
+        return cmIsPpv(item)&&item.title&&/^\d{4}-\d{2}-\d{2}$/.test(String(item.date||''))&&
           (!id||!ratedIds.has(id))&&!ratedKeys.has(key);
       }).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
       byCompany.push({code,rows:eligible});
@@ -678,12 +697,11 @@ function mountRatingsFree(R,host){
     const add=(code,item)=>{
       if(!item)return;
       const id=String(item.id||R.watchId?.({...item,_company:code})||'');
-      const key=code+'|'+String(item.date)+'|'+wfNorm(item.title);
+      const key=code+'|'+String(item.date)+'|'+cmNorm(item.title);
       if(used.has(key)||!item.title||!item.date)return;
       used.add(key);
       selected.push({id,company:code,title:String(item.title),date:String(item.date).slice(0,10)});
     };
-    // One recent and one older PPV per company first, then fill round-robin.
     for(const group of byCompany)add(group.code,group.rows[0]);
     for(const group of [...byCompany].reverse()){
       if(selected.length>=20)break;
@@ -697,51 +715,57 @@ function mountRatingsFree(R,host){
     }
     return selected.slice(0,20);
   }
-  async function scanWrestleFile(){
-    wrestleFileScan.disabled=true;wrestleFileReload.disabled=true;
-    wrestleFileProgress.hidden=false;wrestleFileProgress.removeAttribute('value');
-    wrestleFileRows.replaceChildren();
-    wrestleFileStatus.textContent='Preparando amostra de PPVs sem nota; nenhuma avaliação será importada automaticamente…';
+
+  async function scanCagematch(){
+    cagematchScan.disabled=true;cagematchReload.disabled=true;
+    cagematchProgress.hidden=false;cagematchProgress.removeAttribute('value');
+    cagematchRows.replaceChildren();
+    cagematchStatus.textContent='Preparando até 20 PPVs sem nota CAGEMATCH. Nenhuma nota será importada automaticamente…';
     try{
-      const events=await buildWrestleFileSample();
-      if(!events.length)throw new Error('Não encontrei PPVs sem nota nos catálogos selecionados.');
-      wrestleFileProgress.max=events.length;wrestleFileProgress.value=0;
-      wrestleFileStatus.textContent='Consultando WrestleFile para '+events.length+' shows sem nota…';
-      const out=await api(R,'ratings_wrestlefile_scan',{events});
-      wrestleFileProgress.value=events.length;
-      paintWrestleFile(out);
-      if(events.length<20)wrestleFileStatus.textContent+=' · Amostra menor que 20 porque só '+events.length+' eventos sem nota foram encontrados.';
+      const events=await buildCagematchSample();
+      if(!events.length)throw new Error('Não encontrei PPVs sem nota CAGEMATCH nos catálogos.');
+      cagematchProgress.max=events.length;cagematchProgress.value=0;
+      cagematchStatus.textContent='Lendo o índice Top 100 PPVs do próprio CAGEMATCH e conferindo '+events.length+' shows…';
+      const out=await api(R,'ratings_cagematch_stats_scan',{events});
+      cagematchProgress.value=events.length;
+      paintCagematch(out);
+      if(events.length<20)cagematchStatus.textContent+=' · Amostra menor que 20 porque só '+events.length+' PPVs elegíveis foram encontrados.';
     }catch(error){
-      wrestleFileProgress.value=0;
-      wrestleFileStatus.textContent='Falha na pesquisa WrestleFile: '+error.message;
-    }finally{wrestleFileScan.disabled=false;wrestleFileReload.disabled=false;}
+      cagematchProgress.value=0;
+      cagematchStatus.textContent='Falha na pesquisa direta CAGEMATCH: '+error.message;
+    }finally{cagematchScan.disabled=false;cagematchReload.disabled=false;}
   }
-  async function importWrestleFile(item,button){
+
+  async function importCagematch(item,button){
+    const eventUrl=String(item?.sourceUrl||'');
     if(!item||item.state!=='found'||!Number.isFinite(Number(item.score))||
       Number(item.score)<0||Number(item.score)>10||
-      !/^https:\/\/wrestlefile\.com\/events\/[a-z0-9-]+\/?$/i.test(String(item.sourceUrl||''))){
-      wrestleFileStatus.textContent='Este resultado não passou na validação e não pode ser importado.';
+      !Number.isFinite(Number(item.votes))||Number(item.votes)<0||
+      !/^\d+$/.test(String(item.cagematchEventId||''))||
+      !/^https:\/\/www\.cagematch\.net\/\?id=1&nr=\d+$/.test(eventUrl)){
+      cagematchStatus.textContent='Este resultado não passou na validação e não pode ser importado.';
       return;
     }
     button.disabled=true;
     try{
       const row={
         event_id:item.event_id,company:item.company,date:item.date,title:item.title,
-        label:'WrestleFile · nota editorial '+String(item.grade||'sem conceito'),
-        cage:Number(item.score),cageSource:item.sourceUrl,
-        provider:'WrestleFile',ratingType:'event'
+        label:'CAGEMATCH · média da comunidade · '+item.votes+' votos',
+        cage:Number(item.score),cageSource:eventUrl,provider:'CAGEMATCH',
+        ratingType:'event',votes:Number(item.votes),cagematchEventId:String(item.cagematchEventId)
       };
       await R.jojoAccount('community_notes1929_import',{rows:[row],authorized:true});
-      button.textContent='Nota editorial importada';
-      wrestleFileStatus.textContent='Nota WrestleFile importada com link e origem preservados. Ela aparece em “Shows · outras fontes” após atualizar as notas.';
+      button.textContent='Nota CAGEMATCH enviada';
+      cagematchStatus.textContent='Média da comunidade CAGEMATCH ('+item.score+'/10, '+item.votes+' votos) enviada com link de origem. Atualize a lista de notas para conferir o registro.';
     }catch(error){
       button.disabled=false;
-      wrestleFileStatus.textContent='Falha ao importar esta avaliação: '+error.message;
+      cagematchStatus.textContent='Falha ao enviar esta nota CAGEMATCH: '+error.message;
     }
   }
-  wrestleFilePanel.append(wrestleFileSummary,
-    E('p','Fonte editorial independente de CAGEMATCH. O teste usa até 20 PPVs ainda sem nota, cruza título, empresa e data e não calcula votos. Uma nota só entra no histórico após conferência manual.','jc-note'),
-    wrestleFileControls,wrestleFileProgress,wrestleFileStatus,wrestleFileRows);
-  wrestleFilePanel.addEventListener('toggle',()=>{if(wrestleFilePanel.open)loadWrestleFileLast();});
-  host.append(wrestleFilePanel);
+
+  cagematchPanel.append(cagematchSummary,
+    E('p','Fonte direta: CAGEMATCH Events Database · Statistics · Top 100 PPVs. O coletor lê a média 0–10 e os votos da comunidade, confere empresa, data e título e não importa nada sozinho. Um evento fora do Top 100 não é tratado como show sem nota.','jc-note'),
+    cagematchControls,cagematchProgress,cagematchStatus,cagematchRows);
+  cagematchPanel.addEventListener('toggle',()=>{if(cagematchPanel.open)loadCagematchLast();});
+  host.append(cagematchPanel);
 }
