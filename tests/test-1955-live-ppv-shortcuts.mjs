@@ -2,14 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const [html,live,ppvAdmin,community,account,ppv,chatBackend]=await Promise.all([
+const [html,live,ppvAdmin,community,account,ppv,chatBackend,partialMatches,garimpo]=await Promise.all([
   readFile(new URL('../index.html',import.meta.url),'utf8'),
   readFile(new URL('../assets/push2fast/live.js',import.meta.url),'utf8'),
   readFile(new URL('../assets/push2fast/ppv-admin.js',import.meta.url),'utf8'),
   readFile(new URL('../assets/push2fast/community.js',import.meta.url),'utf8'),
   readFile(new URL('../assets/push2fast/account.js',import.meta.url),'utf8'),
   readFile(new URL('../assets/push2fast/ppv.js',import.meta.url),'utf8'),
-  readFile(new URL('../jojo_chat.py',import.meta.url),'utf8')
+  readFile(new URL('../jojo_chat.py',import.meta.url),'utf8'),
+  readFile(new URL('../assets/push2fast/partial-matches.js',import.meta.url),'utf8'),
+  readFile(new URL('../assets/push2fast/garimpo.js',import.meta.url),'utf8')
 ]);
 
 test('JOJO Live only exposes player and public chat when a real active event has an event-scoped playable source',()=>{
@@ -75,7 +77,8 @@ test('Ao Vivo badge checks the actual Oracle active state instead of counting sc
   assert.match(live,/const state=await \(0,__jojoRuntime\.jojoAccount\)\('live_state'\)/);
   assert.match(live,/state\?\.active===true/);
   assert.match(live,/jl171Sources/);
-  assert.doesNotMatch(live,/jojoLiveAgenda\(config/);
+  const badge=live.slice(live.indexOf('async function jojoLiveNavBadge()'),live.indexOf('\nfunction jojoClearLive'));
+  assert.doesNotMatch(badge,/jojoLiveAgenda/);
 });
 test('CAGEMATCH large batch request gets a scoped size exception only',()=>{
   assert.match(chatBackend,/size > max_size/);
@@ -83,7 +86,7 @@ test('CAGEMATCH large batch request gets a scoped size exception only',()=>{
   assert.match(chatBackend,/max_size = 524288/);
 });
 test('historical candidates have Google rating research and persistent URL exclusions',()=>{
-  const historical=readFileSync(new URL('../assets/push2fast/partial-matches.js',import.meta.url),'utf8');
+  const historical=partialMatches;
   assert.match(historical,/Google · nota CAGEMATCH/);
   assert.match(historical,/Google · nota WON/);
   assert.match(historical,/Excluir fonte definitivamente/);
@@ -91,7 +94,6 @@ test('historical candidates have Google rating research and persistent URL exclu
   assert.match(historical,/legacyHistoricalCandidateKey/);
 });
 test('Garimpo defaults to all companies and years and has an episode-aware Lucha preset',()=>{
-  const garimpo=readFileSync(new URL('../assets/push2fast/garimpo.js',import.meta.url),'utf8');
   assert.match(garimpo,/co\.value=''/);
   assert.match(garimpo,/yr\.value=''/);
   assert.match(garimpo,/Lucha Underground · episódios S1–S4/);
