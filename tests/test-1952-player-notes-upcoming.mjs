@@ -88,7 +88,9 @@ test('Ratings approval authenticates with member_token and preserves the preview
   assert.ok(oracleChat.includes("body.get('member_token')"));
   assert.ok(oracleChat.includes("action == 'community_mega21_ratings_approve'"));
   assert.ok(oracleChat.includes('row=session(db,session_token,now)'));
-  assert.ok(oracleChat.includes('return jojo_community.request(db,body,admin,now,mid)'));
+  assert.ok(oracleChat.includes('code, result = jojo_community.request(db,body,admin,now,mid)'));
+  assert.ok(oracleChat.includes("if action == 'community_members' and code == 200:"));
+  assert.ok(oracleChat.includes('community_member_list_visibility(result, admin)'));
 });
 
 test('site cache points to the updated catalogue, player, admin and PPV modules', () => {
