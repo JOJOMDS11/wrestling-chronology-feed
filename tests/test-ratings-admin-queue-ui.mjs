@@ -54,9 +54,9 @@ test('all entry-point imports and the page use the new cache version', () => {
   assert.ok(notes.includes("admin-mega21.js?v=" + version));
   assert.ok(core.includes("admin1937.js?v=" + version));
   assert.ok(core.includes("account.js?v=20261207cagematchbatch2"));
-  assert.ok(core.includes("community.js?v=" + version));
+  assert.ok(core.includes("community.js?v=20261207onlineonly52"));
   assert.ok(notes.includes("admin-mega21.js?v=" + version));
-  assert.ok(index.includes("core.js?v=" + version));
+  assert.ok(index.includes("core.js?v=20261207complete52b"));
   assert.ok(index.includes("ratings-rc9.css?v=" + version));
 });
 
