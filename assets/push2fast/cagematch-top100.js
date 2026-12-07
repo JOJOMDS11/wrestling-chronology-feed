@@ -278,10 +278,10 @@ export function mountCagematchTop100(R,host){
  run.disabled=true;file.addEventListener('change',()=>{run.disabled=!file.files?.length;results.replaceChildren();status.textContent='Arquivo selecionado. Clique em “Conferir próximos 20 shows”.';});
  panel.append(title,hint,fileLabel,run,status,results);host.append(panel);
  let busy=false;
- async function publishBatch(rows,summary,approve,catalogRows){
+ async function publishBatch(rows,summary,approve,catalogRows,listName){
   if(busy||!R.jojoIsAdmin?.())return;
   busy=true;approve.disabled=true;run.disabled=true;
-  let saved=0,failed=0;
+  let saved=0,failed=0,progressWarning=false;
   const log=results.querySelector('[data-cagematch-approval-log]');
   for(let index=0;index<rows.length;index++){
    const item=rows[index];
@@ -291,7 +291,8 @@ export function mountCagematchTop100(R,host){
     if(!event)throw new Error('Evento não localizado no catálogo para sincronização.');
     await syncCagematchEventThenSave(R,event,item);
     saved++;
-    const line=E('p',item.title+' · '+item.score.toFixed(2)+'/10 · '+item.votes+' votos · salva','jc-note');
+    if(!rememberCagematchTop100Saved(listName,item))progressWarning=true;
+    const line=E('p',item.title+' · '+item.company.toUpperCase()+' · '+item.date+' · '+item.score.toFixed(2)+'/10 · '+item.votes+' votos · salva','jc-note');
     line.dataset.cagematchResult='saved';log?.append(line);
    }catch(error){
     failed++;
@@ -301,7 +302,7 @@ export function mountCagematchTop100(R,host){
   }
   R.jcRefreshSummaries?.(true);
   const remaining=Math.max(0,summary.eligibleTotal-saved);
-  status.textContent='Lote finalizado: '+saved+' nota(s) geral(is) CAGEMATCH salva(s) · '+failed+' falha(s) · '+summary.alreadyRated+' já tinham nota e foram pulados · '+summary.notInCatalog+' não estão no acervo · '+(summary.ambiguous+summary.scanAmbiguous)+' ambiguidades ignoradas · '+summary.unavailable+' validações indisponíveis.'+
+  status.textContent='Lote finalizado: '+saved+' nota(s) geral(is) CAGEMATCH salva(s) · '+failed+' falha(s) · '+summary.alreadyRated+' já tinham nota e foram pulados · '+summary.notInCatalog+' não estão no acervo · '+(summary.ambiguous+summary.scanAmbiguous)+' ambiguidades ignoradas · '+summary.unavailable+' validações indisponíveis.'+(progressWarning?' AVISO: o progresso não pôde ser salvo neste navegador; o próximo lote consultará a Oracle novamente.':'')+
    (remaining?' Há até '+remaining+' PPVs ainda elegíveis; clique em “Conferir próximos 20 shows” para continuar.':' Top 100 esgotado: não há mais PPVs seguros para conferir.');
   approve.remove();
   busy=false;run.disabled=!file.files?.length;
@@ -314,17 +315,24 @@ export function mountCagematchTop100(R,host){
   try{
    const raw=JSON.parse(await selectedFile.text());
    const records=normalizeCagematchTop100(raw);
-   status.textContent='Lendo notas gerais CAGEMATCH já vinculadas e procurando os '+records.length+' registros no acervo…';
+   const listName=String(raw?.list||raw?.source||'Top 100 - only Pay Per Views');
+   const savedIds=loadCagematchTop100SavedIds(listName);
+   status.textContent='Progresso do Top 100: '+savedIds.size+' IDs CAGEMATCH já salvos neste navegador. Procurando os próximos shows entre '+records.length+' registros…';
    const existing=await R.jojoAccount('community_rc9_ratings_rows');
    const catalog=await loadCatalog(R,records,status);
-   const batch=selectCagematchTop100Candidates(records,catalog,existing.rows||[],R.codes||[],20,R.watchId);
+   const batch=selectCagematchTop100Candidates(records,catalog,existing.rows||[],R.codes||[],20,R.watchId,savedIds);
+   status.textContent='Conferindo a Oracle para pular shows que já receberam nota geral, inclusive em rodadas anteriores…';
+   const next=await filterPreviouslySavedCagematchEvents(R,batch.allEvents,listName,savedIds,20);
+   batch.events=next.events;batch.remoteAlreadyRated=next.remoteSaved;batch.alreadyRated+=next.remoteSaved;
+   batch.eligibleTotal=Math.max(0,batch.allEvents.length-next.remoteSaved);
    if(!batch.events.length){
     status.textContent='Top 100 conferido: '+batch.alreadyRated+' já tinham nota geral CAGEMATCH · '+batch.notInCatalog+' não estão no acervo · '+batch.ambiguous+' correspondência(s) ambígua(s). Não há novos PPVs seguros para importar.';
     if(batch.ambiguous)results.append(E('p','Os casos ambíguos foram pulados para não vincular nota ao evento errado.','jc-note'));
     return;
    }
    status.textContent='Validando os '+batch.events.length+' shows candidatos com as linhas do Top 100…';
-   const checked=await R.jojoAccount('community_mega21_ratings_cagematch_stats_scan',{events:batch.events,records});
+   const scanEvents=batch.events.map(({cagematchEventId,sourceTitle,sourceDate,...event})=>event);
+   const checked=await R.jojoAccount('community_mega21_ratings_cagematch_stats_scan',{events:scanEvents,records});
    const found=(checked.rows||[]).filter(item=>item.state==='found');
    const ambiguousRows=(checked.rows||[]).filter(item=>item.state==='review_required');
    const unavailable=(checked.rows||[]).filter(item=>item.state==='unavailable'||item.state==='invalid_event');
@@ -332,7 +340,7 @@ export function mountCagematchTop100(R,host){
    batch.scanAmbiguous=ambiguousRows.length;batch.unavailable=unavailable.length;
    const list=E('div','','jc-cagematch-approval-list');
    for(const item of payload){
-    const row=E('p',item.title+' · '+item.score.toFixed(2)+'/10 · '+item.votes+' votos','jc-note');
+    const row=E('p',item.title+' · '+item.company.toUpperCase()+' · '+item.date+' · '+item.score.toFixed(2)+'/10 · '+item.votes+' votos','jc-note');
     const link=E('a',' CAGEMATCH ↗');link.href=item.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';row.append(link);
     list.append(row);
    }
@@ -341,7 +349,7 @@ export function mountCagematchTop100(R,host){
    results.replaceChildren();
    if(payload.length){
     const log=E('div');log.dataset.cagematchApprovalLog='1';
-    const approve=B('Aprovar e importar todos os shows ('+payload.length+')',()=>publishBatch(payload,batch,approve,catalog));
+    const approve=B('Aprovar e importar todos os shows ('+payload.length+')',()=>publishBatch(payload,batch,approve,catalog,listName));
     approve.classList.add('primary');approve.style.width='100%';
     results.append(E('strong',payload.length+' shows prontos para aprovação'),list,approve,log);
     status.textContent='Conferência concluída: '+payload.length+' notas gerais prontas. Revise a lista e clique em “Aprovar e importar todos os shows”. Nenhuma nota foi salva ainda.';
