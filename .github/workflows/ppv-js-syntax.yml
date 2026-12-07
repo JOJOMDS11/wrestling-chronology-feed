@@ -29,6 +29,10 @@ on:
       - 'tests/test-1955-live-ppv-shortcuts.mjs'
       - 'tests/test-party21-navigation.mjs'
       - 'tests/test-watchparty-ui.mjs'
+      - 'assets/push2fast/card-admin-rc5.js'
+      - 'assets/push2fast/cagematch-top100.js'
+      - 'browser-extensions/cagematch-search-helper/**'
+      - 'tests/test-1956-admin-review-cagematch.mjs'
       - 'index.html'
       - '.github/workflows/ppv-js-syntax.yml'
   pull_request:
