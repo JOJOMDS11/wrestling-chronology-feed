@@ -331,7 +331,7 @@ function jcProfileOpen(member=''){
  let body=(0,__jojoRuntime.el)('div');
  root.append(bar,body);
  let gen=0;
- const isAdmin=(0,__jojoRuntime.jojoIsAdmin)();
+ const isAdmin=['owner','admin'].includes(String(__jojoRuntime.jojoMember?.role||'').toLowerCase());
  const currentId=String(__jojoRuntime.jojoMember?.id??'');
  let load=async()=>{
   let n=++gen;
@@ -349,7 +349,7 @@ function jcProfileOpen(member=''){
  (0,__jojoRuntime.jcCall)('members').then(async d=>{
   if(!root.isConnected)return;
   const members=Array.isArray(d.members)?d.members:[];
-  const visible=members.filter(m=>isAdmin||m.online===true);
+  const visible=members.filter(m=>m&&m.active!==false&&(isAdmin||m.online===true));
   for(let m of visible){
    if(String(m.id)===currentId)continue;
    who.add(new Option(m.name+(m.online?' · online':isAdmin?' · offline':''),String(m.id)));
