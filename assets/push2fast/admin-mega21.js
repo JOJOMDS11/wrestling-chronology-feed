@@ -29,7 +29,6 @@ export function notesLink(R,item,status){
 
 export function mountNotesLibrary(R,host){
   const box=E('details','','jc-panel');
-  const heading=E('summary','Sincronização automática com a Biblioteca');
   const status=E('p','','jc-note'),history=E('div');
   status.setAttribute('role','status');
   const enabled=E('input');enabled.type='checkbox';
@@ -39,11 +38,52 @@ export function mountNotesLibrary(R,host){
   const config=E('div','','rc5-card-actions');
   const on=E('label','Ativar sincronização');on.prepend(enabled);
   const every=E('label','Intervalo');every.append(interval);config.append(on,every);
+
+  const progressDialog=E('dialog','','jc-dialog'),progressBody=E('div','','jc-body');
+  const progressTitle=E('h2','Sincronização com a Biblioteca');
+  const progressText=E('p','','jc-note');progressText.setAttribute('role','status');progressText.setAttribute('aria-live','polite');
+  const progressBar=E('progress');progressBar.max=100;progressBar.removeAttribute('value');
+  progressBar.setAttribute('aria-label','Progresso da sincronização');
+  const progressDetails=E('div');
+  const progressClose=B('Fechar',()=>progressDialog.close());
+  progressClose.disabled=true;
+  progressBody.append(progressTitle,progressText,progressBar,progressDetails,progressClose);
+  progressDialog.append(progressBody);document.body.append(progressDialog);
+
+  const metric=(...values)=>{
+    for(const value of values){
+      if(value!==undefined&&value!==null&&value!==''&&Number.isFinite(Number(value)))return Number(value);
+    }
+    return null;
+  };
+  const snapshot=out=>{
+    const work=out?.work||out?.queue||{},counts=out?.counts||{};
+    return {
+      queued:metric(work.queued,out?.queued,out?.pendingCount,out?.pendingToSync,counts.queued,counts.pending,counts.waiting),
+      working:metric(work.working,out?.working,counts.working),
+      done:metric(work.done,out?.done,counts.done,counts.completed),
+      error:metric(work.error,out?.error,counts.error,counts.failed),
+      requested:metric(out?.requested,out?.accepted,out?.scheduled,out?.queuedNow)
+    };
+  };
+  const describe=s=>{
+    const fields=[
+      s.queued===null?'Na fila: não informado':'Na fila: '+s.queued,
+      s.working===null?'Em execução: não informado':'Em execução: '+s.working,
+      s.done===null?'Concluídas: não informado':'Concluídas: '+s.done,
+      s.error===null?'Com falha: não informado':'Com falha: '+s.error
+    ];
+    return fields.join(' · ');
+  };
   function paint(out){
-    enabled.checked=out.enabled;interval.value=String(out.interval);
+    enabled.checked=!!out.enabled;
+    interval.value=String(out.interval||1800);
     const counts=Object.entries(out.counts||{}).map(([key,value])=>key+' '+value);
-    status.textContent=[out.enabled?'Ativa':'Desativada',out.pendingRun?'Rodada solicitada':'',...counts,
-      'Último ciclo '+date(out.lastAt),'Próxima avaliação '+date(out.nextAt)].filter(Boolean).join(' · ');
+    const s=snapshot(out);
+    status.textContent=[
+      out.enabled?'Ativa':'Desativada',out.pendingRun?'Rodada solicitada':'',
+      describe(s),'Último ciclo '+date(out.lastAt),'Próxima avaliação '+date(out.nextAt)
+    ].filter(Boolean).join(' · ');
     history.replaceChildren();
     const quota=out.searchBudget;
     if(quota){
@@ -57,6 +97,7 @@ export function mountNotesLibrary(R,host){
         quota.state==='waiting'?'Liberação '+date(quota.nextAt):'',quota.state==='unavailable'?'Histórico indisponível':'',
         'Unidades do provedor não informadas'].filter(Boolean).join(' · '),'jc-note'));
     }
+    if(counts.length)history.append(E('p','Contadores Oracle: '+counts.join(' · '),'jc-note'));
     for(const item of out.recent||[]){
       const detail=item.detail||{};
       const parts=[item.event_id,item.status,item.reason,date(item.when)];
@@ -65,20 +106,95 @@ export function mountNotesLibrary(R,host){
       history.append(E('p',parts.join(' · '),'jc-note'));
     }
   }
-  const run=(action,data=()=>({}))=>async()=>{try{paint(await api(R,action,data()));}catch(error){status.textContent=error.message;}};
-  config.append(B('Salvar configuração',run('notes_config',()=>({enabled:enabled.checked,interval:Number(interval.value)}))),
-    B('Sincronizar agora',run('notes_run')),B('Atualizar progresso',run('notes_status')));
+  const run=(action,data=()=>({}))=>async()=>{
+    try{paint(await api(R,action,data()));}
+    catch(error){status.textContent=error.message;}
+  };
+  const saveConfig=B('Salvar configuração',async()=>{
+    saveConfig.disabled=true;
+    try{
+      await api(R,'notes_config',{enabled:enabled.checked,interval:Number(interval.value)});
+      paint(await api(R,'notes_status'));
+    }catch(error){status.textContent=error.message;}
+    finally{saveConfig.disabled=false;}
+  });
+  const updateProgress=B('Atualizar progresso',async()=>{
+    updateProgress.disabled=true;
+    progressTitle.textContent='Progresso da sincronização';
+    progressText.textContent='Consultando os números atuais na Oracle…';
+    progressBar.removeAttribute('value');progressDetails.replaceChildren();
+    progressClose.disabled=true;
+    if(!progressDialog.open)progressDialog.showModal();
+    try{
+      const out=await api(R,'notes_status');paint(out);
+      const s=snapshot(out);
+      progressBar.value=100;
+      progressText.textContent='Estado atual da fila: '+describe(s);
+      const saved=out.saved||{};
+      progressDetails.append(E('p','Registros armazenados: WON '+(saved.won??'—')+
+        ' · CAGEMATCH lutas '+(saved.cage_match??'—')+' · CAGEMATCH shows '+(saved.cage_show??'—'),'jc-note'));
+    }catch(error){progressBar.value=0;progressText.textContent='Falha ao consultar: '+error.message;}
+    finally{progressClose.disabled=false;updateProgress.disabled=false;}
+  });
+  const syncNow=B('Sincronizar agora',async()=>{
+    syncNow.disabled=true;progressClose.disabled=true;
+    progressTitle.textContent='Sincronização da Biblioteca';
+    progressText.textContent='Conferindo quantos itens estão pendentes antes de iniciar…';
+    progressBar.removeAttribute('value');progressDetails.replaceChildren();
+    if(!progressDialog.open)progressDialog.showModal();
+    try{
+      const before=await api(R,'notes_status');paint(before);
+      const prior=snapshot(before);
+      progressText.textContent='Preparando a sincronização. '+describe(prior);
+      const started=await api(R,'notes_run');
+      const after=await api(R,'notes_status');paint(after);
+      const current=snapshot(after),saved=after.saved||{};
+      progressBar.value=100;
+      const expected=prior.queued!==null?prior.queued:
+        metric(prior.requested,started?.queued,started?.requested,started?.accepted);
+      progressText.textContent=(expected===null
+        ?'A solicitação foi enviada. A Oracle não informou uma contagem prévia exata de itens pendentes.'
+        :'Solicitação enviada para '+expected+' consulta(s) que já estavam na fila.')+
+        ' Estado após iniciar: '+describe(current)+'.';
+      progressDetails.append(E('p','Totais armazenados: WON '+(saved.won??'—')+
+        ' · CAGEMATCH lutas '+(saved.cage_match??'—')+' · CAGEMATCH shows '+(saved.cage_show??'—'),'jc-note'));
+      progressDetails.append(E('p','Última execução: '+date(after.lastAt)+' · Próxima avaliação: '+date(after.nextAt),'jc-note'));
+    }catch(error){progressBar.value=0;progressText.textContent='Falha ao iniciar a sincronização: '+error.message;}
+    finally{progressClose.disabled=false;syncNow.disabled=false;}
+  });
+  const heading=E('summary','Sincronização automática com a Biblioteca');
+  config.append(saveConfig,syncNow,updateProgress);
   box.append(heading,config,status,history);
   box.addEventListener('toggle',()=>{if(box.open)run('notes_status')()});
   host.append(box);
+
   const show=E('details','','jc-panel'),info=E('p','','jc-note'),check=E('input');check.type='checkbox';
   const label=E('label','Ativar CAGEMATCH · notas gerais e atualização local 3.7');label.prepend(check);
-  const load=async(action='show_status',body={})=>{try{const d=await api(R,action,body);check.checked=d.enabled;info.textContent=[d.enabled?'Ativo':'Desativado',d.authorizedDirect?'Acesso direto autorizado na configuração':'Somente bases locais autorizadas; acesso direto desativado','Notas gerais cadastradas: '+d.totalSaved,d.last?.state==='waiting_for_authorized_source'?'Aguardando fonte local autorizada':'','Próxima busca inicial: '+date(d.nextAt),'Atualização 3.7: '+(d.refresh37?.last?.state||'aguardando primeira rodada'),'Próxima rodada: '+date(d.refresh37?.nextAt),'Eventos com fonte autorizada: '+(d.refresh37?.last?.eligible??'—'),'Sem fonte autorizada: '+(d.refresh37?.last?.withoutAuthorizedSource??'—'),'Fila local: '+(d.refresh37?.last?.queued??'—'),'Atualizadas: '+(d.refresh37?.last?.show_updated||0)+' shows / '+(d.refresh37?.last?.match_updated||0)+' lutas',...Object.entries(d.counts||{}).map(([k,v])=>k+': '+v)].join(' · ');}catch(e){info.textContent=e.message;}};
-  show.append(E('summary','Operação CAGEMATCH · atualização 3.7'),E('p','Sem nota: 24h · até 7 dias: 2d · 8–30: 5d · 31–90: 14d · acima de 90: 30d. Meta conforme fontes autorizadas; até 15 eventos locais a cada 30 min.','jc-note'),label,B('Salvar configuração',()=>load('show_config',{enabled:check.checked})),B('Atualizar progresso',()=>load()),info);
+  const load=async(action='show_status',body={})=>{
+    try{
+      const d=await api(R,action,body);check.checked=!!d.enabled;
+      info.textContent=[
+        d.enabled?'Ativo':'Desativado',
+        d.authorizedDirect?'Acesso direto autorizado na configuração':'Somente bases locais autorizadas; acesso direto desativado',
+        'Notas gerais cadastradas: '+d.totalSaved,
+        d.last?.state==='waiting_for_authorized_source'?'Aguardando fonte local autorizada':'',
+        'Próxima busca inicial: '+date(d.nextAt),
+        'Atualização 3.7: '+(d.refresh37?.last?.state||'aguardando primeira rodada'),
+        'Próxima rodada: '+date(d.refresh37?.nextAt),
+        'Eventos com fonte autorizada: '+(d.refresh37?.last?.eligible??'—'),
+        'Sem fonte autorizada: '+(d.refresh37?.last?.withoutAuthorizedSource??'—'),
+        'Fila local: '+(d.refresh37?.last?.queued??'—'),
+        'Atualizadas: '+(d.refresh37?.last?.show_updated||0)+' shows / '+(d.refresh37?.last?.match_updated||0)+' lutas',
+        ...Object.entries(d.counts||{}).map(([k,v])=>k+': '+v)
+      ].join(' · ');
+    }catch(e){info.textContent=e.message;}
+  };
+  show.append(E('summary','Operação CAGEMATCH · atualização 3.7'),
+    E('p','Sem nota: 24h · até 7 dias: 2d · 8–30: 5d · 31–90: 14d · acima de 90: 30d. Meta conforme fontes autorizadas; até 15 eventos locais a cada 30 min.','jc-note'),
+    label,B('Salvar configuração',()=>load('show_config',{enabled:check.checked})),B('Atualizar progresso',()=>load()),info);
   show.addEventListener('toggle',()=>{if(show.open)load();});host.append(show);
   mountRatingsFree(R,host);
 }
-
 function mountTrustedSources(R,box){
  const details=E('details'),form=E('form'),status=E('p','','jc-note'),select=E('select');
  status.setAttribute('role','status');select.setAttribute('aria-label','Fonte cadastrada');
