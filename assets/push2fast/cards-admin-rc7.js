@@ -1,6 +1,6 @@
 import {searchCardNotes} from './web-notes-rc112.js?v=2026120242';
 import {requestCage,cageJobText,watchCageJob} from './cage2001.js?v=20261201auth17';
-import {mountCardAdmin,normalizeCardCandidateMatches} from './card-admin-rc5.js?v=20261207top100cardedit1';
+import {mountCardAdmin,normalizeCardCandidateMatches} from './card-admin-rc5.js?v=20261207wikicardpaste1';
 const E=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;return n;};
 const B=(text,fn)=>{const n=E('button',text,'act secondary');n.type='button';n.onclick=fn;return n;};
 export const metadataApi=(R,a,p={})=>R.jojoAccount('community_notes1929_rc7_'+a,p);
