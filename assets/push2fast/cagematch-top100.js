@@ -106,6 +106,17 @@ function isCagematchEventRating(item){
  return [item.provider,item.source,item.sourceName,item.ratingSource,item.label,item.cageSource,item.sourceUrl,item.url]
   .some(value=>String(value||'').toLowerCase().includes('cagematch'));
 }
+function hasSavedCagematchEventRating(item){
+ const cage=item?.cage;
+ const score=Number(cage&&typeof cage==='object'?cage.score:(cage??item?.cageScore));
+ const reference=String(cage&&typeof cage==='object'?(cage.reference||cage.source||''):(item?.cageReference||item?.cagematchUrl||'')).trim();
+ if(!Number.isFinite(score)||!reference)return false;
+ try{
+  const url=new URL(reference);
+  return url.protocol==='https:'&&['www.cagematch.net','cagematch.net'].includes(url.hostname.toLowerCase())&&
+   url.searchParams.get('id')==='1'&&/^\d+$/.test(url.searchParams.get('nr')||'');
+ }catch{return false;}
+}
 function isPpv(item,R){
  try{if(typeof R?.isPpv==='function'&&R.isPpv(item))return true;}catch{}
  return String([item.kind,item.type,item.show,item.title,item.description].join(' ')).toLowerCase().match(/\b(ppv|ple|pay per view|premium live event)\b/)!==null;
@@ -147,7 +158,7 @@ export function selectCagematchTop100Candidates(records,catalogRows,existingRows
   const event=exact[0].item;
   const id=String(event.id||event.event_id||'');
   const key=ratedKey(event);
-  if(ratedIds.has(id)||ratedKeys.has(key)||ratedCagematchIds.has(cageId)){alreadyRated++;continue;}
+  if(ratedIds.has(id)||ratedKeys.has(key)||ratedCagematchIds.has(cageId)||hasSavedCagematchEventRating(event)){alreadyRated++;continue;}
   const dedupeKey=company+'|'+date+'|'+cmNorm(event.title);
   if(usedEvents.has(dedupeKey)){alreadyRated++;continue;}
   usedEvents.add(dedupeKey);
@@ -172,33 +183,66 @@ async function loadCatalog(R,records,status){
  }
  return catalog;
 }
-function importRows(found){
+export function prepareCagematchEventApprovals(found){
  const rows=[],seen=new Set();
- for(const item of found){
-  const eventUrl=String(item?.sourceUrl||'');
+ for(const item of Array.isArray(found)?found:[]){
+  const eventUrl=String(item?.sourceUrl||'').trim();
   const eventId=String(item?.cagematchEventId||'');
-  const eventKey=String(item?.event_id||'');
-  if(!eventKey||!Number.isFinite(Number(item.score))||Number(item.score)<0||Number(item.score)>10||
-   !Number.isFinite(Number(item.votes))||Number(item.votes)<0||!/^\d+$/.test(eventId)||
-   !/^https:\/\/www\.cagematch\.net\/\?id=1&nr=\d+$/.test(eventUrl)||seen.has(eventId))continue;
+  const eventKey=String(item?.event_id||'').trim();
+  const score=Number(item?.score),votes=Number(item?.votes);
+  let validUrl=false;
+  try{
+   const url=new URL(eventUrl);
+   validUrl=url.protocol==='https:'&&['www.cagematch.net','cagematch.net'].includes(url.hostname.toLowerCase())&&
+    url.searchParams.get('id')==='1'&&url.searchParams.get('nr')===eventId&&!url.hash;
+  }catch{}
+  if(!eventKey||!/^[0-9]+$/.test(eventId)||!validUrl||!Number.isFinite(score)||score<0||score>10||
+   !Number.isInteger(votes)||votes<0||seen.has(eventId))continue;
   seen.add(eventId);
-  rows.push({event_id:item.event_id,company:item.company,date:item.date,title:item.title,
-   label:'CAGEMATCH · média da comunidade · '+item.votes+' votos',cage:Number(item.score),
-   cageSource:eventUrl,cageVotes:Number(item.votes),cageChecked:true,provider:'CAGEMATCH',
-   ratingType:'event',cagematchEventId:eventId});
+  rows.push({event_id:eventKey,company:String(item.company||''),date:String(item.date||''),title:String(item.title||item.matchedTitle||''),
+   score,votes,cagematchEventId:eventId,sourceUrl:eventUrl});
  }
  return rows;
 }
 export function mountCagematchTop100(R,host){
  const panel=E('section','','jc-panel'),title=E('h4','Conferência do Top 100 CAGEMATCH'),hint=E('p',
-  'O sistema procura cada PPV do arquivo no acervo, ignora os que já têm nota CAGEMATCH e prepara até 20 novos vínculos por rodada. Só correspondências únicas e de alta confiança entram na importação.',
-  'jc-note'),file=E('input'),fileLabel=E('label','Arquivo JSON do Top 100 '),run=B('Conferir e importar próximos 20',execute),
+  'Percorre o Top 100, procura cada PPV no acervo, pula os que já têm nota geral CAGEMATCH e prepara até 20 shows por rodada. A lista fica para revisão antes de aprovar o lote inteiro.',
+  'jc-note'),file=E('input'),fileLabel=E('label','Arquivo JSON do Top 100 '),run=B('Conferir próximos 20 shows',execute),
   status=E('p','Selecione o JSON exportado do Top 100.','jc-note'),results=E('div');
  file.type='file';file.accept='.json,application/json';file.setAttribute('aria-label','Arquivo JSON do Top 100 CAGEMATCH');
  fileLabel.append(file);status.setAttribute('role','status');status.setAttribute('aria-live','polite');
- run.disabled=true;file.addEventListener('change',()=>{run.disabled=!file.files?.length;results.replaceChildren();});
+ run.disabled=true;file.addEventListener('change',()=>{run.disabled=!file.files?.length;results.replaceChildren();status.textContent='Arquivo selecionado. Clique em “Conferir próximos 20 shows”.';});
  panel.append(title,hint,fileLabel,run,status,results);host.append(panel);
  let busy=false;
+ async function publishBatch(rows,summary,approve){
+  if(busy||!R.jojoIsAdmin?.())return;
+  busy=true;approve.disabled=true;run.disabled=true;
+  let saved=0,failed=0;
+  const log=results.querySelector('[data-cagematch-approval-log]');
+  for(let index=0;index<rows.length;index++){
+   const item=rows[index];
+   status.textContent='Salvando nota geral CAGEMATCH '+(index+1)+'/'+rows.length+': '+item.title+'…';
+   try{
+    await R.jojoAccount('community_sync1928_event_cage_set',{
+     id:item.event_id,score:item.score,reference:item.sourceUrl,verified:true,
+     votes:item.votes,cageVotes:item.votes,provider:'CAGEMATCH',cagematchEventId:item.cagematchEventId
+    });
+    saved++;
+    const line=E('p',item.title+' · '+item.score.toFixed(2)+'/10 · '+item.votes+' votos · salva','jc-note');
+    line.dataset.cagematchResult='saved';log?.append(line);
+   }catch(error){
+    failed++;
+    const line=E('p',item.title+' · falhou: '+(error?.message||String(error)),'jc-note');
+    line.dataset.cagematchResult='failed';log?.append(line);
+   }
+  }
+  R.jcRefreshSummaries?.(true);
+  const remaining=Math.max(0,summary.eligibleTotal-saved);
+  status.textContent='Lote finalizado: '+saved+' nota(s) geral(is) CAGEMATCH salva(s) · '+failed+' falha(s) · '+summary.alreadyRated+' já tinham nota e foram pulados · '+summary.notInCatalog+' não estão no acervo · '+(summary.ambiguous+summary.scanAmbiguous)+' ambiguidades ignoradas · '+summary.unavailable+' validações indisponíveis.'+
+   (remaining?' Há até '+remaining+' PPVs ainda elegíveis; clique em “Conferir próximos 20 shows” para continuar.':' Top 100 esgotado: não há mais PPVs seguros para conferir.');
+  approve.remove();
+  busy=false;run.disabled=!file.files?.length;
+ }
  async function execute(){
   if(busy||!R.jojoIsAdmin?.())return;
   const selectedFile=file.files?.[0];
@@ -207,39 +251,41 @@ export function mountCagematchTop100(R,host){
   try{
    const raw=JSON.parse(await selectedFile.text());
    const records=normalizeCagematchTop100(raw);
-   status.textContent='Lendo notas CAGEMATCH já vinculadas e conferindo os '+records.length+' registros no catálogo…';
+   status.textContent='Lendo notas gerais CAGEMATCH já vinculadas e procurando os '+records.length+' registros no acervo…';
    const existing=await R.jojoAccount('community_rc9_ratings_rows');
    const catalog=await loadCatalog(R,records,status);
    const batch=selectCagematchTop100Candidates(records,catalog,existing.rows||[],R.codes||[],20);
    if(!batch.events.length){
-    status.textContent='Top 100 conferido: '+batch.alreadyRated+' já tinham nota CAGEMATCH · '+batch.notInCatalog+' não estão no acervo · '+batch.ambiguous+' correspondência(s) ambígua(s). Não há novos PPVs seguros para importar.';
+    status.textContent='Top 100 conferido: '+batch.alreadyRated+' já tinham nota geral CAGEMATCH · '+batch.notInCatalog+' não estão no acervo · '+batch.ambiguous+' correspondência(s) ambígua(s). Não há novos PPVs seguros para importar.';
     if(batch.ambiguous)results.append(E('p','Os casos ambíguos foram pulados para não vincular nota ao evento errado.','jc-note'));
     return;
    }
-   status.textContent='Enviando '+batch.events.length+' evento(s) encontrados no acervo para validação final do CAGEMATCH…';
+   status.textContent='Validando os '+batch.events.length+' shows candidatos com as linhas do Top 100…';
    const checked=await R.jojoAccount('community_mega21_ratings_cagematch_stats_scan',{events:batch.events,records});
    const found=(checked.rows||[]).filter(item=>item.state==='found');
    const ambiguousRows=(checked.rows||[]).filter(item=>item.state==='review_required');
-   const payload=importRows(found);
+   const unavailable=(checked.rows||[]).filter(item=>item.state==='unavailable'||item.state==='invalid_event');
+   const payload=prepareCagematchEventApprovals(found);
+   batch.scanAmbiguous=ambiguousRows.length;batch.unavailable=unavailable.length;
+   const list=E('div','','jc-cagematch-approval-list');
+   for(const item of payload){
+    const row=E('p',item.title+' · '+item.score.toFixed(2)+'/10 · '+item.votes+' votos','jc-note');
+    const link=E('a',' CAGEMATCH ↗');link.href=item.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';row.append(link);
+    list.append(row);
+   }
+   for(const item of ambiguousRows)list.append(E('p',(item.title||item.event_id)+' · correspondência ambígua, não importada','jc-note'));
+   for(const item of unavailable)list.append(E('p',(item.title||item.event_id)+' · validação indisponível: '+(item.reason||'erro do CAGEMATCH'),'jc-note'));
    results.replaceChildren();
-   for(const item of found){
-    const row=E('p',(item.title||item.event_id)+' · '+Number(item.score).toFixed(2)+'/10 · '+item.votes+' votos','jc-note');
-    const link=E('a',' CAGEMATCH ↗');link.href=item.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';row.append(link);results.append(row);
+   if(payload.length){
+    const log=E('div');log.dataset.cagematchApprovalLog='1';
+    const approve=B('Aprovar e importar todos os shows ('+payload.length+')',()=>publishBatch(payload,batch,approve));
+    approve.classList.add('primary');approve.style.width='100%';
+    results.append(E('strong',payload.length+' shows prontos para aprovação'),list,approve,log);
+    status.textContent='Conferência concluída: '+payload.length+' notas gerais prontas. Revise a lista e clique em “Aprovar e importar todos os shows”. Nenhuma nota foi salva ainda.';
+   }else{
+    results.append(list);
+    status.textContent='Conferência concluída: nenhuma correspondência segura para salvar · '+batch.alreadyRated+' já tinham nota geral · '+batch.notInCatalog+' fora do acervo · '+(batch.ambiguous+ambiguousRows.length)+' ambiguidades · '+unavailable.length+' indisponíveis.';
    }
-   for(const item of ambiguousRows)results.append(E('p',(item.title||item.event_id)+' · correspondência ambígua, não importada','jc-note'));
-   if(!payload.length){
-    status.textContent='Conferência concluída: 0 importadas · '+batch.alreadyRated+' já tinham nota · '+batch.notInCatalog+' fora do acervo · '+(batch.ambiguous+ambiguousRows.length)+' ambíguas. Nenhuma nota foi vinculada.';
-    return;
-   }
-   if(!confirm('A conferência encontrou '+payload.length+' nota(s) CAGEMATCH com evento correspondente no acervo. Importar este lote agora?'+
-    (batch.eligibleTotal>payload.length?' Ainda há outros '+(batch.eligibleTotal-payload.length)+' evento(s) elegíveis para os próximos lotes.':''))){status.textContent='A revisão foi cancelada; nenhuma nota foi importada.';return;}
-   status.textContent='Publicando '+payload.length+' nota(s) CAGEMATCH nos eventos correspondentes…';
-   const imported=await R.jojoAccount('community_notes1929_import',{rows:payload,authorized:true});
-   const count=[imported?.importedNow,imported?.accepted,imported?.imported,imported?.count].find(value=>value!==undefined&&value!==null&&Number.isFinite(Number(value)));
-   const actual=count===undefined?payload.length:Number(count);
-   const remaining=Math.max(0,batch.eligibleTotal-payload.length);
-   status.textContent='Lote concluído: '+actual+' nota(s) CAGEMATCH processada(s) · '+batch.alreadyRated+' já tinham nota e foram pulados · '+batch.notInCatalog+' não estão no acervo · '+(batch.ambiguous+ambiguousRows.length)+' ambíguas.'+
-    (remaining?' Há até '+remaining+' PPV(s) elegíveis para as próximas rodadas. Selecione novamente “Conferir e importar próximos 20”.':' Este foi o último lote seguro encontrado nesta exportação.');
   }catch(error){status.textContent='Falha na conferência CAGEMATCH: '+(error?.message||String(error));}
   finally{busy=false;run.disabled=!file.files?.length;}
  }

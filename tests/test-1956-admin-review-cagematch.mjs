@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { normalizeCagematchTop100, selectCagematchTop100Candidates } from '../assets/push2fast/cagematch-top100.js';
+import { normalizeCagematchTop100, selectCagematchTop100Candidates, prepareCagematchEventApprovals } from '../assets/push2fast/cagematch-top100.js';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 
@@ -40,6 +40,17 @@ test('Top 100 matching searches the Library first and skips only existing CAGEMA
   assert.equal(result.ambiguous,0);
 });
 
+test('Top 100 skips an event that already carries a saved event-level CAGEMATCH rating', () => {
+  const records = [{cagematchEventId:'91',title:'Bound for Glory',promotion:'TNA',date:'11.10.2025',rating:8.4,votes:900}];
+  const catalogue = [{
+    id:'bfg-25',company:'tna',title:'Bound for Glory',date:'2025-10-11',kind:'ppv',
+    cage:{score:8.4,reference:'https://www.cagematch.net/?id=1&nr=91'}
+  }];
+  const result = selectCagematchTop100Candidates(records,catalogue,[],['tna'],20);
+  assert.deepEqual(result.events,[]);
+  assert.equal(result.alreadyRated,1);
+});
+
 test('Top 100 resolves NXT-labelled events to the NXT sub-catalogue even when CAGEMATCH credits WWE', () => {
   const records = [{cagematchEventId:'77',title:'NXT TakeOver Toronto',promotion:'World Wrestling Entertainment',date:'01.01.2025',rating:8.4,votes:900}];
   const catalogue = [{id:'nxt-1',company:'nxt',title:'NXT TakeOver Toronto',date:'2025-01-01',kind:'ppv'}];
@@ -60,12 +71,31 @@ test('Top 100 batches cap each round at 20 and report all remaining candidates',
   assert.equal(result.eligibleTotal,25);
 });
 
+test('Top 100 event approvals accept event-level CAGEMATCH URLs and reject fight-only/mismatched URLs', () => {
+  const approved = prepareCagematchEventApprovals([
+    {event_id:'library-1',company:'wwe',date:'2025-01-01',title:'Royal Rumble',score:8.9,votes:1200,
+     cagematchEventId:'12345',sourceUrl:'https://www.cagematch.net/?id=1&nr=12345'},
+    {event_id:'library-2',company:'wwe',date:'2025-01-02',title:'Wrong source',score:8.1,votes:50,
+     cagematchEventId:'22222',sourceUrl:'https://www.cagematch.net/?id=111&nr=22222'},
+    {event_id:'library-3',company:'wwe',date:'2025-01-03',title:'Mismatched id',score:8.1,votes:50,
+     cagematchEventId:'33333',sourceUrl:'https://www.cagematch.net/?id=1&nr=99999'}
+  ]);
+  assert.equal(approved.length,1);
+  assert.equal(approved[0].event_id,'library-1');
+  assert.equal(approved[0].score,8.9);
+  assert.equal(approved[0].votes,1200);
+  assert.equal(approved[0].sourceUrl,'https://www.cagematch.net/?id=1&nr=12345');
+});
+
 test('Royal Rumble curator hides participant rows and keeps the approval flow explicit', () => {
   const cards = read('../assets/push2fast/cards-admin-rc7.js');
   const editor = read('../assets/push2fast/card-admin-rc5.js');
   assert.match(cards,/normalizeRoyalRumbleMatches/);
-  assert.match(cards,/Aprovar e mesclar card/);
-  assert.match(cards,/card-admin-rc5\.js\?v=20261207cardsreviewtop100/);
+  assert.match(cards,/B\('Revisar card'/);
+  assert.match(cards,/mountCardAdmin\(R,inspector/);
+  assert.match(cards,/quickReview:true/);
+  assert.doesNotMatch(cards,/showModal\(|document\.body\.append\(dialog/);
+  assert.match(cards,/card-admin-rc5\.js\?v=20261207cagematchinline1/);
   assert.match(cards,/initialMatches:matches,initialSource:d\.source,rumbleMode:isRumble/);
   assert.match(cards,/nomes de participantes e linhas com spoilers foram ocultados/);
   assert.match(cards,/Detalhes de participantes ocultados para evitar spoilers da Royal Rumble/);
@@ -73,6 +103,8 @@ test('Royal Rumble curator hides participant rows and keeps the approval flow ex
   assert.match(cards,/Women's Royal Rumble Match \(30-Woman\)/);
   assert.match(cards,/if\(e\.status==='review'\)type\.append\(B\('Conferir'/);
   assert.match(editor,/rumbleMode=false/);
+  assert.match(editor,/quickReview=false/);
+  assert.match(editor,/Confirmar e salvar card/);
   assert.match(editor,/if\(rumbleMode\)/);
   assert.match(editor,/detalhes ocultos para evitar spoilers/i);
   assert.match(editor,/Detalhes de participantes ocultados para evitar spoilers da Royal Rumble/);

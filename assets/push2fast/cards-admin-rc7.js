@@ -1,6 +1,6 @@
 import {searchCardNotes} from './web-notes-rc112.js?v=2026120242';
 import {requestCage,cageJobText,watchCageJob} from './cage2001.js?v=20261201auth17';
-import {mountCardAdmin} from './card-admin-rc5.js?v=20261207cardsreviewtop100';
+import {mountCardAdmin} from './card-admin-rc5.js?v=20261207cagematchinline1';
 const E=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;return n;};
 const B=(text,fn)=>{const n=E('button',text,'act secondary');n.type='button';n.onclick=fn;return n;};
 export const metadataApi=(R,a,p={})=>R.jojoAccount('community_notes1929_rc7_'+a,p);
@@ -65,18 +65,24 @@ massBar.max=Math.max(1,v.scope_total||1);massBar.value=Math.max(0,v.scope_cards|
    for(const x of d.evidence.dropped)details.append(E('p',x.reason+' · '+(x.row||[]).join(' | ')));
    inspector.append(details);
   }
-  const dialog=E('dialog','','jc-dialog'),body=E('div','','jc-body');dialog.append(body);document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});
-  body.append(E('h2','Aprovar card sugerido · '+e.title),B('Fechar',()=>dialog.close()));
-  const approve=B('Aprovar e mesclar card',()=>{
-   if(dialog.open)return;dialog.showModal();const token=R.jojoMemberSession?.token;
-   const editor=mountCardAdmin(R,body,{...e,id:e.id},{
-    valid:()=>dialog.open&&token===R.jojoMemberSession?.token&&R.jojoIsAdmin(),
-    onSaved:async()=>{dialog.close();await load();},
-    initialMatches:matches,initialSource:d.source,rumbleMode:isRumble
-   });
-   editor.open=true;
+  const review=B('Revisar card',()=>{
+   if(review.disabled||!R.jojoIsAdmin())return;
+   review.disabled=true;
+   const token=R.jojoMemberSession?.token;
+   review.remove();
+   try{
+    const editor=mountCardAdmin(R,inspector,{...e,id:e.id},{
+     valid:()=>inspector.isConnected&&token===R.jojoMemberSession?.token&&R.jojoIsAdmin(),
+     onSaved:async()=>{await load();},
+     initialMatches:matches,initialSource:d.source,rumbleMode:isRumble,quickReview:true
+    });
+    editor.open=true;
+   }catch(error){
+    inspector.append(E('p','Não foi possível preparar a prévia do card: '+(error?.message||String(error)),'jc-warn'));
+    review.disabled=false;inspector.append(review);
+   }
   });
-  inspector.append(approve);
+  inspector.append(review);
  }
  if(e.coverage!=='complete'&&e.status!=='review')inspector.append(B('Abrir evento para buscar card Wikipedia',run(async()=>{await R.jcOpenEvent(e.id)})));
  }
