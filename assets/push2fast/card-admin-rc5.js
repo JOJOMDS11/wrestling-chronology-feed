@@ -5,6 +5,17 @@ import {requestCage,cageJobText,watchCageJob} from './cage2001.js?v=20261201auth
 const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n;};
 const button=(label,click)=>{const b=el('button',label,'act secondary');b.type='button';b.onclick=click;return b;};
 const field=(root,label,tag='input')=>{const l=el('label',label,'jc-field'),n=el(tag);l.append(n);root.append(l);return n;};
+export function stripParticipantScoreMarkers(value){
+ return String(value??'').replace(/[\\u200b-\\u200d\\ufeff\\u00a0]/g,' ')
+  .replace(/\\s+\\(\\d+\\)(?=\\s*(?:,|&|·|\\bvs\\.?\\b|\\band\\b|$))/gi,'')
+  .replace(/\\s{2,}/g,' ').trim();
+}
+export function normalizeCardCandidateMatches(matches){
+ return (Array.isArray(matches)?matches:[]).filter(item=>item&&typeof item==='object').map(item=>({
+  ...item,label:stripParticipantScoreMarkers(item.label),
+  ...(item.stipulation!==undefined?{stipulation:stripParticipantScoreMarkers(item.stipulation)}:{})
+ }));
+}
 
 export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=>{},onVideos,onEdit,initial,initialMatches,initialSource,rumbleMode=false,quickReview=false}){
  const panel=el('details','','jc-panel rc5-card-admin');
@@ -40,13 +51,16 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   if(previewBtn.disabled||!active())return;
   previewBtn.disabled=true;preview.textContent='Validando…';
   try{
-   const draft={id:event.id,source:source.value.trim(),matches:JSON.parse(input.value),complete:complete.checked};
+   const draft={id:event.id,source:source.value.trim(),matches:normalizeCardCandidateMatches(JSON.parse(input.value)),complete:complete.checked};
    if(complete.checked)draft.expected=Number(expected.value);
    await ensureReady();if(!active())return;
    const data=await R.jojoAccount('community_rc5_preview',draft);
    if(!active())return;
    const list=el('ol');
-   if(rumbleMode){
+   if(quickReview){
+    renderMatchEditor(draft.matches,list,true);
+    if((data.duplicates||[]).length)list.append(el('li',(data.duplicates||[]).length+' registro(s) duplicado(s) serão consolidados; detalhes ocultos para evitar spoilers.'));
+   }else if(rumbleMode){
     for(const item of draft.matches)list.append(el('li',item.label+(item.stipulation?' · '+item.stipulation:'')));
     if((data.duplicates||[]).length)list.append(el('li',(data.duplicates||[]).length+' registro(s) duplicado(s) serão consolidados; detalhes ocultos para evitar spoilers.'));
    }else{
@@ -72,13 +86,37 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   finally{previewBtn.disabled=false;}
  });
  importBox.addEventListener('input',()=>preview.replaceChildren());
- importBox.append(schema,previewBtn,preview);panel.append(importBox);
- if(quickReview){importBox.hidden=true;previewBtn.hidden=true;panel.append(E('strong','Confira a prévia e confirme o card'),preview);}
+ importBox.append(schema,inlineEditor,previewBtn,preview);panel.append(importBox);
+ if(quickReview){importBox.hidden=true;previewBtn.hidden=true;panel.append(el('strong','Confira e edite a prévia antes de confirmar o card'),preview);}
 
+ function renderMatchEditor(matches,target,quick=false){
+  target.replaceChildren();
+  const list=target.tagName==='OL'?target:el('ol');
+  if(target.tagName!=='OL')target.append(el('strong','Editar lutas antes de salvar'),list);
+  normalizeCardCandidateMatches(matches).forEach((match,index)=>{
+   const row=el('li'),line=el('span',match.label+(match.stipulation?' · '+match.stipulation:'')),edit=button('✎',()=>{
+    const form=el('div','','rc5-inline-match-edit'),label=field(form,'Nome da luta'),stipulation=field(form,'Tipo / estipulação');
+    label.value=match.label;stipulation.value=match.stipulation||'';
+    const save=button('Salvar edição',()=>{
+     matches[index]={...matches[index],label:stripParticipantScoreMarkers(label.value),stipulation:stripParticipantScoreMarkers(stipulation.value)};
+     if(!matches[index].stipulation)delete matches[index].stipulation;
+     input.value=JSON.stringify(normalizeCardCandidateMatches(matches).map(m=>Object.fromEntries(['label','stipulation','duration','stars','source','cage','cageSource'].filter(k=>m[k]!==undefined).map(k=>[k,m[k]]))),null,2);
+     renderMatchEditor(matches,target,quick);
+     preview.replaceChildren(el('p','Alteração aplicada à prévia. Confira o card atualizado antes de confirmar.','jc-note'));
+     previewBtn.click();
+    });
+    const cancel=button('Cancelar',()=>renderMatchEditor(matches,target,quick));
+    form.append(save,cancel);row.replaceChildren(line,form);
+   });
+   edit.setAttribute('aria-label','Editar luta '+(index+1));edit.title='Editar esta luta';row.append(line,edit);list.append(row);
+  });
+ }
  function fill(matches,url){
   importBox.open=true;complete.checked=false;complete.onchange();
   source.value=url||'';
-  input.value=JSON.stringify(matches.map(m=>Object.fromEntries(['label','stipulation','duration','stars','source','cage','cageSource'].filter(k=>m[k]!==undefined).map(k=>[k,m[k]]))),null,2);
+  const normalized=normalizeCardCandidateMatches(matches);
+  input.value=JSON.stringify(normalized.map(m=>Object.fromEntries(['label','stipulation','duration','stars','source','cage','cageSource'].filter(k=>m[k]!==undefined).map(k=>[k,m[k]]))),null,2);
+  renderMatchEditor(normalized,inlineEditor,false);
   preview.replaceChildren();if(!quickReview)input.focus();
  }
  function stage(kind,label,provider=''){
