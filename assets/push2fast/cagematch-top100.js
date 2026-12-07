@@ -108,7 +108,7 @@ function isCagematchEventRating(item){
 }
 function isPpv(item,R){
  try{if(typeof R?.isPpv==='function'&&R.isPpv(item))return true;}catch{}
- return String([item.kind,item.type,item.show,item.title].join(' ')).toLowerCase().match(/\b(ppv|ple|pay per view|premium live event)\b/)!==null;
+ return String([item.kind,item.type,item.show,item.title,item.description].join(' ')).toLowerCase().match(/\b(ppv|ple|pay per view|premium live event)\b/)!==null;
 }
 export function selectCagematchTop100Candidates(records,catalogRows,existingRows,codes,limit=20){
  const ratedRows=(existingRows||[]).filter(isCagematchEventRating);
