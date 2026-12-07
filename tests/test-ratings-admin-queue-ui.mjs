@@ -12,7 +12,7 @@ test('Ratings exposes one direct-publication action with confirmed totals', () =
   assert.match(admin, /B\('PUBLICAR DIRETO',publishExisting\)/);
   assert.match(admin, /api\(R,'ratings_publish_plan'\)/);
   assert.match(admin, /Number\(out\.linkedNow\)/);
-  assert.match(admin, /api\(R,'ratings_publish_event'\)/);
+  assert.match(admin, /api\(R,'ratings_publish_event',\{event_id:item\.event_id\}\)/);
   assert.match(admin, /item\.approved/);
   assert.ok(admin.includes("publishBar.value=Math.round(processed/total*100)"));
   assert.doesNotMatch(admin, /Publicar aprovações já registradas/);
