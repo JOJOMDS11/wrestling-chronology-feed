@@ -8,7 +8,7 @@ on:
       - 'scripts/historical_collector.py'
       - 'jojo_chat.py'
       - 'tests/test_jojo_chat_body_limit.py'
-      - 'tests/test_historical_collector.py'
+      - 'scripts/tests/test_historical_collector.py'
       - 'assets/push2fast/ppv-admin.js'
       - 'assets/push2fast/live.js'
       - 'assets/push2fast/community.js'
@@ -28,7 +28,7 @@ on:
       - 'scripts/historical_collector.py'
       - 'jojo_chat.py'
       - 'tests/test_jojo_chat_body_limit.py'
-      - 'tests/test_historical_collector.py'
+      - 'scripts/tests/test_historical_collector.py'
       - 'assets/push2fast/ppv-admin.js'
       - 'assets/push2fast/live.js'
       - 'assets/push2fast/community.js'
@@ -71,3 +71,4 @@ jobs:
         run: |
           python3 -m py_compile jojo_chat.py tests/test_jojo_chat_body_limit.py scripts/historical_collector.py
           python3 -m unittest discover -s tests -p 'test_jojo_chat_body_limit.py' -v
+          python3 -m unittest discover -s scripts/tests -p 'test_historical_collector.py' -v
