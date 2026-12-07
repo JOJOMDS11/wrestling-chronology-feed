@@ -886,6 +886,23 @@ def historical_submitted_candidate_action(db, body, admin, now, member_id):
         return 200, {'deleted': True, 'message': 'Candidato excluído.'}
     return 400, {'message': 'Ação de candidatos enviados inválida.'}
 
+def delete_member_data(db, member_id):
+    # Remove non-FK chat records first, then every restrictive FK that points to this member.
+    db.execute('DELETE FROM messages WHERE member_id=?', (member_id,))
+    tables = db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").fetchall()
+    for item in tables:
+        table = item[0]
+        quoted_table = '"' + table.replace('"', '""') + '"'
+        for fk in db.execute('PRAGMA foreign_key_list(' + quoted_table + ')').fetchall():
+            if fk[2] != 'members':
+                continue
+            if str(fk[6]).upper() in ('CASCADE', 'SET NULL'):
+                continue
+            column = '"' + str(fk[3]).replace('"', '""') + '"'
+            db.execute('DELETE FROM ' + quoted_table + ' WHERE ' + column + '=?', (member_id,))
+    db.execute('DELETE FROM members WHERE id=?', (member_id,))
+
+
 def request(body,client_ip='local'):
     # JOJO NV AUTO 1.4
     if isinstance(body,dict) and body.get("action")=="nv_recent_review":
@@ -965,7 +982,7 @@ def request(body,client_ip='local'):
             if action=='profile':
                 db.execute('UPDATE members SET name=?,avatar=? WHERE id=?',(unique_name(db,name_value(body.get('name')),mid),avatar_value(body.get('avatar','')),mid))
                 return 200,{'member':public(db.execute('SELECT * FROM members WHERE id=?',(mid,)).fetchone(),now),'referral':referral_info(db,mid)}
-            if action in ('list','create','edit','revoke','rotate','grant_referrals','imgbb_status','imgbb_set'):
+            if action in ('list','create','edit','revoke','rotate','grant_referrals','imgbb_status','imgbb_set','delete'):
                 if not admin: return 403,{'message':'Apenas administradores'}
                 if action=='list': return 200,{'members':[admin_public(r,now,db) for r in db.execute('SELECT * FROM members ORDER BY role DESC,name COLLATE NOCASE')]}
                 if action.startswith('imgbb_'):
@@ -994,6 +1011,9 @@ def request(body,client_ip='local'):
                 target=db.execute('SELECT * FROM members WHERE id=?',(body.get('id'),)).fetchone()
                 if not target: return 404,{'message':'Membro não encontrado'}
                 if target['role']=='owner' or target['id']==mid or (target['role']=='admin' and row['role']!='owner'): return 403,{'message':'Conta protegida'}
+                if action=='delete':
+                    delete_member_data(db,target['id'])
+                    return 200,{'message':'Membro excluído. As contas criadas por ele permanecem ativas.'}
                 if action=='grant_referrals':
                     referral=grant_referral_slots(db,target['id'],body.get('slots'),now)
                     referral.pop('code',None)
