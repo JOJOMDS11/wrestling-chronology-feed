@@ -1,0 +1,83 @@
+name: JOJO CAGEMATCH import and search extension
+on:
+  pull_request:
+    paths:
+      - 'assets/push2fast/card-admin-rc5.js'
+      - 'assets/push2fast/cards-admin-rc7.js'
+      - 'assets/push2fast/cagematch-top100.js'
+      - 'assets/push2fast/admin-mega21.js'
+      - 'assets/push2fast/admin1937.js'
+      - 'assets/push2fast/notes-rc6.js'
+      - 'assets/push2fast/core.js'
+      - 'index.html'
+      - 'CAGEMATCH-EXPORT-BOOKMARKLET.txt'
+      - 'README-CAGEMATCH-STATISTICS-INSTALL.md'
+      - 'browser-extensions/cagematch-search-helper/**'
+      - 'tests/test-1956-admin-review-cagematch.mjs'
+      - 'tests/test-ratings-admin-queue-ui.mjs'
+      - 'tests/test-wrestlefile-admin-ui.mjs'
+      - 'tests/test-1952-player-notes-upcoming.mjs'
+      - 'tests/test-party21-navigation.mjs'
+      - '.github/workflows/cagematch-import-and-search.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'assets/push2fast/card-admin-rc5.js'
+      - 'assets/push2fast/cards-admin-rc7.js'
+      - 'assets/push2fast/cagematch-top100.js'
+      - 'assets/push2fast/admin-mega21.js'
+      - 'assets/push2fast/admin1937.js'
+      - 'assets/push2fast/notes-rc6.js'
+      - 'assets/push2fast/core.js'
+      - 'index.html'
+      - 'CAGEMATCH-EXPORT-BOOKMARKLET.txt'
+      - 'README-CAGEMATCH-STATISTICS-INSTALL.md'
+      - 'browser-extensions/cagematch-search-helper/**'
+      - 'tests/test-1956-admin-review-cagematch.mjs'
+      - 'tests/test-ratings-admin-queue-ui.mjs'
+      - 'tests/test-wrestlefile-admin-ui.mjs'
+      - 'tests/test-1952-player-notes-upcoming.mjs'
+      - 'tests/test-party21-navigation.mjs'
+      - '.github/workflows/cagematch-import-and-search.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check modified Library modules
+        run: |
+          set -euo pipefail
+          node --check --input-type=module < assets/push2fast/card-admin-rc5.js
+          node --check --input-type=module < assets/push2fast/cards-admin-rc7.js
+          node --check --input-type=module < assets/push2fast/cagematch-top100.js
+          node --check --input-type=module < assets/push2fast/admin-mega21.js
+          node --check --input-type=module < assets/push2fast/admin1937.js
+          node --check --input-type=module < assets/push2fast/notes-rc6.js
+          node --check --input-type=module < assets/push2fast/core.js
+      - name: Test CAGEMATCH cards, vote cut-off and admin cache wiring
+        run: |
+          node --test tests/test-1956-admin-review-cagematch.mjs tests/test-ratings-admin-queue-ui.mjs tests/test-wrestlefile-admin-ui.mjs tests/test-1952-player-notes-upcoming.mjs tests/test-party21-navigation.mjs
+      - name: Validate and package browser extension
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          json.loads(Path('browser-extensions/cagematch-search-helper/manifest.json').read_text())
+          PY
+          node --check browser-extensions/cagematch-search-helper/content.js
+          node --check browser-extensions/cagematch-search-helper/popup.js
+          mkdir -p dist
+          zip -qr dist/jojo-cagematch-search-helper.zip browser-extensions/cagematch-search-helper
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jojo-cagematch-search-helper
+          path: dist/jojo-cagematch-search-helper.zip
+          if-no-files-found: error
+          retention-days: 30

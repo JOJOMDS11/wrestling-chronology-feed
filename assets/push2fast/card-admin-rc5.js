@@ -66,7 +66,91 @@ function wikiParseHtmlTables(html){
  }catch{}
  return [];
 }
+
+function wikiMarkdownPlain(value){
+ return String(value??'').replace(/\\\*/g,'*').replace(/\*\*(?=[A-Za-z])/g,'').replace(/(?<=[A-Za-z0-9.:])\*\*/g,'');
+}
+function wikiClipboardTextWithLinks(html){
+ if(!html||typeof DOMParser!=='function')return '';
+ try{
+  const doc=new DOMParser().parseFromString(String(html),'text/html');
+  for(const anchor of doc.querySelectorAll('a[href]')){
+   const href=anchor.href||anchor.getAttribute('href')||'',label=String(anchor.textContent||'').trim();
+   anchor.replaceWith(doc.createTextNode(label&&href?' ['+label+']('+href+') ':label+' '));
+  }
+  return String(doc.body.innerText||doc.body.textContent||'').trim();
+ }catch{return '';}
+}
+function parseWonStars(line){
+ const plain=wikiMarkdownPlain(line).replace(/\\\*/g,'*');
+ const match=plain.match(/\bWON\s*:\s*(\*{1,5}|★{1,5})(?:\s*(1\/4|1\/2|3\/4))?/i);
+ if(!match)return null;
+ const base=match[1].length,fraction=match[2]==='1/4'?.25:match[2]==='1/2'?.5:match[2]==='3/4'?.75:0;
+ return Number((base+fraction).toFixed(2));
+}
+function cagematchMatchguideUrl(line){
+ const urls=[...String(line||'').matchAll(/(?:\]\(|href=["'])(https?:\/\/[^)'"]+)/gi)].map(match=>match[1].replace(/\\&/g,'&'));
+ for(const value of urls){
+  try{const url=new URL(value);if(['www.cagematch.net','cagematch.net'].includes(url.hostname.toLowerCase())&&url.searchParams.get('id')==='111'&&/^\d+$/.test(url.searchParams.get('nr')||''))return url.href;}catch{}
+ }
+ return '';
+}
+function parseCagematchMatchguidePaste(text,html=''){
+ const enriched=wikiClipboardTextWithLinks(html)||String(text??'');
+ if(!/Matchguide\s+Rating|\bWON\s*:/i.test(enriched))return [];
+ const lines=enriched.replace(/\r/g,'').replace(/\\&/g,'&').split('\n').map(value=>value.trim()).filter(value=>value&&!/^[:\s|]+$/.test(value));
+ const out=[];let current=null,nextStipulation='';
+ const flush=()=>{if(current?.label)out.push(current);current=null;};
+ for(const raw of lines){
+  const plain=wikiMarkdownPlain(raw).replace(/^:+\s*/,'').trim();
+  if(!plain)continue;
+  const guide=plain.match(/Matchguide\s+Rating\s*:\s*(\d+(?:[.,]\d+)?)\s*(?:\/\s*10\s*)?based\s+on\s*(\d+)\s+votes?/i);
+  if(guide){
+   if(current?.label)flush();
+   if(!current)current={};
+   current.cage=Number(guide[1].replace(',','.'));current.cageVotes=Number(guide[2]);
+   const ref=cagematchMatchguideUrl(raw);if(ref)current.cageSource=ref;
+   const stars=parseWonStars(raw);if(stars!==null){current.stars=stars;if(current.cageSource)current.source=current.cageSource;}
+   continue;
+  }
+  const won=parseWonStars(plain);
+  if(won!==null){
+   if(!current)current={};
+   current.stars=won;if(!current.source&&current.cageSource)current.source=current.cageSource;
+   continue;
+  }
+  const heading=wikiClean(plain.replace(/\[([^\]]+)\]\((?:https?:\/\/[^)]+)\)/g,'$1'))
+   .replace(/^[#*•▪‣–—-]+\s*/,'').trim();
+  if(/\bmatch$/i.test(heading)&&!wikiMatchLike(heading)){
+   if(current?.label)flush();
+   if(!current)current={};
+   current.stipulation=heading;nextStipulation=heading;
+   continue;
+  }
+  let candidate=heading.replace(/\[\s*\d+\s*\]/g,' ').trim();
+  const durationMatch=candidate.match(/\s+\((\d{1,2}):(\d{2})(?::(\d{2}))?\)\s*$/);
+  if(durationMatch)candidate=candidate.slice(0,durationMatch.index).trim();
+  if(!wikiMatchLike(candidate))continue;
+  if(current?.label){flush();current={};}
+  if(!current)current={};
+  current.label=wikiResultToMatch(candidate);
+  if(nextStipulation&&!current.stipulation)current.stipulation=nextStipulation;
+  if(durationMatch){
+   const parts=durationMatch.slice(1).map(value=>value==null?0:Number(value));
+   current.duration=durationMatch[3]!=null?parts[0]*3600+parts[1]*60+parts[2]:parts[0]*60+parts[1];
+  }
+ }
+ flush();
+ const seen=new Set();
+ return normalizeCardCandidateMatches(out).filter(item=>{
+  const key=item.label.toLowerCase()+'|'+String(item.cageSource||'')+'|'+String(item.cage??'');
+  if(seen.has(key))return false;seen.add(key);return true;
+ });
+}
+
 export function parseWikipediaCardPaste(text,html=''){
+ const guideMatches=parseCagematchMatchguidePaste(text,html);
+ if(guideMatches.length)return guideMatches;
  const fromHtml=wikiParseHtmlTables(html);
  if(fromHtml.length)return normalizeCardCandidateMatches(fromHtml);
  const lines=String(text??'').replace(/\r/g,'').split('\n').map(value=>value.trim()).filter(Boolean);
@@ -126,9 +210,22 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
  importBox.append(el('summary','Importação manual assistida'));
  const source=field(importBox,'Fonte HTTPS conferida');source.type='url';
  const input=field(importBox,'Participantes, estipulações e notas (JSON)','textarea');
- input.placeholder='[{"label":"A vs. B","stipulation":"Luta individual"}]';input.rows=5;
+ input.placeholder='[{"label":"A vs. B","stipulation":"Luta individual","cage":7.5,"cageVotes":100,"cageSource":"https://www.cagematch.net/?id=111&nr=123"}]';input.rows=7;
+ const pasteInput=field(importBox,'Texto copiado do CAGEMATCH ou Wikipedia','textarea');pasteInput.rows=8;
+ pasteInput.placeholder='Cole o card inteiro, incluindo Matchguide Rating, votos, links id=111 e WON quando aparecerem…';
+ const pasteStatus=el('p','Cole o conteúdo e converta para preencher o JSON abaixo.','jc-note');pasteStatus.setAttribute('role','status');
+ let pasteClipboardHtml='';
+ pasteInput.addEventListener('paste',event=>{pasteClipboardHtml=event.clipboardData?.getData('text/html')||'';pasteStatus.textContent='Texto colado. Clique em “Converter texto colado para JSON”.';});
+ pasteInput.addEventListener('input',()=>{if(!pasteInput.value)pasteClipboardHtml='';});
+ const pasteConvert=button('Converter texto colado para JSON',()=>{
+  const matches=parseWikipediaCardPaste(pasteInput.value,pasteClipboardHtml);
+  if(!matches.length){pasteStatus.textContent='Não reconheci lutas nesse trecho. Confira se copiou também as linhas dos confrontos.';return;}
+  fill(matches,source.value.trim());
+  pasteStatus.textContent=matches.length+' luta(s) convertidas. Notas, votos, links e estrelas reconhecidos foram incluídos no JSON editável.';
+  input.scrollIntoView({block:'nearest'});
+ });
  const schema=el('details');schema.append(el('summary','Campos aceitos'),
-  el('p','label, stipulation e duration em segundos. Para WON use stars e source. Para CAGEMATCH use cage e cageSource com a referência da luta (id=111).'));
+  el('p','label, stipulation e duration em segundos. Para WON use stars e source. Para CAGEMATCH use cage, cageVotes e cageSource com a referência da luta (id=111). A colagem reconhece automaticamente Matchguide Rating, votos e WON.'));
  const complete=field(importBox,'Conferi que a fonte contém o card integral');complete.type='checkbox';
  const expected=field(importBox,'Total de lutas confirmado pela fonte');expected.type='number';expected.min=1;expected.max=60;expected.hidden=true;expected.parentElement.hidden=true;
  complete.onchange=()=>{expected.hidden=!complete.checked;expected.parentElement.hidden=!complete.checked;};
@@ -177,7 +274,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   try{renderMatchEditor(normalizeCardCandidateMatches(JSON.parse(input.value)),inlineEditor,false);}
   catch{inlineEditor.replaceChildren();}
  });
- importBox.append(schema,inlineEditor,previewBtn,preview);panel.append(importBox);
+ importBox.append(pasteInput,pasteConvert,pasteStatus,schema,inlineEditor,previewBtn,preview);panel.append(importBox);
  if(quickReview){importBox.hidden=true;previewBtn.hidden=true;panel.append(el('strong','Confira e edite a prévia antes de confirmar o card'),preview);}
 
  function renderMatchEditor(matches,target,quick=false){
@@ -185,13 +282,13 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   const list=target.tagName==='OL'?target:el('ol');
   if(target.tagName!=='OL')target.append(el('strong','Editar lutas antes de salvar'),list);
   normalizeCardCandidateMatches(matches).forEach((match,index)=>{
-   const row=el('li'),line=el('span',match.label+(match.stipulation?' · '+match.stipulation:'')),edit=button('✎',()=>{
+   const row=el('li'),ratings=[Number.isFinite(match.stars)?'WON '+match.stars+'★':'',Number.isFinite(match.cage)?'CAGEMATCH '+match.cage+'/10'+(Number.isFinite(match.cageVotes)?' ('+match.cageVotes+' votos)':''):''].filter(Boolean).join(' · '),line=el('span',match.label+(match.stipulation?' · '+match.stipulation:'')+(ratings?' · '+ratings:'')),edit=button('✎',()=>{
     const form=el('div','','rc5-inline-match-edit'),label=field(form,'Nome da luta'),stipulation=field(form,'Tipo / estipulação');
     label.value=match.label;stipulation.value=match.stipulation||'';
     const save=button('Salvar edição',()=>{
      matches[index]={...matches[index],label:stripParticipantScoreMarkers(label.value),stipulation:stripParticipantScoreMarkers(stipulation.value)};
      if(!matches[index].stipulation)delete matches[index].stipulation;
-     input.value=JSON.stringify(normalizeCardCandidateMatches(matches).map(m=>Object.fromEntries(['label','stipulation','duration','stars','source','cage','cageSource'].filter(k=>m[k]!==undefined).map(k=>[k,m[k]]))),null,2);
+     input.value=JSON.stringify(normalizeCardCandidateMatches(matches).map(m=>Object.fromEntries(['label','stipulation','duration','stars','source','cage','cageVotes','cageSource'].filter(k=>m[k]!==undefined).map(k=>[k,m[k]]))),null,2);
      renderMatchEditor(matches,target,quick);
      preview.replaceChildren(el('p','Alteração aplicada à prévia. Confira o card atualizado antes de confirmar.','jc-note'));
      previewBtn.click();
@@ -206,7 +303,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   importBox.open=true;complete.checked=false;complete.onchange();
   source.value=url||'';
   const normalized=normalizeCardCandidateMatches(matches);
-  input.value=JSON.stringify(normalized.map(m=>Object.fromEntries(['label','stipulation','duration','stars','source','cage','cageSource'].filter(k=>m[k]!==undefined).map(k=>[k,m[k]]))),null,2);
+  input.value=JSON.stringify(normalized.map(m=>Object.fromEntries(['label','stipulation','duration','stars','source','cage','cageVotes','cageSource'].filter(k=>m[k]!==undefined).map(k=>[k,m[k]]))),null,2);
   renderMatchEditor(normalized,inlineEditor,false);
   preview.replaceChildren();if(!quickReview)input.focus();
  }
@@ -220,13 +317,13 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
    container.append(el('p','A revisão manual de Royal Rumble mantém os participantes ocultos. Use os rótulos genéricos do card para preservar a preferência antisspoiler.','jc-note'));
    return;
   }
-  const box=el('section','','jc-panel'),heading=el('strong','Card não encontrado automaticamente — importar da Wikipedia');
-  const note=el('p','Abra a página do evento na Wikipedia, copie a tabela ou a lista de lutas e cole abaixo. A conversão apenas prepara o JSON: nada é publicado até você revisar e confirmar.','jc-note');
+  const box=el('section','','jc-panel'),heading=el('strong','Card não encontrado automaticamente — colar do CAGEMATCH ou Wikipedia');
+  const note=el('p','Abra a página do evento no CAGEMATCH ou na Wikipedia, copie o trecho do card (incluindo Matchguide Rating, votos e WON quando aparecerem) e cole abaixo. A conversão apenas prepara o JSON: nada é publicado até você revisar e confirmar.','jc-note');
   const article=field(box,'URL do artigo Wikipedia que você consultou');article.type='url';article.value=wiki.value||'';
   const open=el('a','Pesquisar este evento na Wikipedia ↗','act secondary');open.target='_blank';open.rel='noopener noreferrer';
   const updateLink=()=>{const value=article.value.trim();let valid=false;try{const url=new URL(value);valid=url.protocol==='https:'&&/^[a-z]{2,3}\.wikipedia\.org$/i.test(url.hostname)&&url.pathname.startsWith('/wiki/');if(valid)open.href=url.href;}catch{}if(!valid)open.href=wikipediaSearchUrl();open.textContent=valid?'Abrir artigo na Wikipedia ↗':'Pesquisar este evento na Wikipedia ↗';};
   article.addEventListener('input',()=>{wiki.value=article.value.trim();updateLink();});
-  const pasted=field(box,'Texto copiado da tabela ou lista de lutas','textarea');pasted.rows=8;pasted.placeholder='Cole aqui o conteúdo copiado da Wikipedia…';
+  const pasted=field(box,'Texto copiado da tabela ou lista de lutas','textarea');pasted.rows=8;pasted.placeholder='Cole aqui o conteúdo copiado do CAGEMATCH ou da Wikipedia…';
   const message=el('p','Aguardando o texto da Wikipedia.','jc-note');message.setAttribute('role','status');
   let clipboardHtml='';
   pasted.addEventListener('paste',event=>{
@@ -245,7 +342,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
    message.textContent=matches.length+' luta(s) convertidas. Edite o JSON ou use os lápis abaixo e depois clique em “Gerar prévia”.';
    input.scrollIntoView({block:'nearest'});
   });
-  box.append(heading,note,open,article,pasted,el('p','Dica: copie as linhas da tabela do card, incluindo as colunas Match/Results e Stipulation/Type, quando existirem.','jc-note'),convert,message);
+  box.append(heading,note,open,article,pasted,el('p','Dica: a colagem CAGEMATCH também reconhece Matchguide Rating, votos, referência da luta e estrelas WON.','jc-note'),convert,message);
   updateLink();container.append(box);
  }
   function stage(kind,label,provider=''){

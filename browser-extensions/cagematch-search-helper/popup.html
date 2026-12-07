@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JOJO CAGEMATCH Search Helper</title>
+<style>
+:root{color-scheme:dark;font:14px/1.45 Arial,sans-serif;background:#15171b;color:#f1f3f5}
+body{width:320px;margin:0;padding:16px;box-sizing:border-box}
+h1{font-size:16px;margin:0 0 5px}
+p{color:#aeb5bf;margin:0 0 14px}
+label{display:block;font-weight:600;margin:10px 0 5px}
+input{box-sizing:border-box;width:100%;padding:9px 10px;border:1px solid #4b515c;border-radius:7px;background:#20242b;color:#fff;font-size:14px}
+.years{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{width:100%;margin-top:15px;padding:10px;border:0;border-radius:7px;background:#e4e7eb;color:#16181b;font-weight:700;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+#status{min-height:36px;margin:12px 0 0;color:#c7cdd5;font-size:12px;white-space:pre-wrap}
+.note{font-size:11px;color:#929ba8;margin-top:12px}
+</style>
+</head>
+<body>
+<h1>Pesquisa avançada CAGEMATCH</h1>
+<p>Preencha empresa e período sem configurar cada data manualmente.</p>
+<label for="promotion">Empresa / Promotion</label>
+<input id="promotion" type="text" placeholder="Ex.: New Japan Pro Wrestling" autocomplete="off">
+<div class="years">
+  <div><label for="from">Ano inicial</label><input id="from" type="number" min="1900" max="2100" value="2012"></div>
+  <div><label for="to">Ano final</label><input id="to" type="number" min="1900" max="2100" value="2013"></div>
+</div>
+<button id="apply" type="button">Preencher pesquisa avançada</button>
+<div id="status" role="status" aria-live="polite"></div>
+<div class="note">O formulário será preenchido, mas a pesquisa não será enviada automaticamente. O CAGEMATCH limita cada busca a 2.000 eventos.</div>
+<script src="popup.js"></script>
+</body>
+</html>

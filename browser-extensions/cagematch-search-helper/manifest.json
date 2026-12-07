@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "JOJO CAGEMATCH Search Helper",
+  "version": "1.0.0",
+  "description": "Preenche a pesquisa avançada do CAGEMATCH por empresa e intervalo de anos.",
+  "action": {
+    "default_title": "JOJO CAGEMATCH Search Helper",
+    "default_popup": "popup.html"
+  },
+  "permissions": ["tabs"],
+  "host_permissions": [
+    "https://www.cagematch.net/*",
+    "https://cagematch.net/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.cagematch.net/*",
+        "https://cagematch.net/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
