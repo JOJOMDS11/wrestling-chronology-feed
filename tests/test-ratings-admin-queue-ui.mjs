@@ -6,6 +6,7 @@ const admin = readFileSync('assets/push2fast/admin-mega21.js', 'utf8');
 const adminEntry = readFileSync('assets/push2fast/admin1937.js', 'utf8');
 const notes = readFileSync('assets/push2fast/notes-rc6.js', 'utf8');
 const core = readFileSync('assets/push2fast/core.js', 'utf8');
+const community = readFileSync('assets/push2fast/community.js', 'utf8');
 const index = readFileSync('index.html', 'utf8');
 
 test('Ratings exposes one direct-publication action with confirmed totals', () => {
@@ -47,10 +48,38 @@ test('imported show notes can be selected and sent to the existing catalog sync 
 });
 
 test('all entry-point imports and the page use the new cache version', () => {
-  const version = '20261207ratingsadminqueue1';
+  const version = '20261207ratingsinline2';
   assert.ok(adminEntry.includes("admin-mega21.js?v=" + version));
   assert.ok(adminEntry.includes("notes-rc6.js?v=" + version));
   assert.ok(notes.includes("admin-mega21.js?v=" + version));
   assert.ok(core.includes("admin1937.js?v=" + version));
+  assert.ok(core.includes("account.js?v=" + version));
+  assert.ok(core.includes("community.js?v=" + version));
+  assert.ok(notes.includes("admin-mega21.js?v=" + version));
   assert.ok(index.includes("core.js?v=" + version));
+  assert.ok(index.includes("ratings-rc9.css?v=" + version));
+});
+
+test('publication and synchronization progress stay inline in the page', () => {
+  assert.match(admin, /jc-inline-progress/);
+  assert.match(admin, /const showProgress=\(\)=>\{progressPanel\.hidden=false;\}/);
+  assert.match(admin, /const showPublishProgress=\(\)=>\{publishPanel\.hidden=false;\}/);
+  assert.match(admin, /Ocultar progresso/);
+  assert.doesNotMatch(admin, /showModal\(/);
+  assert.doesNotMatch(admin, /document\.body\.append\(/);
+  assert.match(admin, /function showResult\(message,kind='info'\)[\s\S]*report\.textContent=message/);
+});
+
+test('a cancelled notes request does not discard the other successful source', () => {
+  assert.match(notes, /Promise\.allSettled\(/);
+  assert.match(notes, /Carregamento parcial/);
+  assert.match(notes, /consulta cancelada ou excedeu o tempo limite/);
+  assert.match(notes, /Os dados já exibidos foram preservados/);
+});
+
+test('profile member list shows every member to admins and only online members to others', () => {
+  assert.match(community, /const isAdmin=\(0,__jojoRuntime\.jojoIsAdmin\)\(\)/);
+  assert.match(community, /members\.filter\(m=>isAdmin\|\|m\.online===true\)/);
+  assert.match(community, /m\.name\+\(m\.online\?' · online':isAdmin\?' · offline':''\)/);
+  assert.match(community, /somente perfis de pessoas online/);
 });
