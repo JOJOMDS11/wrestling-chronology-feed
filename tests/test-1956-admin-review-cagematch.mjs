@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { normalizeCagematchTop100, selectCagematchTop100Candidates, prepareCagematchEventApprovals } from '../assets/push2fast/cagematch-top100.js';
+import { normalizeCagematchTop100, selectCagematchTop100Candidates, prepareCagematchEventApprovals, syncCagematchEventThenSave } from '../assets/push2fast/cagematch-top100.js';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 
@@ -71,6 +71,34 @@ test('Top 100 batches cap each round at 20 and report all remaining candidates',
   assert.equal(result.eligibleTotal,25);
 });
 
+test('Top 100 uses canonical company|event IDs when selecting catalog records', () => {
+  const records = [{cagematchEventId:'901',title:'Wrestle Kingdom 9',promotion:'NJPW',date:'04.01.2015',rating:9.66,votes:283}];
+  const catalogue = [{id:'wk9',company:'njpw',_company:'njpw',title:'Wrestle Kingdom 9',date:'2015-01-04',kind:'ppv'}];
+  const result = selectCagematchTop100Candidates(records,catalogue,[],['njpw'],20,row=>row._company+'|'+row.id);
+  assert.deepEqual(result.events.map(item=>item.id),['njpw|wk9']);
+});
+
+test('CAGEMATCH event note syncs the canonical event before saving its general rating', async () => {
+  const calls=[];
+  const event={id:'rr26',_company:'wwe',company:'wwe',title:'Royal Rumble',date:'2026-01-31'};
+  const R={
+    watchId:row=>row._company+'|'+row.id,
+    jcMeta:row=>({id:'wwe|rr26',title:row.title,company:row._company,date:row.date,kind:'ppv'}),
+    jcCall:async(action,payload)=>{calls.push({action,payload});return {accepted:1};},
+    jojoAccount:async(action,payload)=>{calls.push({action,payload});return {saved:true};}
+  };
+  const item={score:8.9,votes:4200,cagematchEventId:'12345',sourceUrl:'https://www.cagematch.net/?id=1&nr=12345'};
+  await syncCagematchEventThenSave(R,event,item);
+  assert.deepEqual(calls.map(call=>call.action),['sync','community_sync1928_event_cage_set']);
+  assert.deepEqual(calls[0].payload.events[0],{
+    id:'wwe|rr26',title:'Royal Rumble',company:'wwe',date:'2026-01-31',kind:'ppv'
+  });
+  assert.equal(calls[1].payload.id,'wwe|rr26');
+  assert.equal(calls[1].payload.score,8.9);
+  assert.equal(calls[1].payload.reference,item.sourceUrl);
+  assert.equal(calls[1].payload.votes,4200);
+});
+
 test('Top 100 event approvals accept event-level CAGEMATCH URLs and reject fight-only/mismatched URLs', () => {
   const approved = prepareCagematchEventApprovals([
     {event_id:'library-1',company:'wwe',date:'2025-01-01',title:'Royal Rumble',score:8.9,votes:1200,
@@ -95,7 +123,7 @@ test('Royal Rumble curator hides participant rows and keeps the approval flow ex
   assert.match(cards,/mountCardAdmin\(R,inspector/);
   assert.match(cards,/quickReview:true/);
   assert.doesNotMatch(cards,/showModal\(|document\.body\.append\(dialog/);
-  assert.match(cards,/card-admin-rc5\.js\?v=20261207cagematchinline1/);
+  assert.match(cards,/card-admin-rc5\.js\?v=20261207cagematchsync1/);
   assert.match(cards,/initialMatches:matches,initialSource:d\.source,rumbleMode:isRumble/);
   assert.match(cards,/nomes de participantes e linhas com spoilers foram ocultados/);
   assert.match(cards,/Detalhes de participantes ocultados para evitar spoilers da Royal Rumble/);
