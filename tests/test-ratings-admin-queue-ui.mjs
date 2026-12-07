@@ -94,14 +94,26 @@ test('Top 100 CAGEMATCH checks the catalogue first and is no longer a separate b
   assert.match(collector, /selectCagematchTop100Candidates/);
   assert.match(collector, /community_rc9_ratings_rows/);
   assert.match(collector, /community_mega21_ratings_cagematch_stats_scan/);
-  assert.match(collector, /Conferir e importar próximos 20/);
-  assert.match(collector, /Este foi o último lote seguro encontrado nesta exportação/);
+  assert.match(collector, /Conferir próximos 20 shows/);
+  assert.match(collector, /Aprovar e importar todos os shows/);
+  assert.match(collector, /community_sync1928_event_cage_set/);
+  assert.match(collector, /reference:item\.sourceUrl/);
+  assert.match(collector, /votes:item\.votes/);
+  assert.doesNotMatch(collector, /community_notes1929_import/);
+  assert.doesNotMatch(collector, /confirm\(/i);
+  assert.match(collector, /Top 100 esgotado/);
 });
 
 test('Card curator offers a quick Conferir action and explicit approval, hiding Royal Rumble spoilers', () => {
   const cards = readFileSync('assets/push2fast/cards-admin-rc7.js', 'utf8');
+  const editor = readFileSync('assets/push2fast/card-admin-rc5.js', 'utf8');
   assert.match(cards, /if\(e\.status==='review'\)type\.append\(B\('Conferir'/);
-  assert.match(cards, /Aprovar e mesclar card/);
+  assert.match(cards, /B\('Revisar card'/);
+  assert.match(cards, /mountCardAdmin\(R,inspector/);
+  assert.match(cards, /quickReview:true/);
+  assert.doesNotMatch(cards, /showModal\(|document\.body\.append\(dialog/);
+  assert.match(editor, /quickReview=false/);
+  assert.match(editor, /Confirmar e salvar card/);
   assert.match(cards, /normalizeRoyalRumbleMatches/);
   assert.match(cards, /Men's Royal Rumble Match \(30-Man\)/);
   assert.match(cards, /Women's Royal Rumble Match \(30-Woman\)/);
