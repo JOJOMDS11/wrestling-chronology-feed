@@ -48,7 +48,7 @@ test('imported show notes can be selected and sent to the existing catalog sync 
 });
 
 test('all entry-point imports and the page use the new cache version', () => {
-  const version = '20261207cardsreviewtop100';
+  const version = '20261207cagematchinline1';
   assert.ok(adminEntry.includes("admin-mega21.js?v=" + version));
   assert.ok(adminEntry.includes("notes-rc6.js?v=" + version));
   assert.ok(notes.includes("admin-mega21.js?v=" + version));
@@ -56,7 +56,7 @@ test('all entry-point imports and the page use the new cache version', () => {
   assert.ok(core.includes("account.js?v=20261207cagematchbatch2"));
   assert.ok(core.includes("community.js?v=20261207onlineonly52"));
   assert.ok(notes.includes("admin-mega21.js?v=" + version));
-  assert.ok(index.includes("core.js?v=20261207cardsreviewtop100"));
+  assert.ok(index.includes("core.js?v=20261207cagematchinline1"));
   assert.ok(index.includes("ratings-rc9.css?v=20261207cagematchbatch2"));
 });
 
@@ -88,7 +88,7 @@ test('profile member list shows every member to admins and only online members t
 test('Top 100 CAGEMATCH checks the catalogue first and is no longer a separate batch-import panel', () => {
   const collector = readFileSync('assets/push2fast/cagematch-top100.js', 'utf8');
   assert.match(admin, /mountCagematchTop100\(R,showsPanel\)/);
-  assert.match(admin, /cagematch-top100\.js\?v=20261207cardsreviewtop100/);
+  assert.match(admin, /cagematch-top100\.js\?v=20261207cagematchinline1/);
   assert.doesNotMatch(admin, /Importação em lote do CAGEMATCH · Top 100 PPVs/);
   assert.doesNotMatch(admin, /buildCagematchSample|scanCagematch|importCagematchBatch/);
   assert.match(collector, /selectCagematchTop100Candidates/);
