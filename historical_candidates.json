@@ -1,17 +1,18 @@
 {
-  "generatedAt": "2026-11-29T15:23:21.819895+00:00",
-  "cursor": 3,
+  "generatedAt": "2026-12-07T08:30:17.629485+00:00",
+  "cursor": 4,
   "done": [
     "njpw|1989",
     "njpw|1990",
-    "njpw|1991"
+    "njpw|1991",
+    "njpw|1992"
   ],
   "progress": {
-    "processed": 3,
+    "processed": 4,
     "total": 104,
     "lastGroup": [
       "njpw",
-      "1991"
+      "1992"
     ]
   },
   "warnings": [],
@@ -36,11 +37,19 @@
       "title": "Starrcade in Tokyo Dome",
       "company": "njpw",
       "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:1992-01-04:super-warriors-in-tokyo-dome",
+      "date": "1992-01-04",
+      "title": "Super Warriors in Tokyo Dome",
+      "company": "njpw",
+      "candidates": []
     }
   ],
   "references": [],
   "dailyPages": {
-    "njpw_fan": 2
+    "njpw_fan": 2,
+    "SenorLARIATO": 2
   },
   "dailyCache": {
     "njpw_fan": [
@@ -494,9 +503,461 @@
         "duration": 1372,
         "scope": "match"
       }
+    ],
+    "SenorLARIATO": [
+      {
+        "title": "1987.04.25 - Owen Hart vs Marty Jones - World of Sport",
+        "url": "https://www.dailymotion.com/video/x538sb7",
+        "platform": "dailymotion",
+        "videoId": "x538sb7",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1415,
+        "scope": "match"
+      },
+      {
+        "title": "Jumbo Tsuruta vs Rusher Kimura - (AJPW, 1976/03/28)",
+        "url": "https://www.dailymotion.com/video/x40fohl",
+        "platform": "dailymotion",
+        "videoId": "x40fohl",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 2247,
+        "scope": "match"
+      },
+      {
+        "title": "Masanobu Fuchi (c) vs Tsuyoshi Kikuchi - (AJPW, 1993/02/28)",
+        "url": "https://www.dailymotion.com/video/x3urqka",
+        "platform": "dailymotion",
+        "videoId": "x3urqka",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 700,
+        "scope": "match"
+      },
+      {
+        "title": "Dory Funk Jr. vs Horst Hoffman - (AJPW 1975/12/15)",
+        "url": "https://www.dailymotion.com/video/x3piw3g",
+        "platform": "dailymotion",
+        "videoId": "x3piw3g",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1307,
+        "scope": "match"
+      },
+      {
+        "title": "NWA - The Danger Zone (1987)",
+        "url": "https://www.dailymotion.com/video/x3k4rzx",
+        "platform": "dailymotion",
+        "videoId": "x3k4rzx",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 3594,
+        "scope": "unknown"
+      },
+      {
+        "title": "RESLO - 1987/06/13",
+        "url": "https://www.dailymotion.com/video/x3et4p2",
+        "platform": "dailymotion",
+        "videoId": "x3et4p2",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1646,
+        "scope": "unknown"
+      },
+      {
+        "title": "Katsumi Usuda (c) vs Tomoaki Honma - (BJW 1998/09/23)",
+        "url": "https://www.dailymotion.com/video/x3djq2e",
+        "platform": "dailymotion",
+        "videoId": "x3djq2e",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 959,
+        "scope": "match"
+      },
+      {
+        "title": "Akira Taue vs Yuji Nagata - (NOAH 2003/06/06)",
+        "url": "https://www.dailymotion.com/video/x310o8x",
+        "platform": "dailymotion",
+        "videoId": "x310o8x",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1146,
+        "scope": "match"
+      },
+      {
+        "title": "Piper & Billy Jack vs Flair & Oliver - (Portland 1983/05/14)",
+        "url": "https://www.dailymotion.com/video/x3006sz",
+        "platform": "dailymotion",
+        "videoId": "x3006sz",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1124,
+        "scope": "match"
+      },
+      {
+        "title": "Roddy Piper (c) vs Buddy Rose - 2/3 Falls - (Portland 1980/09/13)",
+        "url": "https://www.dailymotion.com/video/x2zx64u",
+        "platform": "dailymotion",
+        "videoId": "x2zx64u",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1340,
+        "scope": "match"
+      },
+      {
+        "title": "Piper & Popovich vs Rose & Oliver - 2/3 Falls - (Portland 1980/09/06)",
+        "url": "https://www.dailymotion.com/video/x2zx50d",
+        "platform": "dailymotion",
+        "videoId": "x2zx50d",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 2314,
+        "scope": "match"
+      },
+      {
+        "title": "Roddy Piper vs Luke Williams - Hair Match - (Portland 1980/03/01)",
+        "url": "https://www.dailymotion.com/video/x2zx2q3",
+        "platform": "dailymotion",
+        "videoId": "x2zx2q3",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1346,
+        "scope": "match"
+      },
+      {
+        "title": "Manami Toyota vs The AJW Roster - (AJW 1995/12/25)",
+        "url": "https://www.dailymotion.com/video/x2zt35h",
+        "platform": "dailymotion",
+        "videoId": "x2zt35h",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1994,
+        "scope": "match"
+      },
+      {
+        "title": "Takashi Sugiura (c) vs Minoru Suzuki - (NOAH 2011/05/08)",
+        "url": "https://www.dailymotion.com/video/x2yftlg",
+        "platform": "dailymotion",
+        "videoId": "x2yftlg",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 844,
+        "scope": "match"
+      },
+      {
+        "title": "NJPW - 1972.06.03 - First Ever Show",
+        "url": "https://www.dailymotion.com/video/x2xaca2",
+        "platform": "dailymotion",
+        "videoId": "x2xaca2",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 3052,
+        "scope": "unknown"
+      },
+      {
+        "title": "Ric Flair (c) vs Jumbo Tsuruta - (AJPW 1983/06/08)",
+        "url": "https://www.dailymotion.com/video/x2nmd6j",
+        "platform": "dailymotion",
+        "videoId": "x2nmd6j",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 3598,
+        "scope": "match"
+      },
+      {
+        "title": "Dynamite Kid (c) vs Tony Scarlo - (World of Sport 1977/10/13)",
+        "url": "https://www.dailymotion.com/video/x2lnmrh",
+        "platform": "dailymotion",
+        "videoId": "x2lnmrh",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 783,
+        "scope": "match"
+      },
+      {
+        "title": "8. Tenryu & Ultimo vs Jado & Gedo - (WAR 1995/12/08)",
+        "url": "https://www.dailymotion.com/video/x2i7jju",
+        "platform": "dailymotion",
+        "videoId": "x2i7jju",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 825,
+        "scope": "match"
+      },
+      {
+        "title": "5. Jado & Gedo vs Hirai & Araya - (WAR 1995/12/08)",
+        "url": "https://www.dailymotion.com/video/x2i7j0l",
+        "platform": "dailymotion",
+        "videoId": "x2i7j0l",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 582,
+        "scope": "match"
+      },
+      {
+        "title": "6. Tenryu & Ultimo vs Shinja & Typhoon - (WAR 1995/12/08)",
+        "url": "https://www.dailymotion.com/video/x2i7j5u",
+        "platform": "dailymotion",
+        "videoId": "x2i7j5u",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 578,
+        "scope": "match"
+      },
+      {
+        "title": "4. Tenryu & Ultimo vs Fuyuki & Kandori - (WAR 1995/12/08)",
+        "url": "https://www.dailymotion.com/video/x2i7iue",
+        "platform": "dailymotion",
+        "videoId": "x2i7iue",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 981,
+        "scope": "match"
+      },
+      {
+        "title": "3. Shinja & Typhoon vs El Gigante & Kitao - (WAR 1995/12/08)",
+        "url": "https://www.dailymotion.com/video/x2i7ir4",
+        "platform": "dailymotion",
+        "videoId": "x2i7ir4",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 386,
+        "scope": "match"
+      },
+      {
+        "title": "2. Jado & Gedo vs Kitahara & Mochizuki - (WAR 1995/12/08)",
+        "url": "https://www.dailymotion.com/video/x2i7icb",
+        "platform": "dailymotion",
+        "videoId": "x2i7icb",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 713,
+        "scope": "match"
+      },
+      {
+        "title": "1. Hirai & Araya vs Arashi & Daitoko - (WAR 1995/12/08)",
+        "url": "https://www.dailymotion.com/video/x2i7i8r",
+        "platform": "dailymotion",
+        "videoId": "x2i7i8r",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 357,
+        "scope": "match"
+      },
+      {
+        "title": "Volk Han vs Masayuki Naruse - (RINGS 1993/10/23)",
+        "url": "https://www.dailymotion.com/video/x24tz11",
+        "platform": "dailymotion",
+        "videoId": "x24tz11",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 518,
+        "scope": "match"
+      },
+      {
+        "title": "Mid-South Wrestling - 1984/01/26",
+        "url": "https://www.dailymotion.com/video/x24porm",
+        "platform": "dailymotion",
+        "videoId": "x24porm",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 2662,
+        "scope": "unknown"
+      },
+      {
+        "title": "Mid-South Wrestling - 1984/01/19",
+        "url": "https://www.dailymotion.com/video/x24jg98",
+        "platform": "dailymotion",
+        "videoId": "x24jg98",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 2665,
+        "scope": "unknown"
+      },
+      {
+        "title": "Mid-South Wrestling - 1984/01/12",
+        "url": "https://www.dailymotion.com/video/x24gxy7",
+        "platform": "dailymotion",
+        "videoId": "x24gxy7",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 2733,
+        "scope": "unknown"
+      },
+      {
+        "title": "Southeastern Championship Wrestling - 1980/03/22",
+        "url": "https://www.dailymotion.com/video/x24gxd7",
+        "platform": "dailymotion",
+        "videoId": "x24gxd7",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 3411,
+        "scope": "unknown"
+      },
+      {
+        "title": "KENTA & Marufuji vs Kuuga & Takeru - (IWA Japan 2000/12/26)",
+        "url": "https://www.dailymotion.com/video/x22xy07",
+        "platform": "dailymotion",
+        "videoId": "x22xy07",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 967,
+        "scope": "match"
+      },
+      {
+        "title": "06. Kana (c) vs Hanako Nakamori - (JWP 10/14/13)",
+        "url": "https://www.dailymotion.com/video/x18xl6o",
+        "platform": "dailymotion",
+        "videoId": "x18xl6o",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1493,
+        "scope": "match"
+      },
+      {
+        "title": "05. Tsubasa Kuragaki vs Kayoko Haruyama - (JWP 10/14/13)",
+        "url": "https://www.dailymotion.com/video/x18xl24",
+        "platform": "dailymotion",
+        "videoId": "x18xl24",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1062,
+        "scope": "match"
+      },
+      {
+        "title": "04. Bolshoi & Inoue vs Kagetsu & Katsu - (JWP 10/14/13)",
+        "url": "https://www.dailymotion.com/video/x18xky5",
+        "platform": "dailymotion",
+        "videoId": "x18xky5",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 709,
+        "scope": "match"
+      },
+      {
+        "title": "03. Leon vs GAMI - (JWP 10/14/13)",
+        "url": "https://www.dailymotion.com/video/x18xkha",
+        "platform": "dailymotion",
+        "videoId": "x18xkha",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1046,
+        "scope": "match"
+      },
+      {
+        "title": "02. KAZUKI, Hagane & Abe vs Miu, Tsukushi & Fujigasaki - (JWP 10/14/13)",
+        "url": "https://www.dailymotion.com/video/x18xj7s",
+        "platform": "dailymotion",
+        "videoId": "x18xj7s",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 577,
+        "scope": "match"
+      },
+      {
+        "title": "01. Arisa Nakajima vs Command Bolshoi - (JWP 10/14/13)",
+        "url": "https://www.dailymotion.com/video/x18xj64",
+        "platform": "dailymotion",
+        "videoId": "x18xj64",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 343,
+        "scope": "match"
+      },
+      {
+        "title": "04. Tsukasa Fujimoto (c) vs Hamuko Hoshi - (Ice Ribbon 12/01/13)",
+        "url": "https://www.dailymotion.com/video/x18x45b",
+        "platform": "dailymotion",
+        "videoId": "x18x45b",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1520,
+        "scope": "match"
+      },
+      {
+        "title": "03. Shida & Shirai vs Narumiya & Sera - (Ice Ribbon 12/01/13)",
+        "url": "https://www.dailymotion.com/video/x18x417",
+        "platform": "dailymotion",
+        "videoId": "x18x417",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 922,
+        "scope": "match"
+      },
+      {
+        "title": "02. Tsukushi vs 235 - (Ice Ribbon 12/01/13)",
+        "url": "https://www.dailymotion.com/video/x18x3z4",
+        "platform": "dailymotion",
+        "videoId": "x18x3z4",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 321,
+        "scope": "match"
+      },
+      {
+        "title": "01. Kurumi & Kyuri vs Kobayashi & Matsumoto - (Ice Ribbon 12/01/13)",
+        "url": "https://www.dailymotion.com/video/x18x3sj",
+        "platform": "dailymotion",
+        "videoId": "x18x3sj",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 527,
+        "scope": "match"
+      },
+      {
+        "title": "Super Tiger vs Yoshiaki Fujiwara - (UWF 09/07/84)",
+        "url": "https://www.dailymotion.com/video/x15gnge",
+        "platform": "dailymotion",
+        "videoId": "x15gnge",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1445,
+        "scope": "match"
+      },
+      {
+        "title": "The Can-Am Express (c) vs Kobashi & Kikuchi - (AJPW 05/25/92)",
+        "url": "https://www.dailymotion.com/video/x14srq4",
+        "platform": "dailymotion",
+        "videoId": "x14srq4",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1808,
+        "scope": "match"
+      },
+      {
+        "title": "05. Kong & Shida (c) vs Matsumoto & Nakagawa - (OZ 08/11/13)",
+        "url": "https://www.dailymotion.com/video/x14ddgs",
+        "platform": "dailymotion",
+        "videoId": "x14ddgs",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1834,
+        "scope": "match"
+      },
+      {
+        "title": "Honda & Izumida (c) vs Shinzaki & Hayabusa - (AJPW 01/16/99)",
+        "url": "https://www.dailymotion.com/video/x13zfv5",
+        "platform": "dailymotion",
+        "videoId": "x13zfv5",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1709,
+        "scope": "match"
+      },
+      {
+        "title": "Genichiro Tenryu (c) vs Jumbo Tsuruta - (AJPW 10/11/89)",
+        "url": "https://www.dailymotion.com/video/x13tsy0",
+        "platform": "dailymotion",
+        "videoId": "x13tsy0",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 2011,
+        "scope": "match"
+      },
+      {
+        "title": "Suwama & Omori vs Akiyama & Shiozaki - (AJPW 07/28/13)",
+        "url": "https://www.dailymotion.com/video/x13juay",
+        "platform": "dailymotion",
+        "videoId": "x13juay",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 2981,
+        "scope": "match"
+      },
+      {
+        "title": "Andre, Buyten & Bey vs Kimura, Teranishi & Sugiyama - (IWE 05/02/72)",
+        "url": "https://www.dailymotion.com/video/x13dqxm",
+        "platform": "dailymotion",
+        "videoId": "x13dqxm",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1735,
+        "scope": "match"
+      },
+      {
+        "title": "Animal Hamaguchi vs Mighty Inoue - (IWE 09/26/73)",
+        "url": "https://www.dailymotion.com/video/x13867p",
+        "platform": "dailymotion",
+        "videoId": "x13867p",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 954,
+        "scope": "match"
+      },
+      {
+        "title": "Katsuyori Shibata vs Katsuhiko Nakajima - (BML 04/19/06)",
+        "url": "https://www.dailymotion.com/video/x136mak",
+        "platform": "dailymotion",
+        "videoId": "x136mak",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 841,
+        "scope": "match"
+      },
+      {
+        "title": "Fuyuki & Chono vs Kimura & Koshinaka - (WAR 03/26/95)",
+        "url": "https://www.dailymotion.com/video/x1331r2",
+        "platform": "dailymotion",
+        "videoId": "x1331r2",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1795,
+        "scope": "match"
+      }
     ]
   },
-  "profileCursor": 2,
+  "profileCursor": 3,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -686,10 +1147,196 @@
           "scope": "match"
         }
       ]
+    },
+    "NJPW Super Warriors in Tokyo Dome 1992-01-04": {
+      "at": 1796632216.181618,
+      "items": [
+        {
+          "title": "Antonio Inoki vs Hiroshi Hase – SPECIAL MATCH: SUPER WARRIOR IN TOKYO DOME (1/4/1992)",
+          "url": "https://www.dailymotion.com/video/x9kwaec",
+          "platform": "dailymotion",
+          "videoId": "x9kwaec",
+          "origin": "Dailymotion pesquisa",
+          "duration": 688,
+          "scope": "match"
+        },
+        {
+          "title": "Big Van Vader vs. Shinya Hashimoto (Referee: Lou Thesz)",
+          "url": "https://www.dailymotion.com/video/x7hiiaq",
+          "platform": "dailymotion",
+          "videoId": "x7hiiaq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 904,
+          "scope": "match"
+        },
+        {
+          "title": "NJPW Wrestle Kingdom 12 IWGP US Heavyweight Title Kenny Omega vs. Chris Jericho Predictions WWE 2K18",
+          "url": "https://www.dailymotion.com/video/x6azfxu",
+          "platform": "dailymotion",
+          "videoId": "x6azfxu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 624,
+          "scope": "match"
+        },
+        {
+          "title": "DOLL$BOXX L.1-1",
+          "url": "https://www.dailymotion.com/video/x7opltm",
+          "platform": "dailymotion",
+          "videoId": "x7opltm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2688,
+          "scope": "unknown"
+        },
+        {
+          "title": "Media tours construction on the dome at the Louvre in Abu Dhabi",
+          "url": "https://www.dailymotion.com/video/x28dsnq",
+          "platform": "dailymotion",
+          "videoId": "x28dsnq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 64,
+          "scope": "unknown"
+        },
+        {
+          "title": "Evolution of Time Up Deaths in Mario Games (1985-2018)",
+          "url": "https://www.dailymotion.com/video/x6dfqiv",
+          "platform": "dailymotion",
+          "videoId": "x6dfqiv",
+          "origin": "Dailymotion pesquisa",
+          "duration": 460,
+          "scope": "unknown"
+        },
+        {
+          "title": "LucasArts Games (1994 - 1996) - Goodbye LucasArts!",
+          "url": "https://www.dailymotion.com/video/x175nr0",
+          "platform": "dailymotion",
+          "videoId": "x175nr0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 677,
+          "scope": "unknown"
+        },
+        {
+          "title": "Video Games French TV Commercials 01: Nintendo Entertainment System - NES",
+          "url": "https://www.dailymotion.com/video/x4x5gzp",
+          "platform": "dailymotion",
+          "videoId": "x4x5gzp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1363,
+          "scope": "unknown"
+        },
+        {
+          "title": "Amazing Live Concert Music of League of Lengends - World 2016",
+          "url": "https://www.dailymotion.com/video/x50dt8z",
+          "platform": "dailymotion",
+          "videoId": "x50dt8z",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2584,
+          "scope": "unknown"
+        },
+        {
+          "title": "DRAGONFORCE - Fury of the Storm from DEBUT LIVE DVD - IN THE LINE of FIRE by 2015 HQ HiFi HD",
+          "url": "https://www.dailymotion.com/video/x2yyv8b",
+          "platform": "dailymotion",
+          "videoId": "x2yyv8b",
+          "origin": "Dailymotion pesquisa",
+          "duration": 431,
+          "scope": "unknown"
+        },
+        {
+          "title": "Comme d’hab 100% du détail est en description ! Alors tu vas regarder quoi cette semaine ? Voici les nouveautés Netflix du 29/06 au 05/07 !",
+          "url": "https://www.dailymotion.com/video/xajoy1e",
+          "platform": "dailymotion",
+          "videoId": "xajoy1e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 67,
+          "scope": "unknown"
+        },
+        {
+          "title": "Adventures In Odyssey - 02.  A Flight To The Finish 1991 (Unofficial Soundtrack)",
+          "url": "https://www.dailymotion.com/video/xb66jnq",
+          "platform": "dailymotion",
+          "videoId": "xb66jnq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1540,
+          "scope": "unknown"
+        },
+        {
+          "title": "Adventures In Odyssey - 02.  A Flight To The Finish 1991 (Unofficial Soundtrack)",
+          "url": "https://www.dailymotion.com/video/x8zqk3o",
+          "platform": "dailymotion",
+          "videoId": "x8zqk3o",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1540,
+          "scope": "unknown"
+        },
+        {
+          "title": "German Oak - Nibelungenlied 1972 (Germany, Krautrock, Heavy Psychedelic Rock)",
+          "url": "https://www.dailymotion.com/video/x9nljsq",
+          "platform": "dailymotion",
+          "videoId": "x9nljsq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2958,
+          "scope": "unknown"
+        },
+        {
+          "title": "Motiffe - Motiffe 1971,UK- Psychedelic Progressive Rock",
+          "url": "https://www.dailymotion.com/video/x9ot93a",
+          "platform": "dailymotion",
+          "videoId": "x9ot93a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2772,
+          "scope": "unknown"
+        },
+        {
+          "title": "Aladdin (GBA - US) Longplay (All 70 Red Gems)",
+          "url": "https://www.dailymotion.com/video/x9n7ddm",
+          "platform": "dailymotion",
+          "videoId": "x9n7ddm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2928,
+          "scope": "unknown"
+        },
+        {
+          "title": "New dDamage Japan Tour (with 2080)",
+          "url": "https://www.dailymotion.com/video/xmjmp0",
+          "platform": "dailymotion",
+          "videoId": "xmjmp0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 198,
+          "scope": "unknown"
+        },
+        {
+          "title": "James Brown And The J.B.'s, Paris Olympia, March 1971 Part II",
+          "url": "https://www.dailymotion.com/video/x5pg2k7",
+          "platform": "dailymotion",
+          "videoId": "x5pg2k7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1852,
+          "scope": "unknown"
+        },
+        {
+          "title": "Top 10 Best Anime Movies",
+          "url": "https://www.dailymotion.com/video/x43npwx",
+          "platform": "dailymotion",
+          "videoId": "x43npwx",
+          "origin": "Dailymotion pesquisa",
+          "duration": 52,
+          "scope": "unknown"
+        },
+        {
+          "title": "Defected In The House Radio Glitterbox Takeover with Joey Negro 07.03.16 Guest Mix Simon Dunmore",
+          "url": "https://www.dailymotion.com/video/x6mhxrz",
+          "platform": "dailymotion",
+          "videoId": "x6mhxrz",
+          "origin": "Dailymotion pesquisa",
+          "duration": 7200,
+          "scope": "unknown"
+        }
+      ]
     }
   },
   "dailySearchCursor": {
-    "njpw|1991": 0
+    "njpw|1991": 0,
+    "njpw|1992": 0
   },
   "individualCandidates": [
     {
@@ -1161,6 +1808,456 @@
       "scope": "match"
     },
     {
+      "title": "1987.04.25 - Owen Hart vs Marty Jones - World of Sport",
+      "url": "https://www.dailymotion.com/video/x538sb7",
+      "platform": "dailymotion",
+      "videoId": "x538sb7",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1415,
+      "scope": "match"
+    },
+    {
+      "title": "Jumbo Tsuruta vs Rusher Kimura - (AJPW, 1976/03/28)",
+      "url": "https://www.dailymotion.com/video/x40fohl",
+      "platform": "dailymotion",
+      "videoId": "x40fohl",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 2247,
+      "scope": "match"
+    },
+    {
+      "title": "Masanobu Fuchi (c) vs Tsuyoshi Kikuchi - (AJPW, 1993/02/28)",
+      "url": "https://www.dailymotion.com/video/x3urqka",
+      "platform": "dailymotion",
+      "videoId": "x3urqka",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 700,
+      "scope": "match"
+    },
+    {
+      "title": "Dory Funk Jr. vs Horst Hoffman - (AJPW 1975/12/15)",
+      "url": "https://www.dailymotion.com/video/x3piw3g",
+      "platform": "dailymotion",
+      "videoId": "x3piw3g",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1307,
+      "scope": "match"
+    },
+    {
+      "title": "NWA - The Danger Zone (1987)",
+      "url": "https://www.dailymotion.com/video/x3k4rzx",
+      "platform": "dailymotion",
+      "videoId": "x3k4rzx",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 3594,
+      "scope": "unknown"
+    },
+    {
+      "title": "RESLO - 1987/06/13",
+      "url": "https://www.dailymotion.com/video/x3et4p2",
+      "platform": "dailymotion",
+      "videoId": "x3et4p2",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1646,
+      "scope": "unknown"
+    },
+    {
+      "title": "Katsumi Usuda (c) vs Tomoaki Honma - (BJW 1998/09/23)",
+      "url": "https://www.dailymotion.com/video/x3djq2e",
+      "platform": "dailymotion",
+      "videoId": "x3djq2e",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 959,
+      "scope": "match"
+    },
+    {
+      "title": "Akira Taue vs Yuji Nagata - (NOAH 2003/06/06)",
+      "url": "https://www.dailymotion.com/video/x310o8x",
+      "platform": "dailymotion",
+      "videoId": "x310o8x",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1146,
+      "scope": "match"
+    },
+    {
+      "title": "Piper & Billy Jack vs Flair & Oliver - (Portland 1983/05/14)",
+      "url": "https://www.dailymotion.com/video/x3006sz",
+      "platform": "dailymotion",
+      "videoId": "x3006sz",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1124,
+      "scope": "match"
+    },
+    {
+      "title": "Roddy Piper (c) vs Buddy Rose - 2/3 Falls - (Portland 1980/09/13)",
+      "url": "https://www.dailymotion.com/video/x2zx64u",
+      "platform": "dailymotion",
+      "videoId": "x2zx64u",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1340,
+      "scope": "match"
+    },
+    {
+      "title": "Piper & Popovich vs Rose & Oliver - 2/3 Falls - (Portland 1980/09/06)",
+      "url": "https://www.dailymotion.com/video/x2zx50d",
+      "platform": "dailymotion",
+      "videoId": "x2zx50d",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 2314,
+      "scope": "match"
+    },
+    {
+      "title": "Roddy Piper vs Luke Williams - Hair Match - (Portland 1980/03/01)",
+      "url": "https://www.dailymotion.com/video/x2zx2q3",
+      "platform": "dailymotion",
+      "videoId": "x2zx2q3",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1346,
+      "scope": "match"
+    },
+    {
+      "title": "Manami Toyota vs The AJW Roster - (AJW 1995/12/25)",
+      "url": "https://www.dailymotion.com/video/x2zt35h",
+      "platform": "dailymotion",
+      "videoId": "x2zt35h",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1994,
+      "scope": "match"
+    },
+    {
+      "title": "Takashi Sugiura (c) vs Minoru Suzuki - (NOAH 2011/05/08)",
+      "url": "https://www.dailymotion.com/video/x2yftlg",
+      "platform": "dailymotion",
+      "videoId": "x2yftlg",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 844,
+      "scope": "match"
+    },
+    {
+      "title": "NJPW - 1972.06.03 - First Ever Show",
+      "url": "https://www.dailymotion.com/video/x2xaca2",
+      "platform": "dailymotion",
+      "videoId": "x2xaca2",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 3052,
+      "scope": "unknown"
+    },
+    {
+      "title": "Ric Flair (c) vs Jumbo Tsuruta - (AJPW 1983/06/08)",
+      "url": "https://www.dailymotion.com/video/x2nmd6j",
+      "platform": "dailymotion",
+      "videoId": "x2nmd6j",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 3598,
+      "scope": "match"
+    },
+    {
+      "title": "Dynamite Kid (c) vs Tony Scarlo - (World of Sport 1977/10/13)",
+      "url": "https://www.dailymotion.com/video/x2lnmrh",
+      "platform": "dailymotion",
+      "videoId": "x2lnmrh",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 783,
+      "scope": "match"
+    },
+    {
+      "title": "8. Tenryu & Ultimo vs Jado & Gedo - (WAR 1995/12/08)",
+      "url": "https://www.dailymotion.com/video/x2i7jju",
+      "platform": "dailymotion",
+      "videoId": "x2i7jju",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 825,
+      "scope": "match"
+    },
+    {
+      "title": "5. Jado & Gedo vs Hirai & Araya - (WAR 1995/12/08)",
+      "url": "https://www.dailymotion.com/video/x2i7j0l",
+      "platform": "dailymotion",
+      "videoId": "x2i7j0l",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 582,
+      "scope": "match"
+    },
+    {
+      "title": "6. Tenryu & Ultimo vs Shinja & Typhoon - (WAR 1995/12/08)",
+      "url": "https://www.dailymotion.com/video/x2i7j5u",
+      "platform": "dailymotion",
+      "videoId": "x2i7j5u",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 578,
+      "scope": "match"
+    },
+    {
+      "title": "4. Tenryu & Ultimo vs Fuyuki & Kandori - (WAR 1995/12/08)",
+      "url": "https://www.dailymotion.com/video/x2i7iue",
+      "platform": "dailymotion",
+      "videoId": "x2i7iue",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 981,
+      "scope": "match"
+    },
+    {
+      "title": "3. Shinja & Typhoon vs El Gigante & Kitao - (WAR 1995/12/08)",
+      "url": "https://www.dailymotion.com/video/x2i7ir4",
+      "platform": "dailymotion",
+      "videoId": "x2i7ir4",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 386,
+      "scope": "match"
+    },
+    {
+      "title": "2. Jado & Gedo vs Kitahara & Mochizuki - (WAR 1995/12/08)",
+      "url": "https://www.dailymotion.com/video/x2i7icb",
+      "platform": "dailymotion",
+      "videoId": "x2i7icb",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 713,
+      "scope": "match"
+    },
+    {
+      "title": "1. Hirai & Araya vs Arashi & Daitoko - (WAR 1995/12/08)",
+      "url": "https://www.dailymotion.com/video/x2i7i8r",
+      "platform": "dailymotion",
+      "videoId": "x2i7i8r",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 357,
+      "scope": "match"
+    },
+    {
+      "title": "Volk Han vs Masayuki Naruse - (RINGS 1993/10/23)",
+      "url": "https://www.dailymotion.com/video/x24tz11",
+      "platform": "dailymotion",
+      "videoId": "x24tz11",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 518,
+      "scope": "match"
+    },
+    {
+      "title": "Mid-South Wrestling - 1984/01/26",
+      "url": "https://www.dailymotion.com/video/x24porm",
+      "platform": "dailymotion",
+      "videoId": "x24porm",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 2662,
+      "scope": "unknown"
+    },
+    {
+      "title": "Mid-South Wrestling - 1984/01/19",
+      "url": "https://www.dailymotion.com/video/x24jg98",
+      "platform": "dailymotion",
+      "videoId": "x24jg98",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 2665,
+      "scope": "unknown"
+    },
+    {
+      "title": "Mid-South Wrestling - 1984/01/12",
+      "url": "https://www.dailymotion.com/video/x24gxy7",
+      "platform": "dailymotion",
+      "videoId": "x24gxy7",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 2733,
+      "scope": "unknown"
+    },
+    {
+      "title": "Southeastern Championship Wrestling - 1980/03/22",
+      "url": "https://www.dailymotion.com/video/x24gxd7",
+      "platform": "dailymotion",
+      "videoId": "x24gxd7",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 3411,
+      "scope": "unknown"
+    },
+    {
+      "title": "KENTA & Marufuji vs Kuuga & Takeru - (IWA Japan 2000/12/26)",
+      "url": "https://www.dailymotion.com/video/x22xy07",
+      "platform": "dailymotion",
+      "videoId": "x22xy07",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 967,
+      "scope": "match"
+    },
+    {
+      "title": "06. Kana (c) vs Hanako Nakamori - (JWP 10/14/13)",
+      "url": "https://www.dailymotion.com/video/x18xl6o",
+      "platform": "dailymotion",
+      "videoId": "x18xl6o",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1493,
+      "scope": "match"
+    },
+    {
+      "title": "05. Tsubasa Kuragaki vs Kayoko Haruyama - (JWP 10/14/13)",
+      "url": "https://www.dailymotion.com/video/x18xl24",
+      "platform": "dailymotion",
+      "videoId": "x18xl24",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1062,
+      "scope": "match"
+    },
+    {
+      "title": "04. Bolshoi & Inoue vs Kagetsu & Katsu - (JWP 10/14/13)",
+      "url": "https://www.dailymotion.com/video/x18xky5",
+      "platform": "dailymotion",
+      "videoId": "x18xky5",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 709,
+      "scope": "match"
+    },
+    {
+      "title": "03. Leon vs GAMI - (JWP 10/14/13)",
+      "url": "https://www.dailymotion.com/video/x18xkha",
+      "platform": "dailymotion",
+      "videoId": "x18xkha",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1046,
+      "scope": "match"
+    },
+    {
+      "title": "02. KAZUKI, Hagane & Abe vs Miu, Tsukushi & Fujigasaki - (JWP 10/14/13)",
+      "url": "https://www.dailymotion.com/video/x18xj7s",
+      "platform": "dailymotion",
+      "videoId": "x18xj7s",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 577,
+      "scope": "match"
+    },
+    {
+      "title": "01. Arisa Nakajima vs Command Bolshoi - (JWP 10/14/13)",
+      "url": "https://www.dailymotion.com/video/x18xj64",
+      "platform": "dailymotion",
+      "videoId": "x18xj64",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 343,
+      "scope": "match"
+    },
+    {
+      "title": "04. Tsukasa Fujimoto (c) vs Hamuko Hoshi - (Ice Ribbon 12/01/13)",
+      "url": "https://www.dailymotion.com/video/x18x45b",
+      "platform": "dailymotion",
+      "videoId": "x18x45b",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1520,
+      "scope": "match"
+    },
+    {
+      "title": "03. Shida & Shirai vs Narumiya & Sera - (Ice Ribbon 12/01/13)",
+      "url": "https://www.dailymotion.com/video/x18x417",
+      "platform": "dailymotion",
+      "videoId": "x18x417",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 922,
+      "scope": "match"
+    },
+    {
+      "title": "02. Tsukushi vs 235 - (Ice Ribbon 12/01/13)",
+      "url": "https://www.dailymotion.com/video/x18x3z4",
+      "platform": "dailymotion",
+      "videoId": "x18x3z4",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 321,
+      "scope": "match"
+    },
+    {
+      "title": "01. Kurumi & Kyuri vs Kobayashi & Matsumoto - (Ice Ribbon 12/01/13)",
+      "url": "https://www.dailymotion.com/video/x18x3sj",
+      "platform": "dailymotion",
+      "videoId": "x18x3sj",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 527,
+      "scope": "match"
+    },
+    {
+      "title": "Super Tiger vs Yoshiaki Fujiwara - (UWF 09/07/84)",
+      "url": "https://www.dailymotion.com/video/x15gnge",
+      "platform": "dailymotion",
+      "videoId": "x15gnge",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1445,
+      "scope": "match"
+    },
+    {
+      "title": "The Can-Am Express (c) vs Kobashi & Kikuchi - (AJPW 05/25/92)",
+      "url": "https://www.dailymotion.com/video/x14srq4",
+      "platform": "dailymotion",
+      "videoId": "x14srq4",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1808,
+      "scope": "match"
+    },
+    {
+      "title": "05. Kong & Shida (c) vs Matsumoto & Nakagawa - (OZ 08/11/13)",
+      "url": "https://www.dailymotion.com/video/x14ddgs",
+      "platform": "dailymotion",
+      "videoId": "x14ddgs",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1834,
+      "scope": "match"
+    },
+    {
+      "title": "Honda & Izumida (c) vs Shinzaki & Hayabusa - (AJPW 01/16/99)",
+      "url": "https://www.dailymotion.com/video/x13zfv5",
+      "platform": "dailymotion",
+      "videoId": "x13zfv5",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1709,
+      "scope": "match"
+    },
+    {
+      "title": "Genichiro Tenryu (c) vs Jumbo Tsuruta - (AJPW 10/11/89)",
+      "url": "https://www.dailymotion.com/video/x13tsy0",
+      "platform": "dailymotion",
+      "videoId": "x13tsy0",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 2011,
+      "scope": "match"
+    },
+    {
+      "title": "Suwama & Omori vs Akiyama & Shiozaki - (AJPW 07/28/13)",
+      "url": "https://www.dailymotion.com/video/x13juay",
+      "platform": "dailymotion",
+      "videoId": "x13juay",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 2981,
+      "scope": "match"
+    },
+    {
+      "title": "Andre, Buyten & Bey vs Kimura, Teranishi & Sugiyama - (IWE 05/02/72)",
+      "url": "https://www.dailymotion.com/video/x13dqxm",
+      "platform": "dailymotion",
+      "videoId": "x13dqxm",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1735,
+      "scope": "match"
+    },
+    {
+      "title": "Animal Hamaguchi vs Mighty Inoue - (IWE 09/26/73)",
+      "url": "https://www.dailymotion.com/video/x13867p",
+      "platform": "dailymotion",
+      "videoId": "x13867p",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 954,
+      "scope": "match"
+    },
+    {
+      "title": "Katsuyori Shibata vs Katsuhiko Nakajima - (BML 04/19/06)",
+      "url": "https://www.dailymotion.com/video/x136mak",
+      "platform": "dailymotion",
+      "videoId": "x136mak",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 841,
+      "scope": "match"
+    },
+    {
+      "title": "Fuyuki & Chono vs Kimura & Koshinaka - (WAR 03/26/95)",
+      "url": "https://www.dailymotion.com/video/x1331r2",
+      "platform": "dailymotion",
+      "videoId": "x1331r2",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1795,
+      "scope": "match"
+    },
+    {
       "title": "Genichiro Tenryu vs Tatsumi Fujinami (NJPW Battle Formation In Tokyo Dome)",
       "url": "https://www.dailymotion.com/video/xbum3ai",
       "platform": "dailymotion",
@@ -1339,6 +2436,186 @@
       "origin": "Dailymotion pesquisa",
       "duration": 1654,
       "scope": "match"
+    },
+    {
+      "title": "Antonio Inoki vs Hiroshi Hase – SPECIAL MATCH: SUPER WARRIOR IN TOKYO DOME (1/4/1992)",
+      "url": "https://www.dailymotion.com/video/x9kwaec",
+      "platform": "dailymotion",
+      "videoId": "x9kwaec",
+      "origin": "Dailymotion pesquisa",
+      "duration": 688,
+      "scope": "match"
+    },
+    {
+      "title": "Big Van Vader vs. Shinya Hashimoto (Referee: Lou Thesz)",
+      "url": "https://www.dailymotion.com/video/x7hiiaq",
+      "platform": "dailymotion",
+      "videoId": "x7hiiaq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 904,
+      "scope": "match"
+    },
+    {
+      "title": "NJPW Wrestle Kingdom 12 IWGP US Heavyweight Title Kenny Omega vs. Chris Jericho Predictions WWE 2K18",
+      "url": "https://www.dailymotion.com/video/x6azfxu",
+      "platform": "dailymotion",
+      "videoId": "x6azfxu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 624,
+      "scope": "match"
+    },
+    {
+      "title": "DOLL$BOXX L.1-1",
+      "url": "https://www.dailymotion.com/video/x7opltm",
+      "platform": "dailymotion",
+      "videoId": "x7opltm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2688,
+      "scope": "unknown"
+    },
+    {
+      "title": "Media tours construction on the dome at the Louvre in Abu Dhabi",
+      "url": "https://www.dailymotion.com/video/x28dsnq",
+      "platform": "dailymotion",
+      "videoId": "x28dsnq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 64,
+      "scope": "unknown"
+    },
+    {
+      "title": "Evolution of Time Up Deaths in Mario Games (1985-2018)",
+      "url": "https://www.dailymotion.com/video/x6dfqiv",
+      "platform": "dailymotion",
+      "videoId": "x6dfqiv",
+      "origin": "Dailymotion pesquisa",
+      "duration": 460,
+      "scope": "unknown"
+    },
+    {
+      "title": "LucasArts Games (1994 - 1996) - Goodbye LucasArts!",
+      "url": "https://www.dailymotion.com/video/x175nr0",
+      "platform": "dailymotion",
+      "videoId": "x175nr0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 677,
+      "scope": "unknown"
+    },
+    {
+      "title": "Video Games French TV Commercials 01: Nintendo Entertainment System - NES",
+      "url": "https://www.dailymotion.com/video/x4x5gzp",
+      "platform": "dailymotion",
+      "videoId": "x4x5gzp",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1363,
+      "scope": "unknown"
+    },
+    {
+      "title": "Amazing Live Concert Music of League of Lengends - World 2016",
+      "url": "https://www.dailymotion.com/video/x50dt8z",
+      "platform": "dailymotion",
+      "videoId": "x50dt8z",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2584,
+      "scope": "unknown"
+    },
+    {
+      "title": "DRAGONFORCE - Fury of the Storm from DEBUT LIVE DVD - IN THE LINE of FIRE by 2015 HQ HiFi HD",
+      "url": "https://www.dailymotion.com/video/x2yyv8b",
+      "platform": "dailymotion",
+      "videoId": "x2yyv8b",
+      "origin": "Dailymotion pesquisa",
+      "duration": 431,
+      "scope": "unknown"
+    },
+    {
+      "title": "Comme d’hab 100% du détail est en description ! Alors tu vas regarder quoi cette semaine ? Voici les nouveautés Netflix du 29/06 au 05/07 !",
+      "url": "https://www.dailymotion.com/video/xajoy1e",
+      "platform": "dailymotion",
+      "videoId": "xajoy1e",
+      "origin": "Dailymotion pesquisa",
+      "duration": 67,
+      "scope": "unknown"
+    },
+    {
+      "title": "Adventures In Odyssey - 02.  A Flight To The Finish 1991 (Unofficial Soundtrack)",
+      "url": "https://www.dailymotion.com/video/xb66jnq",
+      "platform": "dailymotion",
+      "videoId": "xb66jnq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1540,
+      "scope": "unknown"
+    },
+    {
+      "title": "Adventures In Odyssey - 02.  A Flight To The Finish 1991 (Unofficial Soundtrack)",
+      "url": "https://www.dailymotion.com/video/x8zqk3o",
+      "platform": "dailymotion",
+      "videoId": "x8zqk3o",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1540,
+      "scope": "unknown"
+    },
+    {
+      "title": "German Oak - Nibelungenlied 1972 (Germany, Krautrock, Heavy Psychedelic Rock)",
+      "url": "https://www.dailymotion.com/video/x9nljsq",
+      "platform": "dailymotion",
+      "videoId": "x9nljsq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2958,
+      "scope": "unknown"
+    },
+    {
+      "title": "Motiffe - Motiffe 1971,UK- Psychedelic Progressive Rock",
+      "url": "https://www.dailymotion.com/video/x9ot93a",
+      "platform": "dailymotion",
+      "videoId": "x9ot93a",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2772,
+      "scope": "unknown"
+    },
+    {
+      "title": "Aladdin (GBA - US) Longplay (All 70 Red Gems)",
+      "url": "https://www.dailymotion.com/video/x9n7ddm",
+      "platform": "dailymotion",
+      "videoId": "x9n7ddm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2928,
+      "scope": "unknown"
+    },
+    {
+      "title": "New dDamage Japan Tour (with 2080)",
+      "url": "https://www.dailymotion.com/video/xmjmp0",
+      "platform": "dailymotion",
+      "videoId": "xmjmp0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 198,
+      "scope": "unknown"
+    },
+    {
+      "title": "James Brown And The J.B.'s, Paris Olympia, March 1971 Part II",
+      "url": "https://www.dailymotion.com/video/x5pg2k7",
+      "platform": "dailymotion",
+      "videoId": "x5pg2k7",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1852,
+      "scope": "unknown"
+    },
+    {
+      "title": "Top 10 Best Anime Movies",
+      "url": "https://www.dailymotion.com/video/x43npwx",
+      "platform": "dailymotion",
+      "videoId": "x43npwx",
+      "origin": "Dailymotion pesquisa",
+      "duration": 52,
+      "scope": "unknown"
+    },
+    {
+      "title": "Defected In The House Radio Glitterbox Takeover with Joey Negro 07.03.16 Guest Mix Simon Dunmore",
+      "url": "https://www.dailymotion.com/video/x6mhxrz",
+      "platform": "dailymotion",
+      "videoId": "x6mhxrz",
+      "origin": "Dailymotion pesquisa",
+      "duration": 7200,
+      "scope": "unknown"
     }
   ],
   "enabled": true
