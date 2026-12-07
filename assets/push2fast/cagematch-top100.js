@@ -386,7 +386,7 @@ export function mountCagematchTop100(R,host){
   }
   R.jcRefreshSummaries?.(true);
   const remaining=Math.max(0,summary.eligibleTotal-saved);
-  status.textContent='Lote finalizado: '+saved+' nota(s) geral(is) CAGEMATCH salva(s) · '+failed+' falha(s) · '+summary.alreadyRated+' já tinham nota e foram pulados · '+summary.notInCatalog+' não estão no acervo · '+(summary.ambiguous+summary.scanAmbiguous)+' ambiguidades ignoradas · '+summary.unavailable+' validações indisponíveis.'+(progressWarning?' AVISO: o progresso não pôde ser salvo neste navegador; o próximo lote consultará a Oracle novamente.':'')+
+  status.textContent='Lote finalizado: '+saved+' nota(s) geral(is) CAGEMATCH salva(s) · '+failed+' falha(s) · '+summary.alreadyRated+' já tinham nota e foram pulados · '+summary.notInCatalog+' não estão no acervo · '+(summary.ambiguous+summary.scanAmbiguous)+' ambiguidades ignoradas · '+summary.unavailable+' validações indisponíveis.'+(summary.missingPersistenceWarning?' AVISO: a aba Fora do acervo não pôde ser salva neste navegador.':'')+(progressWarning?' AVISO: o progresso não pôde ser salvo neste navegador; o próximo lote consultará a Oracle novamente.':'')+
    (remaining?' Há até '+remaining+' PPVs ainda elegíveis; clique em “Conferir próximos 20 shows” para continuar.':' Top 100 esgotado: não há mais PPVs seguros para conferir.');
   approve.remove();
   busy=false;run.disabled=!file.files?.length;
@@ -409,13 +409,13 @@ export function mountCagematchTop100(R,host){
    const missingStored=saveCagematchTop100Missing(listName,missingRows);
    drawMissing();
    missingTab.textContent='Fora do acervo ('+missingRows.length+')';
-   if(!missingStored)status.textContent='Aviso: não foi possível guardar a aba Fora do acervo neste navegador.';
+   batch.missingPersistenceWarning=!missingStored;
    status.textContent='Conferindo a Oracle para pular shows que já receberam nota geral, inclusive em rodadas anteriores…';
    const next=await filterPreviouslySavedCagematchEvents(R,batch.allEvents,listName,savedIds,20);
    batch.events=next.events;batch.remoteAlreadyRated=next.remoteSaved;batch.alreadyRated+=next.remoteSaved;
    batch.eligibleTotal=Math.max(0,batch.allEvents.length-next.remoteSaved);
    if(!batch.events.length){
-    status.textContent='Top 100 conferido: '+batch.alreadyRated+' já tinham nota geral CAGEMATCH · '+batch.notInCatalog+' não estão no acervo · '+batch.ambiguous+' correspondência(s) ambígua(s). Não há novos PPVs seguros para importar.';
+    status.textContent='Top 100 conferido: '+batch.alreadyRated+' já tinham nota geral CAGEMATCH · '+batch.notInCatalog+' não estão no acervo · '+batch.ambiguous+' correspondência(s) ambígua(s). Não há novos PPVs seguros para importar.'+(batch.missingPersistenceWarning?' AVISO: a aba Fora do acervo não pôde ser salva neste navegador.':'');
     if(batch.ambiguous)results.append(E('p','Os casos ambíguos foram pulados para não vincular nota ao evento errado.','jc-note'));
     return;
    }
@@ -444,7 +444,7 @@ export function mountCagematchTop100(R,host){
     status.textContent='Conferência concluída: '+payload.length+' notas gerais prontas. Revise a lista e clique em “Aprovar e importar todos os shows”. Nenhuma nota foi salva ainda.';
    }else{
     results.append(list);
-    status.textContent='Conferência concluída: nenhuma correspondência segura para salvar · '+batch.alreadyRated+' já tinham nota geral · '+batch.notInCatalog+' fora do acervo · '+(batch.ambiguous+ambiguousRows.length)+' ambiguidades · '+unavailable.length+' indisponíveis.';
+    status.textContent='Conferência concluída: nenhuma correspondência segura para salvar · '+batch.alreadyRated+' já tinham nota geral · '+batch.notInCatalog+' fora do acervo · '+(batch.ambiguous+ambiguousRows.length)+' ambiguidades · '+unavailable.length+' indisponíveis.'+(batch.missingPersistenceWarning?' AVISO: a aba Fora do acervo não pôde ser salva neste navegador.':'');
    }
   }catch(error){status.textContent='Falha na conferência CAGEMATCH: '+(error?.message||String(error));}
   finally{busy=false;run.disabled=!file.files?.length;}
