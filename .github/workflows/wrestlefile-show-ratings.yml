@@ -1,0 +1,61 @@
+name: JOJO WrestleFile show ratings discovery
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'wrestlefile_show_ratings.py'
+      - 'patch_jojo_wrestlefile_ratings.py'
+      - 'assets/push2fast/admin-mega21.js'
+      - 'assets/push2fast/admin1937.js'
+      - 'assets/push2fast/core.js'
+      - 'assets/push2fast/notes-rc6.js'
+      - 'index.html'
+      - 'tests/test_wrestlefile_*.py'
+      - 'tests/test-wrestlefile-admin-ui.mjs'
+      - 'tests/test-ratings-admin-queue-ui.mjs'
+      - '.github/workflows/wrestlefile-show-ratings.yml'
+  pull_request:
+    paths:
+      - 'wrestlefile_show_ratings.py'
+      - 'patch_jojo_wrestlefile_ratings.py'
+      - 'assets/push2fast/admin-mega21.js'
+      - 'assets/push2fast/admin1937.js'
+      - 'assets/push2fast/core.js'
+      - 'assets/push2fast/notes-rc6.js'
+      - 'index.html'
+      - 'tests/test_wrestlefile_*.py'
+      - 'tests/test-wrestlefile-admin-ui.mjs'
+      - 'tests/test-ratings-admin-queue-ui.mjs'
+      - '.github/workflows/wrestlefile-show-ratings.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Compile Python modules
+        run: |
+          python -m py_compile wrestlefile_show_ratings.py patch_jojo_wrestlefile_ratings.py
+          python -m py_compile tests/test_wrestlefile_show_ratings.py tests/test_wrestlefile_ratings_patch.py
+      - name: Test source matching, provenance and safe installation
+        run: python -m unittest discover -s tests -p 'test_wrestlefile_*.py' -v
+      - name: Check changed JavaScript
+        run: |
+          node --check --input-type=module < assets/push2fast/admin-mega21.js
+          node --check --input-type=module < assets/push2fast/admin1937.js
+          node --check --input-type=module < assets/push2fast/core.js
+          node --check --input-type=module < assets/push2fast/notes-rc6.js
+      - name: Test Admin Notes UI and existing ratings queue
+        run: |
+          node --test tests/test-wrestlefile-admin-ui.mjs
+          node --test tests/test-ratings-admin-queue-ui.mjs
