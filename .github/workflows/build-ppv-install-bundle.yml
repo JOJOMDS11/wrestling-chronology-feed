@@ -6,6 +6,7 @@ on:
       - 'jojovendas/server.js'
       - 'jojovendas/ppv-coverage.js'
       - 'jojovendas/migrations/20261206_ppv_hidden_library_events.sql'
+      - 'jojovendas/migrations/20261207_jojovendas_ppv_free_products.sql'
       - 'jojovendas/install-ppv-coverage.sh'
       - 'jojovendas/README-PPV-COVERAGE-INSTALL.md'
       - '.github/workflows/build-ppv-install-bundle.yml'
@@ -17,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Assemble app bundle and separate PostgreSQL migration
+      - name: Assemble app bundle and separate PostgreSQL migrations
         run: |
           set -euo pipefail
           mkdir -p dist/jojo-ppv-coverage
@@ -27,6 +28,7 @@ jobs:
           cp jojovendas/README-PPV-COVERAGE-INSTALL.md dist/jojo-ppv-coverage/README.md
           chmod 0755 dist/jojo-ppv-coverage/install-ppv-coverage.sh
           cp jojovendas/migrations/20261206_ppv_hidden_library_events.sql dist/
+          cp jojovendas/migrations/20261207_jojovendas_ppv_free_products.sql dist/
           cd dist
           zip -qr jojo-ppv-app-install.zip jojo-ppv-coverage
       - uses: actions/upload-artifact@v4
@@ -39,5 +41,11 @@ jobs:
         with:
           name: jojo-ppv-hidden-library-db-sql
           path: dist/20261206_ppv_hidden_library_events.sql
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jojo-ppv-free-price-db-sql
+          path: dist/20261207_jojovendas_ppv_free_products.sql
           if-no-files-found: error
           retention-days: 30
