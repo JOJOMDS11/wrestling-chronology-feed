@@ -683,14 +683,13 @@ function mountRatingsFree(R,host){
       used.add(key);
       selected.push({id,company:code,title:String(item.title),date:String(item.date).slice(0,10)});
     };
+    // One recent and one older PPV per company first, then fill round-robin.
     for(const group of byCompany)add(group.code,group.rows[0]);
     for(const group of byCompany)add(group.code,group.rows[group.rows.length-1]);
-    if(selected.length<20){
-      const remaining=byCompany.flatMap(group=>group.rows.map(item=>({code:group.code,item})))
-        .sort((a,b)=>String(b.item.date).localeCompare(String(a.item.date)));
-      for(const candidate of remaining){
+    for(let index=1;selected.length<20&&index<Math.max(...byCompany.map(group=>group.rows.length),0);index++){
+      for(const group of byCompany){
         if(selected.length>=20)break;
-        add(candidate.code,candidate.item);
+        add(group.code,group.rows[index]);
       }
     }
     return selected.slice(0,20);
