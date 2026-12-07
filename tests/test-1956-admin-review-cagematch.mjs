@@ -62,12 +62,17 @@ test('Top 100 batches cap each round at 20 and report all remaining candidates',
 
 test('Royal Rumble curator hides participant rows and keeps the approval flow explicit', () => {
   const cards = read('../assets/push2fast/cards-admin-rc7.js');
+  const editor = read('../assets/push2fast/card-admin-rc5.js');
   assert.match(cards,/normalizeRoyalRumbleMatches/);
   assert.match(cards,/Aprovar e mesclar card/);
-  assert.match(cards,/initialMatches:matches/);
+  assert.match(cards,/initialMatches:matches,initialSource:d\.source,rumbleMode:isRumble/);
   assert.match(cards,/nomes de participantes e linhas com spoilers foram ocultados/);
   assert.match(cards,/Detalhes de participantes ocultados para evitar spoilers da Royal Rumble/);
   assert.match(cards,/Men's Royal Rumble Match \(30-Man\)/);
   assert.match(cards,/Women's Royal Rumble Match \(30-Woman\)/);
   assert.match(cards,/if\(e\.status==='review'\)type\.append\(B\('Conferir'/);
+  assert.match(editor,/rumbleMode=false/);
+  assert.match(editor,/if\(rumbleMode\)/);
+  assert.match(editor,/Detalhes ocultos para evitar spoilers/);
+  assert.match(editor,/Detalhes de participantes ocultados para evitar spoilers da Royal Rumble/);
 });
