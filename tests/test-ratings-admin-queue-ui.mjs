@@ -79,7 +79,7 @@ test('a cancelled notes request does not discard the other successful source', (
 
 test('profile member list shows every member to admins and only online members to others', () => {
   assert.match(community, /const isAdmin=\(0,__jojoRuntime\.jojoIsAdmin\)\(\)/);
-  assert.match(community, /members\.filter\(m=>isAdmin\|\|m\.online===true\)/);
+  assert.match(community, /members\.filter\(m=>m&&m\.active!==false&&\(isAdmin\|\|m\.online===true\)\)/);
   assert.match(community, /m\.name\+\(m\.online\?' · online':isAdmin\?' · offline':''\)/);
   assert.match(community, /somente perfis de pessoas online/);
 });
