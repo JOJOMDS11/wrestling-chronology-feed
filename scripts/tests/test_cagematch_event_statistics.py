@@ -112,11 +112,12 @@ class CagematchStatisticsTests(unittest.TestCase):
         self.assertEqual(out['state'], 'unavailable')
         self.assertIn('exportação JSON', out['error'])
 
-    def test_browser_export_rejects_non_event_ids(self):
+    def test_browser_export_discards_non_event_ids(self):
         rows = stats.parse_statistics_page(FIXTURE)
         rows[0]['cagematchEventId'] = 'javascript:alert(1)'
-        with self.assertRaises(ValueError):
-            stats.normalise_browser_records(rows)
+        normalised = stats.normalise_browser_records(rows)
+        self.assertEqual(len(normalised), 13)
+        self.assertTrue(all(row['cagematchEventId'].isdigit() for row in normalised))
 
     def test_sucuri_response_is_rejected(self):
         with self.assertRaises(RuntimeError):
