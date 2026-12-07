@@ -131,7 +131,7 @@ export function loadCagematchTop100SavedIds(listName,storage=globalThis.localSto
 }
 export function rememberCagematchTop100Saved(listName,item,storage=globalThis.localStorage){
  const id=String(item?.cagematchEventId||'');
- if(!/^\d+$/.test(id))return false;
+ if(!/^\d+$/.test(id)||!storage?.getItem||!storage?.setItem)return false;
  try{
   const key=top100ProgressKey(listName),data=JSON.parse(storage?.getItem(key)||'{}');
   data.version=1;data.list=String(listName||'Top 100 - only Pay Per Views');
