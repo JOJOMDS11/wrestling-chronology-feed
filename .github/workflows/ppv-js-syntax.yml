@@ -70,4 +70,4 @@ jobs:
       - name: Test CAGEMATCH JSON request size is narrowly scoped
         run: |
           python3 -m py_compile jojo_chat.py tests/test_jojo_chat_body_limit.py scripts/historical_collector.py
-          python3 -m unittest tests.test_jojo_chat_body_limit -v
+          python3 -m unittest discover -s tests -p 'test_jojo_chat_body_limit.py' -v
