@@ -228,10 +228,10 @@ export function mountCagematchTop100(R,host){
     return;
    }
    if(!confirm('A conferência encontrou '+payload.length+' nota(s) CAGEMATCH com evento correspondente no acervo. Importar este lote agora?'+
-    (batch.eligibleTotal>payload.length?' Ainda há outros '+(batch.eligibleTotal-payload.length)+' evento(s) elegíveis para os próximos lotes.':'')))return;
+    (batch.eligibleTotal>payload.length?' Ainda há outros '+(batch.eligibleTotal-payload.length)+' evento(s) elegíveis para os próximos lotes.':''))){status.textContent='A revisão foi cancelada; nenhuma nota foi importada.';return;}
    status.textContent='Publicando '+payload.length+' nota(s) CAGEMATCH nos eventos correspondentes…';
    const imported=await R.jojoAccount('community_notes1929_import',{rows:payload,authorized:true});
-   const count=[imported?.importedNow,imported?.accepted,imported?.imported,imported?.count].find(value=>Number.isFinite(Number(value)));
+   const count=[imported?.importedNow,imported?.accepted,imported?.imported,imported?.count].find(value=>value!==undefined&&value!==null&&Number.isFinite(Number(value)));
    const actual=count===undefined?payload.length:Number(count);
    const remaining=Math.max(0,batch.eligibleTotal-payload.length);
    status.textContent='Lote concluído: '+actual+' nota(s) CAGEMATCH processada(s) · '+batch.alreadyRated+' já tinham nota e foram pulados · '+batch.notInCatalog+' não estão no acervo · '+(batch.ambiguous+ambiguousRows.length)+' ambíguas.'+
