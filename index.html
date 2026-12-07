@@ -75,12 +75,8 @@
 <dialog class="jojoPrefs jojo-request-dialog" id="jojoRequestDialog"><header><div><small class="j20-kicker">JOJO LIBRARY · PARTICIPAÇÃO</small><h2>Pedir conteúdo para o acervo</h2></div><button aria-label="Fechar pedidos" id="jojoRequestClose" type="button">×</button></header><p class="j20-muted">Envie sugestões de shows, PPVs ou lutas individuais. A administração poderá analisar e responder ao pedido.</p><form id="jojoRequestForm"><label>Tipo de pedido<select id="jojoRequestType" required><option value="show">Show completo</option><option value="ppv">PPV / evento especial</option><option value="match">Luta individual</option></select></label><label>Companhia (opcional)<input id="jojoRequestCompany" maxlength="60" placeholder="WWE, AEW, TNA…"/></label><label class="wide">Nome do show, evento ou luta<input id="jojoRequestTitle" maxlength="180" minlength="3" required placeholder="Informe o conteúdo desejado"/></label><label>Data do evento (opcional)<input id="jojoRequestDate" type="date"/></label><label class="wide">Detalhes (opcional)<textarea id="jojoRequestDetails" maxlength="800" rows="3" placeholder="Temporada, episódio, participantes ou outras informações"></textarea></label><button class="act primary" type="submit">Enviar pedido</button></form><p aria-live="polite" id="jojoRequestStatus" role="status"></p>
 
 <hr/><h3>Meus pedidos</h3><div id="jojoMyRequests"><p class="muted">Seus pedidos aparecerão aqui.</p></div>
-<section class="jojo-bug-history"><h3>Meus relatos de bugs</h3><div id="jojoMyBugReports"><p class="muted">Seus relatos aparecerão aqui.</p></div></section>
-<section class="jojo-bug-admin" id="jojoBugAdminSection" hidden>
-  <hr/><div class="jojo-bug-admin-heading"><div><h3>🐞 Relatos de bugs recebidos</h3><small>Área administrativa · separado dos pedidos de conteúdo</small></div><button class="act secondary" id="jojoBugAdminRefresh" type="button">↻ Atualizar</button></div>
-  <p id="jojoBugAdminStatus" role="status"></p>
-  <div id="jojoBugAdminRows"></div>
-</section></dialog>
+
+</dialog>
 <dialog class="jojoPrefs jojo-bug-dialog" id="jojoBugReportDialog" aria-labelledby="jojoBugReportDialogTitle">
   <header><div><small class="j20-kicker">JOJO LIBRARY · SUPORTE</small><h2 id="jojoBugReportDialogTitle">🐞 Reportar BUG</h2></div><button aria-label="Fechar relato de BUG" id="jojoBugReportClose" type="button">×</button></header>
   <p class="j20-muted">Encontrou um problema na plataforma? Descreva o que aconteceu e como reproduzir. Seu relato será enviado diretamente à Administração.</p>
