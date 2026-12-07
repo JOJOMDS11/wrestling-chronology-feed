@@ -13,7 +13,7 @@ import {create_catalogue} from './catalogue.js?v=20261206playernotesupcoming1';
 import {create_editor_audit} from './editor-audit.js?v=20261206ppvmissingeditor1';
 import {create_live} from './live.js?v=20261207storegarimpo53';
 import {create_account} from './account.js?v=20261207cagematchbatch2';
-import {create_community} from './community.js?v=20261207onlineonly52';
+import {create_community} from './community.js?v=20261207top100cardedit1';
 
 (function(){'use strict';
 const __jojoRuntime={
