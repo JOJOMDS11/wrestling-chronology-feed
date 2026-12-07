@@ -1,0 +1,52 @@
+name: JOJO Ratings admin queue and show fill
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/push2fast/admin-mega21.js'
+      - 'assets/push2fast/admin1937.js'
+      - 'assets/push2fast/notes-rc6.js'
+      - 'assets/push2fast/core.js'
+      - 'index.html'
+      - 'tests/test-ratings-admin-queue-ui.mjs'
+      - 'patch_jojo_ratings_step_publish.py'
+      - 'tests/test_ratings_step_publish_patch.py'
+      - '.github/workflows/ratings-admin-queue-ui.yml'
+  pull_request:
+    paths:
+      - 'assets/push2fast/admin-mega21.js'
+      - 'assets/push2fast/admin1937.js'
+      - 'assets/push2fast/notes-rc6.js'
+      - 'assets/push2fast/core.js'
+      - 'index.html'
+      - 'tests/test-ratings-admin-queue-ui.mjs'
+      - 'patch_jojo_ratings_step_publish.py'
+      - 'tests/test_ratings_step_publish_patch.py'
+      - '.github/workflows/ratings-admin-queue-ui.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check Admin Notes module syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check --input-type=module < assets/push2fast/admin-mega21.js
+          node --check --input-type=module < assets/push2fast/admin1937.js
+          node --check --input-type=module < assets/push2fast/notes-rc6.js
+          node --check --input-type=module < assets/push2fast/core.js
+      - name: Test Ratings publishing and show-fill controls
+        run: node --test tests/test-ratings-admin-queue-ui.mjs
+      - name: Test Oracle per-show publisher patch
+        run: |
+          python3 -m py_compile patch_jojo_ratings_step_publish.py tests/test_ratings_step_publish_patch.py
+          python3 -m unittest discover -s tests -p 'test_ratings_step_publish_patch.py' -v

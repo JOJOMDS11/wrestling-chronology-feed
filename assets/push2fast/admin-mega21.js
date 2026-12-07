@@ -29,7 +29,6 @@ export function notesLink(R,item,status){
 
 export function mountNotesLibrary(R,host){
   const box=E('details','','jc-panel');
-  const heading=E('summary','Sincronização automática com a Biblioteca');
   const status=E('p','','jc-note'),history=E('div');
   status.setAttribute('role','status');
   const enabled=E('input');enabled.type='checkbox';
@@ -39,11 +38,52 @@ export function mountNotesLibrary(R,host){
   const config=E('div','','rc5-card-actions');
   const on=E('label','Ativar sincronização');on.prepend(enabled);
   const every=E('label','Intervalo');every.append(interval);config.append(on,every);
+
+  const progressDialog=E('dialog','','jc-dialog'),progressBody=E('div','','jc-body');
+  const progressTitle=E('h2','Sincronização com a Biblioteca');
+  const progressText=E('p','','jc-note');progressText.setAttribute('role','status');progressText.setAttribute('aria-live','polite');
+  const progressBar=E('progress');progressBar.max=100;progressBar.removeAttribute('value');
+  progressBar.setAttribute('aria-label','Progresso da sincronização');
+  const progressDetails=E('div');
+  const progressClose=B('Fechar',()=>progressDialog.close());
+  progressClose.disabled=true;
+  progressBody.append(progressTitle,progressText,progressBar,progressDetails,progressClose);
+  progressDialog.append(progressBody);document.body.append(progressDialog);
+
+  const metric=(...values)=>{
+    for(const value of values){
+      if(value!==undefined&&value!==null&&value!==''&&Number.isFinite(Number(value)))return Number(value);
+    }
+    return null;
+  };
+  const snapshot=out=>{
+    const work=out?.work||out?.queue||{},counts=out?.counts||{};
+    return {
+      queued:metric(work.queued,out?.queued,out?.pendingCount,out?.pendingToSync,counts.queued,counts.pending,counts.waiting),
+      working:metric(work.working,out?.working,counts.working),
+      done:metric(work.done,out?.done,counts.done,counts.completed),
+      error:metric(work.error,out?.error,counts.error,counts.failed),
+      requested:metric(out?.requested,out?.accepted,out?.scheduled,out?.queuedNow)
+    };
+  };
+  const describe=s=>{
+    const fields=[
+      s.queued===null?'Na fila: não informado':'Na fila: '+s.queued,
+      s.working===null?'Em execução: não informado':'Em execução: '+s.working,
+      s.done===null?'Concluídas: não informado':'Concluídas: '+s.done,
+      s.error===null?'Com falha: não informado':'Com falha: '+s.error
+    ];
+    return fields.join(' · ');
+  };
   function paint(out){
-    enabled.checked=out.enabled;interval.value=String(out.interval);
+    enabled.checked=!!out.enabled;
+    interval.value=String(out.interval||1800);
     const counts=Object.entries(out.counts||{}).map(([key,value])=>key+' '+value);
-    status.textContent=[out.enabled?'Ativa':'Desativada',out.pendingRun?'Rodada solicitada':'',...counts,
-      'Último ciclo '+date(out.lastAt),'Próxima avaliação '+date(out.nextAt)].filter(Boolean).join(' · ');
+    const s=snapshot(out);
+    status.textContent=[
+      out.enabled?'Ativa':'Desativada',out.pendingRun?'Rodada solicitada':'',
+      describe(s),'Último ciclo '+date(out.lastAt),'Próxima avaliação '+date(out.nextAt)
+    ].filter(Boolean).join(' · ');
     history.replaceChildren();
     const quota=out.searchBudget;
     if(quota){
@@ -57,6 +97,7 @@ export function mountNotesLibrary(R,host){
         quota.state==='waiting'?'Liberação '+date(quota.nextAt):'',quota.state==='unavailable'?'Histórico indisponível':'',
         'Unidades do provedor não informadas'].filter(Boolean).join(' · '),'jc-note'));
     }
+    if(counts.length)history.append(E('p','Contadores Oracle: '+counts.join(' · '),'jc-note'));
     for(const item of out.recent||[]){
       const detail=item.detail||{};
       const parts=[item.event_id,item.status,item.reason,date(item.when)];
@@ -65,20 +106,96 @@ export function mountNotesLibrary(R,host){
       history.append(E('p',parts.join(' · '),'jc-note'));
     }
   }
-  const run=(action,data=()=>({}))=>async()=>{try{paint(await api(R,action,data()));}catch(error){status.textContent=error.message;}};
-  config.append(B('Salvar configuração',run('notes_config',()=>({enabled:enabled.checked,interval:Number(interval.value)}))),
-    B('Sincronizar agora',run('notes_run')),B('Atualizar progresso',run('notes_status')));
+  const run=(action,data=()=>({}))=>async()=>{
+    try{paint(await api(R,action,data()));}
+    catch(error){status.textContent=error.message;}
+  };
+  const saveConfig=B('Salvar configuração',async()=>{
+    saveConfig.disabled=true;
+    try{
+      await api(R,'notes_config',{enabled:enabled.checked,interval:Number(interval.value)});
+      paint(await api(R,'notes_status'));
+    }catch(error){status.textContent=error.message;}
+    finally{saveConfig.disabled=false;}
+  });
+  const updateProgress=B('Atualizar progresso',async()=>{
+    updateProgress.disabled=true;
+    progressTitle.textContent='Progresso da sincronização';
+    progressText.textContent='Consultando os números atuais na Oracle…';
+    progressBar.removeAttribute('value');progressDetails.replaceChildren();
+    progressClose.disabled=true;
+    if(!progressDialog.open)progressDialog.showModal();
+    try{
+      const out=await api(R,'notes_status');paint(out);
+      const s=snapshot(out);
+      progressBar.value=100;
+      progressText.textContent='Estado atual da fila: '+describe(s);
+      const saved=out.saved||{};
+      progressDetails.append(E('p','Registros armazenados: WON '+(saved.won??'—')+
+        ' · CAGEMATCH lutas '+(saved.cage_match??'—')+' · CAGEMATCH shows '+(saved.cage_show??'—'),'jc-note'));
+    }catch(error){progressBar.value=0;progressText.textContent='Falha ao consultar: '+error.message;}
+    finally{progressClose.disabled=false;updateProgress.disabled=false;}
+  });
+  const syncNow=B('Sincronizar agora',async()=>{
+    syncNow.disabled=true;progressClose.disabled=true;
+    progressTitle.textContent='Sincronização da Biblioteca';
+    progressText.textContent='Conferindo quantos itens estão pendentes antes de iniciar…';
+    progressBar.removeAttribute('value');progressDetails.replaceChildren();
+    if(!progressDialog.open)progressDialog.showModal();
+    try{
+      const before=await api(R,'notes_status');paint(before);
+      const prior=snapshot(before);
+      progressText.textContent='Preparando a sincronização. '+describe(prior);
+      const started=await api(R,'notes_run');
+      const after=await api(R,'notes_status');paint(after);
+      const current=snapshot(after),saved=after.saved||{};
+      progressBar.value=100;
+      const accepted=metric(started?.queuedNow,started?.requested,started?.accepted,started?.scheduled,started?.added);
+      progressText.textContent=(accepted!==null
+        ?'A Oracle aceitou '+accepted+' nova(s) consulta(s) para a fila.'
+        :prior.queued!==null
+          ?'A fila já tinha '+prior.queued+' consulta(s) pendente(s) antes do acionamento; a resposta não informou quantas novas foram adicionadas.'
+          :'A solicitação foi enviada, mas a Oracle não informou a contagem exata de itens adicionados à fila.')+
+        ' Estado após iniciar: '+describe(current)+'.';
+      progressDetails.append(E('p','Totais armazenados: WON '+(saved.won??'—')+
+        ' · CAGEMATCH lutas '+(saved.cage_match??'—')+' · CAGEMATCH shows '+(saved.cage_show??'—'),'jc-note'));
+      progressDetails.append(E('p','Última execução: '+date(after.lastAt)+' · Próxima avaliação: '+date(after.nextAt),'jc-note'));
+    }catch(error){progressBar.value=0;progressText.textContent='Falha ao iniciar a sincronização: '+error.message;}
+    finally{progressClose.disabled=false;syncNow.disabled=false;}
+  });
+  const heading=E('summary','Sincronização automática com a Biblioteca');
+  config.append(saveConfig,syncNow,updateProgress);
   box.append(heading,config,status,history);
   box.addEventListener('toggle',()=>{if(box.open)run('notes_status')()});
   host.append(box);
+
   const show=E('details','','jc-panel'),info=E('p','','jc-note'),check=E('input');check.type='checkbox';
   const label=E('label','Ativar CAGEMATCH · notas gerais e atualização local 3.7');label.prepend(check);
-  const load=async(action='show_status',body={})=>{try{const d=await api(R,action,body);check.checked=d.enabled;info.textContent=[d.enabled?'Ativo':'Desativado',d.authorizedDirect?'Acesso direto autorizado na configuração':'Somente bases locais autorizadas; acesso direto desativado','Notas gerais cadastradas: '+d.totalSaved,d.last?.state==='waiting_for_authorized_source'?'Aguardando fonte local autorizada':'','Próxima busca inicial: '+date(d.nextAt),'Atualização 3.7: '+(d.refresh37?.last?.state||'aguardando primeira rodada'),'Próxima rodada: '+date(d.refresh37?.nextAt),'Eventos com fonte autorizada: '+(d.refresh37?.last?.eligible??'—'),'Sem fonte autorizada: '+(d.refresh37?.last?.withoutAuthorizedSource??'—'),'Fila local: '+(d.refresh37?.last?.queued??'—'),'Atualizadas: '+(d.refresh37?.last?.show_updated||0)+' shows / '+(d.refresh37?.last?.match_updated||0)+' lutas',...Object.entries(d.counts||{}).map(([k,v])=>k+': '+v)].join(' · ');}catch(e){info.textContent=e.message;}};
-  show.append(E('summary','Operação CAGEMATCH · atualização 3.7'),E('p','Sem nota: 24h · até 7 dias: 2d · 8–30: 5d · 31–90: 14d · acima de 90: 30d. Meta conforme fontes autorizadas; até 15 eventos locais a cada 30 min.','jc-note'),label,B('Salvar configuração',()=>load('show_config',{enabled:check.checked})),B('Atualizar progresso',()=>load()),info);
+  const load=async(action='show_status',body={})=>{
+    try{
+      const d=await api(R,action,body);check.checked=!!d.enabled;
+      info.textContent=[
+        d.enabled?'Ativo':'Desativado',
+        d.authorizedDirect?'Acesso direto autorizado na configuração':'Somente bases locais autorizadas; acesso direto desativado',
+        'Notas gerais cadastradas: '+d.totalSaved,
+        d.last?.state==='waiting_for_authorized_source'?'Aguardando fonte local autorizada':'',
+        'Próxima busca inicial: '+date(d.nextAt),
+        'Atualização 3.7: '+(d.refresh37?.last?.state||'aguardando primeira rodada'),
+        'Próxima rodada: '+date(d.refresh37?.nextAt),
+        'Eventos com fonte autorizada: '+(d.refresh37?.last?.eligible??'—'),
+        'Sem fonte autorizada: '+(d.refresh37?.last?.withoutAuthorizedSource??'—'),
+        'Fila local: '+(d.refresh37?.last?.queued??'—'),
+        'Atualizadas: '+(d.refresh37?.last?.show_updated||0)+' shows / '+(d.refresh37?.last?.match_updated||0)+' lutas',
+        ...Object.entries(d.counts||{}).map(([k,v])=>k+': '+v)
+      ].join(' · ');
+    }catch(e){info.textContent=e.message;}
+  };
+  show.append(E('summary','Operação CAGEMATCH · atualização 3.7'),
+    E('p','Sem nota: 24h · até 7 dias: 2d · 8–30: 5d · 31–90: 14d · acima de 90: 30d. Meta conforme fontes autorizadas; até 15 eventos locais a cada 30 min.','jc-note'),
+    label,B('Salvar configuração',()=>load('show_config',{enabled:check.checked})),B('Atualizar progresso',()=>load()),info);
   show.addEventListener('toggle',()=>{if(show.open)load();});host.append(show);
   mountRatingsFree(R,host);
 }
-
 function mountTrustedSources(R,box){
  const details=E('details'),form=E('form'),status=E('p','','jc-note'),select=E('select');
  status.setAttribute('role','status');select.setAttribute('aria-label','Fonte cadastrada');
@@ -179,6 +296,15 @@ function mountRatingsFree(R,host){
   const resultClose=B('Fechar',()=>resultDialog.close());
   resultBody.append(resultTitle,resultMessage,resultClose);resultDialog.append(resultBody);
   document.body.append(resultDialog);
+  const publishDialog=E('dialog','','jc-dialog'),publishBody=E('div','','jc-body');
+  const publishTitle=E('h2','PUBLICAÇÃO DIRETA · WON E BASES LOCAIS');
+  const publishText=E('p','','jc-note');publishText.setAttribute('role','status');publishText.setAttribute('aria-live','polite');
+  const publishBar=E('progress');publishBar.max=100;publishBar.removeAttribute('value');
+  publishBar.setAttribute('aria-label','Progresso da publicação das notas');
+  const publishRows=E('div');
+  const publishClose=B('Fechar',()=>publishDialog.close());publishClose.disabled=true;
+  publishBody.append(publishTitle,publishText,publishBar,publishRows,publishClose);
+  publishDialog.append(publishBody);document.body.append(publishDialog);
   function showResult(message,kind='info'){
     report.textContent=message;resultMessage.textContent=message;
     resultTitle.textContent=kind==='success'?'Lote aprovado':kind==='warning'?'Aprovação recebida, vínculo pendente':'Não foi possível concluir a aprovação';
@@ -191,6 +317,8 @@ function mountRatingsFree(R,host){
   const wl=E('label','WON Wikipédia · até 5 shows / 30 min');wl.prepend(won);
   const ll=E('label','Publicar evidências locais aprovadas');ll.prepend(local);
   const controls=E('div','','rc5-card-actions');controls.append(wl,ll);
+  const publishDirect=B('PUBLICAR DIRETO',publishExisting);
+  controls.append(B('Salvar configuração',saveConfig),publishDirect,B('Atualizar progresso',load));
   const words={identity:'Identidade divergente',conflict:'Valores conflitantes',reference:'Referência inválida',match_reference_missing:'Sem referência individual CAGEMATCH',invalid:'Nota inválida',ambiguous_event:'Evento duplicado/ambíguo: exige vinculação manual',missing_event:'Evento não localizado no catálogo',missing_match:'Luta não localizada no card',not_realized:'Evento ainda não realizado',no_reference:'Sem referência verificável'};
   const dict=(o={})=>Object.entries(o).map(([k,v])=>(words[k]||k)+': '+v).join(' · ');
   async function load(){try{
@@ -230,7 +358,6 @@ function mountRatingsFree(R,host){
   duplicates.append(summary,dupeRows,prev,next);
   duplicates.addEventListener('toggle',()=>{if(duplicates.open)audit(dupeOffset)});
   host.append(duplicates);
-  controls.append(B('Salvar WON',()=>config('won',won.checked)),B('Salvar bases locais',()=>config('local',local.checked)),B('Atualizar progresso',load));
   const source=E('select'),field=E('select');for(const x of ['wrestlingbi','historical_won','extra_csv','cache','authorized_export'])source.add(new Option(x,x));for(const [x,y] of [['won','WON'],['cage','CAGEMATCH lutas']])field.add(new Option(y,x));
   const doc=E('input');doc.type='text';doc.maxLength=800;doc.minLength=16;doc.required=true;doc.autocomplete='off';doc.placeholder='Referência da autorização/licença dos dados';doc.setAttribute('aria-label','Documento de permissão de reuso');
   const docLabel=E('label','Referência da autorização/licença (obrigatória; mínimo de 16 caracteres)');docLabel.append(doc);
@@ -268,7 +395,7 @@ function mountRatingsFree(R,host){
       }else{
         const blocked=Object.entries(reviewed.blocked||{}).filter(([,count])=>Number(count)>0).map(([key,count])=>(words[key]||key)+': '+count).join(' · ');
         const states=publicationResults.map(x=>x.event_id+' ('+x.state+')').join(', ');
-        report.textContent='⚠️ '+approved+' evidência(s) aprovada(s), mas nenhuma nota nova foi confirmada nos cards. '+(states?'Resultado por evento: '+states+'. ':'')+(blocked?'Bloqueios da prévia: '+blocked+'. ':'')+'As aprovações foram preservadas; use “Publicar aprovações já registradas” para tentar novamente.';
+        report.textContent='⚠️ '+approved+' evidência(s) aprovada(s), mas nenhuma nota nova foi confirmada nos cards. '+(states?'Resultado por evento: '+states+'. ':'')+(blocked?'Bloqueios da prévia: '+blocked+'. ':'')+'As aprovações foram preservadas; use “PUBLICAR DIRETO” para tentar novamente.';
       }
       showResult(report.textContent,linked>0&&deferred.length===0?'success':'warning');
       await load();
@@ -278,29 +405,93 @@ function mountRatingsFree(R,host){
   approval.disabled=true;
   function invalidate(){preview=null;approval.disabled=true;confirmUse.checked=false;doc.value='';list.replaceChildren();report.textContent='';}
   source.onchange=invalidate;field.onchange=invalidate;
-  const publishApproved=B('Publicar aprovações já registradas',async()=>{
-    publishApproved.disabled=true;
-    report.textContent='Publicando as aprovações que já possuem autorização registrada…';
+  async function saveConfig(){
+    const save=controls.querySelector('button');
+    if(save)save.disabled=true;
     try{
-      const out=await api(R,'ratings_publish_approved');
-      const linked=Number(out.linkedNow)||0;
-      const rows=Array.isArray(out.results)?out.results:[];
-      const deferred=rows.filter(x=>!['published','no_new_link'].includes(x.state));
-      const details=rows.slice(0,20).map(x=>x.event_id+' ('+x.state+', '+(Number(x.linkedNow)||0)+' vinculada(s))').join(' · ');
-      if(linked>0){
-        report.textContent='✅ Publicação direta concluída: '+linked+' nova(s) nota(s) vinculada(s) em '+(Number(out.eventsAttempted)||rows.length)+' evento(s).';
-        if(deferred.length)report.textContent+=' Eventos que precisam de nova tentativa: '+deferred.map(x=>x.event_id+' ('+x.state+')').join(', ')+'.';
-      }else{
-        report.textContent='⚠️ Nenhuma nota nova foi confirmada como vinculada. Estado: '+(out.state||'sem resultado')+'. '+(details?'Detalhes: '+details:'Verifique se “Publicar evidências locais aprovadas” está ativado e se a Oracle está livre para publicar.');
-      }
-      showResult(report.textContent,linked>0&&deferred.length===0?'success':'warning');
+      await api(R,'ratings_config',{kind:'won',enabled:won.checked});
+      await api(R,'ratings_config',{kind:'local',enabled:local.checked});
       await load();
+      report.textContent='Configuração WON e bases locais salva na Oracle.';
+    }catch(error){showResult('Falha ao salvar configuração: '+error.message,'error');}
+    finally{if(save)save.disabled=false;}
+  }
+  async function publishExisting(){
+    publishDirect.disabled=true;publishClose.disabled=true;
+    publishTitle.textContent='PUBLICAÇÃO DIRETA · FILA POR SHOW';
+    publishText.textContent='Consultando as aprovações existentes e preparando a fila…';
+    publishBar.value=0;publishRows.replaceChildren();
+    if(!publishDialog.open)publishDialog.showModal();
+    let totalLinked=0,processed=0,failures=0;
+    try{
+      const plan=await api(R,'ratings_publish_plan');
+      if(plan.state==='local_disabled'||plan.state==='paused'){
+        publishText.textContent=plan.state==='local_disabled'
+          ?'Publicação não iniciada: ative “Publicar evidências locais aprovadas” e salve a configuração.'
+          :'Publicação não iniciada: a pausa global está ativa.';
+        publishBar.value=0;report.textContent=publishText.textContent;
+        showResult(report.textContent,'warning');
+        return;
+      }
+      const events=Array.isArray(plan.events)?plan.events:[];
+      const total=events.length;
+      const plannedNotes=Number(plan.notesTotal)||events.reduce((sum,item)=>sum+(Number(item.approved)||0),0);
+      if(!total){
+        publishText.textContent='Nenhum show com aprovação local pendente para publicação. Estado: '+(plan.state||'sem resultado')+'.';
+        publishBar.value=100;report.textContent=publishText.textContent;
+        showResult(report.textContent,'warning');
+        return;
+      }
+      publishText.textContent='Fila preparada: '+total+' show(s) e '+plannedNotes+
+        ' evidência(s) aprovada(s). Publicando um show por vez na Oracle…';
+      for(const item of events){
+        const current=processed+1;
+        publishText.textContent='Show '+current+' de '+total+': '+item.event_id+
+          ' · '+(Number(item.approved)||0)+' evidência(s) na fila…';
+        try{
+          const out=await api(R,'ratings_publish_event',{event_id:item.event_id});
+          const results=Array.isArray(out.results)?out.results:[];
+          const detail=results.find(row=>String(row.event_id)===String(item.event_id))||results[0]||{};
+          const linked=Number(out.linkedNow)||Number(detail.linkedNow)||0;
+          const state=detail.state||out.state||'unknown';
+          totalLinked+=linked;
+          if(!['published','no_new_link','done'].includes(state))failures++;
+          publishRows.append(E('p',[
+            item.event_id,state,linked+' nota(s) efetivamente vinculada(s)',
+            Number(item.approved||0)+' aprovada(s)',
+            detail.reason||detail.error||''
+          ].filter(Boolean).join(' · '),'jc-note'));
+          if(out.state==='local_disabled'||out.state==='paused'){
+            publishText.textContent=out.state==='local_disabled'
+              ?'A publicação foi interrompida: as bases locais foram desativadas.'
+              :'A publicação foi interrompida pela pausa global.';
+            processed++;
+            publishBar.value=Math.round(processed/total*100);
+            break;
+          }
+        }catch(error){
+          failures++;
+          publishRows.append(E('p',item.event_id+' · falha: '+(error?.message||String(error)),'jc-note'));
+        }
+        processed++;
+        publishBar.value=Math.round(processed/total*100);
+        publishText.textContent=processed+' de '+total+' shows processados · '+totalLinked+
+          ' nota(s) vinculada(s) · '+failures+' show(s) com falha ou revisão.';
+      }
+      await load();
+      if(processed>=total){
+        publishText.textContent='Fila concluída: '+processed+' show(s) processados · '+
+          totalLinked+' nota(s) nova(s) confirmadas nos cards · '+failures+' resultado(s) que exigem revisão.';
+      }
+      report.textContent=publishText.textContent;
+      showResult(report.textContent,totalLinked>0&&failures===0?'success':'warning');
     }catch(error){
-      showResult('Falha na publicação direta das aprovações existentes: '+(error?.message||String(error)),'error');
+      publishText.textContent='Falha ao preparar ou processar a fila: '+(error?.message||String(error));
+      showResult(publishText.textContent,'error');
     }finally{
-      publishApproved.disabled=false;
+      publishClose.disabled=false;publishDirect.disabled=false;
     }
-  });
+  }
   const previewBtn=B('Prévia do lote',async()=>{
     invalidate();
     try{
@@ -314,6 +505,71 @@ function mountRatingsFree(R,host){
       approval.disabled=!(preview.pending>0);
     }catch(e){report.textContent='Falha na prévia: '+e.message;}
   });
-  sources.append(E('h4','Revisão em lote por fonte e tipo de nota'),E('p','A licença do software não concede por si só direitos sobre dados de terceiros. Nenhuma fonte em review_required é liberada automaticamente. IDs internos dos CSVs não são referências CAGEMATCH.','jc-note'),source,field,previewBtn,publishApproved,report,list,docLabel,docHint,cl,approval);
+  sources.append(E('h4','Revisão em lote por fonte e tipo de nota'),E('p','A licença do software não concede por si só direitos sobre dados de terceiros. Nenhuma fonte em review_required é liberada automaticamente. IDs internos dos CSVs não são referências CAGEMATCH.','jc-note'),source,field,previewBtn,report,list,docLabel,docHint,cl,approval);
   panel.append(controls,stat,recent,sources);panel.addEventListener('toggle',()=>{if(panel.open)load();});host.append(panel);
+
+  const showsPanel=E('details','','jc-panel'),showsSummary=E('summary','Notas de show importadas · preencher catálogo'),showsStatus=E('p','','jc-note'),showsList=E('div');
+  let importedShows=[];
+  showsStatus.setAttribute('role','status');
+  const showReload=B('Atualizar shows',loadImportedShows);
+  const showFill=B('Preencher shows selecionados',fillSelectedShows);
+  const showActions=E('div','','rc5-card-actions');showActions.append(showReload,showFill);
+  function showKey(item){return String(item.event_id||item.id||'');}
+  async function loadImportedShows(){
+    showReload.disabled=true;showsStatus.textContent='Consultando os shows importados na Oracle…';
+    try{
+      const out=await R.jojoAccount('community_rc9_ratings_rows');
+      const rows=Array.isArray(out.rows)?out.rows:[];
+      const unique=new Map();
+      for(const item of rows){
+        if(item.ratingType!=='event')continue;
+        const id=showKey(item);if(!id)continue;
+        if(!unique.has(id))unique.set(id,item);
+      }
+      importedShows=[...unique.values()].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+      showsStatus.textContent=importedShows.length+' show(s) já importados. Selecione quais deseja enviar para preenchimento do catálogo.';
+      showsList.replaceChildren();
+      if(!importedShows.length)showsList.append(E('p','Nenhum registro de nota geral de show foi retornado pela Oracle.','jc-note'));
+      for(const item of importedShows){
+        const row=E('div','','mega21-party-row');
+        const check=E('input');check.type='checkbox';check.dataset.showId=showKey(item);
+        const name=E('strong',item.title||item.label||showKey(item));
+        const meta=E('small',[
+          String(item.company||'').toUpperCase(),item.date,
+          Number.isFinite(Number(item.cage))?'CAGEMATCH '+item.cage+'/10':'Nota de show importada'
+        ].filter(Boolean).join(' · '));
+        const text=E('div');text.append(name,meta);
+        row.append(check,text,B('Preencher',()=>fillShows([item])));
+        showsList.append(row);
+      }
+    }catch(error){showsStatus.textContent='Falha ao consultar shows importados: '+error.message;}
+    finally{showReload.disabled=false;}
+  }
+  async function fillShows(items){
+    const events=items.map(item=>({
+      id:showKey(item),title:item.title||item.label||'',company:item.company||'',
+      date:item.date||'',kind:item.kind||''
+    })).filter(item=>item.id);
+    if(!events.length){showsStatus.textContent='Nenhum show válido foi selecionado.';return;}
+    showFill.disabled=true;showReload.disabled=true;
+    showsStatus.textContent='Enviando '+events.length+' show(s) para preenchimento do catálogo…';
+    try{
+      const out=await R.jcCall('sync',{events});
+      const accepted=Number(out.queued??out.accepted??out.requested);
+      showsStatus.textContent=(Number.isFinite(accepted)?accepted:events.length)+
+        ' show(s) enviado(s) para preenchimento. A operação foi aceita pela Oracle.';
+      if(out.message)showsStatus.textContent+=' '+out.message;
+    }catch(error){showsStatus.textContent='Falha ao solicitar preenchimento: '+error.message;}
+    finally{showFill.disabled=false;showReload.disabled=false;}
+  }
+  function fillSelectedShows(){
+    const selected=[...showsList.querySelectorAll('input[type="checkbox"]:checked')]
+      .map(input=>importedShows.find(item=>showKey(item)===input.dataset.showId)).filter(Boolean);
+    return fillShows(selected);
+  }
+  showsPanel.append(showsSummary,
+    E('p','Lista de shows com notas gerais já importadas. Use “Preencher” para um show ou selecione vários.','jc-note'),
+    showActions,showsStatus,showsList);
+  showsPanel.addEventListener('toggle',()=>{if(showsPanel.open)loadImportedShows();});
+  host.append(showsPanel);
 }
