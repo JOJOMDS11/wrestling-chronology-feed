@@ -379,13 +379,20 @@ def _write_audit(payload):
             os.unlink(temporary)
 
 
-def scan(events, fetcher=None):
+def scan(events, fetcher=None, records=None):
     events = events if isinstance(events, list) else []
     if not events or len(events) > MAX_EVENTS:
         raise ValueError('A pesquisa aceita de 1 a {} PPVs por lote.'.format(MAX_EVENTS))
-    fetch = fetcher or _fetch
     try:
-        records = parse_statistics_page(fetch(BASE_URL))
+        # Production scans receive a browser export. Oracle never needs to
+        # solve or bypass CAGEMATCH/Sucuri challenges.
+        if records is not None:
+            records = normalise_browser_records(records)
+        elif fetcher is not None:
+            # Kept only for deterministic offline tests/backward compatibility.
+            records = parse_statistics_page(fetcher(BASE_URL))
+        else:
+            raise ValueError('Envie a exportação JSON feita no navegador após abrir o Top 100 PPVs do CAGEMATCH.')
         rows = match_events(events, records)
         state, error = 'done', ''
     except Exception as exc:
