@@ -40,5 +40,6 @@ else:
 oracle = CHAT.read_text(encoding="utf-8")
 assert module.MARKER in oracle
 assert "row=session(db,session_token,now)" in oracle
-assert "return jojo_community.request(db,body,admin,now,mid)" in oracle
+assert "code, result = jojo_community.request(db,body,admin,now,mid)" in oracle
+assert "community_member_list_visibility(result, admin)" in oracle
 print("PASS: preview token and Oracle member session remain separate; patcher is idempotent.")
