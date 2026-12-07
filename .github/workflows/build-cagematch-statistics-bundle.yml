@@ -1,5 +1,13 @@
 name: Build JOJO CAGEMATCH Statistics installer
 on:
+  pull_request:
+    paths:
+      - 'cagematch_event_statistics.py'
+      - 'patch_jojo_cagematch_statistics.py'
+      - 'install-cagematch-statistics.sh'
+      - 'README-CAGEMATCH-STATISTICS-INSTALL.md'
+      - 'scripts/tests/test_cagematch_event_statistics.py'
+      - '.github/workflows/build-cagematch-statistics-bundle.yml'
   push:
     branches: [main]
     paths:
