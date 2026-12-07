@@ -210,9 +210,22 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
  importBox.append(el('summary','Importação manual assistida'));
  const source=field(importBox,'Fonte HTTPS conferida');source.type='url';
  const input=field(importBox,'Participantes, estipulações e notas (JSON)','textarea');
- input.placeholder='[{"label":"A vs. B","stipulation":"Luta individual"}]';input.rows=5;
+ input.placeholder='[{"label":"A vs. B","stipulation":"Luta individual","cage":7.5,"cageVotes":100,"cageSource":"https://www.cagematch.net/?id=111&nr=123"}]';input.rows=7;
+ const pasteInput=field(importBox,'Texto copiado do CAGEMATCH ou Wikipedia','textarea');pasteInput.rows=8;
+ pasteInput.placeholder='Cole o card inteiro, incluindo Matchguide Rating, votos, links id=111 e WON quando aparecerem…';
+ const pasteStatus=el('p','Cole o conteúdo e converta para preencher o JSON abaixo.','jc-note');pasteStatus.setAttribute('role','status');
+ let pasteClipboardHtml='';
+ pasteInput.addEventListener('paste',event=>{pasteClipboardHtml=event.clipboardData?.getData('text/html')||'';pasteStatus.textContent='Texto colado. Clique em “Converter texto colado para JSON”.';});
+ pasteInput.addEventListener('input',()=>{if(!pasteInput.value)pasteClipboardHtml='';});
+ const pasteConvert=button('Converter texto colado para JSON',()=>{
+  const matches=parseWikipediaCardPaste(pasteInput.value,pasteClipboardHtml);
+  if(!matches.length){pasteStatus.textContent='Não reconheci lutas nesse trecho. Confira se copiou também as linhas dos confrontos.';return;}
+  fill(matches,source.value.trim());
+  pasteStatus.textContent=matches.length+' luta(s) convertidas. Notas, votos, links e estrelas reconhecidos foram incluídos no JSON editável.';
+  input.scrollIntoView({block:'nearest'});
+ });
  const schema=el('details');schema.append(el('summary','Campos aceitos'),
-  el('p','label, stipulation e duration em segundos. Para WON use stars e source. Para CAGEMATCH use cage, cageVotes e cageSource com a referência da luta (id=111). A colagem do CAGEMATCH Matchguide reconhece automaticamente votos e WON.'));
+  el('p','label, stipulation e duration em segundos. Para WON use stars e source. Para CAGEMATCH use cage, cageVotes e cageSource com a referência da luta (id=111). A colagem reconhece automaticamente Matchguide Rating, votos e WON.'));
  const complete=field(importBox,'Conferi que a fonte contém o card integral');complete.type='checkbox';
  const expected=field(importBox,'Total de lutas confirmado pela fonte');expected.type='number';expected.min=1;expected.max=60;expected.hidden=true;expected.parentElement.hidden=true;
  complete.onchange=()=>{expected.hidden=!complete.checked;expected.parentElement.hidden=!complete.checked;};
@@ -261,7 +274,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   try{renderMatchEditor(normalizeCardCandidateMatches(JSON.parse(input.value)),inlineEditor,false);}
   catch{inlineEditor.replaceChildren();}
  });
- importBox.append(schema,inlineEditor,previewBtn,preview);panel.append(importBox);
+ importBox.append(pasteInput,pasteConvert,pasteStatus,schema,inlineEditor,previewBtn,preview);panel.append(importBox);
  if(quickReview){importBox.hidden=true;previewBtn.hidden=true;panel.append(el('strong','Confira e edite a prévia antes de confirmar o card'),preview);}
 
  function renderMatchEditor(matches,target,quick=false){
