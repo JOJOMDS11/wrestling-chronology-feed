@@ -751,8 +751,8 @@ function mountRatingsFree(R,host){
       const row={
         event_id:item.event_id,company:item.company,date:item.date,title:item.title,
         label:'CAGEMATCH · média da comunidade · '+item.votes+' votos',
-        cage:Number(item.score),cageSource:eventUrl,provider:'CAGEMATCH',
-        ratingType:'event',votes:Number(item.votes),cagematchEventId:String(item.cagematchEventId)
+        cage:Number(item.score),cageSource:eventUrl,cageVotes:Number(item.votes),cageChecked:true,provider:'CAGEMATCH',
+        ratingType:'event',cagematchEventId:String(item.cagematchEventId)
       };
       await R.jojoAccount('community_notes1929_import',{rows:[row],authorized:true});
       button.textContent='Nota CAGEMATCH enviada';
