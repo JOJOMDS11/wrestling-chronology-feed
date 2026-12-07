@@ -271,12 +271,12 @@ async function candidateKeyHash(value){const hash=await crypto.subtle.digest('SH
 async function historicalCandidateKey(candidate){
  const url=publicVideo(candidate.url);if(!url)throw Error('URL de candidato inválida');
  // Stable identity is the canonical video URL, not the mutable title.
- return candidateKeyHash('JOJO-HISTORICAL-SOURCE-V2\\n'+url);
+ return candidateKeyHash('JOJO-HISTORICAL-SOURCE-V2\n'+url);
 }
 async function legacyHistoricalCandidateKey(candidate){
  const title=String(candidate.title||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
  const url=publicVideo(candidate.url);if(!url)throw Error('URL de candidato inválida');
- return candidateKeyHash(title+'\\n'+url);
+ return candidateKeyHash(title+'\n'+url);
 }
 async function detectAlreadyLinkedCandidates(R,candidates,token){
  const companyRows=new Map(),groups=new Map(),linked=new Set();
