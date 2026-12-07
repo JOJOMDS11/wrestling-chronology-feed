@@ -256,12 +256,19 @@
       "updatedAt": "2026-11-16T21:55:11Z"
     },
     "wwe:2025-08-03:ppv:summerslam2025-night2": {
-      "revision": 1,
+      "revision": 2,
       "removed": [],
       "added": [],
       "sourceThumbnails": {},
-      "thumbnailUrl": "https://jojomds11.github.io/wrestling-chronology-feed/undefined",
-      "updatedAt": "2026-11-16T21:55:11Z"
+      "sourceParts": {
+        "archive|https://archive.org/download/wweppv03/2025/08%20-%20SummerSlam/WWE.SummerSlam.2025.Sunday.NF.iNT.1080p.WEB.h265-HEEL.mp4": {
+          "part": 0,
+          "partTotal": 0
+        }
+      },
+      "sourceEmbeds": {},
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/pt/thumb/3/39/SummerSlam_2025_poster.jpg/250px-SummerSlam_2025_poster.jpg?utm_source=pt.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "updatedAt": "2026-12-07T21:16:11Z"
     },
     "wwe:2026-08-01:ppv:summerslam2026-night1": {
       "revision": 1,
@@ -2762,6 +2769,43 @@
         }
       },
       "createdAt": "2026-12-07T04:09:28Z"
+    },
+    "manual:cmll:2026-11-10:426625c729a368c1": {
+      "id": "manual:cmll:2026-11-10:426625c729a368c1",
+      "company": "cmll",
+      "date": "2026-11-10",
+      "year": 2026,
+      "title": "CMLL.Martes.De.Glamour.2026.11.10 720p",
+      "aliases": [],
+      "show": "CMLL Consejo Mundial de Lucha Libre",
+      "category": "CMLL",
+      "eventType": "uncertain",
+      "description": "",
+      "venue": "",
+      "cagematchId": "466986",
+      "cagematchUrl": "",
+      "sources": [],
+      "thumbnail": "https://iv.okcdn.ru/videoPreview?id=22674920049248&type=37&idx=0&scl=4&tkn=5M40sYnlpednlmKMYgcZtRwyeCM&fn=external_8",
+      "sourceThumbnail": "https://iv.okcdn.ru/videoPreview?id=22674920049248&type=37&idx=0&scl=4&tkn=5M40sYnlpednlmKMYgcZtRwyeCM&fn=external_8",
+      "thumbnailSource": "video_source",
+      "scheduled": false,
+      "manual": true,
+      "identificationStatus": "pending_review",
+      "sourceMetadata": {
+        "platform": "okru",
+        "videoId": "18100350093920",
+        "url": "https://ok.ru/video/18100350093920",
+        "title": "CMLL.Martes.De.Glamour.2026.11.10_720p",
+        "profile": "",
+        "publishedAt": "",
+        "duration": "",
+        "description": "",
+        "research": {
+          "confidence": "low",
+          "sources": []
+        }
+      },
+      "createdAt": "2026-12-07T19:46:58Z"
     }
   }
 }
