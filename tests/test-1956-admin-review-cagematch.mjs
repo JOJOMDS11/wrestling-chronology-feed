@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { normalizeCagematchTop100, selectCagematchTop100Candidates, prepareCagematchEventApprovals, syncCagematchEventThenSave } from '../assets/push2fast/cagematch-top100.js';
+import { normalizeCagematchTop100, selectCagematchTop100Candidates, prepareCagematchEventApprovals, syncCagematchEventThenSave, loadCagematchTop100SavedIds, rememberCagematchTop100Saved, filterPreviouslySavedCagematchEvents } from '../assets/push2fast/cagematch-top100.js';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 
@@ -113,6 +113,70 @@ test('Top 100 event approvals accept event-level CAGEMATCH URLs and reject fight
   assert.equal(approved[0].score,8.9);
   assert.equal(approved[0].votes,1200);
   assert.equal(approved[0].sourceUrl,'https://www.cagematch.net/?id=1&nr=12345');
+});
+
+test('Top 100 persists saved CAGEMATCH IDs by list name across repeated uploads', () => {
+  const values = new Map();
+  const storage = {
+    getItem(key) { return values.has(key) ? values.get(key) : null; },
+    setItem(key, value) { values.set(key, String(value)); }
+  };
+  const list = 'Top 100 - only Pay Per Views';
+  assert.deepEqual([...loadCagematchTop100SavedIds(list,storage)],[]);
+  assert.equal(rememberCagematchTop100Saved(list,{
+    cagematchEventId:'401915',event_id:'aew|allin25',company:'aew',
+    date:'2025-07-12',title:'All In',score:9.11,votes:693
+  },storage),true);
+  assert.deepEqual([...loadCagematchTop100SavedIds(list,storage)],['401915']);
+  assert.deepEqual([...loadCagematchTop100SavedIds('Different CAGEMATCH list',storage)],[]);
+});
+
+test('Top 100 detects two All In shows as separate events by company, exact date and CAGEMATCH ID', () => {
+  const records = [
+    {cagematchEventId:'401915',title:'AEW All In Texas',promotion:'All Elite Wrestling',date:'12.07.2025',rating:9.11,votes:693},
+    {cagematchEventId:'374482',title:'AEW All In London 2024',promotion:'All Elite Wrestling',date:'25.08.2024',rating:9.11,votes:720}
+  ];
+  const catalogue = [
+    {id:'allin-texas',company:'aew',_company:'aew',title:'All In',date:'2025-07-12',kind:'ppv'},
+    {id:'allin-london',company:'aew',_company:'aew',title:'All In',date:'2024-08-25',kind:'ppv'}
+  ];
+  const result = selectCagematchTop100Candidates(records,catalogue,[],['aew'],20,row=>row._company+'|'+row.id);
+  assert.deepEqual(result.allEvents.map(item=>item.id),['aew|allin-texas','aew|allin-london']);
+  assert.deepEqual(result.allEvents.map(item=>item.cagematchEventId),['401915','374482']);
+  assert.deepEqual(result.allEvents.map(item=>item.date),['2025-07-12','2024-08-25']);
+});
+
+test('Top 100 checks Oracle event ratings and advances past the previous 20 saved shows', async () => {
+  const values = new Map();
+  const storage = {
+    getItem(key) { return values.has(key) ? values.get(key) : null; },
+    setItem(key, value) { values.set(key, String(value)); }
+  };
+  const candidates = Array.from({length:23},(_,i)=>({
+    id:'wwe|event-'+(i+1),company:'wwe',title:'Event '+(i+1),date:'2025-01-01',
+    cagematchEventId:String(5000+i)
+  }));
+  const R = {
+    jcCall: async (action,{id}) => {
+      assert.equal(action,'event');
+      const index=Number(id.split('-').at(-1));
+      if(index<=20)return {id,cage:{score:8.5,reference:'https://www.cagematch.net/?id=1&nr='+String(5000+index-1)}};
+      throw new Error('Evento não sincronizado');
+    }
+  };
+  const result = await filterPreviouslySavedCagematchEvents(R,candidates,'Top 100 - only Pay Per Views',new Set(),20,storage);
+  assert.equal(result.remoteSaved,20);
+  assert.deepEqual(result.events.map(item=>item.cagematchEventId),['5020','5021','5022']);
+  assert.equal(loadCagematchTop100SavedIds('Top 100 - only Pay Per Views',storage).size,20);
+});
+
+test('Spoiler links skip the confirmation only for administrators', () => {
+  const spoiler = read('../assets/push2fast/spoiler32.js');
+  const core = read('../assets/push2fast/core.js');
+  assert.match(spoiler,/installSpoilerGuard\(isAdmin=\(\)=>false\)/);
+  assert.match(spoiler,/typeof isAdmin==='function'&&isAdmin\(\)/);
+  assert.match(core,/installSpoilerGuard\(\(\)=>jojoIsAdmin\(\)\)/);
+  assert.doesNotMatch(core,/^installSpoilerGuard\(\);/m);
 });
 
 test('Royal Rumble curator hides participant rows and keeps the approval flow explicit', () => {
