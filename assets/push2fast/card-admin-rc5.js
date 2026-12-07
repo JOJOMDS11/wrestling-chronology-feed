@@ -62,10 +62,13 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
     try{
      await R.jojoAccount('community_rc5_approve',{...draft,preview:data.token,verified:true});
      if(active()){preview.textContent='Card salvo.';await onSaved();}
-    }catch(e){if(active())preview.append(el('p',e.message,'jc-warn'));}
+    }catch(e){if(active()){preview.append(el('p',e.message,'jc-warn'));save.disabled=false;}}
    });
    preview.replaceChildren(el('strong',({complete:'Card completo',announced:'Card anunciado',partial:'Card parcial'})[data.state]+' · '+data.changes.length+' lutas na prévia'),list,save);
-  }catch(e){if(active())preview.textContent=e.message;}
+  }catch(e){if(active()){
+   if(quickReview){preview.replaceChildren(el('p','Não foi possível preparar a prévia: '+(e?.message||String(e)),'jc-warn'),button('Tentar prévia novamente',()=>previewBtn.click()));}
+   else preview.textContent=e.message;
+  }}
   finally{previewBtn.disabled=false;}
  });
  importBox.addEventListener('input',()=>preview.replaceChildren());
