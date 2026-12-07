@@ -40,6 +40,13 @@ test('Top 100 matching searches the Library first and skips only existing CAGEMA
   assert.equal(result.ambiguous,0);
 });
 
+test('Top 100 resolves NXT-labelled events to the NXT sub-catalogue even when CAGEMATCH credits WWE', () => {
+  const records = [{cagematchEventId:'77',title:'NXT TakeOver Toronto',promotion:'World Wrestling Entertainment',date:'01.01.2025',rating:8.4,votes:900}];
+  const catalogue = [{id:'nxt-1',company:'nxt',title:'NXT TakeOver Toronto',date:'2025-01-01',kind:'ppv'}];
+  const result = selectCagematchTop100Candidates(records,catalogue,[],['wwe','nxt'],20);
+  assert.deepEqual(result.events.map(item=>item.id),['nxt-1']);
+});
+
 test('Top 100 batches cap each round at 20 and report all remaining candidates', () => {
   const records = Array.from({length:25},(_,i)=>({
     cagematchEventId:String(2000+i),title:'Event '+i,promotion:'WWE',
