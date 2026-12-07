@@ -462,7 +462,6 @@ function mountRatingsFree(R,host){
             detail.reason||detail.error||''
           ].filter(Boolean).join(' · '),'jc-note'));
           if(out.state==='local_disabled'||out.state==='paused'){
-            failures++;
             publishText.textContent=out.state==='local_disabled'
               ?'A publicação foi interrompida: as bases locais foram desativadas.'
               :'A publicação foi interrompida pela pausa global.';
