@@ -24,6 +24,23 @@ class HistoricalTests(unittest.TestCase):
    with patch.object(h,'nv_public',side_effect=PermissionError) as f:
     a=h.run(r,True);b=h.run(r,True);self.assertEqual(f.call_count,1);self.assertGreater(a['nvPauseUntil'],0);self.assertFalse(b['references'])
 
+class LuchaEpisodeTests(unittest.TestCase):
+ def test_episode_identifier_formats(self):
+  self.assertEqual(h.lucha_episode_key('S04E21 · Ultima Lucha Cuatro - Part 1'),(4,21))
+  self.assertEqual(h.lucha_episode_key('Lucha Underground 4x21 - Ultima Lucha Cuatro Part 1'),(4,21))
+  self.assertEqual(h.lucha_episode_key('Lucha Underground Season 4 Episode 21'),(4,21))
+  self.assertIsNone(h.lucha_episode_key('Lucha Underground Ultima Lucha Cuatro'))
+ def test_episode_queries_are_specific_and_other_companies_unchanged(self):
+  self.assertEqual(len(h.historical_search_queries({'company':'lucha','title':'S04E21 · Ultima Lucha Cuatro','date':'2018-10-31'})),3)
+  self.assertIn('S04E21',h.historical_search_queries({'company':'lucha','title':'S04E21','date':'2018-10-31'})[0])
+  self.assertEqual(h.historical_search_queries({'company':'njpw','title':'Power Struggle','date':'2018-11-03'}),['NJPW Power Struggle 2018-11-03'])
+ def test_lucha_match_uses_episode_numbers(self):
+  target={'company':'lucha','title':'S04E21 · Ultima Lucha Cuatro - Part 1','date':'2018-10-31'}
+  self.assertTrue(h.same(target,{'title':'Lucha Underground 4x21 - Ultima Lucha Cuatro Part 1'}))
+  self.assertTrue(h.same(target,{'title':'Lucha Underground Season 4 Episode 21 - Ultima Lucha Cuatro'}))
+  self.assertFalse(h.same(target,{'title':'Lucha Underground 4x20 - Seven to Survive'}))
+  self.assertFalse(h.same(target,{'title':'Lucha Underground 4x21 - Ultima Lucha Cuatro Part 1 2018-11-07'}))
+
 class ScopeTests(unittest.TestCase):
  def test_profile_search_and_separation(self):
   with tempfile.TemporaryDirectory() as d:

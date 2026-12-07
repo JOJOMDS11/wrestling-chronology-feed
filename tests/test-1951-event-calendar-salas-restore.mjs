@@ -59,8 +59,9 @@ test('SALAS creates a simple friend room with only its name; videos are selected
 
 test('PPVs ended by auto-close move to the public archive and are removed from active offers', () => {
   assert.match(ppv, /function isArchivedProduct\(product\)/);
-  assert.match(ppv, /archiveView\?archivedProducts:activeProducts/);
-  assert.match(ppv, /Arquivos/);
+  assert.ok(ppv.includes("activeProducts=orderedProducts(products.filter(product=>!isArchivedProduct(product)))"));
+  assert.ok(!ppv.includes("archiveView"));
+  assert.ok(!ppv.includes("▣ Arquivos"));
   assert.match(server, /e\.watch_ended_at, e\.archived_at/);
   assert.match(server, /e\.access_close_at<=NOW\(\)/);
   assert.match(server, /e\.watch_ended_at IS NOT NULL OR e\.archived_at IS NOT NULL/);

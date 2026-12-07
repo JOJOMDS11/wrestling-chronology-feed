@@ -7,7 +7,7 @@
   if (!panel || !content || !tab) return;
   const PAGE_SIZE = 5;
   const requestedProductId = new URLSearchParams(location.search).get('ppv_product') || '';
-  let products = [], accesses = [], page = 1, view = 'cards', archiveView = false, timer = null, refreshTimer = null;
+  let products = [], accesses = [], page = 1, view = 'cards', categoryFilter = 'all', timer = null, refreshTimer = null;
   let favoriteCompanyState = window.__jojoFavoriteCompanies || {memberId:'',codes:[],labels:[],shows:[]};
 
   const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -199,7 +199,11 @@
         fetch('./updates.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():({events:[]})).catch(()=>({events:[]})),
         fetch(VENDAS+'/api/library/events/catalog?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():({events:[]})).catch(()=>({events:[]}))
       ]);
-      products=catalog.products||[]; accesses=mine.access||[];
+      products=(catalog.products||[]).map(product=>({
+        ...product,
+        image_url:product.image_url||product.product_image_url||'',
+        poster_url:product.poster_url||product.event_poster_url||product.product_image_url||product.image_url||''
+      })); accesses=mine.access||[];
       // Keep purchased events visible even after an offer is paused or removed from the sale catalog.
       for(const access of accesses){
         if(!access.event_id || products.some(p=>String(p.event_id||'')===String(access.event_id)))continue;
@@ -252,51 +256,75 @@
     const stamp=new Date(raw).getTime();
     return Number.isFinite(stamp)?stamp:Number.MAX_SAFE_INTEGER;
   }
-  function orderedProducts(rows, archived=false) {
+  function orderedProducts(rows) {
     return rows.slice().sort((a,b)=>{
-      if(!archived&&!!a.featured!==!!b.featured)return a.featured?-1:1;
       const delta=eventOrderStamp(a)-eventOrderStamp(b);
-      if(delta)return archived?-delta:delta;
+      if(delta)return delta;
+      if(!!a.featured!==!!b.featured)return a.featured?-1:1;
       return String(a.event_title||a.name||'').localeCompare(String(b.event_title||b.name||''),'pt-BR');
     });
+  }
+  function productCategory(product){
+    if(product?.billing_type==='subscription')return 'subscription';
+    const explicit=String(product?.event_type||product?.event_kind||'').toLowerCase();
+    const text=[product?.event_title,product?.name,product?.description].join(' ').toLowerCase();
+    return ['ppv','ple','premium_live_event','premium live event'].includes(explicit)||/\b(ppv|pay per view|premium live event|ple)\b/.test(text)?'ppv':'weekly';
+  }
+  function matchesCategory(product,key){
+    if(key==='all')return true;
+    if(key==='free')return Number(product?.price_cents||0)<=0;
+    return productCategory(product)===key;
   }
   function render() {
     clearInterval(timer); content.replaceChildren();
     const activeProducts=orderedProducts(products.filter(product=>!isArchivedProduct(product)));
-    const archivedProducts=orderedProducts(products.filter(isArchivedProduct),true);
-    const visibleProducts=archiveView?archivedProducts:activeProducts;
-    const toolbar=document.createElement('div'); toolbar.className='jojo-ppv-toolbar';
+    const visibleProducts=activeProducts.filter(product=>matchesCategory(product,categoryFilter));
+    const toolbar=document.createElement('div');toolbar.className='jojo-ppv-toolbar';
     const count=document.createElement('span');
-    count.textContent=archiveView
-      ? archivedProducts.length+' evento(s) nos arquivos'
-      : activeProducts.length+' oferta(s) disponível(is)';
-    const toggles=document.createElement('div'); toggles.className='jojo-ppv-view-toggle';
-    for(const [mode,label] of [['active','● Ativos ('+activeProducts.length+')'],['archive','▣ Arquivos ('+archivedProducts.length+')'],['cards','▦ Capas'],['list','☷ Lista']]){
-      const b=document.createElement('button');b.type='button';b.textContent=label;
-      const selected=mode==='active'?!archiveView:mode==='archive'?archiveView:view===mode;
-      b.setAttribute('aria-pressed',String(selected));
-      b.addEventListener('click',()=>{
-        if(mode==='active'||mode==='archive'){archiveView=mode==='archive';page=1;}
-        else {view=mode;try{localStorage.setItem('jojo_ppv_view',view)}catch(_){}}
-        render();
-      });
+    count.textContent=categoryFilter==='all'
+      ?activeProducts.length+' oferta(s) disponível(is)'
+      :visibleProducts.length+' de '+activeProducts.length+' oferta(s)';
+    const toggles=document.createElement('div');toggles.className='jojo-ppv-view-toggle';
+    const categories=[
+      ['all','Todas',activeProducts.length],
+      ['ppv','PPVs',activeProducts.filter(p=>productCategory(p)==='ppv').length],
+      ['weekly','Semanais',activeProducts.filter(p=>productCategory(p)==='weekly').length],
+      ['free','Grátis',activeProducts.filter(p=>Number(p.price_cents||0)<=0).length],
+      ['subscription','Assinaturas',activeProducts.filter(p=>p.billing_type==='subscription').length]
+    ];
+    for(const [key,label,total] of categories){
+      const b=document.createElement('button');b.type='button';b.textContent=label+' ('+total+')';
+      b.setAttribute('aria-pressed',String(categoryFilter===key));
+      b.addEventListener('click',()=>{categoryFilter=key;page=1;render();});
       toggles.append(b);
     }
-    toolbar.append(count,toggles); content.append(toolbar);
+    const viewToggles=document.createElement('div');viewToggles.className='jojo-ppv-view-toggle jojo-ppv-layout-toggle';
+    for(const [mode,label] of [['cards','▦ Capas'],['list','☷ Lista']]){
+      const b=document.createElement('button');b.type='button';b.textContent=label;
+      b.setAttribute('aria-pressed',String(view===mode));
+      b.addEventListener('click',()=>{view=mode;try{localStorage.setItem('jojo_ppv_view',view)}catch(_){}render();});
+      viewToggles.append(b);
+    }
+    toolbar.append(count,toggles,viewToggles);content.append(toolbar);
     if(!visibleProducts.length){
       const empty=document.createElement('div');empty.className='jojo-ppv-empty';
-      empty.textContent=archiveView
-        ? 'Nenhum PPV encerrado foi arquivado ainda. Eventos concluídos aparecerão aqui automaticamente.'
-        : 'Ainda não há eventos ou assinaturas publicados.';
-      content.append(empty);
-      return;
+      empty.textContent=categoryFilter==='all'
+        ?'Ainda não há eventos ou assinaturas publicados.'
+        :categoryFilter==='free'
+          ?'Nenhuma oferta gratuita disponível no momento.'
+          :categoryFilter==='subscription'
+            ?'Nenhum plano de assinatura publicado no momento.'
+            :categoryFilter==='ppv'
+              ?'Nenhum PPV disponível no momento.'
+              :'Nenhum show semanal disponível no momento.';
+      content.append(empty);return;
     }
-    const max=Math.max(1,Math.ceil(visibleProducts.length/PAGE_SIZE)); page=Math.min(page,max);
+    const max=Math.max(1,Math.ceil(visibleProducts.length/PAGE_SIZE));page=Math.min(page,max);
     const slice=visibleProducts.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE);
     const grid=document.createElement('div');grid.className=view==='cards'?'jojo-ppv-grid':'jojo-ppv-list';
     slice.forEach(product=>grid.append(makeCard(product)));
     content.append(grid);
-    const pager=document.createElement('nav');pager.className='jojo-ppv-pager';pager.setAttribute('aria-label','Paginação dos PPVs');
+    const pager=document.createElement('nav');pager.className='jojo-ppv-pager';pager.setAttribute('aria-label','Paginação da Loja');
     const prev=document.createElement('button');prev.type='button';prev.textContent='← Anterior';prev.disabled=page<=1;prev.addEventListener('click',()=>{page--;render()});
     const label=document.createElement('span');label.textContent='Página '+page+' de '+max;
     const next=document.createElement('button');next.type='button';next.textContent='Próxima →';next.disabled=page>=max;next.addEventListener('click',()=>{page++;render()});

@@ -2,14 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const [html,live,ppvAdmin,community,account,ppv,chatBackend]=await Promise.all([
+const [html,live,ppvAdmin,community,account,ppv,chatBackend,partialMatches,garimpo]=await Promise.all([
   readFile(new URL('../index.html',import.meta.url),'utf8'),
   readFile(new URL('../assets/push2fast/live.js',import.meta.url),'utf8'),
   readFile(new URL('../assets/push2fast/ppv-admin.js',import.meta.url),'utf8'),
   readFile(new URL('../assets/push2fast/community.js',import.meta.url),'utf8'),
   readFile(new URL('../assets/push2fast/account.js',import.meta.url),'utf8'),
   readFile(new URL('../assets/push2fast/ppv.js',import.meta.url),'utf8'),
-  readFile(new URL('../jojo_chat.py',import.meta.url),'utf8')
+  readFile(new URL('../jojo_chat.py',import.meta.url),'utf8'),
+  readFile(new URL('../assets/push2fast/partial-matches.js',import.meta.url),'utf8'),
+  readFile(new URL('../assets/push2fast/garimpo.js',import.meta.url),'utf8')
 ]);
 
 test('JOJO Live only exposes player and public chat when a real active event has an event-scoped playable source',()=>{
@@ -37,7 +39,7 @@ test('PPV event creation shows actual brand logos and repairs the known NXT date
   assert.match(ppvAdmin,/api\/library\/ppv-admin\/events\/save/);
   assert.match(ppvAdmin,/api\/library\/ppv-admin\/products\/save/);
   assert.match(html,/jojo-ppv-brand-preset img/);
-  assert.match(html,/ppv-admin\.js\?v=20261207logosnxt52/);
+  assert.match(html,/ppv-admin\.js\?v=20261207storegarimpo53/);
 });
 
 test('Store counts unseen individual offers until the member opens the Store tab',()=>{
@@ -45,7 +47,7 @@ test('Store counts unseen individual offers until the member opens the Store tab
   assert.match(ppv,/map\(p=>String\(p\.id\|\|eventKey\(p\)\)\)/);
   assert.doesNotMatch(ppv,/if\(!Object\.keys\(seen\)\.length\)\{ids\.forEach/);
   assert.match(ppv,/if\(markSeen\)\{ids\.forEach/);
-  assert.match(html,/ppv\.js\?v=20261207storecount52/);
+  assert.match(html,/ppv\.js\?v=20261207storegarimpo53/);
 });
 
 test('community profile list filters offline members for non-admin roles only',()=>{
@@ -55,4 +57,49 @@ test('community profile list filters offline members for non-admin roles only',(
   assert.match(community,/const visible=members\.filter\(m=>m&&m\.active!==false&&\(isAdmin\|\|m\.online===true\)\)/);
 });
 
-console.log('PASS: Live broadcast visibility, PPV promotion presets, weekly date guard and member visibility.');
+
+test('offer editing is wired and brand shortcut artwork is reused by offers',()=>{
+  assert.match(ppvAdmin,/function openProductDialog\(product\)/);
+  assert.match(ppvAdmin,/function syncEditMode\(\)/);
+  assert.match(ppvAdmin,/data-edit-product/);
+  assert.match(ppvAdmin,/poster\.value=logo/);
+  assert.match(ppvAdmin,/scope==='event'\?state\.events\.find/);
+  assert.match(ppvAdmin,/function renderProducts\(\)[\s\S]*const image=httpsUrl\(p\.image_url\|\|p\.event_poster_url\|\|p\.poster_url\|\|event\?\.poster_url/);
+});
+test('Store removes Archives and exposes all requested product categories in chronological order',()=>{
+  assert.match(ppv,/categoryFilter = 'all'/);
+  for(const name of ['Todas','PPVs','Semanais','Grátis','Assinaturas'])assert.ok(ppv.includes(name));
+  assert.doesNotMatch(ppv,/▣ Arquivos/);
+  assert.doesNotMatch(ppv,/archiveView/);
+  assert.match(ppv,/product_image_url/);
+  assert.match(ppv,/image_url:product\.image_url\|\|product\.product_image_url/);
+  assert.match(ppv,/const delta=eventOrderStamp\(a\)-eventOrderStamp\(b\)/);
+});
+test('Ao Vivo badge checks the actual Oracle active state instead of counting scheduled shows',()=>{
+  assert.match(live,/const state=await \(0,__jojoRuntime\.jojoAccount\)\('live_state'\)/);
+  assert.match(live,/state\?\.active===true/);
+  assert.match(live,/jl171Sources/);
+  const badge=live.slice(live.indexOf('async function jojoLiveNavBadge()'),live.indexOf('\nfunction jojoClearLive'));
+  assert.doesNotMatch(badge,/jojoLiveAgenda/);
+});
+test('CAGEMATCH large batch request gets a scoped size exception only',()=>{
+  assert.match(chatBackend,/size > max_size/);
+  assert.match(chatBackend,/action\.endswith\('ratings_cagematch_stats_scan'\)/);
+  assert.match(chatBackend,/max_size = 524288/);
+});
+test('historical candidates have Google rating research and persistent URL exclusions',()=>{
+  const historical=partialMatches;
+  assert.match(historical,/Google · nota CAGEMATCH/);
+  assert.match(historical,/Google · nota WON/);
+  assert.match(historical,/Excluir fonte definitivamente/);
+  assert.match(historical,/JOJO-HISTORICAL-SOURCE-V2/);
+  assert.match(historical,/legacyHistoricalCandidateKey/);
+});
+test('Garimpo defaults to all companies and years and has an episode-aware Lucha preset',()=>{
+  assert.match(garimpo,/co\.value=''/);
+  assert.match(garimpo,/yr\.value=''/);
+  assert.match(garimpo,/Lucha Underground · episódios S1–S4/);
+  assert.match(garimpo,/round-robin companies/i);
+});
+
+console.log('PASS: Live badge, PPV editing/categories, CAGEMATCH batch size, collector research/exclusions and Garimpo defaults.');

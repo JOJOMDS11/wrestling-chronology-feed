@@ -97,7 +97,7 @@ assert.ok(ui.includes('addThumb(row, item.cover_url'), 'shared queue items must 
 assert.ok(css.includes('.jwpm-lobby-grid') && css.includes('.jwpm-search-result'), 'Watch Party redesign styles are incomplete');
 assert.ok(playerCss.includes('.j20-player-left .actions .act') && playerCss.includes('.st11-source-strip') && playerCss.includes('.j20-player-right #videoSubtitle'), 'player readability stylesheet is incomplete');
 assert.ok(index.includes('player-readable.css?v=20261205r3') && index.includes('base.css?v=192'), 'Library must load the current readability and member-admin stylesheets');
-assert.ok(index.includes('watchparty-ui.css?v=20261206megapatch1') && /core\.js\?v=(20261206hostsync1|20261206bugreports1|20261207ratingsadminqueue1|20261207ratingsinline2|20261207wrestlefileaudit1|20261207cagematchstats1|20261207cagematchbatch2|20261207cagematchbatch2live1|20261207complete52b)/.test(index), 'Library must load the simplified room form and current account module');
+assert.ok(index.includes('watchparty-ui.css?v=20261206megapatch1') && /core\.js\?v=(20261206hostsync1|20261206bugreports1|20261207ratingsadminqueue1|20261207ratingsinline2|20261207wrestlefileaudit1|20261207cagematchstats1|20261207cagematchbatch2|20261207cagematchbatch2live1|20261207complete52b|20261207storegarimpo53)/.test(index), 'Library must load the simplified room form and current account module');
 assert.ok(index.includes('id="jojoCommunityInviteCount"') && index.includes('id="jojoCommunityInvites"'), 'Community must show the member invitation counter and section');
 assert.ok(account.includes('jojoCommunityInviteHistory') && account.includes('createdAccounts'), 'member referral view must include the invited-account history');
 assert.ok(account.includes('remaining<=0'), 'the Community invite counter must disappear when no slots remain');
@@ -181,7 +181,7 @@ assert.ok(!memberBackend.includes('external player links are admin-only') &&
   watchPartyBackend.includes("item_type == 'external' and room['host_id'] != member_id and not admin") &&
   watchPartyBackend.includes('Somente o anfitrião da sala pode adicionar links externos.'),
   'only the room host or an administrator may add external links; backend enforces room ownership');
-assert.ok(/core\.js\?v=(20261206hostsync1|20261206bugreports1|20261207ratingsadminqueue1|20261207ratingsinline2|20261207wrestlefileaudit1|20261207cagematchstats1|20261207cagematchbatch2|20261207cagematchbatch2live1|20261207complete52b)/.test(index) && index.includes('watchparty-ui.css?v=20261206megapatch1'), 'Library must bust cache for the simplified room creation form');
+assert.ok(/core\.js\?v=(20261206hostsync1|20261206bugreports1|20261207ratingsadminqueue1|20261207ratingsinline2|20261207wrestlefileaudit1|20261207cagematchstats1|20261207cagematchbatch2|20261207cagematchbatch2live1|20261207complete52b|20261207storegarimpo53)/.test(index) && index.includes('watchparty-ui.css?v=20261206megapatch1'), 'Library must bust cache for the simplified room creation form');
 assert.ok(ppvAdmin.includes("eventStamp(a)-eventStamp(b)") && !ppvAdmin.includes("liveA-liveB"),
   'PPV administration must sort every upcoming show strictly by its scheduled date and time');
 assert.ok(watchHtml.includes('watchparty-ui.css?v=20261206megapatch1') && ppv.includes("watchparty-ui.js?v=20261206hostsync1"), 'standalone JOJO WATCH must load the updated shared Watch Party module');
@@ -214,7 +214,7 @@ assert.ok(archiveApi.includes("if not detail.get('files') or not detail.get('wre
 assert.ok(archiveApi.includes("'videoFileCount': len(detail['files'])"), 'Archive search results must report the count of actual video files');
 assert.ok(garimpo.includes('search.bilibili.com/all?keyword='), 'Garimpo must expose Bilibili public search shortcuts');
 assert.ok(adminPanels.includes("['with_video','Eventos com vídeo']") && adminPanels.includes("['without_video','Eventos sem vídeo']"), 'cover audit must filter events with/without video');
-assert.ok(ppvStorefront.includes('function orderedProducts(rows, archived=false)') && ppvStorefront.includes('eventOrderStamp'), 'PPV catalog must sort upcoming events chronologically');
+assert.ok(ppvStorefront.includes('function orderedProducts(rows)') && ppvStorefront.includes('eventOrderStamp'), 'PPV catalog must sort upcoming events chronologically');
 assert.ok(ppvLibraryBackend.includes('ppvEndedWatchSweepTimer') && ppvLibraryBackend.includes('AS event_ended'), 'JOJOVENDAS must sweep ended Watch events and expose ended entitlements');
 assert.ok(ppvLibraryBackend.includes('página JOJO WATCH não está mais disponível'), 'ended Watch event pages must return a closed state');
 assert.ok(ppvAdminUi.includes('currentGrants=grants.filter(g=>g.event_ended!==true)'), 'ended event grants must disappear from active access filters');
