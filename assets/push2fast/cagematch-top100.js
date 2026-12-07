@@ -410,7 +410,8 @@ export function mountCagematchTop100(R,host){
    const catalog=await loadCatalog(R,records,status);
    const batch=selectCagematchTop100Candidates(records,catalog,existing.rows||[],R.codes||[],20,R.watchId,savedIds);
    
-   const missingStored=saveCagematchTop100Missing(listName,batch.missingEvents);\n   missingRows=loadCagematchTop100Missing(listName);
+   const missingStored=saveCagematchTop100Missing(listName,batch.missingEvents);
+   missingRows=loadCagematchTop100Missing(listName);
    drawMissing();
    missingTab.textContent='Fora do acervo ('+missingRows.length+')';
    batch.missingPersistenceWarning=!missingStored;
