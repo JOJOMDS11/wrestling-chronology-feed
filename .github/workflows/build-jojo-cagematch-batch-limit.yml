@@ -1,0 +1,45 @@
+name: Build JOJO CAGEMATCH batch limit Oracle X3 installer
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'jojo_chat.py'
+      - 'oracle/jojo-cagematch-batch-limit/**'
+      - '.github/workflows/build-jojo-cagematch-batch-limit.yml'
+  pull_request:
+    paths:
+      - 'jojo_chat.py'
+      - 'oracle/jojo-cagematch-batch-limit/**'
+      - '.github/workflows/build-jojo-cagematch-batch-limit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate Python and installer
+        run: |
+          python -m py_compile jojo_chat.py
+          bash -n oracle/jojo-cagematch-batch-limit/install-cagematch-batch-limit.sh
+      - name: Build Oracle ZIP
+        run: |
+          set -euo pipefail
+          mkdir -p dist/jojo-cagematch-batch-limit
+          cp jojo_chat.py oracle/jojo-cagematch-batch-limit/install-cagematch-batch-limit.sh oracle/jojo-cagematch-batch-limit/README.md dist/jojo-cagematch-batch-limit/
+          chmod 755 dist/jojo-cagematch-batch-limit/install-cagematch-batch-limit.sh
+          cd dist
+          zip -qr jojo-cagematch-batch-limit-oracle.zip jojo-cagematch-batch-limit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jojo-cagematch-batch-limit-oracle
+          path: dist/jojo-cagematch-batch-limit-oracle.zip
+          if-no-files-found: error
+          retention-days: 30
