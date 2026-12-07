@@ -1,7 +1,7 @@
 // Runtime cache keys include the current synchronous Ratings publication flow and retry-safe checks.
 import {selectiveCompanies} from './selective40.js?v=20261206selective404fix1';
-import {installSpoilerGuard} from './spoiler32.js?v=20261207top100cardedit1';
-import {mountAdmin1937} from './admin1937.js?v=20261207top100cardedit1';
+import {installSpoilerGuard} from './spoiler32.js?v=20261207wikicardpaste1';
+import {mountAdmin1937} from './admin1937.js?v=20261207wikicardpaste1';
 import {installShare,incomingLink} from './share.js?v=20116';
 import {installGarimpo} from './garimpo.js?v=20261207storegarimpo53';
 import {installPartial} from './partial-matches.js?v=20261207storegarimpo53';
@@ -13,7 +13,7 @@ import {create_catalogue} from './catalogue.js?v=20261206playernotesupcoming1';
 import {create_editor_audit} from './editor-audit.js?v=20261206ppvmissingeditor1';
 import {create_live} from './live.js?v=20261207storegarimpo53';
 import {create_account} from './account.js?v=20261207cagematchbatch2';
-import {create_community} from './community.js?v=20261207top100cardedit1';
+import {create_community} from './community.js?v=20261207wikicardpaste1';
 
 (function(){'use strict';
 const __jojoRuntime={
