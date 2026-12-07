@@ -181,7 +181,7 @@ assert.ok(!memberBackend.includes('external player links are admin-only') &&
   watchPartyBackend.includes("item_type == 'external' and room['host_id'] != member_id and not admin") &&
   watchPartyBackend.includes('Somente o anfitrião da sala pode adicionar links externos.'),
   'only the room host or an administrator may add external links; backend enforces room ownership');
-assert.ok(/core\.js\?v=(20261206hostsync1|20261206bugreports1|20261207ratingsadminqueue1|20261207ratingsinline2|20261207wrestlefileaudit1|20261207cagematchstats1|20261207cagematchbatch2|20261207cagematchbatch2live1|20261207complete52b|20261207storegarimpo53|20261207wikicardpaste1)/.test(index) && index.includes('watchparty-ui.css?v=20261206megapatch1'), 'Library must bust cache for the simplified room creation form');
+assert.ok(/core\.js\?v=(20261206hostsync1|20261206bugreports1|20261207ratingsadminqueue1|20261207ratingsinline2|20261207wrestlefileaudit1|20261207cagematchstats1|20261207cagematchbatch2|20261207cagematchbatch2live1|20261207complete52b|20261207storegarimpo53|20261207wikicardpaste1|20261207cagematchstats2)/.test(index) && index.includes('watchparty-ui.css?v=20261206megapatch1'), 'Library must bust cache for the simplified room creation form');
 assert.ok(ppvAdmin.includes("eventStamp(a)-eventStamp(b)") && !ppvAdmin.includes("liveA-liveB"),
   'PPV administration must sort every upcoming show strictly by its scheduled date and time');
 assert.ok(watchHtml.includes('watchparty-ui.css?v=20261206megapatch1') && ppv.includes("watchparty-ui.js?v=20261206hostsync1"), 'standalone JOJO WATCH must load the updated shared Watch Party module');
