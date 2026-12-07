@@ -77,7 +77,7 @@ test('Ratings FREE distinguishes direct publication from saved approvals and exp
   assert.match(ratings, /Aprovação e publicação direta concluídas/);
   assert.match(ratings, /nenhuma nota nova foi confirmada nos cards/);
   assert.match(ratings, /PUBLICAR DIRETO/);
-  assert.match(ratings, /ratings_publish_approved/);
+  assert.match(ratings, /ratings_publish_plan/);
   assert.match(ratings, /ratings_status/);
 });
 
