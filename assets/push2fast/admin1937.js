@@ -1,4 +1,4 @@
-import {mountSourceReview} from './admin-mega21.js?v=20261206ratingsdirect1';
+import {mountSourceReview} from './admin-mega21.js?v=20261207ratingsadminqueue1';
 import {mountCardsRC7} from './cards-admin-rc7.js?v=2026120242';
 import {mountNotesRC6} from './notes-rc6.js?v=20261206ratingsdirect1';
 import {openSync,queueCard} from './legend-sync.js?v=2026120242';
