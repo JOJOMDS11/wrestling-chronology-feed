@@ -17,6 +17,92 @@ export function normalizeCardCandidateMatches(matches){
  }));
 }
 
+
+const wikiClean=value=>String(value??'').replace(/[\u200b-\u200d\ufeff\u00a0]/g,' ')
+ .replace(/\[\s*\d+\s*\]/g,'').replace(/\[\s*[a-z]\s*\]/gi,'')
+ .replace(/\s+/g,' ').trim();
+const wikiResultToMatch=value=>wikiClean(value)
+ .replace(/\s+(?:defeated|def\.|beat|beats|won against)\s+/i,' vs. ')
+ .replace(/\s+versus\s+/i,' vs. ')
+ .replace(/\s{2,}/g,' ').trim();
+const wikiMatchLike=value=>/\b(?:vs\.?|versus|defeated|def\.|beat|beats)\b/i.test(value)||
+ /\b(?:royal rumble|battle royal|battle royale|triple threat|fatal four|four[- ]way|six[- ]man|eight[- ]man|ladder match|steel cage|hell in a cell|elimination chamber|money in the bank|tag team match|singles match|tornado tag|iron man match|gauntlet match|casket match|last man standing|tables match|tlc match)\b/i.test(value);
+function wikiHeaderIndexes(headers){
+ const cleanHeaders=headers.map(value=>wikiClean(value).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim());
+ let match=cleanHeaders.findIndex(value=>/\b(matches?|bouts?|fights?|lutas?|combates?)\b/.test(value));
+ let result=false;
+ if(match<0){match=cleanHeaders.findIndex(value=>/\b(results?)\b/.test(value));result=match>=0;}
+ const stipulation=cleanHeaders.findIndex(value=>/\b(stipulations?|match type|type|format)\b/.test(value));
+ return {match,stipulation,result};
+}
+function wikiRowsToMatches(headers,rows){
+ const indexes=wikiHeaderIndexes(headers);
+ if(indexes.match<0)return [];
+ const out=[];
+ for(const row of rows){
+  const cells=Array.isArray(row)?row:[];
+  const label=wikiClean(cells[indexes.match]||'');
+  if(!label||/^(?:match|matches|results?|stipulations?|time|times|date|winner)$/i.test(label))continue;
+  if(!wikiMatchLike(label))continue;
+  const stipulation=indexes.stipulation>=0?wikiClean(cells[indexes.stipulation]||''):'';
+  const cleanLabel=indexes.result?wikiResultToMatch(label):label;
+  if(!cleanLabel)continue;
+  out.push({label:cleanLabel,...(stipulation?{stipulation}:{})});
+ }
+ return out;
+}
+function wikiParseHtmlTables(html){
+ if(!html||typeof DOMParser!=='function')return [];
+ try{
+  const doc=new DOMParser().parseFromString(String(html),'text/html');
+  for(const table of doc.querySelectorAll('table')){
+   const rows=[...table.rows].map(row=>[...row.cells].map(cell=>wikiClean(cell.textContent)));
+   if(!rows.length)continue;
+   let headerIndex=rows.findIndex((row,index)=>[...table.rows[index].cells].some(cell=>cell.tagName==='TH')&&wikiHeaderIndexes(row).match>=0);
+   if(headerIndex<0)continue;
+   const matches=wikiRowsToMatches(rows[headerIndex],rows.slice(headerIndex+1));
+   if(matches.length)return matches;
+  }
+ }catch{}
+ return [];
+}
+export function parseWikipediaCardPaste(text,html=''){
+ const fromHtml=wikiParseHtmlTables(html);
+ if(fromHtml.length)return normalizeCardCandidateMatches(fromHtml);
+ const lines=String(text??'').replace(/\r/g,'').split('\n').map(value=>value.trim()).filter(Boolean);
+ for(let index=0;index<lines.length;index++){
+  const line=lines[index];
+  if(line.includes('\t')){
+   const headers=line.split('\t').map(wikiClean);
+   const next=lines.slice(index+1).filter(value=>value.includes('\t')).map(value=>value.split('\t').map(wikiClean));
+   const matches=wikiRowsToMatches(headers,next);
+   if(matches.length)return normalizeCardCandidateMatches(matches);
+  }
+  if(line.startsWith('|')){
+   const headers=line.split('|').map(wikiClean).filter(Boolean);
+   const next=lines.slice(index+1).filter(value=>value.startsWith('|')&&!/^\|[\s|:-]+\|?$/.test(value))
+    .map(value=>value.split('|').map(wikiClean).filter(Boolean));
+   const matches=wikiRowsToMatches(headers,next);
+   if(matches.length)return normalizeCardCandidateMatches(matches);
+  }
+ }
+ const out=[];
+ for(const raw of lines){
+  let line=wikiClean(raw)
+   .replace(/^\s*(?:\d{1,3}[.)]\s*|[#*•▪‣–—-]\s*)/,'')
+   .replace(/\s+\((?:\d{1,2}:\d{2}(?::\d{2})?|\d{1,2}\s*min(?:utes?)?)\)\s*$/i,'')
+   .trim();
+  if(!line||/^(?:match card|card of matches|results?|stipulations?|no\.?|match|matches|time|times)$/i.test(line))continue;
+  if(!wikiMatchLike(line))continue;
+  out.push({label:wikiResultToMatch(line)});
+ }
+ const seen=new Set();
+ return normalizeCardCandidateMatches(out).filter(item=>{
+  const key=item.label.toLowerCase()+'|'+String(item.stipulation||'').toLowerCase();
+  if(seen.has(key))return false;seen.add(key);return true;
+});
+}
+
 export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=>{},onVideos,onEdit,initial,initialMatches,initialSource,rumbleMode=false,quickReview=false}){
  const panel=el('details','','jc-panel rc5-card-admin');
  panel.append(el('summary',quickReview?'Prévia rápida do card':'Revisar card e notas'));
@@ -46,6 +132,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
  const complete=field(importBox,'Conferi que a fonte contém o card integral');complete.type='checkbox';
  const expected=field(importBox,'Total de lutas confirmado pela fonte');expected.type='number';expected.min=1;expected.max=60;expected.hidden=true;expected.parentElement.hidden=true;
  complete.onchange=()=>{expected.hidden=!complete.checked;expected.parentElement.hidden=!complete.checked;};
+ const inlineEditor=el('section','','rc5-inline-match-editor');
  const preview=el('div','','rc5-preview');preview.setAttribute('aria-live','polite');
  const previewBtn=button('Gerar prévia',async()=>{
   if(previewBtn.disabled||!active())return;
@@ -86,6 +173,10 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   finally{previewBtn.disabled=false;}
  });
  importBox.addEventListener('input',()=>preview.replaceChildren());
+ input.addEventListener('change',()=>{
+  try{renderMatchEditor(normalizeCardCandidateMatches(JSON.parse(input.value)),inlineEditor,false);}
+  catch{inlineEditor.replaceChildren();}
+ });
  importBox.append(schema,inlineEditor,previewBtn,preview);panel.append(importBox);
  if(quickReview){importBox.hidden=true;previewBtn.hidden=true;panel.append(el('strong','Confira e edite a prévia antes de confirmar o card'),preview);}
 
@@ -119,7 +210,45 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   renderMatchEditor(normalized,inlineEditor,false);
   preview.replaceChildren();if(!quickReview)input.focus();
  }
- function stage(kind,label,provider=''){
+ function wikipediaSearchUrl(){
+  const query=[event.title||event.name,event.company||event._company,event.date].filter(Boolean).join(' ')+' wrestling';
+  return 'https://en.wikipedia.org/w/index.php?search='+encodeURIComponent(query);
+ }
+ function showWikipediaCardFallback(container){
+  container.replaceChildren();
+  if(rumbleMode){
+   container.append(el('p','A revisão manual de Royal Rumble mantém os participantes ocultos. Use os rótulos genéricos do card para preservar a preferência antisspoiler.','jc-note'));
+   return;
+  }
+  const box=el('section','','jc-panel'),heading=el('strong','Card não encontrado automaticamente — importar da Wikipedia');
+  const note=el('p','Abra a página do evento na Wikipedia, copie a tabela ou a lista de lutas e cole abaixo. A conversão apenas prepara o JSON: nada é publicado até você revisar e confirmar.','jc-note');
+  const article=field(box,'URL do artigo Wikipedia que você consultou');article.type='url';article.value=wiki.value||'';
+  const open=el('a','Pesquisar este evento na Wikipedia ↗','act secondary');open.target='_blank';open.rel='noopener noreferrer';
+  const updateLink=()=>{const value=article.value.trim();let valid=false;try{const url=new URL(value);valid=url.protocol==='https:'&&/^[a-z]{2,3}\.wikipedia\.org$/i.test(url.hostname)&&url.pathname.startsWith('/wiki/');if(valid)open.href=url.href;}catch{}if(!valid)open.href=wikipediaSearchUrl();open.textContent=valid?'Abrir artigo na Wikipedia ↗':'Pesquisar este evento na Wikipedia ↗';};
+  article.addEventListener('input',()=>{wiki.value=article.value.trim();updateLink();});
+  const pasted=field(box,'Texto copiado da tabela ou lista de lutas','textarea');pasted.rows=8;pasted.placeholder='Cole aqui o conteúdo copiado da Wikipedia…';
+  const message=el('p','Aguardando o texto da Wikipedia.','jc-note');message.setAttribute('role','status');
+  let clipboardHtml='';
+  pasted.addEventListener('paste',event=>{
+   clipboardHtml=event.clipboardData?.getData('text/html')||'';
+   const plain=event.clipboardData?.getData('text/plain')||'';
+   if(plain){event.preventDefault();pasted.value=plain;}
+   message.textContent='Texto colado. Clique em “Converter para JSON editável”.';
+  });
+  const convert=button('Converter para JSON editável',()=>{
+   const matches=parseWikipediaCardPaste(pasted.value,clipboardHtml);
+   if(!matches.length){message.textContent='Não encontrei linhas de luta reconhecíveis. Copie a tabela/lista do card ou ajuste manualmente o JSON abaixo.';return;}
+   const articleUrl=article.value.trim();
+   if(articleUrl){wiki.value=articleUrl;source.value=articleUrl;}
+   fill(matches,articleUrl);
+   importBox.open=true;
+   message.textContent=matches.length+' luta(s) convertidas. Edite o JSON ou use os lápis abaixo e depois clique em “Gerar prévia”.';
+   input.scrollIntoView({block:'nearest'});
+  });
+  box.append(heading,note,open,article,pasted,el('p','Dica: copie as linhas da tabela do card, incluindo as colunas Match/Results e Stipulation/Type, quando existirem.','jc-note'),convert,message);
+  updateLink();container.append(box);
+ }
+  function stage(kind,label,provider=''){
   const key=kind+'|'+provider;
   if(jobs.has(key))return jobs.get(key);
   sections.get(key)?.remove();
@@ -142,6 +271,9 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
      rows.append(summary);
     }
     if(kind==='card'&&at.source?.startsWith('https://en.wikipedia.org/wiki/'))wiki.value=at.source;
+    if(kind==='card'&&!at.rows?.length&&!pending){
+     showWikipediaCardFallback(rows);
+    }
     if(kind==='card'&&at.rows?.length){
      status.textContent=(at.saved?'Card completo salvo e vinculado · ':'Card candidato · ')+at.rows.length+' lutas encontradas · '+(at.message||'Confira a cobertura');
      const list=el('ol');for(const m of at.rows)list.append(el('li',m.label+(m.stipulation?' · '+m.stipulation:'')));
