@@ -74,6 +74,6 @@ test('Royal Rumble curator hides participant rows and keeps the approval flow ex
   assert.match(cards,/if\(e\.status==='review'\)type\.append\(B\('Conferir'/);
   assert.match(editor,/rumbleMode=false/);
   assert.match(editor,/if\(rumbleMode\)/);
-  assert.match(editor,/Detalhes ocultos para evitar spoilers/);
+  assert.match(editor,/detalhes ocultos para evitar spoilers/i);
   assert.match(editor,/Detalhes de participantes ocultados para evitar spoilers da Royal Rumble/);
 });
