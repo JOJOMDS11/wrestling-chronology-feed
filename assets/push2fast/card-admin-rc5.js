@@ -6,7 +6,7 @@ const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textConten
 const button=(label,click)=>{const b=el('button',label,'act secondary');b.type='button';b.onclick=click;return b;};
 const field=(root,label,tag='input')=>{const l=el('label',label,'jc-field'),n=el(tag);l.append(n);root.append(l);return n;};
 
-export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=>{},onVideos,onEdit,initial,initialMatches,initialSource}){
+export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=>{},onVideos,onEdit,initial,initialMatches,initialSource,rumbleMode=false}){
  const panel=el('details','','jc-panel rc5-card-admin');
  panel.append(el('summary','Revisar card e notas'));
  const actions=el('div','','rc5-card-actions'), output=el('div','','rc5-card-output');
@@ -45,11 +45,16 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
    const data=await R.jojoAccount('community_rc5_preview',draft);
    if(!active())return;
    const list=el('ol');
-   for(const m of data.changes){
-    const rating=[Number.isFinite(m.ratings?.stars)?'WON '+m.ratings.stars+'★':'',Number.isFinite(m.ratings?.cage)?'CAGEMATCH '+m.ratings.cage+'/10':''].filter(Boolean).join(' · ');
-    list.append(el('li',m.label+' · '+(m.existing?(m.fillStipulation?'completar estipulação':'preservar linha existente'):'adicionar')+(m.reorder?' · mover para posição '+(m.position+1):'')+(rating?' · '+rating:'')));
+   if(rumbleMode){
+    for(const item of draft.matches)list.append(el('li',item.label+(item.stipulation?' · '+item.stipulation:'')));
+    if((data.duplicates||[]).length)list.append(el('li',(data.duplicates||[]).length+' registro(s) duplicado(s) serão consolidados; detalhes ocultos para evitar spoilers.'));
+   }else{
+    for(const m of data.changes){
+     const rating=[Number.isFinite(m.ratings?.stars)?'WON '+m.ratings.stars+'★':'',Number.isFinite(m.ratings?.cage)?'CAGEMATCH '+m.ratings.cage+'/10':''].filter(Boolean).join(' · ');
+     list.append(el('li',m.label+' · '+(m.existing?(m.fillStipulation?'completar estipulação':'preservar linha existente'):'adicionar')+(m.reorder?' · mover para posição '+(m.position+1):'')+(rating?' · '+rating:'')));
+    }
+    for(const item of data.duplicates||[])list.append(el('li','Consolidar '+item.alias+' → '+item.canonical+' · '+item.references+' referência(s) a preservar'));
    }
-   for(const item of data.duplicates||[])list.append(el('li','Consolidar '+item.alias+' → '+item.canonical+' · '+item.references+' referência(s) a preservar'));
    const save=button('Confirmar e salvar importação',async()=>{
     if(!active()||save.disabled)return;
     save.disabled=true;
@@ -143,7 +148,10 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
  const card=async()=>{await stage('card','Metadados do card');if(!syncing&&active()&&sections.get('card|')?.textContent.includes('Card completo salvo e vinculado'))await onSaved();};
  const matchNotes=async()=>{if(jobs.has('web-card'))return jobs.get('web-card');sections.get('web-card')?.remove();const box=el('section','','rc5-stage');output.append(box);sections.set('web-card',box);const promise=(async()=>{await ensureReady();if(active())await searchCardNotes(R,event.id,box,()=>active()&&box.isConnected,onSaved,reference.value.trim());})().catch(e=>{if(active())box.textContent=e.message;}).finally(()=>jobs.delete('web-card'));jobs.set('web-card',promise);return promise;};
  let syncing=false;
- actions.append(button('Buscar notas das lutas (WON + CAGEMATCH)',matchNotes),button('Buscar card',card),button('Buscar nota do show (CAGEMATCH)',general),button('Consultar card e notas locais',async()=>{
+ if(rumbleMode){
+  actions.append(button('Buscar nota do show (CAGEMATCH)',general));
+ }else{
+  actions.append(button('Buscar notas das lutas (WON + CAGEMATCH)',matchNotes),button('Buscar card',card),button('Buscar nota do show (CAGEMATCH)',general),button('Consultar card e notas locais',async()=>{
    if(syncing)return;syncing=true;
    try{
     output.replaceChildren();
@@ -154,6 +162,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
     await general();
    }finally{syncing=false;}
   }));
+ }
  if(onEdit)actions.append(button('Editar card existente',onEdit));
  if(onVideos){
   const videos=button('Procurar vídeos das lutas no Garimpo',async()=>{
@@ -172,7 +181,10 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   try{await ensureReady();if(!active())return;const d=await R.jojoAccount('community_rc5_card_context',{id:event.id});if(!active())return;
    if(!wiki.value&&d.source?.startsWith('https://en.wikipedia.org/wiki/'))wiki.value=d.source;
    if(!reference.value&&d.reference)reference.value=d.reference;
-   if(d.rows?.length&&d.status==='review')previous.replaceChildren(el('p',d.rows.length+' lutas candidatas já encontradas pela Administração.'),button('Rever candidato encontrado',()=>fill(d.rows,d.source)));
+   if(d.rows?.length&&d.status==='review'){
+    if(rumbleMode)previous.replaceChildren(el('p','Já existe um card candidato anterior. Detalhes de participantes ocultados para evitar spoilers da Royal Rumble.','jc-note'));
+    else previous.replaceChildren(el('p',d.rows.length+' lutas candidatas já encontradas pela Administração.'),button('Rever candidato encontrado',()=>fill(d.rows,d.source)));
+   }
   }catch(e){contextLoaded=false;if(active())previous.textContent='Não foi possível recuperar a referência existente: '+e.message;}
  }
  panel.addEventListener('toggle',()=>{if(panel.open)loadContext();});
