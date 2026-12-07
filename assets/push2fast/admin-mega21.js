@@ -50,7 +50,7 @@ export function mountNotesLibrary(R,host){
   progressClose.disabled=true;
   progressBody.append(progressTitle,progressText,progressBar,progressDetails,progressClose);
   progressPanel.append(progressBody);
-  const showProgress=()=>{progressPanel.hidden=false;};
+  const showProgress=()=>{progressPanel.hidden=false;progressPanel.scrollIntoView({behavior:'smooth',block:'nearest'});};
 
   const metric=(...values)=>{
     for(const value of values){
@@ -296,6 +296,7 @@ function mountRatingsFree(R,host){
     report.textContent=message;
     report.dataset.state=kind;
     report.setAttribute('role',kind==='error'?'alert':'status');
+    report.scrollIntoView({behavior:'smooth',block:'nearest'});
   }
   const publishPanel=E('section','','jc-inline-progress jc-panel');publishPanel.hidden=true;
   const publishBody=E('div');
@@ -307,7 +308,7 @@ function mountRatingsFree(R,host){
   const publishClose=B('Ocultar progresso',()=>{publishPanel.hidden=true;});publishClose.disabled=true;
   publishBody.append(publishTitle,publishText,publishBar,publishRows,publishClose);
   publishPanel.append(publishBody);
-  const showPublishProgress=()=>{publishPanel.hidden=false;};
+  const showPublishProgress=()=>{publishPanel.hidden=false;publishPanel.scrollIntoView({behavior:'smooth',block:'nearest'});};
   panel.append(E('summary','Operação Ratings FREE · WON e bases locais'));
   const won=E('input');won.type='checkbox';const local=E('input');local.type='checkbox';
   const wl=E('label','WON Wikipédia · até 5 shows / 30 min');wl.prepend(won);
