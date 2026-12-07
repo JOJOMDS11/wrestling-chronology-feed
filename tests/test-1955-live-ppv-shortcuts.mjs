@@ -37,7 +37,7 @@ test('PPV event creation shows actual brand logos and repairs the known NXT date
   assert.match(ppvAdmin,/api\/library\/ppv-admin\/events\/save/);
   assert.match(ppvAdmin,/api\/library\/ppv-admin\/products\/save/);
   assert.match(html,/jojo-ppv-brand-preset img/);
-  assert.match(html,/ppv-admin\.js\?v=20261207logosnxt52/);
+  assert.match(html,/ppv-admin\.js\?v=20261207storegarimpo53/);
 });
 
 test('Store counts unseen individual offers until the member opens the Store tab',()=>{
@@ -45,7 +45,7 @@ test('Store counts unseen individual offers until the member opens the Store tab
   assert.match(ppv,/map\(p=>String\(p\.id\|\|eventKey\(p\)\)\)/);
   assert.doesNotMatch(ppv,/if\(!Object\.keys\(seen\)\.length\)\{ids\.forEach/);
   assert.match(ppv,/if\(markSeen\)\{ids\.forEach/);
-  assert.match(html,/ppv\.js\?v=20261207storecount52/);
+  assert.match(html,/ppv\.js\?v=20261207storegarimpo53/);
 });
 
 test('community profile list filters offline members for non-admin roles only',()=>{
