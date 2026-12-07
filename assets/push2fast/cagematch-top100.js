@@ -328,8 +328,8 @@ export function prepareCagematchEventApprovals(found){
  return rows;
 }
 export function mountCagematchTop100(R,host){
- const panel=E('section','','jc-panel'),title=E('h4','Conferência do Top 100 CAGEMATCH'),hint=E('p',
-  'Compara empresa, data e título com o acervo. Notas já salvas são puladas; os shows ausentes ficam separados em uma aba própria para cadastro posterior.',
+ const panel=E('section','','jc-panel'),title=E('h4','Conferência de estatísticas CAGEMATCH'),hint=E('p',
+  'Compara empresa, data e título com o acervo, incluindo semanais, torneios e especiais. Notas já salvas são puladas; os shows ausentes ficam em uma aba própria. A importação automática exige pelo menos 25 votos; amostras menores permanecem no JSON e não são importadas.',
   'jc-note'),tabs=E('nav','','rc6-tabs'),scanTab=B('Conferir e aprovar',()=>activate('scan')),
   missingTab=B('Fora do acervo (0)',()=>activate('missing')),
   scanPane=E('div'),missingPane=E('section'),file=E('input'),fileLabel=E('label','Arquivo JSON de estatísticas CAGEMATCH '),
@@ -342,7 +342,7 @@ export function mountCagematchTop100(R,host){
  let missingRows=loadCagematchTop100Missing(defaultListName),activeTab='scan';
  function drawMissing(){
   missingTab.textContent='Fora do acervo ('+missingRows.length+')';
-  missingPane.replaceChildren(E('h4','Shows do Top 100 que não existem no acervo'));
+  missingPane.replaceChildren(E('h4','Shows que não existem no acervo'));
   if(!missingRows.length){missingPane.append(E('p','Nenhum show fora do acervo foi identificado no último JSON conferido.','jc-note'));return;}
   missingPane.append(E('p',missingRows.length+' show(s) guardados para cadastro posterior. As notas, votos, datas e referências CAGEMATCH foram preservadas.','jc-note'));
   const list=E('div');
@@ -405,12 +405,12 @@ export function mountCagematchTop100(R,host){
    const records=normalizeCagematchTop100(raw);
    const listName=String(raw?.list||raw?.source||'Top 100 - only Pay Per Views');
    const savedIds=seedPreviouslySavedPageFourBatch(raw,records);
-   status.textContent='Progresso do Top 100: '+savedIds.size+' IDs CAGEMATCH já salvos neste navegador. Procurando os próximos shows entre '+records.length+' registros…';
+   status.textContent='Progresso desta lista: '+savedIds.size+' IDs CAGEMATCH já salvos neste navegador. Conferindo '+records.length+' registros…';
    const existing=await R.jojoAccount('community_rc9_ratings_rows');
    const catalog=await loadCatalog(R,records,status);
    const batch=selectCagematchTop100Candidates(records,catalog,existing.rows||[],R.codes||[],20,R.watchId,savedIds);
-   missingRows=batch.missingEvents;
-   const missingStored=saveCagematchTop100Missing(listName,missingRows);
+   
+   const missingStored=saveCagematchTop100Missing(listName,batch.missingEvents);\n   missingRows=loadCagematchTop100Missing(listName);
    drawMissing();
    missingTab.textContent='Fora do acervo ('+missingRows.length+')';
    batch.missingPersistenceWarning=!missingStored;
@@ -423,7 +423,7 @@ export function mountCagematchTop100(R,host){
     if(batch.ambiguous)results.append(E('p','Os casos ambíguos foram pulados para não vincular nota ao evento errado.','jc-note'));
     return;
    }
-   status.textContent='Validando os '+batch.events.length+' shows candidatos com as linhas do Top 100…';
+   status.textContent='Validando os '+batch.events.length+' eventos candidatos com as linhas das estatísticas…';
    const scanEvents=batch.events.map(({cagematchEventId,sourceTitle,sourceDate,...event})=>event);
    const checked=await R.jojoAccount('community_mega21_ratings_cagematch_stats_scan',{events:scanEvents,records});
    const found=(checked.rows||[]).filter(item=>item.state==='found');
