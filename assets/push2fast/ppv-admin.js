@@ -588,11 +588,11 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     const presets=[
       ['RAW','WWE','Monday Night RAW','Monday Night RAW','https://commons.wikimedia.org/wiki/Special:Redirect/file/WWE_RAW_Logo_2025.svg'],
       ['SMACKDOWN','WWE','Friday Night SmackDown','Friday Night SmackDown','https://commons.wikimedia.org/wiki/Special:Redirect/file/WWE_SmackDown_%282024%29_Logo.svg'],
-      ['NXT','WWE','WWE NXT','WWE NXT','https://commons.wikimedia.org/wiki/Special:Redirect/file/WWE_NXT_Logo_%282022%29.svg'],
+      ['NXT','WWE','WWE NXT','WWE NXT','https://commons.wikimedia.org/wiki/Special:Redirect/file/WWE_NXT_2024_Logo.svg'],
       ['TNA','TNA','TNA iMPACT!','TNA iMPACT!','https://commons.wikimedia.org/wiki/Special:Redirect/file/TNA_Wrestling_%282024%29_Logo.svg'],
       ['DYNAMITE','AEW','AEW Dynamite','AEW Dynamite','https://commons.wikimedia.org/wiki/Special:Redirect/file/AEW_Dynamite_logo_%28simplified%29.jpg'],
-      ['COLLISION','AEW','AEW Collision','AEW Collision','https://commons.wikimedia.org/wiki/Special:Redirect/file/AEW_Logo_%28simplified%29.svg'],
-      ['ROH','ROH','ROH HonorClub','ROH HonorClub','https://commons.wikimedia.org/wiki/Special:Redirect/file/Logo_ROH.svg']
+      ['COLLISION','AEW','AEW Collision','AEW Collision','https://commons.wikimedia.org/wiki/Special:Redirect/file/All_Elite_Wrestling_logo_2024.svg'],
+      ['ROH','ROH','ROH HonorClub','ROH HonorClub','https://commons.wikimedia.org/wiki/Special:Redirect/file/RING_OF_HONOR_WRESTLING_HONOR_CLUB_TV_LOGO.jpg']
     ];
     for(const [mark,brand,brandShow,eventTitle,logo] of presets){
       const button=document.createElement('button');button.type='button';button.className='jojo-ppv-brand-preset';button.setAttribute('aria-label','Usar '+brandShow);
