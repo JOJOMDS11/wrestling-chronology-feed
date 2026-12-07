@@ -76,7 +76,7 @@ test('Ratings FREE distinguishes direct publication from saved approvals and exp
   assert.match(ratings, /ambiguous_event:'Evento duplicado\/ambíguo: exige vinculação manual'/);
   assert.match(ratings, /Aprovação e publicação direta concluídas/);
   assert.match(ratings, /nenhuma nota nova foi confirmada nos cards/);
-  assert.match(ratings, /Publicar aprovações já registradas/);
+  assert.match(ratings, /PUBLICAR DIRETO/);
   assert.match(ratings, /ratings_publish_approved/);
   assert.match(ratings, /ratings_status/);
 });
@@ -94,8 +94,8 @@ test('Ratings approval authenticates with member_token and preserves the preview
 test('site cache points to the updated catalogue, player, admin and PPV modules', () => {
   assert.match(core, /catalogue\.js\?v=20261206playernotesupcoming1/);
   assert.match(core, /partial-matches\.js\?v=20261206playernotesupcoming1/);
-  assert.match(index, /core\.js\?v=(20261206hostsync1|20261206bugreports1)/);
-  assert.match(core, /admin1937\.js\?v=20261206ratingsdirect1/);
+  assert.match(index, /core\.js\?v=(20261206hostsync1|20261206bugreports1|20261207ratingsadminqueue1)/);
+  assert.match(core, /admin1937\.js\?v=20261207ratingsadminqueue1/);
   assert.match(core, /account\.js\?v=(20261206ratingslongtimeout1|20261206bugreports1|20261206bugreports2)/);
   assert.match(index, /ppv-admin\.js\?v=20261206ppv-sort1/);
 });
