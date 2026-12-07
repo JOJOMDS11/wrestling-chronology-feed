@@ -6,8 +6,9 @@ from patch_jojo_ratings_step_publish import patch_community, patch_ratings
 
 COMMUNITY = """\
 def request(db,task,body,admin,now,mid):
-    if task in ('ratings_status','ratings_config','ratings_preview','ratings_approve','ratings_publish_approved'):
-        return ratings_request(db,task,body,now,admin)
+    if admin:
+        if task in ('ratings_status','ratings_config','ratings_preview','ratings_approve','ratings_publish_approved'):
+            return ratings_request(db,task,body,now,admin)
 """
 
 RATINGS = """\
