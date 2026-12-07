@@ -62,8 +62,8 @@ test('all entry-point imports and the page use the new cache version', () => {
 
 test('publication and synchronization progress stay inline in the page', () => {
   assert.match(admin, /jc-inline-progress/);
-  assert.match(admin, /const showProgress=\(\)=>\{progressPanel\.hidden=false;\}/);
-  assert.match(admin, /const showPublishProgress=\(\)=>\{publishPanel\.hidden=false;\}/);
+  assert.match(admin, /const showProgress=\(\)=>\{progressPanel\.hidden=false;progressPanel\.scrollIntoView\(\{behavior:'smooth',block:'nearest'\}\);\}/);
+  assert.match(admin, /const showPublishProgress=\(\)=>\{publishPanel\.hidden=false;publishPanel\.scrollIntoView\(\{behavior:'smooth',block:'nearest'\}\);\}/);
   assert.match(admin, /Ocultar progresso/);
   assert.doesNotMatch(admin, /showModal\(/);
   assert.doesNotMatch(admin, /document\.body\.append\(/);
