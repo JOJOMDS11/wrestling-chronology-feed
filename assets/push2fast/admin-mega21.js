@@ -150,11 +150,12 @@ export function mountNotesLibrary(R,host){
       const after=await api(R,'notes_status');paint(after);
       const current=snapshot(after),saved=after.saved||{};
       progressBar.value=100;
-      const expected=prior.queued!==null?prior.queued:
-        metric(prior.requested,started?.queued,started?.requested,started?.accepted);
-      progressText.textContent=(expected===null
-        ?'A solicitação foi enviada. A Oracle não informou uma contagem prévia exata de itens pendentes.'
-        :'Solicitação enviada para '+expected+' consulta(s) que já estavam na fila.')+
+      const accepted=metric(started?.queuedNow,started?.requested,started?.accepted,started?.scheduled,started?.added);
+      progressText.textContent=(accepted!==null
+        ?'A Oracle aceitou '+accepted+' nova(s) consulta(s) para a fila.'
+        :prior.queued!==null
+          ?'A fila já tinha '+prior.queued+' consulta(s) pendente(s) antes do acionamento; a resposta não informou quantas novas foram adicionadas.'
+          :'A solicitação foi enviada, mas a Oracle não informou a contagem exata de itens adicionados à fila.')+
         ' Estado após iniciar: '+describe(current)+'.';
       progressDetails.append(E('p','Totais armazenados: WON '+(saved.won??'—')+
         ' · CAGEMATCH lutas '+(saved.cage_match??'—')+' · CAGEMATCH shows '+(saved.cage_show??'—'),'jc-note'));
@@ -394,7 +395,7 @@ function mountRatingsFree(R,host){
       }else{
         const blocked=Object.entries(reviewed.blocked||{}).filter(([,count])=>Number(count)>0).map(([key,count])=>(words[key]||key)+': '+count).join(' · ');
         const states=publicationResults.map(x=>x.event_id+' ('+x.state+')').join(', ');
-        report.textContent='⚠️ '+approved+' evidência(s) aprovada(s), mas nenhuma nota nova foi confirmada nos cards. '+(states?'Resultado por evento: '+states+'. ':'')+(blocked?'Bloqueios da prévia: '+blocked+'. ':'')+'As aprovações foram preservadas; use “Publicar aprovações já registradas” para tentar novamente.';
+        report.textContent='⚠️ '+approved+' evidência(s) aprovada(s), mas nenhuma nota nova foi confirmada nos cards. '+(states?'Resultado por evento: '+states+'. ':'')+(blocked?'Bloqueios da prévia: '+blocked+'. ':'')+'As aprovações foram preservadas; use “PUBLICAR DIRETO” para tentar novamente.';
       }
       showResult(report.textContent,linked>0&&deferred.length===0?'success':'warning');
       await load();
