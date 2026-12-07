@@ -260,7 +260,9 @@
         event_date:scope==='event'?eventDate:null,event_starts_at:eventStartsAt,
         scope_key:billing==='subscription'?'coverage:events':null,
         coverage_rules:[],
-        image_url:httpsUrl($('jojoPpvImage')?.value||'')||null,
+        image_url:httpsUrl($('jojoPpvImage')?.value||'')||(
+          scope==='event'?state.events.find(item=>String(item.event_id)===String($('jojoPpvProductEvent').value))?.poster_url||null:null
+        ),
         price_brl:price,access_days:billing==='subscription'?null:($('jojoPpvDays').value||null),
         access_months:billing==='subscription'?months:null
       })});
@@ -290,6 +292,45 @@
     const watchButton=configure||startNow||legacy;
     if(watchButton){const eventId=watchButton.dataset.configureWatch||watchButton.dataset.startWatch||watchButton.dataset.openWatch;watchButton.disabled=true;try{const d=await request('/api/library/ppv-admin/watch-ticket',{method:'POST',body:JSON.stringify({event_id:eventId})});if(!d.url)throw Error('Não foi possível gerar o acesso administrativo ao Watch.');const target=new URL(d.url);if(startNow)target.searchParams.set('configure','start');else target.searchParams.set('configure','edit');location.href=target.toString();}catch(e){status(e.message,true);watchButton.disabled=false}return;}
     const rotate=event.target.closest('[data-rotate-watch]');if(rotate){if(!confirm('Renovar este link invalidará o endereço anterior. Continuar?'))return;rotate.disabled=true;try{const d=await request('/api/library/ppv-admin/watch/rotate',{method:'POST',body:JSON.stringify({event_id:rotate.dataset.rotateWatch})});status(d.watch_url?`Novo link criado: ${d.watch_url}`:'Configure JOJO_WATCH_URL no backend.');await load()}catch(e){status(e.message,true)}finally{rotate.disabled=false}}
+  });
+  function syncEditMode(){
+    const billing=$('jojoPpvEditBilling')?.value||'single',single=billing==='single',subscription=!single;
+    const event=$('jojoPpvEditEvent'),date=$('jojoPpvEditEventDate'),time=$('jojoPpvEditEventTime');
+    $('jojoPpvEditEventWrap').hidden=!single;
+    $('jojoPpvEditEventDateWrap').hidden=!single;
+    $('jojoPpvEditDaysWrap').hidden=!single;
+    $('jojoPpvEditMonthsWrap').hidden=!subscription;
+    if(event)event.required=single;
+    if(date)date.required=single;
+    if(time)time.required=single;
+    $('jojoPpvEditMonths').required=subscription;
+    $('jojoPpvEditDescription').required=subscription;
+  }
+  function openProductDialog(product){
+    if(!product||product.id==null)return;
+    editProductId=String(product.id);
+    const event=state.events.find(item=>String(item.event_id)===String(product.event_id))||null;
+    const billing=product.billing_type==='subscription'?'subscription':'single';
+    $('jojoPpvEditName').value=product.name||'';
+    $('jojoPpvEditBilling').value=billing;
+    fillEventSelect($('jojoPpvEditEvent'),'',[...state.events],String(product.event_id||''));
+    $('jojoPpvEditEvent').value=String(product.event_id||'');
+    $('jojoPpvEditEventDate').value=String(product.event_date||event?.event_date||'').slice(0,10);
+    $('jojoPpvEditEventTime').value=product.event_starts_at?toInput(product.event_starts_at).slice(11,16):(event?.event_starts_at?toInput(event.event_starts_at).slice(11,16):'');
+    $('jojoPpvEditPrice').value=(Number(product.price_cents||0)/100).toFixed(2);
+    $('jojoPpvEditDays').value=product.access_days||'';
+    $('jojoPpvEditMonths').value=product.access_months||Math.max(1,Math.ceil(Number(product.access_days||30)/30));
+    $('jojoPpvEditImage').value=httpsUrl(product.image_url||event?.poster_url||event?.event_poster_url||'');
+    $('jojoPpvEditDescription').value=product.description||'';
+    $('jojoPpvProductEditFeedback').textContent='';
+    syncEditMode();
+    const dialog=$('jojoPpvProductDialog');
+    if(dialog&&!dialog.open)dialog.showModal();
+  }
+  $('jojoPpvEditBilling')?.addEventListener('change',syncEditMode);
+  $('jojoPpvEditEvent')?.addEventListener('change',()=>{
+    const event=state.events.find(item=>String(item.event_id)===String($('jojoPpvEditEvent').value));
+    if(event){$('jojoPpvEditEventDate').value=eventDateInput(event);$('jojoPpvEditEventTime').value=eventTimeInput(event);}
   });
   $('jojoPpvProductsRows')?.addEventListener('click',async event=>{
     const del=event.target.closest('[data-delete-product]');if(del){const p=state.products.find(x=>x.id===del.dataset.deleteProduct);if(!p)return;if(!confirm(`Excluir a oferta “${p.name}”?
@@ -586,13 +627,13 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     const wrap=document.createElement('div');wrap.id='jojoPpvBrandShortcuts';wrap.className='jojo-ppv-brand-shortcuts wide';
     const heading=document.createElement('strong');heading.textContent='Atalhos rápidos · logos das marcas';wrap.append(heading);
     const presets=[
-      ['RAW','WWE','Monday Night RAW','Monday Night RAW','https://commons.wikimedia.org/wiki/Special:Redirect/file/WWE_RAW_Logo_2025.svg'],
-      ['SMACKDOWN','WWE','Friday Night SmackDown','Friday Night SmackDown','https://commons.wikimedia.org/wiki/Special:Redirect/file/WWE_SmackDown_%282024%29_Logo.svg'],
-      ['NXT','WWE','WWE NXT','WWE NXT','https://commons.wikimedia.org/wiki/Special:Redirect/file/WWE_NXT_2024_Logo.svg'],
-      ['TNA','TNA','TNA iMPACT!','TNA iMPACT!','https://commons.wikimedia.org/wiki/Special:Redirect/file/TNA_Wrestling_%282024%29_Logo.svg'],
-      ['DYNAMITE','AEW','AEW Dynamite','AEW Dynamite','https://commons.wikimedia.org/wiki/Special:Redirect/file/AEW_Dynamite_logo_%28simplified%29.jpg'],
-      ['COLLISION','AEW','AEW Collision','AEW Collision','https://commons.wikimedia.org/wiki/Special:Redirect/file/All_Elite_Wrestling_logo_2024.svg'],
-      ['ROH','ROH','ROH HonorClub','ROH HonorClub','https://commons.wikimedia.org/wiki/Special:Redirect/file/RING_OF_HONOR_WRESTLING_HONOR_CLUB_TV_LOGO.jpg']
+      ['RAW','WWE','Monday Night RAW','Monday Night RAW','https://commons.wikimedia.org/wiki/Special:FilePath/WWE_RAW_Logo_2025.svg'],
+      ['SMACKDOWN','WWE','Friday Night SmackDown','Friday Night SmackDown','https://commons.wikimedia.org/wiki/Special:FilePath/WWE_SmackDown_%282024%29_Logo.svg'],
+      ['NXT','WWE','WWE NXT','WWE NXT','https://commons.wikimedia.org/wiki/Special:FilePath/WWE_NXT_2024_Logo.svg'],
+      ['TNA','TNA','TNA iMPACT!','TNA iMPACT!','https://commons.wikimedia.org/wiki/Special:FilePath/TNA_Wrestling_%282024%29_Logo.svg'],
+      ['DYNAMITE','AEW','AEW Dynamite','AEW Dynamite','https://commons.wikimedia.org/wiki/Special:FilePath/AEW_Dynamite_logo_%28simplified%29.jpg'],
+      ['COLLISION','AEW','AEW Collision','AEW Collision','https://commons.wikimedia.org/wiki/Special:FilePath/All_Elite_Wrestling_logo_2024.svg'],
+      ['ROH','ROH','ROH HonorClub','ROH HonorClub','https://commons.wikimedia.org/wiki/Special:FilePath/RING_OF_HONOR_WRESTLING_HONOR_CLUB_TV_LOGO.jpg']
     ];
     for(const [mark,brand,brandShow,eventTitle,logo] of presets){
       const button=document.createElement('button');button.type='button';button.className='jojo-ppv-brand-preset';button.setAttribute('aria-label','Usar '+brandShow);
@@ -603,6 +644,7 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
       button.addEventListener('click',()=>{
         company.value=brand;show.value=brandShow;title.value=eventTitle;
         $('jojoPpvEventType').value='weekly';
+        const poster=$('jojoPpvPoster');if(poster){poster.value=logo;updateEventCoverPreview();}
         [company,show,title].forEach(input=>input.dispatchEvent(new Event('input',{bubbles:true})));
         button.parentElement.querySelectorAll('button').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
       });
@@ -709,8 +751,15 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     return 'Nenhum evento associado ainda';
   }
   function renderProducts(){
-    const rows=$('jojoPpvProductsRows');rows.innerHTML=state.products.length?'':'<p class="jojo-ppv-admin-empty">Nenhuma oferta criada.</p>';
-    state.products.forEach(p=>{const article=document.createElement('article');article.className='jojo-ppv-admin-row';article.innerHTML=`<div>${p.image_url?`<img src="${esc(p.image_url)}" alt="" style="width:64px;height:42px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-right:8px">`:''}<strong>${esc(p.name)}</strong><small>${esc(p.event_title||(p.scope_type==='custom'?productCoverageLabel(p):p.scope_type+': '+p.scope_key))} · ${(Number(p.price_cents)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})} · ${p.billing_type==='subscription'?Math.max(1,Number(p.access_months||Math.ceil(Number(p.access_days||30)/30)))+' mês(es)':p.access_days?esc(p.access_days)+' dias':'Sem expiração'}</small></div><span class="${p.active?'is-active':'is-paused'}">${p.active?'Ativa':'Pausada'}</span><div class="jojo-ppv-admin-actions"><button type="button" data-edit-product="${esc(p.id)}">Editar</button><button type="button" data-toggle-product="${esc(p.id)}">${p.active?'Pausar':'Ativar'}</button><button type="button" data-delete-product="${esc(p.id)}">Excluir</button></div>`;rows.append(article)});
+    const rows=$('jojoPpvProductsRows');if(!rows)return;
+    rows.innerHTML=state.products.length?'':'<p class="jojo-ppv-admin-empty">Nenhuma oferta criada.</p>';
+    state.products.forEach(p=>{
+      const event=state.events.find(item=>String(item.event_id)===String(p.event_id));
+      const image=httpsUrl(p.image_url||p.event_poster_url||p.poster_url||event?.poster_url||event?.event_poster_url||'');
+      const article=document.createElement('article');article.className='jojo-ppv-admin-row';
+      article.innerHTML=`<div>${image?`<img src="${esc(image)}" alt="" style="width:64px;height:42px;object-fit:contain;background:#100d18;border-radius:6px;vertical-align:middle;margin-right:8px" onerror="this.remove()">`:''}<strong>${esc(p.name)}</strong><small>${esc(p.event_title||(p.scope_type==='custom'?productCoverageLabel(p):p.scope_type+': '+p.scope_key))} · ${(Number(p.price_cents)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})} · ${p.billing_type==='subscription'?Math.max(1,Number(p.access_months||Math.ceil(Number(p.access_days||30)/30)))+' mês(es)':p.access_days?esc(p.access_days)+' dias':'Sem expiração'}</small></div><span class="${p.active?'is-active':'is-paused'}">${p.active?'Ativa':'Pausada'}</span><div class="jojo-ppv-admin-actions"><button type="button" data-edit-product="${esc(p.id)}">Editar</button><button type="button" data-toggle-product="${esc(p.id)}">${p.active?'Pausar':'Ativar'}</button><button type="button" data-delete-product="${esc(p.id)}">Excluir</button></div>`;
+      rows.append(article);
+    });
   }
   function auditCoverageRules(item){return Array.isArray(item?.entitlement_coverage_rules)&&item.entitlement_coverage_rules.length?item.entitlement_coverage_rules:(Array.isArray(item?.coverage_rules)?item.coverage_rules:[]);}
   function auditMatchesKind(item,kind){
