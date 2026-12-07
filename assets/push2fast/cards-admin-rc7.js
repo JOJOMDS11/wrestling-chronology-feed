@@ -6,10 +6,10 @@ const B=(text,fn)=>{const n=E('button',text,'act secondary');n.type='button';n.o
 export const metadataApi=(R,a,p={})=>R.jojoAccount('community_notes1929_rc7_'+a,p);
 export function normalizeRoyalRumbleMatches(event,matches=[]){
  const title=String(event?.title||'');
- if(!/\\broyal\\s+rumble\\b/i.test(title))return Array.isArray(matches)?matches:[];
+ if(!/\broyal\s+rumble\b/i.test(title))return Array.isArray(matches)?matches:[];
  const year=Number(String(event?.date||'').slice(0,4));
  const safe=(Array.isArray(matches)?matches:[]).filter(match=>
-  !/(?:royal\\s+rumble|battle\\s+royal|battle\\s+royale)/i.test(String(match?.label||'')+' '+String(match?.stipulation||'')));
+  !/(?:royal\s+rumble|battle\s+royal|battle\s+royale)/i.test(String(match?.label||'')+' '+String(match?.stipulation||'')));
  const generic=[
   {label:"Men's Royal Rumble Match (30-Man)",stipulation:'Royal Rumble masculino · participantes ocultos'}
  ];
@@ -55,7 +55,7 @@ massBar.max=Math.max(1,v.scope_total||1);massBar.value=Math.max(0,v.scope_cards|
   const d=await metadataApi(R,'card_candidate',{id:e.id});
   const matches=normalizeRoyalRumbleMatches(e,d.matches||[]);
   if(!matches.length)return;
-  const isRumble=/\\broyal\\s+rumble\\b/i.test(String(e.title||''));
+  const isRumble=/\broyal\s+rumble\b/i.test(String(e.title||''));
   const list=E('ol');for(const m of matches)list.append(E('li',m.label+(m.stipulation?' · '+m.stipulation:'')));
   inspector.append(E('strong',matches.length+' lutas candidatas · confira antes de aprovar'),list);
   if(isRumble){
