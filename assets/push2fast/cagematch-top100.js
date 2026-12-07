@@ -214,7 +214,7 @@ export function mountCagematchTop100(R,host){
    try{
     await R.jojoAccount('community_sync1928_event_cage_set',{
      id:item.event_id,score:item.score,reference:item.sourceUrl,verified:true,
-     votes:item.votes,provider:'CAGEMATCH',cagematchEventId:item.cagematchEventId
+     votes:item.votes,cageVotes:item.votes,provider:'CAGEMATCH',cagematchEventId:item.cagematchEventId
     });
     saved++;
     const line=E('p',item.title+' · '+item.score.toFixed(2)+'/10 · '+item.votes+' votos · salva','jc-note');
@@ -226,8 +226,8 @@ export function mountCagematchTop100(R,host){
    }
   }
   R.jcRefreshSummaries?.(true);
-  const remaining=Math.max(0,summary.eligibleTotal-rows.length);
-  status.textContent='Lote finalizado: '+saved+' nota(s) geral(is) CAGEMATCH salva(s) · '+failed+' falha(s) · '+summary.alreadyRated+' já tinham nota e foram pulados · '+summary.notInCatalog+' não estão no acervo · '+summary.ambiguous+' ambiguidades ignoradas.'+
+  const remaining=Math.max(0,summary.eligibleTotal-saved);
+  status.textContent='Lote finalizado: '+saved+' nota(s) geral(is) CAGEMATCH salva(s) · '+failed+' falha(s) · '+summary.alreadyRated+' já tinham nota e foram pulados · '+summary.notInCatalog+' não estão no acervo · '+(summary.ambiguous+summary.scanAmbiguous)+' ambiguidades ignoradas · '+summary.unavailable+' validações indisponíveis.'+
    (remaining?' Há até '+remaining+' PPVs ainda elegíveis; clique em “Conferir próximos 20 shows” para continuar.':' Top 100 esgotado: não há mais PPVs seguros para conferir.');
   approve.remove();
   busy=false;run.disabled=!file.files?.length;
@@ -255,6 +255,7 @@ export function mountCagematchTop100(R,host){
    const ambiguousRows=(checked.rows||[]).filter(item=>item.state==='review_required');
    const unavailable=(checked.rows||[]).filter(item=>item.state==='unavailable'||item.state==='invalid_event');
    const payload=prepareCagematchEventApprovals(found);
+   batch.scanAmbiguous=ambiguousRows.length;batch.unavailable=unavailable.length;
    const list=E('div','','jc-cagematch-approval-list');
    for(const item of payload){
     const row=E('p',item.title+' · '+item.score.toFixed(2)+'/10 · '+item.votes+' votos','jc-note');
