@@ -40,7 +40,7 @@ class WrestleFilePatchTests(unittest.TestCase):
         patched, changed = patch_ratings(RATINGS)
         self.assertTrue(changed)
         self.assertIn('def wrestlefile_scan(body):', patched)
-        self.assertIn('wrestlefile_show_ratings.scan(body.get(\\'events\\'))', patched)
+        self.assertIn("wrestlefile_show_ratings.scan(body.get('events'))", patched)
         self.assertIn("elif task=='ratings_wrestlefile_scan':return 200,wrestlefile_scan(body)", patched)
         self.assertIn("elif task=='ratings_wrestlefile_last':return 200,wrestlefile_last(body)", patched)
         ast.parse(patched)
