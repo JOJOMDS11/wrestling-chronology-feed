@@ -8,6 +8,7 @@ on:
       - 'patch_jojo_wrestlefile_ratings.py'
       - 'assets/push2fast/admin-mega21.js'
       - 'assets/push2fast/admin1937.js'
+      - 'assets/push2fast/account.js'
       - 'assets/push2fast/core.js'
       - 'assets/push2fast/notes-rc6.js'
       - 'index.html'
