@@ -7,6 +7,7 @@ on:
       - 'assets/push2fast/cagematch-top100.js'
       - 'assets/push2fast/admin-mega21.js'
       - 'assets/push2fast/admin1937.js'
+      - 'assets/push2fast/notes-rc6.js'
       - 'assets/push2fast/core.js'
       - 'index.html'
       - 'CAGEMATCH-EXPORT-BOOKMARKLET.txt'
@@ -15,6 +16,8 @@ on:
       - 'tests/test-1956-admin-review-cagematch.mjs'
       - 'tests/test-ratings-admin-queue-ui.mjs'
       - 'tests/test-wrestlefile-admin-ui.mjs'
+      - 'tests/test-1952-player-notes-upcoming.mjs'
+      - 'tests/test-party21-navigation.mjs'
       - '.github/workflows/cagematch-import-and-search.yml'
   push:
     branches: [main]
@@ -24,6 +27,7 @@ on:
       - 'assets/push2fast/cagematch-top100.js'
       - 'assets/push2fast/admin-mega21.js'
       - 'assets/push2fast/admin1937.js'
+      - 'assets/push2fast/notes-rc6.js'
       - 'assets/push2fast/core.js'
       - 'index.html'
       - 'CAGEMATCH-EXPORT-BOOKMARKLET.txt'
@@ -32,7 +36,8 @@ on:
       - 'tests/test-1956-admin-review-cagematch.mjs'
       - 'tests/test-ratings-admin-queue-ui.mjs'
       - 'tests/test-wrestlefile-admin-ui.mjs'
-      - 'tests/test-watchparty-ui.mjs'
+      - 'tests/test-1952-player-notes-upcoming.mjs'
+      - 'tests/test-party21-navigation.mjs'
       - '.github/workflows/cagematch-import-and-search.yml'
   workflow_dispatch:
 permissions:
@@ -53,10 +58,12 @@ jobs:
           node --check --input-type=module < assets/push2fast/cagematch-top100.js
           node --check --input-type=module < assets/push2fast/admin-mega21.js
           node --check --input-type=module < assets/push2fast/admin1937.js
+          node --check --input-type=module < assets/push2fast/notes-rc6.js
           node --check --input-type=module < assets/push2fast/core.js
       - name: Test CAGEMATCH cards, vote cut-off and admin cache wiring
         run: |
-          node --test tests/test-1956-admin-review-cagematch.mjs tests/test-ratings-admin-queue-ui.mjs tests/test-wrestlefile-admin-ui.mjs      - name: Validate and package browser extension
+          node --test tests/test-1956-admin-review-cagematch.mjs tests/test-ratings-admin-queue-ui.mjs tests/test-wrestlefile-admin-ui.mjs tests/test-1952-player-notes-upcoming.mjs tests/test-party21-navigation.mjs
+      - name: Validate and package browser extension
         run: |
           set -euo pipefail
           python3 - <<'PY'
