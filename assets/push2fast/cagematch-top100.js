@@ -1,6 +1,8 @@
 const E=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n;};
 const B=(text,fn)=>{const n=E('button',text,'act secondary');n.type='button';n.onclick=fn;return n;};
 
+export const CAGEMATCH_MIN_EVENT_VOTES=25;
+
 const COMPANY_ALIASES={
  wwe:['wwe','wwf','world wrestling entertainment','world wrestling federation'],
  nxt:['nxt'],
@@ -180,7 +182,8 @@ export function loadCagematchTop100Missing(listName,storage=globalThis.localStor
 export function saveCagematchTop100Missing(listName,items,storage=globalThis.localStorage){
  if(!storage?.getItem||!storage?.setItem)return false;
  try{
-  const clean=(Array.isArray(items)?items:[]).filter(item=>/^\d+$/.test(String(item?.cagematchEventId||'')));
+  const previous=loadCagematchTop100Missing(listName,storage);
+  const clean=[...previous,...(Array.isArray(items)?items:[])].filter(item=>/^\d+$/.test(String(item?.cagematchEventId||'')));
   const unique=new Map(clean.map(item=>[String(item.cagematchEventId),{
    cagematchEventId:String(item.cagematchEventId),title:String(item.title||''),
    promotion:String(item.promotion||''),company:String(item.company||''),
@@ -212,7 +215,7 @@ export function selectCagematchTop100Candidates(records,catalogRows,existingRows
   grouped.get(company+'|'+date).push({...item,_company:company,date});
  }
  const eligible=[],missingEvents=[],usedCagematch=new Set(),usedEvents=new Set();
- let alreadyRated=0,notInCatalog=0,ambiguous=0;
+ let alreadyRated=0,notInCatalog=0,ambiguous=0,lowVotes=0;
  const markMissing=(record,company,reason)=>missingEvents.push({
   cagematchEventId:String(record.cagematchEventId||''),title:String(record.title||''),
   promotion:String(record.promotion||''),company:String(company||''),date:toIsoDate(record.date),
@@ -222,6 +225,7 @@ export function selectCagematchTop100Candidates(records,catalogRows,existingRows
   const cageId=String(record.cagematchEventId||'');
   if(!cageId||usedCagematch.has(cageId))continue;
   usedCagematch.add(cageId);
+  if(!Number.isInteger(Number(record.votes))||Number(record.votes)<CAGEMATCH_MIN_EVENT_VOTES){lowVotes++;continue;}
   if(savedCagematchIds?.has?.(cageId)){alreadyRated++;continue;}
   const company=companyForRecord(record,codes);
   const date=toIsoDate(record.date);
@@ -247,7 +251,7 @@ export function selectCagematchTop100Candidates(records,catalogRows,existingRows
   eligible.push({id,company,title:String(event.title),date,cagematchEventId:cageId,sourceTitle:record.title,sourceDate:record.date});
  }
  const cap=Math.max(1,Math.min(20,Number(limit)||20));
- return {events:eligible.slice(0,cap),allEvents:eligible,missingEvents,eligibleTotal:eligible.length,alreadyRated,notInCatalog,ambiguous,scanned:records.length};
+ return {events:eligible.slice(0,cap),allEvents:eligible,missingEvents,eligibleTotal:eligible.length,alreadyRated,notInCatalog,ambiguous,lowVotes,scanned:records.length};
 }
 async function loadCatalog(R,records,status){
  const codes=[...new Set(records.map(record=>companyForRecord(record,R.codes||[])).filter(Boolean))];
@@ -260,8 +264,8 @@ async function loadCatalog(R,records,status){
   if(typeof R.mergeUpdates==='function')rows=R.mergeUpdates(code,rows);
   if(typeof R.mergeManualPpvs==='function')rows=R.mergeManualPpvs(code,rows);
   for(const item of Array.isArray(rows)?rows:[]){
-   const normalized={...item,_company:item._company||item.company||code};
-   if(isPpv(normalized,R))catalog.push(normalized);
+   // Statistics rankings can include weekly TV, tournaments and specials, not just PPVs.
+   catalog.push({...item,_company:item._company||item.company||code});
   }
  }
  return catalog;
@@ -328,13 +332,13 @@ export function mountCagematchTop100(R,host){
   'Compara empresa, data e título com o acervo. Notas já salvas são puladas; os shows ausentes ficam separados em uma aba própria para cadastro posterior.',
   'jc-note'),tabs=E('nav','','rc6-tabs'),scanTab=B('Conferir e aprovar',()=>activate('scan')),
   missingTab=B('Fora do acervo (0)',()=>activate('missing')),
-  scanPane=E('div'),missingPane=E('section'),file=E('input'),fileLabel=E('label','Arquivo JSON do Top 100 '),
-  run=B('Conferir próximos 20 shows',execute),status=E('p','Selecione o JSON exportado do Top 100.','jc-note'),results=E('div');
+  scanPane=E('div'),missingPane=E('section'),file=E('input'),fileLabel=E('label','Arquivo JSON de estatísticas CAGEMATCH '),
+  run=B('Conferir próximos 20 shows',execute),status=E('p','Selecione o JSON exportado das estatísticas do CAGEMATCH.','jc-note'),results=E('div');
  file.type='file';file.accept='.json,application/json';file.setAttribute('aria-label','Arquivo JSON do Top 100 CAGEMATCH');
  fileLabel.append(file);status.setAttribute('role','status');status.setAttribute('aria-live','polite');
  tabs.append(scanTab,missingTab);scanPane.append(fileLabel,run,status,results);
  panel.append(title,hint,tabs,scanPane,missingPane);host.append(panel);
- const defaultListName='Top 100 - only Pay Per Views';
+ const defaultListName='CAGEMATCH Statistics';
  let missingRows=loadCagematchTop100Missing(defaultListName),activeTab='scan';
  function drawMissing(){
   missingTab.textContent='Fora do acervo ('+missingRows.length+')';
@@ -386,7 +390,7 @@ export function mountCagematchTop100(R,host){
   }
   R.jcRefreshSummaries?.(true);
   const remaining=Math.max(0,summary.eligibleTotal-saved);
-  status.textContent='Lote finalizado: '+saved+' nota(s) geral(is) CAGEMATCH salva(s) · '+failed+' falha(s) · '+summary.alreadyRated+' já tinham nota e foram pulados · '+summary.notInCatalog+' não estão no acervo · '+(summary.ambiguous+summary.scanAmbiguous)+' ambiguidades ignoradas · '+summary.unavailable+' validações indisponíveis.'+(summary.missingPersistenceWarning?' AVISO: a aba Fora do acervo não pôde ser salva neste navegador.':'')+(progressWarning?' AVISO: o progresso não pôde ser salvo neste navegador; o próximo lote consultará a Oracle novamente.':'')+
+  status.textContent='Lote finalizado: '+saved+' nota(s) geral(is) CAGEMATCH salva(s) · '+failed+' falha(s) · '+summary.alreadyRated+' já tinham nota e foram pulados · '+summary.notInCatalog+' não estão no acervo · '+(summary.lowVotes||0)+' com menos de '+CAGEMATCH_MIN_EVENT_VOTES+' votos (não importados) · '+(summary.ambiguous+summary.scanAmbiguous)+' ambiguidades ignoradas · '+summary.unavailable+' validações indisponíveis.'+(summary.missingPersistenceWarning?' AVISO: a aba Fora do acervo não pôde ser salva neste navegador.':'')+(progressWarning?' AVISO: o progresso não pôde ser salvo neste navegador; o próximo lote consultará a Oracle novamente.':'')+
    (remaining?' Há até '+remaining+' PPVs ainda elegíveis; clique em “Conferir próximos 20 shows” para continuar.':' Top 100 esgotado: não há mais PPVs seguros para conferir.');
   approve.remove();
   busy=false;run.disabled=!file.files?.length;
@@ -444,7 +448,7 @@ export function mountCagematchTop100(R,host){
     status.textContent='Conferência concluída: '+payload.length+' notas gerais prontas. Revise a lista e clique em “Aprovar e importar todos os shows”. Nenhuma nota foi salva ainda.';
    }else{
     results.append(list);
-    status.textContent='Conferência concluída: nenhuma correspondência segura para salvar · '+batch.alreadyRated+' já tinham nota geral · '+batch.notInCatalog+' fora do acervo · '+(batch.ambiguous+ambiguousRows.length)+' ambiguidades · '+unavailable.length+' indisponíveis.'+(batch.missingPersistenceWarning?' AVISO: a aba Fora do acervo não pôde ser salva neste navegador.':'');
+    status.textContent='Conferência concluída: nenhuma correspondência segura para salvar · '+batch.alreadyRated+' já tinham nota geral · '+batch.notInCatalog+' fora do acervo · '+batch.lowVotes+' abaixo de '+CAGEMATCH_MIN_EVENT_VOTES+' votos · '+(batch.ambiguous+ambiguousRows.length)+' ambiguidades · '+unavailable.length+' indisponíveis.'+(batch.missingPersistenceWarning?' AVISO: a aba Fora do acervo não pôde ser salva neste navegador.':'');
    }
   }catch(error){status.textContent='Falha na conferência CAGEMATCH: '+(error?.message||String(error));}
   finally{busy=false;run.disabled=!file.files?.length;}
