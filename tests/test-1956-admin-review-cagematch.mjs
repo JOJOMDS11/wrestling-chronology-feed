@@ -309,6 +309,9 @@ test('Wikipedia fallback provides the article link, paste converter and raw JSON
   assert.match(editor,/Pesquisar este evento na Wikipedia/);
   assert.match(editor,/Texto copiado da tabela ou lista de lutas/);
   assert.match(editor,/Converter para JSON editável/);
+  assert.match(editor,/Texto copiado do CAGEMATCH ou Wikipedia/);
+  assert.match(editor,/Converter texto colado para JSON/);
+  assert.match(editor,/parseWikipediaCardPaste\(pasteInput\.value,pasteClipboardHtml\)/);
   assert.match(editor,/parseWikipediaCardPaste\(pasted\.value,clipboardHtml\)/);
   assert.match(editor,/input\.value=JSON\.stringify/);
   assert.match(editor,/inlineEditor=el\('section'/);
