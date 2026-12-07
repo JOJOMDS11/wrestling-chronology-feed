@@ -42,7 +42,7 @@ test('external event ratings are separated from CAGEMATCH show ratings', () => {
 });
 
 test('all updated entry points use the CAGEMATCH cache token', () => {
-  const version = '20261207cagematchstats1';
+  const version = '20261207cagematchbatch2';
   assert.ok(entry.includes("admin-mega21.js?v=" + version));
   assert.ok(entry.includes("notes-rc6.js?v=" + version));
   assert.ok(core.includes("admin1937.js?v=" + version));
