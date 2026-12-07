@@ -21,7 +21,7 @@ test('CAGEMATCH Top 100 community ratings research is inline under Admin Notes a
   assert.match(admin, /state==='found'/);
   assert.match(admin, /Conferi empresa, título, data, média e votos no CAGEMATCH/);
   assert.match(admin, /state==='not_in_top100'/);
-  assert.match(admin, /votes:Number\(item\.votes\)/);
+  assert.match(admin, /cageVotes:Number\(item\.votes\)/);
   assert.doesNotMatch(admin, /showModal\(/);
   assert.doesNotMatch(admin, /document\.body\.append\(/);
 });
