@@ -304,13 +304,13 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
    container.append(el('p','A revisão manual de Royal Rumble mantém os participantes ocultos. Use os rótulos genéricos do card para preservar a preferência antisspoiler.','jc-note'));
    return;
   }
-  const box=el('section','','jc-panel'),heading=el('strong','Card não encontrado automaticamente — importar da Wikipedia');
-  const note=el('p','Abra a página do evento na Wikipedia, copie a tabela ou a lista de lutas e cole abaixo. A conversão apenas prepara o JSON: nada é publicado até você revisar e confirmar.','jc-note');
+  const box=el('section','','jc-panel'),heading=el('strong','Card não encontrado automaticamente — colar do CAGEMATCH ou Wikipedia');
+  const note=el('p','Abra a página do evento no CAGEMATCH ou na Wikipedia, copie o trecho do card (incluindo Matchguide Rating, votos e WON quando aparecerem) e cole abaixo. A conversão apenas prepara o JSON: nada é publicado até você revisar e confirmar.','jc-note');
   const article=field(box,'URL do artigo Wikipedia que você consultou');article.type='url';article.value=wiki.value||'';
   const open=el('a','Pesquisar este evento na Wikipedia ↗','act secondary');open.target='_blank';open.rel='noopener noreferrer';
   const updateLink=()=>{const value=article.value.trim();let valid=false;try{const url=new URL(value);valid=url.protocol==='https:'&&/^[a-z]{2,3}\.wikipedia\.org$/i.test(url.hostname)&&url.pathname.startsWith('/wiki/');if(valid)open.href=url.href;}catch{}if(!valid)open.href=wikipediaSearchUrl();open.textContent=valid?'Abrir artigo na Wikipedia ↗':'Pesquisar este evento na Wikipedia ↗';};
   article.addEventListener('input',()=>{wiki.value=article.value.trim();updateLink();});
-  const pasted=field(box,'Texto copiado da tabela ou lista de lutas','textarea');pasted.rows=8;pasted.placeholder='Cole aqui o conteúdo copiado da Wikipedia…';
+  const pasted=field(box,'Texto copiado da tabela ou lista de lutas','textarea');pasted.rows=8;pasted.placeholder='Cole aqui o conteúdo copiado do CAGEMATCH ou da Wikipedia…';
   const message=el('p','Aguardando o texto da Wikipedia.','jc-note');message.setAttribute('role','status');
   let clipboardHtml='';
   pasted.addEventListener('paste',event=>{
@@ -329,7 +329,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
    message.textContent=matches.length+' luta(s) convertidas. Edite o JSON ou use os lápis abaixo e depois clique em “Gerar prévia”.';
    input.scrollIntoView({block:'nearest'});
   });
-  box.append(heading,note,open,article,pasted,el('p','Dica: copie as linhas da tabela do card, incluindo as colunas Match/Results e Stipulation/Type, quando existirem.','jc-note'),convert,message);
+  box.append(heading,note,open,article,pasted,el('p','Dica: a colagem CAGEMATCH também reconhece Matchguide Rating, votos, referência da luta e estrelas WON.','jc-note'),convert,message);
   updateLink();container.append(box);
  }
   function stage(kind,label,provider=''){
