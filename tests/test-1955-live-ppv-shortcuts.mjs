@@ -11,8 +11,8 @@ const [html,live,ppvAdmin,community,account]=await Promise.all([
 ]);
 
 test('JOJO Live only exposes player and public chat when a real active event has a matching player',()=>{
-  assert.match(html,/id="jojoLiveBroadcastHead"[^>]*hidden/);
-  assert.match(html,/id="jojoLiveGrid"[^>]*hidden/);
+  assert.match(html,/<div class="st-section-head" hidden id="jojoLiveBroadcastHead"/);
+  assert.match(html,/<div class="jojoLiveGrid" hidden id="jojoLiveGrid"/);
   assert.match(live,/function jojoLiveBroadcastReady\(\)/);
   assert.match(live,/d\?\.active/);
   assert.match(live,/available\.some\(source=>\(0,__jojoRuntime\.jlV5Matching\)\(source,event\)\)/);
