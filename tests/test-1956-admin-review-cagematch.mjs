@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { normalizeCagematchTop100, selectCagematchTop100Candidates, prepareCagematchEventApprovals, syncCagematchEventThenSave, loadCagematchTop100SavedIds, rememberCagematchTop100Saved, filterPreviouslySavedCagematchEvents, seedPreviouslySavedPageFourBatch, loadCagematchTop100Missing, saveCagematchTop100Missing } from '../assets/push2fast/cagematch-top100.js';
-import { normalizeCardCandidateMatches } from '../assets/push2fast/card-admin-rc5.js';
+import { normalizeCardCandidateMatches, parseWikipediaCardPaste } from '../assets/push2fast/card-admin-rc5.js';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 
@@ -252,6 +252,42 @@ test('Card review has a pencil editor and publishes the edited canonical match p
   assert.match(cards,/normalizeRoyalRumbleMatches\(e,normalizeCardCandidateMatches\(d\.matches\|\|\[\]\)\)/);
 });
 
+test('Wikipedia copied result tables are converted to neutral editable card rows', () => {
+  const pasted = [
+    'No.\tResults\tStipulations\tTimes',
+    '1\tKatsuyori Shibata defeated Tomohiro Ishii\tSingles match\t15:42',
+    '2\tKota Ibushi vs. Hiroshi Tanahashi\tG1 Climax match\t18:20'
+  ].join('\n');
+  assert.deepEqual(parseWikipediaCardPaste(pasted), [
+    {label:'Katsuyori Shibata vs. Tomohiro Ishii',stipulation:'Singles match'},
+    {label:'Kota Ibushi vs. Hiroshi Tanahashi',stipulation:'G1 Climax match'}
+  ]);
+});
+
+test('Wikipedia copied numbered match lists are converted and duplicate lines removed', () => {
+  const pasted = [
+    '1. Katsuyori Shibata vs. Tomohiro Ishii — Singles match',
+    '2. Hiroshi Tanahashi defeated Kazuchika Okada',
+    '3. Katsuyori Shibata vs. Tomohiro Ishii — Singles match'
+  ].join('\n');
+  const rows = parseWikipediaCardPaste(pasted);
+  assert.equal(rows.length,2);
+  assert.equal(rows[0].label,'Katsuyori Shibata vs. Tomohiro Ishii — Singles match');
+  assert.equal(rows[1].label,'Hiroshi Tanahashi vs. Kazuchika Okada');
+});
+
+test('Wikipedia fallback provides the article link, paste converter and raw JSON editor', () => {
+  const editor = read('../assets/push2fast/card-admin-rc5.js');
+  assert.match(editor,/showWikipediaCardFallback\(rows\)/);
+  assert.match(editor,/Pesquisar este evento na Wikipedia/);
+  assert.match(editor,/Texto copiado da tabela ou lista de lutas/);
+  assert.match(editor,/Converter para JSON editável/);
+  assert.match(editor,/parseWikipediaCardPaste\(pasted\.value,clipboardHtml\)/);
+  assert.match(editor,/input\.value=JSON\.stringify/);
+  assert.match(editor,/inlineEditor=el\('section'/);
+  assert.match(editor,/Importação manual assistida/);
+});
+
 test('Royal Rumble curator hides participant rows and keeps the approval flow explicit', () => {
   const cards = read('../assets/push2fast/cards-admin-rc7.js');
   const editor = read('../assets/push2fast/card-admin-rc5.js');
@@ -260,7 +296,7 @@ test('Royal Rumble curator hides participant rows and keeps the approval flow ex
   assert.match(cards,/mountCardAdmin\(R,inspector/);
   assert.match(cards,/quickReview:true/);
   assert.doesNotMatch(cards,/showModal\(|document\.body\.append\(dialog/);
-  assert.match(cards,/card-admin-rc5\.js\?v=20261207top100cardedit1/);
+  assert.match(cards,/card-admin-rc5\.js\?v=20261207wikicardpaste1/);
   assert.match(cards,/initialMatches:matches,initialSource:d\.source,rumbleMode:isRumble/);
   assert.match(cards,/nomes de participantes e linhas com spoilers foram ocultados/);
   assert.match(cards,/Detalhes de participantes ocultados para evitar spoilers da Royal Rumble/);

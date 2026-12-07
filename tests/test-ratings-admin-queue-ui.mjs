@@ -48,15 +48,15 @@ test('imported show notes can be selected and sent to the existing catalog sync 
 });
 
 test('all entry-point imports and the page use the new cache version', () => {
-  const version = '20261207top100cardedit1';
+  const version = '20261207wikicardpaste1';
   assert.ok(adminEntry.includes("admin-mega21.js?v=" + version));
   assert.ok(adminEntry.includes("notes-rc6.js?v=" + version));
   assert.ok(notes.includes("admin-mega21.js?v=" + version));
   assert.ok(core.includes("admin1937.js?v=" + version));
   assert.ok(core.includes("account.js?v=20261207cagematchbatch2"));
-  assert.ok(core.includes("community.js?v=20261207top100cardedit1"));
+  assert.ok(core.includes("community.js?v=20261207wikicardpaste1"));
   assert.ok(notes.includes("admin-mega21.js?v=" + version));
-  assert.ok(index.includes("core.js?v=20261207top100cardedit1"));
+  assert.ok(index.includes("core.js?v=20261207wikicardpaste1"));
   assert.ok(index.includes("ratings-rc9.css?v=20261207cagematchbatch2"));
 });
 

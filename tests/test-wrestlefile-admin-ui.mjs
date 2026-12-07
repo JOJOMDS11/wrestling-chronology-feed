@@ -49,13 +49,13 @@ test('external event ratings are separated from CAGEMATCH show ratings', () => {
 });
 
 test('all updated entry points use the CAGEMATCH cache token', () => {
-  const version = '20261207top100cardedit1';
+  const version = '20261207wikicardpaste1';
   assert.ok(entry.includes("admin-mega21.js?v=" + version));
   assert.ok(entry.includes("notes-rc6.js?v=" + version));
   assert.ok(entry.includes("cards-admin-rc7.js?v=" + version));
   assert.ok(core.includes("admin1937.js?v=" + version));
-  assert.ok(core.includes("community.js?v=20261207top100cardedit1"));
-  assert.ok(index.includes("core.js?v=20261207top100cardedit1"));
+  assert.ok(core.includes("community.js?v=20261207wikicardpaste1"));
+  assert.ok(index.includes("core.js?v=20261207wikicardpaste1"));
   assert.ok(core.includes("account.js?v=20261207cagematchbatch2"));
   assert.match(account, /community_mega21_ratings_cagematch_stats_scan.*300000/);
 });
