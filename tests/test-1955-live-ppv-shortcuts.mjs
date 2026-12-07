@@ -20,6 +20,7 @@ test('JOJO Live only exposes player and public chat when a real active event has
   assert.match(live,/jl171Sources\)\(event,d\)/);
   assert.match(live,/function jojoLiveBroadcastSync\(\)/);
   assert.match(live,/clearInterval\(__jojoRuntime\.jojoChatTimer\)/);
+  assert.match(live,/function jojoClearLive\(clearToken\)\{jojoLiveChatActive=false;/);
   assert.match(live,/jojoAccount\)\(action,\{text:text,id:id,compactAvatars:true\}\)/);
 });
 
