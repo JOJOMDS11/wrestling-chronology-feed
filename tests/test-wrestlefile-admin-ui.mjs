@@ -13,7 +13,7 @@ test('CAGEMATCH Top 100 community ratings research is inline under Admin Notes a
   assert.match(admin, /Importação em lote do CAGEMATCH · Top 100 PPVs/);
   assert.match(admin, /Analisar até 20 PPVs/);
   assert.match(admin, /Importar todas as correspondências seguras/);
-  assert.match(admin, /jojo-cagematch-top100-ppv/);
+  assert.match(admin, /const cagematchFile=E\('input'\)/);
   assert.match(admin, /ratings_cagematch_stats_scan/);
   assert.match(admin, /ratings_cagematch_stats_last/);
   assert.match(admin, /slice\(0,20\)/);
