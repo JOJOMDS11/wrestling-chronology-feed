@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { normalizeCagematchTop100, selectCagematchTop100Candidates, prepareCagematchEventApprovals, syncCagematchEventThenSave, loadCagematchTop100SavedIds, rememberCagematchTop100Saved, filterPreviouslySavedCagematchEvents, seedPreviouslySavedPageFourBatch } from '../assets/push2fast/cagematch-top100.js';
+import { normalizeCagematchTop100, selectCagematchTop100Candidates, prepareCagematchEventApprovals, syncCagematchEventThenSave, loadCagematchTop100SavedIds, rememberCagematchTop100Saved, filterPreviouslySavedCagematchEvents, seedPreviouslySavedPageFourBatch, loadCagematchTop100Missing, saveCagematchTop100Missing } from '../assets/push2fast/cagematch-top100.js';
+import { normalizeCardCandidateMatches } from '../assets/push2fast/card-admin-rc5.js';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 
@@ -199,6 +200,58 @@ test('Spoiler links skip the confirmation only for administrators', () => {
   assert.doesNotMatch(core,/^installSpoilerGuard\(\);/m);
 });
 
+test('Top 100 returns missing CAGEMATCH events with the full identity, rating, votes and source', () => {
+  const records = [
+    {cagematchEventId:'1001',title:'WWE SummerSlam 2013',promotion:'World Wrestling Entertainment',date:'18.08.2013',rating:8.73,votes:277,sourceUrl:'https://www.cagematch.net/?id=1&nr=1001'},
+    {cagematchEventId:'1002',title:'WWE Backlash 2007',promotion:'World Wrestling Entertainment',date:'29.04.2007',rating:8.6,votes:209,sourceUrl:'https://www.cagematch.net/?id=1&nr=1002'}
+  ];
+  const catalogue = [{id:'ss13',company:'wwe',_company:'wwe',title:'SummerSlam',date:'2013-08-18',kind:'ppv'}];
+  const result = selectCagematchTop100Candidates(records,catalogue,[],['wwe'],20);
+  assert.equal(result.notInCatalog,1);
+  assert.deepEqual(result.missingEvents.map(item=>item.cagematchEventId),['1002']);
+  assert.deepEqual(result.missingEvents[0],{
+    cagematchEventId:'1002',title:'WWE Backlash 2007',promotion:'World Wrestling Entertainment',
+    company:'wwe',date:'2007-04-29',rating:8.6,votes:209,
+    sourceUrl:'https://www.cagematch.net/?id=1&nr=1002',
+    reason:'Nenhum evento da empresa nesta data no acervo'
+  });
+});
+
+test('Top 100 missing shows are saved and loaded under their own list tab', () => {
+  const values = new Map();
+  const storage = {
+    getItem(key) { return values.has(key) ? values.get(key) : null; },
+    setItem(key, value) { values.set(key, String(value)); }
+  };
+  const rows = [
+    {cagematchEventId:'392',title:'Heat Wave',promotion:'ECW',company:'ecw',date:'1998-08-02',rating:8.95,votes:128,sourceUrl:'https://www.cagematch.net/?id=1&nr=392',reason:'Not found'}
+  ];
+  assert.equal(saveCagematchTop100Missing('Top 100 - only Pay Per Views',rows,storage),true);
+  assert.deepEqual(loadCagematchTop100Missing('Top 100 - only Pay Per Views',storage),rows);
+  assert.deepEqual(loadCagematchTop100Missing('Other list',storage),[]);
+});
+
+test('Card candidate normalization removes ranking scores after participants but preserves team names', () => {
+  const raw='Divine Dominion (Lena Kross and Megan Bayne) vs. Sisters of Sin (Julia Hart and Skye Blue) · Tag team match';
+  const scored='Darby Allin (2), Samoa Joe (2), Adam Copeland (2), Kazuchika Okada (1), Ricochet (1), Mike Bailey (0), and Konosuke Takeshita (0) vs. Will Ospreay (3) · Clockwork Carnage match';
+  const normalized=normalizeCardCandidateMatches([{label:raw},{label:scored}]);
+  assert.equal(normalized[0].label,raw);
+  assert.equal(normalized[1].label,'Darby Allin, Samoa Joe, Adam Copeland, Kazuchika Okada, Ricochet, Mike Bailey, and Konosuke Takeshita vs. Will Ospreay · Clockwork Carnage match');
+});
+
+test('Card review has a pencil editor and publishes the edited canonical match payload', () => {
+  const editor=read('../assets/push2fast/card-admin-rc5.js');
+  const cards=read('../assets/push2fast/cards-admin-rc7.js');
+  assert.match(editor,/button\('✎'/);
+  assert.match(editor,/Nome da luta/);
+  assert.match(editor,/Tipo \/ estipulação/);
+  assert.match(editor,/matches\[index\]=\{\.\.\.matches\[index\],label:stripParticipantScoreMarkers/);
+  assert.match(editor,/community_rc5_approve',\{\.\.\.draft,preview:data\.token,verified:true\}/);
+  assert.match(editor,/normalizeCardCandidateMatches\(JSON\.parse\(input\.value\)\)/);
+  assert.doesNotMatch(editor,/panel\.append\(E\(/);
+  assert.match(cards,/normalizeRoyalRumbleMatches\(e,normalizeCardCandidateMatches\(d\.matches\|\|\[\]\)\)/);
+});
+
 test('Royal Rumble curator hides participant rows and keeps the approval flow explicit', () => {
   const cards = read('../assets/push2fast/cards-admin-rc7.js');
   const editor = read('../assets/push2fast/card-admin-rc5.js');
@@ -207,7 +260,7 @@ test('Royal Rumble curator hides participant rows and keeps the approval flow ex
   assert.match(cards,/mountCardAdmin\(R,inspector/);
   assert.match(cards,/quickReview:true/);
   assert.doesNotMatch(cards,/showModal\(|document\.body\.append\(dialog/);
-  assert.match(cards,/card-admin-rc5\.js\?v=20261207cagematchsync1/);
+  assert.match(cards,/card-admin-rc5\.js\?v=20261207top100cardedit1/);
   assert.match(cards,/initialMatches:matches,initialSource:d\.source,rumbleMode:isRumble/);
   assert.match(cards,/nomes de participantes e linhas com spoilers foram ocultados/);
   assert.match(cards,/Detalhes de participantes ocultados para evitar spoilers da Royal Rumble/);

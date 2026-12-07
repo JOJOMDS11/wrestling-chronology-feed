@@ -7,10 +7,13 @@ on:
       - 'wrestlefile_show_ratings.py'
       - 'patch_jojo_wrestlefile_ratings.py'
       - 'assets/push2fast/admin-mega21.js'
+      - 'assets/push2fast/cagematch-top100.js'
+      - 'assets/push2fast/cards-admin-rc7.js'
+      - 'assets/push2fast/card-admin-rc5.js'
+      - 'assets/push2fast/community.js'
       - 'assets/push2fast/admin1937.js'
       - 'assets/push2fast/account.js'
       - 'assets/push2fast/core.js'
-      - 'assets/push2fast/cagematch-top100.js'
       - 'assets/push2fast/spoiler32.js'
       - 'assets/push2fast/notes-rc6.js'
       - 'index.html'
@@ -24,12 +27,17 @@ on:
       - 'wrestlefile_show_ratings.py'
       - 'patch_jojo_wrestlefile_ratings.py'
       - 'assets/push2fast/admin-mega21.js'
+      - 'assets/push2fast/cagematch-top100.js'
+      - 'assets/push2fast/cards-admin-rc7.js'
+      - 'assets/push2fast/card-admin-rc5.js'
+      - 'assets/push2fast/community.js'
       - 'assets/push2fast/admin1937.js'
       - 'assets/push2fast/core.js'
       - 'assets/push2fast/notes-rc6.js'
       - 'index.html'
       - 'tests/test_wrestlefile_*.py'
       - 'tests/test-wrestlefile-admin-ui.mjs'
+      - 'tests/test-1956-admin-review-cagematch.mjs'
       - 'tests/test-ratings-admin-queue-ui.mjs'
       - '.github/workflows/wrestlefile-show-ratings.yml'
 
@@ -57,6 +65,10 @@ jobs:
         run: |
           node --check --input-type=module < assets/push2fast/admin-mega21.js
           node --check --input-type=module < assets/push2fast/admin1937.js
+          node --check --input-type=module < assets/push2fast/cards-admin-rc7.js
+          node --check --input-type=module < assets/push2fast/card-admin-rc5.js
+          node --check --input-type=module < assets/push2fast/cagematch-top100.js
+          node --check --input-type=module < assets/push2fast/community.js
           node --check --input-type=module < assets/push2fast/core.js
           node --check --input-type=module < assets/push2fast/notes-rc6.js
       - name: Test Admin Notes UI and existing ratings queue

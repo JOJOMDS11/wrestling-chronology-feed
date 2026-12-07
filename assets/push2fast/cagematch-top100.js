@@ -166,6 +166,35 @@ export function seedPreviouslySavedPageFourBatch(raw,records,storage=globalThis.
  return loadCagematchTop100SavedIds(listName,storage);
 }
 
+
+function top100MissingKey(listName){
+ const slug=norm(listName||'Top 100 - only Pay Per Views').replace(/\s+/g,'-').slice(0,90)||'top-100';
+ return 'jojo_cagematch_top100_missing_v1_'+slug;
+}
+export function loadCagematchTop100Missing(listName,storage=globalThis.localStorage){
+ try{
+  const data=JSON.parse(storage?.getItem(top100MissingKey(listName))||'{}');
+  return Array.isArray(data.items)?data.items:[];
+ }catch{return [];}
+}
+export function saveCagematchTop100Missing(listName,items,storage=globalThis.localStorage){
+ if(!storage?.getItem||!storage?.setItem)return false;
+ try{
+  const clean=(Array.isArray(items)?items:[]).filter(item=>/^\d+$/.test(String(item?.cagematchEventId||'')));
+  const unique=new Map(clean.map(item=>[String(item.cagematchEventId),{
+   cagematchEventId:String(item.cagematchEventId),title:String(item.title||''),
+   promotion:String(item.promotion||''),company:String(item.company||''),
+   date:String(item.date||''),rating:Number(item.rating),votes:Number(item.votes),
+   sourceUrl:String(item.sourceUrl||''),reason:String(item.reason||'')
+  }]));
+  storage.setItem(top100MissingKey(listName),JSON.stringify({
+   version:1,list:String(listName||'Top 100 - only Pay Per Views'),
+   updatedAt:new Date().toISOString(),items:[...unique.values()]
+  }));
+  return true;
+ }catch{return false;}
+}
+
 export function selectCagematchTop100Candidates(records,catalogRows,existingRows,codes,limit=20,watchIdFn=null,savedCagematchIds=new Set()){
  const ratedRows=(existingRows||[]).filter(isCagematchEventRating);
  const ratedIds=new Set(),ratedKeys=new Set(),ratedCagematchIds=new Set();
@@ -182,8 +211,13 @@ export function selectCagematchTop100Candidates(records,catalogRows,existingRows
   if(!grouped.has(company+'|'+date))grouped.set(company+'|'+date,[]);
   grouped.get(company+'|'+date).push({...item,_company:company,date});
  }
- const eligible=[],usedCagematch=new Set(),usedEvents=new Set();
+ const eligible=[],missingEvents=[],usedCagematch=new Set(),usedEvents=new Set();
  let alreadyRated=0,notInCatalog=0,ambiguous=0;
+ const markMissing=(record,company,reason)=>missingEvents.push({
+  cagematchEventId:String(record.cagematchEventId||''),title:String(record.title||''),
+  promotion:String(record.promotion||''),company:String(company||''),date:toIsoDate(record.date),
+  rating:Number(record.rating),votes:Number(record.votes),sourceUrl:String(record.sourceUrl||''),reason
+ });
  for(const record of records){
   const cageId=String(record.cagematchEventId||'');
   if(!cageId||usedCagematch.has(cageId))continue;
@@ -191,14 +225,15 @@ export function selectCagematchTop100Candidates(records,catalogRows,existingRows
   if(savedCagematchIds?.has?.(cageId)){alreadyRated++;continue;}
   const company=companyForRecord(record,codes);
   const date=toIsoDate(record.date);
-  if(!company||!date){notInCatalog++;continue;}
+  if(!company||!date){notInCatalog++;markMissing(record,company,!company?'Empresa não mapeada no catálogo':'Data não reconhecida');continue;}
   const local=grouped.get(company+'|'+date)||[];
+  if(!local.length){notInCatalog++;markMissing(record,company,'Nenhum evento da empresa nesta data no acervo');continue;}
   const ranked=local.map(item=>({item,score:titleScore(item.title,record.title,company)}))
    .filter(item=>item.score>=.45).sort((a,b)=>b.score-a.score);
   const exact=ranked.filter(item=>item.score>=.62);
   if(exact.length!==1){
    if(exact.length>1||ranked.length)ambiguous++;
-   else notInCatalog++;
+   else {notInCatalog++;markMissing(record,company,'Não foi encontrado título correspondente no acervo nesta data');}
    continue;
   }
   const event=exact[0].item;
@@ -212,7 +247,7 @@ export function selectCagematchTop100Candidates(records,catalogRows,existingRows
   eligible.push({id,company,title:String(event.title),date,cagematchEventId:cageId,sourceTitle:record.title,sourceDate:record.date});
  }
  const cap=Math.max(1,Math.min(20,Number(limit)||20));
- return {events:eligible.slice(0,cap),allEvents:eligible,eligibleTotal:eligible.length,alreadyRated,notInCatalog,ambiguous,scanned:records.length};
+ return {events:eligible.slice(0,cap),allEvents:eligible,missingEvents,eligibleTotal:eligible.length,alreadyRated,notInCatalog,ambiguous,scanned:records.length};
 }
 async function loadCatalog(R,records,status){
  const codes=[...new Set(records.map(record=>companyForRecord(record,R.codes||[])).filter(Boolean))];
@@ -290,13 +325,42 @@ export function prepareCagematchEventApprovals(found){
 }
 export function mountCagematchTop100(R,host){
  const panel=E('section','','jc-panel'),title=E('h4','Conferência do Top 100 CAGEMATCH'),hint=E('p',
-  'Percorre o Top 100, procura cada PPV no acervo, pula os que já têm nota geral CAGEMATCH e prepara até 20 shows por rodada. A lista fica para revisão antes de aprovar o lote inteiro.',
-  'jc-note'),file=E('input'),fileLabel=E('label','Arquivo JSON do Top 100 '),run=B('Conferir próximos 20 shows',execute),
-  status=E('p','Selecione o JSON exportado do Top 100.','jc-note'),results=E('div');
+  'Compara empresa, data e título com o acervo. Notas já salvas são puladas; os shows ausentes ficam separados em uma aba própria para cadastro posterior.',
+  'jc-note'),tabs=E('nav','','rc6-tabs'),scanTab=B('Conferir e aprovar',()=>activate('scan')),
+  missingTab=B('Fora do acervo (0)',()=>activate('missing')),
+  scanPane=E('div'),missingPane=E('section'),file=E('input'),fileLabel=E('label','Arquivo JSON do Top 100 '),
+  run=B('Conferir próximos 20 shows',execute),status=E('p','Selecione o JSON exportado do Top 100.','jc-note'),results=E('div');
  file.type='file';file.accept='.json,application/json';file.setAttribute('aria-label','Arquivo JSON do Top 100 CAGEMATCH');
  fileLabel.append(file);status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+ tabs.append(scanTab,missingTab);scanPane.append(fileLabel,run,status,results);
+ panel.append(title,hint,tabs,scanPane,missingPane);host.append(panel);
+ const defaultListName='Top 100 - only Pay Per Views';
+ let missingRows=loadCagematchTop100Missing(defaultListName),activeTab='scan';
+ function drawMissing(){
+  missingTab.textContent='Fora do acervo ('+missingRows.length+')';
+  missingPane.replaceChildren(E('h4','Shows do Top 100 que não existem no acervo'));
+  if(!missingRows.length){missingPane.append(E('p','Nenhum show fora do acervo foi identificado no último JSON conferido.','jc-note'));return;}
+  missingPane.append(E('p',missingRows.length+' show(s) guardados para cadastro posterior. As notas, votos, datas e referências CAGEMATCH foram preservadas.','jc-note'));
+  const list=E('div');
+  for(const item of missingRows){
+   const row=E('article','','jc-panel'),name=E('strong',item.title),meta=E('p',[
+    item.company?item.company.toUpperCase():'Empresa não mapeada',item.date,
+    Number.isFinite(item.rating)?item.rating.toFixed(2)+'/10':'Nota indisponível',
+    Number.isFinite(item.votes)?item.votes+' votos':''
+   ].filter(Boolean).join(' · '),'jc-note');
+   row.append(name,meta,E('p',item.reason||'Não encontrado no acervo.','jc-note'));
+   if(item.sourceUrl){const link=E('a','Abrir no CAGEMATCH ↗');link.href=item.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';row.append(link);}
+   list.append(row);
+  }
+  missingPane.append(list);
+ }
+ function activate(which){
+  activeTab=which;scanPane.hidden=which!=='scan';missingPane.hidden=which!=='missing';
+  scanTab.setAttribute('aria-pressed',String(which==='scan'));
+  missingTab.setAttribute('aria-pressed',String(which==='missing'));
+ }
+ drawMissing();activate('scan');
  run.disabled=true;file.addEventListener('change',()=>{run.disabled=!file.files?.length;results.replaceChildren();status.textContent='Arquivo selecionado. Clique em “Conferir próximos 20 shows”.';});
- panel.append(title,hint,fileLabel,run,status,results);host.append(panel);
  let busy=false;
  async function publishBatch(rows,summary,approve,catalogRows,listName){
   if(busy||!R.jojoIsAdmin?.())return;
@@ -322,7 +386,7 @@ export function mountCagematchTop100(R,host){
   }
   R.jcRefreshSummaries?.(true);
   const remaining=Math.max(0,summary.eligibleTotal-saved);
-  status.textContent='Lote finalizado: '+saved+' nota(s) geral(is) CAGEMATCH salva(s) · '+failed+' falha(s) · '+summary.alreadyRated+' já tinham nota e foram pulados · '+summary.notInCatalog+' não estão no acervo · '+(summary.ambiguous+summary.scanAmbiguous)+' ambiguidades ignoradas · '+summary.unavailable+' validações indisponíveis.'+(progressWarning?' AVISO: o progresso não pôde ser salvo neste navegador; o próximo lote consultará a Oracle novamente.':'')+
+  status.textContent='Lote finalizado: '+saved+' nota(s) geral(is) CAGEMATCH salva(s) · '+failed+' falha(s) · '+summary.alreadyRated+' já tinham nota e foram pulados · '+summary.notInCatalog+' não estão no acervo · '+(summary.ambiguous+summary.scanAmbiguous)+' ambiguidades ignoradas · '+summary.unavailable+' validações indisponíveis.'+(summary.missingPersistenceWarning?' AVISO: a aba Fora do acervo não pôde ser salva neste navegador.':'')+(progressWarning?' AVISO: o progresso não pôde ser salvo neste navegador; o próximo lote consultará a Oracle novamente.':'')+
    (remaining?' Há até '+remaining+' PPVs ainda elegíveis; clique em “Conferir próximos 20 shows” para continuar.':' Top 100 esgotado: não há mais PPVs seguros para conferir.');
   approve.remove();
   busy=false;run.disabled=!file.files?.length;
@@ -341,12 +405,17 @@ export function mountCagematchTop100(R,host){
    const existing=await R.jojoAccount('community_rc9_ratings_rows');
    const catalog=await loadCatalog(R,records,status);
    const batch=selectCagematchTop100Candidates(records,catalog,existing.rows||[],R.codes||[],20,R.watchId,savedIds);
+   missingRows=batch.missingEvents;
+   const missingStored=saveCagematchTop100Missing(listName,missingRows);
+   drawMissing();
+   missingTab.textContent='Fora do acervo ('+missingRows.length+')';
+   batch.missingPersistenceWarning=!missingStored;
    status.textContent='Conferindo a Oracle para pular shows que já receberam nota geral, inclusive em rodadas anteriores…';
    const next=await filterPreviouslySavedCagematchEvents(R,batch.allEvents,listName,savedIds,20);
    batch.events=next.events;batch.remoteAlreadyRated=next.remoteSaved;batch.alreadyRated+=next.remoteSaved;
    batch.eligibleTotal=Math.max(0,batch.allEvents.length-next.remoteSaved);
    if(!batch.events.length){
-    status.textContent='Top 100 conferido: '+batch.alreadyRated+' já tinham nota geral CAGEMATCH · '+batch.notInCatalog+' não estão no acervo · '+batch.ambiguous+' correspondência(s) ambígua(s). Não há novos PPVs seguros para importar.';
+    status.textContent='Top 100 conferido: '+batch.alreadyRated+' já tinham nota geral CAGEMATCH · '+batch.notInCatalog+' não estão no acervo · '+batch.ambiguous+' correspondência(s) ambígua(s). Não há novos PPVs seguros para importar.'+(batch.missingPersistenceWarning?' AVISO: a aba Fora do acervo não pôde ser salva neste navegador.':'');
     if(batch.ambiguous)results.append(E('p','Os casos ambíguos foram pulados para não vincular nota ao evento errado.','jc-note'));
     return;
    }
@@ -375,7 +444,7 @@ export function mountCagematchTop100(R,host){
     status.textContent='Conferência concluída: '+payload.length+' notas gerais prontas. Revise a lista e clique em “Aprovar e importar todos os shows”. Nenhuma nota foi salva ainda.';
    }else{
     results.append(list);
-    status.textContent='Conferência concluída: nenhuma correspondência segura para salvar · '+batch.alreadyRated+' já tinham nota geral · '+batch.notInCatalog+' fora do acervo · '+(batch.ambiguous+ambiguousRows.length)+' ambiguidades · '+unavailable.length+' indisponíveis.';
+    status.textContent='Conferência concluída: nenhuma correspondência segura para salvar · '+batch.alreadyRated+' já tinham nota geral · '+batch.notInCatalog+' fora do acervo · '+(batch.ambiguous+ambiguousRows.length)+' ambiguidades · '+unavailable.length+' indisponíveis.'+(batch.missingPersistenceWarning?' AVISO: a aba Fora do acervo não pôde ser salva neste navegador.':'');
    }
   }catch(error){status.textContent='Falha na conferência CAGEMATCH: '+(error?.message||String(error));}
   finally{busy=false;run.disabled=!file.files?.length;}
