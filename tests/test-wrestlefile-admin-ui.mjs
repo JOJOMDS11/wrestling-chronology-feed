@@ -20,7 +20,7 @@ test('CAGEMATCH Top 100 scans the Library first and imports no more than 20 conf
   assert.match(collector, /loadCagematchTop100Missing/);
   assert.match(collector, /saveCagematchTop100Missing/);
   assert.match(collector, /Fora do acervo/);
-  assert.match(collector, /missingEvents=batch\.missingEvents/);
+  assert.match(collector, /missingRows=batch\.missingEvents/);
   assert.match(collector, /community_mega21_ratings_cagematch_stats_scan/);
   assert.match(collector, /allEvents:eligible/);
   assert.match(collector, /filterPreviouslySavedCagematchEvents/);
