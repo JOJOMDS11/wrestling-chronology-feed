@@ -685,7 +685,10 @@ function mountRatingsFree(R,host){
     };
     // One recent and one older PPV per company first, then fill round-robin.
     for(const group of byCompany)add(group.code,group.rows[0]);
-    for(const group of byCompany)add(group.code,group.rows[group.rows.length-1]);
+    for(const group of [...byCompany].reverse()){
+      if(selected.length>=20)break;
+      add(group.code,group.rows[group.rows.length-1]);
+    }
     for(let index=1;selected.length<20&&index<Math.max(...byCompany.map(group=>group.rows.length),0);index++){
       for(const group of byCompany){
         if(selected.length>=20)break;
