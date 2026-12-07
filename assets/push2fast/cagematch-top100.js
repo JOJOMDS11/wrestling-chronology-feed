@@ -109,7 +109,8 @@ function isCagematchEventRating(item){
 }
 function hasSavedCagematchEventRating(item){
  const cage=item?.cage;
- const score=Number(cage&&typeof cage==='object'?cage.score:(cage??item?.cageScore));
+ const rawScore=cage&&typeof cage==='object'?cage.score:(cage??item?.cageScore);
+ const score=rawScore==null||rawScore===''?NaN:Number(rawScore);
  const reference=String(cage&&typeof cage==='object'?(cage.reference||cage.source||''):(item?.cageReference||item?.cagematchUrl||'')).trim();
  if(!Number.isFinite(score)||!reference)return false;
  try{
