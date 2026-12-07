@@ -533,6 +533,30 @@ def grant_referral_slots(db, member_id, slots, now):
     return info
 
 
+def community_member_list_visibility(payload, admin):
+    """Only admins may see active members who are currently offline."""
+    if admin or not isinstance(payload, dict):
+        return payload
+    result = dict(payload)
+    members = result.get('members')
+    if isinstance(members, list):
+        result['members'] = [
+            member for member in members
+            if isinstance(member, dict)
+            and member.get('active') is not False
+            and member.get('online') is True
+        ]
+    return result
+
+
+def community_profile_is_visible(db, target_id, member_id, admin, now):
+    """Members/Elite may open only their own profile or an online profile."""
+    if admin or not target_id or str(target_id) == str(member_id):
+        return True
+    target = db.execute('SELECT active,seen FROM members WHERE id=?', (str(target_id),)).fetchone()
+    return bool(target and target['active'] and int(target['seen'] or 0) >= now - 90)
+
+
 def admin_public(row, now, db):
     data = public(row, now)
     data['elite'] = bool(row['member_elite'])
@@ -965,7 +989,14 @@ def request(body,client_ip='local'):
                 return member_request_action(db,body,admin,now,mid,row['name'])
             if isinstance(action,str) and action.startswith('community_'):
                 import jojo_community
-                return jojo_community.request(db,body,admin,now,mid)
+                if action == 'community_profile' and not community_profile_is_visible(
+                    db, body.get('member'), mid, admin, now
+                ):
+                    return 403, {'message': 'Membros podem visualizar somente perfis online.'}
+                code, result = jojo_community.request(db,body,admin,now,mid)
+                if action == 'community_members' and code == 200:
+                    result = community_member_list_visibility(result, admin)
+                return code, result
             if action=='logout': db.execute('DELETE FROM member_sessions WHERE hash=?',(digest(body['token']),)); return 200,{}
             if action=='me': return 200,{'member':public(dict(row,seen=now),now),'hideRatings':rating_preference(db,row['id']),'expiresAt':row['expires']*1000}
             if action=='referral_info': return 200,{'referral':referral_info(db,mid)}
@@ -1048,8 +1079,12 @@ def request(body,client_ip='local'):
             rows=db.execute('SELECT messages.id,COALESCE(members.name,messages.name) AS name,text,at,COALESCE(members.avatar,\'\') AS avatar FROM messages LEFT JOIN members ON members.id=messages.member_id ORDER BY messages.id DESC LIMIT ?',(LIMIT,)).fetchall()
             online=[public(r,now) for r in db.execute('SELECT * FROM members WHERE active=1 AND seen>=? ORDER BY name',(now-90,))]
             messages=[dict(r) for r in reversed(rows)]
-            import jojo_community
-            jojo_community.enrich(db,messages)
+            try:
+                import jojo_community
+                jojo_community.enrich(db,messages)
+            except Exception as exc:
+                # Optional message enrichment must never take down the public chat.
+                print('[JOJO CHAT] enrichment skipped: '+type(exc).__name__, file=sys.stderr)
             result={'name':row['name'],'messages':messages,'online':online}
             if body.get('compactAvatars') is True:
                 avatars={}
@@ -1097,6 +1132,11 @@ def handle(handler):
         code, data = request(body, handler.client_ip() if hasattr(handler, 'client_ip') else handler.client_address[0])
     except (OSError, sqlite3.Error):
         return handler.respond(503, {'message': 'Serviço temporariamente indisponível'})
+    except Exception as exc:
+        # Return JSON/CORS instead of abruptly closing the socket and producing
+        # a browser-level "Failed to fetch" for an application exception.
+        print('[JOJO CHAT] request failed: '+type(exc).__name__, file=sys.stderr)
+        return handler.respond(500, {'message': 'Falha interna ao processar o chat. Tente novamente.'})
 
     return handler.respond(code, data)
 
