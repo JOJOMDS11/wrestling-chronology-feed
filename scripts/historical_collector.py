@@ -38,9 +38,9 @@ def lucha_episode_key(value):
     """Return a normalized (season, episode) for Lucha Underground identifiers."""
     text=str(value or '')
     patterns=(
-        r'\\bS\\s*0*(\\d{1,2})\\s*E\\s*0*(\\d{1,2})\\b',
-        r'\\bSeason\\s*0*(\\d{1,2})\\s*(?:Episode|Ep\\.?|E)\\s*0*(\\d{1,2})\\b',
-        r'\\b0*(\\d{1,2})\\s*[xX]\\s*0*(\\d{1,2})\\b',
+        r'\bS\s*0*(\d{1,2})\s*E\s*0*(\d{1,2})\b',
+        r'\bSeason\s*0*(\d{1,2})\s*(?:Episode|Ep\.?|E)\s*0*(\d{1,2})\b',
+        r'\b0*(\d{1,2})\s*[xX]\s*0*(\d{1,2})\b',
     )
     for pattern in patterns:
         match=re.search(pattern,text,re.I)
