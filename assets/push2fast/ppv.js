@@ -199,7 +199,11 @@
         fetch('./updates.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():({events:[]})).catch(()=>({events:[]})),
         fetch(VENDAS+'/api/library/events/catalog?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():({events:[]})).catch(()=>({events:[]}))
       ]);
-      products=catalog.products||[]; accesses=mine.access||[];
+      products=(catalog.products||[]).map(product=>({
+        ...product,
+        image_url:product.image_url||product.product_image_url||'',
+        poster_url:product.poster_url||product.event_poster_url||product.product_image_url||product.image_url||''
+      })); accesses=mine.access||[];
       // Keep purchased events visible even after an offer is paused or removed from the sale catalog.
       for(const access of accesses){
         if(!access.event_id || products.some(p=>String(p.event_id||'')===String(access.event_id)))continue;
