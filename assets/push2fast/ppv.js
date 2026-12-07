@@ -264,7 +264,7 @@
     if(product?.billing_type==='subscription')return 'subscription';
     const explicit=String(product?.event_type||product?.event_kind||'').toLowerCase();
     const text=[product?.event_title,product?.name,product?.description].join(' ').toLowerCase();
-    return ['ppv','ple','premium_live_event','premium live event'].includes(explicit)||/\\b(ppv|pay per view|premium live event|ple)\\b/.test(text)?'ppv':'weekly';
+    return ['ppv','ple','premium_live_event','premium live event'].includes(explicit)||/\b(ppv|pay per view|premium live event|ple)\b/.test(text)?'ppv':'weekly';
   }
   function matchesCategory(product,key){
     if(key==='all')return true;
