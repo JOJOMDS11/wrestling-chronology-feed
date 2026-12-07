@@ -6,15 +6,16 @@ const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textConten
 const button=(label,click)=>{const b=el('button',label,'act secondary');b.type='button';b.onclick=click;return b;};
 const field=(root,label,tag='input')=>{const l=el('label',label,'jc-field'),n=el(tag);l.append(n);root.append(l);return n;};
 
-export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=>{},onVideos,onEdit,initial,initialMatches,initialSource,rumbleMode=false}){
+export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=>{},onVideos,onEdit,initial,initialMatches,initialSource,rumbleMode=false,quickReview=false}){
  const panel=el('details','','jc-panel rc5-card-admin');
- panel.append(el('summary','Revisar card e notas'));
+ panel.append(el('summary',quickReview?'Prévia rápida do card':'Revisar card e notas'));
  const actions=el('div','','rc5-card-actions'), output=el('div','','rc5-card-output');
  const reference=field(panel,'Referência CAGEMATCH do evento (opcional)');
  reference.type='url';reference.placeholder='https://www.cagematch.net/?id=1&nr=…';
  reference.value=event.reference||'';
  const wiki=field(panel,'Artigo Wikipedia do evento (opcional para buscar card)');wiki.type='url';wiki.placeholder='https://en.wikipedia.org/wiki/…';
  const previous=el('div','','rc5-card-output');panel.append(previous,actions,output);root.append(panel);
+ if(quickReview){reference.parentElement.hidden=true;wiki.parentElement.hidden=true;previous.hidden=true;actions.hidden=true;output.hidden=true;panel.open=true;}
  const active=()=>panel.isConnected&&valid();
  let prepared;
  const ensureReady=()=>prepared||(prepared=Promise.resolve().then(ready).catch(e=>{prepared=null;throw e;}));
@@ -55,7 +56,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
     }
     for(const item of data.duplicates||[])list.append(el('li','Consolidar '+item.alias+' → '+item.canonical+' · '+item.references+' referência(s) a preservar'));
    }
-   const save=button('Confirmar e salvar importação',async()=>{
+   const save=button(quickReview?'Confirmar e salvar card':'Confirmar e salvar importação',async()=>{
     if(!active()||save.disabled)return;
     save.disabled=true;
     try{
@@ -69,12 +70,13 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
  });
  importBox.addEventListener('input',()=>preview.replaceChildren());
  importBox.append(schema,previewBtn,preview);panel.append(importBox);
+ if(quickReview){importBox.hidden=true;previewBtn.hidden=true;panel.append(E('strong','Confira a prévia e confirme o card'),preview);}
 
  function fill(matches,url){
   importBox.open=true;complete.checked=false;complete.onchange();
   source.value=url||'';
   input.value=JSON.stringify(matches.map(m=>Object.fromEntries(['label','stipulation','duration','stars','source','cage','cageSource'].filter(k=>m[k]!==undefined).map(k=>[k,m[k]]))),null,2);
-  preview.replaceChildren();input.focus();
+  preview.replaceChildren();if(!quickReview)input.focus();
  }
  function stage(kind,label,provider=''){
   const key=kind+'|'+provider;
@@ -148,7 +150,9 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
  const card=async()=>{await stage('card','Metadados do card');if(!syncing&&active()&&sections.get('card|')?.textContent.includes('Card completo salvo e vinculado'))await onSaved();};
  const matchNotes=async()=>{if(jobs.has('web-card'))return jobs.get('web-card');sections.get('web-card')?.remove();const box=el('section','','rc5-stage');output.append(box);sections.set('web-card',box);const promise=(async()=>{await ensureReady();if(active())await searchCardNotes(R,event.id,box,()=>active()&&box.isConnected,onSaved,reference.value.trim());})().catch(e=>{if(active())box.textContent=e.message;}).finally(()=>jobs.delete('web-card'));jobs.set('web-card',promise);return promise;};
  let syncing=false;
- if(rumbleMode){
+ if(quickReview){
+  // A revisão rápida trabalha só com a prévia e o botão de confirmação abaixo.
+ }else if(rumbleMode){
   actions.append(button('Buscar nota do show (CAGEMATCH)',general));
  }else{
   actions.append(button('Buscar notas das lutas (WON + CAGEMATCH)',matchNotes),button('Buscar card',card),button('Buscar nota do show (CAGEMATCH)',general),button('Consultar card e notas locais',async()=>{
@@ -163,8 +167,8 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
    }finally{syncing=false;}
   }));
  }
- if(onEdit)actions.append(button('Editar card existente',onEdit));
- if(onVideos){
+ if(!quickReview&&onEdit)actions.append(button('Editar card existente',onEdit));
+ if(!quickReview&&onVideos){
   const videos=button('Procurar vídeos das lutas no Garimpo',async()=>{
    if(videos.disabled)return;videos.disabled=true;
    const {section,status}=createStatus('Vídeos das lutas');output.append(section);
@@ -174,10 +178,16 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   });
   actions.append(videos);
  }
- if(initialMatches?.length){fill(initialMatches,initialSource);if(initialSource?.startsWith('https://en.wikipedia.org/wiki/'))wiki.value=initialSource;}
+ if(initialMatches?.length){
+  fill(initialMatches,initialSource);
+  if(initialSource?.startsWith('https://en.wikipedia.org/wiki/'))wiki.value=initialSource;
+  if(quickReview){
+   Promise.resolve().then(()=>{if(active())previewBtn.click();});
+  }
+ }
  let contextLoaded=false;
  async function loadContext(){
-  if(contextLoaded||!active())return;contextLoaded=true;
+  if(quickReview||contextLoaded||!active())return;contextLoaded=true;
   try{await ensureReady();if(!active())return;const d=await R.jojoAccount('community_rc5_card_context',{id:event.id});if(!active())return;
    if(!wiki.value&&d.source?.startsWith('https://en.wikipedia.org/wiki/'))wiki.value=d.source;
    if(!reference.value&&d.reference)reference.value=d.reference;
