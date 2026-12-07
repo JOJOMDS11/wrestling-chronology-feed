@@ -10,11 +10,11 @@ const index = readFileSync('index.html', 'utf8');
 
 test('Ratings exposes one direct-publication action with confirmed totals', () => {
   assert.match(admin, /B\('PUBLICAR DIRETO',publishExisting\)/);
-  assert.match(admin, /api\(R,'ratings_publish_approved'\)/);
+  assert.match(admin, /api\(R,'ratings_publish_plan'\)/);
   assert.match(admin, /Number\(out\.linkedNow\)/);
-  assert.match(admin, /Number\(out\.eventsAttempted\)/);
-  assert.match(admin, /item\.linkedNow/);
-  assert.match(admin, /publishBar\.value=100/);
+  assert.match(admin, /api\(R,'ratings_publish_event'\)/);
+  assert.match(admin, /item\.approved/);
+  assert.match(admin, /publishBar\.value=Math\.round\(processed/total\*100\)/);
   assert.doesNotMatch(admin, /Publicar aprovações já registradas/);
   assert.doesNotMatch(admin, /B\('Salvar WON'/);
 });
