@@ -1,0 +1,38 @@
+name: Build JOJO CAGEMATCH Statistics installer
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'cagematch_event_statistics.py'
+      - 'patch_jojo_cagematch_statistics.py'
+      - 'install-cagematch-statistics.sh'
+      - 'README-CAGEMATCH-STATISTICS-INSTALL.md'
+      - 'scripts/tests/test_cagematch_event_statistics.py'
+      - '.github/workflows/build-cagematch-statistics-bundle.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test parser and matching rules
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s scripts/tests -p 'test_cagematch_event_statistics.py' -v
+          python3 -m py_compile cagematch_event_statistics.py patch_jojo_cagematch_statistics.py
+      - name: Assemble Oracle X3 installer
+        run: |
+          set -euo pipefail
+          mkdir -p dist/jojo-cagematch-statistics
+          cp cagematch_event_statistics.py patch_jojo_cagematch_statistics.py install-cagematch-statistics.sh README-CAGEMATCH-STATISTICS-INSTALL.md dist/jojo-cagematch-statistics/
+          chmod 0755 dist/jojo-cagematch-statistics/install-cagematch-statistics.sh
+          cd dist
+          zip -qr jojo-cagematch-statistics-install.zip jojo-cagematch-statistics
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jojo-cagematch-statistics-install
+          path: dist/jojo-cagematch-statistics-install.zip
+          if-no-files-found: error
+          retention-days: 30
