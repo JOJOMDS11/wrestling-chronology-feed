@@ -3,6 +3,12 @@ on:
   push:
     branches: [main]
     paths:
+      - 'assets/push2fast/partial-matches.js'
+      - 'assets/push2fast/garimpo.js'
+      - 'scripts/historical_collector.py'
+      - 'jojo_chat.py'
+      - 'tests/test_jojo_chat_body_limit.py'
+      - 'tests/test_historical_collector.py'
       - 'assets/push2fast/ppv-admin.js'
       - 'assets/push2fast/live.js'
       - 'assets/push2fast/community.js'
@@ -17,6 +23,12 @@ on:
       - '.github/workflows/ppv-js-syntax.yml'
   pull_request:
     paths:
+      - 'assets/push2fast/partial-matches.js'
+      - 'assets/push2fast/garimpo.js'
+      - 'scripts/historical_collector.py'
+      - 'jojo_chat.py'
+      - 'tests/test_jojo_chat_body_limit.py'
+      - 'tests/test_historical_collector.py'
       - 'assets/push2fast/ppv-admin.js'
       - 'assets/push2fast/live.js'
       - 'assets/push2fast/community.js'
@@ -55,3 +67,7 @@ jobs:
           node --check assets/push2fast/ppv-watch.js
           node --check jojovendas/server.js
           node --test tests/test-1947-ppv-subscription-coverage.mjs tests/test-1948-ppv-free-access.mjs tests/test-1950-ppv-subscription-plans.mjs tests/test-1951-event-calendar-salas-restore.mjs tests/test-1952-player-notes-upcoming.mjs tests/test-1955-live-ppv-shortcuts.mjs
+      - name: Test CAGEMATCH JSON request size is narrowly scoped
+        run: |
+          python3 -m py_compile jojo_chat.py tests/test_jojo_chat_body_limit.py scripts/historical_collector.py
+          python3 -m unittest tests.test_jojo_chat_body_limit -v
