@@ -506,7 +506,7 @@ function mountRatingsFree(R,host){
   sources.append(E('h4','Revisão em lote por fonte e tipo de nota'),E('p','A licença do software não concede por si só direitos sobre dados de terceiros. Nenhuma fonte em review_required é liberada automaticamente. IDs internos dos CSVs não são referências CAGEMATCH.','jc-note'),source,field,previewBtn,report,list,docLabel,docHint,cl,approval);
   panel.append(controls,stat,recent,sources,publishPanel);panel.addEventListener('toggle',()=>{if(panel.open)load();});host.append(panel);
 
-  const showsPanel=E('details','','jc-panel'),showsSummary=E('summary','Notas de show importadas · preencher catálogo'),showsStatus=E('p','','jc-note'),showsList=E('div');
+  const showsPanel=E('details','','jc-panel'),showsSummary=E('summary','Notas de show importadas · conferir Top 100 CAGEMATCH e preencher catálogo'),showsStatus=E('p','','jc-note'),showsList=E('div');
   let importedShows=[];
   showsStatus.setAttribute('role','status');
   const showReload=B('Atualizar shows',loadImportedShows);
@@ -566,7 +566,7 @@ function mountRatingsFree(R,host){
     return fillShows(selected);
   }
   showsPanel.append(showsSummary,
-    E('p','Lista de shows com notas gerais já importadas. Use “Preencher” para um show ou selecione vários.','jc-note'),
+    E('p','Notas gerais importadas para preenchimento do catálogo. A conferência do Top 100 CAGEMATCH também fica nesta seção; use “Preencher” em um show ou selecione vários.','jc-note'),
     showActions,showsStatus,showsList);
   showsPanel.addEventListener('toggle',()=>{if(showsPanel.open)loadImportedShows();});
   host.append(showsPanel);
