@@ -22,6 +22,9 @@ on:
       - '.github/workflows/video-review-tests.yml'
   pull_request:
     paths:
+      - 'tests/test_oracle_sources_and_research_cors.py'
+      - 'assets/push2fast/editor-audit.js'
+      - 'index.html'
       - 'api.py'
       - '.github/scripts/jojo_sync.py'
       - 'tests/test_bilibili_bv_approval.py'
@@ -48,6 +51,7 @@ jobs:
           node --input-type=module --check < assets/push2fast/admin-panels.js
           node --input-type=module --check < assets/push2fast/video-review-matching1946.mjs
           node --input-type=module --check < assets/push2fast/core.js
+          node --input-type=module --check < assets/push2fast/editor-audit.js
           node --input-type=module --check < assets/push2fast/catalogue.js
           node --input-type=module --check < assets/push2fast/selective40.js
       - uses: actions/setup-python@v5
