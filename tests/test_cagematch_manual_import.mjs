@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseWikipediaCardPaste } from '../assets/push2fast/card-admin-rc5.js';
+import { parseWikipediaCardPaste, matchCagematchRatingsToCard } from '../assets/push2fast/card-admin-rc5.js';
 
 const tnaPaste = [
 ':::: [**Matchguide Rating: 6.89 based on 37 votes. :: WON: ***1/4**](https://www.cagematch.net/?id=111&nr=5599) ::::',
@@ -187,4 +187,32 @@ test('final import preview renders stipulation, CAGEMATCH votes, WON and editabl
 test('TITLE CHANGE text is never retained in the imported match name', () => {
   const rows = parseWikipediaCardPaste(tnaPaste);
   assert.ok(rows.every(row => !/title change/i.test(row.label)));
+});
+
+
+test('full linked CAGEMATCH result paste applies ratings to an already linked plain-text card', () => {
+  const paste = [
+    ':::: [**Matchguide Rating: 6.43 based on 693 votes.**](https://www.cagematch.net/?id=111&nr=146195) :: **WON: \\*\\*\\*1/2** ::::',
+    '**[AEW World Trios Title](https://www.cagematch.net/?id=5&nr=5548) Trios Roulette Royale Match**',
+    '[Swerve Strickland](https://www.cagematch.net/?id=2&nr=12703&name=Swerve+Strickland) & [The New Level](https://www.cagematch.net/?id=28&nr=9622&name=The+New+Level) ([Austin Creed](https://www.cagematch.net/?id=2&nr=4955&name=Austin+Creed) & [Kofi](https://www.cagematch.net/?id=2&nr=3687&name=Kofi)) defeat [Adam Page](https://www.cagematch.net/?id=2&nr=11161&name=Adam+Page) & [Brodido](https://www.cagematch.net/?id=28&nr=13860&name=Brodido) ([Bandido](https://www.cagematch.net/?id=2&nr=16339&name=Bandido) & [Brody King](https://www.cagematch.net/?id=2&nr=18672&name=Brody+King)) (39:04) - **TITLE CHANGE !!!**',
+    ':::: [**Matchguide Rating: 9.68 based on 1283 votes.**](https://www.cagematch.net/?id=111&nr=146211) :: **WON: \\*\\*\\*\\*\\*\\*\\*1/2** ::::',
+    '**[AEW World Title](https://www.cagematch.net/?id=5&nr=4331) Match**',
+    '[Will Ospreay](https://www.cagematch.net/?id=2&nr=14028&name=Will+Ospreay) defeats [Kenny Omega](https://www.cagematch.net/?id=2&nr=2906&name=Kenny+Omega) (34:25) - **TITLE CHANGE !!!**'
+  ].join('\\n');
+  const notes = parseWikipediaCardPaste(paste);
+  assert.equal(notes.length, 2);
+  assert.deepEqual(notes.map(row => row.cage), [6.43, 9.68]);
+  assert.deepEqual(notes.map(row => row.cageVotes), [693, 1283]);
+  assert.deepEqual(notes.map(row => row.stars), [3.5, 6.5]);
+  assert.ok(notes.every(row => !/TITLE CHANGE|defeats/i.test(row.label)));
+
+  const linkedCard = [
+    { label: 'Swerve Strickland & The New Level (Austin Creed & Kofi) vs. Adam Page & Brodido (Bandido & Brody King)' },
+    { label: 'Will Ospreay vs. Kenny Omega' }
+  ];
+  const applied = matchCagematchRatingsToCard(linkedCard, notes);
+  assert.equal(applied.matched, 2);
+  assert.equal(applied.unmatched, 0);
+  assert.deepEqual(applied.matches.map(row => row.cage), [6.43, 9.68]);
+  assert.deepEqual(applied.matches.map(row => row.stars), [3.5, 6.5]);
 });
