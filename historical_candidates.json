@@ -1,19 +1,20 @@
 {
-  "generatedAt": "2026-12-07T22:59:06.512163+00:00",
-  "cursor": 5,
+  "generatedAt": "2026-12-08T11:00:04.894031+00:00",
+  "cursor": 6,
   "done": [
     "njpw|1989",
     "njpw|1990",
     "njpw|1991",
     "njpw|1992",
-    "njpw|1993"
+    "njpw|1993",
+    "njpw|1994"
   ],
   "progress": {
-    "processed": 5,
+    "processed": 6,
     "total": 104,
     "lastGroup": [
       "njpw",
-      "1993"
+      "1994"
     ]
   },
   "warnings": [],
@@ -59,13 +60,28 @@
       "title": "Fantastic Story in Tokyo Dome",
       "company": "njpw",
       "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:1994-05-01:wrestling-dontaku",
+      "date": "1994-05-01",
+      "title": "Wrestling Dontaku",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:1994-01-04:battlefield",
+      "date": "1994-01-04",
+      "title": "Battlefield",
+      "company": "njpw",
+      "candidates": []
     }
   ],
   "references": [],
   "dailyPages": {
     "njpw_fan": 2,
     "SenorLARIATO": 2,
-    "lapida_ph": 2
+    "lapida_ph": 2,
+    "braunnnie": 2
   },
   "dailyCache": {
     "njpw_fan": [
@@ -1423,9 +1439,461 @@
         "duration": 1026,
         "scope": "match"
       }
+    ],
+    "braunnnie": [
+      {
+        "title": "Kairi Hojo vs Meiko Satomura (Stardom X Stardom 2015 - Tag 1)",
+        "url": "https://www.dailymotion.com/video/xc34zry",
+        "platform": "dailymotion",
+        "videoId": "xc34zry",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2421,
+        "scope": "match"
+      },
+      {
+        "title": "Dark Angel vs Io Shirai (Stardom Appeal The Heat)",
+        "url": "https://www.dailymotion.com/video/xc351f2",
+        "platform": "dailymotion",
+        "videoId": "xc351f2",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1436,
+        "scope": "match"
+      },
+      {
+        "title": "Thunder Rock (Io Shirai & Mayu Iwatani) vs Jumonji Sisters (DASH Chisako & Sendai Sachiko) (Stardom 5STAR Grand Prix 2015 - Tag 8)",
+        "url": "https://www.dailymotion.com/video/xc350la",
+        "platform": "dailymotion",
+        "videoId": "xc350la",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1580,
+        "scope": "match"
+      },
+      {
+        "title": "Kairi Hojo vs Takumi Iroha (Stardom Galaxy Stars 2015 - Tag 4)",
+        "url": "https://www.dailymotion.com/video/xc34zae",
+        "platform": "dailymotion",
+        "videoId": "xc34zae",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1456,
+        "scope": "match"
+      },
+      {
+        "title": "Kairi Hojo vs Meiko Satomura (Stardom Galaxy Stars 2015 - Tag 1)",
+        "url": "https://www.dailymotion.com/video/xc34ysu",
+        "platform": "dailymotion",
+        "videoId": "xc34ysu",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2597,
+        "scope": "match"
+      },
+      {
+        "title": "Kairi Hojo vs Mayu Iwatani (Stardom Gold May 2015)",
+        "url": "https://www.dailymotion.com/video/xc34wwi",
+        "platform": "dailymotion",
+        "videoId": "xc34wwi",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2235,
+        "scope": "match"
+      },
+      {
+        "title": "Io Shirai vs Kairi Hojo (Stardom The Highest 2015)",
+        "url": "https://www.dailymotion.com/video/xc34w3q",
+        "platform": "dailymotion",
+        "videoId": "xc34w3q",
+        "origin": "Dailymotion braunnnie",
+        "duration": 3003,
+        "scope": "match"
+      },
+      {
+        "title": "Io Shirai vs Nikki Storm (Stardom Gold May 2015)",
+        "url": "https://www.dailymotion.com/video/xc34wna",
+        "platform": "dailymotion",
+        "videoId": "xc34wna",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1591,
+        "scope": "match"
+      },
+      {
+        "title": "Io Shirai vs Takumi Iroha (Stardom The Highest 2015)",
+        "url": "https://www.dailymotion.com/video/xc34vru",
+        "platform": "dailymotion",
+        "videoId": "xc34vru",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1556,
+        "scope": "match"
+      },
+      {
+        "title": "Io Shirai & Koguma vs Kairi Hojo & Mayu Iwatani (Stardom Grows Up Star 2015 - Tag 1)",
+        "url": "https://www.dailymotion.com/video/xc2ulk2",
+        "platform": "dailymotion",
+        "videoId": "xc2ulk2",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2468,
+        "scope": "match"
+      },
+      {
+        "title": "Justice Pain, Nick Gage & Trent Acid vs Jun Kasai, Ryuji Yamakawa & Shadow WX (BJW BJ Hardcore Series II 2000 - Tag 3)",
+        "url": "https://www.dailymotion.com/video/xc2js7i",
+        "platform": "dailymotion",
+        "videoId": "xc2js7i",
+        "origin": "Dailymotion braunnnie",
+        "duration": 610,
+        "scope": "match"
+      },
+      {
+        "title": "Jun Kasai, Ryuji Yamakawa & The Winger vs Mike Samples, Mustafa & Tower Of Doom (BJW World Extreme Cup 2000 - Tag 17)",
+        "url": "https://www.dailymotion.com/video/xc2jrsy",
+        "platform": "dailymotion",
+        "videoId": "xc2jrsy",
+        "origin": "Dailymotion braunnnie",
+        "duration": 978,
+        "scope": "match"
+      },
+      {
+        "title": "Wifebeater & Zandig vs Jun Kasai & Kamikaze (BJW World Extreme Cup 2000 - Tag 16)",
+        "url": "https://www.dailymotion.com/video/xc2jrjq",
+        "platform": "dailymotion",
+        "videoId": "xc2jrjq",
+        "origin": "Dailymotion braunnnie",
+        "duration": 575,
+        "scope": "match"
+      },
+      {
+        "title": "Wifebeater & Zandig vs Jun Kasai & Shadow WX (BJW World Extreme Cup 2000 - Tag 15)",
+        "url": "https://www.dailymotion.com/video/xc2jrc2",
+        "platform": "dailymotion",
+        "videoId": "xc2jrc2",
+        "origin": "Dailymotion braunnnie",
+        "duration": 489,
+        "scope": "match"
+      },
+      {
+        "title": "Jun Kasai vs Mitsuhiro Matsunaga (BJW World Extreme Cup 2000 - Tag 8)",
+        "url": "https://www.dailymotion.com/video/xc2jqva",
+        "platform": "dailymotion",
+        "videoId": "xc2jqva",
+        "origin": "Dailymotion braunnnie",
+        "duration": 755,
+        "scope": "match"
+      },
+      {
+        "title": "Kairi Hojo & Nanae Takahashi vs Io Shirai & Mayu Iwatani (Stardom Goddesses Of Stardom Tag League 2014 - Tag 4)",
+        "url": "https://www.dailymotion.com/video/xc2djsm",
+        "platform": "dailymotion",
+        "videoId": "xc2djsm",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2167,
+        "scope": "match"
+      },
+      {
+        "title": "Kairi Hojo & Nanae Takahashi vs Risa Sera & Takumi Iroha (Stardom Year-End Climax 2014)",
+        "url": "https://www.dailymotion.com/video/xc2dk56",
+        "platform": "dailymotion",
+        "videoId": "xc2dk56",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2623,
+        "scope": "match"
+      },
+      {
+        "title": "Io Shirai vs Yoshiko (Stardom X Stardom)",
+        "url": "https://www.dailymotion.com/video/xc2divi",
+        "platform": "dailymotion",
+        "videoId": "xc2divi",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1966,
+        "scope": "match"
+      },
+      {
+        "title": "Io Shirai & Yoshiko vs Kairi Hojo & Nanae Takahashi (Stardom Queen Tradition - Tag 1)",
+        "url": "https://www.dailymotion.com/video/xc2djeu",
+        "platform": "dailymotion",
+        "videoId": "xc2djeu",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2212,
+        "scope": "match"
+      },
+      {
+        "title": "Io Shirai vs Natsuki Taiyo (Stardom 3rd Anniversary Show)",
+        "url": "https://www.dailymotion.com/video/xc2dg42",
+        "platform": "dailymotion",
+        "videoId": "xc2dg42",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2236,
+        "scope": "match"
+      },
+      {
+        "title": "Io Shirai vs Meiko Satomura (Stardom Premium Stars 2014)",
+        "url": "https://www.dailymotion.com/video/xc2dhxe",
+        "platform": "dailymotion",
+        "videoId": "xc2dhxe",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2595,
+        "scope": "match"
+      },
+      {
+        "title": "Natsuki Taiyo vs Yoshiko (Stardom The Highest 2014)",
+        "url": "https://www.dailymotion.com/video/xc2dh9y",
+        "platform": "dailymotion",
+        "videoId": "xc2dh9y",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1494,
+        "scope": "match"
+      },
+      {
+        "title": "Act Yasukawa vs Kairi Hojo (Stardom 3rd Anniversary Show)",
+        "url": "https://www.dailymotion.com/video/xc2dgme",
+        "platform": "dailymotion",
+        "videoId": "xc2dgme",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1724,
+        "scope": "match"
+      },
+      {
+        "title": "Jun Kasai vs Mitsuhiro Matsunaga (BJW World Extreme Cup 2000 - Tag 6)",
+        "url": "https://www.dailymotion.com/video/xc22o66",
+        "platform": "dailymotion",
+        "videoId": "xc22o66",
+        "origin": "Dailymotion braunnnie",
+        "duration": 961,
+        "scope": "match"
+      },
+      {
+        "title": "Abdullah The Butcher, Crazy Sheik & Masayoshi Motegi vs Jun Kasai, Kamikaze & MEN's Teioh (BJW World Extreme Cup 2000 - Tag 1)",
+        "url": "https://www.dailymotion.com/video/xc22m8y",
+        "platform": "dailymotion",
+        "videoId": "xc22m8y",
+        "origin": "Dailymotion braunnnie",
+        "duration": 856,
+        "scope": "match"
+      },
+      {
+        "title": "Justice Pain, Nick Gage & Wifebeater vs Jun Kasai, Ryuji Yamakawa & Tomoaki Honma (BJW Pre-World Extreme Cup - Tag 7)",
+        "url": "https://www.dailymotion.com/video/xc22jde",
+        "platform": "dailymotion",
+        "videoId": "xc22jde",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1290,
+        "scope": "match"
+      },
+      {
+        "title": "Arisa Nakajima vs Io Shirai (Stardom Year-End Climax 2013)",
+        "url": "https://www.dailymotion.com/video/xc20lo2",
+        "platform": "dailymotion",
+        "videoId": "xc20lo2",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2214,
+        "scope": "match"
+      },
+      {
+        "title": "Kaori Yoneyama vs Natsuki Taiyo (Stardom Golden Age)",
+        "url": "https://www.dailymotion.com/video/xc20k46",
+        "platform": "dailymotion",
+        "videoId": "xc20k46",
+        "origin": "Dailymotion braunnnie",
+        "duration": 967,
+        "scope": "match"
+      },
+      {
+        "title": "Io Shirai vs Yoshiko (Stardom Golden Age)",
+        "url": "https://www.dailymotion.com/video/xc20j6i",
+        "platform": "dailymotion",
+        "videoId": "xc20j6i",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1197,
+        "scope": "match"
+      },
+      {
+        "title": "Meiko Satomura vs Yuzuki Aikawa (Stardom The Highest 2013)",
+        "url": "https://www.dailymotion.com/video/xc20hky",
+        "platform": "dailymotion",
+        "videoId": "xc20hky",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1005,
+        "scope": "match"
+      },
+      {
+        "title": "Natsuki Taiyo & Yoshiko vs Hiroyo Matsumoto & Yuhi (Stardom Year-End Climax 2012)",
+        "url": "https://www.dailymotion.com/video/xc20gqu",
+        "platform": "dailymotion",
+        "videoId": "xc20gqu",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1283,
+        "scope": "match"
+      },
+      {
+        "title": "Nanae Takahashi vs Yuzuki Aikawa (Stardom Year-End Climax 2012)",
+        "url": "https://www.dailymotion.com/video/xc20frm",
+        "platform": "dailymotion",
+        "videoId": "xc20frm",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1461,
+        "scope": "match"
+      },
+      {
+        "title": "Io Shirai vs Natsuki Taiyo (Stardom Osaka Starlight 2012)",
+        "url": "https://www.dailymotion.com/video/xc20e1y",
+        "platform": "dailymotion",
+        "videoId": "xc20e1y",
+        "origin": "Dailymotion braunnnie",
+        "duration": 939,
+        "scope": "match"
+      },
+      {
+        "title": "Meiko Satomura vs Nanae Takahashi (Stardom The Highest)",
+        "url": "https://www.dailymotion.com/video/xc20bxe",
+        "platform": "dailymotion",
+        "videoId": "xc20bxe",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2736,
+        "scope": "match"
+      },
+      {
+        "title": "YAMATO vs Masaaki Mochizuki (DG Rainbow Gate 2025 - Tag 2)",
+        "url": "https://www.dailymotion.com/video/xc200au",
+        "platform": "dailymotion",
+        "videoId": "xc200au",
+        "origin": "Dailymotion braunnnie",
+        "duration": 3290,
+        "scope": "match"
+      },
+      {
+        "title": "Bendito, Flamita & Luis Mante vs D'courage (Dragon Dia, Ryoya Tanaka & Yuki Yoshioka) vs Love And Peace (Ben-K, JACKY KAMEI & Riiita) (DG Summer Festival 2025 In Kobe)",
+        "url": "https://www.dailymotion.com/video/xc1zycu",
+        "platform": "dailymotion",
+        "videoId": "xc1zycu",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1860,
+        "scope": "match"
+      },
+      {
+        "title": "Genichiro Tenryu vs Toshiaki Kawada (AJPW October Giant Series 2000 - Tag 11 ~ 28th Anniversary)",
+        "url": "https://www.dailymotion.com/video/xc1957e",
+        "platform": "dailymotion",
+        "videoId": "xc1957e",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1736,
+        "scope": "match"
+      },
+      {
+        "title": "Kenta Kobashi vs Yoshihiro Takayama (AJPW Super Power Series 2000 - Tag 6)",
+        "url": "https://www.dailymotion.com/video/xc193s2",
+        "platform": "dailymotion",
+        "videoId": "xc193s2",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1657,
+        "scope": "match"
+      },
+      {
+        "title": "Takao Omori & Yoshihiro Takayama vs Akira Taue & Toshiaki Kawada (AJPW Super Power Series 2000 - Tag 16)",
+        "url": "https://www.dailymotion.com/video/xc192vm",
+        "platform": "dailymotion",
+        "videoId": "xc192vm",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1378,
+        "scope": "match"
+      },
+      {
+        "title": "Mitsuharu Misawa vs Toshiaki Kawada (AJPW Champion Carnival 2000 - Tag 6)",
+        "url": "https://www.dailymotion.com/video/xc1913u",
+        "platform": "dailymotion",
+        "videoId": "xc1913u",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1055,
+        "scope": "match"
+      },
+      {
+        "title": "Kenta Kobashi vs Takao Omori (AJPW Champion Carnival 2000 - Tag 16)",
+        "url": "https://www.dailymotion.com/video/xc190fm",
+        "platform": "dailymotion",
+        "videoId": "xc190fm",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1790,
+        "scope": "match"
+      },
+      {
+        "title": "Jun Akiyama vs Mitsuharu Misawa (AJPW Excite Series 2000 - Tag 11)",
+        "url": "https://www.dailymotion.com/video/xc18yqu",
+        "platform": "dailymotion",
+        "videoId": "xc18yqu",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1672,
+        "scope": "match"
+      },
+      {
+        "title": "Vader vs Kenta Kobashi (AJPW Excite Series 2000 - Tag 11)",
+        "url": "https://www.dailymotion.com/video/xc18y7e",
+        "platform": "dailymotion",
+        "videoId": "xc18y7e",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1629,
+        "scope": "match"
+      },
+      {
+        "title": "Vader vs Jun Akiyama (AJPW New Year Giant Series 2000 - Tag 15)",
+        "url": "https://www.dailymotion.com/video/xc18wu2",
+        "platform": "dailymotion",
+        "videoId": "xc18wu2",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1272,
+        "scope": "match"
+      },
+      {
+        "title": "Kenta Kobashi vs Toshiaki Kawada (AJPW New Year Giant Series 2000 - Tag 12)",
+        "url": "https://www.dailymotion.com/video/xc18x6i",
+        "platform": "dailymotion",
+        "videoId": "xc18x6i",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1355,
+        "scope": "match"
+      },
+      {
+        "title": "Akira Taue & Stan Hansen vs Burning (Jun Akiyama & Kenta Kobashi) (AJPW Real World Tag League 1999 - Tag 16)",
+        "url": "https://www.dailymotion.com/video/xc10qdm",
+        "platform": "dailymotion",
+        "videoId": "xc10qdm",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2147,
+        "scope": "match"
+      },
+      {
+        "title": "Untouchables (Mitsuharu Misawa & Yoshinari Ogawa) vs Burning (Jun Akiyama & Kenta Kobashi) (AJPW October Giant Series 1999 - Tag 11)",
+        "url": "https://www.dailymotion.com/video/xc10pxu",
+        "platform": "dailymotion",
+        "videoId": "xc10pxu",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2179,
+        "scope": "match"
+      },
+      {
+        "title": "Burning (Jun Akiyama & Kenta Kobashi) vs NO FEAR (Takao Omori & Yoshihiro Takayama) (AJPW October Giant Series 1999 - Tag 17)",
+        "url": "https://www.dailymotion.com/video/xc10nr2",
+        "platform": "dailymotion",
+        "videoId": "xc10nr2",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1251,
+        "scope": "match"
+      },
+      {
+        "title": "Mitsuharu Misawa vs Yoshihiro Takayama (AJPW Summer Action Series II 1999 - Tag 11)",
+        "url": "https://www.dailymotion.com/video/xc10mbi",
+        "platform": "dailymotion",
+        "videoId": "xc10mbi",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1158,
+        "scope": "match"
+      },
+      {
+        "title": "Mitsuharu Misawa vs Toshiaki Kawada (AJPW Summer Action Series 1999 - Tag 14)",
+        "url": "https://www.dailymotion.com/video/xc10lry",
+        "platform": "dailymotion",
+        "videoId": "xc10lry",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1445,
+        "scope": "match"
+      }
     ]
   },
-  "profileCursor": 4,
+  "profileCursor": 5,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -2170,12 +2638,383 @@
           "scope": "match"
         }
       ]
+    },
+    "NJPW Wrestling Dontaku 1994-05-01": {
+      "at": 1796727602.164925,
+      "items": [
+        {
+          "title": "Will Ospreay vs Shingo Takagi (NJPW Wrestling Dontaku 2021)",
+          "url": "https://www.dailymotion.com/video/xbs8o7a",
+          "platform": "dailymotion",
+          "videoId": "xbs8o7a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4337,
+          "scope": "match"
+        },
+        {
+          "title": "Takashi Iizuka vs Yuji Nagata (NJPW Wrestling Dontaku 2009)",
+          "url": "https://www.dailymotion.com/video/xbyumkm",
+          "platform": "dailymotion",
+          "videoId": "xbyumkm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1643,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Tetsuya Naito (NJPW Wrestling Dontaku 2022)",
+          "url": "https://www.dailymotion.com/video/xbs8ov2",
+          "platform": "dailymotion",
+          "videoId": "xbs8ov2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4306,
+          "scope": "match"
+        },
+        {
+          "title": "Tomohiro Ishii vs Kenny Omega (NJPW Wrestling Dontaku 2017)",
+          "url": "https://www.dailymotion.com/video/xbru4r6",
+          "platform": "dailymotion",
+          "videoId": "xbru4r6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1877,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Tomohiro Ishii (NJPW Wrestling Dontaku 2022)",
+          "url": "https://www.dailymotion.com/video/xbs8pdy",
+          "platform": "dailymotion",
+          "videoId": "xbs8pdy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2205,
+          "scope": "match"
+        },
+        {
+          "title": "Tomohiro Ishii vs Tetsuya Naito (NJPW Wrestling Dontaku 2016)",
+          "url": "https://www.dailymotion.com/video/xbru41y",
+          "platform": "dailymotion",
+          "videoId": "xbru41y",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3601,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Hirooki Goto (NJPW Wrestling Dontaku 2009)",
+          "url": "https://www.dailymotion.com/video/xbyuloa",
+          "platform": "dailymotion",
+          "videoId": "xbyuloa",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2553,
+          "scope": "match"
+        },
+        {
+          "title": "Tomohiro Ishii vs Tomoaki Honma (NJPW Wrestling Dontaku 2014)",
+          "url": "https://www.dailymotion.com/video/xbru3ka",
+          "platform": "dailymotion",
+          "videoId": "xbru3ka",
+          "origin": "Dailymotion pesquisa",
+          "duration": 982,
+          "scope": "match"
+        },
+        {
+          "title": "Will Ospreay vs KUSHIDA (NJPW Wrestling Dontaku 2018 - Tag 2)",
+          "url": "https://www.dailymotion.com/video/xbs8mn2",
+          "platform": "dailymotion",
+          "videoId": "xbs8mn2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2169,
+          "scope": "match"
+        },
+        {
+          "title": "Tomohiro Ishii vs EVIL (NJPW Wrestling Dontaku 2019 - Tag 2)",
+          "url": "https://www.dailymotion.com/video/xbs8nd6",
+          "platform": "dailymotion",
+          "videoId": "xbs8nd6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1951,
+          "scope": "match"
+        },
+        {
+          "title": "Bullet Club Attack: NJPW Wrestling Dontaku 2022 (5/1/2022)",
+          "url": "https://www.dailymotion.com/video/x9xe5ne",
+          "platform": "dailymotion",
+          "videoId": "x9xe5ne",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1524,
+          "scope": "unknown"
+        },
+        {
+          "title": "Hirooki Goto vs Callum Newman (NJPW Wrestling Dontaku 2025 - Tag 2)",
+          "url": "https://www.dailymotion.com/video/xbs8qpy",
+          "platform": "dailymotion",
+          "videoId": "xbs8qpy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3180,
+          "scope": "match"
+        },
+        {
+          "title": "Shingo Takagi vs Gabe Kidd (NJPW Wrestling Dontaku 2024 - Tag 2)",
+          "url": "https://www.dailymotion.com/video/xbs8pqu",
+          "platform": "dailymotion",
+          "videoId": "xbs8pqu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1995,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Hiroshi Tanahashi (NJPW Wrestling Dontaku 2018 - Tag 2)",
+          "url": "https://www.dailymotion.com/video/xbru53y",
+          "platform": "dailymotion",
+          "videoId": "xbru53y",
+          "origin": "Dailymotion pesquisa",
+          "duration": 5049,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs. Karl Anderson – NJPW Wrestling Dontaku (5/3/2013)",
+          "url": "https://www.dailymotion.com/video/x9w196e",
+          "platform": "dailymotion",
+          "videoId": "x9w196e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1132,
+          "scope": "match"
+        },
+        {
+          "title": "Will Ospreay vs. Shingo Takagi: NJPW Wrestling Dontaku (5/4/2021)",
+          "url": "https://www.dailymotion.com/video/x9kqer2",
+          "platform": "dailymotion",
+          "videoId": "x9kqer2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4337,
+          "scope": "match"
+        },
+        {
+          "title": "Dragon Lee vs Taiji Ishimori (NJPW Wrestling Dontaku 2019 - Tag 1)",
+          "url": "https://www.dailymotion.com/video/xbs8nrm",
+          "platform": "dailymotion",
+          "videoId": "xbs8nrm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2970,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Hirooki Goto (NJPW 40th Anniversary ~ Wrestling Dontaku 2012)",
+          "url": "https://www.dailymotion.com/video/xbru2o6",
+          "platform": "dailymotion",
+          "videoId": "xbru2o6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2870,
+          "scope": "match"
+        },
+        {
+          "title": "Kenny Omega vs. Tomohiro Ishii: NJPW Wrestling Dontaku (5/3/2017)",
+          "url": "https://www.dailymotion.com/video/x9l3e2o",
+          "platform": "dailymotion",
+          "videoId": "x9l3e2o",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1877,
+          "scope": "match"
+        },
+        {
+          "title": "AJ Styles vs. Kazuchika Okada: NJPW Wrestling Dontaku (5/3/2014)",
+          "url": "https://www.dailymotion.com/video/x9knbj2",
+          "platform": "dailymotion",
+          "videoId": "x9knbj2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2468,
+          "scope": "match"
+        }
+      ]
+    },
+    "NJPW Battlefield 1994-01-04": {
+      "at": 1796727602.164925,
+      "items": [
+        {
+          "title": "NJPW 1994-Jushin Liger Vs Dean Malenko",
+          "url": "https://www.dailymotion.com/video/x20vyp",
+          "platform": "dailymotion",
+          "videoId": "x20vyp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 660,
+          "scope": "match"
+        },
+        {
+          "title": "Liverpool - Manchester United 04-01-1994 Premier League",
+          "url": "https://www.dailymotion.com/video/x6jl2qh",
+          "platform": "dailymotion",
+          "videoId": "x6jl2qh",
+          "origin": "Dailymotion pesquisa",
+          "duration": 171,
+          "scope": "unknown"
+        },
+        {
+          "title": "04 / 1994 TF1",
+          "url": "https://www.dailymotion.com/video/x57kc7",
+          "platform": "dailymotion",
+          "videoId": "x57kc7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 52,
+          "scope": "unknown"
+        },
+        {
+          "title": "SuS 1994 - 04",
+          "url": "https://www.dailymotion.com/video/xmbak5",
+          "platform": "dailymotion",
+          "videoId": "xmbak5",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2467,
+          "scope": "unknown"
+        },
+        {
+          "title": "JA2 20H : émission du 4 janvier 1994",
+          "url": "https://www.dailymotion.com/video/xfbile",
+          "platform": "dailymotion",
+          "videoId": "xfbile",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2076,
+          "scope": "unknown"
+        },
+        {
+          "title": "SuS 1994 - 01",
+          "url": "https://www.dailymotion.com/video/xmcmr9",
+          "platform": "dailymotion",
+          "videoId": "xmcmr9",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2427,
+          "scope": "unknown"
+        },
+        {
+          "title": "JA2 20H : émission du 1er avril 1994",
+          "url": "https://www.dailymotion.com/video/xfbgxm",
+          "platform": "dailymotion",
+          "videoId": "xfbgxm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2203,
+          "scope": "unknown"
+        },
+        {
+          "title": "Chris Candido vs. Tracy Smothers (04-01-1994) [Ladder Match]",
+          "url": "https://www.dailymotion.com/video/x3g8okj",
+          "platform": "dailymotion",
+          "videoId": "x3g8okj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1427,
+          "scope": "match"
+        },
+        {
+          "title": "1994-01-22 Superstars",
+          "url": "https://www.dailymotion.com/video/xa0f5pu",
+          "platform": "dailymotion",
+          "videoId": "xa0f5pu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2784,
+          "scope": "unknown"
+        },
+        {
+          "title": "1994/04/07 Bruel : Pars Pas (Sidaction 1994)",
+          "url": "https://www.dailymotion.com/video/x3r8900",
+          "platform": "dailymotion",
+          "videoId": "x3r8900",
+          "origin": "Dailymotion pesquisa",
+          "duration": 340,
+          "scope": "unknown"
+        },
+        {
+          "title": "1994-01-29 Superstars",
+          "url": "https://www.dailymotion.com/video/xa0f5po",
+          "platform": "dailymotion",
+          "videoId": "xa0f5po",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2788,
+          "scope": "unknown"
+        },
+        {
+          "title": "Wimbledon - Liverpool 04-04-1994 Premier League",
+          "url": "https://www.dailymotion.com/video/x6jw83t",
+          "platform": "dailymotion",
+          "videoId": "x6jw83t",
+          "origin": "Dailymotion pesquisa",
+          "duration": 43,
+          "scope": "unknown"
+        },
+        {
+          "title": "04 battlefield - The Nordic War",
+          "url": "https://www.dailymotion.com/video/x994wci",
+          "platform": "dailymotion",
+          "videoId": "x994wci",
+          "origin": "Dailymotion pesquisa",
+          "duration": 6215,
+          "scope": "unknown"
+        },
+        {
+          "title": "NJPW Otani vs Kakihara 01 03 1996",
+          "url": "https://www.dailymotion.com/video/x4n3vgy",
+          "platform": "dailymotion",
+          "videoId": "x4n3vgy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 561,
+          "scope": "match"
+        },
+        {
+          "title": "Shinya Hashimoto vs Genichiro Tenryu (NJPW Fighting Spirit 1994 - Tag 15)",
+          "url": "https://www.dailymotion.com/video/xbdyp56",
+          "platform": "dailymotion",
+          "videoId": "xbdyp56",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1153,
+          "scope": "match"
+        },
+        {
+          "title": "04 - WhoDunit - Connections 2 (1994)",
+          "url": "https://www.dailymotion.com/video/x6ewuqf",
+          "platform": "dailymotion",
+          "videoId": "x6ewuqf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1322,
+          "scope": "unknown"
+        },
+        {
+          "title": "BattleField 5 : Sniper Shots 01",
+          "url": "https://www.dailymotion.com/video/xa0bdhg",
+          "platform": "dailymotion",
+          "videoId": "xa0bdhg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3553,
+          "scope": "unknown"
+        },
+        {
+          "title": "Battlefield 4 (01) Baku [Vietsub]",
+          "url": "https://www.dailymotion.com/video/x6fpvvu",
+          "platform": "dailymotion",
+          "videoId": "x6fpvvu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1218,
+          "scope": "unknown"
+        },
+        {
+          "title": "1994 F1 Japanese GP 01",
+          "url": "https://www.dailymotion.com/video/x37q0w",
+          "platform": "dailymotion",
+          "videoId": "x37q0w",
+          "origin": "Dailymotion pesquisa",
+          "duration": 501,
+          "scope": "unknown"
+        },
+        {
+          "title": "Doublecross 1994   CG  - Part 01",
+          "url": "https://www.dailymotion.com/video/x6hay0e",
+          "platform": "dailymotion",
+          "videoId": "x6hay0e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2700,
+          "scope": "unknown"
+        }
+      ]
     }
   },
   "dailySearchCursor": {
     "njpw|1991": 0,
     "njpw|1992": 0,
-    "njpw|1993": 0
+    "njpw|1993": 0,
+    "njpw|1994": 0
   },
   "individualCandidates": [
     {
@@ -3547,6 +4386,456 @@
       "scope": "match"
     },
     {
+      "title": "Kairi Hojo vs Meiko Satomura (Stardom X Stardom 2015 - Tag 1)",
+      "url": "https://www.dailymotion.com/video/xc34zry",
+      "platform": "dailymotion",
+      "videoId": "xc34zry",
+      "origin": "Dailymotion braunnnie",
+      "duration": 2421,
+      "scope": "match"
+    },
+    {
+      "title": "Dark Angel vs Io Shirai (Stardom Appeal The Heat)",
+      "url": "https://www.dailymotion.com/video/xc351f2",
+      "platform": "dailymotion",
+      "videoId": "xc351f2",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1436,
+      "scope": "match"
+    },
+    {
+      "title": "Thunder Rock (Io Shirai & Mayu Iwatani) vs Jumonji Sisters (DASH Chisako & Sendai Sachiko) (Stardom 5STAR Grand Prix 2015 - Tag 8)",
+      "url": "https://www.dailymotion.com/video/xc350la",
+      "platform": "dailymotion",
+      "videoId": "xc350la",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1580,
+      "scope": "match"
+    },
+    {
+      "title": "Kairi Hojo vs Takumi Iroha (Stardom Galaxy Stars 2015 - Tag 4)",
+      "url": "https://www.dailymotion.com/video/xc34zae",
+      "platform": "dailymotion",
+      "videoId": "xc34zae",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1456,
+      "scope": "match"
+    },
+    {
+      "title": "Kairi Hojo vs Meiko Satomura (Stardom Galaxy Stars 2015 - Tag 1)",
+      "url": "https://www.dailymotion.com/video/xc34ysu",
+      "platform": "dailymotion",
+      "videoId": "xc34ysu",
+      "origin": "Dailymotion braunnnie",
+      "duration": 2597,
+      "scope": "match"
+    },
+    {
+      "title": "Kairi Hojo vs Mayu Iwatani (Stardom Gold May 2015)",
+      "url": "https://www.dailymotion.com/video/xc34wwi",
+      "platform": "dailymotion",
+      "videoId": "xc34wwi",
+      "origin": "Dailymotion braunnnie",
+      "duration": 2235,
+      "scope": "match"
+    },
+    {
+      "title": "Io Shirai vs Kairi Hojo (Stardom The Highest 2015)",
+      "url": "https://www.dailymotion.com/video/xc34w3q",
+      "platform": "dailymotion",
+      "videoId": "xc34w3q",
+      "origin": "Dailymotion braunnnie",
+      "duration": 3003,
+      "scope": "match"
+    },
+    {
+      "title": "Io Shirai vs Nikki Storm (Stardom Gold May 2015)",
+      "url": "https://www.dailymotion.com/video/xc34wna",
+      "platform": "dailymotion",
+      "videoId": "xc34wna",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1591,
+      "scope": "match"
+    },
+    {
+      "title": "Io Shirai vs Takumi Iroha (Stardom The Highest 2015)",
+      "url": "https://www.dailymotion.com/video/xc34vru",
+      "platform": "dailymotion",
+      "videoId": "xc34vru",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1556,
+      "scope": "match"
+    },
+    {
+      "title": "Io Shirai & Koguma vs Kairi Hojo & Mayu Iwatani (Stardom Grows Up Star 2015 - Tag 1)",
+      "url": "https://www.dailymotion.com/video/xc2ulk2",
+      "platform": "dailymotion",
+      "videoId": "xc2ulk2",
+      "origin": "Dailymotion braunnnie",
+      "duration": 2468,
+      "scope": "match"
+    },
+    {
+      "title": "Justice Pain, Nick Gage & Trent Acid vs Jun Kasai, Ryuji Yamakawa & Shadow WX (BJW BJ Hardcore Series II 2000 - Tag 3)",
+      "url": "https://www.dailymotion.com/video/xc2js7i",
+      "platform": "dailymotion",
+      "videoId": "xc2js7i",
+      "origin": "Dailymotion braunnnie",
+      "duration": 610,
+      "scope": "match"
+    },
+    {
+      "title": "Jun Kasai, Ryuji Yamakawa & The Winger vs Mike Samples, Mustafa & Tower Of Doom (BJW World Extreme Cup 2000 - Tag 17)",
+      "url": "https://www.dailymotion.com/video/xc2jrsy",
+      "platform": "dailymotion",
+      "videoId": "xc2jrsy",
+      "origin": "Dailymotion braunnnie",
+      "duration": 978,
+      "scope": "match"
+    },
+    {
+      "title": "Wifebeater & Zandig vs Jun Kasai & Kamikaze (BJW World Extreme Cup 2000 - Tag 16)",
+      "url": "https://www.dailymotion.com/video/xc2jrjq",
+      "platform": "dailymotion",
+      "videoId": "xc2jrjq",
+      "origin": "Dailymotion braunnnie",
+      "duration": 575,
+      "scope": "match"
+    },
+    {
+      "title": "Wifebeater & Zandig vs Jun Kasai & Shadow WX (BJW World Extreme Cup 2000 - Tag 15)",
+      "url": "https://www.dailymotion.com/video/xc2jrc2",
+      "platform": "dailymotion",
+      "videoId": "xc2jrc2",
+      "origin": "Dailymotion braunnnie",
+      "duration": 489,
+      "scope": "match"
+    },
+    {
+      "title": "Jun Kasai vs Mitsuhiro Matsunaga (BJW World Extreme Cup 2000 - Tag 8)",
+      "url": "https://www.dailymotion.com/video/xc2jqva",
+      "platform": "dailymotion",
+      "videoId": "xc2jqva",
+      "origin": "Dailymotion braunnnie",
+      "duration": 755,
+      "scope": "match"
+    },
+    {
+      "title": "Kairi Hojo & Nanae Takahashi vs Io Shirai & Mayu Iwatani (Stardom Goddesses Of Stardom Tag League 2014 - Tag 4)",
+      "url": "https://www.dailymotion.com/video/xc2djsm",
+      "platform": "dailymotion",
+      "videoId": "xc2djsm",
+      "origin": "Dailymotion braunnnie",
+      "duration": 2167,
+      "scope": "match"
+    },
+    {
+      "title": "Kairi Hojo & Nanae Takahashi vs Risa Sera & Takumi Iroha (Stardom Year-End Climax 2014)",
+      "url": "https://www.dailymotion.com/video/xc2dk56",
+      "platform": "dailymotion",
+      "videoId": "xc2dk56",
+      "origin": "Dailymotion braunnnie",
+      "duration": 2623,
+      "scope": "match"
+    },
+    {
+      "title": "Io Shirai vs Yoshiko (Stardom X Stardom)",
+      "url": "https://www.dailymotion.com/video/xc2divi",
+      "platform": "dailymotion",
+      "videoId": "xc2divi",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1966,
+      "scope": "match"
+    },
+    {
+      "title": "Io Shirai & Yoshiko vs Kairi Hojo & Nanae Takahashi (Stardom Queen Tradition - Tag 1)",
+      "url": "https://www.dailymotion.com/video/xc2djeu",
+      "platform": "dailymotion",
+      "videoId": "xc2djeu",
+      "origin": "Dailymotion braunnnie",
+      "duration": 2212,
+      "scope": "match"
+    },
+    {
+      "title": "Io Shirai vs Natsuki Taiyo (Stardom 3rd Anniversary Show)",
+      "url": "https://www.dailymotion.com/video/xc2dg42",
+      "platform": "dailymotion",
+      "videoId": "xc2dg42",
+      "origin": "Dailymotion braunnnie",
+      "duration": 2236,
+      "scope": "match"
+    },
+    {
+      "title": "Io Shirai vs Meiko Satomura (Stardom Premium Stars 2014)",
+      "url": "https://www.dailymotion.com/video/xc2dhxe",
+      "platform": "dailymotion",
+      "videoId": "xc2dhxe",
+      "origin": "Dailymotion braunnnie",
+      "duration": 2595,
+      "scope": "match"
+    },
+    {
+      "title": "Natsuki Taiyo vs Yoshiko (Stardom The Highest 2014)",
+      "url": "https://www.dailymotion.com/video/xc2dh9y",
+      "platform": "dailymotion",
+      "videoId": "xc2dh9y",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1494,
+      "scope": "match"
+    },
+    {
+      "title": "Act Yasukawa vs Kairi Hojo (Stardom 3rd Anniversary Show)",
+      "url": "https://www.dailymotion.com/video/xc2dgme",
+      "platform": "dailymotion",
+      "videoId": "xc2dgme",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1724,
+      "scope": "match"
+    },
+    {
+      "title": "Jun Kasai vs Mitsuhiro Matsunaga (BJW World Extreme Cup 2000 - Tag 6)",
+      "url": "https://www.dailymotion.com/video/xc22o66",
+      "platform": "dailymotion",
+      "videoId": "xc22o66",
+      "origin": "Dailymotion braunnnie",
+      "duration": 961,
+      "scope": "match"
+    },
+    {
+      "title": "Abdullah The Butcher, Crazy Sheik & Masayoshi Motegi vs Jun Kasai, Kamikaze & MEN's Teioh (BJW World Extreme Cup 2000 - Tag 1)",
+      "url": "https://www.dailymotion.com/video/xc22m8y",
+      "platform": "dailymotion",
+      "videoId": "xc22m8y",
+      "origin": "Dailymotion braunnnie",
+      "duration": 856,
+      "scope": "match"
+    },
+    {
+      "title": "Justice Pain, Nick Gage & Wifebeater vs Jun Kasai, Ryuji Yamakawa & Tomoaki Honma (BJW Pre-World Extreme Cup - Tag 7)",
+      "url": "https://www.dailymotion.com/video/xc22jde",
+      "platform": "dailymotion",
+      "videoId": "xc22jde",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1290,
+      "scope": "match"
+    },
+    {
+      "title": "Arisa Nakajima vs Io Shirai (Stardom Year-End Climax 2013)",
+      "url": "https://www.dailymotion.com/video/xc20lo2",
+      "platform": "dailymotion",
+      "videoId": "xc20lo2",
+      "origin": "Dailymotion braunnnie",
+      "duration": 2214,
+      "scope": "match"
+    },
+    {
+      "title": "Kaori Yoneyama vs Natsuki Taiyo (Stardom Golden Age)",
+      "url": "https://www.dailymotion.com/video/xc20k46",
+      "platform": "dailymotion",
+      "videoId": "xc20k46",
+      "origin": "Dailymotion braunnnie",
+      "duration": 967,
+      "scope": "match"
+    },
+    {
+      "title": "Io Shirai vs Yoshiko (Stardom Golden Age)",
+      "url": "https://www.dailymotion.com/video/xc20j6i",
+      "platform": "dailymotion",
+      "videoId": "xc20j6i",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1197,
+      "scope": "match"
+    },
+    {
+      "title": "Meiko Satomura vs Yuzuki Aikawa (Stardom The Highest 2013)",
+      "url": "https://www.dailymotion.com/video/xc20hky",
+      "platform": "dailymotion",
+      "videoId": "xc20hky",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1005,
+      "scope": "match"
+    },
+    {
+      "title": "Natsuki Taiyo & Yoshiko vs Hiroyo Matsumoto & Yuhi (Stardom Year-End Climax 2012)",
+      "url": "https://www.dailymotion.com/video/xc20gqu",
+      "platform": "dailymotion",
+      "videoId": "xc20gqu",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1283,
+      "scope": "match"
+    },
+    {
+      "title": "Nanae Takahashi vs Yuzuki Aikawa (Stardom Year-End Climax 2012)",
+      "url": "https://www.dailymotion.com/video/xc20frm",
+      "platform": "dailymotion",
+      "videoId": "xc20frm",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1461,
+      "scope": "match"
+    },
+    {
+      "title": "Io Shirai vs Natsuki Taiyo (Stardom Osaka Starlight 2012)",
+      "url": "https://www.dailymotion.com/video/xc20e1y",
+      "platform": "dailymotion",
+      "videoId": "xc20e1y",
+      "origin": "Dailymotion braunnnie",
+      "duration": 939,
+      "scope": "match"
+    },
+    {
+      "title": "Meiko Satomura vs Nanae Takahashi (Stardom The Highest)",
+      "url": "https://www.dailymotion.com/video/xc20bxe",
+      "platform": "dailymotion",
+      "videoId": "xc20bxe",
+      "origin": "Dailymotion braunnnie",
+      "duration": 2736,
+      "scope": "match"
+    },
+    {
+      "title": "YAMATO vs Masaaki Mochizuki (DG Rainbow Gate 2025 - Tag 2)",
+      "url": "https://www.dailymotion.com/video/xc200au",
+      "platform": "dailymotion",
+      "videoId": "xc200au",
+      "origin": "Dailymotion braunnnie",
+      "duration": 3290,
+      "scope": "match"
+    },
+    {
+      "title": "Bendito, Flamita & Luis Mante vs D'courage (Dragon Dia, Ryoya Tanaka & Yuki Yoshioka) vs Love And Peace (Ben-K, JACKY KAMEI & Riiita) (DG Summer Festival 2025 In Kobe)",
+      "url": "https://www.dailymotion.com/video/xc1zycu",
+      "platform": "dailymotion",
+      "videoId": "xc1zycu",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1860,
+      "scope": "match"
+    },
+    {
+      "title": "Genichiro Tenryu vs Toshiaki Kawada (AJPW October Giant Series 2000 - Tag 11 ~ 28th Anniversary)",
+      "url": "https://www.dailymotion.com/video/xc1957e",
+      "platform": "dailymotion",
+      "videoId": "xc1957e",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1736,
+      "scope": "match"
+    },
+    {
+      "title": "Kenta Kobashi vs Yoshihiro Takayama (AJPW Super Power Series 2000 - Tag 6)",
+      "url": "https://www.dailymotion.com/video/xc193s2",
+      "platform": "dailymotion",
+      "videoId": "xc193s2",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1657,
+      "scope": "match"
+    },
+    {
+      "title": "Takao Omori & Yoshihiro Takayama vs Akira Taue & Toshiaki Kawada (AJPW Super Power Series 2000 - Tag 16)",
+      "url": "https://www.dailymotion.com/video/xc192vm",
+      "platform": "dailymotion",
+      "videoId": "xc192vm",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1378,
+      "scope": "match"
+    },
+    {
+      "title": "Mitsuharu Misawa vs Toshiaki Kawada (AJPW Champion Carnival 2000 - Tag 6)",
+      "url": "https://www.dailymotion.com/video/xc1913u",
+      "platform": "dailymotion",
+      "videoId": "xc1913u",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1055,
+      "scope": "match"
+    },
+    {
+      "title": "Kenta Kobashi vs Takao Omori (AJPW Champion Carnival 2000 - Tag 16)",
+      "url": "https://www.dailymotion.com/video/xc190fm",
+      "platform": "dailymotion",
+      "videoId": "xc190fm",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1790,
+      "scope": "match"
+    },
+    {
+      "title": "Jun Akiyama vs Mitsuharu Misawa (AJPW Excite Series 2000 - Tag 11)",
+      "url": "https://www.dailymotion.com/video/xc18yqu",
+      "platform": "dailymotion",
+      "videoId": "xc18yqu",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1672,
+      "scope": "match"
+    },
+    {
+      "title": "Vader vs Kenta Kobashi (AJPW Excite Series 2000 - Tag 11)",
+      "url": "https://www.dailymotion.com/video/xc18y7e",
+      "platform": "dailymotion",
+      "videoId": "xc18y7e",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1629,
+      "scope": "match"
+    },
+    {
+      "title": "Vader vs Jun Akiyama (AJPW New Year Giant Series 2000 - Tag 15)",
+      "url": "https://www.dailymotion.com/video/xc18wu2",
+      "platform": "dailymotion",
+      "videoId": "xc18wu2",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1272,
+      "scope": "match"
+    },
+    {
+      "title": "Kenta Kobashi vs Toshiaki Kawada (AJPW New Year Giant Series 2000 - Tag 12)",
+      "url": "https://www.dailymotion.com/video/xc18x6i",
+      "platform": "dailymotion",
+      "videoId": "xc18x6i",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1355,
+      "scope": "match"
+    },
+    {
+      "title": "Akira Taue & Stan Hansen vs Burning (Jun Akiyama & Kenta Kobashi) (AJPW Real World Tag League 1999 - Tag 16)",
+      "url": "https://www.dailymotion.com/video/xc10qdm",
+      "platform": "dailymotion",
+      "videoId": "xc10qdm",
+      "origin": "Dailymotion braunnnie",
+      "duration": 2147,
+      "scope": "match"
+    },
+    {
+      "title": "Untouchables (Mitsuharu Misawa & Yoshinari Ogawa) vs Burning (Jun Akiyama & Kenta Kobashi) (AJPW October Giant Series 1999 - Tag 11)",
+      "url": "https://www.dailymotion.com/video/xc10pxu",
+      "platform": "dailymotion",
+      "videoId": "xc10pxu",
+      "origin": "Dailymotion braunnnie",
+      "duration": 2179,
+      "scope": "match"
+    },
+    {
+      "title": "Burning (Jun Akiyama & Kenta Kobashi) vs NO FEAR (Takao Omori & Yoshihiro Takayama) (AJPW October Giant Series 1999 - Tag 17)",
+      "url": "https://www.dailymotion.com/video/xc10nr2",
+      "platform": "dailymotion",
+      "videoId": "xc10nr2",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1251,
+      "scope": "match"
+    },
+    {
+      "title": "Mitsuharu Misawa vs Yoshihiro Takayama (AJPW Summer Action Series II 1999 - Tag 11)",
+      "url": "https://www.dailymotion.com/video/xc10mbi",
+      "platform": "dailymotion",
+      "videoId": "xc10mbi",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1158,
+      "scope": "match"
+    },
+    {
+      "title": "Mitsuharu Misawa vs Toshiaki Kawada (AJPW Summer Action Series 1999 - Tag 14)",
+      "url": "https://www.dailymotion.com/video/xc10lry",
+      "platform": "dailymotion",
+      "videoId": "xc10lry",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1445,
+      "scope": "match"
+    },
+    {
       "title": "Genichiro Tenryu vs Tatsumi Fujinami (NJPW Battle Formation In Tokyo Dome)",
       "url": "https://www.dailymotion.com/video/xbum3ai",
       "platform": "dailymotion",
@@ -4112,6 +5401,186 @@
       "origin": "Dailymotion pesquisa",
       "duration": 1793,
       "scope": "match"
+    },
+    {
+      "title": "NJPW 1994-Jushin Liger Vs Dean Malenko",
+      "url": "https://www.dailymotion.com/video/x20vyp",
+      "platform": "dailymotion",
+      "videoId": "x20vyp",
+      "origin": "Dailymotion pesquisa",
+      "duration": 660,
+      "scope": "match"
+    },
+    {
+      "title": "Liverpool - Manchester United 04-01-1994 Premier League",
+      "url": "https://www.dailymotion.com/video/x6jl2qh",
+      "platform": "dailymotion",
+      "videoId": "x6jl2qh",
+      "origin": "Dailymotion pesquisa",
+      "duration": 171,
+      "scope": "unknown"
+    },
+    {
+      "title": "04 / 1994 TF1",
+      "url": "https://www.dailymotion.com/video/x57kc7",
+      "platform": "dailymotion",
+      "videoId": "x57kc7",
+      "origin": "Dailymotion pesquisa",
+      "duration": 52,
+      "scope": "unknown"
+    },
+    {
+      "title": "SuS 1994 - 04",
+      "url": "https://www.dailymotion.com/video/xmbak5",
+      "platform": "dailymotion",
+      "videoId": "xmbak5",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2467,
+      "scope": "unknown"
+    },
+    {
+      "title": "JA2 20H : émission du 4 janvier 1994",
+      "url": "https://www.dailymotion.com/video/xfbile",
+      "platform": "dailymotion",
+      "videoId": "xfbile",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2076,
+      "scope": "unknown"
+    },
+    {
+      "title": "SuS 1994 - 01",
+      "url": "https://www.dailymotion.com/video/xmcmr9",
+      "platform": "dailymotion",
+      "videoId": "xmcmr9",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2427,
+      "scope": "unknown"
+    },
+    {
+      "title": "JA2 20H : émission du 1er avril 1994",
+      "url": "https://www.dailymotion.com/video/xfbgxm",
+      "platform": "dailymotion",
+      "videoId": "xfbgxm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2203,
+      "scope": "unknown"
+    },
+    {
+      "title": "Chris Candido vs. Tracy Smothers (04-01-1994) [Ladder Match]",
+      "url": "https://www.dailymotion.com/video/x3g8okj",
+      "platform": "dailymotion",
+      "videoId": "x3g8okj",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1427,
+      "scope": "match"
+    },
+    {
+      "title": "1994-01-22 Superstars",
+      "url": "https://www.dailymotion.com/video/xa0f5pu",
+      "platform": "dailymotion",
+      "videoId": "xa0f5pu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2784,
+      "scope": "unknown"
+    },
+    {
+      "title": "1994/04/07 Bruel : Pars Pas (Sidaction 1994)",
+      "url": "https://www.dailymotion.com/video/x3r8900",
+      "platform": "dailymotion",
+      "videoId": "x3r8900",
+      "origin": "Dailymotion pesquisa",
+      "duration": 340,
+      "scope": "unknown"
+    },
+    {
+      "title": "1994-01-29 Superstars",
+      "url": "https://www.dailymotion.com/video/xa0f5po",
+      "platform": "dailymotion",
+      "videoId": "xa0f5po",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2788,
+      "scope": "unknown"
+    },
+    {
+      "title": "Wimbledon - Liverpool 04-04-1994 Premier League",
+      "url": "https://www.dailymotion.com/video/x6jw83t",
+      "platform": "dailymotion",
+      "videoId": "x6jw83t",
+      "origin": "Dailymotion pesquisa",
+      "duration": 43,
+      "scope": "unknown"
+    },
+    {
+      "title": "04 battlefield - The Nordic War",
+      "url": "https://www.dailymotion.com/video/x994wci",
+      "platform": "dailymotion",
+      "videoId": "x994wci",
+      "origin": "Dailymotion pesquisa",
+      "duration": 6215,
+      "scope": "unknown"
+    },
+    {
+      "title": "NJPW Otani vs Kakihara 01 03 1996",
+      "url": "https://www.dailymotion.com/video/x4n3vgy",
+      "platform": "dailymotion",
+      "videoId": "x4n3vgy",
+      "origin": "Dailymotion pesquisa",
+      "duration": 561,
+      "scope": "match"
+    },
+    {
+      "title": "Shinya Hashimoto vs Genichiro Tenryu (NJPW Fighting Spirit 1994 - Tag 15)",
+      "url": "https://www.dailymotion.com/video/xbdyp56",
+      "platform": "dailymotion",
+      "videoId": "xbdyp56",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1153,
+      "scope": "match"
+    },
+    {
+      "title": "04 - WhoDunit - Connections 2 (1994)",
+      "url": "https://www.dailymotion.com/video/x6ewuqf",
+      "platform": "dailymotion",
+      "videoId": "x6ewuqf",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1322,
+      "scope": "unknown"
+    },
+    {
+      "title": "BattleField 5 : Sniper Shots 01",
+      "url": "https://www.dailymotion.com/video/xa0bdhg",
+      "platform": "dailymotion",
+      "videoId": "xa0bdhg",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3553,
+      "scope": "unknown"
+    },
+    {
+      "title": "Battlefield 4 (01) Baku [Vietsub]",
+      "url": "https://www.dailymotion.com/video/x6fpvvu",
+      "platform": "dailymotion",
+      "videoId": "x6fpvvu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1218,
+      "scope": "unknown"
+    },
+    {
+      "title": "1994 F1 Japanese GP 01",
+      "url": "https://www.dailymotion.com/video/x37q0w",
+      "platform": "dailymotion",
+      "videoId": "x37q0w",
+      "origin": "Dailymotion pesquisa",
+      "duration": 501,
+      "scope": "unknown"
+    },
+    {
+      "title": "Doublecross 1994   CG  - Part 01",
+      "url": "https://www.dailymotion.com/video/x6hay0e",
+      "platform": "dailymotion",
+      "videoId": "x6hay0e",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2700,
+      "scope": "unknown"
     }
   ],
   "enabled": true
