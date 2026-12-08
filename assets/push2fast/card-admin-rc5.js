@@ -505,7 +505,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
        pasteStatus.textContent='Card salvo com '+matches.length+' lutas. Agora use a etapa 2 para colar somente as notas WON / CAGEMATCH.';
        preview.replaceChildren(el('strong','Card salvo. A etapa 1 terminou; o card original está preservado.'),el('p','Cole agora a parte do CAGEMATCH com Matchguide Rating na etapa 2.'));
       }else{
-       preview.replaceChildren(el('strong','Card salvo. A prévia manual foi confirmada.'),el('p','Os dados do candidato foram atualizados sem importar resultados ou vencedores.'));
+       preview.replaceChildren(el('strong','Card confirmado e salvo.'),el('p','Os dados revisados foram atualizados sem importar resultados ou vencedores.'));
       }
       await onSaved();
      }
