@@ -374,6 +374,15 @@ test('CAGEMATCH Matchguide paste keeps Matchguide votes, WON stars, source links
   assert.equal(rows[2].cageVotes, 45);
 });
 
+test('manual CAGEMATCH card import uses approval as confirmation without asking for a checkbox or match count', () => {
+  const editor = read('../assets/push2fast/card-admin-rc5.js');
+  assert.doesNotMatch(editor, /Conferi que a fonte contém o card integral/);
+  assert.doesNotMatch(editor, /Total de lutas confirmado pela fonte/);
+  assert.match(editor, /const draft=\{id:event\.id,source:source\.value\.trim\(\),matches,complete:true,expected:matches\.length\}/);
+  assert.match(editor, /Aprovar e salvar card/);
+  assert.match(editor, /community_rc5_approve/);
+});
+
 test('Royal Rumble curator hides participant rows and keeps the approval flow explicit', () => {
   const cards = read('../assets/push2fast/cards-admin-rc7.js');
   const editor = read('../assets/push2fast/card-admin-rc5.js');
