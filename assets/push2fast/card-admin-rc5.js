@@ -260,7 +260,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   return '';
  };
  const selectedSource=(matches=[])=>{
-  const clipboardLinks=String(pasteClipboardHtml||'').match(/https?:\\?\/\\?\/(?:www\\?\.)?[^"'<>\\s]+/gi)||[];
+  const clipboardLinks=String(pasteClipboardHtml||'').match(/https?:\/\/[^\\s"'<>]+/gi)||[];
   return [
    reference.value,sourceValue,wiki.value,event.cardSource,event.cagematchUrl,event.reference,
    event.cage?.reference,event.official_url,R.JC?.meta?.cagematchUrl,R.JC?.meta?.reference,
