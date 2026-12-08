@@ -398,7 +398,7 @@ test('Royal Rumble curator hides participant rows and keeps the approval flow ex
   assert.match(cards,/mountCardAdmin\(R,inspector/);
   assert.match(cards,/quickReview:true/);
   assert.doesNotMatch(cards,/showModal\(|document\.body\.append\(dialog/);
-  assert.match(cards,/card-admin-rc5\.js\?v=20261208cardstagesfix1/);
+  assert.match(cards,/card-admin-rc5\.js\?v=20261208cardnotesbutton1/);
   assert.match(cards,/initialMatches:matches,initialSource:d\.source,rumbleMode:isRumble/);
   assert.match(cards,/nomes de participantes e linhas com spoilers foram ocultados/);
   assert.match(cards,/Detalhes de participantes ocultados para evitar spoilers da Royal Rumble/);
@@ -508,7 +508,7 @@ test('ratings-only CAGEMATCH matching refuses ambiguous and unmatched fights ins
 test('two-step manual CAGEMATCH UI has separate neutral-card and notes-only actions', () => {
   const editor = read('../assets/push2fast/card-admin-rc5.js');
   assert.ok(editor.includes('1. Card original — cole sem resultados'));
-  assert.ok(editor.includes('2. Notas WON / CAGEMATCH'));
+  assert.ok(editor.includes('2. Etapa de notas — WON / CAGEMATCH'));
   assert.ok(editor.includes('parseCagematchCardPaste(pasteInput.value,pasteClipboardHtml)'));
   assert.ok(editor.includes('parseCagematchRatingPaste(notePasteInput.value,notePasteClipboardHtml)'));
   assert.ok(editor.includes('matchCagematchRatingsToCard(stagedCardMatches,notes)'));
@@ -575,4 +575,14 @@ test('CAGEMATCH participant identity excludes managers from w/ annotations', () 
   assert.equal(rows.length,1);
   assert.deepEqual(rows[0]._participantKeys,['2:1001','2:1002','2:1003']);
   assert.equal(rows[0]._participantNames.includes('manager x'),false);
+});
+
+
+test('manual card importer exposes a separate notes button and routes results pasted into Stage 1', () => {
+  const editor = read('../assets/push2fast/card-admin-rc5.js');
+  assert.match(editor,/2\. Adicionar notas WON \/ CAGEMATCH/);
+  assert.match(editor,/notePasteInput\.value=pasteInput\.value/);
+  assert.match(editor,/notesToggle\.textContent='Ocultar Etapa 2/);
+  assert.match(editor,/importBox\.append\(pasteInput,pasteConvert,pasteStatus,notesToggle,notesBox/);
+  assert.match(editor,/As notas estão preservadas aqui/);
 });
