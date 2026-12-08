@@ -102,14 +102,15 @@ function cagematchMatchguideUrl(line){
 }
 function stripTitleChangeMarker(value){
  return String(value??'')
-  .replace(/\s*(?:[-–—|·]\s*)?(?:\*{1,2})?TITLE\s+CHANGE(?:\s*!{1,})?(?:\*{1,2})?\s*$/i,'')
+  .replace(/\\\*/g,'*')
+  .replace(/\*\*/g,'')
+  .replace(/\s*(?:[-–—|·]\s*)?TITLE\s+CHANGE(?:\s*!+)?\s*$/i,'')
   .replace(/\s{2,}/g,' ').trim();
 }
 function cagematchResultLine(value){
  return /\b(?:defeats?|defeated|beats?|beat|versus|vs\.?|won against)\b/i.test(String(value||''));
 }
-function parseCagematchMatchguidePaste(text,html=''){
- const enriched=wikiClipboardTextWithLinks(html)||String(text??'');
+function parseCagematchMatchguideText(enriched){
  if(!/Matchguide\s+Rating|\bWON\s*:/i.test(enriched))return [];
  const lines=enriched.replace(/\r/g,'').replace(/\\&/g,'&').split('\n')
   .map(value=>value.trim()).filter(value=>value&&!/^[:\s|]+$/.test(value));
@@ -179,6 +180,22 @@ function parseCagematchMatchguidePaste(text,html=''){
   const key=item.label.toLowerCase()+'|'+String(item.stipulation||'').toLowerCase()+'|'+String(item.cageSource||'')+'|'+String(item.cage??'');
   if(seen.has(key))return false;seen.add(key);return true;
  });
+}
+function parseCagematchMatchguidePaste(text,html=''){
+ const plain=String(text??'').trim();
+ const linked=wikiClipboardTextWithLinks(html).trim();
+ const candidates=[...new Set([plain,linked].filter(Boolean))];
+ let best=[],bestScore=-1;
+ for(const candidate of candidates){
+  const rows=parseCagematchMatchguideText(candidate);
+  if(!rows.length)continue;
+  const notes=rows.reduce((sum,row)=>sum+Number(Number.isFinite(row.cage))+Number(Number.isFinite(row.stars)),0);
+  const refs=rows.reduce((sum,row)=>sum+Number(Boolean(row.cageSource))+Number(Boolean(row.source)),0);
+  const stipulations=rows.reduce((sum,row)=>sum+Number(Boolean(row.stipulation)),0);
+  const score=rows.length*10000+notes*100+refs*10+stipulations;
+  if(score>bestScore){best=rows;bestScore=score;}
+ }
+ return best;
 }
 export function parseWikipediaCardPaste(text,html=''){
  const guideMatches=parseCagematchMatchguidePaste(text,html);
