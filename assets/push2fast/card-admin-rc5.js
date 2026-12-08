@@ -96,7 +96,7 @@ function parseWonStars(line){
 function cagematchMatchguideUrl(line){
  const urls=[...String(line||'').matchAll(/(?:\]\(|href=["'])(https?:\/\/[^)'"]+)/gi)].map(match=>match[1].replace(/\\&/g,'&'));
  for(const value of urls){
-  try{const url=new URL(value);if(['www.cagematch.net','cagematch.net'].includes(url.hostname.toLowerCase())&&url.searchParams.get('id')==='111'&&/^\d+$/.test(url.searchParams.get('nr')||''))return url.href;}catch{}
+  try{const url=new URL(value);const nr=url.searchParams.get('nr')||'';if(url.protocol==='https:'&&['www.cagematch.net','cagematch.net'].includes(url.hostname.toLowerCase())&&url.searchParams.get('id')==='111'&&/^\d+$/.test(nr))return 'https://www.cagematch.net/?id=111&nr='+nr;}catch{}
  }
  return '';
 }
