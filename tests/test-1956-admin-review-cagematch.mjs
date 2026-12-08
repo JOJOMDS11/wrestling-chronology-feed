@@ -576,3 +576,13 @@ test('CAGEMATCH participant identity excludes managers from w/ annotations', () 
   assert.deepEqual(rows[0]._participantKeys,['2:1001','2:1002','2:1003']);
   assert.equal(rows[0]._participantNames.includes('manager x'),false);
 });
+
+
+test('manual card importer exposes a separate notes button and routes results pasted into Stage 1', () => {
+  const editor = read('../assets/push2fast/card-admin-rc5.js');
+  assert.match(editor,/2\. Adicionar notas WON \/ CAGEMATCH/);
+  assert.match(editor,/notePasteInput\.value=pasteInput\.value/);
+  assert.match(editor,/notesToggle\.textContent='Ocultar Etapa 2/);
+  assert.match(editor,/importBox\.append\(pasteInput,pasteConvert,pasteStatus,notesToggle,notesBox/);
+  assert.match(editor,/As notas estão preservadas aqui/);
+});
