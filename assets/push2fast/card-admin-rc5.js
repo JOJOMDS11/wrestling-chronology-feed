@@ -85,15 +85,29 @@ function wikiMarkdownPlain(value){
  return String(value??'').replace(/\\\*/g,'*').replace(/\*\*(?=[A-Za-z])/g,'').replace(/(?<=[A-Za-z0-9.:])\*\*/g,'');
 }
 function wikiClipboardTextWithLinks(html){
- if(!html||typeof DOMParser!=='function')return '';
- try{
-  const doc=new DOMParser().parseFromString(String(html),'text/html');
-  for(const anchor of doc.querySelectorAll('a[href]')){
-   const href=anchor.href||anchor.getAttribute('href')||'',label=String(anchor.textContent||'').trim();
-   anchor.replaceWith(doc.createTextNode(label&&href?' ['+label+']('+href+') ':label+' '));
-  }
-  return String(doc.body.innerText||doc.body.textContent||'').trim();
- }catch{return '';}
+ if(!html)return '';
+ if(typeof DOMParser==='function'){
+  try{
+   const doc=new DOMParser().parseFromString(String(html),'text/html');
+   for(const anchor of doc.querySelectorAll('a[href]')){
+    const href=anchor.href||anchor.getAttribute('href')||'',label=String(anchor.textContent||'').trim();
+    anchor.replaceWith(doc.createTextNode(label&&href?' ['+label+']('+href+') ':label+' '));
+   }
+   return String(doc.body.innerText||doc.body.textContent||'').trim();
+  }catch{}
+ }
+ // Clipboard fallback preserves exact fight links in Node and plain-text environments.
+ return String(html)
+  .replace(/<a\b[^>]*href=(["'])(.*?)\1[^>]*>([\s\S]*?)<\/a>/gi,(_all,_quote,href,label)=>{
+   const text=String(label).replace(/<[^>]+>/g,'').replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/&lt;/gi,'<').replace(/&gt;/gi,'>').trim();
+   const url=String(href).replace(/&amp;/gi,'&').replace(/&quot;/gi,'"');
+   return text&&url?' ['+text+']('+url+') ':' '+text+' ';
+  })
+  .replace(/<\/(?:p|div|li|tr|td|th|h[1-6])\s*>/gi,'\n')
+  .replace(/<br\s*\/?\s*>/gi,'\n')
+  .replace(/<[^>]+>/g,' ')
+  .replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/&lt;/gi,'<').replace(/&gt;/gi,'>')
+  .trim();
 }
 function parseWonStars(line){
  let plain=String(line??'').replace(/\\\*/g,'*').replace(/[\u200b-\u200d\ufeff]/g,'');
@@ -278,7 +292,10 @@ export function parseCagematchRatingPaste(text,html=''){
    pending={};
   }
   const rated=rows.filter(row=>Number.isFinite(row.cage)||Number.isFinite(row.stars));
-  const score=rated.length*10000+rated.reduce((sum,row)=>sum+Number.isFinite(row.cage)+Number.isFinite(row.stars),0)*100;
+  const notes=rated.reduce((sum,row)=>sum+Number.isFinite(row.cage)+Number.isFinite(row.stars),0);
+  const exactRefs=rated.reduce((sum,row)=>sum+Number(Boolean(exactCagematchMatchReference(row.cageSource)||exactCagematchMatchReference(row.source))),0);
+  // Prefer the rich clipboard representation when it carries individual id=111&nr= links.
+  const score=rated.length*10000+exactRefs*1000+notes*100;
   if(score>bestScore){best=rated;bestScore=score;}
  }
  return best;
@@ -292,11 +309,19 @@ function cagematchParticipantIdentityFromRow(item){
 }
 
 function cagematchMatchguideUrl(line){
- const urls=[...String(line||'').matchAll(/(?:\]\(|href=["'])(https?:\/\/[^)'"]+)/gi)].map(match=>match[1].replace(/\\&/g,'&'));
+ const urls=[...String(line||'').matchAll(/(?:\]\(|href=["'])(https?:\/\/[^)'"]+)/gi)].map(match=>match[1].replace(/\\&/g,'&').replace(/&amp;/gi,'&'));
  for(const value of urls){
   try{const url=new URL(value);const nr=url.searchParams.get('nr')||'';if(url.protocol==='https:'&&['www.cagematch.net','cagematch.net'].includes(url.hostname.toLowerCase())&&url.searchParams.get('id')==='111'&&/^\d+$/.test(nr))return 'https://www.cagematch.net/?id=111&nr='+nr;}catch{}
  }
  return '';
+}
+function exactCagematchMatchReference(value){
+ try{
+  const url=new URL(String(value||'').trim());
+  const nr=url.searchParams.get('nr')||'';
+  if(url.protocol!=='https:'||!['www.cagematch.net','cagematch.net'].includes(url.hostname.toLowerCase())||url.username||url.password||url.searchParams.get('id')!=='111'||! /^\d+$/.test(nr))return '';
+  return 'https://www.cagematch.net/?id=111&nr='+nr;
+ }catch{return '';}
 }
 function stripTitleChangeMarker(value){
  return String(value??'')
