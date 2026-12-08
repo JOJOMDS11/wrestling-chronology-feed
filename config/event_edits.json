@@ -2173,6 +2173,25 @@
       "sourceEmbeds": {},
       "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/en/d/d4/Stardom_Yokohama_Cinderella_2020_poster.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
       "updatedAt": "2026-12-08T03:50:22Z"
+    },
+    "auto:wwe:2026-12-07:raw": {
+      "revision": 2,
+      "removed": [],
+      "added": [
+        {
+          "type": "okru",
+          "videoId": "16727836068430",
+          "url": "https://ok.ru/video/16727836068430",
+          "label": "Adição manual · okru",
+          "part": 0,
+          "partTotal": 0
+        }
+      ],
+      "sourceThumbnails": {},
+      "sourceParts": {},
+      "sourceEmbeds": {},
+      "thumbnailUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5hecMyELNeei6UeCCn_U4LcDyq62NouiGOzvpt67abgD4uaCWWJnRsZdg&s=10",
+      "updatedAt": "2026-12-08T13:46:56Z"
     }
   },
   "manualEvents": {
