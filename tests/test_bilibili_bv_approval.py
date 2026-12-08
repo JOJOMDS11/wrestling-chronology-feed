@@ -12,7 +12,7 @@ def load_api_source_helpers():
     """Load only the pure validators from api.py without starting the Oracle API."""
     source = (ROOT / 'api.py').read_text(encoding='utf-8')
     tree = ast.parse(source, filename='api.py')
-    wanted = {'valid_source', 'canonical_url'}
+    wanted = {'valid_source', 'canonical_url', 'approval_manual_url'}
     functions = [node for node in tree.body
                  if isinstance(node, ast.FunctionDef) and node.name in wanted]
     if {node.name for node in functions} != wanted:
@@ -50,6 +50,14 @@ class BilibiliBVApprovalTests(unittest.TestCase):
         self.assertFalse(API['valid_source']('bilibili', 'BV14v411y7v'))
         self.assertFalse(API['valid_source']('bilibili', 'BV14v411y7v6_p0'))
         self.assertFalse(API['valid_source']('bilibili', 'not-a-video-id'))
+
+    def test_approval_derives_bilibili_url_from_validated_id(self):
+        derive = API['approval_manual_url']
+        self.assertEqual(derive('bilibili', 'BV14v411y7v6', ''),
+                         'https://www.bilibili.com/video/BV14v411y7v6/')
+        self.assertEqual(derive('bilibili', 'BV14v411y7v6', 'https://example.invalid/'),
+                         'https://www.bilibili.com/video/BV14v411y7v6/')
+        self.assertEqual(derive('okru', '123456789012', ''), '')
 
     def test_api_builds_canonical_bvid_url_and_part(self):
         canonical = API['canonical_url']
