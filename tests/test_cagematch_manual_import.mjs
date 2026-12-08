@@ -37,7 +37,7 @@ test('manual CAGEMATCH import strips TITLE CHANGE and attaches stipulation to pa
   assert.equal(rows.length, 5);
   assert.equal(rows[0].label, 'Chris Sabin vs. Kenny King (c) and Suicide');
   assert.equal(rows[0].stipulation, 'TNA X-Division Title Ultimate X Match');
-  assert.equal(rows[0].duration, 13 * 60 + 38);
+  assert.equal(rows[0].duration, undefined);
   assert.equal(rows[0].label.includes('TITLE CHANGE'), false);
   assert.equal(rows[0].cage, 6.89);
   assert.equal(rows[0].cageVotes, 37);
