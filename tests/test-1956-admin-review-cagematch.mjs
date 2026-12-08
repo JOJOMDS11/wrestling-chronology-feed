@@ -382,7 +382,7 @@ test('manual CAGEMATCH card import uses approval as confirmation without asking 
   assert.match(editor, /Aprovar e salvar card/);
   assert.match(editor, /community_rc5_approve/);
   assert.doesNotMatch(editor, /Fonte HTTPS conferida|durationLabel|Duração /);
-  assert.match(editor, /const sourceUrl=selectedSource\(\)/);
+  assert.match(editor, /const sourceUrl=selectedSource\(parsedMatches\)/);
   assert.match(editor, /match\.cageSource=sourceUrl/);
   assert.match(editor, /match\.source=match\.cageSource\|\|sourceUrl/);
   assert.match(editor, /const \{duration,...rest\}=item/);
