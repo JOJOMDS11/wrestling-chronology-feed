@@ -207,17 +207,17 @@ export function parseCagematchCardPaste(text,html=''){
  return best;
 }
 function cagematchTextParticipantNames(value){
- const plain=wikiClean(wikiMarkdownPlain(String(value??'').replace(/\\\\&/g,'&')
-  .replace(/\\\\\\*/g,'*'))
-  .replace(/\\[([^\\]]+)\\]\\((?:https?:\\/\\/[^)]+)\\)/g,'$1')
-  .replace(/\\s+\\(\\d{1,2}:\\d{2}(?::\\d{2})?\\)\\s*$/,'')
-  .replace(/\\s*[-–—|·]\\s*TITLE\\s+CHANGE(?:\\s*!+)?\\s*$/i,'')
-  .replace(/\\s+\\(w\\/[^)]*\\)/gi,' ')
-  .replace(/\\s+\\(c\\)/gi,' '));
- const sides=plain.split(/\\s+(?:defeats?|defeated|beats?|beat|won against|vs\\.?|versus)\\s+/i);
+ const plain=wikiClean(wikiMarkdownPlain(String(value??'').replace(/\\&/g,'&')
+  .replace(/\\\*/g,'*'))
+  .replace(/\[([^\]]+)\]\((?:https?:\/\/[^)]+)\)/g,'$1')
+  .replace(/\s+\(\d{1,2}:\d{2}(?::\d{2})?\)\s*$/,'')
+  .replace(/\s*[-–—|·]\s*TITLE\s+CHANGE(?:\s*!+)?\s*$/i,'')
+  .replace(/\s+\(w\/[^)]*\)/gi,' ')
+  .replace(/\s+\(c\)/gi,' '));
+ const sides=plain.split(/\s+(?:defeats?|defeated|beats?|beat|won against|vs\.?|versus)\s+/i);
  if(sides.length<2)return [];
  const names=sides.flatMap(side=>side.replace(/[()]/g,' ')
-  .split(/\\s*(?:&|,|\\band\\b)\\s*/i))
+  .split(/\s*(?:&|,|\band\b)\s*/i))
   .map(name=>normalizeCagematchPersonName(name))
   .filter(name=>name.length>=2);
  return [...new Set(names)];
@@ -227,11 +227,11 @@ export function parseCagematchRatingPaste(text,html=''){
  const candidates=[...new Set([plain,linked].filter(Boolean))];
  let best=[],bestScore=-1;
  for(const candidate of candidates){
-  const lines=candidate.replace(/\\r/g,'').replace(/\\\\&/g,'&').split('\\n');
+  const lines=candidate.replace(/\r/g,'').replace(/\\&/g,'&').split('\n');
   const rows=[];let pending={},headingAfterLastMatch=false;
   for(const raw of lines){
    const line=raw.trim();if(!line)continue;
-   const guide=line.match(/Matchguide\\s+Rating\\s*:\\s*(\\d+(?:[.,]\\d+)?)\\s*(?:\\/\\s*10\\s*)?based\\s+on\\s*(\\d+)\\s+votes?/i);
+   const guide=line.match(/Matchguide\s+Rating\s*:\s*(\d+(?:[.,]\d+)?)\s*(?:\/\s*10\s*)?based\s+on\s*(\d+)\s+votes?/i);
    const won=parseWonStars(line);
    if(guide||won!==null){
     const notes={};
@@ -247,15 +247,14 @@ export function parseCagematchRatingPaste(text,html=''){
      if(ref)notes.source=ref;
      else if(pending.cageSource)notes.source=pending.cageSource;
     }
-    // CAGEMATCH commonly prints the result first and its Matchguide/WON line after it.
-    // Other exports put the rating first; support both orders without shifting ratings
-    // onto the next fight.
+    // CAGEMATCH often prints the result first, then its rating. Other exports put the
+    // rating first. Attach each note to the adjacent fight in either layout.
     if(rows.length&&!headingAfterLastMatch&&!Object.keys(pending).length){
      Object.assign(rows[rows.length-1],notes);
     }else Object.assign(pending,notes);
     continue;
    }
-   if(/not eligible for the matchguide|match length\\s*<\\s*5\\s*minutes?/i.test(line)){
+   if(/not eligible for the matchguide|match length\s*<\s*5\s*minutes?/i.test(line)){
     pending={};headingAfterLastMatch=true;continue;
    }
    if(!cagematchWinnerLine(line)){
@@ -265,11 +264,11 @@ export function parseCagematchRatingPaste(text,html=''){
    const identity=cagematchParticipantIdentity(raw);
    const textNames=identity.names.length?identity.names:cagematchTextParticipantNames(raw);
    if(!identity.keys.length&&textNames.length<2)continue;
-   const linkedNames=[...raw.matchAll(/\\[([^\\]]+)\\]\\((?:https?:\\/\\/[^)]+)\\)/gi)].map(match=>match[1]);
+   const linkedNames=[...raw.matchAll(/\[([^\]]+)\]\((?:https?:\/\/[^)]+)\)/gi)].map(match=>match[1]);
    const label=linkedNames.length?linkedNames.join(' vs. '):wikiResultToMatch(wikiClean(wikiMarkdownPlain(raw)
-    .replace(/\\[([^\\]]+)\\]\\((?:https?:\\/\\/[^)]+)\\)/g,'$1')
-    .replace(/\\s+\\(\\d{1,2}:\\d{2}(?::\\d{2})?\\)\\s*$/,'')
-    .replace(/\\s*[-–—|·]\\s*TITLE\\s+CHANGE(?:\\s*!+)?\\s*$/i,'')));
+    .replace(/\[([^\]]+)\]\((?:https?:\/\/[^)]+)\)/g,'$1')
+    .replace(/\s+\(\d{1,2}:\d{2}(?::\d{2})?\)\s*$/,'')
+    .replace(/\s*[-–—|·]\s*TITLE\s+CHANGE(?:\s*!+)?\s*$/i,'')));
    rows.push({...pending,label,_participantKeys:identity.keys,_participantNames:textNames});
    pending={};headingAfterLastMatch=false;
   }
