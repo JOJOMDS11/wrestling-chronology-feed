@@ -516,3 +516,24 @@ test('two-step manual CAGEMATCH UI has separate neutral-card and notes-only acti
   assert.ok(editor.includes('Salvar somente as notas'));
   assert.ok(editor.includes('Participantes, ordem e estrutura do card foram preservados'));
 });
+
+
+test('CAGEMATCH four-way result matches the saved four-team card despite winner-first order', () => {
+  const card = [
+    '**[TNA World Tag Team Title](https://www.cagematch.net/?id=5\\&nr=558) Four Way Elimination Match**',
+    '[Chavo Guerrero](https://www.cagematch.net/?id=2\\&nr=895) & [Hernandez](https://www.cagematch.net/?id=2\\&nr=1084) (c) vs. [Austin Aries](https://www.cagematch.net/?id=2\\&nr=666) & [Bobby Roode](https://www.cagematch.net/?id=2\\&nr=880) vs. [Gunner](https://www.cagematch.net/?id=2\\&nr=5639) & [James Storm](https://www.cagematch.net/?id=2\\&nr=914) vs. [Bad Influence](https://www.cagematch.net/?id=28\\&nr=4692) ([Christopher Daniels](https://www.cagematch.net/?id=2\\&nr=452) & [Kazarian](https://www.cagematch.net/?id=2\\&nr=892))'
+  ].join('\n');
+  const result = [
+    '**Matchguide Rating: 6.14 based on 34 votes.** [source](https://www.cagematch.net/?id=111\\&nr=5600)',
+    '**TNA World Tag Team Title Four Way Elimination Match**',
+    '[Gunner](https://www.cagematch.net/?id=2\\&nr=5639) & [James Storm](https://www.cagematch.net/?id=2\\&nr=914) defeat [Chavo Guerrero](https://www.cagematch.net/?id=2\\&nr=895) & [Hernandez](https://www.cagematch.net/?id=2\\&nr=1084) and [Bad Influence](https://www.cagematch.net/?id=28\\&nr=4692) ([Christopher Daniels](https://www.cagematch.net/?id=2\\&nr=452) & [Kazarian](https://www.cagematch.net/?id=2\\&nr=892)) and [Austin Aries](https://www.cagematch.net/?id=2\\&nr=666) & [Bobby Roode](https://www.cagematch.net/?id=2\\&nr=880) (16:42) - TITLE CHANGE'
+  ].join('\n');
+  const cardRows = parseCagematchCardPaste(card);
+  const ratingRows = parseCagematchRatingPaste(result);
+  assert.equal(cardRows.length,1);
+  assert.equal(ratingRows.length,1);
+  const merged = matchCagematchRatingsToCard(cardRows,ratingRows);
+  assert.equal(merged.matched,1);
+  assert.equal(merged.matches[0].label,cardRows[0].label);
+  assert.equal(merged.matches[0].cage,6.14);
+});
