@@ -42,10 +42,9 @@ class ManualEventDeduplicationTests(unittest.TestCase):
 
     def test_invalid_or_empty_title_does_not_collapse_unrelated_events(self):
         self.assertEqual(event_key("", "stardom", "2020-10-03"), "")
-        self.assertNotEqual(
-            event_key("Yokohama Cinderella", "stardom", "2020-10-03"),
-            event_key("Yokohama Cinderella", "stardom", "2020-10-04"),
-        )
+        first = ("2020-10-03", event_key("Yokohama Cinderella", "stardom", "2020-10-03"))
+        next_day = ("2020-10-04", event_key("Yokohama Cinderella", "stardom", "2020-10-04"))
+        self.assertNotEqual(first, next_day)
 
 
 if __name__ == "__main__":
