@@ -4343,6 +4343,7 @@ def _monitor_safe_profile(item):
         'permanentId': item.get('permanentId') or detail['permanentId'],
         'companies': _safe_source_tags_for_display(item.get('companies'), MONITOR_SOURCE_COMPANIES, 'companhias'),
         'categories': _safe_source_tags_for_display(item.get('categories'), MONITOR_SOURCE_CATEGORIES, 'categorias'),
+        'smartMatch': _monitor_smart_match(item.get('smartMatch'), detail['platform']),
         'priority': item.get('priority') if item.get('priority') in MONITOR_SOURCE_PRIORITIES else 'medium',
         'notes': str(item.get('notes') or item.get('note') or '')[:800],
         'videoCount': item.get('videoCount') if type(item.get('videoCount')) is int and item.get('videoCount') >= 0 else None,
@@ -4424,6 +4425,7 @@ def manage_monitor_source(now, body, ip):
                 'enabled': status == 'active', 'status': status,
                 'companies': _safe_source_tags(body.get('companies'), MONITOR_SOURCE_COMPANIES, 'companhias'),
                 'categories': _safe_source_tags(body.get('categories'), MONITOR_SOURCE_CATEGORIES, 'categorias'),
+                'smartMatch': _monitor_smart_match(body.get('smartMatch'), details['platform']),
                 'priority': str(body.get('priority') or 'medium'),
                 'notes': str(body.get('notes') or '')[:800],
                 'createdAt': iso_utc(now), 'updatedAt': iso_utc(now),
@@ -4496,6 +4498,7 @@ def manage_monitor_source(now, body, ip):
                              permanentId=permanent_id, sourceType=details['sourceType'],
                              companies=_safe_source_tags(body.get('companies'), MONITOR_SOURCE_COMPANIES, 'companhias'),
                              categories=_safe_source_tags(body.get('categories'), MONITOR_SOURCE_CATEGORIES, 'categorias'),
+                             smartMatch=_monitor_smart_match(body.get('smartMatch'), details['platform']),
                              priority=str(body.get('priority') or entry.get('priority') or 'medium'),
                              notes=str(body.get('notes') if body.get('notes') is not None else entry.get('notes') or '')[:800],
                              updatedAt=iso_utc(now))
