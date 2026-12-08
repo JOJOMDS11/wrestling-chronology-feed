@@ -387,10 +387,11 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
  pasteInput.addEventListener('input',()=>{if(!pasteInput.value)pasteClipboardHtml='';});
  const pasteConvert=button('Converter o card (sem resultados)',()=>{
   let matches=parseCagematchCardPaste(pasteInput.value,pasteClipboardHtml);
-  if(!matches.length&&!/Matchguide\s+Rating|\bWON\s*:/i.test(pasteInput.value)){
+  const looksLikeResults=/Matchguide\s+Rating|\bWON\s*:|\b(?:defeats?|defeated|beats?|beat)\b/i.test(pasteInput.value);
+  if(!matches.length&&!looksLikeResults){
    matches=parseWikipediaCardPaste(pasteInput.value,pasteClipboardHtml).map(item=>({label:item.label,...(item.stipulation?{stipulation:item.stipulation}:{})}));
   }
-  if(!matches.length){pasteStatus.textContent=/Matchguide\s+Rating|\bWON\s*:/i.test(pasteInput.value)?'Este parece ser o trecho de notas/resultados. Primeiro cole a seção do card sem resultados.':'Não reconheci lutas. Cole os tipos de luta e as linhas com participantes.';return;}
+  if(!matches.length){pasteStatus.textContent=looksLikeResults?'Este parece ser o trecho de resultados/notas. Primeiro cole a seção do card sem resultados.':'Não reconheci lutas. Cole os tipos de luta e as linhas com participantes.';return;}
   stagedCardMatches=matches.map(item=>({...item}));
   fill(matches,selectedSource(matches),'card');
   pasteStatus.textContent=matches.length+' luta(s) reconhecidas na ordem original. Nenhum vencedor, resultado, duração ou nota foi importado. Gere a prévia e salve o card.';
@@ -405,7 +406,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   if(!result.matched){notePasteStatus.textContent='Não consegui associar as notas a nenhuma luta do card salvo pelos links dos participantes. Nada foi alterado.';return;}
   stagedMatchedNotes=result.matched;stagedUnmatchedNotes=result.unmatched+result.ambiguous;
   importStage='notes';
-  fill(result.matches,notes.map(item=>item.cageSource||item.source).find(Boolean)||selectedSource(result.matches),'notes');
+  fill(result.matches,sourceValue||selectedSource(result.matches),'notes');
   notePasteStatus.textContent=result.matched+' luta(s) associadas para atualizar notas · '+result.unmatched+' sem correspondência · '+result.ambiguous+' ambígua(s). Vencedores e resultados foram descartados.';
   previewBtn.click();
  });
@@ -421,7 +422,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   try{
    const parsedMatches=normalizeCardCandidateMatches(JSON.parse(input.value));
    const ratingSource=parsedMatches.flatMap(item=>[item.cageSource,item.source]).map(cleanHttpsSource).find(Boolean)||'';
-   const sourceUrl=(isNotesOnly?ratingSource:'')||selectedSource(parsedMatches);
+   const sourceUrl=(isNotesOnly?(sourceValue||reference.value||ratingSource):'')||selectedSource(parsedMatches);
    sourceValue=sourceUrl||sourceValue;
    const matches=parsedMatches.map(item=>{
     const {_participantKeys,_participantNames,...clean}=item;
@@ -436,7 +437,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
    await ensureReady();if(!active())return;
    const data=await R.jojoAccount('community_rc5_preview',draft);
    if(!active())return;
-   if(isNotesOnly&&(data.changes||[]).some(item=>item.existing===false||item.reorder))throw Error('A prévia tentou criar ou reordenar lutas. Por segurança, a importação de notas foi bloqueada para preservar o card original.');
+   if(isNotesOnly&&(data.changes||[]).some(item=>item.existing!==true||item.reorder))throw Error('A prévia tentou criar ou reordenar lutas. Por segurança, a importação de notas foi bloqueada para preservar o card original.');
    const list=el('ol');
    if(quickReview){
     renderMatchEditor(draft.matches,list,true);
