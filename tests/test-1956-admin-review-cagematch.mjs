@@ -346,7 +346,7 @@ test('Wikipedia fallback provides the article link, paste converter and raw JSON
   assert.match(editor,/Importação manual assistida/);
 });
 
-test('CAGEMATCH Matchguide paste keeps Matchguide votes, WON stars, source links and fight duration', () => {
+test('CAGEMATCH Matchguide paste keeps ratings and source links without retaining fight duration', () => {
   const pasted = [
     '**Matchguide Rating: 5.38 based on 25 votes.** [source](https://www.cagematch.net/?id=111\\&nr=28218)',
     '**G1 Climax 2013 Block B Match**',
@@ -362,7 +362,7 @@ test('CAGEMATCH Matchguide paste keeps Matchguide votes, WON stars, source links
   assert.equal(rows.length, 3);
   assert.equal(rows[0].label, 'Toru Yano vs. Yujiro Takahashi');
   assert.equal(rows[0].stipulation, 'G1 Climax 2013 Block B Match');
-  assert.equal(rows[0].duration, 424);
+  assert.equal(rows[0].duration, undefined);
   assert.equal(rows[0].cage, 5.38);
   assert.equal(rows[0].cageVotes, 25);
   assert.equal(rows[0].cageSource, 'https://www.cagematch.net/?id=111&nr=28218');
@@ -378,9 +378,14 @@ test('manual CAGEMATCH card import uses approval as confirmation without asking 
   const editor = read('../assets/push2fast/card-admin-rc5.js');
   assert.doesNotMatch(editor, /Conferi que a fonte contém o card integral/);
   assert.doesNotMatch(editor, /Total de lutas confirmado pela fonte/);
-  assert.match(editor, /const draft=\{id:event\.id,source:source\.value\.trim\(\),matches,complete:true,expected:matches\.length\}/);
+  assert.match(editor, /const draft=\{id:event\.id,source:sourceUrl,matches,complete:true,expected:matches\.length\}/);
   assert.match(editor, /Aprovar e salvar card/);
   assert.match(editor, /community_rc5_approve/);
+  assert.doesNotMatch(editor, /Fonte HTTPS conferida|durationLabel|Duração /);
+  assert.match(editor, /const sourceUrl=selectedSource\(\)/);
+  assert.match(editor, /match\.cageSource=sourceUrl/);
+  assert.match(editor, /match\.source=match\.cageSource\|\|sourceUrl/);
+  assert.match(editor, /const \{duration,...rest\}=item/);
 });
 
 test('Royal Rumble curator hides participant rows and keeps the approval flow explicit', () => {
@@ -391,7 +396,7 @@ test('Royal Rumble curator hides participant rows and keeps the approval flow ex
   assert.match(cards,/mountCardAdmin\(R,inspector/);
   assert.match(cards,/quickReview:true/);
   assert.doesNotMatch(cards,/showModal\(|document\.body\.append\(dialog/);
-  assert.match(cards,/card-admin-rc5\.js\?v=20261208cagematchapproval1/);
+  assert.match(cards,/card-admin-rc5\.js\?v=20261208cagematchapproval2/);
   assert.match(cards,/initialMatches:matches,initialSource:d\.source,rumbleMode:isRumble/);
   assert.match(cards,/nomes de participantes e linhas com spoilers foram ocultados/);
   assert.match(cards,/Detalhes de participantes ocultados para evitar spoilers da Royal Rumble/);
