@@ -107,6 +107,83 @@ test('localized CAGEMATCH matchguide URLs normalize to the canonical id=111 URL'
   assert.equal(row.cageSource, 'https://www.cagematch.net/?id=111&nr=765432');
 });
 
+test('full Slammiversary XI clipboard produces nine final matches including No Holds Barred', () => {
+  const full = [
+    'Name of the event: TNA Slammiversary XI',
+    'Date: 02.06.2013',
+    'Promotion: Total Nonstop Action Wrestling',
+    'Type: Pay Per View',
+    'Location: Boston, Massachusetts, USA',
+    'Arena: Agganis Arena',
+    'Theme: Radioactive (Imagine Dragons)',
+    ':::: [**Matchguide Rating: 6.89 based on 37 votes.**](https://www.cagematch.net/?id=111&nr=5599) :: **WON: \*\*\*1/4** ::::',
+    'TNA X-Division Title Ultimate X Match',
+    'Chris Sabin defeats Kenny King (c) and Suicide (13:38) - **TITLE CHANGE !!!**',
+    ':::: [**Matchguide Rating: 5.07 based on 13 votes.**](https://www.cagematch.net/?id=111&nr=48687) ::::',
+    'Six Man Tag Team Match',
+    'Jeff Hardy, Magnus & Samoa Joe defeat Aces And Eights (Garett Bischoff, Mr. Anderson & Wes Brisco) (10:08)',
+    ':::: Not eligible for the matchguide: match length < 5 minutes. ::::',
+    'Gut Check Tournament Final Match',
+    'Jay Bradley defeats Sam Shaw (3:56)',
+    ':::: Not eligible for the matchguide: match length < 5 minutes. ::::',
+    'TNA Television Title Match',
+    'Devon (w/Knux) (c) defeats Joseph Park by Count Out (0:32)',
+    ':::: Not eligible for the matchguide: match length < 5 minutes. ::::',
+    'TNA Television Title Match',
+    'Abyss defeats Devon (w/Knux) (c) (3:49) - **TITLE CHANGE !!!**',
+    ':::: [**Matchguide Rating: 6.14 based on 34 votes. :: WON: \*\*\*1/4**](https://www.cagematch.net/?id=111&nr=5600) ::::',
+    'TNA World Tag Team Title Four Way Elimination Match',
+    'Gunner & James Storm defeat Chavo Guerrero & Hernandez (c) and Bad Influence (Christopher Daniels & Kazarian) and Austin Aries & Bobby Roode (16:42) - **TITLE CHANGE !!!**',
+    '- Bad Influence werden disqualifiziert (11:09)',
+    '- Austin Aries eliminates Chavo Guerrero & Hernandez (11:31)',
+    '- Gunner eliminates Austin Aries & Bobby Roode',
+    ':::: [**Matchguide Rating: 7.81 based on 99 votes. :: WON: \*\*\*1/2**](https://www.cagematch.net/?id=111&nr=5596) ::::',
+    'Last Knockout Standing Match',
+    'Taryn Terrell defeats Gail Kim (9:20)',
+    ':::: [**Matchguide Rating: 7.58 based on 98 votes. :: WON: \*\*\*\***](https://www.cagematch.net/?id=111&nr=5597) ::::',
+    'Singles Match',
+    'Kurt Angle defeats AJ Styles (15:44)',
+    ':::: [**Matchguide Rating: 4.95 based on 19 votes.**](https://www.cagematch.net/?id=111&nr=48892) ::::',
+    'TNA World Heavyweight Title No Holds Barred Match',
+    'Bully Ray (c) defeats Sting (14:22)'
+  ].join('\n');
+  const rows = parseWikipediaCardPaste(full);
+  assert.equal(rows.length, 9);
+  assert.deepEqual(rows.map(row => row.stipulation), [
+    'TNA X-Division Title Ultimate X Match',
+    'Six Man Tag Team Match',
+    'Gut Check Tournament Final Match',
+    'TNA Television Title Match',
+    'TNA Television Title Match',
+    'TNA World Tag Team Title Four Way Elimination Match',
+    'Last Knockout Standing Match',
+    'Singles Match',
+    'TNA World Heavyweight Title No Holds Barred Match'
+  ]);
+  assert.equal(rows[0].label, 'Chris Sabin vs. Kenny King (c) and Suicide');
+  assert.equal(rows[0].stars, 3.25);
+  assert.equal(rows[0].cage, 6.89);
+  assert.equal(rows[0].cageVotes, 37);
+  assert.equal(rows[5].stars, 3.25);
+  assert.equal(rows[5].cage, 6.14);
+  assert.equal(rows[5].cageVotes, 34);
+  assert.equal(rows[8].label, 'Bully Ray (c) vs. Sting');
+  assert.equal(rows[8].stipulation, 'TNA World Heavyweight Title No Holds Barred Match');
+  assert.equal(rows[8].cage, 4.95);
+  assert.equal(rows[8].cageVotes, 19);
+  assert.ok(rows.every(row => !/TITLE CHANGE/i.test(row.label)));
+});
+
+test('final import preview renders stipulation, CAGEMATCH votes, WON and editable ratings', async () => {
+  const source = await import('node:fs/promises');
+  const js = await source.readFile(new URL('../assets/push2fast/card-admin-rc5.js', import.meta.url), 'utf8');
+  assert.match(js, /Prévia final do card — confira lutas, estipulações e notas/);
+  assert.match(js, /Estipulação: '\+match\.stipulation/);
+  assert.match(js, /CAGEMATCH '\+Number\(match\.cage\)\.toFixed\(2\)/);
+  assert.match(js, /Votos CAGEMATCH/);
+  assert.match(js, /Estrelas WON/);
+});
+
 test('TITLE CHANGE text is never retained in the imported match name', () => {
   const rows = parseWikipediaCardPaste(tnaPaste);
   assert.ok(rows.every(row => !/title change/i.test(row.label)));
