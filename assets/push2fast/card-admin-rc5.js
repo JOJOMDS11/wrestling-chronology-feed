@@ -100,7 +100,7 @@ function parseWonStars(line){
  // Remove Markdown emphasis wrappers, but preserve the asterisks that encode WON stars.
  plain=plain.replace(/\*\*(?=\s*(?:WON|Matchguide|CAGEMATCH)\b)/gi,'');
  plain=plain.replace(/\*\*(?=\s*(?:\]|\)|$))/g,'');
- const match=plain.match(/\bWON(?:\s+rating)?\s*[:–—|]?\s*(DUD|\*{1,5}|★{1,5})(?:\s*(1\/4|1\/2|3\/4|¼|½|¾))?/i);
+ const match=plain.match(/\bWON(?:\s+rating)?\s*[:–—|]?\s*(DUD|\*{1,10}|★{1,10})(?:\s*(1\/4|1\/2|3\/4|¼|½|¾))?/i);
  if(!match)return null;
  if(/^DUD$/i.test(match[1]))return 0;
  const base=match[1].length;
@@ -132,10 +132,19 @@ function participantIdentity(match){
  const names=Array.isArray(match?._participantNames)&&match._participantNames.length?match._participantNames:found.names;
  return {keys:[...new Set(keys)].sort(),names:[...new Set(names)].sort()};
 }
+function normalizeCagematchPersonName(value){
+ return String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+}
 function sameCagematchParticipants(a,b){
  const left=participantIdentity(a),right=participantIdentity(b);
  if(left.keys.length&&right.keys.length)return left.keys.length===right.keys.length&&left.keys.every((key,index)=>key===right.keys[index]);
- return left.names.length>0&&left.names.length===right.names.length&&left.names.every((name,index)=>name===right.names[index]);
+ if(left.names.length&&right.names.length&&left.names.length===right.names.length&&left.names.every((name,index)=>name===right.names[index]))return true;
+ // The saved card has plain participant text; the pasted CAGEMATCH block also has person IDs.
+ const cardText=' '+normalizeCagematchPersonName(a?.label||'')+' ';
+ return right.names.length>0&&right.names.every(name=>{
+  const normalized=normalizeCagematchPersonName(name);
+  return normalized.length>=2&&cardText.includes(' '+normalized+' ');
+ });
 }
 export function matchCagematchRatingsToCard(cardMatches,ratingMatches){
  const matches=normalizeCardCandidateMatches(cardMatches).map(item=>({...item}));
@@ -385,7 +394,7 @@ export function parseWikipediaCardPaste(text,html=''){
 });
 }
 
-export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=>{},onVideos,onEdit,initial,initialMatches,initialSource,rumbleMode=false,quickReview=false}){
+export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=>{},onVideos,onEdit,initial,initialMatches,initialSource,cardMatches=[],rumbleMode=false,quickReview=false}){
  const panel=el('details','','jc-panel rc5-card-admin');
  panel.append(el('summary',quickReview?'Prévia rápida do card':'Revisar card e notas'));
  const actions=el('div','','rc5-card-actions'), output=el('div','','rc5-card-output');
@@ -407,6 +416,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
  const importBox=el('details','','jc-panel rc5-manual-card');
  importBox.append(el('summary','Importação manual assistida · duas etapas'));
  let importStage='merge',stagedCardMatches=[],stagedMatchedNotes=0,stagedUnmatchedNotes=0;
+ const linkedCardMatches=normalizeCardCandidateMatches(cardMatches);
  let sourceValue=event.cardSource||event.cagematchUrl||event.reference||event.cage?.reference||event.official_url||R.JC?.meta?.official_url||'';
  const cleanHttpsSource=value=>{
   try{const url=new URL(String(value||'').trim());if(url.protocol==='https:'&&!url.username&&!url.password)return url.href;}catch{}
@@ -429,12 +439,12 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
  pasteInput.placeholder='Cole a primeira seção do CAGEMATCH: estipulações e participantes, sem a parte de resultados…';
  const pasteStatus=el('p','Etapa 1: cole o card original, sem vencedores ou resultados. Depois gere a prévia e salve.','jc-note');pasteStatus.setAttribute('role','status');
  let pasteClipboardHtml='',notePasteInput=null,notePasteClipboardHtml='';
- const notesBox=el('section','','jc-panel rc5-notes-import');notesBox.hidden=true;
- notesBox.append(el('strong','2. Etapa de notas — WON / CAGEMATCH'));
- notePasteInput=field(notesBox,'Texto do CAGEMATCH com Matchguide Rating, votos e WON','textarea');notePasteInput.rows=8;
- notePasteInput.placeholder='Cole aqui a seção de resultados/notas do CAGEMATCH. O vencedor e o resultado serão ignorados; só WON, CAGEMATCH, votos e links serão lidos.';
- const notePasteStatus=el('p','Você pode colar as notas agora. Para associá-las, primeiro conclua e salve a Etapa 1 nesta mesma sessão.','jc-note');notePasteStatus.setAttribute('role','status');
- notePasteInput.addEventListener('paste',event=>{notePasteClipboardHtml=event.clipboardData?.getData('text/html')||'';notePasteStatus.textContent='Notas coladas. Clique em “Associar somente as notas” quando a Etapa 1 estiver salva.';});
+ const notesBox=el('section','','jc-panel rc5-notes-import');notesBox.hidden=Boolean(quickReview);
+ notesBox.append(el('strong','2. Aplicar notas ao card vinculado'));
+ notePasteInput=field(notesBox,'Cole o bloco completo do CAGEMATCH (Matchguide + WON)','textarea');notePasteInput.rows=8;
+ notePasteInput.placeholder='Cole tudo: Matchguide Rating, votos, WON, estipulação e linha dos participantes. Só as notas serão aplicadas ao card vinculado.';
+ const notePasteStatus=el('p','Cole o bloco completo e clique em “Aplicar notas 2”. O resultado e o vencedor não serão importados.','jc-note');notePasteStatus.setAttribute('role','status');
+ notePasteInput.addEventListener('paste',event=>{notePasteClipboardHtml=event.clipboardData?.getData('text/html')||'';notePasteStatus.textContent='Bloco colado. Clique em “Aplicar notas 2”.';});
  notePasteInput.addEventListener('input',()=>{if(!notePasteInput.value)notePasteClipboardHtml='';});
  const notesToggle=button('2. Adicionar notas WON / CAGEMATCH',()=>{
   notesBox.hidden=!notesBox.hidden;
@@ -471,12 +481,12 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   pasteStatus.textContent=matches.length+' luta(s) reconhecidas na ordem original. Nenhum vencedor, resultado, duração ou nota foi importado. '+(compacted?compacted+' linha(s) longa(s): removidos apenas managers e a marcação (c), preservando todos os lutadores e equipes. ':'')+'Gere a prévia e salve o card.';
   input.scrollIntoView({block:'nearest'});
  });
- const noteConvert=button('Associar somente as notas',async()=>{
-  if(!notePasteInput.value.trim()){notePasteStatus.textContent='Cole a segunda seção do CAGEMATCH primeiro.';return;}
-  if(!stagedCardMatches.length){notePasteStatus.textContent='As notas estão preservadas aqui. Para associá-las, cole e converta o card original na Etapa 1, gere a prévia e salve; depois volte aqui e clique novamente em “Associar somente as notas”.';return;}
+ const noteConvert=button('Aplicar notas 2',async()=>{
+  if(!notePasteInput.value.trim()){notePasteStatus.textContent='Cole o bloco completo do CAGEMATCH primeiro.';return;}
+  if(!linkedCardMatches.length){notePasteStatus.textContent='Ainda não tem card vinculado a este evento. Vincule e salve o card primeiro; depois clique em “Aplicar notas 2”.';return;}
   const notes=parseCagematchRatingPaste(notePasteInput.value,notePasteClipboardHtml);
-  if(!notes.length){notePasteStatus.textContent='Não encontrei Matchguide Rating / WON com notas e referências. Nenhuma alteração foi feita.';return;}
-  const result=matchCagematchRatingsToCard(stagedCardMatches,notes);
+  if(!notes.length){notePasteStatus.textContent='Não encontrei notas Matchguide Rating / WON nesse bloco. Nenhuma alteração foi feita.';return;}
+  const result=matchCagematchRatingsToCard(linkedCardMatches,notes);
   if(!result.matched){notePasteStatus.textContent='Não consegui associar as notas a nenhuma luta do card salvo pelos links dos participantes. Nada foi alterado.';return;}
   stagedMatchedNotes=result.matched;stagedUnmatchedNotes=result.unmatched+result.ambiguous;
   importStage='notes';
@@ -612,11 +622,11 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
    if(details.length)card.append(el('div',details.join(' · '),'rc5-import-preview-notes'));
    const line=card,edit=button('✎',()=>{
     const form=el('div','','rc5-inline-match-edit'),label=field(form,'Nome da luta'),stipulation=field(form,'Tipo / estipulação');
-    const cage=field(form,'Nota CAGEMATCH (0–10)'),votes=field(form,'Votos CAGEMATCH'),stars=field(form,'Estrelas WON');
+    const cage=field(form,'Nota CAGEMATCH (0–10)'),votes=field(form,'Votos CAGEMATCH'),stars=field(form,'Estrelas WON (até 10)');
     label.value=match.label;stipulation.value=match.stipulation||'';
     cage.type='number';cage.min=0;cage.max=10;cage.step='.01';cage.value=Number.isFinite(match.cage)?match.cage:'';
     votes.type='number';votes.min=0;votes.max=1000000;votes.step=1;votes.value=Number.isFinite(match.cageVotes)?match.cageVotes:'';
-    stars.type='number';stars.min=0;stars.max=5;stars.step='.25';stars.value=Number.isFinite(match.stars)?match.stars:'';
+    stars.type='number';stars.min=0;stars.max=10;stars.step='.25';stars.value=Number.isFinite(match.stars)?match.stars:'';
     const save=button('Salvar edição',()=>{
      const updated={...matches[index],label:stripParticipantScoreMarkers(label.value),stipulation:stripParticipantScoreMarkers(stipulation.value)};
      if(!updated.stipulation)delete updated.stipulation;
