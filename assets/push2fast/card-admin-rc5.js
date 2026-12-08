@@ -452,6 +452,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   if(!notesBox.hidden){importBox.open=true;notesBox.scrollIntoView({block:'nearest'});notePasteInput.focus();}
  });
  notesToggle.title='Abra a área separada para colar Matchguide Rating, votos, WON e links. A associação é liberada após salvar a Etapa 1.';
+ notesToggle.hidden=true;
  pasteInput.addEventListener('paste',event=>{pasteClipboardHtml=event.clipboardData?.getData('text/html')||'';pasteStatus.textContent='Card colado. Clique em “Converter o card (sem resultados)”.';});
  pasteInput.addEventListener('input',()=>{if(!pasteInput.value)pasteClipboardHtml='';});
  const pasteConvert=button('Converter o card (sem resultados)',()=>{
@@ -470,7 +471,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
     pasteInput.value='';
     pasteClipboardHtml='';
     pasteStatus.textContent='Detectei que você colou resultados/notas. O texto foi transferido para a Etapa 2; o card original continua intacto.';
-    notePasteStatus.textContent='Texto transferido automaticamente. Cole/associe as notas depois de salvar o card original na Etapa 1.';
+    notePasteStatus.textContent='Texto transferido para o campo de notas. Clique em “Aplicar notas 2”; o evento precisa ter um card vinculado.';
     notesBox.scrollIntoView({block:'nearest'});
    }else pasteStatus.textContent='Não reconheci lutas. Cole os tipos de luta e as linhas com participantes.';
    return;
@@ -482,8 +483,8 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   input.scrollIntoView({block:'nearest'});
  });
  const noteConvert=button('Aplicar notas 2',async()=>{
-  if(!notePasteInput.value.trim()){notePasteStatus.textContent='Cole o bloco completo do CAGEMATCH primeiro.';return;}
   if(!linkedCardMatches.length){notePasteStatus.textContent='Ainda não tem card vinculado a este evento. Vincule e salve o card primeiro; depois clique em “Aplicar notas 2”.';return;}
+  if(!notePasteInput.value.trim()){notePasteStatus.textContent='Cole o bloco completo do CAGEMATCH primeiro.';return;}
   const notes=parseCagematchRatingPaste(notePasteInput.value,notePasteClipboardHtml);
   if(!notes.length){notePasteStatus.textContent='Não encontrei notas Matchguide Rating / WON nesse bloco. Nenhuma alteração foi feita.';return;}
   const result=matchCagematchRatingsToCard(linkedCardMatches,notes);
