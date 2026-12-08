@@ -82,10 +82,15 @@ function wikiClipboardTextWithLinks(html){
  }catch{return '';}
 }
 function parseWonStars(line){
- const plain=wikiMarkdownPlain(line).replace(/\\\*/g,'*');
- const match=plain.match(/\bWON\s*:\s*(\*{1,5}|★{1,5})(?:\s*(1\/4|1\/2|3\/4))?/i);
+ let plain=String(line??'').replace(/\\\*/g,'*').replace(/[\u200b-\u200d\ufeff]/g,'');
+ // Remove Markdown emphasis wrappers, but preserve the asterisks that encode WON stars.
+ plain=plain.replace(/\*\*(?=\s*(?:WON|Matchguide|CAGEMATCH)\b)/gi,'');
+ plain=plain.replace(/\*\*(?=\s*(?:\]|\)|$))/g,'');
+ const match=plain.match(/\bWON(?:\s+rating)?\s*[:–—|]?\s*(DUD|\*{1,5}|★{1,5})(?:\s*(1\/4|1\/2|3\/4|¼|½|¾))?/i);
  if(!match)return null;
- const base=match[1].length,fraction=match[2]==='1/4'?.25:match[2]==='1/2'?.5:match[2]==='3/4'?.75:0;
+ if(/^DUD$/i.test(match[1]))return 0;
+ const base=match[1].length;
+ const fraction=({'1/4':.25,'1/2':.5,'3/4':.75,'¼':.25,'½':.5,'¾':.75})[match[2]||'']||0;
  return Number((base+fraction).toFixed(2));
 }
 function cagematchMatchguideUrl(line){
@@ -95,59 +100,86 @@ function cagematchMatchguideUrl(line){
  }
  return '';
 }
+function stripTitleChangeMarker(value){
+ return String(value??'')
+  .replace(/\s*(?:[-–—|·]\s*)?(?:\*{1,2})?TITLE\s+CHANGE(?:\s*!{1,})?(?:\*{1,2})?\s*$/i,'')
+  .replace(/\s{2,}/g,' ').trim();
+}
+function cagematchResultLine(value){
+ return /\b(?:defeats?|defeated|beats?|beat|versus|vs\.?|won against)\b/i.test(String(value||''));
+}
 function parseCagematchMatchguidePaste(text,html=''){
  const enriched=wikiClipboardTextWithLinks(html)||String(text??'');
  if(!/Matchguide\s+Rating|\bWON\s*:/i.test(enriched))return [];
- const lines=enriched.replace(/\r/g,'').replace(/\\&/g,'&').split('\n').map(value=>value.trim()).filter(value=>value&&!/^[:\s|]+$/.test(value));
- const out=[];let current=null,nextStipulation='';
- const flush=()=>{if(current?.label)out.push(current);current=null;};
+ const lines=enriched.replace(/\r/g,'').replace(/\\&/g,'&').split('\n')
+  .map(value=>value.trim()).filter(value=>value&&!/^[:\s|]+$/.test(value));
+ const out=[];
+ let pendingNotes={},pendingStipulation='';
+ const cleanHeading=value=>wikiClean(String(value||'')
+  .replace(/\[([^\]]+)\]\((?:https?:\/\/[^)]+)\)/g,'$1')
+  .replace(/^[#*•▪‣–—-]+\s*/,'')).trim();
  for(const raw of lines){
   const plain=wikiMarkdownPlain(raw).replace(/^:+\s*/,'').trim();
   if(!plain)continue;
+  if(/not eligible for the matchguide|match length\s*<\s*5\s*minutes?/i.test(plain))continue;
+
   const guide=plain.match(/Matchguide\s+Rating\s*:\s*(\d+(?:[.,]\d+)?)\s*(?:\/\s*10\s*)?based\s+on\s*(\d+)\s+votes?/i);
   if(guide){
-   if(current?.label)flush();
-   if(!current)current={};
-   current.cage=Number(guide[1].replace(',','.'));current.cageVotes=Number(guide[2]);
-   const ref=cagematchMatchguideUrl(raw);if(ref)current.cageSource=ref;
-   const stars=parseWonStars(raw);if(stars!==null){current.stars=stars;if(current.cageSource)current.source=current.cageSource;}
+   pendingNotes.cage=Number(guide[1].replace(',','.'));
+   pendingNotes.cageVotes=Number(guide[2]);
+   const ref=cagematchMatchguideUrl(raw);
+   if(ref){pendingNotes.cageSource=ref;}
+   const stars=parseWonStars(raw);
+   if(stars!==null){
+    pendingNotes.stars=stars;
+    if(ref)pendingNotes.source=ref;
+    else if(!pendingNotes.source&&pendingNotes.cageSource)pendingNotes.source=pendingNotes.cageSource;
+   }
    continue;
   }
-  const won=parseWonStars(plain);
+
+  const won=parseWonStars(raw);
   if(won!==null){
-   if(!current)current={};
-   current.stars=won;if(!current.source&&current.cageSource)current.source=current.cageSource;
+   pendingNotes.stars=won;
+   const wonRef=cagematchMatchguideUrl(raw);
+   if(wonRef)pendingNotes.source=wonRef;
+   else if(!pendingNotes.source&&pendingNotes.cageSource)pendingNotes.source=pendingNotes.cageSource;
    continue;
   }
-  const heading=wikiClean(plain.replace(/\[([^\]]+)\]\((?:https?:\/\/[^)]+)\)/g,'$1'))
-   .replace(/^[#*•▪‣–—-]+\s*/,'').trim();
-  if(/\bmatch$/i.test(heading)&&!wikiMatchLike(heading)){
-   if(current?.label)flush();
-   if(!current)current={};
-   current.stipulation=heading;nextStipulation=heading;
+
+  let candidate=stripTitleChangeMarker(cleanHeading(plain));
+  if(!candidate)continue;
+
+  // CAGEMATCH prints the stipulation as a heading and the actual participants
+  // on the next line. Keep *all* headings ending in "Match" as stipulations,
+  // including generic labels such as Singles Match and Tag Team Match.
+  if(/\bmatch\b/i.test(candidate)&&!cagematchResultLine(candidate)){
+   pendingStipulation=candidate;
    continue;
   }
-  let candidate=heading.replace(/\[\s*\d+\s*\]/g,' ').trim();
+
+  if(!cagematchResultLine(candidate)&&!wikiMatchLike(candidate))continue;
   const durationMatch=candidate.match(/\s+\((\d{1,2}):(\d{2})(?::(\d{2}))?\)\s*$/);
   if(durationMatch)candidate=candidate.slice(0,durationMatch.index).trim();
-  if(!wikiMatchLike(candidate))continue;
-  if(current?.label){flush();current={};}
-  if(!current)current={};
-  current.label=wikiResultToMatch(candidate);
-  if(nextStipulation&&!current.stipulation)current.stipulation=nextStipulation;
+  candidate=stripTitleChangeMarker(candidate);
+  if(!candidate||!wikiMatchLike(candidate))continue;
+
+  const item={...pendingNotes,label:wikiResultToMatch(candidate)};
+  if(pendingStipulation)item.stipulation=pendingStipulation;
   if(durationMatch){
    const parts=durationMatch.slice(1).map(value=>value==null?0:Number(value));
-   current.duration=durationMatch[3]!=null?parts[0]*3600+parts[1]*60+parts[2]:parts[0]*60+parts[1];
+   item.duration=durationMatch[3]!=null?parts[0]*3600+parts[1]*60+parts[2]:parts[0]*60+parts[1];
   }
+  out.push(item);
+  pendingNotes={};
+  pendingStipulation='';
  }
- flush();
  const seen=new Set();
  return normalizeCardCandidateMatches(out).filter(item=>{
-  const key=item.label.toLowerCase()+'|'+String(item.cageSource||'')+'|'+String(item.cage??'');
+  const key=item.label.toLowerCase()+'|'+String(item.stipulation||'').toLowerCase()+'|'+String(item.cageSource||'')+'|'+String(item.cage??'');
   if(seen.has(key))return false;seen.add(key);return true;
  });
 }
-
 export function parseWikipediaCardPaste(text,html=''){
  const guideMatches=parseCagematchMatchguidePaste(text,html);
  if(guideMatches.length)return guideMatches;
