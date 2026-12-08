@@ -54,8 +54,8 @@ test('all updated entry points use the CAGEMATCH cache token', () => {
   assert.ok(entry.includes("notes-rc6.js?v=20261208admincardpaste2"));
   assert.ok(entry.includes("cards-admin-rc7.js?v=20261208cardnotesbutton1"));
   assert.ok(core.includes("admin1937.js?v=20261208cardnotesbutton1"));
-  assert.ok(core.includes("community.js?v=20261208cardnotesbutton3"));
-  assert.ok(index.includes("core.js?v=20261208cardnotesbutton3"));
+  assert.ok(core.includes("community.js?v=20261208cardnotesbutton4"));
+  assert.ok(index.includes("core.js?v=20261208cardnotesbutton4"));
   assert.ok(core.includes("account.js?v=20261207cagematchfix1"));
   assert.match(account, /community_mega21_ratings_cagematch_stats_scan.*300000/);
 });

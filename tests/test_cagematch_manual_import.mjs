@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseWikipediaCardPaste, matchCagematchRatingsToCard } from '../assets/push2fast/card-admin-rc5.js';
+import { parseWikipediaCardPaste, parseCagematchRatingPaste, matchCagematchRatingsToCard } from '../assets/push2fast/card-admin-rc5.js';
 
 const tnaPaste = [
 ':::: [**Matchguide Rating: 6.89 based on 37 votes. :: WON: ***1/4**](https://www.cagematch.net/?id=111&nr=5599) ::::',
@@ -215,4 +215,60 @@ test('full linked CAGEMATCH result paste applies ratings to an already linked pl
   assert.equal(applied.unmatched, 0);
   assert.deepEqual(applied.matches.map(row => row.cage), [6.43, 9.68]);
   assert.deepEqual(applied.matches.map(row => row.stars), [3.5, 6.5]);
+});
+
+
+test('plain-text CAGEMATCH paste reads ratings after each result and matches the linked card', () => {
+  const paste = [
+    'AEW Continental Title Continental Challenge Cup Final Match',
+    'Jon Moxley (c) defeats Nigel McGuinness (17:12)',
+    ':::: Matchguide Rating: 8.53 based on 876 votes. :: WON: ****1/2 ::::',
+    'AEW International Title Three Way Match',
+    'Kazuchika Okada defeats Kyle Fletcher (c) and Konosuke Takeshita (13:13) - TITLE CHANGE !!!',
+    ':::: Matchguide Rating: 7.07 based on 749 votes. :: WON: ****3/4 ::::'
+  ].join('\n');
+
+  const notes = parseCagematchRatingPaste(paste);
+  assert.equal(notes.length, 2);
+  assert.deepEqual(notes.map(row => row.cage), [8.53, 7.07]);
+  assert.deepEqual(notes.map(row => row.cageVotes), [876, 749]);
+  assert.deepEqual(notes.map(row => row.stars), [4.5, 4.75]);
+  assert.ok(notes.every(row => row._participantKeys.length === 0));
+  assert.ok(notes[1].label.includes('vs.'));
+  assert.doesNotMatch(notes[1].label, /TITLE CHANGE|13:13/);
+
+  const linkedCard = [
+    { label: 'Jon Moxley vs. Nigel McGuinness' },
+    { label: 'Kazuchika Okada vs. Kyle Fletcher vs. Konosuke Takeshita' }
+  ];
+  const applied = matchCagematchRatingsToCard(linkedCard, notes);
+  assert.equal(applied.matched, 2);
+  assert.equal(applied.unmatched, 0);
+  assert.deepEqual(applied.matches.map(row => row.cage), [8.53, 7.07]);
+  assert.deepEqual(applied.matches.map(row => row.stars), [4.5, 4.75]);
+});
+
+
+test('plain-text CAGEMATCH paste also supports ratings before the next result', () => {
+  const paste = [
+    ':::: Matchguide Rating: 8.53 based on 876 votes. :: WON: ****1/2 ::::',
+    'AEW Continental Title Continental Challenge Cup Final Match',
+    'Jon Moxley (c) defeats Nigel McGuinness (17:12)',
+    ':::: Matchguide Rating: 7.07 based on 749 votes. :: WON: ****3/4 ::::',
+    'AEW International Title Three Way Match',
+    'Kazuchika Okada defeats Kyle Fletcher (c) and Konosuke Takeshita (13:13) - TITLE CHANGE !!!'
+  ].join('\n');
+
+  const notes = parseCagematchRatingPaste(paste);
+  assert.equal(notes.length, 2);
+  assert.deepEqual(notes.map(row => row.cage), [8.53, 7.07]);
+  assert.deepEqual(notes.map(row => row.cageVotes), [876, 749]);
+  assert.deepEqual(notes.map(row => row.stars), [4.5, 4.75]);
+
+  const applied = matchCagematchRatingsToCard([
+    { label: 'Jon Moxley vs. Nigel McGuinness' },
+    { label: 'Kazuchika Okada vs. Kyle Fletcher vs. Konosuke Takeshita' }
+  ], notes);
+  assert.equal(applied.matched, 2);
+  assert.deepEqual(applied.matches.map(row => row.cage), [8.53, 7.07]);
 });

@@ -31,7 +31,7 @@ assert.doesNotMatch(roomUi, /DIA E HORÁRIO · BRASÍLIA|LINK DA TRANSMISSÃO|da
 assert.doesNotMatch(party, /jojo:open-watchparty|jcOpenWatchPartyPage/);
 assert.match(core, /live\.js\?v=(20261206megapatch1|20261207liveemptyhide1|20261207broadcastchat52|20261207storegarimpo53|20261207wikicardpaste1|20261207cagematchstats2|20261207cagematchfix1|20261208cagematchfinalpreview2)/);
 assert.match(live, /party21\.js\?v=20261206liveparty1/);
-assert.ok(index.includes('core.js?v=20261208cardnotesbutton3'));
+assert.ok(index.includes('core.js?v=20261208cardnotesbutton4'));
 assert.match(core, /catalogue\.js\?v=20261207cagematchfix1/);
 assert.match(core, /selective40\.js\?v=20261206selective404fix1/);
 assert.match((await readFile(new URL('catalogue.js', base), 'utf8')), /if\(isSelective\(code\)\)return Promise\.resolve\(\[\]\)/);

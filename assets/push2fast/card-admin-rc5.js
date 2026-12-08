@@ -206,46 +206,83 @@ export function parseCagematchCardPaste(text,html=''){
  }
  return best;
 }
+function cagematchPlainResultLabel(value){
+ const plain=String(value??'').replace(/\\&/g,'&');
+ return wikiResultToMatch(wikiClean(wikiMarkdownPlain(plain)
+  .replace(/\[([^\]]+)\]\((?:https?:\/\/[^)]+)\)/g,'$1')
+  .replace(/\s*[-–—|·]\s*TITLE\s+CHANGE(?:\s*!+)?\s*$/i,'')
+  .replace(/\s+\(\d{1,2}:\d{2}(?::\d{2})?\)\s*$/,'')
+  .replace(/\s+\(w\/[^)]*\)/gi,' ')
+  .replace(/\s+\(c\)/gi,' ')));
+}
+function cagematchTextParticipantNames(value){
+ const plain=wikiClean(wikiMarkdownPlain(String(value??'').replace(/\\&/g,'&')
+  .replace(/\\\*/g,'*'))
+  .replace(/\[([^\]]+)\]\((?:https?:\/\/[^)]+)\)/g,'$1')
+  .replace(/\s*[-–—|·]\s*TITLE\s+CHANGE(?:\s*!+)?\s*$/i,'')
+  .replace(/\s+\(\d{1,2}:\d{2}(?::\d{2})?\)\s*$/,'')
+  .replace(/\s+\(w\/[^)]*\)/gi,' ')
+  .replace(/\s+\(c\)/gi,' '));
+ const sides=plain.split(/\s+(?:defeats?|defeated|beats?|beat|won against|vs\.?|versus)\s+/i);
+ if(sides.length<2)return [];
+ const names=sides.flatMap(side=>side.replace(/[()]/g,' ')
+  .split(/\s*(?:&|,|\band\b)\s*/i))
+  .map(name=>normalizeCagematchPersonName(name))
+  .filter(name=>name.length>=2);
+ return [...new Set(names)];
+}
 export function parseCagematchRatingPaste(text,html=''){
  const plain=String(text??'').trim(),linked=wikiClipboardTextWithLinks(html).trim();
  const candidates=[...new Set([plain,linked].filter(Boolean))];
  let best=[],bestScore=-1;
  for(const candidate of candidates){
   const lines=candidate.replace(/\r/g,'').replace(/\\&/g,'&').split('\n');
+  const firstNote=lines.findIndex(value=>/Matchguide\s+Rating/i.test(value)||parseWonStars(value)!==null);
+  const firstResult=lines.findIndex(value=>cagematchWinnerLine(value));
+  const ratingsFollowResults=firstResult>=0&&firstNote>firstResult;
   const rows=[];let pending={};
   for(const raw of lines){
    const line=raw.trim();if(!line)continue;
    const guide=line.match(/Matchguide\s+Rating\s*:\s*(\d+(?:[.,]\d+)?)\s*(?:\/\s*10\s*)?based\s+on\s*(\d+)\s+votes?/i);
-   if(guide){
-    pending.cage=Number(guide[1].replace(',','.'));
-    pending.cageVotes=Number(guide[2]);
-    const ref=cagematchMatchguideUrl(line);
-    if(ref)pending.cageSource=ref;
-   }
    const won=parseWonStars(line);
-   if(won!==null){
-    pending.stars=won;
-    const ref=cagematchMatchguideUrl(line);
-    if(ref)pending.source=ref;
-    else if(pending.cageSource)pending.source=pending.cageSource;
+   if(guide||won!==null){
+    const notes={};
+    if(guide){
+     notes.cage=Number(guide[1].replace(',','.'));
+     notes.cageVotes=Number(guide[2]);
+     const ref=cagematchMatchguideUrl(line);
+     if(ref)notes.cageSource=ref;
+    }
+    if(won!==null){
+     notes.stars=won;
+     const ref=cagematchMatchguideUrl(line);
+     if(ref)notes.source=ref;
+     else if(pending.cageSource)notes.source=pending.cageSource;
+    }
+    // CAGEMATCH often prints the result first, then its rating. Other exports put the
+    // rating first. Attach each note to the adjacent fight in either layout.
+    if(ratingsFollowResults&&rows.length)Object.assign(rows[rows.length-1],notes);
+    else Object.assign(pending,notes);
+    continue;
    }
-   if(guide||won!==null)continue;
    if(/not eligible for the matchguide|match length\s*<\s*5\s*minutes?/i.test(line)){
     pending={};continue;
    }
+   if(!cagematchWinnerLine(line))continue;
    const identity=cagematchParticipantIdentity(raw);
-   if(!identity.keys.length||!cagematchWinnerLine(line))continue;
-   if(!Number.isFinite(pending.cage)&&!Number.isFinite(pending.stars))continue;
-   const names=[...raw.matchAll(/\[([^\]]+)\]\((?:https?:\/\/[^)]+)\)/gi)].map(match=>match[1]);
-   rows.push({...pending,label:names.join(' vs. '),_participantKeys:identity.keys,_participantNames:identity.names});
+   const textNames=identity.names.length?identity.names:cagematchTextParticipantNames(raw);
+   if(!identity.keys.length&&textNames.length<2)continue;
+   const linkedNames=[...raw.matchAll(/\[([^\]]+)\]\((?:https?:\/\/[^)]+)\)/gi)].map(match=>match[1]);
+   const label=linkedNames.length?linkedNames.join(' vs. '):cagematchPlainResultLabel(raw);
+   rows.push({...pending,label,_participantKeys:identity.keys,_participantNames:textNames});
    pending={};
   }
-  const score=rows.length*10000+rows.reduce((sum,row)=>sum+Number.isFinite(row.cage)+Number.isFinite(row.stars),0)*100;
-  if(score>bestScore){best=rows;bestScore=score;}
+  const rated=rows.filter(row=>Number.isFinite(row.cage)||Number.isFinite(row.stars));
+  const score=rated.length*10000+rated.reduce((sum,row)=>sum+Number.isFinite(row.cage)+Number.isFinite(row.stars),0)*100;
+  if(score>bestScore){best=rated;bestScore=score;}
  }
  return best;
 }
-
 function cagematchParticipantIdentityFromRow(item){
  const identity=cagematchParticipantIdentity(item.label||'');
  return {
