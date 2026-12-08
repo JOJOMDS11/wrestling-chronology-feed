@@ -1370,6 +1370,70 @@ app.get('/api/tv/me/access', ppvTvRequireDevice, async (req, res) => {
         return res.status(503).json({ success: false, message: 'Não foi possível consultar os acessos desta conta.' });
     }
 });
+// A conta já vinculada à TV pode resgatar uma oferta de R$ 0,00 diretamente no aparelho.
+// O device token identifica o mesmo membro JOJO; não há QR, nova sessão ou PIX neste fluxo.
+app.post('/api/tv/free-access', ppvTvRequireDevice, async (req, res) => {
+    const productId = ppvSafeText(req.body?.product_id, 64);
+    if (!/^[0-9a-f-]{36}$/i.test(productId)) {
+        return res.status(400).json({ success: false, message: 'Oferta gratuita inválida.' });
+    }
+    try {
+        const product = await db.one(`SELECT p.*
+            FROM public.ppv_products p
+            LEFT JOIN public.ppv_events e ON e.event_id = p.event_id
+            WHERE p.id = $1::uuid AND p.active = TRUE AND p.deleted_at IS NULL
+              AND (p.event_id IS NULL OR e.sale_enabled = TRUE)`, [productId]);
+        if (!product) return res.status(404).json({ success: false, message: 'Oferta indisponível.' });
+        if (Number(product.price_cents) !== 0) {
+            return res.status(409).json({ success: false, code: 'PPV_NOT_FREE', message: 'Esta oferta não é gratuita. Use o QR Code para comprar.' });
+        }
+        const coverage = normalizePpvCoverageRules(product.coverage_rules);
+        if (product.scope_type === 'custom' && !coverage.some(rule => ['company', 'show', 'event_kind', 'event'].includes(rule.type))) {
+            return res.status(409).json({ success: false, message: 'Esta oferta ainda não foi vinculada a nenhum evento.' });
+        }
+        const memberId = String(req.ppvTvDevice.member_id);
+        const result = await db.tx(async client => {
+            await client.query('SELECT pg_advisory_xact_lock(hashtext($1)::bigint)', [memberId + ':' + productId]);
+            const existing = await client.query(`SELECT id FROM public.ppv_entitlements
+                WHERE member_id = $1 AND product_id = $2::uuid AND status = 'active'
+                  AND valid_from <= NOW() AND (valid_until IS NULL OR valid_until > NOW())
+                ORDER BY created_at DESC LIMIT 1`, [memberId, productId]);
+            if (existing.rows.length) return { already: true, entitlement_id: existing.rows[0].id };
+            const inserted = await client.query(`INSERT INTO public.ppv_entitlements
+                (id, member_id, member_name, event_id, scope_type, scope_key, source, product_id,
+                 coverage_rules, valid_from, valid_until, note)
+                VALUES ($1,$2,$3,$4,$5,$6,'FREE_OFFER',$7::uuid,$8::jsonb,NOW(),
+                    CASE WHEN $10::integer IS NOT NULL THEN NOW() + ($10 || ' months')::interval
+                         WHEN $9::integer IS NOT NULL THEN NOW() + ($9 || ' days')::interval
+                         ELSE NULL END,
+                    'Oferta gratuita resgatada diretamente pela JOJO TV; nenhum PIX foi gerado.')
+                RETURNING id`, [
+                crypto.randomUUID(),
+                memberId,
+                ppvSafeText(req.ppvTvDevice.member_name, 120),
+                product.event_id || null,
+                product.scope_type,
+                product.scope_key,
+                product.id,
+                JSON.stringify(coverage),
+                product.access_days,
+                product.access_months
+            ]);
+            return { already: false, entitlement_id: inserted.rows[0]?.id || null };
+        });
+        res.set('Cache-Control', 'no-store');
+        return res.json({
+            success: true,
+            already: result.already,
+            entitlement_id: result.entitlement_id,
+            product: { id: product.id, name: product.name, event_id: product.event_id || null }
+        });
+    } catch (err) {
+        console.error('[JOJO TV] free PPV rescue:', err.message);
+        return res.status(503).json({ success: false, message: 'Não foi possível resgatar a oferta gratuita nesta TV.' });
+    }
+});
+
 // Create the normal JOJOVendas PPV entry ticket for the linked member. Checkout,
 // price selection and payment confirmation remain on the existing purchase flow.
 app.post('/api/tv/purchase/start', ppvTvRequireDevice, async (req, res) => {
