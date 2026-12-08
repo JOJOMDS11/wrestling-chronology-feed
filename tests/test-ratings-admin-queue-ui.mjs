@@ -51,13 +51,13 @@ test('all entry-point imports and the page use the new cache version', () => {
   const version = '20261207cagematchfix1';
   assert.ok(adminEntry.includes("admin-mega21.js?v=" + version));
   assert.ok(adminEntry.includes("notes-rc6.js?v=20261208admincardpaste2"));
-  assert.ok(adminEntry.includes("cards-admin-rc7.js?v=20261208admincardpaste2"));
+  assert.ok(adminEntry.includes("cards-admin-rc7.js?v=20261208cardstagesfix1"));
   assert.ok(notes.includes("admin-mega21.js?v=20261207cagematchstats2"));
-  assert.ok(core.includes("admin1937.js?v=20261208smartmatch1"));
+  assert.ok(core.includes("admin1937.js?v=20261208cardstagesfix1"));
   assert.ok(core.includes("account.js?v=20261207cagematchfix1"));
   assert.ok(core.includes("community.js?v=20261208admincardpaste2"));
   assert.ok(notes.includes("admin-mega21.js?v=20261207cagematchstats2"));
-  assert.ok(index.includes("core.js?v=20261208smartmatch1"));
+  assert.ok(index.includes("core.js?v=20261208cardstagesfix1"));
   assert.ok(index.includes("ratings-rc9.css?v=20261207cagematchbatch2"));
 });
 

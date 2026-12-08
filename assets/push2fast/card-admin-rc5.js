@@ -10,6 +10,19 @@ export function stripParticipantScoreMarkers(value){
   .replace(/\s+\(\d+\)(?=\s*(?:,|&|·|\bvs\.?\b|\band\b|$))/gi,'')
   .replace(/\s{2,}/g,' ').trim();
 }
+
+// Keep oversized multi-team labels within the preview field budget by removing
+// only non-participant annotations; wrestlers, teams and roster names stay intact.
+export function normalizeLongCardParticipantLabel(value){
+ const original=stripParticipantScoreMarkers(value);
+ if(original.length<=400)return {label:original,compacted:false};
+ const label=stripParticipantScoreMarkers(original
+  .replace(/\s*\(w\/[^)]*\)/gi,'')
+  .replace(/\s+\(c\)(?=\s|$)/gi,'')
+  .replace(/\s{2,}/g,' ')
+  .trim());
+ return {label,compacted:label!==original};
+}
 export function normalizeCardCandidateMatches(matches){
  return (Array.isArray(matches)?matches:[]).filter(item=>item&&typeof item==='object').map(item=>{
   const {duration,...rest}=item;
@@ -100,6 +113,9 @@ function cagematchParticipantIdentity(value){
  const keys=new Set(),names=new Set();
  for(const match of raw.matchAll(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/gi)){
   try{
+   const before=raw.slice(0,match.index);
+   const managerStart=before.toLowerCase().lastIndexOf('(w/');
+   if(managerStart>before.lastIndexOf(')'))continue;
    const url=new URL(match[2].replace(/\\&/g,'&'));
    const nr=url.searchParams.get('nr')||'';
    if(!['www.cagematch.net','cagematch.net'].includes(url.hostname.toLowerCase())||url.searchParams.get('id')!=='2'||!/^\d+$/.test(nr))continue;
@@ -164,10 +180,11 @@ export function parseCagematchCardPaste(text,html=''){
     pendingStipulation=cleaned;continue;
    }
    if(cagematchWinnerLine(cleaned)||!/\b(?:vs\b|versus\b)/i.test(cleaned))continue;
-   const label=stripParticipantScoreMarkers(cleaned.replace(/\s+\(\d{1,2}:\d{2}(?::\d{2})?\)\s*$/,''));
+   const normalizedLabel=normalizeLongCardParticipantLabel(cleaned.replace(/\s+\(\d{1,2}:\d{2}(?::\d{2})?\)\s*$/,''));
+   const label=normalizedLabel.label;
    if(!label)continue;
    const identity=cagematchParticipantIdentity(raw);
-   rows.push({label,...(pendingStipulation?{stipulation:pendingStipulation}:{}),_participantKeys:identity.keys,_participantNames:identity.names});
+   rows.push({label,...(pendingStipulation?{stipulation:pendingStipulation}:{}),_participantKeys:identity.keys,_participantNames:identity.names,...(normalizedLabel.compacted?{_participantLabelCompacted:true}:{})});
    pendingStipulation='';
   }
   const unique=[],seen=new Set();
@@ -430,7 +447,8 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   if(!matches.length){pasteStatus.textContent=looksLikeResults?'Este parece ser o trecho de resultados/notas. Primeiro cole a seção do card sem resultados.':'Não reconheci lutas. Cole os tipos de luta e as linhas com participantes.';return;}
   stagedCardMatches=matches.map(item=>({...item}));
   fill(matches,selectedSource(matches),'card');
-  pasteStatus.textContent=matches.length+' luta(s) reconhecidas na ordem original. Nenhum vencedor, resultado, duração ou nota foi importado. Gere a prévia e salve o card.';
+  const compacted=matches.filter(item=>item._participantLabelCompacted).length;
+  pasteStatus.textContent=matches.length+' luta(s) reconhecidas na ordem original. Nenhum vencedor, resultado, duração ou nota foi importado. '+(compacted?compacted+' linha(s) longa(s): removidos apenas managers e a marcação (c), preservando todos os lutadores e equipes. ':'')+'Gere a prévia e salve o card.';
   input.scrollIntoView({block:'nearest'});
  });
  const noteConvert=button('Associar somente as notas',async()=>{
@@ -456,7 +474,10 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   previewBtn.disabled=true;preview.textContent='Validando…';
   const stageAtPreview=importStage,isCardStage=stageAtPreview==='card',isNotesOnly=stageAtPreview==='notes';
   try{
-   const parsedMatches=normalizeCardCandidateMatches(JSON.parse(input.value));
+   const parsedMatches=normalizeCardCandidateMatches(JSON.parse(input.value)).map(item=>{
+    const normalizedLabel=normalizeLongCardParticipantLabel(item.label);
+    return {...item,label:normalizedLabel.label};
+   });
    const ratingSource=parsedMatches.flatMap(item=>[item.cageSource,item.source]).map(cleanHttpsSource).find(Boolean)||'';
    const sourceUrl=(isNotesOnly?(sourceValue||reference.value||ratingSource):'')||selectedSource(parsedMatches);
    sourceValue=sourceUrl||sourceValue;
@@ -502,8 +523,10 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
         return {...item,...(sameLabel?{_participantKeys:original._participantKeys||[],_participantNames:original._participantNames||[]}: {})};
        });
        notesBox.hidden=false;
-       pasteStatus.textContent='Card salvo com '+matches.length+' lutas. Agora use a etapa 2 para colar somente as notas WON / CAGEMATCH.';
-       preview.replaceChildren(el('strong','Card salvo. A etapa 1 terminou; o card original está preservado.'),el('p','Cole agora a parte do CAGEMATCH com Matchguide Rating na etapa 2.'));
+       pasteStatus.textContent='Etapa 1 concluída: card salvo com '+matches.length+' lutas. Etapa 2 liberada para associar somente WON / CAGEMATCH.';
+       notePasteStatus.textContent='Etapa 2 liberada. Cole a seção com Matchguide Rating, votos e WON; só as notas serão atualizadas.';
+       preview.replaceChildren(el('strong','Card salvo. A etapa 1 terminou; o card original está preservado.'),el('p','A etapa 2 está liberada logo abaixo: cole agora a parte do CAGEMATCH com Matchguide Rating.'));
+       notesBox.scrollIntoView({block:'nearest'});
       }else{
        preview.replaceChildren(el('strong','Card confirmado e salvo.'),el('p','Os dados revisados foram atualizados sem importar resultados ou vencedores.'));
       }

@@ -398,7 +398,7 @@ test('Royal Rumble curator hides participant rows and keeps the approval flow ex
   assert.match(cards,/mountCardAdmin\(R,inspector/);
   assert.match(cards,/quickReview:true/);
   assert.doesNotMatch(cards,/showModal\(|document\.body\.append\(dialog/);
-  assert.match(cards,/card-admin-rc5\.js\?v=20261208admincardpaste2/);
+  assert.match(cards,/card-admin-rc5\.js\?v=20261208cardstagesfix1/);
   assert.match(cards,/initialMatches:matches,initialSource:d\.source,rumbleMode:isRumble/);
   assert.match(cards,/nomes de participantes e linhas com spoilers foram ocultados/);
   assert.match(cards,/Detalhes de participantes ocultados para evitar spoilers da Royal Rumble/);
@@ -545,4 +545,34 @@ test('admin card candidate review opens manual paste and editable JSON before re
   assert.ok(editor.includes('importBox.hidden=false;importBox.open=true;'));
   assert.ok(editor.includes('previewBtn.hidden=false;'));
   assert.match(editor,/if\(quickReview\)\{[\s\S]*?if\(!rumbleMode\)\{[\s\S]*?Adicionar \/ colar card e transformar em JSON/);
+});
+
+
+test('oversized AEW trios card labels keep every wrestler while removing only managers and champion flags', () => {
+  const card = [
+    'AEW World Trios Title Trios Roulette Royale Match',
+    "Adam Page & Brodido (Bandido & Brody King) (c) vs. Swerve Strickland & The New Level (Austin Creed & Kofi) (w/Prince Nana) vs. Bang Bang Gang (Austin Gunn, Colten Gunn & Jay White) vs. The Conglomeration (Kyle O\'Reilly, Orange Cassidy & Roderick Strong) vs. Death Riders (Claudio Castagnoli, PAC & Wheeler Yuta) (w/Marina Shafir) vs. The Demand (Bishop Kaun, Ricochet & Toa Liona) vs. The Dogs (Clark Connors, David Finlay & Gabe Kidd)"
+  ].join('\n');
+  const rows = parseCagematchCardPaste(card);
+  assert.equal(rows.length,1);
+  assert.ok(rows[0].label.length<=400);
+  assert.equal(rows[0].label.includes('(c)'),false);
+  assert.equal(rows[0].label.includes('Prince Nana'),false);
+  assert.equal(rows[0].label.includes('Marina Shafir'),false);
+  for (const name of ["Adam Page","Bandido","Brody King","Swerve Strickland","Austin Creed","Kofi","Austin Gunn","Colten Gunn","Jay White","Kyle O'Reilly","Orange Cassidy","Roderick Strong","Claudio Castagnoli","PAC","Wheeler Yuta","Bishop Kaun","Ricochet","Toa Liona","Clark Connors","David Finlay","Gabe Kidd"]) {
+    assert.ok(rows[0].label.includes(name), 'missing participant: '+name);
+  }
+  assert.equal(rows[0]._participantLabelCompacted,true);
+  assert.equal(rows[0].stipulation,'AEW World Trios Title Trios Roulette Royale Match');
+});
+
+test('CAGEMATCH participant identity excludes managers from w/ annotations', () => {
+  const card = [
+    '**Trios Match**',
+    '[Wrestler A](https://www.cagematch.net/?id=2\\&nr=1001) & [Wrestler B](https://www.cagematch.net/?id=2\\&nr=1002) vs. [Wrestler C](https://www.cagematch.net/?id=2\\&nr=1003) (w/[Manager X](https://www.cagematch.net/?id=2\\&nr=1999))'
+  ].join('\n');
+  const rows = parseCagematchCardPaste(card);
+  assert.equal(rows.length,1);
+  assert.deepEqual(rows[0]._participantKeys,['2:1001','2:1002','2:1003']);
+  assert.equal(rows[0]._participantNames.includes('manager x'),false);
 });
