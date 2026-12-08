@@ -378,7 +378,7 @@ test('manual CAGEMATCH card import uses approval as confirmation without asking 
   const editor = read('../assets/push2fast/card-admin-rc5.js');
   assert.doesNotMatch(editor, /Conferi que a fonte contém o card integral/);
   assert.doesNotMatch(editor, /Total de lutas confirmado pela fonte/);
-  assert.match(editor, /const draft=\{id:event\.id,source:source\.value\.trim\(\),matches,complete:true,expected:matches\.length\}/);
+  assert.match(editor, /const draft=\{id:event\.id,source:sourceUrl,matches,complete:true,expected:matches\.length\}/);
   assert.match(editor, /Aprovar e salvar card/);
   assert.match(editor, /community_rc5_approve/);
   assert.doesNotMatch(editor, /Fonte HTTPS conferida|durationLabel|Duração /);
