@@ -827,10 +827,14 @@ function jojoRefreshMasterSessionUI(){
  var active=jojoGetMasterSession();
  ['monitorKey','amSyncKey','linkHealthKey','candidateMetaKey','reviewKey','eventEditKey','ppvAuditKey','ppvMissingCreateKey','reviewSourceKey'].forEach(function(id){
   var input=$(id);if(!input)return;var label=input.closest('label'),dlg=input.closest('dialog');
+  if(input.dataset.jojoRequiredOriginal===undefined)
+   input.dataset.jojoRequiredOriginal=input.required?'1':'0';
+  // A hidden password field must not block native form validation while the
+  // current tab already has a verified Master Key session.
+  input.required=active?false:input.dataset.jojoRequiredOriginal==='1';
   if(label){label.hidden=!!active;label.style.display=active?'none':'';}else if(id==='reviewSourceKey'){input.hidden=!!active;input.style.display=active?'none':'';if(active)input.value=active.token;}
   if(id==='amSyncKey'){
    input.disabled=!!active;
-   input.required=!active;
    if(active)input.value='';
   }else if(active&&dlg&&dlg.open)input.value=active.token;
   var note=dlg&&dlg.querySelector('.jojoMasterSessionNote');
