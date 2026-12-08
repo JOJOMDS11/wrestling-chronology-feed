@@ -78,8 +78,14 @@ ADMIN_SESSION_ABSOLUTE_MAX = 24 * 60 * 60
 def valid_source(platform, video_id):
     if platform == 'archive':
         return bool(re.fullmatch(r'a[0-9a-f]{32}', video_id))
-    if platform in ('okru','bilibili'):
+    if platform == 'okru':
         return bool(re.fullmatch(r'[0-9]{8,20}', video_id))
+    if platform == 'bilibili':
+        # Legacy Bilibili.tv numeric IDs plus standard BVID/avid identifiers.
+        # The optional _pN suffix represents a part in a multi-part Bilibili video.
+        return bool(re.fullmatch(
+            r'(?:[0-9]{8,20}|BV[A-Za-z0-9]{10}|av[1-9][0-9]{0,15})(?:_p[1-9][0-9]{0,3})?',
+            video_id))
     if platform == 'youku':
         return bool(re.fullmatch(r'X[A-Za-z0-9_-]{5,100}={0,2}', video_id))
     if platform == 'dailymotion':
@@ -111,7 +117,18 @@ def canonical_url(platform, video_id):
     if platform == 'okru':
         return 'https://ok.ru/video/' + video_id
     if platform == 'bilibili':
-        return 'https://www.bilibili.tv/en/video/' + video_id
+        # Keep historical numeric Bilibili.tv links working. BV/av IDs use
+        # the standard bilibili.com URL, including the selected part when present.
+        if re.fullmatch(r'[0-9]{8,20}', video_id):
+            return 'https://www.bilibili.tv/en/video/' + video_id
+        match = re.fullmatch(
+            r'(BV[A-Za-z0-9]{10}|av[1-9][0-9]{0,15})(?:_p([1-9][0-9]{0,3}))?',
+            video_id)
+        if not match:
+            return ''
+        base_id, part = match.groups()
+        return 'https://www.bilibili.com/video/' + base_id + '/' + (
+            '?p=' + part if part and part != '1' else '')
     if platform == 'youku':
         return 'https://v.youku.com/v_show/id_' + video_id + '.html'
     if platform == 'dailymotion':
