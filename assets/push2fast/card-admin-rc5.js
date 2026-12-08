@@ -549,7 +549,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   if(!notePasteInput.value.trim()){notePasteStatus.textContent='Cole o bloco completo do CAGEMATCH primeiro.';return;}
   const notes=parseCagematchRatingPaste(notePasteInput.value,notePasteClipboardHtml);
   if(!notes.length){notePasteStatus.textContent='Não encontrei notas Matchguide Rating / WON nesse bloco. Nenhuma alteração foi feita.';return;}
-  const missingFightReferences=notes.filter(note=>!exactCagematchMatchReference(note.cageSource)||!exactCagematchMatchReference(note.source||note.cageSource));
+  const missingFightReferences=notes.filter(note=>!(exactCagematchMatchReference(note.cageSource)||exactCagematchMatchReference(note.source)));
   if(missingFightReferences.length){
    notePasteStatus.textContent=missingFightReferences.length+' luta(s) vieram sem o link individual do Matchguide (id=111&nr=…). Copie o bloco mantendo os links azuis do CAGEMATCH. A referência geral do evento não será usada no lugar da referência da luta.';
    return;
