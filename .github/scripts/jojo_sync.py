@@ -584,27 +584,71 @@ def main():
     weeklies = add_missing_weeklies(updates)
     edits_mirrored = refresh_event_edits()
     refresh_trusted_sources()
-    approved = 0
+
+    smart_doc = read('config/smart_auto_approvals.json')
+    if not isinstance(smart_doc, dict) or not isinstance(smart_doc.get('approved'), list):
+        smart_doc = {'schemaVersion': 1, 'approved': []}
+    smart_new = []
     try:
-        req = urllib.request.Request(API, headers={'User-Agent':'JOJO-GitHub-Action/2.0'})
+        req = urllib.request.Request(
+            MONITOR_SOURCES_API,
+            headers={'User-Agent': 'JOJO-GitHub-Action/2.0',
+                     'Origin': 'https://jojomds11.github.io',
+                     'Accept': 'application/json'})
+        with urllib.request.urlopen(req, timeout=18) as response:
+            content = response.read(1_000_001)
+        if len(content) > 1_000_000:
+            raise ValueError('Configuração de fontes acima do limite')
+        source_doc = json.loads(content.decode('utf-8'))
+        if not isinstance(source_doc, dict) or not isinstance(source_doc.get('profiles'), list):
+            raise ValueError('Fontes Smart em formato inválido')
+        candidates = read('video_candidates.json') if (BASE / 'video_candidates.json').exists() else {'candidates': []}
+        smart_new = smart_auto_approvals(
+            updates, candidates, source_doc, smart_doc, dt.datetime.now(dt.timezone.utc))
+        if smart_new:
+            smart_doc['approved'] = (smart_doc.get('approved', []) + smart_new)[-5000:]
+            smart_doc['schemaVersion'] = 1
+            smart_doc['updatedAt'] = dt.datetime.now(dt.timezone.utc).isoformat().replace('+00:00', 'Z')
+            save('config/smart_auto_approvals.json', smart_doc)
+            print('Smart Match: vínculos autorizados preparados:', len(smart_new))
+    except Exception as ex:
+        # A consulta Smart é adicional. A publicação manual e a agenda RAW continuam funcionando.
+        print('Smart Match temporariamente indisponível:', type(ex).__name__)
+
+    manual_approvals = []
+    try:
+        req = urllib.request.Request(API, headers={'User-Agent': 'JOJO-GitHub-Action/2.0'})
         with urllib.request.urlopen(req, timeout=18) as response:
             content = response.read(2_000_001)
         if len(content) > 2_000_000:
             raise ValueError('Fila grande demais')
         data = json.loads(content.decode('utf-8'))
-        if not isinstance(data, dict) or not isinstance(data.get('approved'),list):
+        if not isinstance(data, dict) or not isinstance(data.get('approved'), list):
             raise ValueError('Fila inválida')
-        # The editor overlay was refreshed above; retain the last good mirror on failure.
+        manual_approvals = data.get('approved', [])
+    except Exception as ex:
+        print('Fila de aprovações manuais temporariamente indisponível:', type(ex).__name__)
+
+    # Manual approvals keep their normal ledger; Smart approvals come from an
+    # explicit, source-level authorization and the full-episode matching rules.
+    combined = {'approved': manual_approvals + smart_doc.get('approved', [])[-5000:]}
+    approved = 0
+    try:
         edit_path = BASE / 'config/event_edits.json'
         mirrored = read('config/event_edits.json') if edit_path.exists() else {}
-        approved = consume_approvals(updates, data, mirrored.get('events', {}))
+        approved = consume_approvals(updates, combined, mirrored.get('events', {}))
     except Exception as ex:
-        # Never destroy existing catalogues or print tokens. RAW can still be added.
-        print('Fila de aprovações temporariamente indisponível:',type(ex).__name__)
-    if nraw or curated or weeklies or approved:
-        updates['generatedAt'] = dt.datetime.now(dt.timezone.utc).isoformat().replace('+00:00','Z')
-        save('updates.json',updates)
-    print('RAW provisórias:',nraw,'Eventos especiais:',curated,'Semanais pendentes:',weeklies,'Vínculos publicados:',approved,'Eventos editados:',edits_mirrored)
+        print('Não foi possível materializar os vínculos aprovados:', type(ex).__name__)
+
+    if nraw or curated or weeklies or approved or smart_new:
+        updates['generatedAt'] = dt.datetime.now(dt.timezone.utc).isoformat().replace('+00:00', 'Z')
+        save('updates.json', updates)
+    print('RAW provisórias:', nraw,
+          'Eventos especiais:', curated,
+          'Semanais pendentes:', weeklies,
+          'Smart novos:', len(smart_new),
+          'Vínculos publicados:', approved,
+          'Eventos editados:', edits_mirrored)
 
 
 if __name__ == '__main__':
