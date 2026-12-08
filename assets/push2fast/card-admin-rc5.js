@@ -237,7 +237,10 @@ export function parseCagematchRatingPaste(text,html=''){
  let best=[],bestScore=-1;
  for(const candidate of candidates){
   const lines=candidate.replace(/\r/g,'').replace(/\\&/g,'&').split('\n');
-  const rows=[];let pending={},headingAfterLastMatch=false;
+  const firstNote=lines.findIndex(value=>/Matchguide\s+Rating/i.test(value)||parseWonStars(value)!==null);
+  const firstResult=lines.findIndex(value=>cagematchWinnerLine(value));
+  const ratingsFollowResults=firstResult>=0&&firstNote>firstResult;
+  const rows=[];let pending={};
   for(const raw of lines){
    const line=raw.trim();if(!line)continue;
    const guide=line.match(/Matchguide\s+Rating\s*:\s*(\d+(?:[.,]\d+)?)\s*(?:\/\s*10\s*)?based\s+on\s*(\d+)\s+votes?/i);
@@ -258,25 +261,21 @@ export function parseCagematchRatingPaste(text,html=''){
     }
     // CAGEMATCH often prints the result first, then its rating. Other exports put the
     // rating first. Attach each note to the adjacent fight in either layout.
-    if(rows.length&&!headingAfterLastMatch&&!Object.keys(pending).length){
-     Object.assign(rows[rows.length-1],notes);
-    }else Object.assign(pending,notes);
+    if(ratingsFollowResults&&rows.length)Object.assign(rows[rows.length-1],notes);
+    else Object.assign(pending,notes);
     continue;
    }
    if(/not eligible for the matchguide|match length\s*<\s*5\s*minutes?/i.test(line)){
-    pending={};headingAfterLastMatch=true;continue;
+    pending={};continue;
    }
-   if(!cagematchWinnerLine(line)){
-    if(rows.length)headingAfterLastMatch=true;
-    continue;
-   }
+   if(!cagematchWinnerLine(line))continue;
    const identity=cagematchParticipantIdentity(raw);
    const textNames=identity.names.length?identity.names:cagematchTextParticipantNames(raw);
    if(!identity.keys.length&&textNames.length<2)continue;
    const linkedNames=[...raw.matchAll(/\[([^\]]+)\]\((?:https?:\/\/[^)]+)\)/gi)].map(match=>match[1]);
    const label=linkedNames.length?linkedNames.join(' vs. '):cagematchPlainResultLabel(raw);
    rows.push({...pending,label,_participantKeys:identity.keys,_participantNames:textNames});
-   pending={};headingAfterLastMatch=false;
+   pending={};
   }
   const rated=rows.filter(row=>Number.isFinite(row.cage)||Number.isFinite(row.stars));
   const score=rated.length*10000+rated.reduce((sum,row)=>sum+Number.isFinite(row.cage)+Number.isFinite(row.stars),0)*100;
