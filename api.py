@@ -1479,7 +1479,7 @@ MONITOR_SOURCE_CATEGORIES = ('WWE', 'WWE Divas', 'Wrestling feminino', 'Stardom'
 def _safe_source_tags(raw, allowed, field):
     if raw is None or raw == '':
         return []
-    values = raw if isinstance(raw, list) else re.split(r'[,;\n]', str(raw))
+        values = raw if isinstance(raw, list) else str(raw or '').replace(';', ',').replace(chr(10), ',').split(',')
     if not isinstance(values, list) or len(values) > 20:
         raise ValueError('Lista de ' + field + ' inválida')
     result = []
