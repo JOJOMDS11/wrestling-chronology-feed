@@ -508,7 +508,7 @@ test('ratings-only CAGEMATCH matching refuses ambiguous and unmatched fights ins
 test('two-step manual CAGEMATCH UI has separate neutral-card and notes-only actions', () => {
   const editor = read('../assets/push2fast/card-admin-rc5.js');
   assert.ok(editor.includes('1. Card original — cole sem resultados'));
-  assert.ok(editor.includes('2. Notas WON / CAGEMATCH'));
+  assert.ok(editor.includes('2. Etapa de notas — WON / CAGEMATCH'));
   assert.ok(editor.includes('parseCagematchCardPaste(pasteInput.value,pasteClipboardHtml)'));
   assert.ok(editor.includes('parseCagematchRatingPaste(notePasteInput.value,notePasteClipboardHtml)'));
   assert.ok(editor.includes('matchCagematchRatingsToCard(stagedCardMatches,notes)'));
