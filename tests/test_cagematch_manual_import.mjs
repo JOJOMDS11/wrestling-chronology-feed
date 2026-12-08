@@ -97,6 +97,16 @@ test('WON stars survive Markdown bold markers and quarter-star values', () => {
   assert.equal(row.source, 'https://www.cagematch.net/?id=111&nr=3333');
 });
 
+test('localized CAGEMATCH matchguide URLs normalize to the canonical id=111 URL', () => {
+  const input = [
+    ':::: [**Matchguide Rating: 7.00 based on 10 votes.**](https://www.cagematch.net/en/?id=111&nr=765432) ::::',
+    'Singles Match',
+    'A defeats B (10:00)'
+  ].join('\\n');
+  const [row] = parseWikipediaCardPaste(input);
+  assert.equal(row.cageSource, 'https://www.cagematch.net/?id=111&nr=765432');
+});
+
 test('TITLE CHANGE text is never retained in the imported match name', () => {
   const rows = parseWikipediaCardPaste(tnaPaste);
   assert.ok(rows.every(row => !/title change/i.test(row.label)));
