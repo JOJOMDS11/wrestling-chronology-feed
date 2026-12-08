@@ -11,7 +11,7 @@ import {syncEventNotes,syncEventText} from './cards-admin-rc7.js?v=20261208admin
 import {queueWatchSample} from './watch-samples.js?v=20116';
 import {partNumber} from './multipart1943.js?v=20116';
 import {queueMatch} from './legend-sync.js?v=2026120242';
-import {mountCardAdmin} from './card-admin-rc5.js?v=20261208cardnotesbutton2';
+import {mountCardAdmin} from './card-admin-rc5.js?v=20261208cardnotesbutton3';
 import {cageReference} from './cage2001.js?v=20261201auth17';
 import {mergeRatings,filterRatings,sortRatings,cageRows} from './legend-ratings.js?v=20116';
 import {dailymotionSpec,dmPlayback,dmShared,dmSaveShared,roomCode} from './dailymotion.js?v=20116';
@@ -162,7 +162,8 @@ const drawPartialSources=()=>{
   valid:()=>root.contains(adminPane)&&__jojoRuntime.JC.event===e.id&&__jojoRuntime.$('jcEvent').open&&token===__jojoRuntime.jojoMemberSession?.token,
   onSaved:()=>rc116RefreshEvent(e.id),
   onVideos:()=>queueMatch(__jojoRuntime,{...e,id:e.id.split('|').slice(1).join('|')}),
-  onEdit:()=>jcEditCard(e)
+  onEdit:()=>jcEditCard(e),
+  cardMatches:e.matches||[],initialSource:e.card?.source||e.matches?.[0]?.source||''
  });
  }root.append(c,reviews,adminPane);draw();
  __jojoRuntime.jojoAccount('community_critic_partial_list',{event_id:e.id}).then(data=>{if(!partialPanel.isConnected)return;partialRows=Array.isArray(data.rows)?data.rows:[];drawPartialSources();}).catch(()=>{if(!partialPanel.isConnected||mode.value==='hide')return;partialPanel.hidden=false;partialPanel.replaceChildren(__jojoRuntime.el('h3','','Lutas individuais deste show'),__jojoRuntime.el('p','jc-note','Não foi possível carregar a lista de lutas individuais neste momento.'));});
