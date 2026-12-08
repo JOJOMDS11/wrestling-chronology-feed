@@ -551,7 +551,7 @@ test('admin card candidate review opens manual paste and editable JSON before re
 test('oversized AEW trios card labels keep every wrestler while removing only managers and champion flags', () => {
   const card = [
     'AEW World Trios Title Trios Roulette Royale Match',
-    'Adam Page & Brodido (Bandido & Brody King) (c) vs. Swerve Strickland & The New Level (Austin Creed & Kofi) (w/Prince Nana) vs. Bang Bang Gang (Austin Gunn, Colten Gunn & Jay White) vs. The Conglomeration (Kyle O\'Reilly, Orange Cassidy & Roderick Strong) vs. Death Riders (Claudio Castagnoli, PAC & Wheeler Yuta) (w/Marina Shafir) vs. The Demand (Bishop Kaun, Ricochet & Toa Liona) vs. The Dogs (Clark Connors, David Finlay & Gabe Kidd)'
+    "Adam Page & Brodido (Bandido & Brody King) (c) vs. Swerve Strickland & The New Level (Austin Creed & Kofi) (w/Prince Nana) vs. Bang Bang Gang (Austin Gunn, Colten Gunn & Jay White) vs. The Conglomeration (Kyle O\'Reilly, Orange Cassidy & Roderick Strong) vs. Death Riders (Claudio Castagnoli, PAC & Wheeler Yuta) (w/Marina Shafir) vs. The Demand (Bishop Kaun, Ricochet & Toa Liona) vs. The Dogs (Clark Connors, David Finlay & Gabe Kidd)"
   ].join('\\n');
   const rows = parseCagematchCardPaste(card);
   assert.equal(rows.length,1);
@@ -559,7 +559,7 @@ test('oversized AEW trios card labels keep every wrestler while removing only ma
   assert.equal(rows[0].label.includes('(c)'),false);
   assert.equal(rows[0].label.includes('Prince Nana'),false);
   assert.equal(rows[0].label.includes('Marina Shafir'),false);
-  for (const name of ['Adam Page','Bandido','Brody King','Swerve Strickland','Austin Creed','Kofi','Austin Gunn','Colten Gunn','Jay White',"Kyle O'Reilly",'Orange Cassidy','Roderick Strong','Claudio Castagnoli','PAC','Wheeler Yuta','Bishop Kaun','Ricochet','Toa Liona','Clark Connors','David Finlay','Gabe Kidd']) {
+  for (const name of ["Adam Page","Bandido","Brody King","Swerve Strickland","Austin Creed","Kofi","Austin Gunn","Colten Gunn","Jay White","Kyle O'Reilly","Orange Cassidy","Roderick Strong","Claudio Castagnoli","PAC","Wheeler Yuta","Bishop Kaun","Ricochet","Toa Liona","Clark Connors","David Finlay","Gabe Kidd"]) {
     assert.ok(rows[0].label.includes(name), 'missing participant: '+name);
   }
   assert.equal(rows[0]._participantLabelCompacted,true);
