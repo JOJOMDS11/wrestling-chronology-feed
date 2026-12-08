@@ -254,9 +254,21 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
  };
  const importBox=el('details','','jc-panel rc5-manual-card');
  importBox.append(el('summary','Importação manual assistida'));
- let sourceValue=event.cardSource||event.cagematchUrl||event.reference||'';
- const selectedSource=()=>[reference.value.trim(),sourceValue,wiki.value.trim(),event.cardSource,event.cagematchUrl,event.reference]
-  .map(value=>String(value||'').trim()).find(value=>/^https:\/\//i.test(value))||'';
+ let sourceValue=event.cardSource||event.cagematchUrl||event.reference||event.cage?.reference||event.official_url||R.JC?.meta?.official_url||'';
+ const cleanHttpsSource=value=>{
+  try{const url=new URL(String(value||'').trim());if(url.protocol==='https:'&&!url.username&&!url.password)return url.href;}catch{}
+  return '';
+ };
+ const selectedSource=(matches=[])=>{
+  const clipboardLinks=String(pasteClipboardHtml||'').match(/https?:\\?\/\\?\/(?:www\\?\.)?[^"'<>\\s]+/gi)||[];
+  return [
+   reference.value,sourceValue,wiki.value,event.cardSource,event.cagematchUrl,event.reference,
+   event.cage?.reference,event.official_url,R.JC?.meta?.cagematchUrl,R.JC?.meta?.reference,
+   R.JC?.meta?.cage?.reference,R.JC?.meta?.official_url,
+   ...clipboardLinks,
+   ...matches.flatMap(match=>[match.cageSource,match.source])
+  ].map(cleanHttpsSource).find(Boolean)||'';
+ };
  const input=field(importBox,'Participantes, estipulações e notas (JSON)','textarea');
  input.placeholder='[{"label":"A vs. B","stipulation":"Luta individual","cage":7.5,"cageVotes":100,"cageSource":"https://www.cagematch.net/?id=111&nr=123"}]';input.rows=7;
  const pasteInput=field(importBox,'Texto copiado do CAGEMATCH ou Wikipedia','textarea');pasteInput.rows=8;
@@ -268,7 +280,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
  const pasteConvert=button('Converter texto colado para JSON',()=>{
   const matches=parseWikipediaCardPaste(pasteInput.value,pasteClipboardHtml);
   if(!matches.length){pasteStatus.textContent='Não reconheci lutas nesse trecho. Confira se copiou também as linhas dos confrontos.';return;}
-  fill(matches,selectedSource());
+  fill(matches,selectedSource(matches));
   pasteStatus.textContent=matches.length+' luta(s) convertidas. Notas, votos, links e estrelas reconhecidos foram incluídos no JSON editável.';
   input.scrollIntoView({block:'nearest'});
  });
@@ -280,9 +292,10 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   if(previewBtn.disabled||!active())return;
   previewBtn.disabled=true;preview.textContent='Validando…';
   try{
-   const sourceUrl=selectedSource();
+   const parsedMatches=normalizeCardCandidateMatches(JSON.parse(input.value));
+   const sourceUrl=selectedSource(parsedMatches);
    sourceValue=sourceUrl||sourceValue;
-   const matches=normalizeCardCandidateMatches(JSON.parse(input.value)).map(item=>{
+   const matches=parsedMatches.map(item=>{
     const match={...item};
     if(sourceUrl&&Number.isFinite(match.cage)&&!match.cageSource)match.cageSource=sourceUrl;
     if(sourceUrl&&Number.isFinite(match.stars)&&!match.source)match.source=match.cageSource||sourceUrl;
@@ -381,7 +394,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
  }
  function fill(matches,url){
   importBox.open=true;
-  sourceValue=url||selectedSource()||event.cagematchUrl||event.reference||'';
+  sourceValue=url||selectedSource(matches)||event.cagematchUrl||event.reference||event.cage?.reference||event.official_url||'';
   const normalized=normalizeCardCandidateMatches(matches);
   input.value=JSON.stringify(normalized.map(m=>Object.fromEntries(['label','stipulation','stars','source','cage','cageVotes','cageSource'].filter(k=>m[k]!==undefined).map(k=>[k,m[k]]))),null,2);
   renderMatchEditor(normalized,inlineEditor,false);
@@ -416,7 +429,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
    const matches=parseWikipediaCardPaste(pasted.value,clipboardHtml);
    if(!matches.length){message.textContent='Não encontrei linhas de luta reconhecíveis. Copie a tabela/lista do card ou ajuste manualmente o JSON abaixo.';return;}
    const articleUrl=article.value.trim();
-   if(articleUrl){wiki.value=articleUrl;sourceValue=articleUrl;}
+   if(articleUrl){wiki.value=articleUrl;sourceValue=cleanHttpsSource(articleUrl)||sourceValue;}
    fill(matches,articleUrl);
    importBox.open=true;
    message.textContent=matches.length+' luta(s) convertidas. Edite o JSON ou use os lápis abaixo e depois clique em “Gerar prévia”.';
@@ -464,7 +477,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
      for(const m of found)list.append(el('li',m.label+' · '+[Number.isFinite(m.stars)?'WON '+m.stars+'★':'',Number.isFinite(m.cage)?'CAGEMATCH '+m.cage+'/10':''].filter(Boolean).join(' · ')));
      rows.append(list);
      if(value.status==='done'||at.independentWon?.saved||at.providers?.won?.found)rows.append(button('Atualizar notas do show',onSaved));
-     else rows.append(button('Revisar notas para importar',()=>fill(found,at.reference||selectedSource()||found[0].source||found[0].cageSource)));
+     else rows.append(button('Revisar notas para importar',()=>fill(found,at.reference||selectedSource(found)||found[0].source||found[0].cageSource)));
     }
     if(at.choices?.length){
      for(const url of at.choices){
