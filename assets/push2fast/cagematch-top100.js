@@ -408,7 +408,7 @@ export function mountCagematchTop100(R,host){
   R.jcRefreshSummaries?.(true);
   const remaining=Math.max(0,summary.eligibleTotal-saved);
   status.textContent='Lote finalizado: '+saved+' nota(s) geral(is) CAGEMATCH salva(s) · '+failed+' falha(s) · '+summary.alreadyRated+' já tinham nota e foram pulados · '+summary.notInCatalog+' não estão no acervo · '+(summary.lowVotes||0)+' com menos de '+CAGEMATCH_MIN_EVENT_VOTES+' votos (não importados) · '+(summary.ambiguous+summary.scanAmbiguous)+' ambiguidades ignoradas · '+summary.unavailable+' validações indisponíveis.'+(summary.missingPersistenceWarning?' AVISO: a aba Fora do acervo não pôde ser salva neste navegador.':'')+(progressWarning?' AVISO: o progresso não pôde ser salvo neste navegador; o próximo lote consultará a Oracle novamente.':'')+
-   (remaining?' Há até '+remaining+' eventos ainda elegíveis; clique em “Conferir próximos 20 shows” para continuar.':' Não há mais eventos seguros nesta lista para conferir.');
+   (remaining?' Há até '+remaining+' eventos ainda elegíveis; clique em “Conferir próximos 20 shows” para continuar.':' Top 100 esgotado para esta lista: não há mais eventos seguros para conferir.');
   approve.remove();
   busy=false;run.disabled=!file.files?.length;
  }
