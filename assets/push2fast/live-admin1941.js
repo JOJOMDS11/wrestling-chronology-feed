@@ -43,7 +43,7 @@ export function createLiveAdmin1941(R, helpers) {
     heading.append(node('small','la41-gold-text','JOJO LIBRARY · CENTRAL DE TRANSMISSÃO'),node('h2','','Criar link privado PPV'),node('p','muted',e.title));
     const source=node('select','la41-ppv-control');
     sources.forEach(item=>source.add(new Option(`${item.label} · ${String(item.player).toUpperCase()}`,item.id)));
-    const before=ppvInput('number',15,0,240),duration=ppvInput('number',Number(e.durationMinutes||e.runtimeMinutes||240),30,720),price=ppvInput('number','1.00',1,10000),accessAfterMinutes=90;before.step='5';after.step='15';duration.step='15';price.step='0.01';
+    const before=ppvInput('number',15,0,240),duration=ppvInput('number',Number(e.durationMinutes||e.runtimeMinutes||240),30,720),price=ppvInput('number','1.00',1,10000),accessAfterMinutes=90;before.step='5';duration.step='15';price.step='0.01';
     const createOffer=node('input');createOffer.type='checkbox';createOffer.checked=true;
     const rights=node('input');rights.type='checkbox';rights.required=true;
     const rightsLabel=node('label','la41-ppv-rights');rightsLabel.append(rights,node('span','','Confirmo que tenho autorização para distribuir ou incorporar esta fonte neste evento.'));
