@@ -2,9 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const [html,live,ppvAdmin,community,account,ppv,chatBackend,partialMatches,garimpo]=await Promise.all([
+const [html,live,liveAdmin,ppvAdmin,community,account,ppv,chatBackend,partialMatches,garimpo]=await Promise.all([
   readFile(new URL('../index.html',import.meta.url),'utf8'),
   readFile(new URL('../assets/push2fast/live.js',import.meta.url),'utf8'),
+  readFile(new URL('../assets/push2fast/live-admin1941.js',import.meta.url),'utf8'),
   readFile(new URL('../assets/push2fast/ppv-admin.js',import.meta.url),'utf8'),
   readFile(new URL('../assets/push2fast/community.js',import.meta.url),'utf8'),
   readFile(new URL('../assets/push2fast/account.js',import.meta.url),'utf8'),
@@ -100,6 +101,13 @@ test('Garimpo defaults to all companies and years and has an episode-aware Lucha
   assert.match(garimpo,/yr\.value=''/);
   assert.match(garimpo,/Lucha Underground · episódios S1–S4/);
   assert.match(garimpo,/round-robin companies/i);
+});
+
+test('JOJO WATCH uses a fixed 90-minute grace period and the Live module cache is refreshed',()=>{
+  assert.match(liveAdmin,/accessAfterMinutes=90/);
+  assert.match(liveAdmin,/90 minutos após o fim previsto do show/);
+  assert.match(liveAdmin,/access_close_at:ppvDateIso\(end\+closeMinutes\*60\)/);
+  assert.match(live,/live-admin1941\.js\?v=20261208watchlink90/);
 });
 
 console.log('PASS: Live badge, PPV editing/categories, CAGEMATCH batch size, collector research/exclusions and Garimpo defaults.');
