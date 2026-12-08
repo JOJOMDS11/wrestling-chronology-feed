@@ -264,8 +264,8 @@
 <div class="monitorMeta" id="monitorMeta">Aguardando resultado da primeira verificação automática.</div>
 <div class="monitorProfiles" id="monitorProfiles"></div>
 <div class="monitorManualArea">
-<button class="monitorManualBtn" disabled="" id="monitorManual" type="button">🔄 Solicitar atualização</button>
-<div aria-live="polite" class="monitorManualInfo" id="monitorManualInfo">Carregando controle de atualização manual…</div>
+<button class="monitorManualBtn" disabled="" id="monitorManual" type="button">🔎 Buscar posts novos agora</button>
+<div aria-live="polite" class="monitorManualInfo" id="monitorManualInfo">Busca novos vídeos nos perfis monitorados; não publica links sem aprovação ou regra Smart autorizada.</div>
 </div>
 </section>
 </details></div><div id="stAdminRecent"><details class="recentLinksFold" id="recentLinksFold">
@@ -306,6 +306,10 @@
 <label>Companhias (separe por vírgula)<input id="reviewSourceCompanies" maxlength="500" placeholder="WWE, Stardom, AEW, TNA..."/></label>
 <label>Categorias (separe por vírgula)<input id="reviewSourceCategories" maxlength="500" placeholder="Wrestling feminino, Lutas avulsas..."/></label>
 <label>Situação<select id="reviewSourceStatus"><option value="active">Ativa</option><option value="paused">Pausada</option><option value="pending_verification">Pendente de verificação</option><option value="problem">Problema na fonte</option></select></label>
+<label><span><input id="reviewSourceSmartEnabled" type="checkbox"/> Ativar Smart Match para esta fonte</span></label>
+<label>Programas vinculados ao Smart (ex.: WWE: RAW, AEW: Dynamite)<input id="reviewSourceSmartTargets" maxlength="300" placeholder="WWE: RAW, AEW: Dynamite"/></label>
+<label><span><input id="reviewSourceSmartAuthorized" type="checkbox"/> Confirmo que tenho autorização para compartilhar os episódios completos desta fonte e aceito o vínculo automático quando houver correspondência segura.</span></label>
+<p class="reviewHint">O Smart só usa OK.ru/Dailymotion ativos, exige programa e episódio identificáveis e duração mínima de 40 minutos. Cortes, lutas avulsas e resultados ambíguos continuam na revisão manual.</p>
 <label class="reviewSourceNotesLabel">Observações<textarea id="reviewSourceNotes" maxlength="800" rows="3" placeholder="Notas de verificação, tipo de conteúdo, alertas..."></textarea></label>
 </div>
 <input id="reviewSourceId" type="hidden" value=""/><div class="jojoSourceActions"><input id="reviewSourceKey" maxlength="128" placeholder="Master Key" required="" type="password"/><button id="reviewSourceSubmit" type="submit">Cadastrar fonte</button><button id="reviewSourceCancel" type="button" hidden="">Cancelar edição</button></div>
@@ -324,8 +328,8 @@
 <label class="reviewHint"><input id="reviewShowLinked" type="checkbox"/> Mostrar também candidatos já vinculados (somente consulta)</label>
 <p class="reviewQuota" id="reviewLinkQuota" role="status">Vinculações hoje: consultando limite da Oracle…</p>
 <div aria-label="Sincronização do AutoMatch" class="amSyncBar">
-<button disabled="" id="amSyncNow" type="button">🔄 Sincronizar agora</button>
-<div aria-live="polite" class="amSyncInfo" id="amSyncStatus" role="status">Consultando sincronização…</div>
+<button disabled="" id="amSyncNow" type="button">📤 Publicar aprovações e Smart</button>
+<div aria-live="polite" class="amSyncInfo" id="amSyncStatus" role="status">Publica aprovações e correspondências Smart já preparadas; não lê os perfis.</div>
 <button id="amSyncRefresh" type="button">↻ Ver status</button>
 <button id="fillPhotos" type="button">🖼 Preencher fotos</button>
 </div>
