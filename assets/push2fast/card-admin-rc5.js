@@ -275,17 +275,15 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
  });
  const schema=el('details');schema.append(el('summary','Campos aceitos'),
   el('p','label, stipulation e duration em segundos. Para WON use stars e source. Para CAGEMATCH use cage, cageVotes e cageSource com a referência da luta (id=111). A colagem reconhece automaticamente Matchguide Rating, votos e WON.'));
- const complete=field(importBox,'Conferi que a fonte contém o card integral');complete.type='checkbox';
- const expected=field(importBox,'Total de lutas confirmado pela fonte');expected.type='number';expected.min=1;expected.max=60;expected.hidden=true;expected.parentElement.hidden=true;
- complete.onchange=()=>{expected.hidden=!complete.checked;expected.parentElement.hidden=!complete.checked;};
  const inlineEditor=el('section','','rc5-inline-match-editor');
  const preview=el('div','','rc5-preview');preview.setAttribute('aria-live','polite');
  const previewBtn=button('Gerar prévia',async()=>{
   if(previewBtn.disabled||!active())return;
   previewBtn.disabled=true;preview.textContent='Validando…';
   try{
-   const draft={id:event.id,source:source.value.trim(),matches:normalizeCardCandidateMatches(JSON.parse(input.value)),complete:complete.checked};
-   if(complete.checked)draft.expected=Number(expected.value);
+   const matches=normalizeCardCandidateMatches(JSON.parse(input.value));
+   // A revisão e o clique em “Aprovar e salvar” são a confirmação explícita de integralidade.
+   const draft={id:event.id,source:source.value.trim(),matches,complete:true,expected:matches.length};
    await ensureReady();if(!active())return;
    const data=await R.jojoAccount('community_rc5_preview',draft);
    if(!active())return;
@@ -303,7 +301,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
     }
     for(const item of data.duplicates||[])list.append(el('li','Consolidar '+item.alias+' → '+item.canonical+' · '+item.references+' referência(s) a preservar'));
    }
-   const save=button(quickReview?'Confirmar e salvar card':'Confirmar e salvar importação',async()=>{
+   const save=button(quickReview?'Confirmar e salvar card':'Aprovar e salvar card',async()=>{
     if(!active()||save.disabled)return;
     save.disabled=true;
     try{
@@ -382,7 +380,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   });
  }
  function fill(matches,url){
-  importBox.open=true;complete.checked=false;complete.onchange();
+  importBox.open=true;
   source.value=url||source.value.trim()||reference.value.trim()||event.cagematchUrl||event.reference||'';
   const normalized=normalizeCardCandidateMatches(matches);
   input.value=JSON.stringify(normalized.map(m=>Object.fromEntries(['label','stipulation','duration','stars','source','cage','cageVotes','cageSource'].filter(k=>m[k]!==undefined).map(k=>[k,m[k]]))),null,2);
