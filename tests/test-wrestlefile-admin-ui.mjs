@@ -12,7 +12,7 @@ const account = readFileSync('assets/push2fast/account.js', 'utf8');
 test('CAGEMATCH Top 100 scans the Library first and imports no more than 20 confirmed matches per round', () => {
   const collector = readFileSync('assets/push2fast/cagematch-top100.js', 'utf8');
   assert.match(admin, /mountCagematchTop100\(R,showsPanel\)/);
-  assert.match(admin, /cagematch-top100\.js\?v=20261207cagematchstats2/);
+  assert.match(admin, /cagematch-top100\.js\?v=20261207cagematchfix1/);
   assert.doesNotMatch(admin, /Importação em lote do CAGEMATCH · Top 100 PPVs/);
   assert.doesNotMatch(admin, /buildCagematchSample|scanCagematch|importCagematchBatch/);
   assert.match(collector, /selectCagematchTop100Candidates/);
