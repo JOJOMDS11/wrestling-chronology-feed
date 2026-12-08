@@ -398,7 +398,7 @@ test('Royal Rumble curator hides participant rows and keeps the approval flow ex
   assert.match(cards,/mountCardAdmin\(R,inspector/);
   assert.match(cards,/quickReview:true/);
   assert.doesNotMatch(cards,/showModal\(|document\.body\.append\(dialog/);
-  assert.match(cards,/card-admin-rc5\.js\?v=20261208cardnotes2step1/);
+  assert.match(cards,/card-admin-rc5\.js\?v=20261208admincardpaste2/);
   assert.match(cards,/initialMatches:matches,initialSource:d\.source,rumbleMode:isRumble/);
   assert.match(cards,/nomes de participantes e linhas com spoilers foram ocultados/);
   assert.match(cards,/Detalhes de participantes ocultados para evitar spoilers da Royal Rumble/);
@@ -536,4 +536,13 @@ test('CAGEMATCH four-way result matches the saved four-team card despite winner-
   assert.equal(merged.matched,1);
   assert.equal(merged.matches[0].label,cardRows[0].label);
   assert.equal(merged.matches[0].cage,6.14);
+});
+
+
+test('admin card candidate review opens manual paste and editable JSON before reconfirming', () => {
+  const editor = read('../assets/push2fast/card-admin-rc5.js');
+  assert.ok(editor.includes('Adicionar / colar card e transformar em JSON'));
+  assert.ok(editor.includes('importBox.hidden=false;importBox.open=true;'));
+  assert.ok(editor.includes('previewBtn.hidden=false;'));
+  assert.match(editor,/if\(quickReview\)\{[\s\S]*?if\(!rumbleMode\)\{[\s\S]*?Adicionar \/ colar card e transformar em JSON/);
 });
