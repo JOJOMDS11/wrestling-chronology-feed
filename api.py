@@ -3929,13 +3929,18 @@ def create_review_event(now, body, ip):
         if existing:
             return 200, {'message': 'Evento já estava cadastrado; nenhum duplicado foi criado', 'event': existing, 'duplicate': True}
         alias_set = {x.casefold() for x in clean_aliases + [title]}
+        identity_set = {review_event_name_key(x, company, date) for x in clean_aliases + [title]}
+        identity_set.discard('')
         for row in manual.values():
             if not isinstance(row, dict) or row.get('company') != company or row.get('date') != date:
                 continue
-            names = {str(row.get('title') or '').casefold()}
-            names.update(str(x).casefold() for x in row.get('aliases', []) if isinstance(x, str))
-            if alias_set & names:
-                return 409, {'message': 'Já existe um evento manual com este nome ou alias nesta data', 'event': row}
+            old_names = [str(row.get('title') or '')]
+            old_names.extend(x for x in row.get('aliases', []) if isinstance(x, str))
+            names = {x.casefold() for x in old_names}
+            old_identity = {review_event_name_key(x, company, date) for x in old_names}
+            old_identity.discard('')
+            if alias_set & names or identity_set & old_identity:
+                return 409, {'message': 'Este show já está cadastrado com outro título ou alias nesta data', 'event': row, 'duplicate': True}
         if len(manual) >= 2500:
             raise ValueError('Limite de eventos manuais atingido')
         record = {
@@ -5155,6 +5160,7 @@ class Handler(BaseHTTPRequestHandler):
                     raise ValueError('Chave inválida')
                 if not valid_source(platform, video_id):
                     raise ValueError('Vídeo inválido')
+                manual_url = approval_manual_url(platform, video_id, manual_url)
                 if platform == 'archive' and not valid_archive_url(manual_url, video_id):
                     raise ValueError('URL do Internet Archive inválida ou não corresponde ao identificador')
                 if not re.fullmatch(r'[A-Za-z0-9:_-]{8,180}', event_id) or not consent:
