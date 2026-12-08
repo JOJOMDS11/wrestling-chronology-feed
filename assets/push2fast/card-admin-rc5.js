@@ -549,11 +549,17 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   if(!notePasteInput.value.trim()){notePasteStatus.textContent='Cole o bloco completo do CAGEMATCH primeiro.';return;}
   const notes=parseCagematchRatingPaste(notePasteInput.value,notePasteClipboardHtml);
   if(!notes.length){notePasteStatus.textContent='Não encontrei notas Matchguide Rating / WON nesse bloco. Nenhuma alteração foi feita.';return;}
+  const missingFightReferences=notes.filter(note=>!exactCagematchMatchReference(note.cageSource)||!exactCagematchMatchReference(note.source||note.cageSource));
+  if(missingFightReferences.length){
+   notePasteStatus.textContent=missingFightReferences.length+' luta(s) vieram sem o link individual do Matchguide (id=111&nr=…). Copie o bloco mantendo os links azuis do CAGEMATCH. A referência geral do evento não será usada no lugar da referência da luta.';
+   return;
+  }
   const result=matchCagematchRatingsToCard(linkedCardMatches,notes);
   if(!result.matched){notePasteStatus.textContent='Não consegui associar as notas a nenhuma luta do card salvo pelos links dos participantes. Nada foi alterado.';return;}
   stagedMatchedNotes=result.matched;stagedUnmatchedNotes=result.unmatched+result.ambiguous;
   importStage='notes';
-  fill(result.matches,sourceValue||selectedSource(result.matches),'notes');
+  const exactSource=result.matches.map(item=>exactCagematchMatchReference(item.cageSource)||exactCagematchMatchReference(item.source)).find(Boolean)||'';
+  fill(result.matches,exactSource,'notes');
   notePasteStatus.textContent=result.matched+' luta(s) associadas para atualizar notas · '+result.unmatched+' sem correspondência · '+result.ambiguous+' ambígua(s). Vencedores e resultados foram descartados.';
   previewBtn.click();
  });
@@ -571,13 +577,21 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
     const normalizedLabel=normalizeLongCardParticipantLabel(item.label);
     return {...item,label:normalizedLabel.label};
    });
-   const ratingSource=parsedMatches.flatMap(item=>[item.cageSource,item.source]).map(cleanHttpsSource).find(Boolean)||'';
-   const sourceUrl=(isNotesOnly?(sourceValue||reference.value||ratingSource):'')||selectedSource(parsedMatches);
-   sourceValue=sourceUrl||sourceValue;
+   const ratingSource=parsedMatches.flatMap(item=>[item.cageSource,item.source]).map(exactCagematchMatchReference).find(Boolean)||'';
+   const sourceUrl=isNotesOnly?ratingSource:selectedSource(parsedMatches);
+   if(isNotesOnly&&!ratingSource)throw Error('A prévia das notas precisa da referência CAGEMATCH individual de cada luta (id=111&nr=…). O link geral do evento não serve como referência de combate.');
+   sourceValue=sourceUrl||(isNotesOnly?'':sourceValue);
    const matches=parsedMatches.map(item=>{
     const {_participantKeys,_participantNames,...clean}=item;
     if(isCardStage){return {label:clean.label,...(clean.stipulation?{stipulation:clean.stipulation}:{})};}
     const match={...clean};
+    if(isNotesOnly){
+     const exactRef=exactCagematchMatchReference(match.cageSource)||exactCagematchMatchReference(match.source);
+     if(!exactRef)throw Error('A luta "'+match.label+'" está sem sua referência individual do CAGEMATCH (id=111&nr=…).');
+     match.cageSource=exactRef;
+     match.source=exactRef;
+     return match;
+    }
     if(sourceUrl&&Number.isFinite(match.cage)&&!match.cageSource)match.cageSource=sourceUrl;
     if(sourceUrl&&Number.isFinite(match.stars)&&!match.source)match.source=match.cageSource||sourceUrl;
     return match;
@@ -596,9 +610,19 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
     for(const item of draft.matches)list.append(el('li',item.label+(item.stipulation?' · '+item.stipulation:'')));
     if((data.duplicates||[]).length)list.append(el('li',(data.duplicates||[]).length+' registro(s) duplicado(s) serão consolidados; detalhes ocultos para evitar spoilers.'));
    }else{
-    for(const m of data.changes||[]){
+    for(const [changeIndex,m] of (data.changes||[]).entries()){
      const rating=[Number.isFinite(m.ratings?.stars)?'WON '+m.ratings.stars+'★':'',Number.isFinite(m.ratings?.cage)?'CAGEMATCH '+m.ratings.cage+'/10':''].filter(Boolean).join(' · ');
-     list.append(el('li',isNotesOnly?m.label+' · atualizar somente '+(rating||'notas verificadas')+' · manter luta e posição':m.label+' · '+(m.existing?(m.fillStipulation?'completar estipulação':'preservar linha existente'):'adicionar')+(m.reorder?' · mover para posição '+(m.position+1):'')+(rating?' · '+rating:'')));
+     const item=el('li',isNotesOnly?m.label+' · atualizar somente '+(rating||'notas verificadas')+' · manter luta e posição':m.label+' · '+(m.existing?(m.fillStipulation?'completar estipulação':'preservar linha existente'):'adicionar')+(m.reorder?' · mover para posição '+(m.position+1):'')+(rating?' · '+rating:''));
+     if(isNotesOnly){
+      const sourceMatch=matches.find(match=>String(match.label||'').trim()===String(m.label||'').trim())||matches[changeIndex];
+      const exactRef=exactCagematchMatchReference(sourceMatch?.cageSource)||exactCagematchMatchReference(sourceMatch?.source);
+      if(exactRef){
+       const link=el('a','↗ Referência CAGEMATCH desta luta');
+       link.href=exactRef;link.target='_blank';link.rel='noopener noreferrer';
+       item.append(document.createTextNode(' · '),link);
+      }
+     }
+     list.append(item);
     }
     for(const item of data.duplicates||[])list.append(el('li','Consolidar '+item.alias+' → '+item.canonical+' · '+item.references+' referência(s) a preservar'));
    }
@@ -683,6 +707,12 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
     wonLabel(match.stars),
    ].filter(Boolean);
    if(details.length)card.append(el('div',details.join(' · '),'rc5-import-preview-notes'));
+   const fightReference=exactCagematchMatchReference(match.cageSource)||exactCagematchMatchReference(match.source);
+   if(fightReference){
+    const referenceLink=el('a','↗ Referência CAGEMATCH desta luta','jc-note');
+    referenceLink.href=fightReference;referenceLink.target='_blank';referenceLink.rel='noopener noreferrer';
+    card.append(referenceLink);
+   }
    const line=card,edit=button('✎',()=>{
     const form=el('div','','rc5-inline-match-edit'),label=field(form,'Nome da luta'),stipulation=field(form,'Tipo / estipulação');
     const cage=field(form,'Nota CAGEMATCH (0–10)'),votes=field(form,'Votos CAGEMATCH'),stars=field(form,'Estrelas WON (até 10)');
@@ -711,7 +741,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
  function fill(matches,url,stage='merge'){
   importBox.open=true;importStage=stage;
   previewBtn.textContent=stage==='card'?'Gerar prévia do card':stage==='notes'?'Gerar prévia das notas (sem alterar o card)':'Gerar prévia';
-  sourceValue=url||selectedSource(matches)||event.cagematchUrl||event.reference||event.cage?.reference||event.official_url||'';
+  sourceValue=stage==='notes'?(exactCagematchMatchReference(url)||''):(url||selectedSource(matches)||event.cagematchUrl||event.reference||event.cage?.reference||event.official_url||'');
   const normalized=normalizeCardCandidateMatches(matches);
   input.value=JSON.stringify(normalized.map(m=>Object.fromEntries(['label','stipulation','stars','source','cage','cageVotes','cageSource'].filter(k=>m[k]!==undefined).map(k=>[k,m[k]]))),null,2);
   renderMatchEditor(normalized,inlineEditor,false);
