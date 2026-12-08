@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { normalizeCagematchTop100, selectCagematchTop100Candidates, prepareCagematchEventApprovals, syncCagematchEventThenSave, loadCagematchTop100SavedIds, rememberCagematchTop100Saved, filterPreviouslySavedCagematchEvents, seedPreviouslySavedPageFourBatch, loadCagematchTop100Missing, saveCagematchTop100Missing, CAGEMATCH_MIN_EVENT_VOTES } from '../assets/push2fast/cagematch-top100.js';
-import { normalizeCardCandidateMatches, parseWikipediaCardPaste } from '../assets/push2fast/card-admin-rc5.js';
+import { normalizeCardCandidateMatches, parseWikipediaCardPaste, parseCagematchCardPaste, parseCagematchRatingPaste, matchCagematchRatingsToCard } from '../assets/push2fast/card-admin-rc5.js';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 
@@ -441,4 +441,76 @@ test('manual preview resolves source from event CAGEMATCH metadata or pasted HTT
   assert.ok(editor.includes('selectedSource(parsedMatches)'));
   assert.ok(editor.includes('clipboardLinks'));
   assert.ok(editor.includes('source:sourceUrl'));
+});
+
+
+test('CAGEMATCH first paste saves only the neutral card in its original order', () => {
+  const pasted = [
+    '**[TNA X-Division Title](https://www.cagematch.net/?id=5\\&nr=181) Ultimate X Match**',
+    '[Kenny King](https://www.cagematch.net/?id=2\\&nr=2975\\&name=Kenny+King) (c) vs. [Chris Sabin](https://www.cagematch.net/?id=2\\&nr=266\\&name=Chris+Sabin) vs. [Suicide](https://www.cagematch.net/?id=2\\&nr=847\\&name=Suicide)',
+    '**Singles Match**',
+    '[Kurt Angle](https://www.cagematch.net/?id=2\\&nr=540\\&name=Kurt+Angle) vs. [AJ Styles](https://www.cagematch.net/?id=2\\&nr=801\\&name=AJ+Styles)'
+  ].join('\n');
+  const rows = parseCagematchCardPaste(pasted);
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0].label, 'Kenny King (c) vs. Chris Sabin vs. Suicide');
+  assert.equal(rows[0].stipulation, 'TNA X-Division Title Ultimate X Match');
+  assert.equal(rows[1].label, 'Kurt Angle vs. AJ Styles');
+  for (const row of rows) {
+    assert.equal(row.cage, undefined);
+    assert.equal(row.stars, undefined);
+    assert.equal(row.duration, undefined);
+    assert.ok(Array.isArray(row._participantKeys));
+    assert.equal(/defeats|defeated|TITLE CHANGE/i.test(row.label), false);
+  }
+});
+
+test('CAGEMATCH second paste matches by wrestler IDs and updates ratings only, never winners or order', () => {
+  const card = [
+    '**[TNA X-Division Title](https://www.cagematch.net/?id=5\\&nr=181) Ultimate X Match**',
+    '[Kenny King](https://www.cagematch.net/?id=2\\&nr=2975) (c) vs. [Chris Sabin](https://www.cagematch.net/?id=2\\&nr=266) vs. [Suicide](https://www.cagematch.net/?id=2\\&nr=847)'
+  ].join('\n');
+  const results = [
+    ':::: [**Matchguide Rating: 6.89 based on 37 votes.**](https://www.cagematch.net/?id=111\\&nr=5599) :: **WON: \\*\\*\\*1/4 ::::**',
+    '**[TNA X-Division Title](https://www.cagematch.net/?id=5\\&nr=181) Ultimate X Match**',
+    '[Chris Sabin](https://www.cagematch.net/?id=2\\&nr=266) defeats [Kenny King](https://www.cagematch.net/?id=2\\&nr=2975) and [Suicide](https://www.cagematch.net/?id=2\\&nr=847) (13:38) - **TITLE CHANGE !!!**'
+  ].join('\n');
+  const cardRows = parseCagematchCardPaste(card);
+  const ratingRows = parseCagematchRatingPaste(results);
+  assert.equal(ratingRows.length, 1);
+  assert.deepEqual(ratingRows[0]._participantKeys, cardRows[0]._participantKeys);
+  const merged = matchCagematchRatingsToCard(cardRows, ratingRows);
+  assert.equal(merged.matched, 1);
+  assert.equal(merged.unmatched, 0);
+  assert.equal(merged.matches[0].label, 'Kenny King (c) vs. Chris Sabin vs. Suicide');
+  assert.equal(merged.matches[0].cage, 6.89);
+  assert.equal(merged.matches[0].cageVotes, 37);
+  assert.equal(merged.matches[0].stars, 3.25);
+  assert.equal(/defeats|defeated|TITLE CHANGE|13:38/i.test(merged.matches[0].label), false);
+});
+
+test('ratings-only CAGEMATCH matching refuses ambiguous and unmatched fights instead of adding card rows', () => {
+  const card = [{label:'A vs. B',_participantKeys:['2:1','2:2']}];
+  const notes = [
+    {label:'B defeats A',_participantKeys:['2:1','2:2'],cage:7.1},
+    {label:'C defeats D',_participantKeys:['2:3','2:4'],cage:6.2}
+  ];
+  const result = matchCagematchRatingsToCard(card,notes);
+  assert.equal(result.matches.length,1);
+  assert.equal(result.matched,1);
+  assert.equal(result.unmatched,1);
+  assert.equal(result.matches[0].label,'A vs. B');
+  assert.equal(result.matches[0].cage,7.1);
+});
+
+test('two-step manual CAGEMATCH UI has separate neutral-card and notes-only actions', () => {
+  const editor = read('../assets/push2fast/card-admin-rc5.js');
+  assert.match(editor,/1\\. Card original — cole sem resultados/);
+  assert.match(editor,/2\\. Notas WON \\/ CAGEMATCH/);
+  assert.match(editor,/parseCagematchCardPaste\\(pasteInput\\.value,pasteClipboardHtml\\)/);
+  assert.match(editor,/parseCagematchRatingPaste\\(notePasteInput\\.value,notePasteClipboardHtml\\)/);
+  assert.match(editor,/matchCagematchRatingsToCard\\(stagedCardMatches,notes\\)/);
+  assert.match(editor,/ratingsOnly:true/);
+  assert.match(editor,/Salvar somente as notas/);
+  assert.match(editor,/Participantes, ordem e estrutura do card foram preservados/);
 });
