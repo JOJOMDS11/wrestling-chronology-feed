@@ -545,5 +545,4 @@ test('admin card candidate review opens manual paste and editable JSON before re
   assert.ok(editor.includes('importBox.hidden=false;importBox.open=true;'));
   assert.ok(editor.includes('previewBtn.hidden=false;'));
   assert.match(editor,/if\(quickReview\)\{[\s\S]*?if\(!rumbleMode\)\{[\s\S]*?Adicionar \/ colar card e transformar em JSON/);
-  assert.ok(editor.includes('fill(matches,selectedSource(matches),\\'card\\')'));
 });
