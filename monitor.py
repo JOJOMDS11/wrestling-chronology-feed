@@ -137,7 +137,7 @@ def evaluate_video_cards(page):
           card.getAttribute('title'), el.textContent];
         const title = choices.map(clean).find(x => x && !generic.has(x.toLowerCase())) || '';
         const context = clean(card.textContent).slice(0,320);
-        const durationMatch = context.match(/\\b(?:(\\d{1,2}):)?(\\d{1,2}):([0-5]\\d)\\b/);
+        const durationMatch = context.match(/\b(?:(\d{1,2}):)?(\d{1,2}):([0-5]\d)\b/);
         const duration = durationMatch ? durationMatch[0] : '';
         const durationSeconds = durationMatch ? Number(durationMatch[1] || 0) * 3600 + Number(durationMatch[2]) * 60 + Number(durationMatch[3]) : 0;
         result.push({videoId:id, url:`https://ok.ru/video/${id}`,
