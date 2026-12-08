@@ -206,6 +206,15 @@ export function parseCagematchCardPaste(text,html=''){
  }
  return best;
 }
+function cagematchPlainResultLabel(value){
+ const plain=String(value??'').replace(/\\&/g,'&');
+ return wikiResultToMatch(wikiClean(wikiMarkdownPlain(plain)
+  .replace(/\[([^\]]+)\]\((?:https?:\/\/[^)]+)\)/g,'$1')
+  .replace(/\s*[-–—|·]\s*TITLE\s+CHANGE(?:\s*!+)?\s*$/i,'')
+  .replace(/\s+\(\d{1,2}:\d{2}(?::\d{2})?\)\s*$/,'')
+  .replace(/\s+\(w\/[^)]*\)/gi,' ')
+  .replace(/\s+\(c\)/gi,' ')));
+}
 function cagematchTextParticipantNames(value){
  const plain=wikiClean(wikiMarkdownPlain(String(value??'').replace(/\\&/g,'&')
   .replace(/\\\*/g,'*'))
@@ -265,10 +274,7 @@ export function parseCagematchRatingPaste(text,html=''){
    const textNames=identity.names.length?identity.names:cagematchTextParticipantNames(raw);
    if(!identity.keys.length&&textNames.length<2)continue;
    const linkedNames=[...raw.matchAll(/\[([^\]]+)\]\((?:https?:\/\/[^)]+)\)/gi)].map(match=>match[1]);
-   const label=linkedNames.length?linkedNames.join(' vs. '):wikiResultToMatch(wikiClean(wikiMarkdownPlain(raw)
-    .replace(/\[([^\]]+)\]\((?:https?:\/\/[^)]+)\)/g,'$1')
-    .replace(/\s+\(\d{1,2}:\d{2}(?::\d{2})?\)\s*$/,'')
-    .replace(/\s*[-–—|·]\s*TITLE\s+CHANGE(?:\s*!+)?\s*$/i,'')));
+   const label=linkedNames.length?linkedNames.join(' vs. '):cagematchPlainResultLabel(raw);
    rows.push({...pending,label,_participantKeys:identity.keys,_participantNames:textNames});
    pending={};headingAfterLastMatch=false;
   }
