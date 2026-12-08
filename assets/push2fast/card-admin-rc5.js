@@ -496,7 +496,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
      if(active()){
       if(isNotesOnly){
        preview.replaceChildren(el('strong','Notas WON / CAGEMATCH salvas. Participantes, ordem e estrutura do card foram preservados.'));
-      }else{
+      }else if(!quickReview){
        stagedCardMatches=parsedMatches.map((item,index)=>{
         const original=stagedCardMatches[index],sameLabel=original&&String(original.label||'').trim()===String(item.label||'').trim();
         return {...item,...(sameLabel?{_participantKeys:original._participantKeys||[],_participantNames:original._participantNames||[]}: {})};
@@ -504,6 +504,8 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
        notesBox.hidden=false;
        pasteStatus.textContent='Card salvo com '+matches.length+' lutas. Agora use a etapa 2 para colar somente as notas WON / CAGEMATCH.';
        preview.replaceChildren(el('strong','Card salvo. A etapa 1 terminou; o card original está preservado.'),el('p','Cole agora a parte do CAGEMATCH com Matchguide Rating na etapa 2.'));
+      }else{
+       preview.replaceChildren(el('strong','Card salvo. A prévia manual foi confirmada.'),el('p','Os dados do candidato foram atualizados sem importar resultados ou vencedores.'));
       }
       await onSaved();
      }
@@ -523,7 +525,22 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   catch{inlineEditor.replaceChildren();}
  });
  importBox.append(pasteInput,pasteConvert,pasteStatus,notesBox,schema,inlineEditor,previewBtn,preview);panel.append(importBox);
- if(quickReview){importBox.hidden=true;previewBtn.hidden=true;panel.append(el('strong','Confira e edite a prévia antes de confirmar o card'),preview);}
+ if(quickReview){
+  importBox.hidden=true;previewBtn.hidden=true;
+  panel.append(el('strong','Confira e edite a prévia antes de confirmar o card'));
+  if(!rumbleMode){
+   const manualPaste=button('Adicionar / colar card e transformar em JSON',()=>{
+    importBox.hidden=false;importBox.open=true;
+    notesBox.hidden=true;
+    previewBtn.hidden=false;
+    manualPaste.hidden=true;
+    pasteInput.focus();
+   });
+   manualPaste.title='Abra a colagem manual para converter o card em JSON editável e gerar uma nova prévia.';
+   panel.append(manualPaste);
+  }
+  panel.append(preview);
+ }
 
  function renderMatchEditor(matches,target,quick=false){
   target.replaceChildren();
