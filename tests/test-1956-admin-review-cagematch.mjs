@@ -507,12 +507,12 @@ test('ratings-only CAGEMATCH matching refuses ambiguous and unmatched fights ins
 
 test('two-step manual CAGEMATCH UI has separate neutral-card and notes-only actions', () => {
   const editor = read('../assets/push2fast/card-admin-rc5.js');
-  assert.match(editor,/1\\. Card original — cole sem resultados/);
-  assert.match(editor,/2\\. Notas WON \\/ CAGEMATCH/);
-  assert.match(editor,/parseCagematchCardPaste\\(pasteInput\\.value,pasteClipboardHtml\\)/);
-  assert.match(editor,/parseCagematchRatingPaste\\(notePasteInput\\.value,notePasteClipboardHtml\\)/);
-  assert.match(editor,/matchCagematchRatingsToCard\\(stagedCardMatches,notes\\)/);
-  assert.match(editor,/ratingsOnly:true/);
-  assert.match(editor,/Salvar somente as notas/);
-  assert.match(editor,/Participantes, ordem e estrutura do card foram preservados/);
+  assert.ok(editor.includes('1. Card original — cole sem resultados'));
+  assert.ok(editor.includes('2. Notas WON / CAGEMATCH'));
+  assert.ok(editor.includes('parseCagematchCardPaste(pasteInput.value,pasteClipboardHtml)'));
+  assert.ok(editor.includes('parseCagematchRatingPaste(notePasteInput.value,notePasteClipboardHtml)'));
+  assert.ok(editor.includes('matchCagematchRatingsToCard(stagedCardMatches,notes)'));
+  assert.ok(editor.includes('ratingsOnly:true'));
+  assert.ok(editor.includes('Salvar somente as notas'));
+  assert.ok(editor.includes('Participantes, ordem e estrutura do card foram preservados'));
 });
