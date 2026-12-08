@@ -247,3 +247,28 @@ test('plain-text CAGEMATCH paste reads ratings after each result and matches the
   assert.deepEqual(applied.matches.map(row => row.cage), [8.53, 7.07]);
   assert.deepEqual(applied.matches.map(row => row.stars), [4.5, 4.75]);
 });
+
+
+test('plain-text CAGEMATCH paste also supports ratings before the next result', () => {
+  const paste = [
+    ':::: Matchguide Rating: 8.53 based on 876 votes. :: WON: ****1/2 ::::',
+    'AEW Continental Title Continental Challenge Cup Final Match',
+    'Jon Moxley (c) defeats Nigel McGuinness (17:12)',
+    ':::: Matchguide Rating: 7.07 based on 749 votes. :: WON: ****3/4 ::::',
+    'AEW International Title Three Way Match',
+    'Kazuchika Okada defeats Kyle Fletcher (c) and Konosuke Takeshita (13:13) - TITLE CHANGE !!!'
+  ].join('\n');
+
+  const notes = parseCagematchRatingPaste(paste);
+  assert.equal(notes.length, 2);
+  assert.deepEqual(notes.map(row => row.cage), [8.53, 7.07]);
+  assert.deepEqual(notes.map(row => row.cageVotes), [876, 749]);
+  assert.deepEqual(notes.map(row => row.stars), [4.5, 4.75]);
+
+  const applied = matchCagematchRatingsToCard([
+    { label: 'Jon Moxley vs. Nigel McGuinness' },
+    { label: 'Kazuchika Okada vs. Kyle Fletcher vs. Konosuke Takeshita' }
+  ], notes);
+  assert.equal(applied.matched, 2);
+  assert.deepEqual(applied.matches.map(row => row.cage), [8.53, 7.07]);
+});
