@@ -257,7 +257,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
  };
  const importBox=el('details','','jc-panel rc5-manual-card');
  importBox.append(el('summary','Importação manual assistida'));
- const source=field(importBox,'Fonte HTTPS conferida');source.type='url';
+ const source=field(importBox,'Fonte HTTPS conferida');source.type='url';source.value=event.cardSource||event.cagematchUrl||event.reference||'';
  const input=field(importBox,'Participantes, estipulações e notas (JSON)','textarea');
  input.placeholder='[{"label":"A vs. B","stipulation":"Luta individual","cage":7.5,"cageVotes":100,"cageSource":"https://www.cagematch.net/?id=111&nr=123"}]';input.rows=7;
  const pasteInput=field(importBox,'Texto copiado do CAGEMATCH ou Wikipedia','textarea');pasteInput.rows=8;
@@ -329,28 +329,56 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
  function renderMatchEditor(matches,target,quick=false){
   target.replaceChildren();
   const list=target.tagName==='OL'?target:el('ol');
-  if(target.tagName!=='OL')target.append(el('strong','Editar lutas antes de salvar'),list);
+  if(target.tagName!=='OL')target.append(el('strong','Prévia final do card — confira lutas, estipulações e notas'),list);
+  const wonLabel=value=>{
+   if(!Number.isFinite(Number(value)))return '';
+   const n=Number(value),whole=Math.floor(n+0.00001),fraction=Number((n-whole).toFixed(2));
+   const suffix=fraction===.25?'¼':fraction===.5?'½':fraction===.75?'¾':fraction?(' '+fraction.toFixed(2)):'';
+   return 'WON '+whole+suffix+'★';
+  };
+  const durationLabel=value=>{
+   if(!Number.isFinite(Number(value))||Number(value)<0)return '';
+   const seconds=Math.floor(Number(value)),hours=Math.floor(seconds/3600),minutes=Math.floor((seconds%3600)/60),rest=seconds%60;
+   return hours?hours+':'+String(minutes).padStart(2,'0')+':'+String(rest).padStart(2,'0'):minutes+':'+String(rest).padStart(2,'0');
+  };
   normalizeCardCandidateMatches(matches).forEach((match,index)=>{
-   const row=el('li'),ratings=[Number.isFinite(match.stars)?'WON '+match.stars+'★':'',Number.isFinite(match.cage)?'CAGEMATCH '+match.cage+'/10'+(Number.isFinite(match.cageVotes)?' ('+match.cageVotes+' votos)':''):''].filter(Boolean).join(' · '),line=el('span',match.label+(match.stipulation?' · '+match.stipulation:'')+(ratings?' · '+ratings:'')),edit=button('✎',()=>{
+   const row=el('li'),card=el('div','','rc5-import-preview-match');
+   card.append(el('strong',match.label));
+   if(match.stipulation)card.append(el('div','Estipulação: '+match.stipulation,'jc-note'));
+   const details=[
+    Number.isFinite(match.cage)?'CAGEMATCH '+Number(match.cage).toFixed(2)+'/10'+(Number.isFinite(match.cageVotes)?' · '+match.cageVotes+' votos':''):'',
+    wonLabel(match.stars),
+    durationLabel(match.duration)?'Duração '+durationLabel(match.duration):''
+   ].filter(Boolean);
+   if(details.length)card.append(el('div',details.join(' · '),'rc5-import-preview-notes'));
+   const line=card,edit=button('✎',()=>{
     const form=el('div','','rc5-inline-match-edit'),label=field(form,'Nome da luta'),stipulation=field(form,'Tipo / estipulação');
+    const cage=field(form,'Nota CAGEMATCH (0–10)'),votes=field(form,'Votos CAGEMATCH'),stars=field(form,'Estrelas WON');
     label.value=match.label;stipulation.value=match.stipulation||'';
+    cage.type='number';cage.min=0;cage.max=10;cage.step='.01';cage.value=Number.isFinite(match.cage)?match.cage:'';
+    votes.type='number';votes.min=0;votes.max=1000000;votes.step=1;votes.value=Number.isFinite(match.cageVotes)?match.cageVotes:'';
+    stars.type='number';stars.min=0;stars.max=5;stars.step='.25';stars.value=Number.isFinite(match.stars)?match.stars:'';
     const save=button('Salvar edição',()=>{
-     matches[index]={...matches[index],label:stripParticipantScoreMarkers(label.value),stipulation:stripParticipantScoreMarkers(stipulation.value)};
-     if(!matches[index].stipulation)delete matches[index].stipulation;
+     const updated={...matches[index],label:stripParticipantScoreMarkers(label.value),stipulation:stripParticipantScoreMarkers(stipulation.value)};
+     if(!updated.stipulation)delete updated.stipulation;
+     if(cage.value==='')delete updated.cage;else updated.cage=Number(cage.value);
+     if(votes.value==='')delete updated.cageVotes;else updated.cageVotes=Math.max(0,Math.floor(Number(votes.value)));
+     if(stars.value==='')delete updated.stars;else updated.stars=Number(stars.value);
+     matches[index]=updated;
      input.value=JSON.stringify(normalizeCardCandidateMatches(matches).map(m=>Object.fromEntries(['label','stipulation','duration','stars','source','cage','cageVotes','cageSource'].filter(k=>m[k]!==undefined).map(k=>[k,m[k]]))),null,2);
      renderMatchEditor(matches,target,quick);
-     preview.replaceChildren(el('p','Alteração aplicada à prévia. Confira o card atualizado antes de confirmar.','jc-note'));
-     previewBtn.click();
+     preview.replaceChildren(el('p','Alteração aplicada. Confira a prévia final antes de salvar.','jc-note'));
     });
     const cancel=button('Cancelar',()=>renderMatchEditor(matches,target,quick));
-    form.append(save,cancel);row.replaceChildren(line,form);
+    form.append(save,cancel);row.append(form);
    });
-   edit.setAttribute('aria-label','Editar luta '+(index+1));edit.title='Editar esta luta';row.append(line,edit);list.append(row);
+   edit.setAttribute('aria-label','Editar luta '+(index+1));edit.title='Editar luta, estipulação e notas';
+   row.append(line,edit);list.append(row);
   });
  }
  function fill(matches,url){
   importBox.open=true;complete.checked=false;complete.onchange();
-  source.value=url||'';
+  source.value=url||source.value.trim()||reference.value.trim()||event.cagematchUrl||event.reference||'';
   const normalized=normalizeCardCandidateMatches(matches);
   input.value=JSON.stringify(normalized.map(m=>Object.fromEntries(['label','stipulation','duration','stars','source','cage','cageVotes','cageSource'].filter(k=>m[k]!==undefined).map(k=>[k,m[k]]))),null,2);
   renderMatchEditor(normalized,inlineEditor,false);
