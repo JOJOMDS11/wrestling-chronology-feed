@@ -47,5 +47,26 @@ class ManualEventDeduplicationTests(unittest.TestCase):
         self.assertNotEqual(first, next_day)
 
 
+    def test_final_active_api_definition_uses_normalized_duplicate_guard(self):
+        create_functions = [
+            item for item in TREE.body
+            if isinstance(item, ast.FunctionDef) and item.name == "create_review_event"
+        ]
+        self.assertGreaterEqual(len(create_functions), 2)
+        self.assertIn("review_event_name_key", ast.unparse(create_functions[-1]))
+
+    def test_final_active_http_handler_derives_bilibili_url_on_approval(self):
+        handlers = [
+            item for item in TREE.body
+            if isinstance(item, ast.ClassDef) and item.name == "Handler"
+        ]
+        self.assertGreaterEqual(len(handlers), 2)
+        post = next(
+            item for item in handlers[-1].body
+            if isinstance(item, ast.FunctionDef) and item.name == "_post_legacy"
+        )
+        self.assertIn("approval_manual_url", ast.unparse(post))
+
+
 if __name__ == "__main__":
     unittest.main()
