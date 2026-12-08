@@ -102,7 +102,7 @@ test('localized CAGEMATCH matchguide URLs normalize to the canonical id=111 URL'
     ':::: [**Matchguide Rating: 7.00 based on 10 votes.**](https://www.cagematch.net/en/?id=111&nr=765432) ::::',
     'Singles Match',
     'A defeats B (10:00)'
-  ].join('\\n');
+  ].join('\n');
   const [row] = parseWikipediaCardPaste(input);
   assert.equal(row.cageSource, 'https://www.cagematch.net/?id=111&nr=765432');
 });
