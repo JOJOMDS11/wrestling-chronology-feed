@@ -8,6 +8,7 @@ on:
       - 'jojovendas/migrations/20261206_ppv_hidden_library_events.sql'
       - 'jojovendas/migrations/20261207_jojovendas_ppv_free_products.sql'
       - 'jojovendas/install-ppv-coverage.sh'
+      - 'jojovendas/install-tv-free-rescue.sh'
       - 'jojovendas/README-PPV-COVERAGE-INSTALL.md'
       - '.github/workflows/build-ppv-install-bundle.yml'
   workflow_dispatch:
@@ -29,8 +30,13 @@ jobs:
           chmod 0755 dist/jojo-ppv-coverage/install-ppv-coverage.sh
           cp jojovendas/migrations/20261206_ppv_hidden_library_events.sql dist/
           cp jojovendas/migrations/20261207_jojovendas_ppv_free_products.sql dist/
+          mkdir -p dist/jojo-tv-free-rescue
+          cp jojovendas/server.js dist/jojo-tv-free-rescue/server.js
+          cp jojovendas/install-tv-free-rescue.sh dist/jojo-tv-free-rescue/
+          chmod 0755 dist/jojo-tv-free-rescue/install-tv-free-rescue.sh
           cd dist
           zip -qr jojo-ppv-app-install.zip jojo-ppv-coverage
+          zip -qr jojo-tv-free-rescue-install.zip jojo-tv-free-rescue
       - uses: actions/upload-artifact@v4
         with:
           name: jojo-ppv-app-install
@@ -47,5 +53,11 @@ jobs:
         with:
           name: jojo-ppv-free-price-db-sql
           path: dist/20261207_jojovendas_ppv_free_products.sql
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jojo-tv-free-rescue-install
+          path: dist/jojo-tv-free-rescue-install.zip
           if-no-files-found: error
           retention-days: 30
