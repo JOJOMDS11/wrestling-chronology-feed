@@ -1,5 +1,5 @@
 import {mountSourceReview} from './admin-mega21.js?v=20261207cagematchfix1';
-import {mountCardsRC7} from './cards-admin-rc7.js?v=20261208cardstagesfix1';
+import {mountCardsRC7} from './cards-admin-rc7.js?v=20261208cardnotesbutton1';
 import {mountNotesRC6} from './notes-rc6.js?v=20261208admincardpaste2';
 import {openSync,queueCard} from './legend-sync.js?v=2026120242';
 // Functional navigation over the existing admin tools. No duplicate event handlers or data.
