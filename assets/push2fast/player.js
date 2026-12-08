@@ -3,7 +3,7 @@ import {mountShowSeen} from './seen22.js?v=2026120222';
 import {queueWatchSample} from './watch-samples.js?v=20116';
 import {dmEmbedConfig,startDmPoint} from './dm-sync-point.js?v=20116';
 import {partNumber,partTotal,coverage,choosePart,initialSource,sourceIdentity} from './multipart1943.js?v=20116';
-import {renderPartial} from './partial-matches.js?v=20261206playernotesupcoming1';
+import {renderPartial} from './partial-matches.js?v=20261208eventdelete1';
 import {configureCardButton} from './card-button.js?v=20116';
 import {dailymotionSpec,dmPlayback} from './dailymotion.js?v=20117';
 // JOJO PUSH 2 FAST — player

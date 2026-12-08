@@ -221,8 +221,8 @@ export async function renderPartial(R,r){let root=R.$('jl1921Partial'),empty=R.$
   refreshAfterPartial(R,r).catch(console.warn);
  });
  if(R.jojoIsAdmin()){const smart=el('details','','jc-panel');smart.append(el('summary','Smart Match · acompanhamento automático'));const smartInfo=el('p','Consultando fila…','jc-note');smart.append(smartInfo);root.append(smart);const refreshSmart=async()=>{try{const x=await api(R,'smart_status',{event_id:R.watchId(r)});if(!valid())return;const terms={pending:'Pendente',complete:'Completo',partial:'Parcial',published:'Publicado',saved:'Salva',review:'Revisão necessária',not_found:'Fonte não encontrada',waiting_authorized:'Aguardando fonte autorizada',catalogue_cover:'Gerenciada pelo catálogo',local_missing:'Sem nota local',done:'Consultado',working:'Em andamento',error:'Erro',deferred:'Adiado',preserved:'Preservado',local_review:'Revisão local'};const tr=v=>terms[v]||String(v||'Pendente');smartInfo.textContent=x.queued?'Card: '+tr(x.card)+' ('+tr(x.card_job)+') · WON: '+tr(x.won)+' · CAGEMATCH geral: '+tr(x.show)+' · Capa: '+tr(x.cover):'Este evento ainda não está na fila Smart Match.';if(x.cover_proposal?.reference&&safePhoto(x.cover_proposal.reference)&&!smart.querySelector('a'))smart.append(link('Conferir imagem candidata · '+x.cover_proposal.license,x.cover_proposal.reference));}catch(e){if(valid())smartInfo.textContent='Fila indisponível: '+e.message;}};smart.append(button('Atualizar situação',refreshSmart));smart.addEventListener('toggle',()=>{if(smart.open)refreshSmart()});const admin=el('div','','jl32-actions jl32-admin');const syncInfo=el('p','','jc-note');const sync=button('🔎 Notas locais / pesquisas grátis',()=>openSync(R,r,()=>renderPartial(R,r)));admin.append(sync,syncInfo,button('Gerenciar card e notas',()=>openSync(R,r,()=>renderPartial(R,r))));admin.append(button('+ Vincular luta individual',()=>openPartialEditor(R,{},r,()=>renderPartial(R,r))));
- const removeShow=button('🗑 Excluir show da Biblioteca',async()=>{
-  if(!valid()||!confirm('Excluir “'+r.title+'” da Biblioteca para todos os membros? O registro de origem e os históricos serão preservados; o show poderá ser restaurado pela administração.'))return;
+ const removeShow=button('🗑 Excluir evento (show/PPV)',async()=>{
+  if(!valid()||!confirm('Excluir “'+r.title+'” da Biblioteca para todos os membros? O evento some do catálogo, mas os registros de origem e históricos serão preservados. A administração poderá restaurá-lo.'))return;
   removeShow.disabled=true;
   try{
    const response=await fetch('https://jojovendas.vercel.app/api/library/catalog/hidden-events',{
@@ -234,11 +234,11 @@ export async function renderPartial(R,r){let root=R.$('jl1921Partial'),empty=R.$
    r._hidden=true;
    R.close?.();
    await R.pick(R.state.company);
-   const notice=document.createElement('p');notice.className='jc-note';notice.setAttribute('role','status');notice.textContent='Show excluído da Biblioteca para todos os membros. Registro e histórico preservados.';
+   const notice=document.createElement('p');notice.className='jc-note';notice.setAttribute('role','status');notice.textContent='Evento excluído da Biblioteca para todos os membros. Registros e histórico preservados.';
    document.body.append(notice);setTimeout(()=>notice.remove(),7000);
   }catch(error){if(valid())alert('Não foi possível excluir o show: '+error.message);removeShow.disabled=false;}
  },'act danger');
- admin.append(removeShow);
+ registry.append(removeShow);
  const restorePanel=el('details','','jc-panel'),restoreInfo=el('p','','jc-note'),restoreRows=el('div');
  restorePanel.append(el('summary','Restaurar shows excluídos da Biblioteca'),restoreInfo,button('Carregar shows excluídos',async()=>{
   restoreInfo.textContent='Consultando shows excluídos…';restoreRows.replaceChildren();
