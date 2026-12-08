@@ -7,6 +7,8 @@ on:
       - 'updates.json'
       - 'assets/push2fast/core.js'
       - 'api.py'
+      - '.github/scripts/jojo_sync.py'
+      - 'tests/test_bilibili_bv_approval.py'
       - 'assets/push2fast/admin-panels.js'
       - 'assets/push2fast/video-review-matching1946.mjs'
       - 'assets/push2fast/core.js'
@@ -20,6 +22,8 @@ on:
   pull_request:
     paths:
       - 'api.py'
+      - '.github/scripts/jojo_sync.py'
+      - 'tests/test_bilibili_bv_approval.py'
       - 'assets/push2fast/admin-panels.js'
       - 'assets/push2fast/video-review-matching1946.mjs'
       - 'assets/push2fast/core.js'
@@ -50,6 +54,8 @@ jobs:
           python-version: '3.11'
       - name: Test Google-indexed event research and multilingual dates
         run: python -m unittest discover -s tests -p 'test_event_research_1949.py' -v
+      - name: Test Bilibili BV approval and publication
+        run: python -m unittest discover -s tests -p 'test_bilibili_bv_approval.py' -v
       - name: Check Oracle API Python syntax
         run: |
           python -m py_compile api.py event_research1946.py
