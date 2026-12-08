@@ -195,10 +195,10 @@ test('full linked CAGEMATCH result paste applies ratings to an already linked pl
     ':::: [**Matchguide Rating: 6.43 based on 693 votes.**](https://www.cagematch.net/?id=111&nr=146195) :: **WON: \\*\\*\\*1/2** ::::',
     '**[AEW World Trios Title](https://www.cagematch.net/?id=5&nr=5548) Trios Roulette Royale Match**',
     '[Swerve Strickland](https://www.cagematch.net/?id=2&nr=12703&name=Swerve+Strickland) & [The New Level](https://www.cagematch.net/?id=28&nr=9622&name=The+New+Level) ([Austin Creed](https://www.cagematch.net/?id=2&nr=4955&name=Austin+Creed) & [Kofi](https://www.cagematch.net/?id=2&nr=3687&name=Kofi)) defeat [Adam Page](https://www.cagematch.net/?id=2&nr=11161&name=Adam+Page) & [Brodido](https://www.cagematch.net/?id=28&nr=13860&name=Brodido) ([Bandido](https://www.cagematch.net/?id=2&nr=16339&name=Bandido) & [Brody King](https://www.cagematch.net/?id=2&nr=18672&name=Brody+King)) (39:04) - **TITLE CHANGE !!!**',
-    ':::: [**Matchguide Rating: 9.68 based on 1283 votes.**](https://www.cagematch.net/?id=111&nr=146211) :: **WON: \\*\\*\\*\\*\\*\\*\\*1/2** ::::',
+    ':::: [**Matchguide Rating: 9.68 based on 1283 votes.**](https://www.cagematch.net/?id=111&nr=146211) :: **WON: \\*\\*\\*\\*\\*\\*1/2** ::::',
     '**[AEW World Title](https://www.cagematch.net/?id=5&nr=4331) Match**',
     '[Will Ospreay](https://www.cagematch.net/?id=2&nr=14028&name=Will+Ospreay) defeats [Kenny Omega](https://www.cagematch.net/?id=2&nr=2906&name=Kenny+Omega) (34:25) - **TITLE CHANGE !!!**'
-  ].join('\\n');
+  ].join('\n');
   const notes = parseWikipediaCardPaste(paste);
   assert.equal(notes.length, 2);
   assert.deepEqual(notes.map(row => row.cage), [6.43, 9.68]);
