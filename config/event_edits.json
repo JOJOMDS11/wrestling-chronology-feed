@@ -2175,7 +2175,7 @@
       "updatedAt": "2026-12-08T03:50:22Z"
     },
     "auto:wwe:2026-12-07:raw": {
-      "revision": 2,
+      "revision": 3,
       "removed": [],
       "added": [
         {
@@ -2185,13 +2185,21 @@
           "label": "Adição manual · okru",
           "part": 0,
           "partTotal": 0
+        },
+        {
+          "type": "okru",
+          "videoId": "18473914141280",
+          "url": "https://ok.ru/video/18473914141280",
+          "label": "Adição manual · okru",
+          "part": 0,
+          "partTotal": 0
         }
       ],
       "sourceThumbnails": {},
       "sourceParts": {},
       "sourceEmbeds": {},
       "thumbnailUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5hecMyELNeei6UeCCn_U4LcDyq62NouiGOzvpt67abgD4uaCWWJnRsZdg&s=10",
-      "updatedAt": "2026-12-08T13:46:56Z"
+      "updatedAt": "2026-12-08T20:10:04Z"
     }
   },
   "manualEvents": {
