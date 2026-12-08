@@ -25,6 +25,7 @@ const COMPANY_ALIASES={
  wxw:['wxw','westside xtreme wrestling'],
  mlw:['mlw','major league wrestling'],
  ovw:['ovw','ohio valley wrestling'],
+ lucha:['lucha underground'],
  pwg:['pwg','pro wrestling guerrilla']
 };
 const STOP_WORDS=new Set(['the','and','of','for','at','in','on','a','an','wrestling','event','show','ppv','ple','premium','live','pay','per','view','special','final','night','day']);
@@ -48,7 +49,7 @@ function toIsoDate(value){
 export function normalizeCagematchTop100(raw){
  const input=Array.isArray(raw)?raw:raw?.records;
  if(!Array.isArray(input))throw new Error('O JSON não contém a lista de eventos do CAGEMATCH.');
- if(input.length<10||input.length>100)throw new Error('A exportação precisa conter de 10 a 100 eventos do Top 100 PPVs.');
+ if(!input.length||input.length>100)throw new Error('A exportação precisa conter de 1 a 100 registros das estatísticas CAGEMATCH.');
  const seen=new Set(),records=[];
  for(const item of input){
   if(!item||typeof item!=='object')continue;
@@ -62,7 +63,7 @@ export function normalizeCagematchTop100(raw){
   seen.add(id);
   records.push({cagematchEventId:id,title,promotion,date,rating:Number(rating.toFixed(2)),votes,sourceUrl:'https://www.cagematch.net/?id=1&nr='+id});
  }
- if(records.length<10)throw new Error('A exportação não contém pelo menos 10 linhas válidas do CAGEMATCH.');
+ if(!records.length)throw new Error('A exportação não contém nenhuma linha válida das estatísticas CAGEMATCH.');
  return records;
 }
 function aliasesFor(company){return COMPANY_ALIASES[company]||[company];}
@@ -122,6 +123,15 @@ function hasSavedCagematchEventRating(item){
  }catch{return false;}
 }
 
+function cagematchStatsListName(raw){
+ const name=clean(raw?.list||'');
+ if(name&&!/^(?:wrestlers|cagematch|cagematch statistics|top lists?)$/i.test(name))return name;
+ try{
+  const page=new URL(String(raw?.pageUrl||'')).searchParams.get('page');
+  if(page)return 'CAGEMATCH Statistics · page '+page;
+ }catch{}
+ return 'CAGEMATCH Statistics';
+}
 function top100ProgressKey(listName){
  const slug=norm(listName||'Top 100 - only Pay Per Views').replace(/\s+/g,'-').slice(0,90)||'top-100';
  return 'jojo_cagematch_top100_saved_v1_'+slug;
@@ -255,20 +265,25 @@ export function selectCagematchTop100Candidates(records,catalogRows,existingRows
 }
 async function loadCatalog(R,records,status){
  const codes=[...new Set(records.map(record=>companyForRecord(record,R.codes||[])).filter(Boolean))];
- if(!codes.length)throw new Error('Nenhuma empresa do Top 100 corresponde às empresas disponíveis no catálogo.');
- const catalog=[];
- for(let index=0;index<codes.length;index++){
-  const code=codes[index];
-  if(status)status.textContent='Conferindo o acervo '+(R.names?.[code]||code)+' ('+(index+1)+'/'+codes.length+')…';
-  let rows=await R.fetchCompany(code);
-  if(typeof R.mergeUpdates==='function')rows=R.mergeUpdates(code,rows);
-  if(typeof R.mergeManualPpvs==='function')rows=R.mergeManualPpvs(code,rows);
-  for(const item of Array.isArray(rows)?rows:[]){
-   // Statistics rankings can include weekly TV, tournaments and specials, not just PPVs.
-   catalog.push({...item,_company:item._company||item.company||code});
+ if(!codes.length)throw new Error('Nenhuma empresa das estatísticas corresponde às empresas disponíveis no catálogo.');
+ let completed=0;
+ const groups=await Promise.all(codes.map(async code=>{
+  const name=R.names?.[code]||code;
+  if(status)status.textContent='Carregando catálogo '+name+'…';
+  try{
+   let rows=await R.fetchCompany(code);
+   if(typeof R.mergeUpdates==='function')rows=R.mergeUpdates(code,rows);
+   if(typeof R.mergeManualPpvs==='function')rows=R.mergeManualPpvs(code,rows);
+   // Keep the actual catalogue company; weekly shows, tournaments and specials are valid matches too.
+   return (Array.isArray(rows)?rows:[]).map(item=>({...item,_company:item._company||item.company||code}));
+  }catch(error){
+   throw new Error('Falha ao carregar o catálogo de '+name+': '+(error?.message||String(error))+' Nenhuma nota foi importada.');
+  }finally{
+   completed++;
+   if(status)status.textContent='Catálogos carregados: '+completed+'/'+codes.length+'…';
   }
- }
- return catalog;
+ }));
+ return groups.flat();
 }
 export async function syncCagematchEventThenSave(R,event,item){
  if(!event||!R?.jcMeta||!R?.jcCall||!R?.jojoAccount)throw new Error('Evento não localizado para sincronizar com a Oracle.');
@@ -338,8 +353,10 @@ export function mountCagematchTop100(R,host){
  fileLabel.append(file);status.setAttribute('role','status');status.setAttribute('aria-live','polite');
  tabs.append(scanTab,missingTab);scanPane.append(fileLabel,run,status,results);
  panel.append(title,hint,tabs,scanPane,missingPane);host.append(panel);
- const defaultListName='CAGEMATCH Statistics';
- let missingRows=loadCagematchTop100Missing(defaultListName),activeTab='scan';
+ const defaultListName='CAGEMATCH Statistics',lastListStorageKey='jojo_cagematch_stats_last_list_v1';
+ let initialListName=defaultListName;
+ try{initialListName=localStorage.getItem(lastListStorageKey)||defaultListName}catch{}
+ let missingRows=loadCagematchTop100Missing(initialListName),activeTab='scan';
  function drawMissing(){
   missingTab.textContent='Fora do acervo ('+missingRows.length+')';
   missingPane.replaceChildren(E('h4','Shows que não existem no acervo'));
@@ -391,7 +408,7 @@ export function mountCagematchTop100(R,host){
   R.jcRefreshSummaries?.(true);
   const remaining=Math.max(0,summary.eligibleTotal-saved);
   status.textContent='Lote finalizado: '+saved+' nota(s) geral(is) CAGEMATCH salva(s) · '+failed+' falha(s) · '+summary.alreadyRated+' já tinham nota e foram pulados · '+summary.notInCatalog+' não estão no acervo · '+(summary.lowVotes||0)+' com menos de '+CAGEMATCH_MIN_EVENT_VOTES+' votos (não importados) · '+(summary.ambiguous+summary.scanAmbiguous)+' ambiguidades ignoradas · '+summary.unavailable+' validações indisponíveis.'+(summary.missingPersistenceWarning?' AVISO: a aba Fora do acervo não pôde ser salva neste navegador.':'')+(progressWarning?' AVISO: o progresso não pôde ser salvo neste navegador; o próximo lote consultará a Oracle novamente.':'')+
-   (remaining?' Há até '+remaining+' PPVs ainda elegíveis; clique em “Conferir próximos 20 shows” para continuar.':' Top 100 esgotado: não há mais PPVs seguros para conferir.');
+   (remaining?' Há até '+remaining+' eventos ainda elegíveis; clique em “Conferir próximos 20 shows” para continuar.':' Top 100 esgotado para esta lista: não há mais eventos seguros para conferir.');
   approve.remove();
   busy=false;run.disabled=!file.files?.length;
  }
@@ -403,7 +420,11 @@ export function mountCagematchTop100(R,host){
   try{
    const raw=JSON.parse(await selectedFile.text());
    const records=normalizeCagematchTop100(raw);
-   const listName=String(raw?.list||raw?.source||'Top 100 - only Pay Per Views');
+   const listName=cagematchStatsListName(raw);
+   try{localStorage.setItem(lastListStorageKey,listName)}catch{}
+   missingRows=loadCagematchTop100Missing(listName);
+   drawMissing();
+   missingTab.textContent='Fora do acervo ('+missingRows.length+')';
    const savedIds=seedPreviouslySavedPageFourBatch(raw,records);
    status.textContent='Progresso desta lista: '+savedIds.size+' IDs CAGEMATCH já salvos neste navegador. Conferindo '+records.length+' registros…';
    const existing=await R.jojoAccount('community_rc9_ratings_rows');
@@ -420,7 +441,7 @@ export function mountCagematchTop100(R,host){
    batch.events=next.events;batch.remoteAlreadyRated=next.remoteSaved;batch.alreadyRated+=next.remoteSaved;
    batch.eligibleTotal=Math.max(0,batch.allEvents.length-next.remoteSaved);
    if(!batch.events.length){
-    status.textContent='Top 100 conferido: '+batch.alreadyRated+' já tinham nota geral CAGEMATCH · '+batch.notInCatalog+' não estão no acervo · '+batch.ambiguous+' correspondência(s) ambígua(s). Não há novos PPVs seguros para importar.'+(batch.missingPersistenceWarning?' AVISO: a aba Fora do acervo não pôde ser salva neste navegador.':'');
+    status.textContent='Estatísticas CAGEMATCH conferidas: '+batch.alreadyRated+' já tinham nota geral CAGEMATCH · '+batch.notInCatalog+' não estão no acervo · '+batch.ambiguous+' correspondência(s) ambígua(s). Não há novos PPVs seguros para importar.'+(batch.missingPersistenceWarning?' AVISO: a aba Fora do acervo não pôde ser salva neste navegador.':'');
     if(batch.ambiguous)results.append(E('p','Os casos ambíguos foram pulados para não vincular nota ao evento errado.','jc-note'));
     return;
    }

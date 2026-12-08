@@ -1,7 +1,7 @@
 // Runtime cache keys include the current synchronous Ratings publication flow and retry-safe checks.
 import {selectiveCompanies} from './selective40.js?v=20261206selective404fix1';
 import {installSpoilerGuard} from './spoiler32.js?v=20261207wikicardpaste1';
-import {mountAdmin1937} from './admin1937.js?v=20261207cagematchstats2';
+import {mountAdmin1937} from './admin1937.js?v=20261207cagematchfix1';
 import {installShare,incomingLink} from './share.js?v=20116';
 import {installGarimpo} from './garimpo.js?v=20261207storegarimpo53';
 import {installPartial} from './partial-matches.js?v=20261207storegarimpo53';
@@ -9,10 +9,10 @@ import {installCompleteness,installAuditFilters} from './completeness.js?v=20261
 import {install20} from './jojo20.js?v=2026120401';
 import {create_home} from './home.js?v=20261205configpaths1';
 import {create_player} from './player.js?v=20261206playernotesupcoming1';
-import {create_catalogue} from './catalogue.js?v=20261206playernotesupcoming1';
+import {create_catalogue} from './catalogue.js?v=20261207cagematchfix1';
 import {create_editor_audit} from './editor-audit.js?v=20261206ppvmissingeditor1';
 import {create_live} from './live.js?v=20261207storegarimpo53';
-import {create_account} from './account.js?v=20261207cagematchbatch2';
+import {create_account} from './account.js?v=20261207cagematchfix1';
 import {create_community} from './community.js?v=20261207wikicardpaste1';
 
 (function(){'use strict';
@@ -780,7 +780,7 @@ const pfBRDate=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',yea
 const pfBRDateTime=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'});
 function pfLimited(task){return new Promise((resolve,reject)=>{pfNetworkQueue.push({task,resolve,reject});pfDrain()})}
 function pfDrain(){while(pfNetworkActive<3&&pfNetworkQueue.length){let j=pfNetworkQueue.shift();pfNetworkActive++;Promise.resolve().then(j.task).then(j.resolve,j.reject).finally(()=>{pfNetworkActive--;pfDrain()})}}
-function pfReadJson(url,options={}){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),options.timeout||15000);return fetch(url,{cache:options.cache||'no-cache',credentials:options.credentials||'same-origin',signal:ctl.signal}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).finally(()=>clearTimeout(t))}
+function pfReadJson(url,options={}){const timeout=options.timeout||15000,ctl=new AbortController();let timedOut=false;const t=setTimeout(()=>{timedOut=true;ctl.abort()},timeout);return fetch(url,{cache:options.cache||'no-cache',credentials:options.credentials||'same-origin',signal:ctl.signal}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).catch(error=>{if(timedOut)throw Error('Tempo limite de '+Math.ceil(timeout/1000)+'s ao carregar o catálogo: '+url);throw error}).finally(()=>clearTimeout(t))}
 var pfConfig=null,pfConfigJob=null,pfConfigAt=0;
 function pfMonitorConfig(){if(pfConfig&&Date.now()-pfConfigAt<60000)return Promise.resolve(pfConfig);if(!pfConfigJob)pfConfigJob=pfReadJson('https://jojomds11.github.io/wrestling-chronology-feed/config/monitor_api.json',{timeout:10000,credentials:'omit',cache:'no-store'}).then(d=>{pfConfig=d;pfConfigAt=Date.now();return d}).finally(()=>{pfConfigJob=null});return pfConfigJob}
 function pfLoadHomeIndex(){if(pfHomeIndex)return Promise.resolve(pfHomeIndex);if(!pfHomeIndexJob)pfHomeIndexJob=pfReadJson('./assets/fast-home.json').then(d=>{if(d.schema!==1||!mainCodes.filter(c=>c!=='stardom').every(c=>Array.isArray(d.companies?.[c])))throw Error('Índice rápido incompatível');pfHomeIndex={...d.companies,stardom:d.companies.stardom||[],...Object.fromEntries(Object.keys(selectiveCompanies).map(c=>[c,[]]))};jojoUpdateFavoriteCompanyBadges(pfHomeIndex);return pfHomeIndex}).finally(()=>{pfHomeIndexJob=null});return pfHomeIndexJob}

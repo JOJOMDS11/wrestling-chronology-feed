@@ -6,7 +6,7 @@ import { normalizeCardCandidateMatches, parseWikipediaCardPaste } from '../asset
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 
-test('CAGEMATCH export accepts the 10–100 record browser format and normalizes its dates', () => {
+test('CAGEMATCH export accepts statistics pages with 1–100 records and normalizes their dates', () => {
   const records = Array.from({length:10},(_,i)=>({
     cagematchEventId:String(1000+i),title:'PPV Event '+i,promotion:'WWE',
     date:'01.01.2025',rating:'8,25',votes:'1500'
@@ -17,6 +17,34 @@ test('CAGEMATCH export accepts the 10–100 record browser format and normalizes
   assert.equal(normalized[0].date,'01.01.2025');
   assert.equal(normalized[0].rating,8.25);
   assert.equal(normalized[0].sourceUrl,'https://www.cagematch.net/?id=1&nr=1000');
+});
+
+test('CAGEMATCH statistics export accepts a single valid record from a short category page', () => {
+  const normalized = normalizeCagematchTop100({
+    source:'CAGEMATCH',
+    list:'Wrestlers',
+    pageUrl:'https://www.cagematch.net/?id=1&view=statistics&page=10',
+    records:[{
+      cagematchEventId:'161446',title:'Lucha Underground #3.20 - All Night Long',
+      promotion:'Lucha Underground',date:'24.04.2016',rating:9.29,votes:54
+    }]
+  });
+  assert.equal(normalized.length,1);
+  assert.equal(normalized[0].cagematchEventId,'161446');
+  assert.equal(normalized[0].rating,9.29);
+});
+
+test('Statistics from Lucha Underground are matched to the Lucha catalogue', () => {
+  const records=[{
+    cagematchEventId:'161446',title:'Lucha Underground #3.20 - All Night Long',
+    promotion:'Lucha Underground',date:'24.04.2016',rating:9.29,votes:54
+  }];
+  const catalogue=[{
+    id:'lucha:s03e20',company:'lucha',_company:'lucha',
+    title:'Lucha Underground #3.20 - All Night Long',date:'2016-04-24'
+  }];
+  const result=selectCagematchTop100Candidates(records,catalogue,[],['lucha'],20);
+  assert.deepEqual(result.events.map(item=>item.id),['lucha:s03e20']);
 });
 
 test('Top 100 matching searches the Library first and skips only existing CAGEMATCH event notes', () => {
