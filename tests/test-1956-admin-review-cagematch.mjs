@@ -378,11 +378,13 @@ test('manual CAGEMATCH card import uses approval as confirmation without asking 
   const editor = read('../assets/push2fast/card-admin-rc5.js');
   assert.doesNotMatch(editor, /Conferi que a fonte contém o card integral/);
   assert.doesNotMatch(editor, /Total de lutas confirmado pela fonte/);
-  assert.match(editor, /const draft=\{id:event\.id,source:sourceUrl,matches,complete:true,expected:matches\.length\}/);
-  assert.match(editor, /Aprovar e salvar card/);
+  assert.match(editor, /const draft=\{id:event\.id,source:sourceUrl,matches,complete:true,expected:matches\.length,\.\.\.\(isNotesOnly/);
+  assert.match(editor, /Salvar card/);
+  assert.match(editor, /Salvar somente as notas/);
   assert.match(editor, /community_rc5_approve/);
   assert.doesNotMatch(editor, /Fonte HTTPS conferida|durationLabel|Duração /);
-  assert.match(editor, /const sourceUrl=selectedSource\(parsedMatches\)/);
+  assert.match(editor, /selectedSource\(parsedMatches\)/);
+  assert.match(editor, /pasteInput\?\.value/);
   assert.match(editor, /match\.cageSource=sourceUrl/);
   assert.match(editor, /match\.source=match\.cageSource\|\|sourceUrl/);
   assert.match(editor, /const \{duration,...rest\}=item/);
@@ -396,7 +398,7 @@ test('Royal Rumble curator hides participant rows and keeps the approval flow ex
   assert.match(cards,/mountCardAdmin\(R,inspector/);
   assert.match(cards,/quickReview:true/);
   assert.doesNotMatch(cards,/showModal\(|document\.body\.append\(dialog/);
-  assert.match(cards,/card-admin-rc5\.js\?v=20261208eventcardtabsfix1/);
+  assert.match(cards,/card-admin-rc5\.js\?v=20261208cardnotes2step1/);
   assert.match(cards,/initialMatches:matches,initialSource:d\.source,rumbleMode:isRumble/);
   assert.match(cards,/nomes de participantes e linhas com spoilers foram ocultados/);
   assert.match(cards,/Detalhes de participantes ocultados para evitar spoilers da Royal Rumble/);
