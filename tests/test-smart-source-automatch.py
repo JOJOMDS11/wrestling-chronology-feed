@@ -6,6 +6,9 @@ ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("jojo_sync_smart", ROOT / ".github" / "scripts" / "jojo_sync.py")
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
+monitor_spec = importlib.util.spec_from_file_location('root_monitor_smart', ROOT / 'monitor.py')
+monitor_module = importlib.util.module_from_spec(monitor_spec)
+monitor_spec.loader.exec_module(monitor_module)
 
 NOW = datetime(2026, 12, 8, 12, 0, tzinfo=timezone.utc)
 
@@ -139,3 +142,16 @@ def test_source_form_and_scanner_expose_the_smart_metadata_contract():
     assert "reviewSourceSmartTargets" in index
     assert "Buscar posts novos agora" in index
     assert "Publicar aprovações e Smart" in index
+
+
+
+def test_okru_discovery_retains_a_full_show_duration_for_smart_checks():
+    rows = monitor_module.unique_rows([{
+        "videoId": "18339568487008",
+        "title": "WWE RAW 2026.12.07",
+        "context": "WWE RAW 2026.12.07 · 2:15:00",
+        "duration": "2:15:00",
+        "durationSeconds": 8100,
+    }])
+    assert rows[0]["duration"] == "2:15:00"
+    assert rows[0]["durationSeconds"] == 8100
