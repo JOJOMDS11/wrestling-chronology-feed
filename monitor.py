@@ -136,8 +136,12 @@ def evaluate_video_cards(page):
           heading?.getAttribute('title'), heading?.textContent,
           card.getAttribute('title'), el.textContent];
         const title = choices.map(clean).find(x => x && !generic.has(x.toLowerCase())) || '';
+        const context = clean(card.textContent).slice(0,320);
+        const durationMatch = context.match(/\\b(?:(\\d{1,2}):)?(\\d{1,2}):([0-5]\\d)\\b/);
+        const duration = durationMatch ? durationMatch[0] : '';
+        const durationSeconds = durationMatch ? Number(durationMatch[1] || 0) * 3600 + Number(durationMatch[2]) * 60 + Number(durationMatch[3]) : 0;
         result.push({videoId:id, url:`https://ok.ru/video/${id}`,
-                     title:title.slice(0,220), context:clean(card.textContent).slice(0,320)});
+                     title:title.slice(0,220), context, duration, durationSeconds});
       }
       return result;
     }''')
@@ -178,9 +182,15 @@ def unique_rows(rows):
         context = str(entry.get('context') or '')[:320]
         if vid not in result:
             result[vid] = {'videoId': vid, 'url': f'https://ok.ru/video/{vid}',
-                           'title': title, 'context': context}
-        elif title and not result[vid]['title']:
-            result[vid].update(title=title, context=context)
+                           'title': title, 'context': context,
+                           'duration': str(entry.get('duration') or ''),
+                           'durationSeconds': int(entry.get('durationSeconds') or 0)}
+        else:
+            if title and not result[vid]['title']:
+                result[vid].update(title=title, context=context)
+            if entry.get('durationSeconds') and not result[vid].get('durationSeconds'):
+                result[vid].update(duration=str(entry.get('duration') or ''),
+                                   durationSeconds=int(entry.get('durationSeconds') or 0))
     return list(result.values())[:MAX_LINKS_PER_PROFILE]
 
 
@@ -415,7 +425,9 @@ def build_report(config, updates, old_candidates, old_status, probe, gh=None, in
                     continue
                 new_count += 1
                 known[key] = {'videoId': vid, 'platform': entry_platform, 'url': entry.get('url', ''),
-                    'title': title, 'duration': entry.get('duration', ''), 'publishedAt': entry.get('publishedAt'),
+                    'title': title, 'duration': entry.get('duration', ''),
+                    'durationSeconds': int(entry.get('durationSeconds') or 0),
+                    'publishedAt': entry.get('publishedAt'), 'discoveredAt': checked_at,
                     'origin': item.get('id', entry_platform), 'sourceProfiles': [item.get('id')],
                     'review': 'pendente', 'videoKind': classify_video_kind(title),
                     'possibleEventIds': suggest_events(title, events)}
@@ -428,6 +440,8 @@ def build_report(config, updates, old_candidates, old_status, probe, gh=None, in
                     current['videoKind'] = classify_video_kind(title)
                     current['possibleEventIds'] = suggest_events(title, events)
                 if entry.get('duration') and not current.get('duration'): current['duration'] = entry.get('duration')
+                if entry.get('durationSeconds') and not current.get('durationSeconds'):
+                    current['durationSeconds'] = int(entry.get('durationSeconds') or 0)
                 if entry.get('publishedAt') and (not current.get('publishedAt') or entry.get('publishedAt') > current.get('publishedAt')):
                     current['publishedAt'] = entry.get('publishedAt')
             known[key]['videoKind'] = known[key].get('videoKind') or classify_video_kind(title)
