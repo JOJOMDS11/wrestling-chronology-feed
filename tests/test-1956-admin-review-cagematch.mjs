@@ -382,7 +382,7 @@ test('manual CAGEMATCH card import uses approval as confirmation without asking 
   assert.match(editor, /Aprovar e salvar card/);
   assert.match(editor, /community_rc5_approve/);
   assert.doesNotMatch(editor, /Fonte HTTPS conferida|durationLabel|Duração /);
-  assert.match(editor, /const sourceUrl=selectedSource\(\)/);
+  assert.match(editor, /const sourceUrl=selectedSource\(parsedMatches\)/);
   assert.match(editor, /match\.cageSource=sourceUrl/);
   assert.match(editor, /match\.source=match\.cageSource\|\|sourceUrl/);
   assert.match(editor, /const \{duration,...rest\}=item/);
@@ -396,7 +396,7 @@ test('Royal Rumble curator hides participant rows and keeps the approval flow ex
   assert.match(cards,/mountCardAdmin\(R,inspector/);
   assert.match(cards,/quickReview:true/);
   assert.doesNotMatch(cards,/showModal\(|document\.body\.append\(dialog/);
-  assert.match(cards,/card-admin-rc5\.js\?v=20261208cagematchapproval2/);
+  assert.match(cards,/card-admin-rc5\.js\?v=20261208eventcardtabsfix1/);
   assert.match(cards,/initialMatches:matches,initialSource:d\.source,rumbleMode:isRumble/);
   assert.match(cards,/nomes de participantes e linhas com spoilers foram ocultados/);
   assert.match(cards,/Detalhes de participantes ocultados para evitar spoilers da Royal Rumble/);
@@ -409,4 +409,36 @@ test('Royal Rumble curator hides participant rows and keeps the approval flow ex
   assert.match(editor,/if\(rumbleMode\)/);
   assert.match(editor,/detalhes ocultos para evitar spoilers/i);
   assert.match(editor,/Detalhes de participantes ocultados para evitar spoilers da Royal Rumble/);
+});
+
+
+test('event card view keeps only note lookup and date correction; management actions stay in manager tab', () => {
+  const community = read('../assets/push2fast/community.js');
+  const editor = read('../assets/push2fast/card-admin-rc5.js');
+  const view = community.slice(community.indexOf('function jcShowEvent'), community.indexOf('function jcEditCard'));
+  assert.ok(view.includes('Buscar notas das lutas (WON + CAGEMATCH)'));
+  assert.ok(view.includes('Corrigir data do evento'));
+  assert.ok(view.includes('Gerenciar card'));
+  assert.equal(view.includes('Atualizar card / notas'), false);
+  assert.equal(view.includes('Registrar nota geral CAGEMATCH'), false);
+  assert.ok(view.includes("switchView('admin')"));
+  for (const label of [
+    'Buscar notas das lutas (WON + CAGEMATCH)',
+    'Buscar card',
+    'Buscar nota do show (CAGEMATCH)',
+    'Consultar card e notas locais',
+    'Editar card existente',
+    'Procurar vídeos das lutas no Garimpo',
+    'Importação manual assistida'
+  ]) assert.ok(editor.includes(label), 'missing manager action: ' + label);
+});
+
+test('manual preview resolves source from event CAGEMATCH metadata or pasted HTTPS links', () => {
+  const editor = read('../assets/push2fast/card-admin-rc5.js');
+  assert.ok(editor.includes('event.cage?.reference'));
+  assert.ok(editor.includes('event.official_url'));
+  assert.ok(editor.includes('R.JC?.meta?.official_url'));
+  assert.ok(editor.includes('selectedSource(parsedMatches)'));
+  assert.ok(editor.includes('clipboardLinks'));
+  assert.ok(editor.includes('source:sourceUrl'));
 });
