@@ -329,7 +329,12 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
  function renderMatchEditor(matches,target,quick=false){
   target.replaceChildren();
   const list=target.tagName==='OL'?target:el('ol');
-  if(target.tagName!=='OL')target.append(el('strong','Prévia final do card — confira lutas, estipulações e notas'),list);
+  if(target.tagName!=='OL'){
+   const meta=[event.title||event.name,event.company||event._company,event.date].filter(Boolean).join(' · ');
+   target.append(el('strong','Prévia final do card — confira lutas, estipulações e notas'));
+   if(meta)target.append(el('p',meta,'jc-note'));
+   target.append(list);
+  }
   const wonLabel=value=>{
    if(!Number.isFinite(Number(value)))return '';
    const n=Number(value),whole=Math.floor(n+0.00001),fraction=Number((n-whole).toFixed(2));
