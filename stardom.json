@@ -3401,6 +3401,83 @@
         "sources": []
       },
       {
+        "id": "stardom:2026-10-02:stardom-in-sakae-2026-oct-day1",
+        "company": "stardom",
+        "date": "2026-10-02",
+        "year": 2026,
+        "title": "STARDOM in SAKAE 2026 Oct. ～Day1～",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202610",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-10-03:stardom-in-sakae-2026-oct-day2",
+        "company": "stardom",
+        "date": "2026-10-03",
+        "year": 2026,
+        "title": "STARDOM in SAKAE 2026 Oct. ～Day2～",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202610",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-10-04:stardom-in-shizuoka-2026-oct",
+        "company": "stardom",
+        "date": "2026-10-04",
+        "year": 2026,
+        "title": "STARDOM in SHIZUOKA 2026 Oct.",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202610",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-10-10:stardom-in-chiba-2026-oct",
+        "company": "stardom",
+        "date": "2026-10-10",
+        "year": 2026,
+        "title": "STARDOM in CHIBA 2026 Oct.",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202610",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-10-11:stardom-in-korakuen-2026-oct",
+        "company": "stardom",
+        "date": "2026-10-11",
+        "year": 2026,
+        "title": "STARDOM in KORAKUEN 2026 Oct.",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202610",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-10-12:stardom-in-kofu-2026-oct",
+        "company": "stardom",
+        "date": "2026-10-12",
+        "year": 2026,
+        "title": "STARDOM in KOFU 2026 Oct.",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202610",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-10-17:stardom-in-sagae-2026-oct",
+        "company": "stardom",
+        "date": "2026-10-17",
+        "year": 2026,
+        "title": "STARDOM in SAGAE 2026 Oct.",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202610",
+        "provisional": false,
+        "sources": []
+      },
+      {
         "id": "stardom:2026-10-18:path-of-thunder-2026",
         "company": "stardom",
         "date": "2026-10-18",
@@ -3422,6 +3499,61 @@
         "status": "awaiting_video"
       },
       {
+        "id": "stardom:2026-10-18:stardom-path-of-thunder-2026",
+        "company": "stardom",
+        "date": "2026-10-18",
+        "year": 2026,
+        "title": "STARDOM Path of Thunder 2026",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202610",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-10-20:stardom-nighter-in-korakuen-2026-oct-1",
+        "company": "stardom",
+        "date": "2026-10-20",
+        "year": 2026,
+        "title": "STARDOM NIGHTER in KORAKUEN 2026 Oct.1",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202610",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-10-27:stardom-nighter-in-korakuen-2026-oct-2",
+        "company": "stardom",
+        "date": "2026-10-27",
+        "year": 2026,
+        "title": "STARDOM NIGHTER in KORAKUEN 2026 Oct.2",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202610",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-10-29:stardom-crimson-nightmare-2026",
+        "company": "stardom",
+        "date": "2026-10-29",
+        "year": 2026,
+        "title": "STARDOM CRIMSON NIGHTMARE 2026",
+        "show": "Turnê",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202610",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-11-01:16",
+        "company": "stardom",
+        "date": "2026-11-01",
+        "year": 2026,
+        "title": "第16回 ゴッデス・オブ・スターダム ～タッグリーグ開幕戦～",
+        "show": "Torneio",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202611",
+        "provisional": false,
+        "sources": []
+      },
+      {
         "id": "stardom:2026-11-01:16th-goddesses-of-stardom-tag-league-opening-night",
         "company": "stardom",
         "date": "2026-11-01",
@@ -3429,6 +3561,17 @@
         "title": "16th GODDESSES OF STARDOM Tag League — Opening Night",
         "show": "Torneio",
         "official_url": "https://wwr-stardom.com/schedule/?ym=202611",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-11-03:16-in-numazu",
+        "company": "stardom",
+        "date": "2026-11-03",
+        "year": 2026,
+        "title": "第16回 ゴッデス・オブ・スターダム ～タッグリーグ戦～ in NUMAZU",
+        "show": "Torneio",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202611",
         "provisional": false,
         "sources": []
       },
@@ -3444,6 +3587,17 @@
         "sources": []
       },
       {
+        "id": "stardom:2026-11-08:16-in-takasaki",
+        "company": "stardom",
+        "date": "2026-11-08",
+        "year": 2026,
+        "title": "第16回 ゴッデス・オブ・スターダム ～タッグリーグ戦～ in TAKASAKI",
+        "show": "Torneio",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202611",
+        "provisional": false,
+        "sources": []
+      },
+      {
         "id": "stardom:2026-11-08:16th-goddesses-of-stardom-tag-league-takasaki",
         "company": "stardom",
         "date": "2026-11-08",
@@ -3451,6 +3605,17 @@
         "title": "16th GODDESSES OF STARDOM Tag League — TAKASAKI",
         "show": "Torneio",
         "official_url": "https://wwr-stardom.com/schedule/?ym=202611",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-11-11:16-in-korakuen-vol-1",
+        "company": "stardom",
+        "date": "2026-11-11",
+        "year": 2026,
+        "title": "第16回 ゴッデス・オブ・スターダム ～タッグリーグ戦～ in KORAKUEN vol.1",
+        "show": "Torneio",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202611",
         "provisional": false,
         "sources": []
       },
@@ -3466,6 +3631,17 @@
         "sources": []
       },
       {
+        "id": "stardom:2026-11-14:16-in-matsuyama-ehime",
+        "company": "stardom",
+        "date": "2026-11-14",
+        "year": 2026,
+        "title": "第16回 ゴッデス・オブ・スターダム ～タッグリーグ戦～ in MATSUYAMA-EHIME",
+        "show": "Torneio",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202611",
+        "provisional": false,
+        "sources": []
+      },
+      {
         "id": "stardom:2026-11-14:16th-goddesses-of-stardom-tag-league-matsuyama-ehime",
         "company": "stardom",
         "date": "2026-11-14",
@@ -3473,6 +3649,17 @@
         "title": "16th GODDESSES OF STARDOM Tag League — MATSUYAMA-EHIME",
         "show": "Torneio",
         "official_url": "https://wwr-stardom.com/schedule/?ym=202611",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-11-15:16-in-kochi",
+        "company": "stardom",
+        "date": "2026-11-15",
+        "year": 2026,
+        "title": "第16回 ゴッデス・オブ・スターダム ～タッグリーグ戦～ in KOCHI",
+        "show": "Torneio",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202611",
         "provisional": false,
         "sources": []
       },
@@ -3488,6 +3675,17 @@
         "sources": []
       },
       {
+        "id": "stardom:2026-11-18:16-in-korakuen-vol-2",
+        "company": "stardom",
+        "date": "2026-11-18",
+        "year": 2026,
+        "title": "第16回 ゴッデス・オブ・スターダム ～タッグリーグ戦～ in KORAKUEN vol.2",
+        "show": "Torneio",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202611",
+        "provisional": false,
+        "sources": []
+      },
+      {
         "id": "stardom:2026-11-18:16th-goddesses-of-stardom-tag-league-korakuen-vol-2",
         "company": "stardom",
         "date": "2026-11-18",
@@ -3495,6 +3693,17 @@
         "title": "16th GODDESSES OF STARDOM Tag League — KORAKUEN vol.2",
         "show": "Torneio",
         "official_url": "https://wwr-stardom.com/schedule/?ym=202611",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-11-21:16-in-akita",
+        "company": "stardom",
+        "date": "2026-11-21",
+        "year": 2026,
+        "title": "第16回 ゴッデス・オブ・スターダム ～タッグリーグ戦～ in AKITA",
+        "show": "Torneio",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202611",
         "provisional": false,
         "sources": []
       },
@@ -3510,6 +3719,17 @@
         "sources": []
       },
       {
+        "id": "stardom:2026-11-22:16-in-fukushima",
+        "company": "stardom",
+        "date": "2026-11-22",
+        "year": 2026,
+        "title": "第16回 ゴッデス・オブ・スターダム ～タッグリーグ戦～ in FUKUSHIMA",
+        "show": "Torneio",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202611",
+        "provisional": false,
+        "sources": []
+      },
+      {
         "id": "stardom:2026-11-22:16th-goddesses-of-stardom-tag-league-fukushima",
         "company": "stardom",
         "date": "2026-11-22",
@@ -3517,6 +3737,17 @@
         "title": "16th GODDESSES OF STARDOM Tag League — FUKUSHIMA",
         "show": "Torneio",
         "official_url": "https://wwr-stardom.com/schedule/?ym=202611",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-11-23:16-in-koriyama",
+        "company": "stardom",
+        "date": "2026-11-23",
+        "year": 2026,
+        "title": "第16回 ゴッデス・オブ・スターダム ～タッグリーグ戦～ in KORIYAMA",
+        "show": "Torneio",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202611",
         "provisional": false,
         "sources": []
       },
@@ -3543,6 +3774,28 @@
         "sources": []
       },
       {
+        "id": "stardom:2026-11-28:80-16-in-okazaki",
+        "company": "stardom",
+        "date": "2026-11-28",
+        "year": 2026,
+        "title": "(公財)岡崎市スポーツ協会創立80周年記念　第16回 ゴッデス・オブ・スターダム ～タッグリーグ戦～ in OKAZAKI",
+        "show": "Torneio",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202611",
+        "provisional": false,
+        "sources": []
+      },
+      {
+        "id": "stardom:2026-11-29:16",
+        "company": "stardom",
+        "date": "2026-11-29",
+        "year": 2026,
+        "title": "第16回 ゴッデス・オブ・スターダム ～タッグリーグ優勝決定戦～",
+        "show": "Torneio",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202611",
+        "provisional": false,
+        "sources": []
+      },
+      {
         "id": "stardom:2026-11-29:16th-goddesses-of-stardom-tag-league-final",
         "company": "stardom",
         "date": "2026-11-29",
@@ -3560,7 +3813,7 @@
         "year": 2026,
         "title": "STARDOM in HIMEJI 2026 Dec.",
         "show": "Turnê",
-        "official_url": "https://wwr-stardom.com/schedule/?ym=202612",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202612",
         "provisional": false,
         "sources": []
       },
@@ -3571,7 +3824,7 @@
         "year": 2026,
         "title": "STARDOM in KOBE 2026 Dec.",
         "show": "Turnê",
-        "official_url": "https://wwr-stardom.com/schedule/?ym=202612",
+        "official_url": "https://wwr-stardom.com/en/results/?ym=202612",
         "provisional": false,
         "sources": []
       },
@@ -3678,7 +3931,10 @@
     24317,
     24318,
     24319,
-    24320
+    24320,
+    24321,
+    24322,
+    24323
   ],
-  "historyCursor": 24321
+  "historyCursor": 24132
 }
