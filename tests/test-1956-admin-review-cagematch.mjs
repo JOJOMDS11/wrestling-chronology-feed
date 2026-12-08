@@ -300,7 +300,7 @@ test('Card review has a pencil editor and publishes the edited canonical match p
   assert.match(editor,/button\('✎'/);
   assert.match(editor,/Nome da luta/);
   assert.match(editor,/Tipo \/ estipulação/);
-  assert.match(editor,/matches\[index\]=\{\.\.\.matches\[index\],label:stripParticipantScoreMarkers/);
+  assert.match(editor,/const updated=\{\.\.\.matches\[index\],label:stripParticipantScoreMarkers/);
   assert.match(editor,/community_rc5_approve',\{\.\.\.draft,preview:data\.token,verified:true\}/);
   assert.match(editor,/normalizeCardCandidateMatches\(JSON\.parse\(input\.value\)\)/);
   assert.doesNotMatch(editor,/panel\.append\(E\(/);
@@ -382,7 +382,7 @@ test('Royal Rumble curator hides participant rows and keeps the approval flow ex
   assert.match(cards,/mountCardAdmin\(R,inspector/);
   assert.match(cards,/quickReview:true/);
   assert.doesNotMatch(cards,/showModal\(|document\.body\.append\(dialog/);
-  assert.match(cards,/card-admin-rc5\.js\?v=20261207cagematchstats2/);
+  assert.match(cards,/card-admin-rc5\.js\?v=20261208cagematchfinalpreview2/);
   assert.match(cards,/initialMatches:matches,initialSource:d\.source,rumbleMode:isRumble/);
   assert.match(cards,/nomes de participantes e linhas com spoilers foram ocultados/);
   assert.match(cards,/Detalhes de participantes ocultados para evitar spoilers da Royal Rumble/);
