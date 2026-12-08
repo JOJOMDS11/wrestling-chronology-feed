@@ -272,3 +272,41 @@ test('plain-text CAGEMATCH paste also supports ratings before the next result', 
   assert.equal(applied.matched, 2);
   assert.deepEqual(applied.matches.map(row => row.cage), [8.53, 7.07]);
 });
+
+
+test('rich CAGEMATCH clipboard keeps the individual Matchguide link instead of choosing unlinked plain text', () => {
+  const plain = [
+    'Matchguide Rating: 8.53 based on 876 votes. :: WON: ****1/2',
+    'AEW Continental Title Continental Challenge Cup Final Match',
+    'Jon Moxley defeats Nigel McGuinness (17:12)'
+  ].join('\n');
+  const html = [
+    '<p><a href="https://www.cagematch.net/?id=111&amp;nr=146194">Matchguide Rating: 8.53 based on 876 votes.</a> :: WON: ****1/2</p>',
+    '<p>AEW Continental Title Continental Challenge Cup Final Match</p>',
+    '<p><a href="https://www.cagematch.net/?id=2&amp;nr=3940">Jon Moxley</a> defeats <a href="https://www.cagematch.net/?id=2&amp;nr=484">Nigel McGuinness</a> (17:12)</p>'
+  ].join('');
+
+  const notes = parseCagematchRatingPaste(plain, html);
+  assert.equal(notes.length, 1);
+  assert.equal(notes[0].cage, 8.53);
+  assert.equal(notes[0].cageVotes, 876);
+  assert.equal(notes[0].stars, 4.5);
+  assert.equal(notes[0].cageSource, 'https://www.cagematch.net/?id=111&nr=146194');
+  assert.equal(notes[0].source, 'https://www.cagematch.net/?id=111&nr=146194');
+
+  const applied = matchCagematchRatingsToCard([
+    { label: 'Jon Moxley vs. Nigel McGuinness' }
+  ], notes);
+  assert.equal(applied.matched, 1);
+  assert.equal(applied.matches[0].cageSource, 'https://www.cagematch.net/?id=111&nr=146194');
+  assert.equal(applied.matches[0].source, 'https://www.cagematch.net/?id=111&nr=146194');
+});
+
+test('notes-only preview never substitutes the event reference for an individual fight reference', async () => {
+  const fs = await import('node:fs/promises');
+  const js = await fs.readFile(new URL('../assets/push2fast/card-admin-rc5.js', import.meta.url), 'utf8');
+  assert.match(js, /const sourceUrl=isNotesOnly\?ratingSource:selectedSource\(parsedMatches\)/);
+  assert.match(js, /A prévia das notas precisa da referência CAGEMATCH individual de cada luta/);
+  assert.match(js, /Referência CAGEMATCH desta luta/);
+  assert.match(js, /exactCagematchMatchReference\(note\.cageSource\)\|\|exactCagematchMatchReference\(note\.source\)/);
+});
