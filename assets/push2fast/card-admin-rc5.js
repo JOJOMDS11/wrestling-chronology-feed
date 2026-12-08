@@ -22,10 +22,10 @@ const wikiClean=value=>String(value??'').replace(/[\u200b-\u200d\ufeff\u00a0]/g,
  .replace(/\[\s*\d+\s*\]/g,'').replace(/\[\s*[a-z]\s*\]/gi,'')
  .replace(/\s+/g,' ').trim();
 const wikiResultToMatch=value=>wikiClean(value)
- .replace(/\s+(?:defeated|defeats|def\.|beat|beats|won against)\s+/i,' vs. ')
+ .replace(/\s+(?:defeated|defeats?|def\.|beat|beats|won against)\s+/i,' vs. ')
  .replace(/\s+versus\s+/i,' vs. ')
  .replace(/\s{2,}/g,' ').trim();
-const wikiMatchLike=value=>/\b(?:vs\.?|versus|defeated|defeats|beat|beats)\b|\bdef\.(?=\s)/i.test(value)||
+const wikiMatchLike=value=>/\b(?:vs\.?|versus|defeated|defeats?|beat|beats)\b|\bdef\.(?=\s)/i.test(value)||
  /\b(?:royal rumble|battle royal|battle royale|triple threat|fatal four|four[- ]way|six[- ]man|eight[- ]man|ladder match|steel cage|hell in a cell|elimination chamber|money in the bank|tag team match|singles match|tornado tag|iron man match|gauntlet match|casket match|last man standing|tables match|tlc match)\b/i.test(value);
 function wikiHeaderIndexes(headers){
  const cleanHeaders=headers.map(value=>wikiClean(value).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim());
