@@ -505,13 +505,14 @@ test('ratings-only CAGEMATCH matching refuses ambiguous and unmatched fights ins
   assert.equal(result.matches[0].cage,7.1);
 });
 
-test('two-step manual CAGEMATCH UI has separate neutral-card and notes-only actions', () => {
+test('manual CAGEMATCH UI lets Apply Notes 2 update only an already-linked card', () => {
   const editor = read('../assets/push2fast/card-admin-rc5.js');
   assert.ok(editor.includes('1. Card original — cole sem resultados'));
-  assert.ok(editor.includes('2. Etapa de notas — WON / CAGEMATCH'));
+  assert.ok(editor.includes('2. Aplicar notas ao card vinculado'));
   assert.ok(editor.includes('parseCagematchCardPaste(pasteInput.value,pasteClipboardHtml)'));
   assert.ok(editor.includes('parseCagematchRatingPaste(notePasteInput.value,notePasteClipboardHtml)'));
-  assert.ok(editor.includes('matchCagematchRatingsToCard(stagedCardMatches,notes)'));
+  assert.ok(editor.includes('matchCagematchRatingsToCard(linkedCardMatches,notes)'));
+  assert.ok(editor.includes('Ainda não tem card vinculado a este evento'));
   assert.ok(editor.includes('ratingsOnly:true'));
   assert.ok(editor.includes('Salvar somente as notas'));
   assert.ok(editor.includes('Participantes, ordem e estrutura do card foram preservados'));
@@ -578,11 +579,12 @@ test('CAGEMATCH participant identity excludes managers from w/ annotations', () 
 });
 
 
-test('manual card importer exposes a separate notes button and routes results pasted into Stage 1', () => {
+test('manual card importer exposes Apply Notes 2 and routes result paste into the notes field', () => {
   const editor = read('../assets/push2fast/card-admin-rc5.js');
-  assert.match(editor,/2\. Adicionar notas WON \/ CAGEMATCH/);
+  assert.ok(editor.includes("button('Aplicar notas 2'"));
   assert.match(editor,/notePasteInput\.value=pasteInput\.value/);
   assert.match(editor,/notesToggle\.textContent='Ocultar Etapa 2/);
   assert.match(editor,/importBox\.append\(pasteInput,pasteConvert,pasteStatus,notesToggle,notesBox/);
-  assert.match(editor,/As notas estão preservadas aqui/);
+  assert.match(editor,/notesBox\.hidden=Boolean\(quickReview\)/);
+  assert.match(editor,/linkedCardMatches=normalizeCardCandidateMatches\(cardMatches\)/);
 });
