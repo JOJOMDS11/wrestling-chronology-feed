@@ -210,8 +210,8 @@ function cagematchTextParticipantNames(value){
  const plain=wikiClean(wikiMarkdownPlain(String(value??'').replace(/\\&/g,'&')
   .replace(/\\\*/g,'*'))
   .replace(/\[([^\]]+)\]\((?:https?:\/\/[^)]+)\)/g,'$1')
-  .replace(/\s+\(\d{1,2}:\d{2}(?::\d{2})?\)\s*$/,'')
   .replace(/\s*[-–—|·]\s*TITLE\s+CHANGE(?:\s*!+)?\s*$/i,'')
+  .replace(/\s+\(\d{1,2}:\d{2}(?::\d{2})?\)\s*$/,'')
   .replace(/\s+\(w\/[^)]*\)/gi,' ')
   .replace(/\s+\(c\)/gi,' '));
  const sides=plain.split(/\s+(?:defeats?|defeated|beats?|beat|won against|vs\.?|versus)\s+/i);
