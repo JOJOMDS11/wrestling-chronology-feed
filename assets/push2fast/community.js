@@ -7,11 +7,11 @@ import {linkGroup,searchOptions} from './free-search.js?v=2026120238';
 import {openCardLink} from './rc116-link-match.js?v=2026120242';
 import {openWebNotes,bindShowSearch,searchCardNotes} from './web-notes-rc112.js?v=2026120242';
 import {ratingButton,ratingReveal} from './ratings-preference-rc9.js?v=20116';
-import {syncEventNotes,syncEventText} from './cards-admin-rc7.js?v=20261208cagematchapproval2';
+import {syncEventNotes,syncEventText} from './cards-admin-rc7.js?v=20261208eventcardtabsfix1';
 import {queueWatchSample} from './watch-samples.js?v=20116';
 import {partNumber} from './multipart1943.js?v=20116';
 import {queueMatch} from './legend-sync.js?v=2026120242';
-import {mountCardAdmin} from './card-admin-rc5.js?v=20261208cagematchapproval2';
+import {mountCardAdmin} from './card-admin-rc5.js?v=20261208eventcardtabsfix1';
 import {cageReference} from './cage2001.js?v=20261201auth17';
 import {mergeRatings,filterRatings,sortRatings,cageRows} from './legend-ratings.js?v=20116';
 import {dailymotionSpec,dmPlayback,dmShared,dmSaveShared,roomCode} from './dailymotion.js?v=20116';
@@ -66,7 +66,23 @@ function jcShowEvent(e){if(__jojoRuntime.JC.event!==e.id||!(0,__jojoRuntime.$)('
  const cardState=__jojoRuntime.el('p','jc-note',completeness+(e.matches.length?' · '+e.matches.length+' lutas':''));
  const cardSource=e.card?.source||e.matches[0]?.source;
  if(cardSource){try{const u=new URL(cardSource);if(u.protocol==='https:'){const source=__jojoRuntime.el('a','',u.hostname+' ↗');source.href=u.href;source.dataset.spoilerReference='';source.target='_blank';source.rel='noopener noreferrer';cardState.append(' · ',source);if(u.hostname==='en.wikipedia.org'){const license=__jojoRuntime.el('a','','CC BY-SA 4.0');license.href='https://creativecommons.org/licenses/by-sa/4.0/';license.target='_blank';license.rel='noopener noreferrer';cardState.append(' · Adaptado, sem resultados · ',license);}}}catch{}}
- c.append(cardState);if(__jojoRuntime.jojoIsAdmin()){const syncInfo=__jojoRuntime.el('p','jc-note'),sync=jcButton('Buscar notas das lutas (WON + CAGEMATCH)',async()=>{sync.disabled=true;try{const box=__jojoRuntime.el('section','jc-panel');syncInfo.replaceWith(box);await searchCardNotes(__jojoRuntime,e.id,box,()=>box.isConnected&&__jojoRuntime.$('jcEvent').open,()=>rc116RefreshEvent(e.id));}catch(err){if(syncInfo.isConnected)syncInfo.textContent=err.message;else c.append(__jojoRuntime.el('p','jc-note',err.message));}finally{sync.disabled=false;}});const refresh=jcButton('Atualizar card / notas',async()=>{try{jcShowEvent(await __jojoRuntime.jcCall('event',{id:e.id}));}catch(err){syncInfo.textContent=err.message;}});const manual=jcButton('Registrar nota geral CAGEMATCH',()=>{const area=__jojoRuntime.el('div','jc-panel'),score=__jojoRuntime.el('input'),ref=__jojoRuntime.el('input');score.type='number';score.min=0;score.max=10;score.step='.01';score.value=e.cage?.score??'';ref.type='url';ref.placeholder='https://www.cagematch.net/?id=1&nr=…';ref.value=e.cage?.reference||'';const save=jcButton('Salvar nota geral verificada',async()=>{if(!score.value||!confirm('Confirma a nota geral real e a referência do evento?'))return;try{await __jojoRuntime.jojoAccount('community_sync1928_event_cage_set',{id:e.id,score:Number(score.value),reference:ref.value,verified:true});await rc116RefreshEvent(e.id);}catch(err){syncInfo.textContent=err.message;}});score.setAttribute('aria-label','Nota geral CAGEMATCH');ref.setAttribute('aria-label','Referência CAGEMATCH do show');area.append(score,ref,bindShowSearch(__jojoRuntime,e,score,ref,syncInfo),save);manual.replaceWith(area);});c.append(sync,refresh,manual,syncInfo);const eventRow=()=>__jojoRuntime.state.rows.find(r=>__jojoRuntime.watchId(r)===e.id)||(__jojoRuntime.state.current&&__jojoRuntime.watchId(__jojoRuntime.state.current)===e.id?__jojoRuntime.state.current:null);c.append(jcButton('Corrigir data do evento',()=>{const r=eventRow();if(r){__jojoRuntime.$('jcEvent').close();__jojoRuntime.openEventEditor(r);}else syncInfo.textContent='Abra o evento pela biblioteca para corrigir a data.';}));}let prefs=localStorage.getItem((0,__jojoRuntime.jojoPrivateKey)('jc_spoiler'))||'card';let mode=(0,__jojoRuntime.jcSelect)(c,'Preferência antisspoiler',[['hide','Ocultar card e comentários'],['card','Card sem resultados'],['full','Card + comentários (podem conter spoilers)']],prefs);let list=(0,__jojoRuntime.el)('div','jc-matches'),reviews=(0,__jojoRuntime.el)('section','jc-panel'),partialRows=[],partialPanel=(0,__jojoRuntime.el)('section','jc-panel jc-individual-sources');
+ c.append(cardState);if(__jojoRuntime.jojoIsAdmin()){
+ const syncInfo=__jojoRuntime.el('p','jc-note'),sync=jcButton('Buscar notas das lutas (WON + CAGEMATCH)',async()=>{
+  sync.disabled=true;
+  try{
+   const box=__jojoRuntime.el('section','jc-panel');syncInfo.replaceWith(box);
+   await searchCardNotes(__jojoRuntime,e.id,box,()=>box.isConnected&&__jojoRuntime.$('jcEvent').open,()=>rc116RefreshEvent(e.id));
+  }catch(err){if(syncInfo.isConnected)syncInfo.textContent=err.message;else c.append(__jojoRuntime.el('p','jc-note',err.message));}
+  finally{sync.disabled=false;}
+ });
+ c.append(sync,syncInfo);
+ const eventRow=()=>__jojoRuntime.state.rows.find(r=>__jojoRuntime.watchId(r)===e.id)||(__jojoRuntime.state.current&&__jojoRuntime.watchId(__jojoRuntime.state.current)===e.id?__jojoRuntime.state.current:null);
+ c.append(jcButton('Corrigir data do evento',()=>{
+  const r=eventRow();
+  if(r){__jojoRuntime.$('jcEvent').close();__jojoRuntime.openEventEditor(r);}
+  else syncInfo.textContent='Abra o evento pela biblioteca para corrigir a data.';
+ }));
+}let prefs=localStorage.getItem((0,__jojoRuntime.jojoPrivateKey)('jc_spoiler'))||'card';let mode=(0,__jojoRuntime.jcSelect)(c,'Preferência antisspoiler',[['hide','Ocultar card e comentários'],['card','Card sem resultados'],['full','Card + comentários (podem conter spoilers)']],prefs);let list=(0,__jojoRuntime.el)('div','jc-matches'),reviews=(0,__jojoRuntime.el)('section','jc-panel'),partialRows=[],partialPanel=(0,__jojoRuntime.el)('section','jc-panel jc-individual-sources');
 const drawPartialSources=()=>{
  partialPanel.replaceChildren();
  if(mode.value==='hide'||!partialRows.length){partialPanel.hidden=true;return;}
