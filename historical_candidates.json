@@ -1,20 +1,21 @@
 {
-  "generatedAt": "2026-12-08T11:00:04.894031+00:00",
-  "cursor": 6,
+  "generatedAt": "2026-12-08T23:37:52.707879+00:00",
+  "cursor": 7,
   "done": [
     "njpw|1989",
     "njpw|1990",
     "njpw|1991",
     "njpw|1992",
     "njpw|1993",
-    "njpw|1994"
+    "njpw|1994",
+    "njpw|1995"
   ],
   "progress": {
-    "processed": 6,
+    "processed": 7,
     "total": 104,
     "lastGroup": [
       "njpw",
-      "1994"
+      "1995"
     ]
   },
   "warnings": [],
@@ -74,11 +75,60 @@
       "title": "Battlefield",
       "company": "njpw",
       "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:1995-11-14:hamamatsu-arena",
+      "date": "1995-11-14",
+      "title": "Hamamatsu Arena",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:1995-11-13:njpw-wcw-world-in-japan",
+      "date": "1995-11-13",
+      "title": "NJPW/WCW World in Japan",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:1995-10-09:new-japan-pro-wrestling-vs-uwf-international",
+      "date": "1995-10-09",
+      "title": "New Japan Pro Wrestling Vs. UWF International",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:1995-05-03:wrestling-dontaku",
+      "date": "1995-05-03",
+      "title": "Wrestling Dontaku",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:1995-04-28:collision-in-korea",
+      "date": "1995-04-28",
+      "title": "Collision in Korea",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:1995-04-02:bridge-of-dreams",
+      "date": "1995-04-02",
+      "title": "Bridge of Dreams",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:1995-01-04:battle-7",
+      "date": "1995-01-04",
+      "title": "Battle 7",
+      "company": "njpw",
+      "candidates": []
     }
   ],
   "references": [],
   "dailyPages": {
-    "njpw_fan": 2,
+    "njpw_fan": 3,
     "SenorLARIATO": 2,
     "lapida_ph": 2,
     "braunnnie": 2
@@ -533,6 +583,60 @@
         "videoId": "xbyrwlu",
         "origin": "Dailymotion njpw_fan",
         "duration": 1372,
+        "scope": "match"
+      },
+      {
+        "title": "Tatsuya Matsumoto, YOSHI-HASHI & Hirooki Goto vs. Masatora Yasuda, Taichi & Zack Sabre Jr. - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/29/2026)",
+        "url": "https://www.dailymotion.com/video/xc14fca",
+        "platform": "dailymotion",
+        "videoId": "xc14fca",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1088,
+        "scope": "match"
+      },
+      {
+        "title": "Taisei Nakahara, Satoshi Kojima & Shota Umino vs. Yushin Hatazawa, Toru Yano & Togi Makabe - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/29/2026)",
+        "url": "https://www.dailymotion.com/video/xc14fci",
+        "platform": "dailymotion",
+        "videoId": "xc14fci",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1179,
+        "scope": "match"
+      },
+      {
+        "title": "Hartley Jackson & Ryohei Oiwa vs. Alex Zayne & Lance Archer - World Tag League 2026 Block A Match: NJPW WORLD TAG LEAGUE 2026 (11/29/2026)",
+        "url": "https://www.dailymotion.com/video/xc14fc6",
+        "platform": "dailymotion",
+        "videoId": "xc14fc6",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1001,
+        "scope": "match"
+      },
+      {
+        "title": "Daiki Nagai, Drilla Moloney & Shingo Takagi vs. Dick Togo, Shun Skywalker & Ren Narita - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/29/2026)",
+        "url": "https://www.dailymotion.com/video/xc14fcq",
+        "platform": "dailymotion",
+        "videoId": "xc14fcq",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 911,
+        "scope": "match"
+      },
+      {
+        "title": "Yuji Nagata & Yuya Uemura vs. Yujiro Takahashi & SANADA - World Tag League 2026 Block A Match: NJPW WORLD TAG LEAGUE 2026 (11/29/2026)",
+        "url": "https://www.dailymotion.com/video/xc14fce",
+        "platform": "dailymotion",
+        "videoId": "xc14fce",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1086,
+        "scope": "match"
+      },
+      {
+        "title": "Boltin Oleg & Aaron Wolf vs. OSKAR & Yuto-Ice - World Tag League 2026 Block A Match: NJPW WORLD TAG LEAGUE 2026 (11/29/2026)",
+        "url": "https://www.dailymotion.com/video/xc14fcm",
+        "platform": "dailymotion",
+        "videoId": "xc14fcm",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 2282,
         "scope": "match"
       }
     ],
@@ -1893,7 +1997,7 @@
       }
     ]
   },
-  "profileCursor": 5,
+  "profileCursor": 6,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -3008,13 +3112,939 @@
           "scope": "unknown"
         }
       ]
+    },
+    "NJPW Hamamatsu Arena 1995-11-14": {
+      "at": 1796773068.309815,
+      "items": [
+        {
+          "title": "JA2 20H : émission du 14 novembre 1995",
+          "url": "https://www.dailymotion.com/video/xfc1n5",
+          "platform": "dailymotion",
+          "videoId": "xfc1n5",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2273,
+          "scope": "unknown"
+        },
+        {
+          "title": "Brock Lesnar vs Kurt Angle - NJPW Tokyo Dome Wrestle Kingdom Arena - WWE 2K16",
+          "url": "https://www.dailymotion.com/video/x4b28a5",
+          "platform": "dailymotion",
+          "videoId": "x4b28a5",
+          "origin": "Dailymotion pesquisa",
+          "duration": 326,
+          "scope": "match"
+        },
+        {
+          "title": "AJ Styles vs. Kazuchika Okada: NJPW Back To The Yokohama Arena (5/25/2014)",
+          "url": "https://www.dailymotion.com/video/x9kpboa",
+          "platform": "dailymotion",
+          "videoId": "x9kpboa",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3201,
+          "scope": "match"
+        },
+        {
+          "title": "Laos halangan terakhir skuad bimbingan Hassan Sazali Waras julang kejuaraan AFF",
+          "url": "https://www.dailymotion.com/video/x8cgxxs",
+          "platform": "dailymotion",
+          "videoId": "x8cgxxs",
+          "origin": "Dailymotion pesquisa",
+          "duration": 182,
+          "scope": "unknown"
+        },
+        {
+          "title": "07.08.2016 Omg & Ngt",
+          "url": "https://www.dailymotion.com/video/x4no4c4",
+          "platform": "dailymotion",
+          "videoId": "x4no4c4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 869,
+          "scope": "unknown"
+        },
+        {
+          "title": "07.08.2016 EVL & Nit",
+          "url": "https://www.dailymotion.com/video/x4nodwq",
+          "platform": "dailymotion",
+          "videoId": "x4nodwq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1308,
+          "scope": "unknown"
+        },
+        {
+          "title": "The Great Muta vs. El Gigante",
+          "url": "https://www.dailymotion.com/video/xcbxlp",
+          "platform": "dailymotion",
+          "videoId": "xcbxlp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 434,
+          "scope": "match"
+        },
+        {
+          "title": "Chris Benoit vs 2 Cold Scorpio",
+          "url": "https://www.dailymotion.com/video/x5nkw2",
+          "platform": "dailymotion",
+          "videoId": "x5nkw2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 570,
+          "scope": "match"
+        },
+        {
+          "title": "The Many Faces Of Muto Disc1 The Birth of Muta",
+          "url": "https://www.dailymotion.com/video/x9j0rdk",
+          "platform": "dailymotion",
+          "videoId": "x9j0rdk",
+          "origin": "Dailymotion pesquisa",
+          "duration": 6856,
+          "scope": "unknown"
+        },
+        {
+          "title": "BOSJ 2016 （31.05.2016）04",
+          "url": "https://www.dailymotion.com/video/x4dvo1d",
+          "platform": "dailymotion",
+          "videoId": "x4dvo1d",
+          "origin": "Dailymotion pesquisa",
+          "duration": 828,
+          "scope": "unknown"
+        },
+        {
+          "title": "03.08.2016 Okd & Mkb",
+          "url": "https://www.dailymotion.com/video/x4n3v60",
+          "platform": "dailymotion",
+          "videoId": "x4n3v60",
+          "origin": "Dailymotion pesquisa",
+          "duration": 917,
+          "scope": "unknown"
+        },
+        {
+          "title": "03.08.2016 Mrfj & SND",
+          "url": "https://www.dailymotion.com/video/x4n3nrq",
+          "platform": "dailymotion",
+          "videoId": "x4n3nrq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 657,
+          "scope": "unknown"
+        },
+        {
+          "title": "06.08.2016 Tnhs & Mrfj",
+          "url": "https://www.dailymotion.com/video/x4nmf79",
+          "platform": "dailymotion",
+          "videoId": "x4nmf79",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1157,
+          "scope": "unknown"
+        },
+        {
+          "title": "06.08.2016 Gt & Tnzn",
+          "url": "https://www.dailymotion.com/video/x4nmdu9",
+          "platform": "dailymotion",
+          "videoId": "x4nmdu9",
+          "origin": "Dailymotion pesquisa",
+          "duration": 746,
+          "scope": "unknown"
+        },
+        {
+          "title": "Jeff Cobb entrance: AEW Rampage, June 24, 2022",
+          "url": "https://www.dailymotion.com/video/x8crj6t",
+          "platform": "dailymotion",
+          "videoId": "x8crj6t",
+          "origin": "Dailymotion pesquisa",
+          "duration": 60,
+          "scope": "unknown"
+        },
+        {
+          "title": "Vampiro Canadiense vs. Head Hunter I.",
+          "url": "https://www.dailymotion.com/video/x82jdrm",
+          "platform": "dailymotion",
+          "videoId": "x82jdrm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 526,
+          "scope": "match"
+        },
+        {
+          "title": "1995 McDonald's American Cup - Full Broadcast",
+          "url": "https://www.dailymotion.com/video/x6253b7",
+          "platform": "dailymotion",
+          "videoId": "x6253b7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4885,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lori Powell - Interview - 1995 McDonald's American Cup",
+          "url": "https://www.dailymotion.com/video/x654zmp",
+          "platform": "dailymotion",
+          "videoId": "x654zmp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 38,
+          "scope": "unknown"
+        },
+        {
+          "title": "Kristy Powell - Interview 2 - 1995 McDonald's American Cup",
+          "url": "https://www.dailymotion.com/video/x654yzj",
+          "platform": "dailymotion",
+          "videoId": "x654yzj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 71,
+          "scope": "unknown"
+        },
+        {
+          "title": "Broadcast Open - 1995 McDonald's American Cup",
+          "url": "https://www.dailymotion.com/video/x624fau",
+          "platform": "dailymotion",
+          "videoId": "x624fau",
+          "origin": "Dailymotion pesquisa",
+          "duration": 267,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "NJPW NJPW/WCW World in Japan 1995-11-13": {
+      "at": 1796773068.309815,
+      "items": [
+        {
+          "title": "WCW vs NJPW Final Match",
+          "url": "https://www.dailymotion.com/video/xdfu3a",
+          "platform": "dailymotion",
+          "videoId": "xdfu3a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 702,
+          "scope": "match"
+        },
+        {
+          "title": "1993.01.04j-NJPW-SPECIAL SINGLE MATCH-Ron Simmons (WCW) VS (NJPW) Tony Halme",
+          "url": "https://www.dailymotion.com/video/x8oggt7",
+          "platform": "dailymotion",
+          "videoId": "x8oggt7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 618,
+          "scope": "match"
+        },
+        {
+          "title": "Konosuke Takeshita vs X - NJPW World TV Championship Open Challenge: NJPW New Japan Cup 2026 Final (3/21/2026)",
+          "url": "https://www.dailymotion.com/video/xa2wt1e",
+          "platform": "dailymotion",
+          "videoId": "xa2wt1e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1110,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs SANADA (NJPW New Japan Cup 2019 - Tag 11)",
+          "url": "https://www.dailymotion.com/video/xbcy002",
+          "platform": "dailymotion",
+          "videoId": "xbcy002",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2331,
+          "scope": "match"
+        },
+        {
+          "title": "Shingo Takagi vs Will Ospreay (NJPW New Japan Cup 2021 - Tag 13)",
+          "url": "https://www.dailymotion.com/video/xbjo3na",
+          "platform": "dailymotion",
+          "videoId": "xbjo3na",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3340,
+          "scope": "match"
+        },
+        {
+          "title": "Shingo Takagi vs Hiromu Takahashi (NJPW New Japan Cup 2022 - Tag 13)",
+          "url": "https://www.dailymotion.com/video/xbjxj9m",
+          "platform": "dailymotion",
+          "videoId": "xbjxj9m",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1856,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Tomohiro Ishii (NJPW New Japan Cup 2019 - Tag 11)",
+          "url": "https://www.dailymotion.com/video/xbd2452",
+          "platform": "dailymotion",
+          "videoId": "xbd2452",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1704,
+          "scope": "match"
+        },
+        {
+          "title": "Yuya Uemura vs Boltin Oleg (NJPW New Japan Cup 2026 - Tag 11)",
+          "url": "https://www.dailymotion.com/video/xbdiz12",
+          "platform": "dailymotion",
+          "videoId": "xbdiz12",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1619,
+          "scope": "match"
+        },
+        {
+          "title": "Shota Umino vs Callum Newman (NJPW New Japan Cup 2026 - Tag 11)",
+          "url": "https://www.dailymotion.com/video/xbdixxe",
+          "platform": "dailymotion",
+          "videoId": "xbdixxe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2837,
+          "scope": "match"
+        },
+        {
+          "title": "1993.01.04d-NJPW-BATTLE OF BURNING STARS-Hiroshi Hase VS Sting (WCW)",
+          "url": "https://www.dailymotion.com/video/x8oggt6",
+          "platform": "dailymotion",
+          "videoId": "x8oggt6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1235,
+          "scope": "match"
+        },
+        {
+          "title": "Zack Sabre Jr. vs Will Ospreay (NJPW New Japan Cup 2022 - Tag 13)",
+          "url": "https://www.dailymotion.com/video/xbjxhee",
+          "platform": "dailymotion",
+          "videoId": "xbjxhee",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2476,
+          "scope": "match"
+        },
+        {
+          "title": "New Japan Rumble: NJPW Wrestle Kingdom 9 (1/4/2015)",
+          "url": "https://www.dailymotion.com/video/x9i8hcc",
+          "platform": "dailymotion",
+          "videoId": "x9i8hcc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1843,
+          "scope": "unknown"
+        },
+        {
+          "title": "Kazuchika Okada vs Shingo Takagi (New Japan Pro Wrestling NJPW G1 Climax 2020 - Tag 13)",
+          "url": "https://www.dailymotion.com/video/xbfdmfq",
+          "platform": "dailymotion",
+          "videoId": "xbfdmfq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2728,
+          "scope": "match"
+        },
+        {
+          "title": "Hirooki Goto vs SANADA (NJPW New Japan Cup 2019 - Tag 4)",
+          "url": "https://www.dailymotion.com/video/xbd8pf2",
+          "platform": "dailymotion",
+          "videoId": "xbd8pf2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1977,
+          "scope": "match"
+        },
+        {
+          "title": "DDP vs Kensuke Suzuki",
+          "url": "https://www.dailymotion.com/video/xblw0n",
+          "platform": "dailymotion",
+          "videoId": "xblw0n",
+          "origin": "Dailymotion pesquisa",
+          "duration": 629,
+          "scope": "match"
+        },
+        {
+          "title": "Masatora Yasuda & Taichi vs Zane Jay & Shoma Kato: NJPW New Japan Road in Anjo 2025 (11/8/2025)",
+          "url": "https://www.dailymotion.com/video/x9tflkc",
+          "platform": "dailymotion",
+          "videoId": "x9tflkc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 863,
+          "scope": "match"
+        },
+        {
+          "title": "Tomohiro Ishii vs Taichi (NJPW New Japan Cup 2019 - Tag 5)",
+          "url": "https://www.dailymotion.com/video/xbd8oxu",
+          "platform": "dailymotion",
+          "videoId": "xbd8oxu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2071,
+          "scope": "match"
+        },
+        {
+          "title": "SHO vs Shingo Takagi (NJPW New Japan Cup 2020 - Tag 3)",
+          "url": "https://www.dailymotion.com/video/xbjo0ue",
+          "platform": "dailymotion",
+          "videoId": "xbjo0ue",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1403,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs SANADA (NJPW New Japan Cup 2019 - Tag 12)",
+          "url": "https://www.dailymotion.com/video/xbcxu96",
+          "platform": "dailymotion",
+          "videoId": "xbcxu96",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4069,
+          "scope": "match"
+        },
+        {
+          "title": "Tomohiro Ishii vs EVIL (NJPW New Japan Cup 2016 - Tag 1)",
+          "url": "https://www.dailymotion.com/video/xbc1sz6",
+          "platform": "dailymotion",
+          "videoId": "xbc1sz6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1280,
+          "scope": "match"
+        }
+      ]
+    },
+    "NJPW New Japan Pro Wrestling Vs. UWF International 1995-10-09": {
+      "at": 1796773068.309815,
+      "items": [
+        {
+          "title": "Riki Choshu vs. Yoji Anjo – New Japan Pro-Wrestling vs. UWF International All-Out War (10/9/1995) Tokyo Dome",
+          "url": "https://www.dailymotion.com/video/x9m7mqo",
+          "platform": "dailymotion",
+          "videoId": "x9m7mqo",
+          "origin": "Dailymotion pesquisa",
+          "duration": 591,
+          "scope": "match"
+        },
+        {
+          "title": "Keiji Muto vs. Nobuhiko Takada – IWGP Heavyweight Championship Match: New Japan Pro-Wrestling vs. UWF International All-Out War (10/9/1995) Tokyo Dome",
+          "url": "https://www.dailymotion.com/video/x9m7mqq",
+          "platform": "dailymotion",
+          "videoId": "x9m7mqq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1264,
+          "scope": "match"
+        },
+        {
+          "title": "Tatsumi Fujinami vs Chavo Guerrero (WWF Jr. Heavyweight Title)",
+          "url": "https://www.dailymotion.com/video/x7y1p5x",
+          "platform": "dailymotion",
+          "videoId": "x7y1p5x",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1098,
+          "scope": "match"
+        },
+        {
+          "title": "Chris Benoit, King Haku & La Fiera vs Negro Casas, Sangre Chicana & Dr. Wagner Jr.| CMLL 1993",
+          "url": "https://www.dailymotion.com/video/x6bzu7i",
+          "platform": "dailymotion",
+          "videoId": "x6bzu7i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1009,
+          "scope": "match"
+        },
+        {
+          "title": "NJPW Dominion 2017 IWGP Intercontinental Championship Tetsuya Naito vs Hiroshi Tanahashi Predictions",
+          "url": "https://www.dailymotion.com/video/x5wg6us",
+          "platform": "dailymotion",
+          "videoId": "x5wg6us",
+          "origin": "Dailymotion pesquisa",
+          "duration": 585,
+          "scope": "match"
+        },
+        {
+          "title": "Rey Mysterio JOINS New Japan! Ex WWE Star DEBUTS For ROH! | WrestleTalk News Feb. 2018",
+          "url": "https://www.dailymotion.com/video/x6lt5rd",
+          "platform": "dailymotion",
+          "videoId": "x6lt5rd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 288,
+          "scope": "unknown"
+        },
+        {
+          "title": "Dr. Wagner Jr, Alberto del Rio \"Dos Caras Jr\" & Negro Casas vs Shinsuke Nakamura 中邑真輔, Hiroshi Tanahashi 棚橋 弘至 & Averno",
+          "url": "https://www.dailymotion.com/video/x6c5sum",
+          "platform": "dailymotion",
+          "videoId": "x6c5sum",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1634,
+          "scope": "match"
+        },
+        {
+          "title": "Pierroth Jr, Black Magic Norman Smiley & Mocho Cota vs Chris Benoit (Pegasus Kid), King Haku & Vampiro Canadiense | CMLL 60 Aniversario",
+          "url": "https://www.dailymotion.com/video/x6bzvor",
+          "platform": "dailymotion",
+          "videoId": "x6bzvor",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1277,
+          "scope": "match"
+        },
+        {
+          "title": "Chris Benoit (Pegasus Kid) & Vampiro Canadiense vs Pierroth Jr. & Emilio Charles Jr. |  CMLL 1994",
+          "url": "https://www.dailymotion.com/video/x6b05r9",
+          "platform": "dailymotion",
+          "videoId": "x6b05r9",
+          "origin": "Dailymotion pesquisa",
+          "duration": 914,
+          "scope": "match"
+        },
+        {
+          "title": "Villano III, Dos Caras & Enrique Vera vs Chris Benoit \"Pegasus Kid\", Fishman & The Killer",
+          "url": "https://www.dailymotion.com/video/x6cru7q",
+          "platform": "dailymotion",
+          "videoId": "x6cru7q",
+          "origin": "Dailymotion pesquisa",
+          "duration": 948,
+          "scope": "match"
+        },
+        {
+          "title": "Negro Casas, Místico \"Caristico Sin Cara Myzteziz\" & Dr. Wagner Jr. vs Mephisto, El Terrible & Tarzan Boy \"Toscano\" | CMLL 72 Aniversario.",
+          "url": "https://www.dailymotion.com/video/x6d7ndw",
+          "platform": "dailymotion",
+          "videoId": "x6d7ndw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1342,
+          "scope": "match"
+        },
+        {
+          "title": "Lucha Star Dies After Collapsing In Ring, McMahon Planning Lynch Vs Rousey | WrestleTalk News",
+          "url": "https://www.dailymotion.com/video/x7wx09m",
+          "platform": "dailymotion",
+          "videoId": "x7wx09m",
+          "origin": "Dailymotion pesquisa",
+          "duration": 625,
+          "scope": "match"
+        },
+        {
+          "title": "Adam Cole CONCERN? CM Punk & The Elite Plans Discussed? MAJOR Forbidden Door Injury! | WrestleTalk",
+          "url": "https://www.dailymotion.com/video/x8m2dyn",
+          "platform": "dailymotion",
+          "videoId": "x8m2dyn",
+          "origin": "Dailymotion pesquisa",
+          "duration": 666,
+          "scope": "unknown"
+        },
+        {
+          "title": "destiny and bubbles zak zodiac , mike mercury and the Norfolk Dolls . Chaos Wrestling",
+          "url": "https://www.dailymotion.com/video/x40c04o",
+          "platform": "dailymotion",
+          "videoId": "x40c04o",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1638,
+          "scope": "unknown"
+        },
+        {
+          "title": "AEW Crowd TURNS On CM Punk! AEW Scrapping Interim Title? New AEW Signing! | WrestleTalk",
+          "url": "https://www.dailymotion.com/video/x8fohux",
+          "platform": "dailymotion",
+          "videoId": "x8fohux",
+          "origin": "Dailymotion pesquisa",
+          "duration": 639,
+          "scope": "unknown"
+        },
+        {
+          "title": "Chris Jericho, Negro Casas & Dos Caras vs Atlantis, El Texano & Silver King | Relevos Increíbles",
+          "url": "https://www.dailymotion.com/video/x67mmz9",
+          "platform": "dailymotion",
+          "videoId": "x67mmz9",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1337,
+          "scope": "match"
+        },
+        {
+          "title": "Botchamania 357",
+          "url": "https://www.dailymotion.com/video/x6bg13d",
+          "platform": "dailymotion",
+          "videoId": "x6bg13d",
+          "origin": "Dailymotion pesquisa",
+          "duration": 901,
+          "scope": "unknown"
+        },
+        {
+          "title": "Villano III, Dos Caras & Chris Benoit \"Pegasus Kid\" vs Fishman, Rambo & The Killer | UWA 04/10/1992",
+          "url": "https://www.dailymotion.com/video/x6cbpot",
+          "platform": "dailymotion",
+          "videoId": "x6cbpot",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1153,
+          "scope": "match"
+        },
+        {
+          "title": "WWE Cons Fans! AEW Force AAA Result Change! Andrade & Dave Meltzer HEAT | Wrestling News",
+          "url": "https://www.dailymotion.com/video/x83g47o",
+          "platform": "dailymotion",
+          "videoId": "x83g47o",
+          "origin": "Dailymotion pesquisa",
+          "duration": 624,
+          "scope": "unknown"
+        },
+        {
+          "title": "Miz WWE WrestleMania 27 Heat Revealed, The Rock & John Cena ‘Shoot’ Fight? | WrestleTalk News",
+          "url": "https://www.dailymotion.com/video/x7zioth",
+          "platform": "dailymotion",
+          "videoId": "x7zioth",
+          "origin": "Dailymotion pesquisa",
+          "duration": 742,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "NJPW Wrestling Dontaku 1995-05-03": {
+      "at": 1796773068.309815,
+      "items": [
+        {
+          "title": "Will Ospreay vs Shingo Takagi (NJPW Wrestling Dontaku 2021)",
+          "url": "https://www.dailymotion.com/video/xbs8o7a",
+          "platform": "dailymotion",
+          "videoId": "xbs8o7a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4337,
+          "scope": "match"
+        },
+        {
+          "title": "Takashi Iizuka vs Yuji Nagata (NJPW Wrestling Dontaku 2009)",
+          "url": "https://www.dailymotion.com/video/xbyumkm",
+          "platform": "dailymotion",
+          "videoId": "xbyumkm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1643,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Tetsuya Naito (NJPW Wrestling Dontaku 2022)",
+          "url": "https://www.dailymotion.com/video/xbs8ov2",
+          "platform": "dailymotion",
+          "videoId": "xbs8ov2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4306,
+          "scope": "match"
+        },
+        {
+          "title": "Tomohiro Ishii vs Kenny Omega (NJPW Wrestling Dontaku 2017)",
+          "url": "https://www.dailymotion.com/video/xbru4r6",
+          "platform": "dailymotion",
+          "videoId": "xbru4r6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1877,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Tomohiro Ishii (NJPW Wrestling Dontaku 2022)",
+          "url": "https://www.dailymotion.com/video/xbs8pdy",
+          "platform": "dailymotion",
+          "videoId": "xbs8pdy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2205,
+          "scope": "match"
+        },
+        {
+          "title": "Tomohiro Ishii vs Tetsuya Naito (NJPW Wrestling Dontaku 2016)",
+          "url": "https://www.dailymotion.com/video/xbru41y",
+          "platform": "dailymotion",
+          "videoId": "xbru41y",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3601,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Hirooki Goto (NJPW Wrestling Dontaku 2009)",
+          "url": "https://www.dailymotion.com/video/xbyuloa",
+          "platform": "dailymotion",
+          "videoId": "xbyuloa",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2553,
+          "scope": "match"
+        },
+        {
+          "title": "Tomohiro Ishii vs Tomoaki Honma (NJPW Wrestling Dontaku 2014)",
+          "url": "https://www.dailymotion.com/video/xbru3ka",
+          "platform": "dailymotion",
+          "videoId": "xbru3ka",
+          "origin": "Dailymotion pesquisa",
+          "duration": 982,
+          "scope": "match"
+        },
+        {
+          "title": "Will Ospreay vs KUSHIDA (NJPW Wrestling Dontaku 2018 - Tag 2)",
+          "url": "https://www.dailymotion.com/video/xbs8mn2",
+          "platform": "dailymotion",
+          "videoId": "xbs8mn2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2169,
+          "scope": "match"
+        },
+        {
+          "title": "Tomohiro Ishii vs EVIL (NJPW Wrestling Dontaku 2019 - Tag 2)",
+          "url": "https://www.dailymotion.com/video/xbs8nd6",
+          "platform": "dailymotion",
+          "videoId": "xbs8nd6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1951,
+          "scope": "match"
+        },
+        {
+          "title": "Bullet Club Attack: NJPW Wrestling Dontaku 2022 (5/1/2022)",
+          "url": "https://www.dailymotion.com/video/x9xe5ne",
+          "platform": "dailymotion",
+          "videoId": "x9xe5ne",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1524,
+          "scope": "unknown"
+        },
+        {
+          "title": "Hirooki Goto vs Callum Newman (NJPW Wrestling Dontaku 2025 - Tag 2)",
+          "url": "https://www.dailymotion.com/video/xbs8qpy",
+          "platform": "dailymotion",
+          "videoId": "xbs8qpy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3180,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Hiroshi Tanahashi (NJPW Wrestling Dontaku 2018 - Tag 2)",
+          "url": "https://www.dailymotion.com/video/xbru53y",
+          "platform": "dailymotion",
+          "videoId": "xbru53y",
+          "origin": "Dailymotion pesquisa",
+          "duration": 5049,
+          "scope": "match"
+        },
+        {
+          "title": "Shingo Takagi vs Gabe Kidd (NJPW Wrestling Dontaku 2024 - Tag 2)",
+          "url": "https://www.dailymotion.com/video/xbs8pqu",
+          "platform": "dailymotion",
+          "videoId": "xbs8pqu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1995,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs. Karl Anderson – NJPW Wrestling Dontaku (5/3/2013)",
+          "url": "https://www.dailymotion.com/video/x9w196e",
+          "platform": "dailymotion",
+          "videoId": "x9w196e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1132,
+          "scope": "match"
+        },
+        {
+          "title": "Will Ospreay vs. Shingo Takagi: NJPW Wrestling Dontaku (5/4/2021)",
+          "url": "https://www.dailymotion.com/video/x9kqer2",
+          "platform": "dailymotion",
+          "videoId": "x9kqer2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4337,
+          "scope": "match"
+        },
+        {
+          "title": "Dragon Lee vs Taiji Ishimori (NJPW Wrestling Dontaku 2019 - Tag 1)",
+          "url": "https://www.dailymotion.com/video/xbs8nrm",
+          "platform": "dailymotion",
+          "videoId": "xbs8nrm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2970,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Hirooki Goto (NJPW 40th Anniversary ~ Wrestling Dontaku 2012)",
+          "url": "https://www.dailymotion.com/video/xbru2o6",
+          "platform": "dailymotion",
+          "videoId": "xbru2o6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2870,
+          "scope": "match"
+        },
+        {
+          "title": "Kenny Omega vs. Tomohiro Ishii: NJPW Wrestling Dontaku (5/3/2017)",
+          "url": "https://www.dailymotion.com/video/x9l3e2o",
+          "platform": "dailymotion",
+          "videoId": "x9l3e2o",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1877,
+          "scope": "match"
+        },
+        {
+          "title": "AJ Styles vs. Kazuchika Okada: NJPW Wrestling Dontaku (5/3/2014)",
+          "url": "https://www.dailymotion.com/video/x9knbj2",
+          "platform": "dailymotion",
+          "videoId": "x9knbj2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2468,
+          "scope": "match"
+        }
+      ]
+    },
+    "NJPW Collision in Korea 1995-04-28": {
+      "at": 1796773068.309815,
+      "items": [
+        {
+          "title": "JA2 20H : émission du 28 avril 1995",
+          "url": "https://www.dailymotion.com/video/xfbzax",
+          "platform": "dailymotion",
+          "videoId": "xfbzax",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2598,
+          "scope": "unknown"
+        },
+        {
+          "title": "Chris Benoit vs 2 Cold Scorpio",
+          "url": "https://www.dailymotion.com/video/x5nkw2",
+          "platform": "dailymotion",
+          "videoId": "x5nkw2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 570,
+          "scope": "match"
+        },
+        {
+          "title": "WCW Kollision in Korea Nakano/Hokuto vs Toyota/Yoshida",
+          "url": "https://www.dailymotion.com/video/x38cn7",
+          "platform": "dailymotion",
+          "videoId": "x38cn7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 767,
+          "scope": "match"
+        },
+        {
+          "title": "The Great Muta vs. El Gigante",
+          "url": "https://www.dailymotion.com/video/xcbxlp",
+          "platform": "dailymotion",
+          "videoId": "xcbxlp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 434,
+          "scope": "match"
+        },
+        {
+          "title": "Brock Lesnar vs. Shinsuke Nakamura IWGP Heavyweight Title Match NJPW Toukon Shidou 2006",
+          "url": "https://www.dailymotion.com/video/x8p108b",
+          "platform": "dailymotion",
+          "videoId": "x8p108b",
+          "origin": "Dailymotion pesquisa",
+          "duration": 407,
+          "scope": "match"
+        },
+        {
+          "title": "Naomichi Marufuji (c) vs. Jushin Thunder Liger",
+          "url": "https://www.dailymotion.com/video/x7gkbny",
+          "platform": "dailymotion",
+          "videoId": "x7gkbny",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1532,
+          "scope": "match"
+        },
+        {
+          "title": "Big Van Vader vs. Shinya Hashimoto (Referee: Lou Thesz)",
+          "url": "https://www.dailymotion.com/video/x7hiiaq",
+          "platform": "dailymotion",
+          "videoId": "x7hiiaq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 904,
+          "scope": "match"
+        },
+        {
+          "title": "20 heures : [émission du 11 octobre 2006]",
+          "url": "https://www.dailymotion.com/video/xfccev",
+          "platform": "dailymotion",
+          "videoId": "xfccev",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2187,
+          "scope": "unknown"
+        },
+        {
+          "title": "BTCC Crashes 1995",
+          "url": "https://www.dailymotion.com/video/x92lnwe",
+          "platform": "dailymotion",
+          "videoId": "x92lnwe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 861,
+          "scope": "unknown"
+        },
+        {
+          "title": "28.02.1995 - 1994-1995 UEFA Cup Quarter Final 1st Leg Bayer 04 Leverkusen 5-1 FC Nantes",
+          "url": "https://www.dailymotion.com/video/x5833cx",
+          "platform": "dailymotion",
+          "videoId": "x5833cx",
+          "origin": "Dailymotion pesquisa",
+          "duration": 531,
+          "scope": "unknown"
+        },
+        {
+          "title": "Adam Copeland vs Griff Garrison",
+          "url": "https://www.dailymotion.com/video/x8r90or",
+          "platform": "dailymotion",
+          "videoId": "x8r90or",
+          "origin": "Dailymotion pesquisa",
+          "duration": 120,
+          "scope": "match"
+        },
+        {
+          "title": "TF1 - 4 Avril 1995 - Coming-next, publicités",
+          "url": "https://www.dailymotion.com/video/x71h8tn",
+          "platform": "dailymotion",
+          "videoId": "x71h8tn",
+          "origin": "Dailymotion pesquisa",
+          "duration": 268,
+          "scope": "unknown"
+        },
+        {
+          "title": "Pernell Whitaker vs Julio Cesar Vasquez [1995-03-04]",
+          "url": "https://www.dailymotion.com/video/x6t27is",
+          "platform": "dailymotion",
+          "videoId": "x6t27is",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3335,
+          "scope": "match"
+        },
+        {
+          "title": "Evander Holyfield vs Riddick Bowe III [1995-11-04] HD",
+          "url": "https://www.dailymotion.com/video/x6t2apy",
+          "platform": "dailymotion",
+          "videoId": "x6t2apy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2339,
+          "scope": "match"
+        },
+        {
+          "title": "Accident de Camion Villeurbanne (69) (Archiv)",
+          "url": "https://www.dailymotion.com/video/xalfm1",
+          "platform": "dailymotion",
+          "videoId": "xalfm1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 110,
+          "scope": "unknown"
+        },
+        {
+          "title": "TV2 Reklamer 1995-04-15",
+          "url": "https://www.dailymotion.com/video/x4kmymi",
+          "platform": "dailymotion",
+          "videoId": "x4kmymi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 218,
+          "scope": "unknown"
+        },
+        {
+          "title": "Jerome Le Banner Vs Peter Aerts 1995",
+          "url": "https://www.dailymotion.com/video/x3fk2n",
+          "platform": "dailymotion",
+          "videoId": "x3fk2n",
+          "origin": "Dailymotion pesquisa",
+          "duration": 229,
+          "scope": "match"
+        },
+        {
+          "title": "568 F1 04 GP Espagne 1995 p1",
+          "url": "https://www.dailymotion.com/video/x7xri5b",
+          "platform": "dailymotion",
+          "videoId": "x7xri5b",
+          "origin": "Dailymotion pesquisa",
+          "duration": 791,
+          "scope": "unknown"
+        },
+        {
+          "title": "Israel's Prime Minister Yitzhak Rabin Assassinated - November 04, 1995",
+          "url": "https://www.dailymotion.com/video/x2yeuy9",
+          "platform": "dailymotion",
+          "videoId": "x2yeuy9",
+          "origin": "Dailymotion pesquisa",
+          "duration": 19,
+          "scope": "unknown"
+        },
+        {
+          "title": "Young GTO! Shounan Junai Gumi[04][1995][JAP][live action] part 3/3",
+          "url": "https://www.dailymotion.com/video/x6jrz69",
+          "platform": "dailymotion",
+          "videoId": "x6jrz69",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1699,
+          "scope": "unknown"
+        }
+      ]
     }
   },
   "dailySearchCursor": {
     "njpw|1991": 0,
     "njpw|1992": 0,
     "njpw|1993": 0,
-    "njpw|1994": 0
+    "njpw|1994": 0,
+    "njpw|1995": 5
   },
   "individualCandidates": [
     {
@@ -3483,6 +4513,60 @@
       "videoId": "xbyrwlu",
       "origin": "Dailymotion njpw_fan",
       "duration": 1372,
+      "scope": "match"
+    },
+    {
+      "title": "Tatsuya Matsumoto, YOSHI-HASHI & Hirooki Goto vs. Masatora Yasuda, Taichi & Zack Sabre Jr. - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/29/2026)",
+      "url": "https://www.dailymotion.com/video/xc14fca",
+      "platform": "dailymotion",
+      "videoId": "xc14fca",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1088,
+      "scope": "match"
+    },
+    {
+      "title": "Taisei Nakahara, Satoshi Kojima & Shota Umino vs. Yushin Hatazawa, Toru Yano & Togi Makabe - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/29/2026)",
+      "url": "https://www.dailymotion.com/video/xc14fci",
+      "platform": "dailymotion",
+      "videoId": "xc14fci",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1179,
+      "scope": "match"
+    },
+    {
+      "title": "Hartley Jackson & Ryohei Oiwa vs. Alex Zayne & Lance Archer - World Tag League 2026 Block A Match: NJPW WORLD TAG LEAGUE 2026 (11/29/2026)",
+      "url": "https://www.dailymotion.com/video/xc14fc6",
+      "platform": "dailymotion",
+      "videoId": "xc14fc6",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1001,
+      "scope": "match"
+    },
+    {
+      "title": "Daiki Nagai, Drilla Moloney & Shingo Takagi vs. Dick Togo, Shun Skywalker & Ren Narita - Six Man Tag Team Match: NJPW WORLD TAG LEAGUE 2026 (11/29/2026)",
+      "url": "https://www.dailymotion.com/video/xc14fcq",
+      "platform": "dailymotion",
+      "videoId": "xc14fcq",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 911,
+      "scope": "match"
+    },
+    {
+      "title": "Yuji Nagata & Yuya Uemura vs. Yujiro Takahashi & SANADA - World Tag League 2026 Block A Match: NJPW WORLD TAG LEAGUE 2026 (11/29/2026)",
+      "url": "https://www.dailymotion.com/video/xc14fce",
+      "platform": "dailymotion",
+      "videoId": "xc14fce",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1086,
+      "scope": "match"
+    },
+    {
+      "title": "Boltin Oleg & Aaron Wolf vs. OSKAR & Yuto-Ice - World Tag League 2026 Block A Match: NJPW WORLD TAG LEAGUE 2026 (11/29/2026)",
+      "url": "https://www.dailymotion.com/video/xc14fcm",
+      "platform": "dailymotion",
+      "videoId": "xc14fcm",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 2282,
       "scope": "match"
     },
     {
@@ -5580,6 +6664,699 @@
       "videoId": "x6hay0e",
       "origin": "Dailymotion pesquisa",
       "duration": 2700,
+      "scope": "unknown"
+    },
+    {
+      "title": "JA2 20H : émission du 14 novembre 1995",
+      "url": "https://www.dailymotion.com/video/xfc1n5",
+      "platform": "dailymotion",
+      "videoId": "xfc1n5",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2273,
+      "scope": "unknown"
+    },
+    {
+      "title": "Brock Lesnar vs Kurt Angle - NJPW Tokyo Dome Wrestle Kingdom Arena - WWE 2K16",
+      "url": "https://www.dailymotion.com/video/x4b28a5",
+      "platform": "dailymotion",
+      "videoId": "x4b28a5",
+      "origin": "Dailymotion pesquisa",
+      "duration": 326,
+      "scope": "match"
+    },
+    {
+      "title": "AJ Styles vs. Kazuchika Okada: NJPW Back To The Yokohama Arena (5/25/2014)",
+      "url": "https://www.dailymotion.com/video/x9kpboa",
+      "platform": "dailymotion",
+      "videoId": "x9kpboa",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3201,
+      "scope": "match"
+    },
+    {
+      "title": "Laos halangan terakhir skuad bimbingan Hassan Sazali Waras julang kejuaraan AFF",
+      "url": "https://www.dailymotion.com/video/x8cgxxs",
+      "platform": "dailymotion",
+      "videoId": "x8cgxxs",
+      "origin": "Dailymotion pesquisa",
+      "duration": 182,
+      "scope": "unknown"
+    },
+    {
+      "title": "07.08.2016 Omg & Ngt",
+      "url": "https://www.dailymotion.com/video/x4no4c4",
+      "platform": "dailymotion",
+      "videoId": "x4no4c4",
+      "origin": "Dailymotion pesquisa",
+      "duration": 869,
+      "scope": "unknown"
+    },
+    {
+      "title": "07.08.2016 EVL & Nit",
+      "url": "https://www.dailymotion.com/video/x4nodwq",
+      "platform": "dailymotion",
+      "videoId": "x4nodwq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1308,
+      "scope": "unknown"
+    },
+    {
+      "title": "The Great Muta vs. El Gigante",
+      "url": "https://www.dailymotion.com/video/xcbxlp",
+      "platform": "dailymotion",
+      "videoId": "xcbxlp",
+      "origin": "Dailymotion pesquisa",
+      "duration": 434,
+      "scope": "match"
+    },
+    {
+      "title": "Chris Benoit vs 2 Cold Scorpio",
+      "url": "https://www.dailymotion.com/video/x5nkw2",
+      "platform": "dailymotion",
+      "videoId": "x5nkw2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 570,
+      "scope": "match"
+    },
+    {
+      "title": "The Many Faces Of Muto Disc1 The Birth of Muta",
+      "url": "https://www.dailymotion.com/video/x9j0rdk",
+      "platform": "dailymotion",
+      "videoId": "x9j0rdk",
+      "origin": "Dailymotion pesquisa",
+      "duration": 6856,
+      "scope": "unknown"
+    },
+    {
+      "title": "BOSJ 2016 （31.05.2016）04",
+      "url": "https://www.dailymotion.com/video/x4dvo1d",
+      "platform": "dailymotion",
+      "videoId": "x4dvo1d",
+      "origin": "Dailymotion pesquisa",
+      "duration": 828,
+      "scope": "unknown"
+    },
+    {
+      "title": "03.08.2016 Okd & Mkb",
+      "url": "https://www.dailymotion.com/video/x4n3v60",
+      "platform": "dailymotion",
+      "videoId": "x4n3v60",
+      "origin": "Dailymotion pesquisa",
+      "duration": 917,
+      "scope": "unknown"
+    },
+    {
+      "title": "03.08.2016 Mrfj & SND",
+      "url": "https://www.dailymotion.com/video/x4n3nrq",
+      "platform": "dailymotion",
+      "videoId": "x4n3nrq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 657,
+      "scope": "unknown"
+    },
+    {
+      "title": "06.08.2016 Tnhs & Mrfj",
+      "url": "https://www.dailymotion.com/video/x4nmf79",
+      "platform": "dailymotion",
+      "videoId": "x4nmf79",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1157,
+      "scope": "unknown"
+    },
+    {
+      "title": "06.08.2016 Gt & Tnzn",
+      "url": "https://www.dailymotion.com/video/x4nmdu9",
+      "platform": "dailymotion",
+      "videoId": "x4nmdu9",
+      "origin": "Dailymotion pesquisa",
+      "duration": 746,
+      "scope": "unknown"
+    },
+    {
+      "title": "Jeff Cobb entrance: AEW Rampage, June 24, 2022",
+      "url": "https://www.dailymotion.com/video/x8crj6t",
+      "platform": "dailymotion",
+      "videoId": "x8crj6t",
+      "origin": "Dailymotion pesquisa",
+      "duration": 60,
+      "scope": "unknown"
+    },
+    {
+      "title": "Vampiro Canadiense vs. Head Hunter I.",
+      "url": "https://www.dailymotion.com/video/x82jdrm",
+      "platform": "dailymotion",
+      "videoId": "x82jdrm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 526,
+      "scope": "match"
+    },
+    {
+      "title": "1995 McDonald's American Cup - Full Broadcast",
+      "url": "https://www.dailymotion.com/video/x6253b7",
+      "platform": "dailymotion",
+      "videoId": "x6253b7",
+      "origin": "Dailymotion pesquisa",
+      "duration": 4885,
+      "scope": "unknown"
+    },
+    {
+      "title": "Lori Powell - Interview - 1995 McDonald's American Cup",
+      "url": "https://www.dailymotion.com/video/x654zmp",
+      "platform": "dailymotion",
+      "videoId": "x654zmp",
+      "origin": "Dailymotion pesquisa",
+      "duration": 38,
+      "scope": "unknown"
+    },
+    {
+      "title": "Kristy Powell - Interview 2 - 1995 McDonald's American Cup",
+      "url": "https://www.dailymotion.com/video/x654yzj",
+      "platform": "dailymotion",
+      "videoId": "x654yzj",
+      "origin": "Dailymotion pesquisa",
+      "duration": 71,
+      "scope": "unknown"
+    },
+    {
+      "title": "Broadcast Open - 1995 McDonald's American Cup",
+      "url": "https://www.dailymotion.com/video/x624fau",
+      "platform": "dailymotion",
+      "videoId": "x624fau",
+      "origin": "Dailymotion pesquisa",
+      "duration": 267,
+      "scope": "unknown"
+    },
+    {
+      "title": "WCW vs NJPW Final Match",
+      "url": "https://www.dailymotion.com/video/xdfu3a",
+      "platform": "dailymotion",
+      "videoId": "xdfu3a",
+      "origin": "Dailymotion pesquisa",
+      "duration": 702,
+      "scope": "match"
+    },
+    {
+      "title": "1993.01.04j-NJPW-SPECIAL SINGLE MATCH-Ron Simmons (WCW) VS (NJPW) Tony Halme",
+      "url": "https://www.dailymotion.com/video/x8oggt7",
+      "platform": "dailymotion",
+      "videoId": "x8oggt7",
+      "origin": "Dailymotion pesquisa",
+      "duration": 618,
+      "scope": "match"
+    },
+    {
+      "title": "Konosuke Takeshita vs X - NJPW World TV Championship Open Challenge: NJPW New Japan Cup 2026 Final (3/21/2026)",
+      "url": "https://www.dailymotion.com/video/xa2wt1e",
+      "platform": "dailymotion",
+      "videoId": "xa2wt1e",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1110,
+      "scope": "match"
+    },
+    {
+      "title": "Hiroshi Tanahashi vs SANADA (NJPW New Japan Cup 2019 - Tag 11)",
+      "url": "https://www.dailymotion.com/video/xbcy002",
+      "platform": "dailymotion",
+      "videoId": "xbcy002",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2331,
+      "scope": "match"
+    },
+    {
+      "title": "Shingo Takagi vs Will Ospreay (NJPW New Japan Cup 2021 - Tag 13)",
+      "url": "https://www.dailymotion.com/video/xbjo3na",
+      "platform": "dailymotion",
+      "videoId": "xbjo3na",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3340,
+      "scope": "match"
+    },
+    {
+      "title": "Shingo Takagi vs Hiromu Takahashi (NJPW New Japan Cup 2022 - Tag 13)",
+      "url": "https://www.dailymotion.com/video/xbjxj9m",
+      "platform": "dailymotion",
+      "videoId": "xbjxj9m",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1856,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada vs Tomohiro Ishii (NJPW New Japan Cup 2019 - Tag 11)",
+      "url": "https://www.dailymotion.com/video/xbd2452",
+      "platform": "dailymotion",
+      "videoId": "xbd2452",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1704,
+      "scope": "match"
+    },
+    {
+      "title": "Yuya Uemura vs Boltin Oleg (NJPW New Japan Cup 2026 - Tag 11)",
+      "url": "https://www.dailymotion.com/video/xbdiz12",
+      "platform": "dailymotion",
+      "videoId": "xbdiz12",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1619,
+      "scope": "match"
+    },
+    {
+      "title": "Shota Umino vs Callum Newman (NJPW New Japan Cup 2026 - Tag 11)",
+      "url": "https://www.dailymotion.com/video/xbdixxe",
+      "platform": "dailymotion",
+      "videoId": "xbdixxe",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2837,
+      "scope": "match"
+    },
+    {
+      "title": "1993.01.04d-NJPW-BATTLE OF BURNING STARS-Hiroshi Hase VS Sting (WCW)",
+      "url": "https://www.dailymotion.com/video/x8oggt6",
+      "platform": "dailymotion",
+      "videoId": "x8oggt6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1235,
+      "scope": "match"
+    },
+    {
+      "title": "Zack Sabre Jr. vs Will Ospreay (NJPW New Japan Cup 2022 - Tag 13)",
+      "url": "https://www.dailymotion.com/video/xbjxhee",
+      "platform": "dailymotion",
+      "videoId": "xbjxhee",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2476,
+      "scope": "match"
+    },
+    {
+      "title": "New Japan Rumble: NJPW Wrestle Kingdom 9 (1/4/2015)",
+      "url": "https://www.dailymotion.com/video/x9i8hcc",
+      "platform": "dailymotion",
+      "videoId": "x9i8hcc",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1843,
+      "scope": "unknown"
+    },
+    {
+      "title": "Kazuchika Okada vs Shingo Takagi (New Japan Pro Wrestling NJPW G1 Climax 2020 - Tag 13)",
+      "url": "https://www.dailymotion.com/video/xbfdmfq",
+      "platform": "dailymotion",
+      "videoId": "xbfdmfq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2728,
+      "scope": "match"
+    },
+    {
+      "title": "Hirooki Goto vs SANADA (NJPW New Japan Cup 2019 - Tag 4)",
+      "url": "https://www.dailymotion.com/video/xbd8pf2",
+      "platform": "dailymotion",
+      "videoId": "xbd8pf2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1977,
+      "scope": "match"
+    },
+    {
+      "title": "DDP vs Kensuke Suzuki",
+      "url": "https://www.dailymotion.com/video/xblw0n",
+      "platform": "dailymotion",
+      "videoId": "xblw0n",
+      "origin": "Dailymotion pesquisa",
+      "duration": 629,
+      "scope": "match"
+    },
+    {
+      "title": "Masatora Yasuda & Taichi vs Zane Jay & Shoma Kato: NJPW New Japan Road in Anjo 2025 (11/8/2025)",
+      "url": "https://www.dailymotion.com/video/x9tflkc",
+      "platform": "dailymotion",
+      "videoId": "x9tflkc",
+      "origin": "Dailymotion pesquisa",
+      "duration": 863,
+      "scope": "match"
+    },
+    {
+      "title": "Tomohiro Ishii vs Taichi (NJPW New Japan Cup 2019 - Tag 5)",
+      "url": "https://www.dailymotion.com/video/xbd8oxu",
+      "platform": "dailymotion",
+      "videoId": "xbd8oxu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2071,
+      "scope": "match"
+    },
+    {
+      "title": "SHO vs Shingo Takagi (NJPW New Japan Cup 2020 - Tag 3)",
+      "url": "https://www.dailymotion.com/video/xbjo0ue",
+      "platform": "dailymotion",
+      "videoId": "xbjo0ue",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1403,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada vs SANADA (NJPW New Japan Cup 2019 - Tag 12)",
+      "url": "https://www.dailymotion.com/video/xbcxu96",
+      "platform": "dailymotion",
+      "videoId": "xbcxu96",
+      "origin": "Dailymotion pesquisa",
+      "duration": 4069,
+      "scope": "match"
+    },
+    {
+      "title": "Tomohiro Ishii vs EVIL (NJPW New Japan Cup 2016 - Tag 1)",
+      "url": "https://www.dailymotion.com/video/xbc1sz6",
+      "platform": "dailymotion",
+      "videoId": "xbc1sz6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1280,
+      "scope": "match"
+    },
+    {
+      "title": "Riki Choshu vs. Yoji Anjo – New Japan Pro-Wrestling vs. UWF International All-Out War (10/9/1995) Tokyo Dome",
+      "url": "https://www.dailymotion.com/video/x9m7mqo",
+      "platform": "dailymotion",
+      "videoId": "x9m7mqo",
+      "origin": "Dailymotion pesquisa",
+      "duration": 591,
+      "scope": "match"
+    },
+    {
+      "title": "Keiji Muto vs. Nobuhiko Takada – IWGP Heavyweight Championship Match: New Japan Pro-Wrestling vs. UWF International All-Out War (10/9/1995) Tokyo Dome",
+      "url": "https://www.dailymotion.com/video/x9m7mqq",
+      "platform": "dailymotion",
+      "videoId": "x9m7mqq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1264,
+      "scope": "match"
+    },
+    {
+      "title": "Tatsumi Fujinami vs Chavo Guerrero (WWF Jr. Heavyweight Title)",
+      "url": "https://www.dailymotion.com/video/x7y1p5x",
+      "platform": "dailymotion",
+      "videoId": "x7y1p5x",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1098,
+      "scope": "match"
+    },
+    {
+      "title": "Chris Benoit, King Haku & La Fiera vs Negro Casas, Sangre Chicana & Dr. Wagner Jr.| CMLL 1993",
+      "url": "https://www.dailymotion.com/video/x6bzu7i",
+      "platform": "dailymotion",
+      "videoId": "x6bzu7i",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1009,
+      "scope": "match"
+    },
+    {
+      "title": "NJPW Dominion 2017 IWGP Intercontinental Championship Tetsuya Naito vs Hiroshi Tanahashi Predictions",
+      "url": "https://www.dailymotion.com/video/x5wg6us",
+      "platform": "dailymotion",
+      "videoId": "x5wg6us",
+      "origin": "Dailymotion pesquisa",
+      "duration": 585,
+      "scope": "match"
+    },
+    {
+      "title": "Rey Mysterio JOINS New Japan! Ex WWE Star DEBUTS For ROH! | WrestleTalk News Feb. 2018",
+      "url": "https://www.dailymotion.com/video/x6lt5rd",
+      "platform": "dailymotion",
+      "videoId": "x6lt5rd",
+      "origin": "Dailymotion pesquisa",
+      "duration": 288,
+      "scope": "unknown"
+    },
+    {
+      "title": "Dr. Wagner Jr, Alberto del Rio \"Dos Caras Jr\" & Negro Casas vs Shinsuke Nakamura 中邑真輔, Hiroshi Tanahashi 棚橋 弘至 & Averno",
+      "url": "https://www.dailymotion.com/video/x6c5sum",
+      "platform": "dailymotion",
+      "videoId": "x6c5sum",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1634,
+      "scope": "match"
+    },
+    {
+      "title": "Pierroth Jr, Black Magic Norman Smiley & Mocho Cota vs Chris Benoit (Pegasus Kid), King Haku & Vampiro Canadiense | CMLL 60 Aniversario",
+      "url": "https://www.dailymotion.com/video/x6bzvor",
+      "platform": "dailymotion",
+      "videoId": "x6bzvor",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1277,
+      "scope": "match"
+    },
+    {
+      "title": "Chris Benoit (Pegasus Kid) & Vampiro Canadiense vs Pierroth Jr. & Emilio Charles Jr. |  CMLL 1994",
+      "url": "https://www.dailymotion.com/video/x6b05r9",
+      "platform": "dailymotion",
+      "videoId": "x6b05r9",
+      "origin": "Dailymotion pesquisa",
+      "duration": 914,
+      "scope": "match"
+    },
+    {
+      "title": "Villano III, Dos Caras & Enrique Vera vs Chris Benoit \"Pegasus Kid\", Fishman & The Killer",
+      "url": "https://www.dailymotion.com/video/x6cru7q",
+      "platform": "dailymotion",
+      "videoId": "x6cru7q",
+      "origin": "Dailymotion pesquisa",
+      "duration": 948,
+      "scope": "match"
+    },
+    {
+      "title": "Negro Casas, Místico \"Caristico Sin Cara Myzteziz\" & Dr. Wagner Jr. vs Mephisto, El Terrible & Tarzan Boy \"Toscano\" | CMLL 72 Aniversario.",
+      "url": "https://www.dailymotion.com/video/x6d7ndw",
+      "platform": "dailymotion",
+      "videoId": "x6d7ndw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1342,
+      "scope": "match"
+    },
+    {
+      "title": "Lucha Star Dies After Collapsing In Ring, McMahon Planning Lynch Vs Rousey | WrestleTalk News",
+      "url": "https://www.dailymotion.com/video/x7wx09m",
+      "platform": "dailymotion",
+      "videoId": "x7wx09m",
+      "origin": "Dailymotion pesquisa",
+      "duration": 625,
+      "scope": "match"
+    },
+    {
+      "title": "Adam Cole CONCERN? CM Punk & The Elite Plans Discussed? MAJOR Forbidden Door Injury! | WrestleTalk",
+      "url": "https://www.dailymotion.com/video/x8m2dyn",
+      "platform": "dailymotion",
+      "videoId": "x8m2dyn",
+      "origin": "Dailymotion pesquisa",
+      "duration": 666,
+      "scope": "unknown"
+    },
+    {
+      "title": "destiny and bubbles zak zodiac , mike mercury and the Norfolk Dolls . Chaos Wrestling",
+      "url": "https://www.dailymotion.com/video/x40c04o",
+      "platform": "dailymotion",
+      "videoId": "x40c04o",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1638,
+      "scope": "unknown"
+    },
+    {
+      "title": "AEW Crowd TURNS On CM Punk! AEW Scrapping Interim Title? New AEW Signing! | WrestleTalk",
+      "url": "https://www.dailymotion.com/video/x8fohux",
+      "platform": "dailymotion",
+      "videoId": "x8fohux",
+      "origin": "Dailymotion pesquisa",
+      "duration": 639,
+      "scope": "unknown"
+    },
+    {
+      "title": "Chris Jericho, Negro Casas & Dos Caras vs Atlantis, El Texano & Silver King | Relevos Increíbles",
+      "url": "https://www.dailymotion.com/video/x67mmz9",
+      "platform": "dailymotion",
+      "videoId": "x67mmz9",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1337,
+      "scope": "match"
+    },
+    {
+      "title": "Botchamania 357",
+      "url": "https://www.dailymotion.com/video/x6bg13d",
+      "platform": "dailymotion",
+      "videoId": "x6bg13d",
+      "origin": "Dailymotion pesquisa",
+      "duration": 901,
+      "scope": "unknown"
+    },
+    {
+      "title": "Villano III, Dos Caras & Chris Benoit \"Pegasus Kid\" vs Fishman, Rambo & The Killer | UWA 04/10/1992",
+      "url": "https://www.dailymotion.com/video/x6cbpot",
+      "platform": "dailymotion",
+      "videoId": "x6cbpot",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1153,
+      "scope": "match"
+    },
+    {
+      "title": "WWE Cons Fans! AEW Force AAA Result Change! Andrade & Dave Meltzer HEAT | Wrestling News",
+      "url": "https://www.dailymotion.com/video/x83g47o",
+      "platform": "dailymotion",
+      "videoId": "x83g47o",
+      "origin": "Dailymotion pesquisa",
+      "duration": 624,
+      "scope": "unknown"
+    },
+    {
+      "title": "Miz WWE WrestleMania 27 Heat Revealed, The Rock & John Cena ‘Shoot’ Fight? | WrestleTalk News",
+      "url": "https://www.dailymotion.com/video/x7zioth",
+      "platform": "dailymotion",
+      "videoId": "x7zioth",
+      "origin": "Dailymotion pesquisa",
+      "duration": 742,
+      "scope": "unknown"
+    },
+    {
+      "title": "JA2 20H : émission du 28 avril 1995",
+      "url": "https://www.dailymotion.com/video/xfbzax",
+      "platform": "dailymotion",
+      "videoId": "xfbzax",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2598,
+      "scope": "unknown"
+    },
+    {
+      "title": "WCW Kollision in Korea Nakano/Hokuto vs Toyota/Yoshida",
+      "url": "https://www.dailymotion.com/video/x38cn7",
+      "platform": "dailymotion",
+      "videoId": "x38cn7",
+      "origin": "Dailymotion pesquisa",
+      "duration": 767,
+      "scope": "match"
+    },
+    {
+      "title": "Brock Lesnar vs. Shinsuke Nakamura IWGP Heavyweight Title Match NJPW Toukon Shidou 2006",
+      "url": "https://www.dailymotion.com/video/x8p108b",
+      "platform": "dailymotion",
+      "videoId": "x8p108b",
+      "origin": "Dailymotion pesquisa",
+      "duration": 407,
+      "scope": "match"
+    },
+    {
+      "title": "Naomichi Marufuji (c) vs. Jushin Thunder Liger",
+      "url": "https://www.dailymotion.com/video/x7gkbny",
+      "platform": "dailymotion",
+      "videoId": "x7gkbny",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1532,
+      "scope": "match"
+    },
+    {
+      "title": "20 heures : [émission du 11 octobre 2006]",
+      "url": "https://www.dailymotion.com/video/xfccev",
+      "platform": "dailymotion",
+      "videoId": "xfccev",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2187,
+      "scope": "unknown"
+    },
+    {
+      "title": "BTCC Crashes 1995",
+      "url": "https://www.dailymotion.com/video/x92lnwe",
+      "platform": "dailymotion",
+      "videoId": "x92lnwe",
+      "origin": "Dailymotion pesquisa",
+      "duration": 861,
+      "scope": "unknown"
+    },
+    {
+      "title": "28.02.1995 - 1994-1995 UEFA Cup Quarter Final 1st Leg Bayer 04 Leverkusen 5-1 FC Nantes",
+      "url": "https://www.dailymotion.com/video/x5833cx",
+      "platform": "dailymotion",
+      "videoId": "x5833cx",
+      "origin": "Dailymotion pesquisa",
+      "duration": 531,
+      "scope": "unknown"
+    },
+    {
+      "title": "Adam Copeland vs Griff Garrison",
+      "url": "https://www.dailymotion.com/video/x8r90or",
+      "platform": "dailymotion",
+      "videoId": "x8r90or",
+      "origin": "Dailymotion pesquisa",
+      "duration": 120,
+      "scope": "match"
+    },
+    {
+      "title": "TF1 - 4 Avril 1995 - Coming-next, publicités",
+      "url": "https://www.dailymotion.com/video/x71h8tn",
+      "platform": "dailymotion",
+      "videoId": "x71h8tn",
+      "origin": "Dailymotion pesquisa",
+      "duration": 268,
+      "scope": "unknown"
+    },
+    {
+      "title": "Pernell Whitaker vs Julio Cesar Vasquez [1995-03-04]",
+      "url": "https://www.dailymotion.com/video/x6t27is",
+      "platform": "dailymotion",
+      "videoId": "x6t27is",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3335,
+      "scope": "match"
+    },
+    {
+      "title": "Evander Holyfield vs Riddick Bowe III [1995-11-04] HD",
+      "url": "https://www.dailymotion.com/video/x6t2apy",
+      "platform": "dailymotion",
+      "videoId": "x6t2apy",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2339,
+      "scope": "match"
+    },
+    {
+      "title": "Accident de Camion Villeurbanne (69) (Archiv)",
+      "url": "https://www.dailymotion.com/video/xalfm1",
+      "platform": "dailymotion",
+      "videoId": "xalfm1",
+      "origin": "Dailymotion pesquisa",
+      "duration": 110,
+      "scope": "unknown"
+    },
+    {
+      "title": "TV2 Reklamer 1995-04-15",
+      "url": "https://www.dailymotion.com/video/x4kmymi",
+      "platform": "dailymotion",
+      "videoId": "x4kmymi",
+      "origin": "Dailymotion pesquisa",
+      "duration": 218,
+      "scope": "unknown"
+    },
+    {
+      "title": "Jerome Le Banner Vs Peter Aerts 1995",
+      "url": "https://www.dailymotion.com/video/x3fk2n",
+      "platform": "dailymotion",
+      "videoId": "x3fk2n",
+      "origin": "Dailymotion pesquisa",
+      "duration": 229,
+      "scope": "match"
+    },
+    {
+      "title": "568 F1 04 GP Espagne 1995 p1",
+      "url": "https://www.dailymotion.com/video/x7xri5b",
+      "platform": "dailymotion",
+      "videoId": "x7xri5b",
+      "origin": "Dailymotion pesquisa",
+      "duration": 791,
+      "scope": "unknown"
+    },
+    {
+      "title": "Israel's Prime Minister Yitzhak Rabin Assassinated - November 04, 1995",
+      "url": "https://www.dailymotion.com/video/x2yeuy9",
+      "platform": "dailymotion",
+      "videoId": "x2yeuy9",
+      "origin": "Dailymotion pesquisa",
+      "duration": 19,
+      "scope": "unknown"
+    },
+    {
+      "title": "Young GTO! Shounan Junai Gumi[04][1995][JAP][live action] part 3/3",
+      "url": "https://www.dailymotion.com/video/x6jrz69",
+      "platform": "dailymotion",
+      "videoId": "x6jrz69",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1699,
       "scope": "unknown"
     }
   ],
