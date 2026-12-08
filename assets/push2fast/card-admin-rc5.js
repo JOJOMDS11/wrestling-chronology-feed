@@ -430,12 +430,18 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
  const pasteStatus=el('p','Etapa 1: cole o card original, sem vencedores ou resultados. Depois gere a prévia e salve.','jc-note');pasteStatus.setAttribute('role','status');
  let pasteClipboardHtml='',notePasteInput=null,notePasteClipboardHtml='';
  const notesBox=el('section','','jc-panel rc5-notes-import');notesBox.hidden=true;
- notesBox.append(el('strong','2. Notas WON / CAGEMATCH — cole a parte com Matchguide Rating'));
+ notesBox.append(el('strong','2. Etapa de notas — WON / CAGEMATCH'));
  notePasteInput=field(notesBox,'Texto do CAGEMATCH com Matchguide Rating, votos e WON','textarea');notePasteInput.rows=8;
- notePasteInput.placeholder='Cole a segunda seção, mesmo que o CAGEMATCH mostre primeiro quem venceu. O resultado será ignorado; só notas, votos e referências serão lidos.';
- const notePasteStatus=el('p','O card precisa estar salvo na etapa 1. Esta etapa não cria, remove nem reordena lutas.','jc-note');notePasteStatus.setAttribute('role','status');
- notePasteInput.addEventListener('paste',event=>{notePasteClipboardHtml=event.clipboardData?.getData('text/html')||'';notePasteStatus.textContent='Notas coladas. Clique em “Associar somente as notas”.';});
+ notePasteInput.placeholder='Cole aqui a seção de resultados/notas do CAGEMATCH. O vencedor e o resultado serão ignorados; só WON, CAGEMATCH, votos e links serão lidos.';
+ const notePasteStatus=el('p','Você pode colar as notas agora. Para associá-las, primeiro conclua e salve a Etapa 1 nesta mesma sessão.','jc-note');notePasteStatus.setAttribute('role','status');
+ notePasteInput.addEventListener('paste',event=>{notePasteClipboardHtml=event.clipboardData?.getData('text/html')||'';notePasteStatus.textContent='Notas coladas. Clique em “Associar somente as notas” quando a Etapa 1 estiver salva.';});
  notePasteInput.addEventListener('input',()=>{if(!notePasteInput.value)notePasteClipboardHtml='';});
+ const notesToggle=button('2. Adicionar notas WON / CAGEMATCH',()=>{
+  notesBox.hidden=!notesBox.hidden;
+  notesToggle.textContent=notesBox.hidden?'2. Adicionar notas WON / CAGEMATCH':'Ocultar Etapa 2 — notas WON / CAGEMATCH';
+  if(!notesBox.hidden){importBox.open=true;notesBox.scrollIntoView({block:'nearest'});notePasteInput.focus();}
+ });
+ notesToggle.title='Abra a área separada para colar Matchguide Rating, votos, WON e links. A associação é liberada após salvar a Etapa 1.';
  pasteInput.addEventListener('paste',event=>{pasteClipboardHtml=event.clipboardData?.getData('text/html')||'';pasteStatus.textContent='Card colado. Clique em “Converter o card (sem resultados)”.';});
  pasteInput.addEventListener('input',()=>{if(!pasteInput.value)pasteClipboardHtml='';});
  const pasteConvert=button('Converter o card (sem resultados)',()=>{
@@ -444,7 +450,21 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   if(!matches.length&&!looksLikeResults){
    matches=parseWikipediaCardPaste(pasteInput.value,pasteClipboardHtml).map(item=>({label:item.label,...(item.stipulation?{stipulation:item.stipulation}:{})}));
   }
-  if(!matches.length){pasteStatus.textContent=looksLikeResults?'Este parece ser o trecho de resultados/notas. Primeiro cole a seção do card sem resultados.':'Não reconheci lutas. Cole os tipos de luta e as linhas com participantes.';return;}
+  if(!matches.length){
+   if(looksLikeResults){
+    // Move a results/ratings paste from Stage 1 into the dedicated Stage 2 field.
+    notePasteInput.value=pasteInput.value;
+    notePasteClipboardHtml=pasteClipboardHtml;
+    notesBox.hidden=false;
+    notesToggle.textContent='Ocultar Etapa 2 — notas WON / CAGEMATCH';
+    pasteInput.value='';
+    pasteClipboardHtml='';
+    pasteStatus.textContent='Detectei que você colou resultados/notas. O texto foi transferido para a Etapa 2; o card original continua intacto.';
+    notePasteStatus.textContent='Texto transferido automaticamente. Cole/associe as notas depois de salvar o card original na Etapa 1.';
+    notesBox.scrollIntoView({block:'nearest'});
+   }else pasteStatus.textContent='Não reconheci lutas. Cole os tipos de luta e as linhas com participantes.';
+   return;
+  }
   stagedCardMatches=matches.map(item=>({...item}));
   fill(matches,selectedSource(matches),'card');
   const compacted=matches.filter(item=>item._participantLabelCompacted).length;
@@ -453,7 +473,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
  });
  const noteConvert=button('Associar somente as notas',async()=>{
   if(!notePasteInput.value.trim()){notePasteStatus.textContent='Cole a segunda seção do CAGEMATCH primeiro.';return;}
-  if(!stagedCardMatches.length){notePasteStatus.textContent='O card original precisa ser cadastrado e salvo nesta sessão antes de importar as notas.';return;}
+  if(!stagedCardMatches.length){notePasteStatus.textContent='As notas estão preservadas aqui. Para associá-las, cole e converta o card original na Etapa 1, gere a prévia e salve; depois volte aqui e clique novamente em “Associar somente as notas”.';return;}
   const notes=parseCagematchRatingPaste(notePasteInput.value,notePasteClipboardHtml);
   if(!notes.length){notePasteStatus.textContent='Não encontrei Matchguide Rating / WON com notas e referências. Nenhuma alteração foi feita.';return;}
   const result=matchCagematchRatingsToCard(stagedCardMatches,notes);
@@ -523,6 +543,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
         return {...item,...(sameLabel?{_participantKeys:original._participantKeys||[],_participantNames:original._participantNames||[]}: {})};
        });
        notesBox.hidden=false;
+       notesToggle.textContent='Ocultar Etapa 2 — notas WON / CAGEMATCH';
        pasteStatus.textContent='Etapa 1 concluída: card salvo com '+matches.length+' lutas. Etapa 2 liberada para associar somente WON / CAGEMATCH.';
        notePasteStatus.textContent='Etapa 2 liberada. Cole a seção com Matchguide Rating, votos e WON; só as notas serão atualizadas.';
        preview.replaceChildren(el('strong','Card salvo. A etapa 1 terminou; o card original está preservado.'),el('p','A etapa 2 está liberada logo abaixo: cole agora a parte do CAGEMATCH com Matchguide Rating.'));
@@ -547,7 +568,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   try{renderMatchEditor(normalizeCardCandidateMatches(JSON.parse(input.value)),inlineEditor,false);}
   catch{inlineEditor.replaceChildren();}
  });
- importBox.append(pasteInput,pasteConvert,pasteStatus,notesBox,schema,inlineEditor,previewBtn,preview);panel.append(importBox);
+ importBox.append(pasteInput,pasteConvert,pasteStatus,notesToggle,notesBox,schema,inlineEditor,previewBtn,preview);panel.append(importBox);
  if(quickReview){
   importBox.hidden=true;previewBtn.hidden=true;
   panel.append(el('strong','Confira e edite a prévia antes de confirmar o card'));
