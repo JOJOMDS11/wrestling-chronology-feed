@@ -148,12 +148,12 @@ def review_event_name_key(value, company, event_date):
     if not isinstance(value, str):
         return ''
     text = value.casefold().replace('_', ' ')
-    date_match = re.fullmatch(r'(\\d{4})-(\\d{2})-(\\d{2})', str(event_date or ''))
+    date_match = re.fullmatch(r'(\d{4})-(\d{2})-(\d{2})', str(event_date or ''))
     if date_match:
         year, month, day = date_match.groups()
-        text = re.sub(r'(?<!\\d)' + re.escape(year) + r'[./-]' +
-                      re.escape(month) + r'[./-]' + re.escape(day) + r'(?!\\d)', ' ', text)
-        text = re.sub(r'(?<!\\d)' + re.escape(year) + r'(?!\\d)', ' ', text)
+        text = re.sub(r'(?<!\d)' + re.escape(year) + r'[./-]' +
+                      re.escape(month) + r'[./-]' + re.escape(day) + r'(?!\d)', ' ', text)
+        text = re.sub(r'(?<!\d)' + re.escape(year) + r'(?!\d)', ' ', text)
         tokens = re.sub(r'[^a-z0-9]+', ' ', text).strip().split()
         def numeric(token):
             return token.lstrip('0') or '0'
@@ -182,7 +182,7 @@ def review_event_name_key(value, company, event_date):
         if text.startswith(normalized_prefix + ' '):
             text = text[len(normalized_prefix):].strip()
             break
-    return re.sub(r'\\s+', ' ', text).strip()
+    return re.sub(r'\s+', ' ', text).strip()
 
 
 def allowed_thumbnail(url):
