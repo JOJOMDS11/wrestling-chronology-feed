@@ -1472,14 +1472,14 @@ MONITORED_SOURCES_SEED_FILE = Path(os.environ.get('JOJO_MONITORED_SOURCES_SEED_F
 MONITOR_SOURCE_LIMIT = 150
 MONITOR_SOURCE_STATUSES = ('active', 'paused', 'pending_verification', 'problem', 'removed')
 MONITOR_SOURCE_PRIORITIES = ('maximum', 'high', 'medium', 'low')
-MONITOR_SOURCE_COMPANIES = ('WWE', 'WWE Divas', 'NXT', 'Stardom', 'TJPW', 'Joshi Wrestling', 'TNA', 'AEW', 'NJPW', 'WCW', 'ECW', 'Outras companhias')
+MONITOR_SOURCE_COMPANIES = ('WWE', 'WWE Divas', 'NXT', 'Stardom', 'TJPW', 'Joshi Wrestling', 'TNA', 'AEW', 'NJPW', 'WCW', 'ECW', 'Indies', 'Outras companhias')
 MONITOR_SOURCE_CATEGORIES = ('WWE', 'WWE Divas', 'Wrestling feminino', 'Stardom', 'TJPW', 'Joshi Wrestling', 'TNA', 'AEW', 'NJPW', 'WCW', 'ECW', 'Outras companhias', 'Lutas históricas', 'Lutas avulsas', 'Conteúdo misto')
 
 
 def _safe_source_tags(raw, allowed, field):
     if raw is None or raw == '':
         return []
-    values = raw if isinstance(raw, list) else re.split(r'[,;\n]', str(raw))
+        values = raw if isinstance(raw, list) else str(raw or '').replace(';', ',').replace(chr(10), ',').split(',')
     if not isinstance(values, list) or len(values) > 20:
         raise ValueError('Lista de ' + field + ' inválida')
     result = []
@@ -1672,8 +1672,8 @@ def _monitor_safe_profile(item):
         'sourceType': str(item.get('sourceType') or detail['sourceType']),
         'adapterSupported': detail['platform'] in ('okru', 'dailymotion', 'youku'),
         'permanentId': item.get('permanentId') or detail['permanentId'],
-        'companies': _safe_source_tags(item.get('companies'), MONITOR_SOURCE_COMPANIES, 'companhias'),
-        'categories': _safe_source_tags(item.get('categories'), MONITOR_SOURCE_CATEGORIES, 'categorias'),
+        'companies': _safe_source_tags_for_display(item.get('companies'), MONITOR_SOURCE_COMPANIES, 'companhias'),
+        'categories': _safe_source_tags_for_display(item.get('categories'), MONITOR_SOURCE_CATEGORIES, 'categorias'),
         'priority': item.get('priority') if item.get('priority') in MONITOR_SOURCE_PRIORITIES else 'medium',
         'notes': str(item.get('notes') or item.get('note') or '')[:800],
         'videoCount': item.get('videoCount') if type(item.get('videoCount')) is int and item.get('videoCount') >= 0 else None,
@@ -2043,7 +2043,7 @@ class Handler(BaseHTTPRequestHandler):
         # JOJO_PRIVATE_CHAT_V1
         if self.path == "/api/jojo-monitor/live/chat":
             return self.respond(200 if self.origin_ok() else 403, {})
-        if self.path not in ('/api/jojo-monitor/request', '/api/jojo-monitor/approve', '/api/jojo-monitor/sync/request', '/api/jojo-monitor/links/request', '/api/jojo-monitor/review/action', '/api/jojo-monitor/event/edit', '/api/jojo-monitor/ppvs/request', '/api/jojo-monitor/links/resolve', '/api/jojo-monitor/review/metadata', '/api/jojo-monitor/ppvs/resolve', '/api/jojo-monitor/auth/session', '/api/jojo-monitor/auth/logout', '/api/jojo-monitor/ppvs/create', '/api/jojo-monitor/events/create', '/api/jojo-monitor/thumbnails/fill', '/api/jojo-monitor/thumbnails/upload', '/api/jojo-monitor/sources/add', '/api/jojo-monitor/sources/manage') or not self.origin_ok():
+        if self.path not in ('/api/jojo-monitor/request', '/api/jojo-monitor/approve', '/api/jojo-monitor/sync/request', '/api/jojo-monitor/links/request', '/api/jojo-monitor/review/action', '/api/jojo-monitor/event/edit', '/api/jojo-monitor/ppvs/request', '/api/jojo-monitor/links/resolve', '/api/jojo-monitor/review/metadata', '/api/jojo-monitor/ppvs/resolve', '/api/jojo-monitor/auth/session', '/api/jojo-monitor/auth/logout', '/api/jojo-monitor/ppvs/create', '/api/jojo-monitor/events/create', '/api/jojo-monitor/thumbnails/fill', '/api/jojo-monitor/thumbnails/upload', '/api/jojo-monitor/sources/add', '/api/jojo-monitor/sources/manage', '/api/jojo-monitor/events/research') or not self.origin_ok():
             return self.respond(403, {'message': 'Origem não autorizada'})
         self.respond(200, {})
 
@@ -3982,7 +3982,7 @@ MONITORED_SOURCES_SEED_FILE = Path(os.environ.get('JOJO_MONITORED_SOURCES_SEED_F
 MONITOR_SOURCE_LIMIT = 150
 MONITOR_SOURCE_STATUSES = ('active', 'paused', 'pending_verification', 'problem', 'removed')
 MONITOR_SOURCE_PRIORITIES = ('maximum', 'high', 'medium', 'low')
-MONITOR_SOURCE_COMPANIES = ('WWE', 'WWE Divas', 'NXT', 'Stardom', 'TJPW', 'Joshi Wrestling', 'TNA', 'AEW', 'NJPW', 'WCW', 'ECW', 'Outras companhias')
+MONITOR_SOURCE_COMPANIES = ('WWE', 'WWE Divas', 'NXT', 'Stardom', 'TJPW', 'Joshi Wrestling', 'TNA', 'AEW', 'NJPW', 'WCW', 'ECW', 'Indies', 'Outras companhias')
 MONITOR_SOURCE_CATEGORIES = ('WWE', 'WWE Divas', 'Wrestling feminino', 'Stardom', 'TJPW', 'Joshi Wrestling', 'TNA', 'AEW', 'NJPW', 'WCW', 'ECW', 'Outras companhias', 'Lutas históricas', 'Lutas avulsas', 'Conteúdo misto')
 
 
@@ -4012,7 +4012,7 @@ MONITORED_SOURCES_SEED_FILE = Path(os.environ.get('JOJO_MONITORED_SOURCES_SEED_F
 MONITOR_SOURCE_LIMIT = 150
 MONITOR_SOURCE_STATUSES = ('active', 'paused', 'pending_verification', 'problem', 'removed')
 MONITOR_SOURCE_PRIORITIES = ('maximum', 'high', 'medium', 'low')
-MONITOR_SOURCE_COMPANIES = ('WWE', 'WWE Divas', 'NXT', 'Stardom', 'TJPW', 'Joshi Wrestling', 'TNA', 'AEW', 'NJPW', 'WCW', 'ECW', 'Outras companhias')
+MONITOR_SOURCE_COMPANIES = ('WWE', 'WWE Divas', 'NXT', 'Stardom', 'TJPW', 'Joshi Wrestling', 'TNA', 'AEW', 'NJPW', 'WCW', 'ECW', 'Indies', 'Outras companhias')
 MONITOR_SOURCE_CATEGORIES = ('WWE', 'WWE Divas', 'Wrestling feminino', 'Stardom', 'TJPW', 'Joshi Wrestling', 'TNA', 'AEW', 'NJPW', 'WCW', 'ECW', 'Outras companhias', 'Lutas históricas', 'Lutas avulsas', 'Conteúdo misto')
 
 
@@ -4192,6 +4192,32 @@ def _write_monitor_sources_doc(token, sha, doc, message=''):
     return True
 
 
+def _safe_source_tags_for_display(raw, allowed, field):
+    """Tolerant read path for legacy profiles; write validation stays strict."""
+    try:
+        return _safe_source_tags(raw, allowed, field)
+    except ValueError:
+        values = raw if isinstance(raw, list) else re.split(r'[,;\\n]', str(raw or ''))
+        if not isinstance(values, list) or len(values) > 20:
+            return []
+        lookup = {x.casefold(): x for x in allowed}
+        result = []
+        unknown = False
+        for value in values:
+            if not isinstance(value, str) or len(value) > 60 or any(ord(c) < 32 for c in value):
+                continue
+            clean = value.strip()
+            canonical = lookup.get(clean.casefold())
+            if canonical and canonical not in result:
+                result.append(canonical)
+            elif clean:
+                unknown = True
+        fallback = 'Outras companhias' if field == 'companhias' else 'Conteúdo misto'
+        if unknown and fallback in allowed and fallback not in result:
+            result.append(fallback)
+        return result
+
+
 def _monitor_safe_profile(item):
     if not isinstance(item, dict):
         return None
@@ -4212,8 +4238,8 @@ def _monitor_safe_profile(item):
         'sourceType': str(item.get('sourceType') or detail['sourceType']),
         'adapterSupported': detail['platform'] in ('okru', 'dailymotion', 'youku'),
         'permanentId': item.get('permanentId') or detail['permanentId'],
-        'companies': _safe_source_tags(item.get('companies'), MONITOR_SOURCE_COMPANIES, 'companhias'),
-        'categories': _safe_source_tags(item.get('categories'), MONITOR_SOURCE_CATEGORIES, 'categorias'),
+        'companies': _safe_source_tags_for_display(item.get('companies'), MONITOR_SOURCE_COMPANIES, 'companhias'),
+        'categories': _safe_source_tags_for_display(item.get('categories'), MONITOR_SOURCE_CATEGORIES, 'categorias'),
         'priority': item.get('priority') if item.get('priority') in MONITOR_SOURCE_PRIORITIES else 'medium',
         'notes': str(item.get('notes') or item.get('note') or '')[:800],
         'videoCount': item.get('videoCount') if type(item.get('videoCount')) is int and item.get('videoCount') >= 0 else None,
@@ -4585,7 +4611,7 @@ class Handler(BaseHTTPRequestHandler):
         # JOJO_PRIVATE_CHAT_V1
         if self.path == "/api/jojo-monitor/live/chat":
             return self.respond(200 if self.origin_ok() else 403, {})
-        if self.path not in ('/api/jojo-monitor/request', '/api/jojo-monitor/approve', '/api/jojo-monitor/sync/request', '/api/jojo-monitor/links/request', '/api/jojo-monitor/review/action', '/api/jojo-monitor/event/edit', '/api/jojo-monitor/ppvs/request', '/api/jojo-monitor/links/resolve', '/api/jojo-monitor/review/metadata', '/api/jojo-monitor/ppvs/resolve', '/api/jojo-monitor/auth/session', '/api/jojo-monitor/auth/logout', '/api/jojo-monitor/ppvs/create', '/api/jojo-monitor/events/create', '/api/jojo-monitor/thumbnails/fill', '/api/jojo-monitor/thumbnails/upload', '/api/jojo-monitor/sources/add', '/api/jojo-monitor/sources/manage') or not self.origin_ok():
+        if self.path not in ('/api/jojo-monitor/request', '/api/jojo-monitor/approve', '/api/jojo-monitor/sync/request', '/api/jojo-monitor/links/request', '/api/jojo-monitor/review/action', '/api/jojo-monitor/event/edit', '/api/jojo-monitor/ppvs/request', '/api/jojo-monitor/links/resolve', '/api/jojo-monitor/review/metadata', '/api/jojo-monitor/ppvs/resolve', '/api/jojo-monitor/auth/session', '/api/jojo-monitor/auth/logout', '/api/jojo-monitor/ppvs/create', '/api/jojo-monitor/events/create', '/api/jojo-monitor/thumbnails/fill', '/api/jojo-monitor/thumbnails/upload', '/api/jojo-monitor/sources/add', '/api/jojo-monitor/sources/manage', '/api/jojo-monitor/events/research') or not self.origin_ok():
             return self.respond(403, {'message': 'Origem não autorizada'})
         self.respond(200, {})
 
