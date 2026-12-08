@@ -162,12 +162,20 @@ def add_missing_weeklies(updates, now=None, past_days=155, future_days=14):
     return count
 
 
+def valid_bilibili_id(video_id):
+    return bool(re.fullmatch(
+        r'(?:[0-9]{8,20}|BV[A-Za-z0-9]{10}|av[1-9][0-9]{0,15})(?:_p[1-9][0-9]{0,3})?',
+        str(video_id or '')))
+
+
 def source_key(src):
     if not isinstance(src, dict):
         return None
     kind = src.get('type') or 'okru'
     vid = str(src.get('videoId') or '')
-    if kind in ('okru', 'bilibili') and re.fullmatch(r'[0-9]{8,20}', vid):
+    if kind == 'okru' and re.fullmatch(r'[0-9]{8,20}', vid):
+        return kind, vid
+    if kind == 'bilibili' and valid_bilibili_id(vid):
         return kind, vid
     if kind == 'archive' and re.fullmatch(r'a[0-9a-f]{32}', vid):
         return kind, vid
@@ -192,10 +200,27 @@ def approved_source(a):
             return None
         src = {'type':'archive','videoId':vid,'url':url,'label':'Internet Archive · Revisão administrativa'}
     else:
-        if kind not in ('okru', 'bilibili') or not re.fullmatch(r'[0-9]{8,20}', vid):
+        if kind == 'okru':
+            if not re.fullmatch(r'[0-9]{8,20}', vid):
+                return None
+            url = 'https://ok.ru/video/' + vid
+        elif kind == 'bilibili':
+            if not valid_bilibili_id(vid):
+                return None
+            if re.fullmatch(r'[0-9]{8,20}', vid):
+                # Legacy Bilibili.tv numeric IDs remain unchanged.
+                url = 'https://www.bilibili.tv/en/video/' + vid
+            else:
+                match = re.fullmatch(
+                    r'(BV[A-Za-z0-9]{10}|av[1-9][0-9]{0,15})(?:_p([1-9][0-9]{0,3}))?',
+                    vid)
+                if not match:
+                    return None
+                base_id, part = match.groups()
+                url = 'https://www.bilibili.com/video/' + base_id + '/' + (
+                    '?p=' + part if part and part != '1' else '')
+        else:
             return None
-        url = ('https://ok.ru/video/' if kind == 'okru'
-               else 'https://www.bilibili.tv/en/video/') + vid
         src = {'type':kind, 'videoId':vid, 'url':url,
                'label':('OK.ru' if kind == 'okru' else 'Bilibili') + ' · Revisão administrativa'}
     thumb = str(a.get('thumbnailUrl') or '')
