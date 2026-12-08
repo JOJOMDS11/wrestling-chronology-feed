@@ -102,7 +102,7 @@ function initAutoMatchSync(){
   if(!base)return;
   return fetch(base+'/api/jojo-monitor/sync/status',{cache:'no-store',credentials:'omit'}).then(function(r){if(!r.ok)throw Error('API indisponível');return r.json()}).then(function(d){
    var stage=d.status||'idle',labels={idle:'Nenhuma sincronização manual recente',queued:'⏳ Na fila do GitHub',in_progress:'⚙️ Executando no GitHub',success:'✅ Execução finalizada com sucesso',failure:'❌ GitHub informou falha',unknown:'⚠️ Sem confirmação do resultado no GitHub',dispatch_pending:'Verificando envio ao GitHub',confirmation_pending:'Aguardando confirmação do envio',dispatch_rejected:'Disparo recusado'};
-   var text=(labels[stage]||stage)+' · Automático: 1h';
+   var text=(labels[stage]||stage)+' · Publicação automática: a cada 15 min';
    if(d.requestedAt)text+=' · Solicitado: '+ago(d.requestedAt);
    if(d.configured&&d.message)text+=' · '+d.message;
    if(stage==='success')text+=' · Links aprovados são publicados conforme validação do workflow';
@@ -110,7 +110,7 @@ function initAutoMatchSync(){
    if(d.cooldownSeconds>0)text+=' · Disponível em '+Math.ceil(d.cooldownSeconds/60)+' min';
    if(!d.configured)text='⚠️ Falta configurar o token GitHub somente na Oracle. O automático continua funcionando.';
    btn.disabled=!d.canRequest;(0,__jojoRuntime.txt)(statusEl,text);
-  }).catch(function(){btn.disabled=true;(0,__jojoRuntime.txt)(statusEl,'Não foi possível consultar a sincronização na Oracle. Automático: 1h.')})
+  }).catch(function(){btn.disabled=true;(0,__jojoRuntime.txt)(statusEl,'Não foi possível consultar a sincronização na Oracle. Publicação automática a cada 15 min.')})
  }
  (0,__jojoRuntime.pfMonitorConfig)().then(function(d){
   base=String(d.apiBase||'').replace(/\/+$/,'');if(!/^https:\/\/[^\/\s?#]+$/.test(base))throw Error();if((0,__jojoRuntime.pfAdminVisible)())return syncStatus()
@@ -339,6 +339,14 @@ function am191Organize(panel){
  }
  function sourceField(id){return (0,__jojoRuntime.$)(id)}
  function sourceTags(id){return String(sourceField(id)?.value||'').split(/[,;\n]/).map(x=>x.trim()).filter(Boolean)}
+ function smartTargets(){
+  const companyCodes={'wwe':'wwe','wwf':'wwe','nxt':'wwe','aew':'aew','tna':'tna','impact':'tna','roh':'roh','ring of honor':'roh'};
+  return String(sourceField('reviewSourceSmartTargets')?.value||'').split(/[,;\n]/).map(function(raw){
+   const pair=raw.split(':');if(pair.length<2)return null;
+   const company=companyCodes[pair.shift().trim().toLowerCase()],show=pair.join(':').trim();
+   return company&&show?{company:company,show:show}:null;
+  }).filter(Boolean);
+ }
  function manageSource(action,profile,enabled){
   return sourceApiBase().then(base=>{
    const body={key:sourceKeyValue(),action};
@@ -353,6 +361,9 @@ function am191Organize(panel){
     body.priority=sourceField('reviewSourcePriority')?.value||'medium';
     body.status=sourceField('reviewSourceStatus')?.value||'pending_verification';
     body.notes=sourceField('reviewSourceNotes')?.value.trim()||'';
+    body.smartMatch={enabled:!!sourceField('reviewSourceSmartEnabled')?.checked,
+     authorized:!!sourceField('reviewSourceSmartAuthorized')?.checked,
+     targets:smartTargets(),minDurationSeconds:2400,lookbackDays:3};
    }
    if(action==='set_enabled')body.enabled=!!enabled;
    if(!body.key)throw Error('Entre na conta administradora ou informe a Master Key.');
@@ -362,10 +373,11 @@ function am191Organize(panel){
  var sourceEditingId='';
  function resetSourceForm(){
   sourceEditingId='';
-  const ids=['reviewSourceId','reviewSourceUrl','reviewSourceLabel','reviewSourcePermanentId','reviewSourceCompanies','reviewSourceCategories','reviewSourceNotes'];
+  const ids=['reviewSourceId','reviewSourceUrl','reviewSourceLabel','reviewSourcePermanentId','reviewSourceCompanies','reviewSourceCategories','reviewSourceSmartTargets','reviewSourceNotes'];
   ids.forEach(id=>{const el=sourceField(id);if(el)el.value='';});
   const platform=sourceField('reviewSourcePlatform'),priority=sourceField('reviewSourcePriority'),status=sourceField('reviewSourceStatus');
   if(platform)platform.value='auto';if(priority)priority.value='high';if(status)status.value='active';
+  const smart=sourceField('reviewSourceSmartEnabled'),authorized=sourceField('reviewSourceSmartAuthorized');if(smart)smart.checked=false;if(authorized)authorized.checked=false;
   const submit=sourceField('reviewSourceSubmit'),cancel=sourceField('reviewSourceCancel'),key=sourceField('reviewSourceKey');
   if(submit)submit.textContent='Salvar fonte';if(cancel)cancel.hidden=true;
   if(key&&!__jojoRuntime.jojoMemberSession?.token)key.value='';
@@ -416,7 +428,8 @@ function am191Organize(panel){
     const checkedValue=p.lastVerifiedAt||check.checkedAt||report.checkedAt;
     const checked=make('span',checkedValue?new Date(checkedValue).toLocaleString('pt-BR'):'não disponível');
     const status=p.status||(p.enabled?'active':'paused'),observed=check.state?stateNames[check.state]||check.state:'Aguardando leitura';
-    const state=make('span',(statusNames[status]||status)+' · '+observed,'jf42-state jf42-status-'+status);
+    const smart=p.smartMatch||{},smartLabel=smart.enabled?' · Smart: '+(smart.targets||[]).map(x=>(x.company||'').toUpperCase()+'/'+(x.show||'')).join(', '):'';
+    const state=make('span',(statusNames[status]||status)+' · '+observed+smartLabel,'jf42-state jf42-status-'+status);
     const cells=[platform,label,tags,stats,latest,checked,state];
     cells.forEach(value=>{const td=make('td');td.append(value);row.append(td);});
     const actions=make('td'),actionWrap=make('div','','ja38-actions');
@@ -437,6 +450,9 @@ function am191Organize(panel){
       sourceField('reviewSourceCompanies').value=(p.companies||[]).join(', ');sourceField('reviewSourceCategories').value=(p.categories||[]).join(', ');
       sourceField('reviewSourcePriority').value=p.priority||'medium';sourceField('reviewSourceStatus').value=status==='removed'?'pending_verification':status;
       sourceField('reviewSourceNotes').value=p.notes||'';
+      const smart=p.smartMatch||{};sourceField('reviewSourceSmartEnabled').checked=smart.enabled===true;
+      sourceField('reviewSourceSmartAuthorized').checked=smart.authorized===true;
+      sourceField('reviewSourceSmartTargets').value=(smart.targets||[]).map(x=>((x.company||'').toUpperCase()+': '+(x.show||''))).join(', ');
       sourceField('reviewSourceSubmit').textContent='Salvar alterações';sourceField('reviewSourceCancel').hidden=false;
       sourceField('reviewSourceFeedback').textContent='Editando '+(p.label||p.id)+'. As alterações serão salvas na Oracle.';
       sourceField('reviewSourceAddForm').scrollIntoView({block:'center'});sourceField('reviewSourceUrl').focus();
@@ -469,6 +485,10 @@ function am191Organize(panel){
  if(sourceCancel)sourceCancel.addEventListener('click',resetSourceForm);
  if(newSourceForm)newSourceForm.addEventListener('submit',function(e){
   e.preventDefault();var submit=(0,__jojoRuntime.$)('reviewSourceSubmit'),feedback=(0,__jojoRuntime.$)('reviewSourceFeedback'),url=sourceUrl.value.trim(),label=(0,__jojoRuntime.$)('reviewSourceLabel').value.trim();
+  if(sourceField('reviewSourceSmartEnabled')?.checked){
+   if(!sourceField('reviewSourceSmartAuthorized')?.checked){feedback.textContent='Para ativar o Smart, confirme que tem autorização para compartilhar os vídeos desta fonte.';return;}
+   if(!smartTargets().length){feedback.textContent='Defina ao menos um programa no formato WWE: RAW ou AEW: Dynamite.';return;}
+  }
   submit.disabled=true;feedback.textContent=sourceEditingId?'Salvando alterações na fonte…':'Cadastrando fonte no monitor…';
   manageSource(sourceEditingId?'update':'add',{id:sourceEditingId||undefined}).then(function(d){feedback.textContent='✓ '+d.message;resetSourceForm();loadReviewProfiles();})
    .catch(function(err){feedback.textContent='⚠ '+err.message;if(!__jojoRuntime.jojoMemberSession?.token)sourceKey.value='';})

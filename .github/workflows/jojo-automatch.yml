@@ -8,7 +8,7 @@ on:
         required: false
         type: string
   schedule:
-    - cron: '17 * * * *'
+    - cron: '2,17,32,47 * * * *'
 permissions:
   contents: write
 concurrency:
@@ -41,11 +41,11 @@ jobs:
             python3 .github/scripts/jojo_sync.py
             python3 scripts/cache_thumbnails.py
             python3 scripts/build_fast_index.py
-            if git diff --quiet -- updates.json config/event_edits.json config/thumbnail_cache.json assets/fast-home.json config/sites_confiaveis.json; then
+            if git diff --quiet -- updates.json config/event_edits.json config/thumbnail_cache.json assets/fast-home.json config/sites_confiaveis.json config/smart_auto_approvals.json; then
               echo 'Nenhuma alteração nova para publicar.'
               exit 0
             fi
-            git add updates.json config/event_edits.json config/thumbnail_cache.json assets/fast-home.json config/sites_confiaveis.json
+            git add updates.json config/event_edits.json config/thumbnail_cache.json assets/fast-home.json config/sites_confiaveis.json config/smart_auto_approvals.json
             git commit -m 'JOJO: revisar videos aprovados e atualizar RAW provisoria'
             if git push origin HEAD:main; then
               echo 'Alterações publicadas com sucesso.'

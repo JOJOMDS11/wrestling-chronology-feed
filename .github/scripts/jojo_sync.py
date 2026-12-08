@@ -14,7 +14,9 @@ import urllib.request
 
 BASE = Path(__file__).resolve().parents[2]
 API = os.getenv('JOJO_APPROVAL_URL', 'https://jojo-wrestling.tail90c651.ts.net/api/jojo-monitor/approved')
-EDIT_API = os.getenv('JOJO_EVENT_EDITS_URL', API.rsplit('/',1)[0] + '/event-edits')
+API_ROOT = API.rsplit('/', 1)[0]
+EDIT_API = os.getenv('JOJO_EVENT_EDITS_URL', API_ROOT + '/event-edits')
+MONITOR_SOURCES_API = os.getenv('JOJO_MONITOR_SOURCES_URL', API_ROOT + '/sources')
 
 
 def read(path):
@@ -179,6 +181,8 @@ def source_key(src):
         return kind, vid
     if kind == 'archive' and re.fullmatch(r'a[0-9a-f]{32}', vid):
         return kind, vid
+    if kind == 'dailymotion' and re.fullmatch(r'[A-Za-z0-9]{5,30}', vid):
+        return kind, vid
     return None
 
 
@@ -219,10 +223,15 @@ def approved_source(a):
                 base_id, part = match.groups()
                 url = 'https://www.bilibili.com/video/' + base_id + '/' + (
                     '?p=' + part if part and part != '1' else '')
+        elif kind == 'dailymotion':
+            if not re.fullmatch(r'[A-Za-z0-9]{5,30}', vid):
+                return None
+            url = 'https://www.dailymotion.com/video/' + vid
         else:
             return None
+        label = {'okru': 'OK.ru', 'bilibili': 'Bilibili', 'dailymotion': 'Dailymotion'}.get(kind, kind)
         src = {'type':kind, 'videoId':vid, 'url':url,
-               'label':('OK.ru' if kind == 'okru' else 'Bilibili') + ' · Revisão administrativa'}
+               'label':label + ' · Revisão administrativa'}
     thumb = str(a.get('thumbnailUrl') or '')
     if thumb.startswith('https://') and len(thumb) <= 700:
         src['thumbnail'] = thumb
@@ -379,6 +388,195 @@ def refresh_trusted_sources():
         print('Fontes confiáveis temporariamente indisponíveis:',type(ex).__name__)
         return False
 
+
+SMART_SHOW_PATTERNS = {
+    ('wwe', 'RAW'): re.compile(r'\b(?:monday\s+night\s+)?raw\b', re.I),
+    ('wwe', 'SmackDown'): re.compile(r'\bsmack\s?down\b', re.I),
+    ('wwe', 'NXT'): re.compile(r'\bnxt\b', re.I),
+    ('aew', 'Dynamite'): re.compile(r'\bdynamite\b', re.I),
+    ('aew', 'Collision'): re.compile(r'\bcollision\b', re.I),
+    ('aew', 'Rampage'): re.compile(r'\brampage\b', re.I),
+    ('tna', 'Impact'): re.compile(r'\b(?:tna\s+)?impact\b', re.I),
+    ('tna', 'Xplosion'): re.compile(r'\bxplosion\b', re.I),
+    ('roh', 'HonorClub'): re.compile(r'\b(?:honor\s?club|ring\s+of\s+honor|roh)\b', re.I),
+}
+SMART_CLIP_WORDS = re.compile(
+    r'\b(?:highlights?|recap|review|reaction|trailer|teaser|promo|clip|shorts?|'
+    r'part\s*\d+|pt\.?\s*\d+|segment|press\s+conference)\b', re.I
+)
+SMART_FULL_WORDS = re.compile(r'\b(?:full|complete|entire)\s+(?:show|episode|event)\b', re.I)
+
+
+def _smart_dt(value):
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        text = value.strip().replace('Z', '+00:00')
+        parsed = dt.datetime.fromisoformat(text)
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=dt.timezone.utc)
+        return parsed.astimezone(dt.timezone.utc)
+    except (ValueError, TypeError, OverflowError):
+        return None
+
+
+def _smart_duration_seconds(candidate):
+    value = candidate.get('durationSeconds')
+    if type(value) is int and 0 < value <= 86400:
+        return value
+    raw = str(candidate.get('duration') or '').strip()
+    if raw.isdigit():
+        number = int(raw)
+        return number if 0 < number <= 86400 else 0
+    match = re.fullmatch(r'(?:(\d{1,2}):)?(\d{1,2}):([0-5]\d)', raw)
+    if not match:
+        return 0
+    hours, minutes, seconds = match.groups()
+    return int(hours or 0) * 3600 + int(minutes) * 60 + int(seconds)
+
+
+def _smart_title_dates(title):
+    found = set()
+    for year, month, day in re.findall(r'\b((?:19|20)\d{2})[._/-](\d{1,2})[._/-](\d{1,2})\b', title):
+        try:
+            found.add(dt.date(int(year), int(month), int(day)).isoformat())
+        except ValueError:
+            pass
+    for first, second, year in re.findall(r'\b(\d{1,2})[._/-](\d{1,2})[._/-]((?:19|20)\d{2})\b', title):
+        for day, month in ((first, second), (second, first)):
+            try:
+                found.add(dt.date(int(year), int(month), int(day)).isoformat())
+            except ValueError:
+                pass
+    return found
+
+
+def smart_auto_approvals(updates, candidates_doc, source_doc, previous=None, now=None):
+    """Create an approval only for a fresh full-show candidate and an explicitly authorized source rule."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    previous = previous if isinstance(previous, dict) else {}
+    history = previous.get('approved', []) if isinstance(previous.get('approved'), list) else []
+    seen = {
+        (str(row.get('eventId') or ''), str(row.get('platform') or 'okru'), str(row.get('videoId') or ''))
+        for row in history if isinstance(row, dict)
+    }
+    events = [row for row in updates.get('events', []) if isinstance(row, dict)]
+    candidates = candidates_doc.get('candidates', []) if isinstance(candidates_doc, dict) else []
+    profiles = source_doc.get('profiles', []) if isinstance(source_doc, dict) else []
+    already_used = set()
+    for event in events:
+        for source in event.get('sources', []) if isinstance(event.get('sources'), list) else []:
+            key = source_key(source)
+            if key:
+                already_used.add(key)
+
+    # A candidate is tied to a source only when the Oracle collector recorded that profile ID.
+    matches_by_event = {}
+    for profile in profiles:
+        if not isinstance(profile, dict) or profile.get('status') != 'active' or profile.get('enabled') is False:
+            continue
+        smart = profile.get('smartMatch') if isinstance(profile.get('smartMatch'), dict) else {}
+        if smart.get('enabled') is not True or smart.get('authorized') is not True:
+            continue
+        platform = str(profile.get('platform') or '').lower()
+        if platform not in ('okru', 'dailymotion'):
+            continue
+        profile_id = str(profile.get('id') or '')
+        if not profile_id:
+            continue
+        targets = smart.get('targets') if isinstance(smart.get('targets'), list) else []
+        min_duration = int(smart.get('minDurationSeconds') or 2400)
+        lookback_days = int(smart.get('lookbackDays') or 3)
+        for candidate in candidates:
+            if not isinstance(candidate, dict) or str(candidate.get('platform') or 'okru').lower() != platform:
+                continue
+            if profile_id not in (candidate.get('sourceProfiles') or []) and str(candidate.get('origin') or '') != profile_id:
+                continue
+            video_id = str(candidate.get('videoId') or '')
+            if not video_id or (platform, video_id) in already_used:
+                continue
+            if candidate.get('review') not in (None, '', 'pendente'):
+                continue
+            title = str(candidate.get('title') or '')[:240]
+            if len(title.strip()) < 7 or SMART_CLIP_WORDS.search(title):
+                continue
+            if candidate.get('videoKind') == 'match_candidate':
+                continue
+            duration = _smart_duration_seconds(candidate)
+            if duration < min_duration and not SMART_FULL_WORDS.search(title):
+                continue
+            discovered = _smart_dt(candidate.get('discoveredAt') or candidate.get('firstSeenAt'))
+            # Old candidate rows without first-seen metadata remain manual-review only.
+            if not discovered or (now - discovered).total_seconds() > 7 * 86400 or discovered > now + dt.timedelta(hours=2):
+                continue
+            title_dates = _smart_title_dates(title)
+            for target in targets:
+                if not isinstance(target, dict):
+                    continue
+                company = str(target.get('company') or '').lower()
+                show = str(target.get('show') or '')
+                pattern = SMART_SHOW_PATTERNS.get((company, show))
+                if not pattern or not pattern.search(title):
+                    continue
+                possible = []
+                for event in events:
+                    event_company = str(event.get('company') or '').lower()
+                    if event_company != company and not (company == 'wwe' and show == 'NXT' and event_company == 'nxt'):
+                        continue
+                    event_show = (str(event.get('show') or '') + ' ' + str(event.get('title') or ''))[:240]
+                    if not pattern.search(event_show):
+                        continue
+                    event_date = str(event.get('date') or '')
+                    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', event_date):
+                        continue
+                    if title_dates:
+                        if event_date in title_dates:
+                            possible.append(event)
+                    else:
+                        try:
+                            days_old = (discovered.date() - dt.date.fromisoformat(event_date)).days
+                        except ValueError:
+                            continue
+                        if 0 <= days_old <= lookback_days:
+                            possible.append(event)
+                if not possible:
+                    continue
+                if not title_dates:
+                    newest_day = max(str(event.get('date')) for event in possible)
+                    possible = [event for event in possible if str(event.get('date')) == newest_day]
+                if len(possible) != 1:
+                    continue
+                event = possible[0]
+                event_id = str(event.get('id') or '')
+                key = (event_id, platform, video_id)
+                if not event_id or key in seen or len(event.get('sources') or []) >= 5:
+                    continue
+                matches_by_event.setdefault(event_id, []).append({
+                    'event': event, 'candidate': candidate, 'profile': profile,
+                    'platform': platform, 'videoId': video_id, 'target': target,
+                    'duration': duration, 'title': title
+                })
+
+    approved, timestamp = [], now.astimezone(dt.timezone.utc).isoformat().replace('+00:00', 'Z')
+    for event_id, rows in matches_by_event.items():
+        # More than one plausible upload for the same event is ambiguous; leave it in the review queue.
+        unique = {(row['platform'], row['videoId']): row for row in rows}
+        if len(unique) != 1:
+            continue
+        row = next(iter(unique.values()))
+        candidate, profile = row['candidate'], row['profile']
+        record = {
+            'eventId': event_id, 'videoId': row['videoId'], 'platform': row['platform'],
+            'approvedAt': timestamp, 'thumbnailUrl': str(candidate.get('thumbnailUrl') or '')[:700],
+            'smartAuto': True, 'smartProfileId': str(profile.get('id') or '')[:100],
+            'smartReason': (row['target']['company'] + ':' + row['target']['show'] +
+                            ' · episódio recente, título compatível e duração ' + str(row['duration']) + 's')
+        }
+        approved.append(record)
+        seen.add((event_id, row['platform'], row['videoId']))
+        already_used.add((row['platform'], row['videoId']))
+    return approved
+
 def main():
     updates = read('updates.json')
     nraw = add_weekly_raw(updates)
@@ -386,27 +584,71 @@ def main():
     weeklies = add_missing_weeklies(updates)
     edits_mirrored = refresh_event_edits()
     refresh_trusted_sources()
-    approved = 0
+
+    smart_doc = read('config/smart_auto_approvals.json')
+    if not isinstance(smart_doc, dict) or not isinstance(smart_doc.get('approved'), list):
+        smart_doc = {'schemaVersion': 1, 'approved': []}
+    smart_new = []
     try:
-        req = urllib.request.Request(API, headers={'User-Agent':'JOJO-GitHub-Action/2.0'})
+        req = urllib.request.Request(
+            MONITOR_SOURCES_API,
+            headers={'User-Agent': 'JOJO-GitHub-Action/2.0',
+                     'Origin': 'https://jojomds11.github.io',
+                     'Accept': 'application/json'})
+        with urllib.request.urlopen(req, timeout=18) as response:
+            content = response.read(1_000_001)
+        if len(content) > 1_000_000:
+            raise ValueError('Configuração de fontes acima do limite')
+        source_doc = json.loads(content.decode('utf-8'))
+        if not isinstance(source_doc, dict) or not isinstance(source_doc.get('profiles'), list):
+            raise ValueError('Fontes Smart em formato inválido')
+        candidates = read('video_candidates.json') if (BASE / 'video_candidates.json').exists() else {'candidates': []}
+        smart_new = smart_auto_approvals(
+            updates, candidates, source_doc, smart_doc, dt.datetime.now(dt.timezone.utc))
+        if smart_new:
+            smart_doc['approved'] = (smart_doc.get('approved', []) + smart_new)[-5000:]
+            smart_doc['schemaVersion'] = 1
+            smart_doc['updatedAt'] = dt.datetime.now(dt.timezone.utc).isoformat().replace('+00:00', 'Z')
+            save('config/smart_auto_approvals.json', smart_doc)
+            print('Smart Match: vínculos autorizados preparados:', len(smart_new))
+    except Exception as ex:
+        # A consulta Smart é adicional. A publicação manual e a agenda RAW continuam funcionando.
+        print('Smart Match temporariamente indisponível:', type(ex).__name__)
+
+    manual_approvals = []
+    try:
+        req = urllib.request.Request(API, headers={'User-Agent': 'JOJO-GitHub-Action/2.0'})
         with urllib.request.urlopen(req, timeout=18) as response:
             content = response.read(2_000_001)
         if len(content) > 2_000_000:
             raise ValueError('Fila grande demais')
         data = json.loads(content.decode('utf-8'))
-        if not isinstance(data, dict) or not isinstance(data.get('approved'),list):
+        if not isinstance(data, dict) or not isinstance(data.get('approved'), list):
             raise ValueError('Fila inválida')
-        # The editor overlay was refreshed above; retain the last good mirror on failure.
+        manual_approvals = data.get('approved', [])
+    except Exception as ex:
+        print('Fila de aprovações manuais temporariamente indisponível:', type(ex).__name__)
+
+    # Manual approvals keep their normal ledger; Smart approvals come from an
+    # explicit, source-level authorization and the full-episode matching rules.
+    combined = {'approved': manual_approvals + smart_doc.get('approved', [])[-5000:]}
+    approved = 0
+    try:
         edit_path = BASE / 'config/event_edits.json'
         mirrored = read('config/event_edits.json') if edit_path.exists() else {}
-        approved = consume_approvals(updates, data, mirrored.get('events', {}))
+        approved = consume_approvals(updates, combined, mirrored.get('events', {}))
     except Exception as ex:
-        # Never destroy existing catalogues or print tokens. RAW can still be added.
-        print('Fila de aprovações temporariamente indisponível:',type(ex).__name__)
-    if nraw or curated or weeklies or approved:
-        updates['generatedAt'] = dt.datetime.now(dt.timezone.utc).isoformat().replace('+00:00','Z')
-        save('updates.json',updates)
-    print('RAW provisórias:',nraw,'Eventos especiais:',curated,'Semanais pendentes:',weeklies,'Vínculos publicados:',approved,'Eventos editados:',edits_mirrored)
+        print('Não foi possível materializar os vínculos aprovados:', type(ex).__name__)
+
+    if nraw or curated or weeklies or approved or smart_new:
+        updates['generatedAt'] = dt.datetime.now(dt.timezone.utc).isoformat().replace('+00:00', 'Z')
+        save('updates.json', updates)
+    print('RAW provisórias:', nraw,
+          'Eventos especiais:', curated,
+          'Semanais pendentes:', weeklies,
+          'Smart novos:', len(smart_new),
+          'Vínculos publicados:', approved,
+          'Eventos editados:', edits_mirrored)
 
 
 if __name__ == '__main__':

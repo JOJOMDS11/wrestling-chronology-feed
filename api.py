@@ -1528,6 +1528,46 @@ MONITOR_SOURCE_STATUSES = ('active', 'paused', 'pending_verification', 'problem'
 MONITOR_SOURCE_PRIORITIES = ('maximum', 'high', 'medium', 'low')
 MONITOR_SOURCE_COMPANIES = ('WWE', 'WWE Divas', 'NXT', 'Stardom', 'TJPW', 'Joshi Wrestling', 'TNA', 'AEW', 'NJPW', 'WCW', 'ECW', 'Indies', 'Outras companhias')
 MONITOR_SOURCE_CATEGORIES = ('WWE', 'WWE Divas', 'Wrestling feminino', 'Stardom', 'TJPW', 'Joshi Wrestling', 'TNA', 'AEW', 'NJPW', 'WCW', 'ECW', 'Outras companhias', 'Lutas históricas', 'Lutas avulsas', 'Conteúdo misto')
+MONITOR_SMART_TARGETS = {
+    'wwe': {'raw': 'RAW', 'smackdown': 'SmackDown', 'nxt': 'NXT'},
+    'aew': {'dynamite': 'Dynamite', 'collision': 'Collision', 'rampage': 'Rampage'},
+    'tna': {'impact': 'Impact', 'xplosion': 'Xplosion'},
+    'roh': {'honorclub': 'HonorClub'}
+}
+
+
+def _monitor_smart_match(raw, platform):
+    if not isinstance(raw, dict) or raw.get('enabled') is not True:
+        return {'enabled': False, 'authorized': False, 'targets': [],
+                'minDurationSeconds': 2400, 'lookbackDays': 3}
+    if platform not in ('okru', 'dailymotion'):
+        raise ValueError('Smart Match ainda aceita somente fontes OK.ru e Dailymotion com coleta ativa')
+    if raw.get('authorized') is not True:
+        raise ValueError('Confirme a autorização para vincular automaticamente os vídeos desta fonte')
+    targets = raw.get('targets')
+    if not isinstance(targets, list) or not 1 <= len(targets) <= 8:
+        raise ValueError('Smart Match precisa de 1 a 8 programas definidos')
+    clean, seen = [], set()
+    for item in targets:
+        if not isinstance(item, dict):
+            raise ValueError('Programa Smart inválido')
+        company = str(item.get('company') or '').strip().lower()
+        show = str(item.get('show') or '').strip()
+        canonical = MONITOR_SMART_TARGETS.get(company, {}).get(show.casefold())
+        if not canonical:
+            raise ValueError('Programa Smart não permitido: ' + show[:50])
+        key = (company, canonical)
+        if key not in seen:
+            seen.add(key)
+            clean.append({'company': company, 'show': canonical})
+    min_duration = raw.get('minDurationSeconds', 2400)
+    lookback = raw.get('lookbackDays', 3)
+    if type(min_duration) is not int or not 1800 <= min_duration <= 7200:
+        raise ValueError('Duração mínima do Smart deve ficar entre 30 e 120 minutos')
+    if type(lookback) is not int or not 1 <= lookback <= 5:
+        raise ValueError('Janela do Smart deve ficar entre 1 e 5 dias')
+    return {'enabled': True, 'authorized': True, 'targets': clean,
+            'minDurationSeconds': min_duration, 'lookbackDays': lookback}
 
 
 def _safe_source_tags(raw, allowed, field):
@@ -1728,6 +1768,7 @@ def _monitor_safe_profile(item):
         'permanentId': item.get('permanentId') or detail['permanentId'],
         'companies': _safe_source_tags_for_display(item.get('companies'), MONITOR_SOURCE_COMPANIES, 'companhias'),
         'categories': _safe_source_tags_for_display(item.get('categories'), MONITOR_SOURCE_CATEGORIES, 'categorias'),
+        'smartMatch': _monitor_smart_match(item.get('smartMatch'), detail['platform']),
         'priority': item.get('priority') if item.get('priority') in MONITOR_SOURCE_PRIORITIES else 'medium',
         'notes': str(item.get('notes') or item.get('note') or '')[:800],
         'videoCount': item.get('videoCount') if type(item.get('videoCount')) is int and item.get('videoCount') >= 0 else None,
@@ -1809,6 +1850,7 @@ def manage_monitor_source(now, body, ip):
                 'enabled': status == 'active', 'status': status,
                 'companies': _safe_source_tags(body.get('companies'), MONITOR_SOURCE_COMPANIES, 'companhias'),
                 'categories': _safe_source_tags(body.get('categories'), MONITOR_SOURCE_CATEGORIES, 'categorias'),
+                'smartMatch': _monitor_smart_match(body.get('smartMatch'), details['platform']),
                 'priority': str(body.get('priority') or 'medium'),
                 'notes': str(body.get('notes') or '')[:800],
                 'createdAt': iso_utc(now), 'updatedAt': iso_utc(now),
@@ -1881,6 +1923,7 @@ def manage_monitor_source(now, body, ip):
                              permanentId=permanent_id, sourceType=details['sourceType'],
                              companies=_safe_source_tags(body.get('companies'), MONITOR_SOURCE_COMPANIES, 'companhias'),
                              categories=_safe_source_tags(body.get('categories'), MONITOR_SOURCE_CATEGORIES, 'categorias'),
+                             smartMatch=_monitor_smart_match(body.get('smartMatch'), details['platform']),
                              priority=str(body.get('priority') or entry.get('priority') or 'medium'),
                              notes=str(body.get('notes') if body.get('notes') is not None else entry.get('notes') or '')[:800],
                              updatedAt=iso_utc(now))
@@ -4300,6 +4343,7 @@ def _monitor_safe_profile(item):
         'permanentId': item.get('permanentId') or detail['permanentId'],
         'companies': _safe_source_tags_for_display(item.get('companies'), MONITOR_SOURCE_COMPANIES, 'companhias'),
         'categories': _safe_source_tags_for_display(item.get('categories'), MONITOR_SOURCE_CATEGORIES, 'categorias'),
+        'smartMatch': _monitor_smart_match(item.get('smartMatch'), detail['platform']),
         'priority': item.get('priority') if item.get('priority') in MONITOR_SOURCE_PRIORITIES else 'medium',
         'notes': str(item.get('notes') or item.get('note') or '')[:800],
         'videoCount': item.get('videoCount') if type(item.get('videoCount')) is int and item.get('videoCount') >= 0 else None,
@@ -4381,6 +4425,7 @@ def manage_monitor_source(now, body, ip):
                 'enabled': status == 'active', 'status': status,
                 'companies': _safe_source_tags(body.get('companies'), MONITOR_SOURCE_COMPANIES, 'companhias'),
                 'categories': _safe_source_tags(body.get('categories'), MONITOR_SOURCE_CATEGORIES, 'categorias'),
+                'smartMatch': _monitor_smart_match(body.get('smartMatch'), details['platform']),
                 'priority': str(body.get('priority') or 'medium'),
                 'notes': str(body.get('notes') or '')[:800],
                 'createdAt': iso_utc(now), 'updatedAt': iso_utc(now),
@@ -4453,6 +4498,7 @@ def manage_monitor_source(now, body, ip):
                              permanentId=permanent_id, sourceType=details['sourceType'],
                              companies=_safe_source_tags(body.get('companies'), MONITOR_SOURCE_COMPANIES, 'companhias'),
                              categories=_safe_source_tags(body.get('categories'), MONITOR_SOURCE_CATEGORIES, 'categorias'),
+                             smartMatch=_monitor_smart_match(body.get('smartMatch'), details['platform']),
                              priority=str(body.get('priority') or entry.get('priority') or 'medium'),
                              notes=str(body.get('notes') if body.get('notes') is not None else entry.get('notes') or '')[:800],
                              updatedAt=iso_utc(now))
