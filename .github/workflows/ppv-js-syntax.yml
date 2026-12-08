@@ -14,6 +14,8 @@ on:
       - 'assets/push2fast/community.js'
       - 'assets/push2fast/ppv.js'
       - 'assets/push2fast/ppv-watch.js'
+      - 'jojovendas/server.js'
+      - 'jojovendas/install-tv-free-rescue.sh'
       - 'assets/push2fast/core.js'
       - 'assets/push2fast/spoiler32.js'
       - 'assets/push2fast/admin-mega21.js'
@@ -86,6 +88,7 @@ jobs:
           node --check assets/push2fast/ppv.js
           node --check assets/push2fast/ppv-watch.js
           node --check jojovendas/server.js
+          bash -n jojovendas/install-tv-free-rescue.sh
           node --test tests/test-1947-ppv-subscription-coverage.mjs tests/test-1948-ppv-free-access.mjs tests/test-1950-ppv-subscription-plans.mjs tests/test-1951-event-calendar-salas-restore.mjs tests/test-1952-player-notes-upcoming.mjs tests/test-1955-live-ppv-shortcuts.mjs tests/test-ratings-admin-queue-ui.mjs tests/test-1956-admin-review-cagematch.mjs
       - name: Validate CAGEMATCH search extension
         run: |
