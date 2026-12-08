@@ -2154,6 +2154,25 @@
       "thumbnailUrl": "",
       "updatedAt": "2026-12-07T02:03:21Z",
       "eventTitle": "TJPW ALL RISE 2026"
+    },
+    "manual:stardom:2020-10-03:0188e0497e208e6f": {
+      "revision": 1,
+      "removed": [],
+      "added": [
+        {
+          "type": "bilibili",
+          "videoId": "BV14v411y7v6",
+          "url": "https://player.bilibili.com/player.html?isOutside=true&bvid=BV14v411y7v6&aid=244792192&cid=243261533&p=1&autoplay=0",
+          "label": "Adição manual · bilibili",
+          "part": 0,
+          "partTotal": 0
+        }
+      ],
+      "sourceThumbnails": {},
+      "sourceParts": {},
+      "sourceEmbeds": {},
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/en/d/d4/Stardom_Yokohama_Cinderella_2020_poster.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "updatedAt": "2026-12-08T03:50:22Z"
     }
   },
   "manualEvents": {
@@ -2806,6 +2825,117 @@
         }
       },
       "createdAt": "2026-12-07T19:46:58Z"
+    },
+    "manual:stardom:2020-10-03:bbdd00cc6a6d3ffa": {
+      "id": "manual:stardom:2020-10-03:bbdd00cc6a6d3ffa",
+      "company": "stardom",
+      "date": "2020-10-03",
+      "year": 2020,
+      "title": "Stardom Yokohama Cinderella 2020.10.03",
+      "aliases": [],
+      "show": "World Wonder Ring Stardom",
+      "category": "STARDOM",
+      "eventType": "uncertain",
+      "description": "",
+      "venue": "",
+      "cagematchId": "",
+      "cagematchUrl": "",
+      "sources": [],
+      "thumbnail": "",
+      "sourceThumbnail": "",
+      "thumbnailSource": "",
+      "scheduled": false,
+      "manual": true,
+      "identificationStatus": "pending_review",
+      "sourceMetadata": {
+        "platform": "bilibili",
+        "videoId": "BV14v411y7v6",
+        "url": "",
+        "title": "Stardom Yokohama Cinderella 2020.10.03",
+        "profile": "",
+        "publishedAt": "",
+        "duration": "",
+        "description": "",
+        "research": {
+          "confidence": "low",
+          "sources": []
+        }
+      },
+      "createdAt": "2026-12-08T03:27:52Z"
+    },
+    "manual:stardom:2020-10-03:89f4c094d430fd99": {
+      "id": "manual:stardom:2020-10-03:89f4c094d430fd99",
+      "company": "stardom",
+      "date": "2020-10-03",
+      "year": 2020,
+      "title": "Yokohama Cinderella 10 03",
+      "aliases": [],
+      "show": "Yokohama Cinderella 10 03",
+      "category": "unclassified",
+      "eventType": "uncertain",
+      "description": "",
+      "venue": "",
+      "cagematchId": "",
+      "cagematchUrl": "",
+      "sources": [],
+      "thumbnail": "",
+      "sourceThumbnail": "",
+      "thumbnailSource": "",
+      "scheduled": false,
+      "manual": true,
+      "identificationStatus": "pending_review",
+      "sourceMetadata": {
+        "platform": "bilibili",
+        "videoId": "BV14v411y7v6",
+        "url": "",
+        "title": "Stardom Yokohama Cinderella 2020.10.03",
+        "profile": "",
+        "publishedAt": "",
+        "duration": "",
+        "description": "",
+        "research": {
+          "confidence": "",
+          "sources": []
+        }
+      },
+      "createdAt": "2026-12-08T03:28:53Z"
+    },
+    "manual:stardom:2020-10-03:0188e0497e208e6f": {
+      "id": "manual:stardom:2020-10-03:0188e0497e208e6f",
+      "company": "stardom",
+      "date": "2020-10-03",
+      "year": 2020,
+      "title": "Stardom Yokohama Cinderella 2020",
+      "aliases": [],
+      "show": "Stardom Yokohama Cinderella",
+      "category": "unclassified",
+      "eventType": "ppv",
+      "description": "",
+      "venue": "",
+      "cagematchId": "292517",
+      "cagematchUrl": "",
+      "sources": [],
+      "thumbnail": "",
+      "sourceThumbnail": "",
+      "thumbnailSource": "",
+      "scheduled": false,
+      "manual": true,
+      "identificationStatus": "pending_review",
+      "sourceMetadata": {
+        "platform": "bilibili",
+        "videoId": "BV14v411y7v6",
+        "url": "",
+        "title": "Stardom Yokohama Cinderella 2020.10.03",
+        "profile": "",
+        "publishedAt": "",
+        "duration": "",
+        "description": "",
+        "research": {
+          "confidence": "",
+          "sources": []
+        }
+      },
+      "createdAt": "2026-12-08T03:49:04Z"
     }
   }
 }
