@@ -552,7 +552,7 @@ test('oversized AEW trios card labels keep every wrestler while removing only ma
   const card = [
     'AEW World Trios Title Trios Roulette Royale Match',
     "Adam Page & Brodido (Bandido & Brody King) (c) vs. Swerve Strickland & The New Level (Austin Creed & Kofi) (w/Prince Nana) vs. Bang Bang Gang (Austin Gunn, Colten Gunn & Jay White) vs. The Conglomeration (Kyle O\'Reilly, Orange Cassidy & Roderick Strong) vs. Death Riders (Claudio Castagnoli, PAC & Wheeler Yuta) (w/Marina Shafir) vs. The Demand (Bishop Kaun, Ricochet & Toa Liona) vs. The Dogs (Clark Connors, David Finlay & Gabe Kidd)"
-  ].join('\\n');
+  ].join('\n');
   const rows = parseCagematchCardPaste(card);
   assert.equal(rows.length,1);
   assert.ok(rows[0].label.length<=400);
@@ -570,7 +570,7 @@ test('CAGEMATCH participant identity excludes managers from w/ annotations', () 
   const card = [
     '**Trios Match**',
     '[Wrestler A](https://www.cagematch.net/?id=2\\&nr=1001) & [Wrestler B](https://www.cagematch.net/?id=2\\&nr=1002) vs. [Wrestler C](https://www.cagematch.net/?id=2\\&nr=1003) (w/[Manager X](https://www.cagematch.net/?id=2\\&nr=1999))'
-  ].join('\\n');
+  ].join('\n');
   const rows = parseCagematchCardPaste(card);
   assert.equal(rows.length,1);
   assert.deepEqual(rows[0]._participantKeys,['2:1001','2:1002','2:1003']);
