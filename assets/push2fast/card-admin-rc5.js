@@ -143,6 +143,9 @@ function cagematchPasteUrls(value){
   .map(match=>match[0].replace(/\\&/g,'&').replace(/[),.;]+$/,''))
   .filter(Boolean);
 }
+function cagematchWinnerLine(value){
+ return /\b(?:defeats?|defeated|beats?|beat|won against)\b/i.test(String(value||''));
+}
 export function parseCagematchCardPaste(text,html=''){
  const plain=String(text??'').trim(),linked=wikiClipboardTextWithLinks(html).trim();
  const candidates=[...new Set([plain,linked].filter(Boolean))];
@@ -151,18 +154,16 @@ export function parseCagematchCardPaste(text,html=''){
   const lines=candidate.replace(/\r/g,'').split('\n');
   const rows=[];let pendingStipulation='';
   for(const raw of lines){
-   const trimmed=raw.trim();
-   if(!trimmed)continue;
+   const trimmed=raw.trim();if(!trimmed)continue;
    if(/^---+\s*$/.test(trimmed)||/Matchguide\s+Rating|\bWON\s*:/i.test(trimmed))break;
    const cleaned=wikiClean(wikiMarkdownPlain(trimmed)
     .replace(/\[([^\]]+)\]\((?:https?:\/\/[^)]+)\)/g,'$1')
     .replace(/^:+\s*/,'').replace(/^[#*•▪‣–—-]+\s*/,'')).trim();
    if(!cleaned)continue;
-   if(/\bmatch\b/i.test(cleaned)&&!/\b(?:vs\.?|versus)\b/i.test(cleaned)&&!cagematchResultLine(cleaned)){
+   if(/\bmatch\b/i.test(cleaned)&&!/\b(?:vs\b|versus\b)/i.test(cleaned)&&!cagematchWinnerLine(cleaned)){
     pendingStipulation=cleaned;continue;
    }
-   // The first paste defines participants only; result lines are never card rows.
-   if(cagematchResultLine(cleaned)||!/\b(?:vs\.?|versus)\b/i.test(cleaned))continue;
+   if(cagematchWinnerLine(cleaned)||!/\b(?:vs\b|versus\b)/i.test(cleaned))continue;
    const label=stripParticipantScoreMarkers(cleaned.replace(/\s+\(\d{1,2}:\d{2}(?::\d{2})?\)\s*$/,''));
    if(!label)continue;
    const identity=cagematchParticipantIdentity(raw);
@@ -180,10 +181,45 @@ export function parseCagematchCardPaste(text,html=''){
  return best;
 }
 export function parseCagematchRatingPaste(text,html=''){
- return parseCagematchMatchguidePaste(text,html)
-  .filter(item=>Number.isFinite(item.cage)||Number.isFinite(item.stars))
-  .map(item=>({...item,...cagematchParticipantIdentityFromRow(item)}));
+ const plain=String(text??'').trim(),linked=wikiClipboardTextWithLinks(html).trim();
+ const candidates=[...new Set([plain,linked].filter(Boolean))];
+ let best=[],bestScore=-1;
+ for(const candidate of candidates){
+  const lines=candidate.replace(/\r/g,'').replace(/\\&/g,'&').split('\n');
+  const rows=[];let pending={};
+  for(const raw of lines){
+   const line=raw.trim();if(!line)continue;
+   const guide=line.match(/Matchguide\s+Rating\s*:\s*(\d+(?:[.,]\d+)?)\s*(?:\/\s*10\s*)?based\s+on\s*(\d+)\s+votes?/i);
+   if(guide){
+    pending.cage=Number(guide[1].replace(',','.'));
+    pending.cageVotes=Number(guide[2]);
+    const ref=cagematchMatchguideUrl(line);
+    if(ref)pending.cageSource=ref;
+   }
+   const won=parseWonStars(line);
+   if(won!==null){
+    pending.stars=won;
+    const ref=cagematchMatchguideUrl(line);
+    if(ref)pending.source=ref;
+    else if(pending.cageSource)pending.source=pending.cageSource;
+   }
+   if(guide||won!==null)continue;
+   if(/not eligible for the matchguide|match length\s*<\s*5\s*minutes?/i.test(line)){
+    pending={};continue;
+   }
+   const identity=cagematchParticipantIdentity(raw);
+   if(!identity.keys.length||!cagematchWinnerLine(line))continue;
+   if(!Number.isFinite(pending.cage)&&!Number.isFinite(pending.stars))continue;
+   const names=[...raw.matchAll(/\[([^\]]+)\]\((?:https?:\/\/[^)]+)\)/gi)].map(match=>match[1]);
+   rows.push({...pending,label:names.join(' vs. '),_participantKeys:identity.keys,_participantNames:identity.names});
+   pending={};
+  }
+  const score=rows.length*10000+rows.reduce((sum,row)=>sum+Number.isFinite(row.cage)+Number.isFinite(row.stars),0)*100;
+  if(score>bestScore){best=rows;bestScore=score;}
+ }
+ return best;
 }
+
 function cagematchParticipantIdentityFromRow(item){
  const identity=cagematchParticipantIdentity(item.label||'');
  return {
