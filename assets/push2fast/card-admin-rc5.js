@@ -94,6 +94,104 @@ function parseWonStars(line){
  const fraction=({'1/4':.25,'1/2':.5,'3/4':.75,'¼':.25,'½':.5,'¾':.75})[match[2]||'']||0;
  return Number((base+fraction).toFixed(2));
 }
+
+function cagematchParticipantIdentity(value){
+ const raw=String(value??'').replace(/\\&/g,'&');
+ const keys=new Set(),names=new Set();
+ for(const match of raw.matchAll(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/gi)){
+  try{
+   const url=new URL(match[2].replace(/\\&/g,'&'));
+   const nr=url.searchParams.get('nr')||'';
+   if(!['www.cagematch.net','cagematch.net'].includes(url.hostname.toLowerCase())||url.searchParams.get('id')!=='2'||!/^\d+$/.test(nr))continue;
+   keys.add('2:'+nr);
+   const name=String(match[1]||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+   if(name)names.add(name);
+  }catch{}
+ }
+ return {keys:[...keys].sort(),names:[...names].sort()};
+}
+function participantIdentity(match){
+ const found=cagematchParticipantIdentity(match?.label||'');
+ const keys=Array.isArray(match?._participantKeys)&&match._participantKeys.length?match._participantKeys:found.keys;
+ const names=Array.isArray(match?._participantNames)&&match._participantNames.length?match._participantNames:found.names;
+ return {keys:[...new Set(keys)].sort(),names:[...new Set(names)].sort()};
+}
+function sameCagematchParticipants(a,b){
+ const left=participantIdentity(a),right=participantIdentity(b);
+ if(left.keys.length&&right.keys.length)return left.keys.length===right.keys.length&&left.keys.every((key,index)=>key===right.keys[index]);
+ return left.names.length>0&&left.names.length===right.names.length&&left.names.every((name,index)=>name===right.names[index]);
+}
+export function matchCagematchRatingsToCard(cardMatches,ratingMatches){
+ const matches=normalizeCardCandidateMatches(cardMatches).map(item=>({...item}));
+ let matched=0,unmatched=0,ambiguous=0;
+ for(const note of Array.isArray(ratingMatches)?ratingMatches:[]){
+  const indexes=matches.map((item,index)=>sameCagematchParticipants(item,note)?index:-1).filter(index=>index>=0);
+  if(indexes.length!==1){if(indexes.length>1)ambiguous++;else unmatched++;continue;}
+  const target=matches[indexes[0]];
+  if(Number.isFinite(note.cage))target.cage=note.cage;
+  if(Number.isFinite(note.cageVotes))target.cageVotes=note.cageVotes;
+  if(note.cageSource)target.cageSource=note.cageSource;
+  if(Number.isFinite(note.stars))target.stars=note.stars;
+  if(note.source)target.source=note.source;
+  else if(note.cageSource&&Number.isFinite(note.stars))target.source=note.cageSource;
+  matched++;
+ }
+ return {matches,matched,unmatched,ambiguous};
+}
+function cagematchPasteUrls(value){
+ return [...String(value??'').matchAll(/https?:\/\/[^\s"'<>]+/gi)]
+  .map(match=>match[0].replace(/\\&/g,'&').replace(/[),.;]+$/,''))
+  .filter(Boolean);
+}
+export function parseCagematchCardPaste(text,html=''){
+ const plain=String(text??'').trim(),linked=wikiClipboardTextWithLinks(html).trim();
+ const candidates=[...new Set([plain,linked].filter(Boolean))];
+ let best=[],bestScore=-1;
+ for(const candidate of candidates){
+  const lines=candidate.replace(/\r/g,'').split('\n');
+  const rows=[];let pendingStipulation='';
+  for(const raw of lines){
+   const trimmed=raw.trim();
+   if(!trimmed)continue;
+   if(/^---+\s*$/.test(trimmed)||/Matchguide\s+Rating|\bWON\s*:/i.test(trimmed))break;
+   const cleaned=wikiClean(wikiMarkdownPlain(trimmed)
+    .replace(/\[([^\]]+)\]\((?:https?:\/\/[^)]+)\)/g,'$1')
+    .replace(/^:+\s*/,'').replace(/^[#*•▪‣–—-]+\s*/,'')).trim();
+   if(!cleaned)continue;
+   if(/\bmatch\b/i.test(cleaned)&&!/\b(?:vs\.?|versus)\b/i.test(cleaned)&&!cagematchResultLine(cleaned)){
+    pendingStipulation=cleaned;continue;
+   }
+   // The first paste defines participants only; result lines are never card rows.
+   if(cagematchResultLine(cleaned)||!/\b(?:vs\.?|versus)\b/i.test(cleaned))continue;
+   const label=stripParticipantScoreMarkers(cleaned.replace(/\s+\(\d{1,2}:\d{2}(?::\d{2})?\)\s*$/,''));
+   if(!label)continue;
+   const identity=cagematchParticipantIdentity(raw);
+   rows.push({label,...(pendingStipulation?{stipulation:pendingStipulation}:{}),_participantKeys:identity.keys,_participantNames:identity.names});
+   pendingStipulation='';
+  }
+  const unique=[],seen=new Set();
+  for(const row of rows){
+   const key=(row._participantKeys.join(',')||row.label.toLowerCase())+'|'+String(row.stipulation||'').toLowerCase();
+   if(!seen.has(key)){seen.add(key);unique.push(row);}
+  }
+  const score=unique.length*10000+unique.reduce((sum,row)=>sum+row._participantKeys.length,0);
+  if(score>bestScore){best=unique;bestScore=score;}
+ }
+ return best;
+}
+export function parseCagematchRatingPaste(text,html=''){
+ return parseCagematchMatchguidePaste(text,html)
+  .filter(item=>Number.isFinite(item.cage)||Number.isFinite(item.stars))
+  .map(item=>({...item,...cagematchParticipantIdentityFromRow(item)}));
+}
+function cagematchParticipantIdentityFromRow(item){
+ const identity=cagematchParticipantIdentity(item.label||'');
+ return {
+  _participantKeys:Array.isArray(item._participantKeys)&&item._participantKeys.length?item._participantKeys:identity.keys,
+  _participantNames:Array.isArray(item._participantNames)&&item._participantNames.length?item._participantNames:identity.names
+ };
+}
+
 function cagematchMatchguideUrl(line){
  const urls=[...String(line||'').matchAll(/(?:\]\(|href=["'])(https?:\/\/[^)'"]+)/gi)].map(match=>match[1].replace(/\\&/g,'&'));
  for(const value of urls){
@@ -166,7 +264,8 @@ function parseCagematchMatchguideText(enriched){
   candidate=stripTitleChangeMarker(candidate);
   if(!candidate||!wikiMatchLike(candidate))continue;
 
-  const item={...pendingNotes,label:wikiResultToMatch(candidate)};
+  const identity=cagematchParticipantIdentity(raw);
+  const item={...pendingNotes,label:wikiResultToMatch(candidate),_participantKeys:identity.keys,_participantNames:identity.names};
   if(pendingStipulation)item.stipulation=pendingStipulation;
   out.push(item);
   pendingNotes={};
