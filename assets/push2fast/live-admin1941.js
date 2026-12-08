@@ -43,7 +43,7 @@ export function createLiveAdmin1941(R, helpers) {
     heading.append(node('small','la41-gold-text','JOJO LIBRARY · CENTRAL DE TRANSMISSÃO'),node('h2','','Criar link privado PPV'),node('p','muted',e.title));
     const source=node('select','la41-ppv-control');
     sources.forEach(item=>source.add(new Option(`${item.label} · ${String(item.player).toUpperCase()}`,item.id)));
-    const before=ppvInput('number',15,0,240),after=ppvInput('number',120,0,1440),duration=ppvInput('number',Number(e.durationMinutes||e.runtimeMinutes||240),30,720),price=ppvInput('number','1.00',1,10000);before.step='5';after.step='15';duration.step='15';price.step='0.01';
+    const before=ppvInput('number',15,0,240),duration=ppvInput('number',Number(e.durationMinutes||e.runtimeMinutes||240),30,720),price=ppvInput('number','1.00',1,10000),accessAfterMinutes=90;before.step='5';duration.step='15';price.step='0.01';
     const createOffer=node('input');createOffer.type='checkbox';createOffer.checked=true;
     const rights=node('input');rights.type='checkbox';rights.required=true;
     const rightsLabel=node('label','la41-ppv-rights');rightsLabel.append(rights,node('span','','Confirmo que tenho autorização para distribuir ou incorporar esta fonte neste evento.'));
@@ -63,14 +63,14 @@ export function createLiveAdmin1941(R, helpers) {
     resultActions.append(copy,preview,rotate);result.append(link,resultActions);
     const submit=btn('Gerar link PPV',()=>{},'la41-gold');submit.type='submit';
     const close=btn('Fechar',()=>dialog.close());
-    form.append(heading,ppvField('Player / fonte vinculada',source),ppvField('Liberar antes do início (minutos)',before),ppvField('Manter acesso após o fim previsto (minutos)',after),ppvField('Duração estimada do evento (minutos, se não houver término publicado)',duration),offerLabel,ppvField('Preço da oferta nova (R$)',price),rightsLabel,status,result,node('div','la41-ppv-footer', 'A URL é aleatória, mas não autoriza acesso sozinha. Cada espectador ainda precisa entrar na Library e ter uma compra/cortesia válida.'),node('div','la41-ppv-actions'));
+    form.append(heading,ppvField('Player / fonte vinculada',source),ppvField('Liberar antes do início (minutos)',before),node('p','muted la41-ppv-grace-note','O JOJO WATCH permanece ativo por 90 minutos após o fim previsto do show. Ao terminar esse prazo, o endereço aleatório é apagado definitivamente.'),ppvField('Duração estimada do evento (minutos, se não houver término publicado)',duration),offerLabel,ppvField('Preço da oferta nova (R$)',price),rightsLabel,status,result,node('div','la41-ppv-footer', 'A URL é aleatória, mas não autoriza acesso sozinha. Cada espectador ainda precisa entrar na Library e ter uma compra/cortesia válida.'),node('div','la41-ppv-actions'));
     form.lastElementChild.append(submit,close);
     form.addEventListener('submit',async ev=>{
       ev.preventDefault();if(submit.disabled)return;
       const chosen=sources.find(item=>item.id===source.value);
       if(!chosen||!rights.checked){status.textContent='Selecione uma fonte e confirme a autorização.';return}
-      const openMinutes=Number(before.value),closeMinutes=Number(after.value),durationMinutes=Number(duration.value),priceValue=Number(price.value);
-      if(!Number.isInteger(openMinutes)||openMinutes<0||openMinutes>240||!Number.isInteger(closeMinutes)||closeMinutes<0||closeMinutes>1440||!Number.isInteger(durationMinutes)||durationMinutes<30||durationMinutes>720||!Number.isFinite(priceValue)||priceValue<1||priceValue>10000){status.textContent='Confira a janela de acesso, duração estimada e preço.';return}
+      const openMinutes=Number(before.value),closeMinutes=accessAfterMinutes,durationMinutes=Number(duration.value),priceValue=Number(price.value);
+      if(!Number.isInteger(openMinutes)||openMinutes<0||openMinutes>240||!Number.isInteger(durationMinutes)||durationMinutes<30||durationMinutes>720||!Number.isFinite(priceValue)||priceValue<1||priceValue>10000){status.textContent='Confira a janela de acesso, duração estimada e preço.';return}
       submit.disabled=true;status.textContent='Vinculando o player e gerando o endereço aleatório…';
       try{
         const start=Number(e.start),publishedEnd=Number(e.end),end=Number.isFinite(publishedEnd)&&publishedEnd>start?publishedEnd:start+durationMinutes*60,eventDate=date(e);
