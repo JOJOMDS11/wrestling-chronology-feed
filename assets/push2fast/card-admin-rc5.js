@@ -352,7 +352,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   return {section,status,rows};
  };
  const importBox=el('details','','jc-panel rc5-manual-card');
- importBox.append(el('summary','Importação manual em duas etapas'));
+ importBox.append(el('summary','Importação manual assistida · duas etapas'));
  let importStage='merge',stagedCardMatches=[],stagedMatchedNotes=0,stagedUnmatchedNotes=0;
  let sourceValue=event.cardSource||event.cagematchUrl||event.reference||event.cage?.reference||event.official_url||R.JC?.meta?.official_url||'';
  const cleanHttpsSource=value=>{
@@ -387,10 +387,10 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
  pasteInput.addEventListener('input',()=>{if(!pasteInput.value)pasteClipboardHtml='';});
  const pasteConvert=button('Converter o card (sem resultados)',()=>{
   let matches=parseCagematchCardPaste(pasteInput.value,pasteClipboardHtml);
-  if(!matches.length&&!/Matchguide\\s+Rating|\\bWON\\s*:/i.test(pasteInput.value)){
+  if(!matches.length&&!/Matchguide\s+Rating|\bWON\s*:/i.test(pasteInput.value)){
    matches=parseWikipediaCardPaste(pasteInput.value,pasteClipboardHtml).map(item=>({label:item.label,...(item.stipulation?{stipulation:item.stipulation}:{})}));
   }
-  if(!matches.length){pasteStatus.textContent=/Matchguide\\s+Rating|\\bWON\\s*:/i.test(pasteInput.value)?'Este parece ser o trecho de notas/resultados. Primeiro cole a seção do card sem resultados.':'Não reconheci lutas. Cole os tipos de luta e as linhas com participantes.';return;}
+  if(!matches.length){pasteStatus.textContent=/Matchguide\s+Rating|\bWON\s*:/i.test(pasteInput.value)?'Este parece ser o trecho de notas/resultados. Primeiro cole a seção do card sem resultados.':'Não reconheci lutas. Cole os tipos de luta e as linhas com participantes.';return;}
   stagedCardMatches=matches.map(item=>({...item}));
   fill(matches,selectedSource(matches),'card');
   pasteStatus.textContent=matches.length+' luta(s) reconhecidas na ordem original. Nenhum vencedor, resultado, duração ou nota foi importado. Gere a prévia e salve o card.';
