@@ -300,7 +300,8 @@ test('Card review has a pencil editor and publishes the edited canonical match p
   assert.match(editor,/button\('✎'/);
   assert.match(editor,/Nome da luta/);
   assert.match(editor,/Tipo \/ estipulação/);
-  assert.match(editor,/const updated=\{\.\.\.matches\[index\],label:stripParticipantScoreMarkers\(label\.value\),stipulation:stripParticipantScoreMarkers\(stipulation\.value\)\}/);\n  assert.match(editor,/matches\[index\]=updated/);
+  assert.match(editor,/const updated=\{\.\.\.matches\[index\],label:stripParticipantScoreMarkers\(label\.value\),stipulation:stripParticipantScoreMarkers\(stipulation\.value\)\}/);
+  assert.match(editor,/matches\[index\]=updated/);
   assert.match(editor,/community_rc5_approve',\{\.\.\.draft,preview:data\.token,verified:true\}/);
   assert.match(editor,/normalizeCardCandidateMatches\(JSON\.parse\(input\.value\)\)/);
   assert.doesNotMatch(editor,/panel\.append\(E\(/);
