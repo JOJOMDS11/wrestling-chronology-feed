@@ -2200,6 +2200,42 @@
       "sourceEmbeds": {},
       "thumbnailUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5hecMyELNeei6UeCCn_U4LcDyq62NouiGOzvpt67abgD4uaCWWJnRsZdg&s=10",
       "updatedAt": "2026-12-08T20:10:04Z"
+    },
+    "aew:2026-08-30:ppv": {
+      "revision": 2,
+      "removed": [],
+      "added": [
+        {
+          "type": "bilibili",
+          "videoId": "4800767607446528",
+          "url": "https://www.bilibili.tv/en/video/4800767607446528",
+          "label": "Adição manual · bilibili",
+          "part": 0,
+          "partTotal": 0
+        },
+        {
+          "type": "okru",
+          "videoId": "15676271561424",
+          "url": "https://ok.ru/video/15676271561424",
+          "label": "Adição manual · okru",
+          "part": 0,
+          "partTotal": 0
+        }
+      ],
+      "sourceThumbnails": {},
+      "sourceParts": {
+        "archive|https://archive.org/download/aew.-all.-in.-2026.-ppv.with.-the.buy.-in.-my-aew.-1080p.-web.-hfr.-h-264-xwt/AEW.All.In.2026.PPV.FEED.720p.HDTV.HFR.H264-Star.mp4": {
+          "part": 0,
+          "partTotal": 0
+        },
+        "archive|https://archive.org/download/aew.-all.-in.-2026.-ppv.with.-the.buy.-in.-my-aew.-1080p.-web.-hfr.-h-264-xwt/AEW_All_In_London_2026_HD.ia.mp4": {
+          "part": 0,
+          "partTotal": 0
+        }
+      },
+      "sourceEmbeds": {},
+      "thumbnailUrl": "",
+      "updatedAt": "2026-12-08T23:01:31Z"
     }
   },
   "manualEvents": {
