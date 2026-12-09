@@ -556,26 +556,25 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   previewBtn.hidden=true;
   notePasteStatus.textContent='Aplicando notas às '+result.matched+' luta(s)…';
   try{
-   const sourceUrl=selectedSource(result.matches);
-   if(!sourceUrl)throw Error('Este evento ainda não tem uma fonte HTTPS cadastrada. A referência do evento que já está no cadastro será usada automaticamente.');
    const matches=normalizeCardCandidateMatches(result.matches).map(item=>Object.fromEntries(
-    ['label','stipulation','stars','source','cage','cageVotes','cageSource']
+    ['label','stars','source','cage','cageVotes','cageSource']
      .filter(key=>item[key]!==undefined).map(key=>[key,item[key]])
    ));
-   const draft={id:event.id,source:sourceUrl,matches,complete:true,expected:matches.length,ratingsOnly:true,mode:'ratings_only'};
+   // Ratings-only requests never need an event URL and never submit card fields.
+   const draft={id:event.id,matches,complete:false,ratingsOnly:true,mode:'ratings_only'};
    await ensureReady();if(!active())return;
    // A Oracle validates a preview and approves it inside this same user click.
    const data=await R.jojoAccount('community_rc5_preview',draft);
    if(!active())return;
    if(!data?.token)throw Error('A Oracle não devolveu a confirmação temporária. Nenhuma nota foi salva.');
-   if((data.changes||[]).some(item=>item.existing!==true||item.reorder))
+   if((data.changes||[]).some(item=>!item.existing||item.reorder))
     throw Error('A validação detectou alteração de participante ou posição. Por segurança, nenhuma nota foi salva.');
    await R.jojoAccount('community_rc5_approve',{...draft,preview:data.token,verified:true});
    if(!active())return;
    stagedMatchedNotes=result.matched;
    stagedUnmatchedNotes=result.unmatched+result.ambiguous;
    importStage='notes';
-   sourceValue=sourceUrl;
+   sourceValue='';
    notePasteStatus.textContent=result.matched+' luta(s) atualizadas · '+result.unmatched+' sem correspondência · '+result.ambiguous+' ambígua(s). Notas WON, CAGEMATCH e votos salvos; card preservado.';
    preview.replaceChildren(
     el('strong','Notas WON / CAGEMATCH aplicadas com sucesso.'),
@@ -626,7 +625,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
    await ensureReady();if(!active())return;
    const data=await R.jojoAccount('community_rc5_preview',draft);
    if(!active())return;
-   if(isNotesOnly&&(data.changes||[]).some(item=>item.existing!==true||item.reorder))throw Error('A prévia tentou criar ou reordenar lutas. Por segurança, a importação de notas foi bloqueada para preservar o card original.');
+   if(isNotesOnly&&(data.changes||[]).some(item=>!item.existing||item.reorder))throw Error('A prévia tentou criar ou reordenar lutas. Por segurança, a importação de notas foi bloqueada para preservar o card original.');
    const list=el('ol');
    if(quickReview){
     renderMatchEditor(draft.matches,list,true);
