@@ -129,15 +129,28 @@ def connect():
         target_value TEXT NOT NULL DEFAULT '',
         sender_id TEXT REFERENCES members(id) ON DELETE SET NULL,
         created_at INTEGER NOT NULL,
-        external_ref TEXT UNIQUE
+        external_ref TEXT UNIQUE,
+        action_url TEXT NOT NULL DEFAULT '',
+        action_label TEXT NOT NULL DEFAULT '',
+        withdrawn_at INTEGER
     )""")
     db.execute("""CREATE TABLE IF NOT EXISTS member_inbox_recipients(
         message_id TEXT NOT NULL REFERENCES member_inbox_messages(id) ON DELETE CASCADE,
         member_id TEXT NOT NULL REFERENCES members(id) ON DELETE CASCADE,
         delivered_at INTEGER NOT NULL,
         read_at INTEGER,
+        deleted_at INTEGER,
         PRIMARY KEY(message_id, member_id)
     )""")
+    # Safe in-place migration for existing Oracle databases; no manual SQL required.
+    for table, columns in {
+        'member_inbox_messages': {'action_url': "TEXT NOT NULL DEFAULT ''", 'action_label': "TEXT NOT NULL DEFAULT ''", 'withdrawn_at': 'INTEGER'},
+        'member_inbox_recipients': {'deleted_at': 'INTEGER'}
+    }.items():
+        existing = {row['name'] for row in db.execute('PRAGMA table_info('+table+')').fetchall()}
+        for column, declaration in columns.items():
+            if column not in existing:
+                db.execute('ALTER TABLE '+table+' ADD COLUMN '+column+' '+declaration)
     db.execute('CREATE INDEX IF NOT EXISTS member_inbox_recipient_unread_idx ON member_inbox_recipients(member_id, read_at, delivered_at DESC)')
     db.execute('CREATE INDEX IF NOT EXISTS member_inbox_message_created_idx ON member_inbox_messages(created_at DESC)')
 
@@ -166,7 +179,7 @@ def inbox_code_list(values, limit=24):
     return result
 
 
-def inbox_create_message(db, title, body, kind, target_type, target_value, sender_id, now, external_ref=None):
+def inbox_create_message(db, title, body, kind, target_type, target_value, sender_id, now, external_ref=None, action_url='', action_label=''):
     if external_ref:
         previous = db.execute('SELECT id FROM member_inbox_messages WHERE external_ref=?', (external_ref,)).fetchone()
         if previous:
@@ -192,9 +205,9 @@ def inbox_create_message(db, title, body, kind, target_type, target_value, sende
         raise ValueError('Nenhum membro ativo corresponde a esse filtro.')
     ident = secrets.token_hex(16)
     db.execute("""INSERT INTO member_inbox_messages
-        (id,title,body,kind,target_type,target_value,sender_id,created_at,external_ref)
-        VALUES(?,?,?,?,?,?,?,?,?)""",
-        (ident, title, body, kind, target_type, target_value or '', sender_id, now, external_ref))
+        (id,title,body,kind,target_type,target_value,sender_id,created_at,external_ref,action_url,action_label)
+        VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+        (ident, title, body, kind, target_type, target_value or '', sender_id, now, external_ref, action_url, action_label))
     db.executemany("""INSERT INTO member_inbox_recipients(message_id,member_id,delivered_at)
         VALUES(?,?,?)""", [(ident, target['id'], now) for target in targets])
     return {'id': ident, 'recipients': len(targets), 'already': False}
@@ -216,12 +229,24 @@ def inbox_service_send(body):
         kind = body.get('kind', 'sale')
         if kind not in ('sale', 'access', 'offer', 'event', 'general'):
             raise ValueError('Tipo de mensagem inválido')
+        action_url = body.get('action_url', '')
+        action_label = body.get('action_label', '')
+        if action_url:
+            if not isinstance(action_url, str) or len(action_url) > 1000 or not action_url.startswith('https://'):
+                raise ValueError('Link de ação inválido')
+            parsed = urllib.parse.urlparse(action_url)
+            if not parsed.hostname or parsed.username or parsed.password:
+                raise ValueError('Link de ação inválido')
+            action_label = inbox_clean_text(action_label or 'Abrir', 40, 'Texto do botão')
+        else:
+            action_url = ''
+            action_label = ''
         now = int(time.time())
         db = connect()
         try:
             with db:
                 db.execute('BEGIN IMMEDIATE')
-                result = inbox_create_message(db, title, text, kind, 'member', member_id, None, now, external_ref)
+                result = inbox_create_message(db, title, text, kind, 'member', member_id, None, now, external_ref, action_url, action_label)
                 return 200, {'success': True, **result}
         finally:
             db.close()
@@ -1146,13 +1171,41 @@ def request(body,client_ip='local'):
                 limit = body.get('limit', 60)
                 if type(limit) is not int or limit < 1 or limit > 100:
                     limit = 60
-                rows = db.execute("""SELECT x.id,x.title,x.body,x.kind,x.created_at,r.read_at
+                rows = db.execute("""SELECT x.id,x.title,x.body,x.kind,x.created_at,r.read_at,x.action_url,x.action_label
                     FROM member_inbox_recipients r
                     JOIN member_inbox_messages x ON x.id=r.message_id
-                    WHERE r.member_id=?
+                    WHERE r.member_id=? AND r.deleted_at IS NULL AND x.withdrawn_at IS NULL
                     ORDER BY x.created_at DESC,x.id DESC LIMIT ?""", (mid, limit)).fetchall()
-                unread = db.execute('SELECT COUNT(*) FROM member_inbox_recipients WHERE member_id=? AND read_at IS NULL', (mid,)).fetchone()[0]
+                unread = db.execute('SELECT COUNT(*) FROM member_inbox_recipients r JOIN member_inbox_messages x ON x.id=r.message_id WHERE r.member_id=? AND r.read_at IS NULL AND r.deleted_at IS NULL AND x.withdrawn_at IS NULL', (mid,)).fetchone()[0]
                 return 200, {'success': True, 'messages': [dict(item) for item in rows], 'unread_count': int(unread)}
+            if action == 'inbox_sent':
+                if not admin:
+                    return 403, {'message': 'Apenas administradores podem consultar mensagens enviadas'}
+                rows = db.execute("""SELECT x.id,x.title,x.body,x.kind,x.created_at,x.withdrawn_at,x.action_url,x.action_label,
+                    COUNT(r.member_id) AS recipients,
+                    SUM(CASE WHEN r.read_at IS NOT NULL THEN 1 ELSE 0 END) AS read_count
+                    FROM member_inbox_messages x LEFT JOIN member_inbox_recipients r ON r.message_id=x.id
+                    WHERE x.sender_id=? GROUP BY x.id ORDER BY x.created_at DESC,x.id DESC LIMIT 100""", (mid,)).fetchall()
+                return 200, {'success': True, 'messages': [dict(item) for item in rows]}
+            if action == 'inbox_delete':
+                ids = body.get('ids', [])
+                if not isinstance(ids, list) or not ids or len(ids) > 100 or any(not isinstance(x, str) or not re.fullmatch(r'[a-f0-9]{32}', x) for x in ids):
+                    raise ValueError('Selecione mensagens válidas')
+                changed = 0
+                for ident in set(ids):
+                    changed += db.execute('DELETE FROM member_inbox_recipients WHERE member_id=? AND message_id=?', (mid, ident)).rowcount
+                unread = db.execute('SELECT COUNT(*) FROM member_inbox_recipients r JOIN member_inbox_messages x ON x.id=r.message_id WHERE r.member_id=? AND r.read_at IS NULL AND r.deleted_at IS NULL AND x.withdrawn_at IS NULL', (mid,)).fetchone()[0]
+                return 200, {'success': True, 'deleted': int(changed), 'unread_count': int(unread)}
+            if action == 'inbox_withdraw':
+                if not admin:
+                    return 403, {'message': 'Apenas administradores podem cancelar mensagens'}
+                ident = body.get('id')
+                if not isinstance(ident, str) or not re.fullmatch(r'[a-f0-9]{32}', ident):
+                    raise ValueError('Mensagem inválida')
+                changed = db.execute('UPDATE member_inbox_messages SET withdrawn_at=? WHERE id=? AND sender_id=? AND withdrawn_at IS NULL', (now, ident, mid)).rowcount
+                if not changed:
+                    raise ValueError('Mensagem não encontrada ou já cancelada')
+                return 200, {'success': True, 'withdrawn': True}
             if action == 'inbox_mark_read':
                 ids = body.get('ids', [])
                 if body.get('mark_all') is True:
