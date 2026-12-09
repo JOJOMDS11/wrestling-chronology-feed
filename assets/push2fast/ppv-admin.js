@@ -257,7 +257,9 @@
     $('jojoPpvScopeScheduleHelp').textContent=subscription
       ? 'Crie seu plano de assinatura aqui. Depois, ao cadastrar ou editar cada evento, escolha os planos ativos que liberam aquele evento. Nenhuma empresa, show ou categoria é escolhida na criação do plano.'
       : 'Compra única: selecione um evento, digite um nome na busca ou use “Criar evento personalizado”. Depois abra “Assinaturas que podem assistir este show” e marque Bronze, Prata, Ouro ou os planos ativos que você criou.';
-    renderOfferEventCoverage(state.events.find(e=>String(e.event_id)===String($('jojoPpvProductEvent')?.value)),true);
+    const selectedEvent=state.events.find(e=>String(e.event_id)===String($('jojoPpvProductEvent')?.value));
+    if(!subscription)syncOfferImageFromEvent(selectedEvent);
+    renderOfferEventCoverage(selectedEvent,true);
     updateProductPreview();
   }
   $('jojoPpvBilling')?.addEventListener('change',syncNewProductMode);
@@ -509,7 +511,6 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     const billing=$('jojoPpvBilling')?.value||'single';
     const subscription=billing==='subscription';
     const event=subscription?null:state.events.find(e=>e.event_id===$('jojoPpvProductEvent')?.value);
-    if(!subscription)syncOfferImageFromEvent(event);
     const price=Number(String($('jojoPpvPrice')?.value||'0').replace(/\s/g,'').replace(',','.'));
     const days=$('jojoPpvDays')?.value,months=$('jojoPpvMonths')?.value||'1';
     const description=$('jojoPpvProductDescription')?.value.trim();
