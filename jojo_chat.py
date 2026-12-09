@@ -161,7 +161,7 @@ def inbox_clean_text(value, limit, label):
     if not isinstance(value, str):
         raise ValueError(label + ' inválido')
     value = value.strip()
-    if not 1 <= len(value) <= limit or any(ord(ch) < 32 and ch not in '\\n\\t' for ch in value):
+    if not 1 <= len(value) <= limit or any(ord(ch) < 32 and ch not in '\n\t' for ch in value):
         raise ValueError(label + ' deve ter de 1 a %d caracteres' % limit)
     return value
 
