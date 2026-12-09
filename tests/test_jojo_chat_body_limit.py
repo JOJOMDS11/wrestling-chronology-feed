@@ -59,13 +59,16 @@ class ChatBodyLimitTests(unittest.TestCase):
 
 
     def test_inbox_message_accepts_multiline_formatted_text(self):
-        value = "🛍️ OFERTA: AEW\\n💳 Compra única\\nAcesso individual ao evento."
+        value = chr(10).join((
+            '🛍️ OFERTA: AEW',
+            '💳 Compra única',
+            'Acesso individual ao evento.',
+        ))
         self.assertEqual(jojo_chat.inbox_clean_text(value, 1200, 'Mensagem'), value)
 
     def test_inbox_message_rejects_other_control_characters(self):
         with self.assertRaisesRegex(ValueError, 'Mensagem deve ter de 1 a 1200 caracteres'):
-            jojo_chat.inbox_clean_text("Linha 1\\x00Linha 2", 1200, 'Mensagem')
-
+            jojo_chat.inbox_clean_text('Linha 1' + chr(0) + 'Linha 2', 1200, 'Mensagem')
 
 if __name__ == '__main__':
     unittest.main()
