@@ -10,6 +10,8 @@ on:
       - 'tests/test_jojo_chat_body_limit.py'
       - 'scripts/tests/test_historical_collector.py'
       - 'assets/push2fast/ppv-admin.js'
+      - 'assets/push2fast/account.js'
+      - 'assets/push2fast/css/member-inbox.css'
       - 'assets/push2fast/live.js'
       - 'assets/push2fast/community.js'
       - 'assets/push2fast/ppv.js'
@@ -89,7 +91,7 @@ jobs:
           node --check assets/push2fast/ppv-watch.js
           node --check jojovendas/server.js
           bash -n jojovendas/install-tv-free-rescue.sh
-          node --test tests/test-1947-ppv-subscription-coverage.mjs tests/test-1948-ppv-free-access.mjs tests/test-1950-ppv-subscription-plans.mjs tests/test-1951-event-calendar-salas-restore.mjs tests/test-1952-player-notes-upcoming.mjs tests/test-1955-live-ppv-shortcuts.mjs tests/test-ratings-admin-queue-ui.mjs tests/test-1956-admin-review-cagematch.mjs
+          node --test tests/test-1947-ppv-subscription-coverage.mjs tests/test-1948-ppv-free-access.mjs tests/test-1950-ppv-subscription-plans.mjs tests/test-1951-event-calendar-salas-restore.mjs tests/test-1952-player-notes-upcoming.mjs tests/test-1955-live-ppv-shortcuts.mjs tests/test-ratings-admin-queue-ui.mjs tests/test-1956-admin-review-cagematch.mjs tests/test-1960-inbox-notifications.mjs
       - name: Validate CAGEMATCH search extension
         run: |
           set -euo pipefail

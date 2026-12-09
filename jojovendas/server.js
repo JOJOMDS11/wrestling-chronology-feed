@@ -55,6 +55,24 @@ function ppvOracleServiceHeaders() {
     };
 }
 
+async function ppvOracleMemberRequest(device, action, extra = {}) {
+    const response = await axios.post(PPV_ORACLE_API, {
+        action, token: device.oracle_token, ...extra
+    }, { timeout: 12000, headers: ppvOracleServiceHeaders() });
+    return response.data || {};
+}
+
+async function ppvSendInboxSystemMessage(message) {
+    try {
+        const response = await axios.post(PPV_ORACLE_API, {
+            action: 'inbox_system_send', ...message
+        }, { timeout: 10000, headers: ppvOracleServiceHeaders() });
+        return response.data || {};
+    } catch (error) {
+        console.warn('[JOJO INBOX] Notificação interna não enviada:', Number(error.response?.status || 0) || error.code || 'upstream_error');
+        return null;
+    }
+}
 
 function ppvHash(value) {
     return crypto.createHash('sha256').update(String(value)).digest('hex');
@@ -1307,6 +1325,61 @@ app.post('/api/tv/pair/poll', ppvTvRateLimit('pair-poll', 180, 15 * 60 * 1000), 
     }
 });
 
+// Inbox e preferências são compartilhados com o site; o token do membro fica no servidor.
+app.get('/api/tv/me/messages', ppvTvRateLimit('messages', 60, 60 * 1000), ppvTvRequireDevice, async (req, res) => {
+    try {
+        const data = await ppvOracleMemberRequest(req.ppvTvDevice, 'inbox_list', { limit: 100 });
+        return res.json({ success: true, messages: Array.isArray(data.messages) ? data.messages : [],
+            unread_count: Number(data.unread_count || 0) });
+    } catch (error) {
+        console.error('[JOJO TV] inbox list:', Number(error.response?.status || 0) || error.code || 'upstream_error');
+        return res.status(503).json({ success: false, message: 'Não foi possível consultar as mensagens agora.' });
+    }
+});
+
+app.post('/api/tv/me/messages/read', ppvTvRateLimit('messages-read', 60, 60 * 1000), ppvTvRequireDevice, async (req, res) => {
+    const ids = req.body?.ids;
+    if (req.body?.mark_all !== true && (!Array.isArray(ids) || ids.length > 100 ||
+        ids.some(id => typeof id !== 'string' || !/^[a-f0-9]{32}$/.test(id)))) {
+        return res.status(400).json({ success: false, message: 'Lista de mensagens inválida.' });
+    }
+    try {
+        const data = await ppvOracleMemberRequest(req.ppvTvDevice, 'inbox_mark_read', {
+            ids: Array.isArray(ids) ? ids : [], mark_all: req.body?.mark_all === true
+        });
+        return res.json({ success: true, unread_count: Number(data.unread_count || 0), marked: Number(data.marked || 0) });
+    } catch (error) {
+        console.error('[JOJO TV] inbox read:', Number(error.response?.status || 0) || error.code || 'upstream_error');
+        return res.status(503).json({ success: false, message: 'Não foi possível atualizar as mensagens agora.' });
+    }
+});
+
+app.get('/api/tv/me/preferences', ppvTvRateLimit('preferences', 30, 60 * 1000), ppvTvRequireDevice, async (req, res) => {
+    try {
+        const data = await ppvOracleMemberRequest(req.ppvTvDevice, 'member_preferences_get');
+        return res.json({ success: true, saved: data.saved === true,
+            companies: Array.isArray(data.companies) ? data.companies : [],
+            shows: Array.isArray(data.shows) ? data.shows : [] });
+    } catch (error) {
+        console.error('[JOJO TV] preferences read:', Number(error.response?.status || 0) || error.code || 'upstream_error');
+        return res.status(503).json({ success: false, message: 'Não foi possível consultar os favoritos agora.' });
+    }
+});
+
+app.post('/api/tv/me/preferences', ppvTvRateLimit('preferences-save', 30, 60 * 1000), ppvTvRequireDevice, async (req, res) => {
+    const companies = req.body?.companies, shows = req.body?.shows;
+    if (!Array.isArray(companies) || !Array.isArray(shows) || companies.length > 24 || shows.length > 24) {
+        return res.status(400).json({ success: false, message: 'Preferências inválidas.' });
+    }
+    try {
+        const data = await ppvOracleMemberRequest(req.ppvTvDevice, 'member_preferences_save', { companies, shows });
+        return res.json({ success: true, companies: data.companies || [], shows: data.shows || [] });
+    } catch (error) {
+        console.error('[JOJO TV] preferences save:', Number(error.response?.status || 0) || error.code || 'upstream_error');
+        return res.status(503).json({ success: false, message: 'Não foi possível salvar os favoritos na conta JOJO.' });
+    }
+});
+
 // The TV gets only currently valid entitlements for the account linked to this device.
 app.get('/api/tv/me/access', ppvTvRequireDevice, async (req, res) => {
     try {
@@ -2549,6 +2622,16 @@ app.post('/api/ppv/library/free-access', ppvLibraryAuth(false), async (req, res)
             ]);
             return { already: false, entitlement_id: inserted.rows[0]?.id || null };
         });
+        if (!result.already) {
+            await ppvSendInboxSystemMessage({
+                member_id: String(req.ppvLibraryMember.id),
+                title: 'Acesso gratuito liberado',
+                body: 'A oferta "' + ppvSafeText(product.name || 'JOJO Library', 100) +
+                    '" foi liberada na sua conta. Nenhum pagamento ou e-mail foi enviado. Abra JOJO WATCH para assistir aos eventos cobertos.',
+                kind: 'access',
+                external_ref: 'free-offer:' + String(result.entitlement_id || product.id)
+            });
+        }
         res.set('Cache-Control', 'no-store');
         return res.json({ success: true, already: result.already, entitlement_id: result.entitlement_id });
     } catch (err) {
@@ -3874,7 +3957,7 @@ app.get('/api/check-payment/:payment_id', async (req, res) => {
 // Aceita pedido 'pending' ou 'expired': se o dinheiro entrou, o cliente tem que receber.
 // Retorna { message, code } ou null se não há nada a entregar.
 async function deliverPaidOrder(paymentId) {
-    return db.tx(async (client) => {
+    const delivery = await db.tx(async (client) => {
         const found = await client.query(
             `SELECT * FROM pix_orders WHERE payment_id = $1 AND status IN ('pending', 'expired') FOR UPDATE`,
             [String(paymentId)]
@@ -3890,7 +3973,7 @@ async function deliverPaidOrder(paymentId) {
         // ---------- JOJO PAY-PER-VIEW ----------
         if (order.order_kind === 'ppv' || order.package_type === 'ppv_access') {
             if (!order.jojo_member_id || !order.ppv_product_id) throw new Error('Pedido PPV sem conta JOJO ou produto vinculado.');
-            const p = await client.query(`SELECT id, scope_type, scope_key, event_id, access_days, access_months, coverage_rules
+            const p = await client.query(`SELECT id, name, scope_type, scope_key, event_id, access_days, access_months, coverage_rules
                 FROM public.ppv_products WHERE id = $1::uuid FOR SHARE`, [order.ppv_product_id]);
             if (!p.rows.length) throw new Error('Produto PPV não encontrado; pedido preservado para revisão.');
             const product = p.rows[0];
@@ -3908,7 +3991,14 @@ async function deliverPaidOrder(paymentId) {
             await client.query(`UPDATE pix_orders SET status = 'paid', purple_coin_code = NULL,
                 paid_at = COALESCE(paid_at, NOW()) WHERE payment_id = $1`, [String(paymentId)]);
             console.log(`✅ Acesso PPV liberado para membro ${order.jojo_member_id} · ${product.scope_key}`);
-            return { message: 'Acesso PPV liberado', code: null };
+            return { message: 'Acesso PPV liberado', code: null, inboxNotification: {
+                member_id: String(order.jojo_member_id),
+                title: 'Compra confirmada: ' + ppvSafeText(product.name || 'PPV', 90),
+                body: 'O pagamento foi confirmado e o acesso a "' + ppvSafeText(product.name || 'este PPV', 100) +
+                    '" já está disponível na sua conta JOJO Library. Abra JOJO WATCH para assistir.',
+                kind: 'sale',
+                external_ref: 'ppv-paid:' + String(order.id)
+            } };
         }
 
         // ---------- PURPLE (ativado pelo bot) ----------
@@ -4030,6 +4120,13 @@ async function deliverPaidOrder(paymentId) {
         console.log(`✅ Código gerado: ${purpleCoinCode} para ${order.customer_email}`);
         return { message: 'Pagamento processado', code: purpleCoinCode };
     });
+    if (delivery?.inboxNotification) {
+        const notice = delivery.inboxNotification;
+        delete delivery.inboxNotification;
+        // A falha temporária da Oracle não desfaz um pagamento confirmado.
+        await ppvSendInboxSystemMessage(notice);
+    }
+    return delivery;
 }
 
 // Webhook do Mercado Pago. O status vem SEMPRE da API oficial, não do payload recebido.

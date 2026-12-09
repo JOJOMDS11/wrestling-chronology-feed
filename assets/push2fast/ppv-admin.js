@@ -106,6 +106,40 @@
   function eventTimeInput(event){return event?.event_starts_at?toInput(event.event_starts_at).slice(11,16):'';}
   function setOfferEventDateTime(prefix,event){const date=$(prefix+'Date'),time=$(prefix+'Time');if(date)date.value=eventDateInput(event);if(time)time.value=eventTimeInput(event);}
   function status(message, bad=false) { const el=$('jojoPpvAdminStatus'); if(el){el.textContent=message;el.dataset.error=bad?'true':'false';} }
+  function installInboxComposer(formId, key, titleDefault, bodyDefault, forcedMember=false){
+    const form=$(formId);if(!form||form.querySelector('[data-jojo-inbox-composer]'))return;
+    const wrap=document.createElement('section');wrap.className='jojoPpvInboxOptions';wrap.dataset.jojoInboxComposer=key;
+    wrap.style.cssText='margin:14px 0;padding:12px;border:1px solid #665477;border-radius:10px;background:#171321;color:#fff;display:grid;gap:9px';
+    const toggleLabel=document.createElement('label'),toggle=document.createElement('input');toggle.type='checkbox';toggle.dataset.inboxEnabled='1';toggleLabel.append(toggle,document.createTextNode(' Enviar também uma mensagem interna na caixa de entrada'));
+    const fields=document.createElement('div');fields.hidden=true;fields.style.cssText='display:grid;gap:8px';
+    const title=document.createElement('input');title.type='text';title.maxLength=100;title.placeholder='Título da mensagem';title.value=titleDefault;title.dataset.inboxTitle='1';title.style.cssText='width:100%;padding:9px;border:1px solid #665477;border-radius:7px;background:#211b2b;color:#fff';
+    const body=document.createElement('textarea');body.maxLength=1200;body.rows=3;body.value=bodyDefault;body.dataset.inboxBody='1';body.placeholder='Texto que aparecerá na caixa de mensagens';body.style.cssText=title.style.cssText;
+    const type=document.createElement('select');type.dataset.inboxTarget='1';type.style.cssText=title.style.cssText;
+    [['all','Todos os membros ativos'],['favorite_company','Quem favoritou uma empresa'],['subscription_plan','Assinatura específica (futuro)']].forEach(([value,label])=>{const option=new Option(label,value);if(value==='subscription_plan')option.disabled=true;type.add(option)});
+    const company=document.createElement('select');company.dataset.inboxCompany='1';company.style.cssText=title.style.cssText;
+    [['aew','AEW'],['wwe','WWE'],['tna','TNA'],['njpw','NJPW'],['roh','ROH'],['stardom','STARDOM'],['other','Outras']].forEach(([value,label])=>company.add(new Option(label,value)));
+    const companyLabel=document.createElement('label');companyLabel.textContent='Empresa favorita';companyLabel.append(company);
+    const targetLabel=document.createElement('label');targetLabel.textContent=forcedMember?'Destinatário: membro que recebeu a cortesia':'Destinatários';targetLabel.append(type);
+    if(forcedMember){type.replaceChildren(new Option('Somente o membro selecionado','member'));type.disabled=true;}
+    fields.append(targetLabel,companyLabel,title,body);
+    const sync=()=>{fields.hidden=!toggle.checked;companyLabel.hidden=type.value!=='favorite_company';};
+    toggle.addEventListener('change',sync);type.addEventListener('change',sync);
+    wrap.append(toggleLabel,fields);
+    const submit=form.querySelector('[type=submit]');if(submit)form.insertBefore(wrap,submit);else form.append(wrap);
+  }
+  async function sendOptionalInbox(formId, kind, fallbackTitle, fallbackBody, forcedMemberId=''){
+    const wrap=$(formId)?.querySelector('[data-jojo-inbox-composer]');if(!wrap?.querySelector('[data-inbox-enabled]')?.checked)return '';
+    try{
+      if(typeof window.__jojoInboxSend!=='function')throw Error('A caixa de mensagens da JOJO Library ainda não terminou de carregar.');
+      const target=wrap.querySelector('[data-inbox-target]'),company=wrap.querySelector('[data-inbox-company]');
+      const result=await window.__jojoInboxSend({title:wrap.querySelector('[data-inbox-title]').value.trim()||fallbackTitle,
+        body:wrap.querySelector('[data-inbox-body]').value.trim()||fallbackBody,kind,
+        target_type:forcedMemberId?'member':(target?.value||'all'),
+        target_value:forcedMemberId||((target?.value==='favorite_company')?company?.value||'aew':'')});
+      return ' Mensagem interna enviada para '+Number(result.recipients||0)+' membro(s).';
+    }catch(error){return ' Atenção: '+error.message+' A operação principal foi salva, mas a mensagem não foi enviada.';}
+  }
+
   function openAdmin(){
     if (!token()) { status('Entre novamente na JOJO Library para administrar PPVs.',true); return; }
     root.hidden=false; root.scrollIntoView({behavior:'smooth',block:'start'}); load();
@@ -152,6 +186,7 @@
     $(id)?.addEventListener('input',()=>{syncEventBrandArtwork();renderEventSubscriptionPicker(null,false);});
     $(id)?.addEventListener('change',()=>{syncEventBrandArtwork();renderEventSubscriptionPicker(null,false);});
   });
+  installInboxComposer('jojoPpvEventForm','event','Novo evento JOJO Library','Um novo evento foi adicionado à programação. Confira a aba PPVs em destaque.');
   $('jojoPpvEventForm')?.addEventListener('submit',async event=>{
     event.preventDefault();const b=event.submitter||event.target.querySelector('[type=submit]');if(b)b.disabled=true;
     try{
@@ -196,6 +231,7 @@
         })});
         createdEventOffer=true;createdFreeEventOffer=price===0;
       }
+      const inboxNote=await sendOptionalInbox('jojoPpvEventForm','event','Novo evento: '+saved.title,'O evento '+saved.title+' foi adicionado à programação JOJO Library.');
       const shouldSelectCreatedEvent=!!pendingProductEventTitle;
       pendingProductEventTitle='';
       $('jojoPpvEventDialog').close();await load();
@@ -208,12 +244,14 @@
         if(selected){fillEventSelect(select,searchId,[...futureEvents(),selected],saved.event_id);select.value=saved.event_id;setOfferEventDateTime(targetId,selected);if(targetId==='jojoPpvProductEvent'){syncOfferImageFromEvent(selected);renderOfferEventCoverage(selected,false);updateProductPreview();}}
         pendingProductEventSelectId='jojoPpvProductEvent';
       }
-      status(createdEventOffer
+      const baseStatus=createdEventOffer
         ? (createdFreeEventOffer?'Evento salvo e oferta gratuita criada. Qualquer membro ativo da JOJO Library poderá liberar o acesso sem PIX. Configure/inicie a transmissão separadamente.':'Evento salvo e oferta criada. Configure/inicie a transmissão separadamente.')
-        : (saved.watch_url?'Evento salvo. Link reservado: '+saved.watch_url:'Evento salvo. Configure JOJO_WATCH_URL no backend para gerar o endereço do Watch.'));
+        : (saved.watch_url?'Evento salvo. Link reservado: '+saved.watch_url:'Evento salvo. Configure JOJO_WATCH_URL no backend para gerar o endereço do Watch.');
+      status(baseStatus+inboxNote,inboxNote.startsWith(' Atenção:'));
     }catch(e){$('jojoPpvEventFeedback').textContent=e.message}finally{if(b)b.disabled=false}
   });
   $('jojoPpvGrantCancel')?.addEventListener('click',()=> $('jojoPpvGrantDialog').close());
+  installInboxComposer('jojoPpvGrantForm','grant','Acesso concedido','A administração liberou um acesso para sua conta JOJO Library.',true);
   $('jojoPpvGrantForm')?.addEventListener('submit',async event=>{
     event.preventDefault();const b=event.submitter;b.disabled=true;
     try{
@@ -222,7 +260,9 @@
         member_id:selectedGrantMember.id,member_name:selectedGrantMember.name,
         event_id:$('jojoPpvGrantEvent').value,valid_until:null,note:'Cortesia administrativa concedida pelo painel JOJO Library'
       })});
-      $('jojoPpvGrantDialog').close();await load();status(`Acesso concedido a ${selectedGrantMember.name}.`);
+      const grantEvent=state.events.find(item=>String(item.event_id)===String($('jojoPpvGrantEvent').value));
+      const notice=await sendOptionalInbox('jojoPpvGrantForm','grant','Acesso concedido: '+(grantEvent?.title||'JOJO Library'),'A administração liberou acesso a '+(grantEvent?.title||'um evento')+' para sua conta JOJO Library.',String(selectedGrantMember.id));
+      $('jojoPpvGrantDialog').close();await load();status(`Acesso concedido a ${selectedGrantMember.name}.`+notice,notice.startsWith(' Atenção:'));
     }catch(e){$('jojoPpvGrantFeedback').textContent=e.message}finally{b.disabled=false}
   });
   $('jojoPpvAuditFilter')?.addEventListener('change',renderGrants);
@@ -265,6 +305,7 @@
   $('jojoPpvBilling')?.addEventListener('change',syncNewProductMode);
   syncNewProductMode();
 
+  installInboxComposer('jojoPpvProductForm','product','Nova oferta JOJO Library','Uma nova oferta foi publicada na JOJO Library. Confira a aba Loja.');
   $('jojoPpvProductForm')?.addEventListener('submit',async event=>{
     event.preventDefault();const b=event.submitter;if(b)b.disabled=true;
     try{
@@ -299,10 +340,12 @@
         access_months:billing==='subscription'?months:null
       })});
       if(scope==='event')await saveOfferEventCoverage($('jojoPpvProductEvent').value);
+      const inboxNote=await sendOptionalInbox('jojoPpvProductForm','offer','Nova oferta: '+$('jojoPpvProductName').value.trim(),'A oferta '+$('jojoPpvProductName').value.trim()+' está disponível na JOJO Library.');
       event.target.reset();const offerImage=$('jojoPpvImage');if(offerImage){offerImage.dataset.autoImageUrl='';offerImage.dataset.manualImage='false';}syncNewProductMode();await load();
-      status(price===0
+      const baseStatus=price===0
         ? (billing==='subscription'?'Plano de assinatura gratuito criado. Vincule-o aos shows no cadastro de cada evento.':'Oferta gratuita criada. Qualquer membro ativo da JOJO Library poderá liberar o acesso sem PIX.')
-        : (billing==='subscription'?'Assinatura criada. Agora cadastre os eventos e marque este plano nas assinaturas ativas.':'Oferta criada e vinculada à programação.'));
+        : (billing==='subscription'?'Assinatura criada. Agora cadastre os eventos e marque este plano nas assinaturas ativas.':'Oferta criada e vinculada à programação.');
+      status(baseStatus+inboxNote,inboxNote.startsWith(' Atenção:'));
     }catch(e){status(e.message,true)}finally{if(b)b.disabled=false}
   });
   ['jojoPpvProductName','jojoPpvProductEvent','jojoPpvProductEventDate','jojoPpvProductEventTime','jojoPpvPrice','jojoPpvDays','jojoPpvMonths','jojoPpvProductDescription','jojoPpvImage'].forEach(id=>{
