@@ -572,9 +572,9 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
     const normalizedLabel=normalizeLongCardParticipantLabel(item.label);
     return {...item,label:normalizedLabel.label};
    });
-   const sourceUrl=isNotesOnly?'':selectedSource(parsedMatches);
+   const sourceUrl=selectedSource(parsedMatches);
    
-   sourceValue=sourceUrl||(isNotesOnly?'':sourceValue);
+   sourceValue=sourceUrl||sourceValue;
    const matches=parsedMatches.map(item=>{
     const {_participantKeys,_participantNames,...clean}=item;
     if(isCardStage){return {label:clean.label,...(clean.stipulation?{stipulation:clean.stipulation}:{})};}
