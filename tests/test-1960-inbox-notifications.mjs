@@ -95,3 +95,29 @@ test('inbox uses the two-column Obsidian layout, real topbar shortcut and live f
   assert.ok(account.includes("jojoInboxFilter==='unread'"));
   assert.ok(account.includes("Marcar como lida"));
 });
+
+
+test('members can remove their own inbox rows and administrators can retract sent notices globally', () => {
+  assert.match(chat, /action == 'inbox_delete'/);
+  assert.match(chat, /DELETE FROM member_inbox_recipients WHERE member_id=\? AND message_id=\?/);
+  assert.match(chat, /action == 'inbox_sent'/);
+  assert.match(chat, /action == 'inbox_withdraw'/);
+  assert.match(chat, /withdrawn_at=\? WHERE id=\? AND sender_id=\?/);
+  assert.match(chat, /deleted_at IS NULL AND x\.withdrawn_at IS NULL/);
+  assert.match(account, /inbox_delete/);
+  assert.match(account, /inbox_withdraw/);
+  assert.match(account, /jojoInboxLoadSent/);
+  assert.match(index, /jojoInboxSentTab/);
+  assert.match(index, /jojoInboxSentRows/);
+});
+
+test('automatic PPV access and purchase notices identify the event and include a Library action', () => {
+  assert.match(vendas, /Acesso liberado: ' \+ eventTitle/);
+  assert.match(vendas, /Compra confirmada: ' \+ eventTitle/);
+  assert.match(vendas, /action_label: 'Abrir JOJO Library'/);
+  assert.match(admin, /Empresa: '\+eventCompany/);
+  assert.match(admin, /Horário \(Brasília\): '\+timeLabel/);
+  assert.match(admin, /Ver evento e comprar/);
+  assert.match(chat, /action_url = body\.get\('action_url'/);
+  assert.match(account, /jojo-inbox-cta/);
+});
