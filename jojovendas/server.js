@@ -2569,7 +2569,7 @@ app.post('/api/library/ppv-admin/grants/create', ppvLibraryAuth(true), async (re
                 '',
                 'Para assistir, entre na JOJO Library com esta mesma conta e abra o evento indicado acima.'
             ].join('\n');
-            await ppvSendInboxSystemMessage({
+            notificationSent = Boolean(await ppvSendInboxSystemMessage({
                 member_id: memberId,
                 title: ('🎟️ Acesso liberado: ' + eventLabel).slice(0, 100),
                 body: accessBody,
@@ -2577,8 +2577,7 @@ app.post('/api/library/ppv-admin/grants/create', ppvLibraryAuth(true), async (re
                 action_url: 'https://jojomds11.github.io/wrestling-chronology-feed/',
                 action_label: 'Abrir evento na JOJO Library',
                 external_ref: 'manual-grant:' + String(row.id)
-            });
-            notificationSent = true;
+            }));
         }
         res.set('Cache-Control', 'no-store');
         return res.json({ success: true, grant: row, notification_sent: notificationSent });
