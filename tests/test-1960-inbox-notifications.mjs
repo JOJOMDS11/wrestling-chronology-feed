@@ -9,6 +9,7 @@ const account = read('../assets/push2fast/account.js');
 const core = read('../assets/push2fast/core.js');
 const admin = read('../assets/push2fast/ppv-admin.js');
 const index = read('../index.html');
+const css = read('../assets/push2fast/css/member-inbox.css');
 
 test('Oracle persists one inbox with recipient snapshots and unread state', () => {
   for (const table of ['member_inbox_messages', 'member_inbox_recipients', 'member_favorite_companies']) {
