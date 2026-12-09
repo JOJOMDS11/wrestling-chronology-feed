@@ -182,8 +182,9 @@
           '',
           'O acesso já está vinculado à sua conta. Entre na JOJO Library com este mesmo login e abra o evento para assistir.'
         ].join('\n');
-        actionUrl=httpsUrl(grantEvent?.watch_url)||'https://jojomds11.github.io/wrestling-chronology-feed/';
-        actionLabel=grantEvent?.watch_url?'Abrir transmissão':'Ver evento na JOJO Library';
+        const watchUrl=httpsUrl(grantEvent?.watch_url);
+        actionUrl=watchUrl||'https://jojomds11.github.io/wrestling-chronology-feed/';
+        actionLabel=watchUrl?'Abrir transmissão':'Ver evento na JOJO Library';
       }
       const titleField=wrap.querySelector('[data-inbox-title]');
       const bodyField=wrap.querySelector('[data-inbox-body]');
@@ -193,7 +194,6 @@
       const bodyIsCustom=!!bodyValue&&bodyValue!==String(bodyField?.dataset.inboxDefault||'');
       const result=await window.__jojoInboxSend({title:titleIsCustom?titleValue:smartTitle,
         body:bodyIsCustom?bodyValue:smartBody,kind,action_url:actionUrl,action_label:actionLabel,
-        body:wrap.querySelector('[data-inbox-body]').value.trim()||smartBody,kind,action_url:actionUrl,action_label:actionLabel,
         target_type:forcedMemberId?'member':(target?.value||'all'),
         target_value:forcedMemberId||((target?.value==='favorite_company')?company?.value||'aew':'')});
       return ' Mensagem interna enviada para '+Number(result.recipients||0)+' membro(s).';
