@@ -136,8 +136,29 @@
     try{
       if(typeof window.__jojoInboxSend!=='function')throw Error('A caixa de mensagens da JOJO Library ainda não terminou de carregar.');
       const target=wrap.querySelector('[data-inbox-target]'),company=wrap.querySelector('[data-inbox-company]');
-      const result=await window.__jojoInboxSend({title:wrap.querySelector('[data-inbox-title]').value.trim()||fallbackTitle,
-        body:wrap.querySelector('[data-inbox-body]').value.trim()||fallbackBody,kind,
+      let smartTitle=fallbackTitle,smartBody=fallbackBody,actionUrl='',actionLabel='';
+      if(kind==='event'){
+        const eventTitle=$('jojoPpvTitle')?.value.trim()||fallbackTitle;
+        const eventCompany=$('jojoPpvCompany')?.value.trim()||'Empresa não informada';
+        const eventShow=$('jojoPpvShow')?.value.trim();
+        const eventDate=$('jojoPpvDate')?.value||'';
+        const eventTime=$('jojoPpvStarts')?.value||'';
+        const eventType=$('jojoPpvEventType')?.selectedOptions?.[0]?.textContent||'Evento';
+        const hasOffer=$('jojoPpvCreateOffer')?.checked===true;
+        const price=$('jojoPpvEventOfferPrice')?.value;
+        const dateLabel=eventDate?new Date(eventDate+'T12:00:00').toLocaleDateString('pt-BR'):'Data a confirmar';
+        const timeLabel=eventTime?new Date(eventTime).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'Horário a confirmar';
+        smartTitle='Novo evento na JOJO Library: '+eventTitle;
+        smartBody='A JOJO Library cadastrou um novo evento!\nEvento: '+eventTitle+'\nEmpresa: '+eventCompany+
+          (eventShow?'\nShow / marca: '+eventShow:'')+'\nTipo: '+eventType+'\nData: '+dateLabel+
+          '\nHorário (Brasília): '+timeLabel+
+          (hasOffer?'\nOferta de compra avulsa: R$ '+String(price||'0,00').replace('.',',')+'.':'\nConsulte a disponibilidade de acesso na biblioteca.')+
+          '\nAbra a JOJO Library para ver os detalhes do evento.';
+        actionUrl='https://jojomds11.github.io/wrestling-chronology-feed/';
+        actionLabel=hasOffer?'Ver evento e comprar':'Ver evento na JOJO Library';
+      }
+      const result=await window.__jojoInboxSend({title:wrap.querySelector('[data-inbox-title]').value.trim()||smartTitle,
+        body:wrap.querySelector('[data-inbox-body]').value.trim()||smartBody,kind,action_url:actionUrl,action_label:actionLabel,
         target_type:forcedMemberId?'member':(target?.value||'all'),
         target_value:forcedMemberId||((target?.value==='favorite_company')?company?.value||'aew':'')});
       return ' Mensagem interna enviada para '+Number(result.recipients||0)+' membro(s).';
