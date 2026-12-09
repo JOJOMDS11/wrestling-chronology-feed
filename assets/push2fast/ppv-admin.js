@@ -112,8 +112,8 @@
     wrap.style.cssText='margin:14px 0;padding:12px;border:1px solid #665477;border-radius:10px;background:#171321;color:#fff;display:grid;gap:9px';
     const toggleLabel=document.createElement('label'),toggle=document.createElement('input');toggle.type='checkbox';toggle.dataset.inboxEnabled='1';toggleLabel.append(toggle,document.createTextNode(' Enviar também uma mensagem interna na caixa de entrada'));
     const fields=document.createElement('div');fields.hidden=true;fields.style.cssText='display:grid;gap:8px';
-    const title=document.createElement('input');title.type='text';title.maxLength=100;title.placeholder='Título da mensagem';title.value=titleDefault;title.dataset.inboxTitle='1';title.style.cssText='width:100%;padding:9px;border:1px solid #665477;border-radius:7px;background:#211b2b;color:#fff';
-    const body=document.createElement('textarea');body.maxLength=1200;body.rows=3;body.value=bodyDefault;body.dataset.inboxBody='1';body.placeholder='Texto que aparecerá na caixa de mensagens';body.style.cssText=title.style.cssText;
+    const title=document.createElement('input');title.type='text';title.maxLength=100;title.placeholder='Título da mensagem';title.value=titleDefault;title.dataset.inboxTitle='1';title.dataset.inboxDefault=titleDefault;title.style.cssText='width:100%;padding:9px;border:1px solid #665477;border-radius:7px;background:#211b2b;color:#fff';
+    const body=document.createElement('textarea');body.maxLength=1200;body.rows=3;body.value=bodyDefault;body.dataset.inboxBody='1';body.dataset.inboxDefault=bodyDefault;body.placeholder='Texto que aparecerá na caixa de mensagens';body.style.cssText=title.style.cssText;
     const type=document.createElement('select');type.dataset.inboxTarget='1';type.style.cssText=title.style.cssText;
     [['all','Todos os membros ativos'],['favorite_company','Quem favoritou uma empresa'],['subscription_plan','Assinatura específica (futuro)']].forEach(([value,label])=>{const option=new Option(label,value);if(value==='subscription_plan')option.disabled=true;type.add(option)});
     const company=document.createElement('select');company.dataset.inboxCompany='1';company.style.cssText=title.style.cssText;
@@ -157,8 +157,43 @@
         actionUrl='https://jojomds11.github.io/wrestling-chronology-feed/';
         actionLabel=hasOffer?'Ver evento e comprar':'Ver evento na JOJO Library';
       }
-      const result=await window.__jojoInboxSend({title:wrap.querySelector('[data-inbox-title]').value.trim()||smartTitle,
-        body:wrap.querySelector('[data-inbox-body]').value.trim()||smartBody,kind,action_url:actionUrl,action_label:actionLabel,
+      if(kind==='grant'){
+        const grantEventId=String($('jojoPpvGrantEvent')?.value||'');
+        const grantEvent=state.events.find(e=>String(e.event_id)===grantEventId);
+        const eventTitle=String(grantEvent?.title||'evento selecionado').trim();
+        const eventCompany=String(grantEvent?.company||'Empresa não informada').trim();
+        const eventShow=String(grantEvent?.show_name||'').trim();
+        const scheduleValue=grantEvent?.event_starts_at||grantEvent?.event_date||'';
+        const scheduleLabel=scheduleValue?dateTime(scheduleValue):'A confirmar';
+        const typeLabel=grantEvent?(eventKind(grantEvent)==='ppv'?'PPV / Premium Live Event':eventKind(grantEvent)==='special'?'Especial':'Show semanal'):'Evento';
+        const memberName=String(selectedGrantMember?.name||'').trim();
+        smartTitle=('🎟️ Acesso liberado: '+eventTitle).slice(0,100);
+        smartBody=[
+          memberName?'Olá, '+memberName+'!':'Olá!',
+          '',
+          'A administração liberou uma cortesia para você na JOJO Library.',
+          '',
+          '🎟️ EVENTO: '+eventTitle,
+          '🏢 EMPRESA: '+eventCompany,
+          ...(eventShow?['📺 SHOW / MARCA: '+eventShow]:[]),
+          '🏷️ TIPO: '+typeLabel,
+          '📅 DATA E HORÁRIO (BRASÍLIA): '+scheduleLabel,
+          '⌛ VALIDADE: Sem expiração',
+          '',
+          'O acesso já está vinculado à sua conta. Entre na JOJO Library com este mesmo login e abra o evento para assistir.'
+        ].join('\n');
+        const watchUrl=httpsUrl(grantEvent?.watch_url);
+        actionUrl=watchUrl||'https://jojomds11.github.io/wrestling-chronology-feed/';
+        actionLabel=watchUrl?'Abrir transmissão':'Ver evento na JOJO Library';
+      }
+      const titleField=wrap.querySelector('[data-inbox-title]');
+      const bodyField=wrap.querySelector('[data-inbox-body]');
+      const titleValue=String(titleField?.value||'').trim();
+      const bodyValue=String(bodyField?.value||'').trim();
+      const titleIsCustom=!!titleValue&&titleValue!==String(titleField?.dataset.inboxDefault||'');
+      const bodyIsCustom=!!bodyValue&&bodyValue!==String(bodyField?.dataset.inboxDefault||'');
+      const result=await window.__jojoInboxSend({title:titleIsCustom?titleValue:smartTitle,
+        body:bodyIsCustom?bodyValue:smartBody,kind,action_url:actionUrl,action_label:actionLabel,
         target_type:forcedMemberId?'member':(target?.value||'all'),
         target_value:forcedMemberId||((target?.value==='favorite_company')?company?.value||'aew':'')});
       return ' Mensagem interna enviada para '+Number(result.recipients||0)+' membro(s).';

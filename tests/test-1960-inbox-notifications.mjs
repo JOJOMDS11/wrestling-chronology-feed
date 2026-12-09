@@ -121,3 +121,16 @@ test('automatic PPV access and purchase notices identify the event and include a
   assert.match(chat, /action_url = body\.get\('action_url'/);
   assert.match(account, /jojo-inbox-cta/);
 });
+
+
+test('manual PPV access grants use the selected event details and smart text unless the admin edits it', () => {
+  assert.ok(admin.includes("title.dataset.inboxDefault=titleDefault"));
+  assert.ok(admin.includes("body.dataset.inboxDefault=bodyDefault"));
+  assert.ok(admin.includes("if(kind==='grant'){"));
+  assert.ok(admin.includes("smartTitle=('🎟️ Acesso liberado: '+eventTitle).slice(0,100)"));
+  assert.ok(admin.includes("'📅 DATA E HORÁRIO (BRASÍLIA): '+scheduleLabel"));
+  assert.ok(admin.includes("actionLabel=watchUrl?'Abrir transmissão':'Ver evento na JOJO Library'"));
+  assert.ok(!admin.includes("body:wrap.querySelector('[data-inbox-body]').value.trim()||smartBody"));
+  assert.ok(admin.includes("title:titleIsCustom?titleValue:smartTitle"));
+  assert.ok(admin.includes("body:bodyIsCustom?bodyValue:smartBody"));
+});

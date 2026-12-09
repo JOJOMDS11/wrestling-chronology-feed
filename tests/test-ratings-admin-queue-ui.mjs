@@ -59,7 +59,7 @@ test('all entry-point imports and the page use the new cache version', () => {
   assert.ok(community.includes("card-admin-rc5.js?v=20261208cardnotesbutton8"));
   assert.ok(notes.includes("admin-mega21.js?v=20261207cagematchstats2"));
   assert.ok(index.includes("core.js?v=20261209inbox3"));
-  assert.ok(index.includes("ppv-admin.js?v=20261209inbox3"));
+  assert.ok(index.includes("ppv-admin.js?v=20261209smartgrant1"));
   assert.ok(index.includes("ratings-rc9.css?v=20261207cagematchbatch2"));
 });
 
