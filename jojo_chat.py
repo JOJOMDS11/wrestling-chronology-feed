@@ -1241,7 +1241,17 @@ def request(body,client_ip='local'):
                 kind = body.get('kind', 'general')
                 if kind not in ('general', 'access', 'offer', 'event', 'grant', 'sale'):
                     raise ValueError('Tipo de mensagem inválido')
-                result = inbox_create_message(db, title, text, kind, target_type, target_value, mid, now)
+                action_url = body.get('action_url', '')
+                action_label = body.get('action_label', '')
+                if action_url:
+                    parsed = urlsplit(action_url) if isinstance(action_url, str) and len(action_url) <= 1000 else None
+                    if not parsed or parsed.scheme != 'https' or not parsed.hostname or parsed.username or parsed.password:
+                        raise ValueError('Link do botão inválido; use um endereço HTTPS.')
+                    action_label = inbox_clean_text(action_label or 'Abrir', 40, 'Texto do botão')
+                else:
+                    action_url = ''
+                    action_label = ''
+                result = inbox_create_message(db, title, text, kind, target_type, target_value, mid, now, None, action_url, action_label)
                 return 200, {'success': True, **result}
 
             if action=='change_code':
