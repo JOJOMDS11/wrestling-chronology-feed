@@ -315,12 +315,19 @@
     event.preventDefault();const b=event.submitter;b.disabled=true;
     try{
       if(!selectedGrantMember)throw Error('Selecione um membro da lista.');
-      await request('/api/library/ppv-admin/grants/create',{method:'POST',body:JSON.stringify({
+      const sendNotification=$('jojoPpvGrantSendNotice')?.checked===true;
+      const grantResult=await request('/api/library/ppv-admin/grants/create',{method:'POST',body:JSON.stringify({
         member_id:selectedGrantMember.id,member_name:selectedGrantMember.name,
-        event_id:$('jojoPpvGrantEvent').value,valid_until:null,note:'Cortesia administrativa concedida pelo painel JOJO Library'
+        event_id:$('jojoPpvGrantEvent').value,valid_until:null,note:'Cortesia administrativa concedida pelo painel JOJO Library',
+        send_notification:sendNotification
       })});
       $('jojoPpvGrantDialog').close();await load();
-      status('Acesso concedido a '+selectedGrantMember.name+'. Uma única notificação detalhada foi enviada automaticamente para a caixa do membro.');
+      const notificationStatus=!sendNotification
+        ?' Nenhuma mensagem foi enviada, conforme sua escolha.'
+        :(grantResult.notification_sent
+          ?' A mensagem detalhada foi enviada para a caixa de entrada do membro.'
+          :' A cortesia foi concedida, mas o envio da mensagem não foi confirmado.');
+      status('Acesso concedido a '+selectedGrantMember.name+'.'+notificationStatus);
     }catch(e){$('jojoPpvGrantFeedback').textContent=e.message}finally{b.disabled=false}
   });
   $('jojoPpvAuditFilter')?.addEventListener('change',renderGrants);
@@ -333,7 +340,9 @@
     const b=event.target.closest('[data-grant-member]');if(!b)return;
     selectedGrantMember=members.find(m=>String(m.id)===b.dataset.grantMember);if(!selectedGrantMember)return;
     $('jojoPpvGrantMemberLabel').textContent=`${selectedGrantMember.name} · ${selectedGrantMember.id}`;
-    $('jojoPpvGrantFeedback').textContent='';$('jojoPpvGrantEvent').value='';$('jojoPpvGrantDialog').showModal();
+    $('jojoPpvGrantFeedback').textContent='';$('jojoPpvGrantEvent').value='';
+    if($('jojoPpvGrantSendNotice'))$('jojoPpvGrantSendNotice').checked=false;
+    $('jojoPpvGrantDialog').showModal();
   });
   function syncNewProductMode(){
     const billing=$('jojoPpvBilling');
