@@ -99,7 +99,7 @@ test('site cache points to the updated catalogue, player, admin and PPV modules'
   assert.match(index, /core\.js\?v=(20261206hostsync1|20261206bugreports1|20261207ratingsadminqueue1|20261207ratingsinline2|20261207wrestlefileaudit1|20261207cagematchstats1|20261207cagematchbatch2|20261207wikicardpaste1|20261207complete52b|20261207storegarimpo53|20261207cagematchstats2|20261207cagematchfix1|20261208cagematchfinalpreview2|20261208admincardpaste2|20261208smartmatch1|20261208cardstagesfix1|20261208cardnotesbutton1|20261208cardnotesbutton2|20261208cardnotesbutton3|20261208cardnotesbutton4|20261208cardnotesbutton5|20261208cardnotesbutton6|20261208cardnotesbutton7|20261208cardnotesbutton8|20261208ratingsonly2|20261209inbox3)/);
   assert.match(core, /admin1937\.js\?v=(20261207cagematchstats1|20261207cagematchbatch2|20261207wikicardpaste1|20261207complete52b|20261207cagematchstats2|20261207cagematchfix1|20261208cagematchfinalpreview2|20261208admincardpaste2|20261208smartmatch1|20261208cardstagesfix1|20261208cardnotesbutton1|20261208ratingsonly2)/);
   assert.match(core, /account\.js\?v=(20261206ratingslongtimeout1|20261206bugreports1|20261206bugreports2|20261207wrestlefileaudit1|20261207cagematchstats1|20261207cagematchbatch2|20261207complete52b|20261207cagematchfix1|20261208cagematchfinalpreview2|20261209inbox3)/);
-  assert.match(index, /ppv-admin\.js\?v=(20261206ppv-sort1|20261207brandshortcuts1|20261207logosnxt52|20261207storegarimpo53|20261209ppvstartedgrants1|20261209eventpriceimages1|20261209inbox3|20261209smartgrant1|20261209accessnotice2|20261209granttoggle1)/);
+  assert.match(index, /ppv-admin\.js\?v=(20261206ppv-sort1|20261207brandshortcuts1|20261207logosnxt52|20261207storegarimpo53|20261209ppvstartedgrants1|20261209eventpriceimages1|20261209inbox3|20261209smartgrant1|20261209accessnotice2|20261209granttoggle1|20261209grantmsgcap1)/);
 });
 test('PPV courtesy inbox notification is opt-in and sent only once by the backend', () => {
   assert.match(index, /id="jojoPpvGrantSendNotice" type="checkbox"/);
@@ -120,6 +120,14 @@ test('new offer inbox message is generated from the live offer form values', () 
   assert.match(ppvAdmin, /'📦 O QUE VOCÊ RECEBE: '/);
   assert.match(ppvAdmin, /refreshInboxComposerDraft\('jojoPpvProductForm'\)/);
   assert.match(ppvAdmin, /actionLabel='Abrir Loja da JOJO Library'/);
+});
+
+test('PPV offer inbox payload is capped by Unicode characters before sending', () => {
+  assert.match(ppvAdmin, /body=Array\.from\(body\)\.slice\(0,1200\)\.join\(''\)/);
+  assert.match(ppvAdmin, /const finalBody=Array\.from/);
+  assert.match(ppvAdmin, /Array\.from\(body\)\.length>1150/);
+  assert.match(ppvAdmin, /1150-fixedLength/);
+  assert.match(ppvAdmin, /\.slice\(0,1200\)\.join\(''\)/);
 });
 
 test('historical Ratings operations get a longer request timeout than ordinary account calls', () => {

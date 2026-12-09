@@ -135,10 +135,10 @@
     const validity=subscription
       ?(months?months+' '+(months==='1'?'mês':'meses'):'Duração a confirmar')
       :(days?days+' '+(days==='1'?'dia':'dias'):'Sem expiração');
-    const description=String($('jojoPpvProductDescription')?.value||'').trim().slice(0,500)
+    let description=String($('jojoPpvProductDescription')?.value||'').trim().slice(0,500)
       ||(subscription?'Confira na Loja os eventos incluídos neste plano.':(eventTitle?'Acesso individual ao evento '+eventTitle+'.':'Acesso individual conforme os detalhes da oferta na Loja.'));
-    const title=('🛍️ Nova oferta: '+name).slice(0,100);
-    const body=[
+    const title=Array.from(('🛍️ Nova oferta: '+name).trim()).slice(0,100).join('');
+    const makeBody=(descriptionText)=>[
       'A JOJO Library publicou uma nova '+(subscription?'assinatura':'oferta de compra única')+'.',
       '',
       '🛍️ OFERTA: '+name,
@@ -149,10 +149,19 @@
       ...(!subscription?['📅 DATA E HORÁRIO (BRASÍLIA): '+schedule]:[]),
       '💰 PREÇO: '+priceLabel+(rawPrice&&price===0?' · GRATUITO':''),
       '⌛ VALIDADE: '+validity,
-      '📦 O QUE VOCÊ RECEBE: '+description,
+      '📦 O QUE VOCÊ RECEBE: '+descriptionText,
       '',
       'Acesse a aba Loja da JOJO Library para conferir os detalhes e contratar esta oferta.'
-    ].join('\n').slice(0,1200);
+    ].join('\n');
+    let body=makeBody(description);
+    if(Array.from(body).length>1150){
+      const fixedLength=Array.from(makeBody('')).length;
+      const labelLength=Array.from('📦 O QUE VOCÊ RECEBE: ').length;
+      const available=Math.max(40,1150-fixedLength+labelLength-1);
+      description=Array.from(description).slice(0,available).join('').trimEnd()+'…';
+      body=makeBody(description);
+    }
+    body=Array.from(body).slice(0,1200).join('');
     return {title,body};
   }
   function refreshInboxComposerDraft(formId, force=false){
@@ -272,8 +281,11 @@
       const bodyValue=String(bodyField?.value||'').trim();
       const titleIsCustom=!!titleValue&&titleValue!==String(titleField?.dataset.inboxGenerated||titleField?.dataset.inboxDefault||'');
       const bodyIsCustom=!!bodyValue&&bodyValue!==String(bodyField?.dataset.inboxGenerated||bodyField?.dataset.inboxDefault||'');
-      const result=await window.__jojoInboxSend({title:titleIsCustom?titleValue:smartTitle,
-        body:bodyIsCustom?bodyValue:smartBody,kind,action_url:actionUrl,action_label:actionLabel,
+      const finalTitle=Array.from(String(titleIsCustom?titleValue:smartTitle||'').trim()).slice(0,100).join('');
+      const finalBody=Array.from(String(bodyIsCustom?bodyValue:smartBody||'').replace(/\r\n?/g,'\n').trim()).slice(0,1200).join('');
+      if(!finalTitle||!finalBody)throw Error('A mensagem está vazia. Revise o título e o texto antes de enviar.');
+      const result=await window.__jojoInboxSend({title:finalTitle,
+        body:finalBody,kind,action_url:actionUrl,action_label:actionLabel,
         target_type:forcedMemberId?'member':(target?.value||'all'),
         target_value:forcedMemberId||((target?.value==='favorite_company')?company?.value||'aew':'')});
       return ' Mensagem interna enviada para '+Number(result.recipients||0)+' membro(s).';
