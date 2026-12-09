@@ -306,6 +306,9 @@ test('notes-only import accepts plain text without fight URLs and never borrows 
   const fs = await import('node:fs/promises');
   const js = await fs.readFile(new URL('../assets/push2fast/card-admin-rc5.js', import.meta.url), 'utf8');
   assert.match(js, /const sourceUrl=selectedSource\(parsedMatches\)/);
+  assert.match(js, /const draft=\{id:event\.id,matches,complete:false,ratingsOnly:true,mode:'ratings_only'\}/);
+  assert.doesNotMatch(js, /const sourceUrl=selectedSource\(result\.matches\)/);
+  assert.match(js, /some\(item=>!item\.existing\|\|item\.reorder\)/);
   assert.match(js, /if\(isNotesOnly\)\{[\s\S]*?if\(exactRef\)\{match\.cageSource=exactRef;match\.source=exactRef;\}[\s\S]*?return match;/);
   assert.match(js, /sourceValue=sourceUrl\|\|sourceValue/);
   assert.doesNotMatch(js, /missingFightReferences/);
@@ -388,9 +391,9 @@ test('Apply Notes 2 performs Oracle preview and approval in the same click', asy
   const end = js.indexOf('notesBox.append(notePasteInput,noteConvert,notePasteStatus);', start);
   assert.ok(start >= 0 && end > start);
   const handler = js.slice(start, end);
-  assert.match(handler, /const sourceUrl=selectedSource\(result\.matches\)/);
-  assert.match(handler, /source:sourceUrl/);
-  assert.match(handler, /ratingsOnly:true,mode:'ratings_only'/);
+  assert.doesNotMatch(handler, /selectedSource\(result\.matches\)|source:sourceUrl|fonte HTTPS/);
+  assert.match(handler, /const draft=\{id:event\.id,matches,complete:false,ratingsOnly:true,mode:'ratings_only'\}/);
+  assert.match(handler, /some\(item=>!item\.existing\|\|item\.reorder\)/);
   assert.match(handler, /R\.jojoAccount\('community_rc5_preview',draft\)/);
   assert.match(handler, /R\.jojoAccount\('community_rc5_approve',\{\.\.\.draft,preview:data\.token,verified:true\}\)/);
   assert.doesNotMatch(handler, /previewBtn\.click\(\)/);

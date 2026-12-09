@@ -11,6 +11,7 @@ on:
       - 'assets/push2fast/core.js'
       - 'index.html'
       - 'CAGEMATCH-EXPORT-BOOKMARKLET.txt'
+      - 'patch_jojo_manual_rc5_ratings_only_no_reference.py'
       - 'README-CAGEMATCH-STATISTICS-INSTALL.md'
       - 'browser-extensions/cagematch-search-helper/**'
       - 'tests/test-1956-admin-review-cagematch.mjs'
@@ -64,6 +65,8 @@ jobs:
       - name: Test CAGEMATCH cards, vote cut-off and admin cache wiring
         run: |
           node --test tests/test_cagematch_manual_import.mjs tests/test-1956-admin-review-cagematch.mjs tests/test-ratings-admin-queue-ui.mjs tests/test-wrestlefile-admin-ui.mjs tests/test-1952-player-notes-upcoming.mjs tests/test-party21-navigation.mjs
+      - name: Validate the Oracle ratings-only installer
+        run: python3 -m py_compile patch_jojo_manual_rc5_ratings_only_no_reference.py
       - name: Validate and package browser extension
         run: |
           set -euo pipefail
