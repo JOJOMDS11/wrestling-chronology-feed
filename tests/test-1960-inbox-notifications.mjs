@@ -135,7 +135,7 @@ test('PPV offer composers open a searchable multi-select member popout and Oracl
   assert.match(admin, /request\('\/api\/library\/ppv-admin\/members'/);
   assert.match(chat, /elif target_type == 'members'/);
   assert.match(chat, /body\.get\('target_ids'\)/);
-  assert.match(chat, /members AND id IN/);
+  assert.match(chat, /FROM members WHERE active=1 AND id IN/);
   assert.match(chat, /target_ids=target_ids/);
   assert.match(chat, /não estão mais ativos/);
   assert.match(ppvAdminCss, /\.jojo-ppv-recipient-dialog::backdrop/);
