@@ -549,18 +549,13 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   if(!notePasteInput.value.trim()){notePasteStatus.textContent='Cole o bloco completo do CAGEMATCH primeiro.';return;}
   const notes=parseCagematchRatingPaste(notePasteInput.value,notePasteClipboardHtml);
   if(!notes.length){notePasteStatus.textContent='Não encontrei notas Matchguide Rating / WON nesse bloco. Nenhuma alteração foi feita.';return;}
-  const missingFightReferences=notes.filter(note=>!(exactCagematchMatchReference(note.cageSource)||exactCagematchMatchReference(note.source)));
-  if(missingFightReferences.length){
-   notePasteStatus.textContent=missingFightReferences.length+' luta(s) vieram sem o link individual do Matchguide (id=111&nr=…). Copie o bloco mantendo os links azuis do CAGEMATCH. A referência geral do evento não será usada no lugar da referência da luta.';
-   return;
-  }
   const result=matchCagematchRatingsToCard(linkedCardMatches,notes);
   if(!result.matched){notePasteStatus.textContent='Não consegui associar as notas a nenhuma luta do card salvo pelos links dos participantes. Nada foi alterado.';return;}
   stagedMatchedNotes=result.matched;stagedUnmatchedNotes=result.unmatched+result.ambiguous;
   importStage='notes';
   const exactSource=result.matches.map(item=>exactCagematchMatchReference(item.cageSource)||exactCagematchMatchReference(item.source)).find(Boolean)||'';
   fill(result.matches,exactSource,'notes');
-  notePasteStatus.textContent=result.matched+' luta(s) associadas para atualizar notas · '+result.unmatched+' sem correspondência · '+result.ambiguous+' ambígua(s). Vencedores e resultados foram descartados.';
+  notePasteStatus.textContent=result.matched+' luta(s) associadas para atualizar notas · '+result.unmatched+' sem correspondência · '+result.ambiguous+' ambígua(s). Referências individuais já existentes foram preservadas; nenhuma referência genérica foi inventada.';
   previewBtn.click();
  });
  notesBox.append(notePasteInput,noteConvert,notePasteStatus);
@@ -578,8 +573,8 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
     return {...item,label:normalizedLabel.label};
    });
    const ratingSource=parsedMatches.flatMap(item=>[item.cageSource,item.source]).map(exactCagematchMatchReference).find(Boolean)||'';
-   const sourceUrl=isNotesOnly?ratingSource:selectedSource(parsedMatches);
-   if(isNotesOnly&&!ratingSource)throw Error('A prévia das notas precisa da referência CAGEMATCH individual de cada luta (id=111&nr=…). O link geral do evento não serve como referência de combate.');
+   const sourceUrl=isNotesOnly?'':selectedSource(parsedMatches);
+   
    sourceValue=sourceUrl||(isNotesOnly?'':sourceValue);
    const matches=parsedMatches.map(item=>{
     const {_participantKeys,_participantNames,...clean}=item;
@@ -587,9 +582,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
     const match={...clean};
     if(isNotesOnly){
      const exactRef=exactCagematchMatchReference(match.cageSource)||exactCagematchMatchReference(match.source);
-     if(!exactRef)throw Error('A luta "'+match.label+'" está sem sua referência individual do CAGEMATCH (id=111&nr=…).');
-     match.cageSource=exactRef;
-     match.source=exactRef;
+     if(exactRef){match.cageSource=exactRef;match.source=exactRef;}
      return match;
     }
     if(sourceUrl&&Number.isFinite(match.cage)&&!match.cageSource)match.cageSource=sourceUrl;
@@ -741,7 +734,7 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
  function fill(matches,url,stage='merge'){
   importBox.open=true;importStage=stage;
   previewBtn.textContent=stage==='card'?'Gerar prévia do card':stage==='notes'?'Gerar prévia das notas (sem alterar o card)':'Gerar prévia';
-  sourceValue=stage==='notes'?(exactCagematchMatchReference(url)||''):(url||selectedSource(matches)||event.cagematchUrl||event.reference||event.cage?.reference||event.official_url||'');
+  sourceValue=stage==='notes'?'':(url||selectedSource(matches)||event.cagematchUrl||event.reference||event.cage?.reference||event.official_url||'');
   const normalized=normalizeCardCandidateMatches(matches);
   input.value=JSON.stringify(normalized.map(m=>Object.fromEntries(['label','stipulation','stars','source','cage','cageVotes','cageSource'].filter(k=>m[k]!==undefined).map(k=>[k,m[k]]))),null,2);
   renderMatchEditor(normalized,inlineEditor,false);
