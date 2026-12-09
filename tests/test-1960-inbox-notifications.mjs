@@ -89,6 +89,7 @@ test('inbox uses the two-column Obsidian layout, real topbar shortcut and live f
   assert.ok(css.includes('.jojo-inbox-layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(300px,5fr)'));
   assert.ok(css.includes('.jojo-inbox-admin[hidden]{display:none!important}'));
   assert.ok(account.includes('function jojoInboxSetFilter(filter)'));
+  assert.ok(account.includes("dialog.classList.toggle('has-admin',admin)"));
   assert.ok(account.includes("message.read_at"));
   assert.ok(account.includes("jojoInboxFilter==='unread'"));
   assert.ok(account.includes("Marcar como lida"));
