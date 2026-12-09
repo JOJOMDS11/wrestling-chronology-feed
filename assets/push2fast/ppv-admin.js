@@ -311,7 +311,6 @@
     }catch(e){$('jojoPpvEventFeedback').textContent=e.message}finally{if(b)b.disabled=false}
   });
   $('jojoPpvGrantCancel')?.addEventListener('click',()=> $('jojoPpvGrantDialog').close());
-  installInboxComposer('jojoPpvGrantForm','grant','Acesso concedido','A administração liberou um acesso para sua conta JOJO Library.',true);
   $('jojoPpvGrantForm')?.addEventListener('submit',async event=>{
     event.preventDefault();const b=event.submitter;b.disabled=true;
     try{
@@ -320,9 +319,8 @@
         member_id:selectedGrantMember.id,member_name:selectedGrantMember.name,
         event_id:$('jojoPpvGrantEvent').value,valid_until:null,note:'Cortesia administrativa concedida pelo painel JOJO Library'
       })});
-      const grantEvent=state.events.find(item=>String(item.event_id)===String($('jojoPpvGrantEvent').value));
-      const notice=await sendOptionalInbox('jojoPpvGrantForm','grant','Acesso concedido: '+(grantEvent?.title||'JOJO Library'),'A administração liberou acesso a '+(grantEvent?.title||'um evento')+' para sua conta JOJO Library.',String(selectedGrantMember.id));
-      $('jojoPpvGrantDialog').close();await load();status(`Acesso concedido a ${selectedGrantMember.name}.`+notice,notice.startsWith(' Atenção:'));
+      $('jojoPpvGrantDialog').close();await load();
+      status('Acesso concedido a '+selectedGrantMember.name+'. Uma única notificação detalhada foi enviada automaticamente para a caixa do membro.');
     }catch(e){$('jojoPpvGrantFeedback').textContent=e.message}finally{b.disabled=false}
   });
   $('jojoPpvAuditFilter')?.addEventListener('change',renderGrants);

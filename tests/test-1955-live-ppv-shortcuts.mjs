@@ -40,7 +40,7 @@ test('PPV event creation shows actual brand logos and repairs the known NXT date
   assert.match(ppvAdmin,/api\/library\/ppv-admin\/events\/save/);
   assert.match(ppvAdmin,/api\/library\/ppv-admin\/products\/save/);
   assert.match(html,/jojo-ppv-brand-preset img/);
-  assert.match(html,/ppv-admin\.js\?v=20261209smartgrant1/);
+  assert.match(html,/ppv-admin\.js\?v=20261209accessnotice2/);
 });
 
 test('Store counts unseen individual offers until the member opens the Store tab',()=>{
