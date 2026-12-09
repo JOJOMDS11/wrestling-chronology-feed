@@ -78,7 +78,8 @@ test('inbox admin composers use valid DOM insertion and keep form references acr
 });
 
 test('inbox uses the two-column Obsidian layout, real topbar shortcut and live filters', () => {
-  assert.match(index, /id="jojoInboxOpen"[^>]*>[\\s\\S]*?Mensagens/);
+  assert.ok(index.includes('id="jojoInboxOpen"'));
+  assert.ok(index.includes('j20-inbox-label">Mensagens</span>'));
   assert.ok(index.includes('jojoInboxUnreadCounter'));
   assert.ok(index.includes('jojoInboxFilterAll'));
   assert.ok(index.includes('jojoInboxFilterUnread'));
