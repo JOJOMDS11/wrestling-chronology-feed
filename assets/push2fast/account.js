@@ -245,22 +245,51 @@ function jojoInboxTime(value){
  var stamp=Number(value)||0;if(!stamp)return 'Agora';
  try{return new Date(stamp*1000).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}catch(e){return ''}
 }
+var jojoInboxMessages=[],jojoInboxFilter='all';
+function jojoInboxSetFilter(filter){
+ jojoInboxFilter=filter==='unread'?'unread':'all';
+ ['all','unread'].forEach(function(key){
+  var button=(0,__jojoRuntime.$)('jojoInboxFilter'+(key==='all'?'All':'Unread'));
+  if(button){var active=key===jojoInboxFilter;button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',String(active));}
+ });
+ jojoInboxRender(jojoInboxMessages);
+}
 function jojoInboxRender(rows){
- var root=(0,__jojoRuntime.$)('jojoInboxRows');if(!root)return;root.replaceChildren();
- if(!rows.length){var empty=document.createElement('p');empty.className='muted';empty.textContent='Sua caixa está vazia por enquanto.';root.append(empty);return}
- rows.forEach(function(message){
-  var item=document.createElement('article');item.className='jojo-inbox-message'+(message.read_at?'':' unread');
-  var main=document.createElement('div'),title=document.createElement('strong'),meta=document.createElement('small'),body=document.createElement('p');
-  title.textContent=message.title||'Mensagem JOJO';meta.textContent=jojoInboxTime(message.created_at)+(message.read_at?' · Lida':' · Não lida');body.textContent=message.body||'';
-  main.append(title,meta);item.append(main,body);
-  if(!message.read_at){var button=document.createElement('button');button.className='act secondary';button.type='button';button.textContent='Marcar como lida';button.onclick=async function(){button.disabled=true;try{await (0,__jojoRuntime.jojoAccount)('inbox_mark_read',{ids:[message.id]});await jojoInboxLoad()}catch(e){button.disabled=false;(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('jojoInboxStatus'),e.message)}};item.insertBefore(button,body)}
-  root.append(item);
+ var root=(0,__jojoRuntime.$)('jojoInboxRows');if(!root)return;
+ jojoInboxMessages=Array.isArray(rows)?rows:[];
+ root.replaceChildren();
+ var visible=jojoInboxMessages.filter(function(message){return jojoInboxFilter!=='unread'||!message.read_at;});
+ if(!visible.length){
+  var empty=document.createElement('div');empty.className='jojo-inbox-empty';
+  var icon=document.createElement('span');icon.className='jojo-inbox-empty-icon';icon.textContent='✉';
+  var heading=document.createElement('strong'),hint=document.createElement('p');
+  heading.textContent=jojoInboxFilter==='unread'?'Nenhuma mensagem não lida':'Sua caixa está vazia por enquanto.';
+  hint.textContent=jojoInboxFilter==='unread'?'Você já conferiu todas as mensagens recebidas.':'Quando houver um aviso, oferta ou confirmação de acesso, ele aparecerá aqui.';
+  empty.append(icon,heading,hint);root.append(empty);return;
+ }
+ visible.forEach(function(message){
+  var item=document.createElement('article');item.className='jojo-inbox-message'+(message.read_at?'':' unread');item.dataset.unread=String(!message.read_at);
+  var head=document.createElement('div');head.className='jojo-inbox-message-head';
+  var meta=document.createElement('div');meta.className='jojo-inbox-message-meta';
+  var kind=document.createElement('span');kind.className='jojo-inbox-message-kind';
+  var labels={general:'ADMIN',event:'EVENTO',grant:'ACESSO',offer:'OFERTA',product:'OFERTA',purchase:'PPV',system:'SISTEMA'};
+  kind.textContent=labels[String(message.kind||'general').toLowerCase()]||'AVISO';
+  var time=document.createElement('span');time.textContent=jojoInboxTime(message.created_at);
+  meta.append(kind,time);head.append(meta);
+  if(!message.read_at){
+   var button=document.createElement('button');button.className='jojo-inbox-mark-read';button.type='button';button.textContent='Marcar como lida';
+   button.onclick=async function(){button.disabled=true;try{await (0,__jojoRuntime.jojoAccount)('inbox_mark_read',{ids:[message.id]});await jojoInboxLoad()}catch(e){button.disabled=false;(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('jojoInboxStatus'),e.message)}};
+   head.append(button);
+  }
+  var title=document.createElement('strong');title.textContent=message.title||'Mensagem JOJO';
+  var body=document.createElement('p');body.textContent=message.body||'';
+  item.append(head,title,body);root.append(item);
  });
 }
 async function jojoInboxLoad(){
  var status=(0,__jojoRuntime.$)('jojoInboxStatus'),rows=(0,__jojoRuntime.$)('jojoInboxRows');
  if(status)status.textContent='Carregando mensagens…';
- try{var d=await (0,__jojoRuntime.jojoAccount)('inbox_list',{limit:100});jojoInboxRender(d.messages||[]);jojoInboxSetBadge(d.unread_count);if(status)status.textContent=(Number(d.unread_count)||0)+' mensagem(ns) não lida(s).';}
+ try{var d=await (0,__jojoRuntime.jojoAccount)('inbox_list',{limit:100});jojoInboxRender(d.messages||[]);jojoInboxSetBadge(d.unread_count);if(status)status.textContent=(Number(d.unread_count)||0)+' mensagem(ns) não lida(s).';var counter=(0,__jojoRuntime.$)('jojoInboxUnreadCounter');if(counter)counter.textContent=(Number(d.unread_count)||0)+' não lidas';}
  catch(e){if(status)status.textContent=e.message;if(rows)rows.replaceChildren()}
 }
 async function jojoInboxLoadAdminTargets(){
@@ -279,6 +308,7 @@ function jojoInitInbox(){
  open.onclick=async function(){if(!__jojoRuntime.jojoMemberSession?.token)return;dialog.showModal();await jojoInboxLoad();};
  (0,__jojoRuntime.$)('jojoInboxClose').onclick=function(){dialog.close()};
  (0,__jojoRuntime.$)('jojoInboxRefresh').onclick=()=>jojoInboxLoad();
+ ['jojoInboxFilterAll','jojoInboxFilterUnread'].forEach(function(id){var button=(0,__jojoRuntime.$)(id);if(button)button.onclick=function(){jojoInboxSetFilter(id==='jojoInboxFilterUnread'?'unread':'all')}});
  (0,__jojoRuntime.$)('jojoInboxSendForm').onsubmit=async function(event){
   var form=event.currentTarget;
   event.preventDefault();var button=form.querySelector('[type=submit]'),feedback=(0,__jojoRuntime.$)('jojoInboxAdminStatus'),type=(0,__jojoRuntime.$)('jojoInboxTargetType').value;button.disabled=true;
@@ -288,10 +318,10 @@ function jojoInitInbox(){
   finally{button.disabled=false}
  };
  (0,__jojoRuntime.$)('jojoInboxTargetType').onchange=jojoInboxTargetChanged;
- var admin=(0,__jojoRuntime.jojoIsAdmin)();(0,__jojoRuntime.$)('jojoInboxAdmin').hidden=!admin;
+ var admin=(0,__jojoRuntime.jojoIsAdmin)();dialog.classList.toggle('has-admin',admin);(0,__jojoRuntime.$)('jojoInboxAdmin').hidden=!admin;
  if(admin)jojoInboxLoadAdminTargets().catch(function(error){(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('jojoInboxAdminStatus'),error.message)});
  jojoInboxSetBadge(0);
- dialog.addEventListener('close',function(){(0,__jojoRuntime.$)('jojoInboxRows').replaceChildren()});
+ dialog.addEventListener('close',function(){(0,__jojoRuntime.$)('jojoInboxRows').replaceChildren();jojoInboxSetFilter('all')});
 }
 function jojoInitMembers(){jojoInitInbox();jojoInitBugReports();var inviteTab=(0,__jojoRuntime.$)('jojoInvitesTab');if(inviteTab){inviteTab.hidden=true;inviteTab.onclick=()=>{if(!__jojoRuntime.jojoMember?.elite)return;(0,__jojoRuntime.stNavigate)('invites');(0,__jojoRuntime.jojoLoadReferralInfo)().catch(()=>{})}}try{var channel=new BroadcastChannel('jojo-member-session-v2');channel.onmessage=e=>{if(e.data?.type==='session-updated'&&e.data.memberId&&__jojoRuntime.jojoMember&&String(e.data.memberId)!==String(__jojoRuntime.jojoMember.id))(0,__jojoRuntime.jojoLocalLogout)()}}catch(e){};(0,__jojoRuntime.$)('jojoAccountOpen').onclick=__jojoRuntime.jojoShowProfile;(0,__jojoRuntime.$)('jojoMembersOpen').onclick=()=>{if(!(0,__jojoRuntime.jojoIsAdmin)())return;(0,__jojoRuntime.$)('jojoInviteBox').hidden=true;(0,__jojoRuntime.$)('jojoInviteCode').value='';(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('jojoMemberStatus'),'');(0,__jojoRuntime.$)('jojoMembers').showModal();(0,__jojoRuntime.jojoRefreshMembers)().catch(e=>(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('jojoMemberStatus'),e.message))};(0,__jojoRuntime.$)('jojoProfileClose').onclick=()=>(0,__jojoRuntime.jcProfileOpen)();(0,__jojoRuntime.$)('jojoMembersClose').onclick=()=>(0,__jojoRuntime.$)('jojoMembers').close();(0,__jojoRuntime.$)('jojoRequestTab').onclick=__jojoRuntime.jojoOpenRequests;(0,__jojoRuntime.$)('jojoRequestLibrary').onclick=__jojoRuntime.jojoOpenRequests;(0,__jojoRuntime.$)('jojoRequestClose').onclick=()=>(0,__jojoRuntime.$)('jojoRequestDialog').close();(0,__jojoRuntime.$)('jojoRequestForm').onsubmit=async e=>{e.preventDefault();var b=e.currentTarget.querySelector('button[type=submit]');b.disabled=true;try{var d=await (0,__jojoRuntime.jojoAccount)('community_request_create',{requestType:(0,__jojoRuntime.$)('jojoRequestType').value,company:(0,__jojoRuntime.$)('jojoRequestCompany').value,title:(0,__jojoRuntime.$)('jojoRequestTitle').value,eventDate:(0,__jojoRuntime.$)('jojoRequestDate').value,details:(0,__jojoRuntime.$)('jojoRequestDetails').value});(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('jojoRequestStatus'),d.message||'Pedido enviado.');(0,__jojoRuntime.$)('jojoRequestTitle').value='';(0,__jojoRuntime.$)('jojoRequestDetails').value='';await (0,__jojoRuntime.jojoLoadMyRequests)()}catch(err){(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('jojoRequestStatus'),err.message)}finally{b.disabled=false}};(0,__jojoRuntime.$)('jojoMembers').addEventListener('close',()=>{(0,__jojoRuntime.$)('jojoInviteCode').value='';(0,__jojoRuntime.$)('jojoInviteBox').hidden=true;(0,__jojoRuntime.$)('jojoImgbbKey').value='';(0,__jojoRuntime.$)('jojoMemberCustomCode').value=''});(0,__jojoRuntime.$)('jojoInviteCopy').onclick=()=>navigator.clipboard.writeText((0,__jojoRuntime.$)('jojoInviteCode').value).catch(()=>{(0,__jojoRuntime.$)('jojoInviteCode').select()});(0,__jojoRuntime.$)('jojoInviteReferralCopy').onclick=()=>navigator.clipboard.writeText((0,__jojoRuntime.$)('jojoInviteReferralCode').value).catch(()=>{(0,__jojoRuntime.$)('jojoInviteReferralCode').select()});(0,__jojoRuntime.$)('jojoReferralCopy').onclick=()=>navigator.clipboard.writeText((0,__jojoRuntime.$)('jojoReferralCode').value).catch(()=>{(0,__jojoRuntime.$)('jojoReferralCode').select()});var communityCopy=(0,__jojoRuntime.$)('jojoCommunityInviteCopy'),communityCodeInput=(0,__jojoRuntime.$)('jojoCommunityInviteCode'),communityCopyStatus=(0,__jojoRuntime.$)('jojoCommunityInviteCopyStatus');var copyCommunityReferral=async()=>{var value=communityCodeInput?.value||'';if(!value)return;try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(value);if(communityCopyStatus)communityCopyStatus.textContent='Código copiado! Envie para o amigo que deseja convidar.'}else{communityCodeInput.focus();communityCodeInput.select();if(communityCopyStatus)communityCopyStatus.textContent='Código selecionado. Use Ctrl+C para copiar.'}}catch(e){communityCodeInput.focus();communityCodeInput.select();if(communityCopyStatus)communityCopyStatus.textContent='Código selecionado. Use Ctrl+C para copiar.'}};if(communityCopy)communityCopy.onclick=copyCommunityReferral;if(communityCodeInput)communityCodeInput.onclick=copyCommunityReferral;var topCopy=(0,__jojoRuntime.$)('jojoInvitesCopy');if(topCopy)topCopy.onclick=()=>navigator.clipboard.writeText((0,__jojoRuntime.$)('jojoInvitesCode').value).catch(()=>{(0,__jojoRuntime.$)('jojoInvitesCode').select()});(0,__jojoRuntime.$)('jojoMemberCreate').onsubmit=async e=>{e.preventDefault();var n=(0,__jojoRuntime.$)('jojoMemberName'),role=(0,__jojoRuntime.$)('jojoMemberRole').value,enabled=(0,__jojoRuntime.$)('jojoMemberReferralEnabled').checked,slots=enabled?Number((0,__jojoRuntime.$)('jojoMemberReferralSlots').value):0;if(await (0,__jojoRuntime.jojoManage)('create',{name:n.value,role:role,code:(0,__jojoRuntime.$)('jojoMemberCustomCode').value.trim(),elite:role==='member'&&(0,__jojoRuntime.$)('jojoMemberElite').checked,referralSlots:slots})){n.value='';(0,__jojoRuntime.$)('jojoMemberCustomCode').value='';(0,__jojoRuntime.$)('jojoMemberElite').checked=false;(0,__jojoRuntime.$)('jojoMemberReferralEnabled').checked=false;(0,__jojoRuntime.$)('jojoMemberReferralSlots').disabled=true}};(0,__jojoRuntime.$)('jojoMemberReferralEnabled').onchange=e=>{(0,__jojoRuntime.$)('jojoMemberReferralSlots').disabled=!e.target.checked};(0,__jojoRuntime.$)('jojoMemberRole').onchange=()=>{var isMember=(0,__jojoRuntime.$)('jojoMemberRole').value==='member';(0,__jojoRuntime.$)('jojoMemberElite').disabled=!isMember;if(!isMember)(0,__jojoRuntime.$)('jojoMemberElite').checked=false};(0,__jojoRuntime.$)('jojoProfileAvatar').onchange=()=>{__jojoRuntime.jojoAvatarGeneration++;(0,__jojoRuntime.$)('jojoProfileFile').value='';__jojoRuntime.jojoAvatarDraft=(0,__jojoRuntime.$)('jojoProfileAvatar').value.trim();(0,__jojoRuntime.jojoPreviewAvatar)()};(0,__jojoRuntime.$)('jojoAvatarRemove').onclick=()=>{__jojoRuntime.jojoAvatarGeneration++;__jojoRuntime.jojoAvatarDraft='';(0,__jojoRuntime.$)('jojoProfileAvatar').value='';(0,__jojoRuntime.$)('jojoProfileFile').value='';(0,__jojoRuntime.jojoPreviewAvatar)();(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('jojoProfileStatus'),'Foto removida. Salve para confirmar.')};(0,__jojoRuntime.$)('jojoProfileFile').onchange=async()=>{var f=(0,__jojoRuntime.$)('jojoProfileFile').files[0];if(!f)return;var gen=++__jojoRuntime.jojoAvatarGeneration,btn=(0,__jojoRuntime.$)('jojoProfileForm').querySelector('button[type=submit]');btn.disabled=true;try{var value=await (0,__jojoRuntime.jojoResizeAvatar)(f);if(gen!==__jojoRuntime.jojoAvatarGeneration)return;__jojoRuntime.jojoAvatarDraft=value;(0,__jojoRuntime.$)('jojoProfileAvatar').value='';(0,__jojoRuntime.jojoPreviewAvatar)();(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('jojoProfileStatus'),'Foto pronta. Salve para confirmar.')}catch(err){if(gen===__jojoRuntime.jojoAvatarGeneration)(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('jojoProfileStatus'),err.message)}finally{btn.disabled=false}};(0,__jojoRuntime.$)('jojoProfileForm').onsubmit=async e=>{e.preventDefault();var b=e.currentTarget.querySelector('button[type=submit]');b.disabled=true;try{var d=await (0,__jojoRuntime.jojoAccount)('profile',{name:(0,__jojoRuntime.$)('jojoProfileName').value,avatar:__jojoRuntime.jojoAvatarDraft});(0,__jojoRuntime.jojoSetMember)(d);(0,__jojoRuntime.$)('jojoProfile').close()}catch(err){(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('jojoProfileStatus'),err.message)}finally{b.disabled=false}};(0,__jojoRuntime.$)('jojoChangeCodeForm').onsubmit=async e=>{e.preventDefault();var b=e.currentTarget.querySelector('button[type=submit]');b.disabled=true;try{var d=await (0,__jojoRuntime.jojoAccount)('change_code',{currentCode:(0,__jojoRuntime.$)('jojoCurrentCode').value.trim(),code:(0,__jojoRuntime.$)('jojoNewCode').value.trim()});(0,__jojoRuntime.jojoSetMember)(d);(0,__jojoRuntime.$)('jojoCurrentCode').value='';(0,__jojoRuntime.$)('jojoNewCode').value='';(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('jojoCodeStatus'),'Código alterado. As outras sessões foram encerradas.')}catch(err){(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('jojoCodeStatus'),err.message)}finally{b.disabled=false}};(0,__jojoRuntime.$)('jojoProfile').addEventListener('close',()=>{__jojoRuntime.jojoAvatarGeneration++;(0,__jojoRuntime.$)('jojoCurrentCode').value='';(0,__jojoRuntime.$)('jojoNewCode').value='';(0,__jojoRuntime.$)('jojoProfileFile').value='';(0,__jojoRuntime.$)('jojoProfileForm').querySelector('button[type=submit]').disabled=false});(0,__jojoRuntime.$)('jojoImgbbForm').onsubmit=async e=>{e.preventDefault();var k=(0,__jojoRuntime.$)('jojoImgbbKey');var value=k.value.trim();k.value='';await (0,__jojoRuntime.jojoManage)('imgbb_set',{key:value})};(0,__jojoRuntime.$)('jojoMemberRole').options[1].disabled=__jojoRuntime.jojoMember.role!=='owner';window.addEventListener('storage',e=>{if(e.key===__jojoRuntime.jojoSessionKey){try{var v=JSON.parse(e.newValue||'null');if(!v||!__jojoRuntime.jojoMemberSession||v.token!==__jojoRuntime.jojoMemberSession.token)location.reload()}catch(err){location.reload()}}});document.addEventListener('visibilitychange',()=>{if(!document.hidden)(0,__jojoRuntime.jojoCheckMember)()});(0,__jojoRuntime.jojoLoadReferralInfo)().catch(()=>{})}
 

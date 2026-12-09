@@ -1,24 +1,110 @@
-.j20-inbox-button{position:relative;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line,#d8d6e3);border-radius:999px;padding:8px 13px;background:var(--surface,#fff);color:var(--ink,#211f2d);font:inherit;font-weight:700;cursor:pointer}
+/* JOJO Library inbox — Obsidian Mat Precision, adapted to the real inbox API. */
+.j20-inbox-button{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:34px;padding:7px 12px;border:1px solid #655080;border-radius:8px;
+  background:#292236;color:#e9dcff;font:600 12px/1.2 Inter,system-ui,sans-serif;
+  white-space:nowrap;cursor:pointer;transition:background .16s,border-color .16s,color .16s
+}
+.j20-inbox-button:hover,.j20-inbox-button:focus-visible{background:#362a49;border-color:#a277ff;color:#fff;outline:none}
 .j20-inbox-button[hidden]{display:none}
-.j20-inbox-button span{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#c72563;color:#fff;font-size:11px}
-.jojoInbox{width:min(940px,calc(100vw - 28px));max-width:940px;max-height:min(88vh,900px);overflow:auto;padding:0}
-.jojo-inbox-head{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:22px 24px;background:var(--surface,#fff);border-bottom:1px solid var(--line,#ddd)}
-.jojo-inbox-head h2{margin:4px 0;font-size:26px}
-.jojo-inbox-head p{margin:5px 0 0;max-width:650px;color:var(--muted,#777);line-height:1.5}
-.jojo-inbox-head>button{flex:0 0 auto;font-size:25px;line-height:1}
-.jojo-inbox-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:18px;padding:20px 24px 24px}
-.jojo-inbox-list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
-.jojo-inbox-status,.jojo-inbox-admin p{color:var(--muted,#777);font-size:13px;line-height:1.5}
-.jojo-inbox-message{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:14px 0;border-bottom:1px solid var(--line,#e4e2ea)}
-.jojo-inbox-message.unread{border-left:3px solid #c72563;padding-left:12px}
-.jojo-inbox-message strong{display:block;overflow-wrap:anywhere}
-.jojo-inbox-message small{color:var(--muted,#777)}
-.jojo-inbox-message p{grid-column:1/-1;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
-.jojo-inbox-message button{align-self:start}
-.jojo-inbox-admin{padding:16px;border:1px solid var(--line,#ddd);border-radius:14px;background:var(--surface-soft,#f8f7fa)}
-.jojo-inbox-admin h3{margin:5px 0}
-.jojo-inbox-admin form{display:grid;gap:12px}
-.jojo-inbox-admin label{display:grid;gap:5px;font-size:13px;font-weight:650}
-.jojo-inbox-admin input,.jojo-inbox-admin select,.jojo-inbox-admin textarea{width:100%;min-width:0;border:1px solid var(--line,#ccc);border-radius:9px;padding:10px;background:var(--surface,#fff);color:var(--ink,#211f2d);font:inherit}
-#jojoInboxAdminStatus{min-height:18px;margin:0}
-@media(max-width:700px){.jojo-inbox-layout{grid-template-columns:1fr;padding:15px}.jojo-inbox-head{padding:16px}.jojoInbox{max-height:94vh}}
+.j20-inbox-envelope{font-size:16px;line-height:1}
+.j20-inbox-label{display:inline}
+.j20-inbox-badge{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:5px;background:#e7c355;color:#3d2f00;font:700 10px/1 Inter,system-ui,sans-serif}
+.j20-inbox-badge[hidden]{display:none}
+dialog.jojoInbox{
+  box-sizing:border-box;width:min(960px,calc(100vw - 28px));max-width:960px;
+  max-height:min(90vh,920px);padding:0;margin:auto;overflow:auto;
+  border:1px solid #4a4454;border-radius:13px;background:#141219;color:#e6e0eb;
+  box-shadow:0 28px 90px rgba(0,0,0,.62)
+}
+dialog.jojoInbox::backdrop{background:rgba(10,8,14,.82);backdrop-filter:blur(5px)}
+.jojo-inbox-shell{min-height:360px;background:#211e26;color:#e6e0eb;font-family:Inter,system-ui,sans-serif}
+.jojo-inbox-head{
+  position:sticky;top:0;z-index:3;display:flex;align-items:flex-start;justify-content:space-between;gap:20px;
+  padding:23px 25px 20px;background:#211e26;border-bottom:1px solid #4a4454
+}
+.jojo-inbox-heading{min-width:0}
+.jojo-inbox-kicker{display:block;margin:0 0 8px;color:#d1bcff;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.jojo-inbox-head h2{margin:0;color:#f4effb;font:700 25px/1.2 Manrope,Inter,sans-serif;letter-spacing:-.02em}
+.jojo-inbox-head p{max-width:650px;margin:9px 0 0;color:#bdb4c9;font-size:12px;line-height:1.6}
+.jojo-inbox-head-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.jojo-inbox-refresh,.jojo-inbox-close{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:34px;
+  border:1px solid #4a4454;border-radius:7px;background:#1d1a22;color:#d7cfdf;
+  font:600 12px Inter,system-ui,sans-serif;cursor:pointer
+}
+.jojo-inbox-refresh{padding:0 12px}
+.jojo-inbox-refresh:hover,.jojo-inbox-close:hover{border-color:#a277ff;color:#fff;background:#2b2930}
+.jojo-inbox-refresh span{font-size:17px}
+.jojo-inbox-close{width:34px;padding:0;font-size:22px;line-height:1}
+.jojo-inbox-layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(300px,5fr);min-height:330px}
+dialog.jojoInbox:not(.has-admin) .jojo-inbox-layout{grid-template-columns:minmax(0,1fr)}
+.jojo-inbox-list{min-width:0;padding:23px 24px 25px;background:#211e26}
+.jojo-inbox-list-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:0 0 15px}
+.jojo-inbox-section-title{display:flex;align-items:center;gap:10px;min-width:0}
+.jojo-inbox-section-title h3{margin:0;color:#f2edf7;font:700 16px/1.3 Manrope,Inter,sans-serif}
+#jojoInboxUnreadCounter{display:inline-flex;align-items:center;min-height:21px;padding:2px 8px;border:1px solid #665080;border-radius:5px;background:rgba(162,119,255,.13);color:#d1bcff;font-size:10px;font-weight:700;white-space:nowrap}
+.jojo-inbox-filters{display:inline-flex;gap:3px;padding:3px;border:1px solid #4a4454;border-radius:7px;background:#1d1a22}
+.jojo-inbox-filters button{min-height:27px;padding:0 11px;border:0;border-radius:5px;background:transparent;color:#bdb4c9;font:600 10px Inter,system-ui,sans-serif;cursor:pointer}
+.jojo-inbox-filters button:hover{color:#fff}
+.jojo-inbox-filters button.is-active{background:#36333b;color:#f5f0fa;box-shadow:0 1px 3px rgba(0,0,0,.24)}
+.jojo-inbox-status{min-height:18px;margin:0 0 10px;color:#aaa1b4;font-size:11px;line-height:1.5}
+.jojo-inbox-rows{display:flex;flex-direction:column;gap:10px;max-height:440px;overflow:auto;padding:0 5px 1px 0}
+.jojo-inbox-message{
+  display:flex;flex-direction:column;gap:9px;padding:14px 15px;border:1px solid #4a4454;border-radius:10px;
+  background:#1d1a22;color:#e6e0eb;transition:border-color .16s,background .16s
+}
+.jojo-inbox-message.unread{border-color:rgba(209,188,255,.72);box-shadow:inset 3px 0 0 #a277ff}
+.jojo-inbox-message-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.jojo-inbox-message-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#958ea0;font-size:10px}
+.jojo-inbox-message-kind{padding:3px 7px;border:1px solid #665080;border-radius:4px;background:rgba(162,119,255,.13);color:#d1bcff;font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.jojo-inbox-message strong{display:block;color:#f4effb;font:700 14px/1.35 Manrope,Inter,sans-serif;overflow-wrap:anywhere}
+.jojo-inbox-message p{margin:0;color:#c5bdce;font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.jojo-inbox-message button{align-self:flex-start;padding:0;border:0;background:transparent;color:#d1bcff;font:600 10px Inter,system-ui,sans-serif;cursor:pointer}
+.jojo-inbox-message button:hover{text-decoration:underline;color:#fff}
+.jojo-inbox-empty{display:grid;place-items:center;gap:7px;min-height:185px;padding:25px;border:1px dashed #4a4454;border-radius:10px;color:#a79caf;text-align:center}
+.jojo-inbox-empty-icon{font-size:26px;opacity:.75}
+.jojo-inbox-empty strong{color:#e6e0eb;font:600 13px Manrope,Inter,sans-serif}
+.jojo-inbox-empty p{margin:0;font-size:11px}
+.jojo-inbox-admin{min-width:0;padding:23px 22px 25px;background:#1d1a22;border-left:1px solid #4a4454}
+.jojo-inbox-admin[hidden]{display:none!important}
+.jojo-inbox-admin-heading{margin:0 0 19px}
+.jojo-inbox-admin h3{margin:0 0 6px;color:#f4effb;font:700 16px/1.35 Manrope,Inter,sans-serif}
+.jojo-inbox-admin-heading p{margin:0;color:#bdb4c9;font-size:11px;line-height:1.55}
+.jojo-inbox-admin form{display:grid;gap:13px}
+.jojo-inbox-admin label{display:grid;gap:6px;color:#cfc6d8;font-size:10px;font-weight:700;letter-spacing:.02em}
+.jojo-inbox-admin label[hidden]{display:none!important}
+.jojo-inbox-admin input,.jojo-inbox-admin select,.jojo-inbox-admin textarea{
+  box-sizing:border-box;width:100%;min-width:0;border:1px solid #4a4454;border-radius:7px;
+  padding:9px 10px;background:#141219;color:#e6e0eb;font:12px/1.45 Inter,system-ui,sans-serif;
+  outline:none;transition:border-color .16s,box-shadow .16s
+}
+.jojo-inbox-admin input:focus,.jojo-inbox-admin select:focus,.jojo-inbox-admin textarea:focus{border-color:#a277ff;box-shadow:0 0 0 2px rgba(162,119,255,.13)}
+.jojo-inbox-admin textarea{min-height:100px;resize:vertical}
+.jojo-inbox-send{
+  display:flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:8px 12px;
+  border:1px solid #e7c355;border-radius:7px;background:#e7c355;color:#3d2f00;
+  font:700 11px Inter,system-ui,sans-serif;cursor:pointer;transition:background .16s,transform .16s
+}
+.jojo-inbox-send:hover{background:#ffe089;transform:translateY(-1px)}
+.jojo-inbox-send:disabled{opacity:.55;cursor:wait;transform:none}
+#jojoInboxAdminStatus{min-height:18px;margin:0;color:#3cddc7;font-size:11px;line-height:1.5}
+#jojoInboxAdminStatus:empty{display:none}
+@media(max-width:760px){
+  dialog.jojoInbox{width:calc(100vw - 16px);max-height:94vh;border-radius:10px}
+  .jojo-inbox-head{padding:17px 15px 15px;gap:12px}
+  .jojo-inbox-head h2{font-size:21px}
+  .jojo-inbox-head p{font-size:11px}
+  .jojo-inbox-layout{grid-template-columns:minmax(0,1fr)}
+  .jojo-inbox-list{padding:17px 15px}
+  .jojo-inbox-admin{padding:18px 15px;border-left:0;border-top:1px solid #4a4454}
+  .jojo-inbox-list-head{align-items:flex-start}
+  .jojo-inbox-filters{margin-left:auto}
+}
+@media(max-width:430px){
+  .j20-inbox-button{padding:6px 8px;gap:5px}
+  .j20-inbox-label{font-size:11px}
+  .jojo-inbox-head-actions{gap:5px}
+  .jojo-inbox-refresh{width:34px;padding:0;font-size:0}
+  .jojo-inbox-refresh span{font-size:19px}
+}

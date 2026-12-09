@@ -9,6 +9,7 @@ const account = read('../assets/push2fast/account.js');
 const core = read('../assets/push2fast/core.js');
 const admin = read('../assets/push2fast/ppv-admin.js');
 const index = read('../index.html');
+const css = read('../assets/push2fast/css/member-inbox.css');
 
 test('Oracle persists one inbox with recipient snapshots and unread state', () => {
   for (const table of ['member_inbox_messages', 'member_inbox_recipients', 'member_favorite_companies']) {
@@ -75,4 +76,22 @@ test('inbox admin composers use valid DOM insertion and keep form references acr
   assert.ok(!account.includes("event.currentTarget.reset()"));
   assert.ok(admin.includes("$('jojoPpvEventForm')?.reset()"));
   assert.ok(admin.includes("$('jojoPpvProductEditForm')?.reset()"));
+});
+
+test('inbox uses the two-column Obsidian layout, real topbar shortcut and live filters', () => {
+  assert.ok(index.includes('id="jojoInboxOpen"'));
+  assert.ok(index.includes('j20-inbox-label">Mensagens</span>'));
+  assert.ok(index.includes('jojoInboxUnreadCounter'));
+  assert.ok(index.includes('jojoInboxFilterAll'));
+  assert.ok(index.includes('jojoInboxFilterUnread'));
+  assert.ok(index.includes('jojoInboxRows'));
+  assert.ok(index.includes('jojoInboxAdmin'));
+  assert.ok(index.includes('jojoInboxRefresh'));
+  assert.ok(css.includes('.jojo-inbox-layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(300px,5fr)'));
+  assert.ok(css.includes('.jojo-inbox-admin[hidden]{display:none!important}'));
+  assert.ok(account.includes('function jojoInboxSetFilter(filter)'));
+  assert.ok(account.includes("dialog.classList.toggle('has-admin',admin)"));
+  assert.ok(account.includes("message.read_at"));
+  assert.ok(account.includes("jojoInboxFilter==='unread'"));
+  assert.ok(account.includes("Marcar como lida"));
 });
