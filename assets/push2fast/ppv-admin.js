@@ -152,7 +152,7 @@
       '📦 O QUE VOCÊ RECEBE: '+descriptionText,
       '',
       'Acesse a aba Loja da JOJO Library para conferir os detalhes e contratar esta oferta.'
-    ].join('\\n');
+    ].join('\n');
     let body=makeBody(description);
     if(Array.from(body).length>1150){
       const fixedLength=Array.from(makeBody('')).length;
@@ -282,7 +282,7 @@
       const titleIsCustom=!!titleValue&&titleValue!==String(titleField?.dataset.inboxGenerated||titleField?.dataset.inboxDefault||'');
       const bodyIsCustom=!!bodyValue&&bodyValue!==String(bodyField?.dataset.inboxGenerated||bodyField?.dataset.inboxDefault||'');
       const finalTitle=Array.from(String(titleIsCustom?titleValue:smartTitle||'').trim()).slice(0,100).join('');
-      const finalBody=Array.from(String(bodyIsCustom?bodyValue:smartBody||'').replace(/\\r\\n?/g,'\\n').trim()).slice(0,1200).join('');
+      const finalBody=Array.from(String(bodyIsCustom?bodyValue:smartBody||'').replace(/\r\n?/g,'\n').trim()).slice(0,1200).join('');
       if(!finalTitle||!finalBody)throw Error('A mensagem está vazia. Revise o título e o texto antes de enviar.');
       const result=await window.__jojoInboxSend({title:finalTitle,
         body:finalBody,kind,action_url:actionUrl,action_label:actionLabel,
