@@ -126,7 +126,7 @@
       if(!Number.isNaN(parsed.getTime()))schedule=parsed.toLocaleDateString('pt-BR',{dateStyle:'long',timeZone:'America/Sao_Paulo'});
     }
     const rawPrice=String($('jojoPpvPrice')?.value||'').trim();
-    const price=Number(rawPrice.replace(/\\s/g,'').replace(',','.'));
+    const price=Number(rawPrice.replace(/\s/g,'').replace(',','.'));
     const priceLabel=rawPrice&&Number.isFinite(price)
       ?new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(price)
       :'Preço ainda não informado';
@@ -135,7 +135,7 @@
     const validity=subscription
       ?(months?months+' '+(months==='1'?'mês':'meses'):'Duração a confirmar')
       :(days?days+' '+(days==='1'?'dia':'dias'):'Sem expiração');
-    const description=String($('jojoPpvProductDescription')?.value||'').trim()
+    const description=String($('jojoPpvProductDescription')?.value||'').trim().slice(0,700)
       ||(subscription?'Confira na Loja os eventos incluídos neste plano.':(eventTitle?'Acesso individual ao evento '+eventTitle+'.':'Acesso individual conforme os detalhes da oferta na Loja.'));
     const title=('🛍️ Nova oferta: '+name).slice(0,100);
     const body=[
@@ -152,7 +152,7 @@
       '📦 O QUE VOCÊ RECEBE: '+description,
       '',
       'Acesse a aba Loja da JOJO Library para conferir os detalhes e contratar esta oferta.'
-    ].join('\\n');
+    ].join('\n').slice(0,1200);
     return {title,body};
   }
   function refreshInboxComposerDraft(formId, force=false){
@@ -497,7 +497,7 @@
       status(baseStatus+inboxNote,inboxNote.startsWith(' Atenção:'));
     }catch(e){status(e.message,true)}finally{if(b)b.disabled=false}
   });
-  ['jojoPpvProductName','jojoPpvProductEvent','jojoPpvProductEventDate','jojoPpvProductEventTime','jojoPpvPrice','jojoPpvDays','jojoPpvMonths','jojoPpvProductDescription','jojoPpvImage'].forEach(id=>{
+  ['jojoPpvProductName','jojoPpvBilling','jojoPpvProductEvent','jojoPpvProductEventDate','jojoPpvProductEventTime','jojoPpvPrice','jojoPpvDays','jojoPpvMonths','jojoPpvProductDescription','jojoPpvImage'].forEach(id=>{
     $(id)?.addEventListener('input',()=>{updateProductPreview();refreshInboxComposerDraft('jojoPpvProductForm');});
     $(id)?.addEventListener('change',()=>{updateProductPreview();refreshInboxComposerDraft('jojoPpvProductForm');});
   });
@@ -510,7 +510,7 @@
     syncOfferImageFromEvent(e);
     setOfferEventDateTime('jojoPpvProductEvent',e);
     renderOfferEventCoverage(e,false);
-    updateProductPreview();
+    updateProductPreview();refreshInboxComposerDraft('jojoPpvProductForm');
   });
 
   $('jojoPpvEventsRows')?.addEventListener('click',async event=>{
