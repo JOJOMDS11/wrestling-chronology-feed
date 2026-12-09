@@ -379,3 +379,20 @@ test('full nine-fight CAGEMATCH plain-text paste applies all WON and Matchguide 
   assert.ok(applied.matches.every(row => !row.cageSource && !row.source),
     'the event URL must not be copied into individual fight reference fields');
 });
+
+
+test('Apply Notes 2 performs Oracle preview and approval in the same click', async () => {
+  const fs = await import('node:fs/promises');
+  const js = await fs.readFile(new URL('../assets/push2fast/card-admin-rc5.js', import.meta.url), 'utf8');
+  const start = js.indexOf("const noteConvert=button('Aplicar notas 2'");
+  const end = js.indexOf('notesBox.append(notePasteInput,noteConvert,notePasteStatus);', start);
+  assert.ok(start >= 0 && end > start);
+  const handler = js.slice(start, end);
+  assert.match(handler, /const sourceUrl=selectedSource\(result\.matches\)/);
+  assert.match(handler, /source:sourceUrl/);
+  assert.match(handler, /ratingsOnly:true,mode:'ratings_only'/);
+  assert.match(handler, /R\.jojoAccount\('community_rc5_preview',draft\)/);
+  assert.match(handler, /R\.jojoAccount\('community_rc5_approve',\{\.\.\.draft,preview:data\.token,verified:true\}\)/);
+  assert.doesNotMatch(handler, /previewBtn\.click\(\)/);
+  assert.match(handler, /Referências individuais existentes foram preservadas/);
+});
