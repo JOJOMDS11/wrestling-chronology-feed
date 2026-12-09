@@ -572,7 +572,6 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
     const normalizedLabel=normalizeLongCardParticipantLabel(item.label);
     return {...item,label:normalizedLabel.label};
    });
-   const ratingSource=parsedMatches.flatMap(item=>[item.cageSource,item.source]).map(exactCagematchMatchReference).find(Boolean)||'';
    const sourceUrl=isNotesOnly?'':selectedSource(parsedMatches);
    
    sourceValue=sourceUrl||(isNotesOnly?'':sourceValue);
