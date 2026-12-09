@@ -382,7 +382,7 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
   $('jojoPpvGrantsRows')?.addEventListener('click',async event=>{const b=event.target.closest('[data-revoke-grant]');if(!b)return;if(!confirm('Revogar este acesso PPV? O histórico será preservado.'))return;try{await request('/api/library/ppv-admin/grants/revoke',{method:'POST',body:JSON.stringify({grant_id:b.dataset.revokeGrant})});await load();status('Acesso revogado.')}catch(e){status(e.message,true)}});
   $('jojoPpvSessionsRows')?.addEventListener('click',async event=>{const b=event.target.closest('[data-revoke-session]');if(!b)return;if(!confirm('Encerrar esta sessão JOJO WATCH? O usuário precisará abrir o evento novamente.'))return;b.disabled=true;try{await request('/api/library/ppv-admin/sessions/revoke',{method:'POST',body:JSON.stringify({session_id:b.dataset.revokeSession})});await load();status('Sessão encerrada.')}catch(e){status(e.message,true);b.disabled=false}});
   $('jojoPpvEventPrev')?.addEventListener('click',()=>{page=Math.max(1,page-1);renderEvents()});
-  $('jojoPpvEventNext')?.addEventListener('click',()=>{page=Math.min(Math.ceil(futureEvents().length/PAGE_SIZE),page+1);renderEvents()});
+  $('jojoPpvEventNext')?.addEventListener('click',()=>{page=Math.min(Math.ceil(administrableEvents().length/PAGE_SIZE),page+1);renderEvents()});
 
   function companyKey(e){return String(e.company||'').trim().toLowerCase();}
   function groupKey(e){return `${companyKey(e)}:${String(e.show_name||'').trim().toLowerCase()}`;}
@@ -703,6 +703,38 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     return events.sort((a,b)=>eventStamp(a)-eventStamp(b)||
       String(a.title||'').localeCompare(String(b.title||''),'pt-BR'));
   }
+  function administrableEvents(){
+    const now=Date.now(), recentStart=now-24*60*60*1000;
+    const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(now));
+    const events=state.events.filter(e=>{
+      if(e.archived_at||e.watch_ended_at)return false;
+      const close=e.access_close_at?new Date(e.access_close_at).getTime():NaN;
+      if(Number.isFinite(close)&&close<=now)return false;
+      if(e.watch_enabled&&(!Number.isFinite(close)||close>now))return true;
+      const starts=e.event_starts_at?new Date(e.event_starts_at).getTime():NaN;
+      if(Number.isFinite(starts))return starts>=recentStart;
+      const date=String(e.event_date||'').slice(0,10);
+      return /^\\d{4}-\\d{2}-\\d{2}$/.test(date)&&date>=today;
+    });
+    const eventStamp=e=>{
+      const starts=e.event_starts_at?Date.parse(e.event_starts_at):NaN;
+      if(Number.isFinite(starts))return starts;
+      const date=String(e.event_date||'').slice(0,10);
+      return /^\\d{4}-\\d{2}-\\d{2}$/.test(date)?Date.parse(date+'T00:00:00-03:00'):Number.MAX_SAFE_INTEGER;
+    };
+    // The catalog can contain an auto-imported and a manually created copy of the same show.
+    // Keep the copy with an active offer so management and manual grants target the correct event_id.
+    const unique=new Map();
+    for(const event of events){
+      const starts=eventStamp(event);
+      const identity=[companyKey(event),coverageKey(event.title),Number.isFinite(starts)?String(starts):String(event.event_date||'')].join('|');
+      const previous=unique.get(identity);
+      const score=item=>(Number(item.product_count)||0)*100+(item.watch_enabled?10:0)+(item.watch_url?1:0);
+      if(!previous||score(event)>score(previous))unique.set(identity,event);
+    }
+    return [...unique.values()].sort((a,b)=>eventStamp(a)-eventStamp(b)||
+      String(a.title||'').localeCompare(String(b.title||''),'pt-BR'));
+  }
   function fillSelects(){
     const entries=futureEvents();
     prepareEventSearch('jojoPpvProductEvent','jojoPpvProductEventSearch',futureEvents,()=>{const chosen=state.events.find(e=>String(e.event_id)===String($('jojoPpvProductEvent').value));setOfferEventDateTime('jojoPpvProductEvent',chosen);renderOfferEventCoverage(chosen,false);updateProductPreview();});
@@ -712,19 +744,19 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
     if(chosen&&!$('jojoPpvProductEventDate').value)setOfferEventDateTime('jojoPpvProductEvent',chosen);
     const activeOffers=state.products.filter(p=>p.active===true&&!p.deleted_at);
     const now=Date.now();
-    const grantEntries=futureEvents().filter(e=>activeOffers.some(p=>productCoversEvent(p,e)));
+    const grantEntries=administrableEvents().filter(e=>activeOffers.some(p=>productCoversEvent(p,e)));
     const grant=$('jojoPpvGrantEvent');
     if(grant){
-      prepareEventSearch('jojoPpvGrantEvent','jojoPpvGrantEventSearch',()=>{const active=state.products.filter(p=>p.active===true&&!p.deleted_at);return futureEvents().filter(e=>active.some(p=>productCoversEvent(p,e)));},()=>{});
+      prepareEventSearch('jojoPpvGrantEvent','jojoPpvGrantEventSearch',()=>{const active=state.products.filter(p=>p.active===true&&!p.deleted_at);return administrableEvents().filter(e=>active.some(p=>productCoversEvent(p,e)));},()=>{});
       const oldGrant=grant.value;
       fillEventSelect(grant,'jojoPpvGrantEventSearch',grantEntries,oldGrant);
     }
     updateProductPreview();
   }
   function renderEvents(){
-    const future=futureEvents();const rows=$('jojoPpvEventsRows'),max=Math.max(1,Math.ceil(future.length/PAGE_SIZE));page=Math.min(page,max);
-    const part=future.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE);
-    rows.innerHTML=part.length?'':'<p class="jojo-ppv-admin-empty">Nenhum evento futuro cadastrado. Importe novidades ou cadastre manualmente.</p>';
+    const manageable=administrableEvents();const rows=$('jojoPpvEventsRows'),max=Math.max(1,Math.ceil(manageable.length/PAGE_SIZE));page=Math.min(page,max);
+    const part=manageable.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE);
+    rows.innerHTML=part.length?'':'<p class="jojo-ppv-admin-empty">Nenhum evento futuro ou iniciado recentemente cadastrado. Importe novidades ou cadastre manualmente.</p>';
     part.forEach(e=>{
       const article=document.createElement('article');article.className='jojo-ppv-admin-event';
       const autoEnded=!!e.watch_ended_at||(e.access_close_at&&new Date(e.access_close_at).getTime()<=Date.now());
@@ -732,7 +764,7 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
       article.innerHTML=`<div class="jojo-ppv-admin-event-image">${e.poster_url?`<img src="${esc(e.poster_url)}" alt="" loading="lazy">`:'🎟️'}</div><div class="jojo-ppv-admin-event-main"><strong>${esc(e.title)}</strong><small>${esc(e.company)} · ${esc(eventScheduleText(e))} · ${eventKind(e)==='ppv'?'PPV':eventKind(e)==='special'?'Especial':'Show semanal'} · ${e.featured?'⭐ Destaque':'Sem destaque'}</small><small>Publicação: ${e.publish_at?esc(dateTime(e.publish_at)):'Imediata'} · Venda: ${e.sale_enabled?'Publicada':'Rascunho'} · ${Number(e.product_count)||0} oferta(s)</small><small>${e.access_close_at?'Encerramento Brasília: '+esc(dateTime(e.access_close_at)):(e.watch_url?'Link Watch configurado':'Link Watch pendente de domínio-base')}</small></div><span class="jojo-ppv-live-state ${live?'is-live':''}">${autoEnded?'■ ENCERRADO':live?'● AO VIVO':'○ OFFLINE'}</span><div class="jojo-ppv-admin-actions"><button type="button" data-edit-event="${esc(e.event_id)}">Editar</button><button type="button" data-configure-watch="${esc(e.event_id)}" ${e.watch_url?'':'disabled'}>Configurar transmissão</button><button type="button" data-start-watch="${esc(e.event_id)}" ${e.watch_url?'':'disabled'}>${live?'Abrir transmissão':'▶ Iniciar agora'}</button><button type="button" data-end-event="${esc(e.event_id)}" ${live?'':'disabled'}>Encerrar</button><button type="button" data-copy-watch="${esc(e.event_id)}" ${e.watch_url?'':'disabled'}>Copiar link</button><button type="button" data-rotate-watch="${esc(e.event_id)}">Gerar / renovar link</button><button type="button" data-delete-event="${esc(e.event_id)}">Excluir evento</button></div>`;
       rows.append(article);
     });
-    $('jojoPpvEventPageLabel').textContent=`Página ${page} de ${max} · ${future.length} eventos futuros`;
+    $('jojoPpvEventPageLabel').textContent=`Página ${page} de ${max} · ${manageable.length} eventos na programação (inclui iniciados nas últimas 24h)`;
     $('jojoPpvEventPrev').disabled=page<=1;$('jojoPpvEventNext').disabled=page>=max;
   }
   function productCoverageLabel(p){
@@ -874,8 +906,8 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
   async function load(){
     status('Carregando administração PPV…');
     try{const data=await request('/api/library/ppv-admin/dashboard');const repairNote=await repairKnownNxtDate(data);state={events:data.events||[],products:(data.products||[]).filter(p=>!p.deleted_at),grants:data.grants||[],purchases:data.purchases||[],sessions:data.sessions||[]};
-      $('jojoPpvMetricEvents').textContent=futureEvents().length;$('jojoPpvMetricProducts').textContent=state.products.length;$('jojoPpvMetricAccess').textContent=state.grants.filter(x=>x.event_ended!==true&&x.status==='active'&&(!x.valid_until||new Date(x.valid_until).getTime()>Date.now())).length;
-      renderEvents();renderProducts();renderGrants();renderSessions();fillSelects();status((repairNote?repairNote+' · ':'')+`Administração carregada · ${futureEvents().length} evento(s) futuro(s), ${state.products.length} oferta(s), ${state.sessions.filter(s=>s.is_admin!==true).length} sessão(ões) de visualização + ${state.sessions.filter(s=>s.is_admin===true).length} sessão(ões) administrativa(s).`);loadMembers();
+      $('jojoPpvMetricEvents').textContent=administrableEvents().length;$('jojoPpvMetricProducts').textContent=state.products.length;$('jojoPpvMetricAccess').textContent=state.grants.filter(x=>x.event_ended!==true&&x.status==='active'&&(!x.valid_until||new Date(x.valid_until).getTime()>Date.now())).length;
+      renderEvents();renderProducts();renderGrants();renderSessions();fillSelects();status((repairNote?repairNote+' · ':'')+`Administração carregada · ${administrableEvents().length} evento(s) na programação (inclui iniciados nas últimas 24h), ${state.products.length} oferta(s), ${state.sessions.filter(s=>s.is_admin!==true).length} sessão(ões) de visualização + ${state.sessions.filter(s=>s.is_admin===true).length} sessão(ões) administrativa(s).`);loadMembers();
     }catch(e){status(e.message,true);$('jojoPpvEventsRows').innerHTML=`<p class="jojo-ppv-admin-error">${esc(e.message)}</p>`}
   }
 })();
