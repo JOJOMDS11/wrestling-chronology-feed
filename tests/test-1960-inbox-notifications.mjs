@@ -55,13 +55,14 @@ test('site inbox is visible to signed-in members and exposes the admin composer'
   assert.match(core, /window\.__jojoInboxSend/);
 });
 
-test('admin can opt into a message when saving events, offers, and manual access grants', () => {
-  assert.match(admin, /installInboxComposer\('jojoPpvEventForm'/);
-  assert.match(admin, /installInboxComposer\('jojoPpvProductForm'/);
-  assert.match(admin, /installInboxComposer\('jojoPpvGrantForm'/);
-  assert.match(admin, /sendOptionalInbox\('jojoPpvEventForm'/);
-  assert.match(admin, /sendOptionalInbox\('jojoPpvProductForm'/);
-  assert.match(admin, /sendOptionalInbox\('jojoPpvGrantForm'/);
+test('event and offer composers stay optional; manual access grants use one backend notification', () => {
+  assert.match(admin, /installInboxComposer\\('jojoPpvEventForm'/);
+  assert.match(admin, /installInboxComposer\\('jojoPpvProductForm'/);
+  assert.match(admin, /sendOptionalInbox\\('jojoPpvEventForm'/);
+  assert.match(admin, /sendOptionalInbox\\('jojoPpvProductForm'/);
+  assert.doesNotMatch(admin, /installInboxComposer\\('jojoPpvGrantForm'/);
+  assert.doesNotMatch(admin, /sendOptionalInbox\\('jojoPpvGrantForm'/);
+  assert.match(vendas, /action_label: 'Abrir evento na JOJO Library'/);
 });
 
 
@@ -123,14 +124,13 @@ test('automatic PPV access and purchase notices identify the event and include a
 });
 
 
-test('manual PPV access grants use the selected event details and smart text unless the admin edits it', () => {
-  assert.ok(admin.includes("title.dataset.inboxDefault=titleDefault"));
-  assert.ok(admin.includes("body.dataset.inboxDefault=bodyDefault"));
-  assert.ok(admin.includes("if(kind==='grant'){"));
-  assert.ok(admin.includes("smartTitle=('🎟️ Acesso liberado: '+eventTitle).slice(0,100)"));
-  assert.ok(admin.includes("'📅 DATA E HORÁRIO (BRASÍLIA): '+scheduleLabel"));
-  assert.ok(admin.includes("actionLabel=watchUrl?'Abrir transmissão':'Ver evento na JOJO Library'"));
-  assert.ok(!admin.includes("body:wrap.querySelector('[data-inbox-body]').value.trim()||smartBody"));
-  assert.ok(admin.includes("title:titleIsCustom?titleValue:smartTitle"));
-  assert.ok(admin.includes("body:bodyIsCustom?bodyValue:smartBody"));
+test('manual PPV access grants emit one detailed notice with event identity and Brasília schedule', () => {
+  assert.doesNotMatch(admin, /installInboxComposer\\('jojoPpvGrantForm'/);
+  assert.doesNotMatch(admin, /sendOptionalInbox\\('jojoPpvGrantForm'/);
+  assert.match(vendas, /title: \\('🎟️ Acesso liberado: ' \\+ eventLabel\\)\\.slice\\(0, 100\\)/);
+  assert.match(vendas, /🎟️ PPV \\/ EVENTO: ' \\+ eventLabel/);
+  assert.match(vendas, /🏢 EMPRESA: ' \\+ \\(companyLabel \\|\\| 'Não informada'\\)/);
+  assert.match(vendas, /📅 DATA E HORÁRIO \\(BRASÍLIA\\): ' \\+ dateLabel/);
+  assert.match(vendas, /⌛ VALIDADE DO ACESSO: ' \\+ validUntilLabel/);
+  assert.match(vendas, /action_label: 'Abrir evento na JOJO Library'/);
 });
