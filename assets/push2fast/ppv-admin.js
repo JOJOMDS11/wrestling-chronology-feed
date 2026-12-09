@@ -107,14 +107,14 @@
   function setOfferEventDateTime(prefix,event){const date=$(prefix+'Date'),time=$(prefix+'Time');if(date)date.value=eventDateInput(event);if(time)time.value=eventTimeInput(event);}
   function status(message, bad=false) { const el=$('jojoPpvAdminStatus'); if(el){el.textContent=message;el.dataset.error=bad?'true':'false';} }
   function buildOfferInboxDraft(){
-    const name=String($('jojoPpvProductName')?.value||'').trim()||'Nova oferta JOJO Library';
+    const name=(String($('jojoPpvProductName')?.value||'').trim()||'Nova oferta JOJO Library').slice(0,180);
     const billing=String($('jojoPpvBilling')?.value||'single');
     const subscription=billing==='subscription';
     const eventId=String($('jojoPpvProductEvent')?.value||'');
     const selectedEvent=state.events.find(item=>String(item.event_id)===eventId);
-    const company=String(selectedEvent?.company||'').trim();
-    const show=String(selectedEvent?.show_name||'').trim();
-    const eventTitle=String(selectedEvent?.title||selectedEvent?.event_title||'').trim();
+    const company=String(selectedEvent?.company||'').trim().slice(0,60);
+    const show=String(selectedEvent?.show_name||'').trim().slice(0,100);
+    const eventTitle=String(selectedEvent?.title||selectedEvent?.event_title||'').trim().slice(0,180);
     const date=String($('jojoPpvProductEventDate')?.value||'');
     const time=String($('jojoPpvProductEventTime')?.value||'');
     let schedule='Data e horário ainda não informados';
@@ -135,7 +135,7 @@
     const validity=subscription
       ?(months?months+' '+(months==='1'?'mês':'meses'):'Duração a confirmar')
       :(days?days+' '+(days==='1'?'dia':'dias'):'Sem expiração');
-    const description=String($('jojoPpvProductDescription')?.value||'').trim().slice(0,700)
+    const description=String($('jojoPpvProductDescription')?.value||'').trim().slice(0,500)
       ||(subscription?'Confira na Loja os eventos incluídos neste plano.':(eventTitle?'Acesso individual ao evento '+eventTitle+'.':'Acesso individual conforme os detalhes da oferta na Loja.'));
     const title=('🛍️ Nova oferta: '+name).slice(0,100);
     const body=[
@@ -147,7 +147,7 @@
       ...(!subscription&&company?['🏢 EMPRESA: '+company.toUpperCase()]:[]),
       ...(!subscription&&show?['📺 SHOW / MARCA: '+show]:[]),
       ...(!subscription?['📅 DATA E HORÁRIO (BRASÍLIA): '+schedule]:[]),
-      '💰 PREÇO: '+priceLabel+(price===0?' · GRATUITO':''),
+      '💰 PREÇO: '+priceLabel+(rawPrice&&price===0?' · GRATUITO':''),
       '⌛ VALIDADE: '+validity,
       '📦 O QUE VOCÊ RECEBE: '+description,
       '',
