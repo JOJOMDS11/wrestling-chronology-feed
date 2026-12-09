@@ -128,7 +128,8 @@ test('PPV offer inbox payload is capped by Unicode characters before sending', (
   assert.match(ppvAdmin, /\.slice\(0,1200\)\.join\(''\)/);
   assert.match(ppvAdmin, /\.slice\(0,1150/);
 });
-\ntest('historical Ratings operations get a longer request timeout than ordinary account calls', () => {
+
+test('historical Ratings operations get a longer request timeout than ordinary account calls', () => {
   assert.match(account, /community_mega21_ratings_preview/);
   assert.match(account, /community_mega21_ratings_approve/);
   assert.match(account, /community_mega21_ratings_publish_approved/);
