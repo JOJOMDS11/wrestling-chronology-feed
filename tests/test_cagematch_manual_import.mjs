@@ -314,7 +314,7 @@ test('notes-only import accepts plain text without fight URLs and never borrows 
     ':::: Matchguide Rating: 8.53 based on 876 votes. :: WON: ****1/2 ::::',
     'AEW Continental Title Match',
     'Jon Moxley defeats Nigel McGuinness (17:12)'
-  ].join('\\n'));
+  ].join('\n'));
   assert.equal(notes.length, 1);
   assert.equal(notes[0].cage, 8.53);
   assert.equal(notes[0].stars, 4.5);
