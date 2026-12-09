@@ -302,11 +302,33 @@ test('rich CAGEMATCH clipboard keeps the individual Matchguide link instead of c
   assert.equal(applied.matches[0].source, 'https://www.cagematch.net/?id=111&nr=146194');
 });
 
-test('notes-only preview never substitutes the event reference for an individual fight reference', async () => {
+test('notes-only import accepts plain text without fight URLs and never borrows the event reference', async () => {
   const fs = await import('node:fs/promises');
   const js = await fs.readFile(new URL('../assets/push2fast/card-admin-rc5.js', import.meta.url), 'utf8');
-  assert.match(js, /const sourceUrl=isNotesOnly\?ratingSource:selectedSource\(parsedMatches\)/);
-  assert.match(js, /A prévia das notas precisa da referência CAGEMATCH individual de cada luta/);
+  assert.match(js, /const sourceUrl=isNotesOnly\?'':selectedSource\(parsedMatches\)/);
+  assert.doesNotMatch(js, /missingFightReferences/);
   assert.match(js, /Referência CAGEMATCH desta luta/);
   assert.match(js, /exactCagematchMatchReference\(note\.cageSource\)\|\|exactCagematchMatchReference\(note\.source\)/);
+
+  const notes = parseCagematchRatingPaste([
+    ':::: Matchguide Rating: 8.53 based on 876 votes. :: WON: ****1/2 ::::',
+    'AEW Continental Title Match',
+    'Jon Moxley defeats Nigel McGuinness (17:12)'
+  ].join('\\n'));
+  assert.equal(notes.length, 1);
+  assert.equal(notes[0].cage, 8.53);
+  assert.equal(notes[0].stars, 4.5);
+  assert.equal(notes[0].cageSource, undefined);
+
+  const existingFightReference = 'https://www.cagematch.net/?id=111&nr=146194';
+  const applied = matchCagematchRatingsToCard([{
+    label: 'Jon Moxley vs. Nigel McGuinness',
+    cageSource: existingFightReference,
+    source: existingFightReference
+  }], notes);
+  assert.equal(applied.matched, 1);
+  assert.equal(applied.matches[0].cage, 8.53);
+  assert.equal(applied.matches[0].stars, 4.5);
+  assert.equal(applied.matches[0].cageSource, existingFightReference);
+  assert.equal(applied.matches[0].source, existingFightReference);
 });
