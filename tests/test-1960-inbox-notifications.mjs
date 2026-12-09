@@ -10,6 +10,7 @@ const core = read('../assets/push2fast/core.js');
 const admin = read('../assets/push2fast/ppv-admin.js');
 const index = read('../index.html');
 const css = read('../assets/push2fast/css/member-inbox.css');
+const ppvAdminCss = read('../assets/push2fast/ppv-admin.css');
 
 test('Oracle persists one inbox with recipient snapshots and unread state', () => {
   for (const table of ['member_inbox_messages', 'member_inbox_recipients', 'member_favorite_companies']) {
@@ -123,6 +124,25 @@ test('automatic PPV access and purchase notices identify the event and include a
   assert.match(account, /jojo-inbox-cta/);
 });
 
+
+test('PPV offer composers open a searchable multi-select member popout and Oracle validates active recipients', () => {
+  assert.match(admin, /Escolher membros manualmente/);
+  assert.match(admin, /jojo-ppv-recipient-dialog/);
+  assert.match(admin, /recipientDialog\.showModal\(\)/);
+  assert.match(admin, /Pesquisar por nome ou ID/);
+  assert.match(admin, /Selecionar filtrados/);
+  assert.match(admin, /target_ids:targetType==='members'\?selectedMemberIds:undefined/);
+  assert.match(admin, /request\('\/api\/library\/ppv-admin\/members'/);
+  assert.match(chat, /elif target_type == 'members'/);
+  assert.match(chat, /body\.get\('target_ids'\)/);
+  assert.match(chat, /members AND id IN/);
+  assert.match(chat, /target_ids=target_ids/);
+  assert.match(chat, /não estão mais ativos/);
+  assert.match(ppvAdminCss, /\.jojo-ppv-recipient-dialog::backdrop/);
+  assert.match(ppvAdminCss, /\.jojo-ppv-recipient-rows/);
+  assert.match(index, /ppv-admin\.js\?v=20261209recipientpicker1/);
+  assert.match(index, /ppv-admin\.css\?v=20261209recipientpicker1/);
+});
 
 test('manual PPV access grants emit one detailed notice with event identity and Brasília schedule', () => {
   assert.ok(!admin.includes("installInboxComposer('jojoPpvGrantForm'"));
