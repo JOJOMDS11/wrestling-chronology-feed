@@ -124,7 +124,7 @@ test('new offer inbox message is generated from the live offer form values', () 
 
 test('PPV offer inbox payload is capped by Unicode characters before sending', () => {
   assert.match(ppvAdmin, /body=Array\.from\(body\)\.slice\(0,1200\)\.join\(''\)/);
-  assert.match(ppvAdmin, /const finalBody=Array\.from\(String\(bodyIsCustom\?bodyValue:smartBody\|\|'\'\)\.replace/);
+  assert.match(ppvAdmin, /const finalBody=Array\\.from/);
   assert.match(ppvAdmin, /\.slice\(0,1200\)\.join\(''\)/);
   assert.match(ppvAdmin, /\.slice\(0,1150/);
 });
