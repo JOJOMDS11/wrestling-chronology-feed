@@ -28,6 +28,7 @@ jobs:
       - name: Validate Python and installer
         run: |
           python -m py_compile jojo_chat.py
+          python tests/test_jojo_chat_body_limit.py
           bash -n oracle/jojo-chat-community-fix/install-jojo-chat-community-fix.sh
       - name: Build Oracle X3 ZIP
         run: |
