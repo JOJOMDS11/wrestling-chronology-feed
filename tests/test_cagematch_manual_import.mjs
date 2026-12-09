@@ -308,7 +308,7 @@ test('notes-only import accepts plain text without fight URLs and never borrows 
   assert.match(js, /const sourceUrl=isNotesOnly\?'':selectedSource\(parsedMatches\)/);
   assert.doesNotMatch(js, /missingFightReferences/);
   assert.match(js, /Referência CAGEMATCH desta luta/);
-  assert.match(js, /exactCagematchMatchReference\(note\.cageSource\)\|\|exactCagematchMatchReference\(note\.source\)/);
+  assert.match(js, /const exactRef=exactCagematchMatchReference\(match\.cageSource\)\|\|exactCagematchMatchReference\(match\.source\)/);
 
   const notes = parseCagematchRatingPaste([
     ':::: Matchguide Rating: 8.53 based on 876 votes. :: WON: ****1/2 ::::',
