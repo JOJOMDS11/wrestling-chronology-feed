@@ -415,3 +415,97 @@
   color: var(--ppv-muted);
   line-height: 1.45;
 }
+
+
+/* JOJO PPV inbox: searchable multi-member recipient popout. */
+#jojoPpvAdminManager .jojo-ppv-recipient-picker {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid rgba(167,139,250,.24);
+  border-radius: 9px;
+  background: rgba(167,139,250,.055);
+}
+#jojoPpvAdminManager .jojo-ppv-recipient-picker[hidden] { display: none !important; }
+#jojoPpvAdminManager .jojo-ppv-recipient-open { background: #30263d; border-color: #806b42; }
+#jojoPpvAdminManager .jojo-ppv-recipient-summary { color: var(--ppv-muted); line-height: 1.4; }
+#jojoPpvAdminManager .jojo-ppv-recipient-dialog {
+  width: min(620px, calc(100vw - 28px));
+  max-width: 620px;
+  max-height: min(82vh, 760px);
+  overflow: hidden;
+  padding: 18px;
+  border: 1px solid rgba(196,181,253,.38);
+  border-radius: 16px;
+  color: #f5f3ff;
+  background: linear-gradient(160deg, #242037, #14121d 82%);
+  box-shadow: 0 24px 80px rgba(0,0,0,.58);
+}
+#jojoPpvAdminManager .jojo-ppv-recipient-dialog::backdrop {
+  background: rgba(5,4,10,.76);
+  backdrop-filter: blur(4px);
+}
+#jojoPpvAdminManager .jojo-ppv-recipient-head,
+#jojoPpvAdminManager .jojo-ppv-recipient-tools,
+#jojoPpvAdminManager .jojo-ppv-recipient-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#jojoPpvAdminManager .jojo-ppv-recipient-head { margin-bottom: 12px; }
+#jojoPpvAdminManager .jojo-ppv-recipient-head strong { font-size: 1.05rem; }
+#jojoPpvAdminManager .jojo-ppv-recipient-close { min-width: 36px; padding: 5px 9px; }
+#jojoPpvAdminManager .jojo-ppv-recipient-search {
+  width: 100%;
+  min-height: 42px;
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  border: 1px solid rgba(196,181,253,.35);
+  border-radius: 9px;
+  color: #fff;
+  background: #171321;
+  font: inherit;
+}
+#jojoPpvAdminManager .jojo-ppv-recipient-status {
+  margin: 4px 0 10px;
+  color: var(--ppv-muted);
+  font-size: .82rem;
+}
+#jojoPpvAdminManager .jojo-ppv-recipient-tools { justify-content: flex-start; flex-wrap: wrap; margin-bottom: 10px; }
+#jojoPpvAdminManager .jojo-ppv-recipient-tools button,
+#jojoPpvAdminManager .jojo-ppv-recipient-footer button { min-height: 34px; padding: 7px 10px; font-size: .8rem; }
+#jojoPpvAdminManager .jojo-ppv-recipient-rows {
+  display: grid;
+  gap: 5px;
+  max-height: min(48vh, 440px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 3px 4px 8px 0;
+}
+#jojoPpvAdminManager .jojo-ppv-recipient-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 9px;
+  background: rgba(255,255,255,.035);
+  cursor: pointer;
+}
+#jojoPpvAdminManager .jojo-ppv-recipient-row:hover { border-color: rgba(196,181,253,.42); background: rgba(167,139,250,.09); }
+#jojoPpvAdminManager .jojo-ppv-recipient-row input { flex: 0 0 17px; width: 17px; height: 17px; margin: 0; }
+#jojoPpvAdminManager .jojo-ppv-recipient-detail { display: grid; gap: 2px; min-width: 0; }
+#jojoPpvAdminManager .jojo-ppv-recipient-detail strong { overflow-wrap: anywhere; font-size: .88rem; }
+#jojoPpvAdminManager .jojo-ppv-recipient-detail small { color: var(--ppv-muted); overflow-wrap: anywhere; font-size: .74rem; }
+#jojoPpvAdminManager .jojo-ppv-recipient-empty { padding: 18px; color: var(--ppv-muted); text-align: center; }
+#jojoPpvAdminManager .jojo-ppv-recipient-footer { justify-content: flex-end; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--ppv-line); }
+#jojoPpvAdminManager .jojo-ppv-recipient-footer small { margin-right: auto; color: var(--ppv-muted); }
+#jojoPpvAdminManager .jojo-ppv-recipient-footer .is-primary { background: linear-gradient(135deg, #8b6be8, #6848c8); border-color: transparent; }
+@media (max-width: 520px) {
+  #jojoPpvAdminManager .jojo-ppv-recipient-dialog { padding: 13px; }
+  #jojoPpvAdminManager .jojo-ppv-recipient-tools { display: grid; grid-template-columns: 1fr 1fr; }
+  #jojoPpvAdminManager .jojo-ppv-recipient-tools button:last-child { grid-column: 1 / -1; }
+}
