@@ -30,6 +30,10 @@ Se o serviço não voltar a ficar ativo, o instalador restaura automaticamente o
 
 - Não altera `api.py`.
 - Não executa SQL.
-- Não altera nem migra SQLite.
+- Na primeira conexão após a instalação, `jojo_chat.py` cria automaticamente as tabelas e índices da caixa de mensagens no SQLite existente. Não apaga nem substitui dados anteriores; não exige SQL manual.
 - Não remove arquivos de backup.
-- Não altera Watch Party, PPV, configurações ou fontes.
+- O banco SQLite continua no caminho `JOJO_CTL_DIR/live_chat.sqlite3` (padrão: `/var/lib/jojo-okru-control/live_chat.sqlite3`).
+- São criadas automaticamente as tabelas `member_preferences_state`, `member_favorite_companies`, `member_favorite_shows`, `member_inbox_messages` e `member_inbox_recipients`, além dos índices de consulta.
+- Não altera o PostgreSQL da JOJOVendas; não há migration PostgreSQL nem SQL para executar.
+- Não remove arquivos de backup.
+- Não altera configurações ou fontes.
