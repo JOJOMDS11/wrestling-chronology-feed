@@ -143,7 +143,11 @@
 <div class="jojo-inbox-layout">
   <section aria-label="Suas mensagens recebidas" class="jojo-inbox-list">
     <div class="jojo-inbox-list-head">
-      <div class="jojo-inbox-section-title"><h3>Recebidas</h3><span id="jojoInboxUnreadCounter">0 não lidas</span></div>
+      <div class="jojo-inbox-section-title"><h3>Caixa de entrada</h3><span id="jojoInboxUnreadCounter">0 não lidas</span></div>
+      <div class="jojo-inbox-tabs" role="group" aria-label="Pastas de mensagens">
+        <button class="is-active" id="jojoInboxReceivedTab" type="button">Recebidas</button>
+        <button hidden id="jojoInboxSentTab" type="button">Enviadas</button>
+      </div>
       <div class="jojo-inbox-filters" role="group" aria-label="Filtrar mensagens">
         <button class="is-active" id="jojoInboxFilterAll" data-jojo-inbox-filter="all" aria-pressed="true" type="button">Todas</button>
         <button id="jojoInboxFilterUnread" data-jojo-inbox-filter="unread" aria-pressed="false" type="button">Não lidas</button>
@@ -151,6 +155,8 @@
     </div>
     <p class="jojo-inbox-status" id="jojoInboxStatus" role="status" aria-live="polite">Carregando mensagens…</p>
     <div class="jojo-inbox-rows" id="jojoInboxRows"></div>
+    <p class="jojo-inbox-status" id="jojoInboxSentStatus" role="status" aria-live="polite" hidden></p>
+    <div class="jojo-inbox-rows" id="jojoInboxSentRows" hidden></div>
   </section>
   <section class="jojo-inbox-admin" hidden id="jojoInboxAdmin" aria-label="Central do administrador">
     <div class="jojo-inbox-admin-heading">
