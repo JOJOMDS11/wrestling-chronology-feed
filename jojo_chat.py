@@ -234,7 +234,7 @@ def inbox_service_send(body):
         if action_url:
             if not isinstance(action_url, str) or len(action_url) > 1000 or not action_url.startswith('https://'):
                 raise ValueError('Link de ação inválido')
-            parsed = urllib.parse.urlparse(action_url)
+            parsed = urlsplit(action_url)
             if not parsed.hostname or parsed.username or parsed.password:
                 raise ValueError('Link de ação inválido')
             action_label = inbox_clean_text(action_label or 'Abrir', 40, 'Texto do botão')
