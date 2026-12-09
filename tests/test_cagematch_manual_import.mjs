@@ -332,3 +332,48 @@ test('notes-only import accepts plain text without fight URLs and never borrows 
   assert.equal(applied.matches[0].cageSource, existingFightReference);
   assert.equal(applied.matches[0].source, existingFightReference);
 });
+
+
+test('full nine-fight CAGEMATCH plain-text paste applies all WON and Matchguide ratings without URLs', () => {
+  const resultLines = [
+    ['AEW World Trios Title Trios Roulette Royale Match', 'Swerve Strickland & The New Level (Austin Creed & Kofi) (w/Prince Nana) defeat Adam Page & Brodido (Bandido & Brody King) (c) and Bang Bang Gang (Austin Gunn, Colten Gunn & Jay White) and Death Riders (Claudio Castagnoli, PAC & Wheeler Yuta) (w/Marina Shafir) and The Conglomeration (Kyle O\\'Reilly, Orange Cassidy & Roderick Strong) and The Demand (Bishop Kaun, Ricochet & Toa Liona) and The Dogs (Clark Connors, David Finlay & Gabe Kidd) (39:04) - TITLE CHANGE !!!'],
+    ['AEW Women\\'s World Tag Team Title Match', 'The Brawling Birds (Alex Windsor & Jamie Hayter) defeat Divine Dominion (Lena Kross & Megan Bayne) (c) (11:40) - TITLE CHANGE !!!'],
+    ['AEW Continental Title Continental Challenge Cup Final Match', 'Jon Moxley (c) defeats Nigel McGuinness (17:12)'],
+    ['AEW International Title Three Way Match', 'Kazuchika Okada defeats Kyle Fletcher (c) and Konosuke Takeshita (13:13) - TITLE CHANGE !!!'],
+    ['AEW World Title #1 Contendership Casino Gauntlet Match', 'Andrade El Idolo defeats Daniel Garcia and Jack Perry and Jericho and Komander and Mark Davis and Mike Bailey and Mistico and MJF and Nick Wayne and Tommaso Ciampa (21:06)'],
+    ['AEW World Tag Team Title Match', 'Cage And Cope (Adam Copeland & Christian Cage) (c) defeat The Young Bucks (Matt Jackson & Nick Jackson) (20:06)'],
+    ['AEW TNT Title Falls Count Anywhere Match', 'Darby Allin defeats Kevin Knight (c) (15:48) - TITLE CHANGE !!!'],
+    ['AEW Women\\'s World Title Match', 'Mercedes Mone defeats Willow Nightingale (c) (21:52) - TITLE CHANGE !!!'],
+    ['AEW World Title Match', 'Will Ospreay (w/Callum Newman, Francesco Akira & HENARE) defeats Kenny Omega (w/Brandon Cutler, Matt Jackson, Michael Nakazawa & Nick Jackson) (c) (34:25) - TITLE CHANGE !!!']
+  ];
+  const ratings = [
+    [6.43, 693, 3.5], [6.38, 698, 3.5], [8.03, 832, 4.5],
+    [8.53, 876, 4.5], [7.07, 749, 4.75], [7.59, 793, 4.25],
+    [7.49, 806, 4.5], [9.32, 1036, 5], [9.68, 1283, 6.5]
+  ];
+  const paste = [];
+  for (let i = 0; i < resultLines.length; i++) {
+    const [heading, result] = resultLines[i];
+    const [cage, votes, stars] = ratings[i];
+    const whole = Math.floor(stars);
+    const fraction = stars - whole;
+    const won = '*'.repeat(whole) + (fraction === .5 ? '1/2' : fraction === .25 ? '1/4' : fraction === .75 ? '3/4' : '');
+    paste.push(':::: Matchguide Rating: ' + cage.toFixed(2) + ' based on ' + votes + ' votes. :: WON: ' + won + ' ::::');
+    paste.push(heading);
+    paste.push(result);
+  }
+
+  const notes = parseCagematchRatingPaste(paste.join('\n'));
+  assert.equal(notes.length, 9);
+  assert.deepEqual(notes.map(row => [row.cage, row.cageVotes, row.stars]), ratings);
+  assert.ok(notes.every(row => !row.cageSource && !row.source));
+
+  const card = notes.map(row => ({ label: row.label }));
+  const applied = matchCagematchRatingsToCard(card, notes);
+  assert.equal(applied.matched, 9);
+  assert.equal(applied.unmatched, 0);
+  assert.equal(applied.ambiguous, 0);
+  assert.deepEqual(applied.matches.map(row => [row.cage, row.cageVotes, row.stars]), ratings);
+  assert.ok(applied.matches.every(row => !row.cageSource && !row.source),
+    'the event URL must not be copied into individual fight reference fields');
+});
