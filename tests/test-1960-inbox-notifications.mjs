@@ -102,7 +102,7 @@ test('members can remove their own inbox rows and administrators can retract sen
   assert.match(chat, /DELETE FROM member_inbox_recipients WHERE member_id=\? AND message_id=\?/);
   assert.match(chat, /action == 'inbox_sent'/);
   assert.match(chat, /action == 'inbox_withdraw'/);
-  assert.match(chat, /withdrawn_at=\\? WHERE id=\\? AND \\(sender_id=\\? OR sender_id IS NULL\\)/);
+  assert.ok(chat.includes("withdrawn_at=? WHERE id=? AND (sender_id=? OR sender_id IS NULL)"));
   assert.match(chat, /deleted_at IS NULL AND x\.withdrawn_at IS NULL/);
   assert.match(account, /inbox_delete/);
   assert.match(account, /inbox_withdraw/);
