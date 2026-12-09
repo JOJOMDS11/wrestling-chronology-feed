@@ -714,13 +714,13 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
       const starts=e.event_starts_at?new Date(e.event_starts_at).getTime():NaN;
       if(Number.isFinite(starts))return starts>=recentStart;
       const date=String(e.event_date||'').slice(0,10);
-      return /^\\d{4}-\\d{2}-\\d{2}$/.test(date)&&date>=today;
+      return /^\d{4}-\d{2}-\d{2}$/.test(date)&&date>=today;
     });
     const eventStamp=e=>{
       const starts=e.event_starts_at?Date.parse(e.event_starts_at):NaN;
       if(Number.isFinite(starts))return starts;
       const date=String(e.event_date||'').slice(0,10);
-      return /^\\d{4}-\\d{2}-\\d{2}$/.test(date)?Date.parse(date+'T00:00:00-03:00'):Number.MAX_SAFE_INTEGER;
+      return /^\d{4}-\d{2}-\d{2}$/.test(date)?Date.parse(date+'T00:00:00-03:00'):Number.MAX_SAFE_INTEGER;
     };
     // The catalog can contain an auto-imported and a manually created copy of the same show.
     // Keep the copy with an active offer so management and manual grants target the correct event_id.
