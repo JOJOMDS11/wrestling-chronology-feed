@@ -76,3 +76,19 @@ test('inbox admin composers use valid DOM insertion and keep form references acr
   assert.ok(admin.includes("$('jojoPpvEventForm')?.reset()"));
   assert.ok(admin.includes("$('jojoPpvProductEditForm')?.reset()"));
 });
+
+test('inbox uses the two-column Obsidian layout, real topbar shortcut and live filters', () => {
+  assert.match(index, /id="jojoInboxOpen"[^>]*>[\\s\\S]*?Mensagens/);
+  assert.ok(index.includes('jojoInboxUnreadCounter'));
+  assert.ok(index.includes('jojoInboxFilterAll'));
+  assert.ok(index.includes('jojoInboxFilterUnread'));
+  assert.ok(index.includes('jojoInboxRows'));
+  assert.ok(index.includes('jojoInboxAdmin'));
+  assert.ok(index.includes('jojoInboxRefresh'));
+  assert.ok(css.includes('.jojo-inbox-layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(300px,5fr)'));
+  assert.ok(css.includes('.jojo-inbox-admin[hidden]{display:none!important}'));
+  assert.ok(account.includes('function jojoInboxSetFilter(filter)'));
+  assert.ok(account.includes("message.read_at"));
+  assert.ok(account.includes("jojoInboxFilter==='unread'"));
+  assert.ok(account.includes("Marcar como lida"));
+});
