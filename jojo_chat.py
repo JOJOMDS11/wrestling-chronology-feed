@@ -179,7 +179,7 @@ def inbox_code_list(values, limit=24):
     return result
 
 
-def inbox_create_message(db, title, body, kind, target_type, target_value, sender_id, now, external_ref=None, action_url='', action_label=''):
+def inbox_create_message(db, title, body, kind, target_type, target_value, sender_id, now, external_ref=None, action_url='', action_label='', target_ids=None):
     if external_ref:
         previous = db.execute('SELECT id FROM member_inbox_messages WHERE external_ref=?', (external_ref,)).fetchone()
         if previous:
@@ -191,6 +191,27 @@ def inbox_create_message(db, title, body, kind, target_type, target_value, sende
     elif target_type == 'member':
         member = db.execute('SELECT id FROM members WHERE id=? AND active=1', (target_value,)).fetchone()
         targets = [member] if member else []
+    elif target_type == 'members':
+        if not isinstance(target_ids, list) or not 1 <= len(target_ids) <= 300:
+            raise ValueError('Escolha de 1 a 300 membros para a mensagem.')
+        normalized_ids = []
+        seen_ids = set()
+        for member_id in target_ids:
+            if not isinstance(member_id, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', member_id):
+                raise ValueError('A seleção contém um ID de membro inválido.')
+            if member_id not in seen_ids:
+                seen_ids.add(member_id)
+                normalized_ids.append(member_id)
+        if not normalized_ids:
+            raise ValueError('Escolha pelo menos um membro para receber a mensagem.')
+        placeholders = ','.join('?' for _ in normalized_ids)
+        targets = db.execute(
+            'SELECT id FROM members WHERE active=1 AND id IN (' + placeholders + ') ORDER BY id',
+            tuple(normalized_ids)
+        ).fetchall()
+        if len(targets) != len(normalized_ids):
+            raise ValueError('Um ou mais membros selecionados não estão mais ativos. Atualize a lista e tente novamente.')
+        target_value = json.dumps([target['id'] for target in targets], separators=(',', ':'))
     elif target_type == 'favorite_company':
         targets = db.execute("""SELECT DISTINCT m.id FROM members m
             JOIN member_favorite_companies f ON f.member_id=m.id
@@ -1225,9 +1246,20 @@ def request(body,client_ip='local'):
                 text = inbox_clean_text(body.get('body'), 1200, 'Mensagem')
                 target_type = body.get('target_type', 'all')
                 target_value = body.get('target_value', '')
+                target_ids = None
                 if target_type == 'member':
                     if not isinstance(target_value, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', target_value):
                         raise ValueError('Selecione um membro válido')
+                elif target_type == 'members':
+                    supplied_ids = body.get('target_ids')
+                    if not isinstance(supplied_ids, list) or not 1 <= len(supplied_ids) <= 300:
+                        raise ValueError('Escolha de 1 a 300 membros para a mensagem.')
+                    target_ids = []
+                    for member_id in supplied_ids:
+                        if not isinstance(member_id, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', member_id):
+                            raise ValueError('A seleção contém um ID de membro inválido.')
+                        if member_id not in target_ids:
+                            target_ids.append(member_id)
                 elif target_type == 'favorite_company':
                     if not isinstance(target_value, str) or not re.fullmatch(r'[a-z0-9_-]{1,40}', target_value.lower()):
                         raise ValueError('Selecione uma empresa favorita válida')
@@ -1251,7 +1283,7 @@ def request(body,client_ip='local'):
                 else:
                     action_url = ''
                     action_label = ''
-                result = inbox_create_message(db, title, text, kind, target_type, target_value, mid, now, None, action_url, action_label)
+                result = inbox_create_message(db, title, text, kind, target_type, target_value, mid, now, None, action_url, action_label, target_ids=target_ids)
                 return 200, {'success': True, **result}
 
             if action=='change_code':

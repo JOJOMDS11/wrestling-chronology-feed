@@ -190,13 +190,105 @@
     const title=document.createElement('input');title.type='text';title.maxLength=100;title.placeholder='Título da mensagem';title.value=titleDefault;title.dataset.inboxTitle='1';title.dataset.inboxDefault=titleDefault;title.style.cssText='width:100%;padding:9px;border:1px solid #665477;border-radius:7px;background:#211b2b;color:#fff';
     const body=document.createElement('textarea');body.maxLength=1200;body.rows=3;body.value=bodyDefault;body.dataset.inboxBody='1';body.dataset.inboxDefault=bodyDefault;body.placeholder='Texto que aparecerá na caixa de mensagens';body.style.cssText=title.style.cssText;
     const type=document.createElement('select');type.dataset.inboxTarget='1';type.style.cssText=title.style.cssText;
-    [['all','Todos os membros ativos'],['favorite_company','Quem favoritou uma empresa'],['subscription_plan','Assinatura específica (futuro)']].forEach(([value,label])=>{const option=new Option(label,value);if(value==='subscription_plan')option.disabled=true;type.add(option)});
+    [['all','Todos os membros ativos'],['favorite_company','Quem favoritou uma empresa'],['members','Escolher membros manualmente'],['subscription_plan','Assinatura específica (futuro)']].forEach(([value,label])=>{const option=new Option(label,value);if(value==='subscription_plan')option.disabled=true;type.add(option)});
     const company=document.createElement('select');company.dataset.inboxCompany='1';company.style.cssText=title.style.cssText;
     [['aew','AEW'],['wwe','WWE'],['tna','TNA'],['njpw','NJPW'],['roh','ROH'],['stardom','STARDOM'],['other','Outras']].forEach(([value,label])=>company.add(new Option(label,value)));
     const companyLabel=document.createElement('label');companyLabel.textContent='Empresa favorita';companyLabel.append(company);
     const targetLabel=document.createElement('label');targetLabel.textContent=forcedMember?'Destinatário: membro que recebeu a cortesia':'Destinatários';targetLabel.append(type);
+    const recipientPicker=document.createElement('div');recipientPicker.className='jojo-ppv-recipient-picker';recipientPicker.hidden=true;
+    const recipientButton=document.createElement('button');recipientButton.type='button';recipientButton.className='jojo-ppv-recipient-open';recipientButton.textContent='Escolher membros';
+    const recipientSummary=document.createElement('small');recipientSummary.className='jojo-ppv-recipient-summary';recipientSummary.textContent='Nenhum membro selecionado';
+    recipientPicker.append(recipientButton,recipientSummary);
+    const recipientDialog=document.createElement('dialog');recipientDialog.className='jojo-ppv-recipient-dialog';
+    const dialogHeader=document.createElement('div');dialogHeader.className='jojo-ppv-recipient-head';
+    const dialogTitle=document.createElement('strong');dialogTitle.textContent='Escolher destinatários';
+    const dialogClose=document.createElement('button');dialogClose.type='button';dialogClose.className='jojo-ppv-recipient-close';dialogClose.textContent='✕';dialogClose.setAttribute('aria-label','Fechar seleção de membros');
+    dialogHeader.append(dialogTitle,dialogClose);
+    const recipientSearch=document.createElement('input');recipientSearch.type='search';recipientSearch.className='jojo-ppv-recipient-search';recipientSearch.placeholder='Pesquisar por nome ou ID…';recipientSearch.setAttribute('aria-label','Pesquisar membros');
+    const recipientStatus=document.createElement('p');recipientStatus.className='jojo-ppv-recipient-status';recipientStatus.textContent='Carregue a lista de membros.';
+    const recipientTools=document.createElement('div');recipientTools.className='jojo-ppv-recipient-tools';
+    const selectFiltered=document.createElement('button');selectFiltered.type='button';selectFiltered.textContent='Selecionar filtrados';
+    const clearSelected=document.createElement('button');clearSelected.type='button';clearSelected.textContent='Limpar seleção';
+    const refreshRecipients=document.createElement('button');refreshRecipients.type='button';refreshRecipients.textContent='↻ Atualizar lista';
+    recipientTools.append(selectFiltered,clearSelected,refreshRecipients);
+    const recipientRows=document.createElement('div');recipientRows.className='jojo-ppv-recipient-rows';
+    const dialogFooter=document.createElement('div');dialogFooter.className='jojo-ppv-recipient-footer';
+    const recipientCount=document.createElement('small');recipientCount.textContent='0 selecionados';
+    const recipientCancel=document.createElement('button');recipientCancel.type='button';recipientCancel.textContent='Cancelar';
+    const recipientApply=document.createElement('button');recipientApply.type='button';recipientApply.className='is-primary';recipientApply.textContent='Aplicar seleção';
+    dialogFooter.append(recipientCount,recipientCancel,recipientApply);
+    recipientDialog.append(dialogHeader,recipientSearch,recipientStatus,recipientTools,recipientRows,dialogFooter);
+    let selectedRecipientIds=new Set(),workingRecipientIds=new Set();
+    const filteredRecipientMembers=()=>{
+      const query=String(recipientSearch.value||'').trim().toLocaleLowerCase('pt-BR');
+      return members.filter(member=>member&&member.active!==false&&(!query||String(member.name||'').toLocaleLowerCase('pt-BR').includes(query)||String(member.id||'').toLocaleLowerCase('pt-BR').includes(query)));
+    };
+    const updateRecipientSummary=()=>{
+      const selected=members.filter(member=>selectedRecipientIds.has(String(member.id)));
+      recipientButton.textContent=selectedRecipientIds.size?'Escolher membros ('+selectedRecipientIds.size+')':'Escolher membros';
+      recipientSummary.textContent=selectedRecipientIds.size
+        ?selectedRecipientIds.size+' membro(s) selecionado(s): '+selected.slice(0,3).map(member=>member.name||'Membro').join(', ')+(selectedRecipientIds.size>3?'…':'')
+        :'Nenhum membro selecionado';
+      wrap._getInboxRecipientIds=()=>Array.from(selectedRecipientIds);
+    };
+    const renderRecipientMembers=()=>{
+      const visible=filteredRecipientMembers();recipientRows.replaceChildren();
+      if(!visible.length){const empty=document.createElement('p');empty.className='jojo-ppv-recipient-empty';empty.textContent=members.length?'Nenhum membro corresponde à pesquisa.':'Nenhum membro ativo encontrado.';recipientRows.append(empty);}
+      visible.forEach(member=>{
+        const id=String(member.id||'');if(!id)return;
+        const row=document.createElement('label');row.className='jojo-ppv-recipient-row';
+        const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.checked=workingRecipientIds.has(id);
+        checkbox.addEventListener('change',()=>{
+          if(checkbox.checked){
+            if(workingRecipientIds.size>=300){checkbox.checked=false;recipientStatus.textContent='O limite desta seleção é de 300 membros por mensagem.';return;}
+            workingRecipientIds.add(id);
+          }else workingRecipientIds.delete(id);
+          recipientCount.textContent=workingRecipientIds.size+' selecionado(s)';
+        });
+        const detail=document.createElement('span');detail.className='jojo-ppv-recipient-detail';
+        const name=document.createElement('strong');name.textContent=member.name||'Membro';
+        const meta=document.createElement('small');meta.textContent=String(member.role||'member')+' · '+id+(member.online?' · Online':'');
+        detail.append(name,meta);row.append(checkbox,detail);recipientRows.append(row);
+      });
+      recipientCount.textContent=workingRecipientIds.size+' selecionado(s)';
+    };
+    const loadRecipientMembers=async()=>{
+      recipientStatus.textContent='Carregando membros ativos…';recipientRows.replaceChildren();
+      try{
+        const data=await request('/api/library/ppv-admin/members');
+        members=Array.isArray(data.members)?data.members.filter(member=>member&&member.active!==false):[];
+        const valid=new Set(members.map(member=>String(member.id)));
+        selectedRecipientIds=new Set(Array.from(selectedRecipientIds).filter(id=>valid.has(id)));
+        workingRecipientIds=new Set(Array.from(workingRecipientIds).filter(id=>valid.has(id)));
+        recipientStatus.textContent=members.length+' membro(s) ativo(s) disponível(is).';
+        renderRecipientMembers();updateRecipientSummary();
+      }catch(error){recipientStatus.textContent=error.message;}
+    };
+    recipientButton.addEventListener('click',async()=>{
+      workingRecipientIds=new Set(selectedRecipientIds);recipientSearch.value='';
+      if(typeof recipientDialog.showModal==='function')recipientDialog.showModal();else recipientDialog.setAttribute('open','');
+      await loadRecipientMembers();
+    });
+    dialogClose.addEventListener('click',()=>recipientDialog.close());
+    recipientCancel.addEventListener('click',()=>recipientDialog.close());
+    recipientDialog.addEventListener('click',event=>{if(event.target===recipientDialog)recipientDialog.close();});
+    recipientSearch.addEventListener('input',renderRecipientMembers);
+    selectFiltered.addEventListener('click',()=>{
+      for(const member of filteredRecipientMembers()){
+        const id=String(member.id||'');if(!id||workingRecipientIds.has(id))continue;
+        if(workingRecipientIds.size>=300)break;
+        workingRecipientIds.add(id);
+      }
+      recipientStatus.textContent=workingRecipientIds.size>=300?'Limite de 300 membros por mensagem.':members.length+' membro(s) ativo(s) disponível(is).';
+      renderRecipientMembers();
+    });
+    clearSelected.addEventListener('click',()=>{workingRecipientIds.clear();renderRecipientMembers();});
+    refreshRecipients.addEventListener('click',loadRecipientMembers);
+    recipientApply.addEventListener('click',()=>{
+      selectedRecipientIds=new Set(workingRecipientIds);updateRecipientSummary();recipientDialog.close();
+    });
     if(forcedMember){type.replaceChildren(new Option('Somente o membro selecionado','member'));type.disabled=true;}
-    fields.append(targetLabel,companyLabel,title,body);
+    fields.append(targetLabel,companyLabel,recipientPicker,title,body);
     if(key==='product'){
       const generate=document.createElement('button');
       generate.type='button';generate.textContent='↻ Gerar mensagem com os dados atuais';
@@ -204,9 +296,20 @@
       generate.addEventListener('click',()=>refreshInboxComposerDraft(formId,true));
       fields.append(generate);
     }
-    const sync=()=>{fields.hidden=!toggle.checked;companyLabel.hidden=type.value!=='favorite_company';if(toggle.checked&&key==='product')refreshInboxComposerDraft(formId);};
+    const sync=()=>{
+      fields.hidden=!toggle.checked;companyLabel.hidden=type.value!=='favorite_company';
+      recipientPicker.hidden=type.value!=='members';
+      if(toggle.checked&&key==='product')refreshInboxComposerDraft(formId);
+    };
     toggle.addEventListener('change',sync);type.addEventListener('change',sync);
-    wrap.append(toggleLabel,fields);
+    form.addEventListener('submit',event=>{
+      if(toggle.checked&&type.value==='members'&&!selectedRecipientIds.size){
+        event.preventDefault();event.stopImmediatePropagation();
+        status('Selecione pelo menos um membro para receber a mensagem.',true);recipientButton.focus();
+      }
+    },true);
+    wrap.append(toggleLabel,fields,recipientDialog);
+    updateRecipientSummary();
     const submit=form.querySelector('[type=submit]');
     const actionRow=submit?.closest('.dialog-actions');
     if(actionRow?.parentNode===form)form.insertBefore(wrap,actionRow);
@@ -284,10 +387,14 @@
       const finalTitle=Array.from(String(titleIsCustom?titleValue:smartTitle||'').trim()).slice(0,100).join('');
       const finalBody=Array.from(String(bodyIsCustom?bodyValue:smartBody||'').replace(/\r\n?/g,'\n').trim()).slice(0,1200).join('');
       if(!finalTitle||!finalBody)throw Error('A mensagem está vazia. Revise o título e o texto antes de enviar.');
+      const targetType=forcedMemberId?'member':(target?.value||'all');
+      const selectedMemberIds=targetType==='members'?(wrap._getInboxRecipientIds?.()||[]):[];
+      if(targetType==='members'&&!selectedMemberIds.length)throw Error('Escolha pelo menos um membro no seletor de destinatários.');
       const result=await window.__jojoInboxSend({title:finalTitle,
         body:finalBody,kind,action_url:actionUrl,action_label:actionLabel,
-        target_type:forcedMemberId?'member':(target?.value||'all'),
-        target_value:forcedMemberId||((target?.value==='favorite_company')?company?.value||'aew':'')});
+        target_type:targetType,
+        target_value:forcedMemberId||((targetType==='favorite_company')?company?.value||'aew':''),
+        target_ids:targetType==='members'?selectedMemberIds:undefined});
       return ' Mensagem interna enviada para '+Number(result.recipients||0)+' membro(s).';
     }catch(error){return ' Atenção: '+error.message+' A operação principal foi salva, mas a mensagem não foi enviada.';}
   }
