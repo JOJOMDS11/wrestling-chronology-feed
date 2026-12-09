@@ -1185,7 +1185,7 @@ def request(body,client_ip='local'):
                     COUNT(r.member_id) AS recipients,
                     SUM(CASE WHEN r.read_at IS NOT NULL THEN 1 ELSE 0 END) AS read_count
                     FROM member_inbox_messages x LEFT JOIN member_inbox_recipients r ON r.message_id=x.id
-                    WHERE x.sender_id=? GROUP BY x.id ORDER BY x.created_at DESC,x.id DESC LIMIT 100""", (mid,)).fetchall()
+                    WHERE x.sender_id=? OR x.sender_id IS NULL GROUP BY x.id ORDER BY x.created_at DESC,x.id DESC LIMIT 100""", (mid,)).fetchall()
                 return 200, {'success': True, 'messages': [dict(item) for item in rows]}
             if action == 'inbox_delete':
                 ids = body.get('ids', [])
@@ -1202,7 +1202,7 @@ def request(body,client_ip='local'):
                 ident = body.get('id')
                 if not isinstance(ident, str) or not re.fullmatch(r'[a-f0-9]{32}', ident):
                     raise ValueError('Mensagem inválida')
-                changed = db.execute('UPDATE member_inbox_messages SET withdrawn_at=? WHERE id=? AND sender_id=? AND withdrawn_at IS NULL', (now, ident, mid)).rowcount
+                changed = db.execute('UPDATE member_inbox_messages SET withdrawn_at=? WHERE id=? AND (sender_id=? OR sender_id IS NULL) AND withdrawn_at IS NULL', (now, ident, mid)).rowcount
                 if not changed:
                     raise ValueError('Mensagem não encontrada ou já cancelada')
                 return 200, {'success': True, 'withdrawn': True}
