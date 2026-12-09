@@ -111,3 +111,22 @@ test('JOJO WATCH uses a fixed 90-minute grace period and the Live module cache i
 });
 
 console.log('PASS: Live badge, PPV editing/categories, CAGEMATCH batch size, collector research/exclusions and Garimpo defaults.');
+
+
+test('event creation exposes the offer price before the optional create-offer toggle',()=>{
+  const dialog=html.slice(html.indexOf('<dialog id="jojoPpvEventDialog"'),html.indexOf('</dialog>',html.indexOf('<dialog id="jojoPpvEventDialog"')));
+  assert.match(dialog,/Preço da oferta \(R\$\)[\s\S]*id="jojoPpvEventOfferPrice"/);
+  assert.ok(dialog.indexOf('id="jojoPpvEventOfferPrice"')<dialog.indexOf('id="jojoPpvEventOfferFields"'));
+  assert.match(ppvAdmin,/const price=\$\('jojoPpvEventOfferPrice'\);if\(price\)price\.required=enabled/);
+  assert.match(ppvAdmin,/if\(\$\('jojoPpvCreateOffer'\)\?\.checked\)/);
+});
+
+test('brand artwork automatically fills event covers and the offer image while preserving user-selected artwork',()=>{
+  assert.match(ppvAdmin,/function defaultBrandArtwork\(company,show\)/);
+  assert.match(ppvAdmin,/function syncEventBrandArtwork\(\)/);
+  assert.match(ppvAdmin,/poster\.dataset\.autoBrandArtwork=logo/);
+  assert.match(ppvAdmin,/function syncOfferImageFromEvent\(event\)/);
+  assert.match(ppvAdmin,/input\.dataset\.autoImageUrl=suggested/);
+  assert.match(ppvAdmin,/input\.dataset\.manualImage==='true'/);
+  assert.match(ppvAdmin,/const url=httpsUrl\(\$\('jojoPpvImage'\)\?\.value\|\|event\?\.poster_url/);
+});
