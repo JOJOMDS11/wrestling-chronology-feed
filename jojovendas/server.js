@@ -2530,54 +2530,58 @@ app.post('/api/library/ppv-admin/grants/create', ppvLibraryAuth(true), async (re
             note
         ]);
 
-        const eventLabel = ppvSafeText(event.title || event.show_name || event.event_id, 180);
-        const companyLabel = ppvSafeText(String(event.company || '').toUpperCase(), 60);
-        const showLabel = ppvSafeText(String(event.show_name || '').trim(), 120);
-        const eventDateValue = event.event_starts_at || event.event_date;
-        let dateLabel = 'Data e horário ainda não informados';
-        if (eventDateValue) {
-            const parsedDate = event.event_starts_at
-                ? new Date(event.event_starts_at)
-                : new Date(String(event.event_date).slice(0, 10) + 'T12:00:00-03:00');
-            if (!Number.isNaN(parsedDate.getTime())) {
-                dateLabel = event.event_starts_at
-                    ? parsedDate.toLocaleString('pt-BR', {
-                        dateStyle: 'full', timeStyle: 'short', timeZone: 'America/Sao_Paulo'
-                    }) + ' (Brasília)'
-                    : parsedDate.toLocaleDateString('pt-BR', {
-                        dateStyle: 'long', timeZone: 'America/Sao_Paulo'
-                    });
+        let notificationSent = false;
+        if (req.body?.send_notification === true) {
+            const eventLabel = ppvSafeText(event.title || event.show_name || event.event_id, 180);
+            const companyLabel = ppvSafeText(String(event.company || '').toUpperCase(), 60);
+            const showLabel = ppvSafeText(String(event.show_name || '').trim(), 120);
+            const eventDateValue = event.event_starts_at || event.event_date;
+            let dateLabel = 'Data e horário ainda não informados';
+            if (eventDateValue) {
+                const parsedDate = event.event_starts_at
+                    ? new Date(event.event_starts_at)
+                    : new Date(String(event.event_date).slice(0, 10) + 'T12:00:00-03:00');
+                if (!Number.isNaN(parsedDate.getTime())) {
+                    dateLabel = event.event_starts_at
+                        ? parsedDate.toLocaleString('pt-BR', {
+                            dateStyle: 'full', timeStyle: 'short', timeZone: 'America/Sao_Paulo'
+                        }) + ' (Brasília)'
+                        : parsedDate.toLocaleDateString('pt-BR', {
+                            dateStyle: 'long', timeZone: 'America/Sao_Paulo'
+                        });
+                }
             }
+            const validUntilLabel = validUntil
+                ? new Date(validUntil).toLocaleDateString('pt-BR', {
+                    dateStyle: 'long', timeZone: 'America/Sao_Paulo'
+                })
+                : 'Sem expiração';
+            const accessBody = [
+                'Olá, ' + memberName + '!',
+                '',
+                'Você recebeu uma cortesia da administração da JOJO Library. Seu acesso já está ativo.',
+                '',
+                '🎟️ PPV / EVENTO: ' + eventLabel,
+                '🏢 EMPRESA: ' + (companyLabel || 'Não informada'),
+                ...(showLabel ? ['📺 SHOW / MARCA: ' + showLabel] : []),
+                '📅 DATA E HORÁRIO (BRASÍLIA): ' + dateLabel,
+                '⌛ VALIDADE DO ACESSO: ' + validUntilLabel,
+                '',
+                'Para assistir, entre na JOJO Library com esta mesma conta e abra o evento indicado acima.'
+            ].join('\n');
+            await ppvSendInboxSystemMessage({
+                member_id: memberId,
+                title: ('🎟️ Acesso liberado: ' + eventLabel).slice(0, 100),
+                body: accessBody,
+                kind: 'access',
+                action_url: 'https://jojomds11.github.io/wrestling-chronology-feed/',
+                action_label: 'Abrir evento na JOJO Library',
+                external_ref: 'manual-grant:' + String(row.id)
+            });
+            notificationSent = true;
         }
-        const validUntilLabel = validUntil
-            ? new Date(validUntil).toLocaleDateString('pt-BR', {
-                dateStyle: 'long', timeZone: 'America/Sao_Paulo'
-            })
-            : 'Sem expiração';
-        const accessBody = [
-            'Olá, ' + memberName + '!',
-            '',
-            'Você recebeu uma cortesia da administração da JOJO Library. Seu acesso já está ativo.',
-            '',
-            '🎟️ PPV / EVENTO: ' + eventLabel,
-            '🏢 EMPRESA: ' + (companyLabel || 'Não informada'),
-            ...(showLabel ? ['📺 SHOW / MARCA: ' + showLabel] : []),
-            '📅 DATA E HORÁRIO (BRASÍLIA): ' + dateLabel,
-            '⌛ VALIDADE DO ACESSO: ' + validUntilLabel,
-            '',
-            'Para assistir, entre na JOJO Library com esta mesma conta e abra o evento indicado acima.'
-        ].join('\n');
-        await ppvSendInboxSystemMessage({
-            member_id: memberId,
-            title: ('🎟️ Acesso liberado: ' + eventLabel).slice(0, 100),
-            body: accessBody,
-            kind: 'access',
-            action_url: 'https://jojomds11.github.io/wrestling-chronology-feed/',
-            action_label: 'Abrir evento na JOJO Library',
-            external_ref: 'manual-grant:' + String(row.id)
-        });
         res.set('Cache-Control', 'no-store');
-        return res.json({ success: true, grant: row });
+        return res.json({ success: true, grant: row, notification_sent: notificationSent });
     } catch (err) {
         console.error('[PPV LIBRARY ADMIN] manual grant:', err.response?.data || err.message);
         return res.status(500).json({
