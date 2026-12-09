@@ -8,6 +8,7 @@ Este pacote atualiza somente `/opt/jojo-okru-control/jojo_chat.py` na Oracle X3.
 - Um membro normal/Elite não consegue abrir diretamente o perfil de outro membro offline.
 - Owner/Admin continuam podendo consultar membros offline.
 - Uma falha opcional na etapa de enriquecimento das mensagens não derruba a resposta do chat.
+- Mensagens da caixa de entrada aceitam quebras de linha reais (incluindo ofertas formatadas), mantendo o limite existente de 1.200 caracteres e rejeitando outros caracteres de controle.
 - Exceções inesperadas do chat voltam como JSON HTTP 500, em vez de fechar a conexão e aparecer como `Failed to fetch`.
 
 ## Instalar na Oracle X3
