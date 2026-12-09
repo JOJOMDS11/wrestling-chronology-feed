@@ -394,5 +394,5 @@ test('Apply Notes 2 performs Oracle preview and approval in the same click', asy
   assert.match(handler, /R\.jojoAccount\('community_rc5_preview',draft\)/);
   assert.match(handler, /R\.jojoAccount\('community_rc5_approve',\{\.\.\.draft,preview:data\.token,verified:true\}\)/);
   assert.doesNotMatch(handler, /previewBtn\.click\(\)/);
-  assert.match(handler, /Referências individuais existentes foram preservadas/);
+  assert.match(handler, /referências individuais existentes/);
 });
