@@ -280,9 +280,10 @@ function jojoInitInbox(){
  (0,__jojoRuntime.$)('jojoInboxClose').onclick=function(){dialog.close()};
  (0,__jojoRuntime.$)('jojoInboxRefresh').onclick=()=>jojoInboxLoad();
  (0,__jojoRuntime.$)('jojoInboxSendForm').onsubmit=async function(event){
-  event.preventDefault();var button=event.currentTarget.querySelector('[type=submit]'),feedback=(0,__jojoRuntime.$)('jojoInboxAdminStatus'),type=(0,__jojoRuntime.$)('jojoInboxTargetType').value;button.disabled=true;
+  var form=event.currentTarget;
+  event.preventDefault();var button=form.querySelector('[type=submit]'),feedback=(0,__jojoRuntime.$)('jojoInboxAdminStatus'),type=(0,__jojoRuntime.$)('jojoInboxTargetType').value;button.disabled=true;
   try{var data={title:(0,__jojoRuntime.$)('jojoInboxTitle').value,body:(0,__jojoRuntime.$)('jojoInboxBodyText').value,kind:'general',target_type:type,target_value:type==='member'?(0,__jojoRuntime.$)('jojoInboxTargetMember').value:type==='favorite_company'?(0,__jojoRuntime.$)('jojoInboxTargetCompany').value:''};
-   var result=await jojoInboxSend(data);feedback.textContent='Mensagem enviada para '+result.recipients+' membro(s).';event.currentTarget.reset();jojoInboxTargetChanged();await jojoInboxRefreshBadge();
+   var result=await jojoInboxSend(data);feedback.textContent='Mensagem enviada para '+result.recipients+' membro(s).';form.reset();jojoInboxTargetChanged();await jojoInboxRefreshBadge();
   }catch(error){feedback.textContent=error.message}
   finally{button.disabled=false}
  };

@@ -125,7 +125,11 @@
     const sync=()=>{fields.hidden=!toggle.checked;companyLabel.hidden=type.value!=='favorite_company';};
     toggle.addEventListener('change',sync);type.addEventListener('change',sync);
     wrap.append(toggleLabel,fields);
-    const submit=form.querySelector('[type=submit]');if(submit)form.insertBefore(wrap,submit);else form.append(wrap);
+    const submit=form.querySelector('[type=submit]');
+    const actionRow=submit?.closest('.dialog-actions');
+    if(actionRow?.parentNode===form)form.insertBefore(wrap,actionRow);
+    else if(submit?.parentNode)submit.parentNode.insertBefore(wrap,submit);
+    else form.append(wrap);
   }
   async function sendOptionalInbox(formId, kind, fallbackTitle, fallbackBody, forcedMemberId=''){
     const wrap=$(formId)?.querySelector('[data-jojo-inbox-composer]');if(!wrap?.querySelector('[data-inbox-enabled]')?.checked)return '';
@@ -181,7 +185,7 @@
     button.textContent=expanded?'− Ocultar assinaturas':'＋ Assinaturas que cobrem este evento';
   });
   $('jojoPpvEventCancel')?.addEventListener('click',()=> $('jojoPpvEventDialog').close());
-  $('jojoPpvEventDialog')?.addEventListener('close',()=>{editEventId='';$('jojoPpvEventForm').reset();if(pendingProductEventTitle){pendingProductEventTitle='';pendingProductEventSelectId='jojoPpvProductEvent';}});
+  $('jojoPpvEventDialog')?.addEventListener('close',()=>{editEventId='';$('jojoPpvEventForm')?.reset();if(pendingProductEventTitle){pendingProductEventTitle='';pendingProductEventSelectId='jojoPpvProductEvent';}});
   ['jojoPpvCompany','jojoPpvShow','jojoPpvEventType'].forEach(id=>{
     $(id)?.addEventListener('input',()=>{syncEventBrandArtwork();renderEventSubscriptionPicker(null,false);});
     $(id)?.addEventListener('change',()=>{syncEventBrandArtwork();renderEventSubscriptionPicker(null,false);});
@@ -307,6 +311,7 @@
 
   installInboxComposer('jojoPpvProductForm','product','Nova oferta JOJO Library','Uma nova oferta foi publicada na JOJO Library. Confira a aba Loja.');
   $('jojoPpvProductForm')?.addEventListener('submit',async event=>{
+    const form=event.currentTarget;
     event.preventDefault();const b=event.submitter;if(b)b.disabled=true;
     try{
       syncNewProductMode();
@@ -341,7 +346,7 @@
       })});
       if(scope==='event')await saveOfferEventCoverage($('jojoPpvProductEvent').value);
       const inboxNote=await sendOptionalInbox('jojoPpvProductForm','offer','Nova oferta: '+$('jojoPpvProductName').value.trim(),'A oferta '+$('jojoPpvProductName').value.trim()+' está disponível na JOJO Library.');
-      event.target.reset();const offerImage=$('jojoPpvImage');if(offerImage){offerImage.dataset.autoImageUrl='';offerImage.dataset.manualImage='false';}syncNewProductMode();await load();
+      form.reset();const offerImage=$('jojoPpvImage');if(offerImage){offerImage.dataset.autoImageUrl='';offerImage.dataset.manualImage='false';}syncNewProductMode();await load();
       const baseStatus=price===0
         ? (billing==='subscription'?'Plano de assinatura gratuito criado. Vincule-o aos shows no cadastro de cada evento.':'Oferta gratuita criada. Qualquer membro ativo da JOJO Library poderá liberar o acesso sem PIX.')
         : (billing==='subscription'?'Assinatura criada. Agora cadastre os eventos e marque este plano nas assinaturas ativas.':'Oferta criada e vinculada à programação.');
@@ -457,7 +462,7 @@ Ela sairá do catálogo e não poderá receber novas compras. O histórico de pe
       $('jojoPpvProductDialog').close();await load();status('Oferta atualizada.');
     }catch(e){$('jojoPpvProductEditFeedback').textContent=e.message}finally{b.disabled=false}
   });
-  $('jojoPpvProductDialog')?.addEventListener('close',()=>{editProductId='';$('jojoPpvProductEditForm').reset()});
+  $('jojoPpvProductDialog')?.addEventListener('close',()=>{editProductId='';$('jojoPpvProductEditForm')?.reset()});
 
   $('jojoPpvGrantsRows')?.addEventListener('click',async event=>{const b=event.target.closest('[data-revoke-grant]');if(!b)return;if(!confirm('Revogar este acesso PPV? O histórico será preservado.'))return;try{await request('/api/library/ppv-admin/grants/revoke',{method:'POST',body:JSON.stringify({grant_id:b.dataset.revokeGrant})});await load();status('Acesso revogado.')}catch(e){status(e.message,true)}});
   $('jojoPpvSessionsRows')?.addEventListener('click',async event=>{const b=event.target.closest('[data-revoke-session]');if(!b)return;if(!confirm('Encerrar esta sessão JOJO WATCH? O usuário precisará abrir o evento novamente.'))return;b.disabled=true;try{await request('/api/library/ppv-admin/sessions/revoke',{method:'POST',body:JSON.stringify({session_id:b.dataset.revokeSession})});await load();status('Sessão encerrada.')}catch(e){status(e.message,true);b.disabled=false}});

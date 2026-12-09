@@ -62,3 +62,17 @@ test('admin can opt into a message when saving events, offers, and manual access
   assert.match(admin, /sendOptionalInbox\('jojoPpvProductForm'/);
   assert.match(admin, /sendOptionalInbox\('jojoPpvGrantForm'/);
 });
+
+
+test('inbox admin composers use valid DOM insertion and keep form references across await', () => {
+  assert.ok(admin.includes("const actionRow=submit?.closest('.dialog-actions')"));
+  assert.ok(admin.includes("else if(submit?.parentNode)submit.parentNode.insertBefore(wrap,submit)"));
+  assert.ok(!admin.includes("form.insertBefore(wrap,submit)"));
+  assert.ok(admin.includes("const form=event.currentTarget;"));
+  assert.ok(admin.includes("form.reset();const offerImage"));
+  assert.ok(account.includes("var form=event.currentTarget;"));
+  assert.ok(account.includes("form.reset();jojoInboxTargetChanged()"));
+  assert.ok(!account.includes("event.currentTarget.reset()"));
+  assert.ok(admin.includes("$('jojoPpvEventForm')?.reset()"));
+  assert.ok(admin.includes("$('jojoPpvProductEditForm')?.reset()"));
+});
