@@ -106,6 +106,72 @@
   function eventTimeInput(event){return event?.event_starts_at?toInput(event.event_starts_at).slice(11,16):'';}
   function setOfferEventDateTime(prefix,event){const date=$(prefix+'Date'),time=$(prefix+'Time');if(date)date.value=eventDateInput(event);if(time)time.value=eventTimeInput(event);}
   function status(message, bad=false) { const el=$('jojoPpvAdminStatus'); if(el){el.textContent=message;el.dataset.error=bad?'true':'false';} }
+  function buildOfferInboxDraft(){
+    const name=(String($('jojoPpvProductName')?.value||'').trim()||'Nova oferta JOJO Library').slice(0,180);
+    const billing=String($('jojoPpvBilling')?.value||'single');
+    const subscription=billing==='subscription';
+    const eventId=String($('jojoPpvProductEvent')?.value||'');
+    const selectedEvent=state.events.find(item=>String(item.event_id)===eventId);
+    const company=String(selectedEvent?.company||'').trim().slice(0,60);
+    const show=String(selectedEvent?.show_name||'').trim().slice(0,100);
+    const eventTitle=String(selectedEvent?.title||selectedEvent?.event_title||'').trim().slice(0,180);
+    const date=String($('jojoPpvProductEventDate')?.value||'');
+    const time=String($('jojoPpvProductEventTime')?.value||'');
+    let schedule='Data e horário ainda não informados';
+    if(date&&time){
+      const parsed=new Date(date+'T'+time+':00-03:00');
+      if(!Number.isNaN(parsed.getTime()))schedule=parsed.toLocaleString('pt-BR',{dateStyle:'full',timeStyle:'short',timeZone:'America/Sao_Paulo'})+' (Brasília)';
+    }else if(date){
+      const parsed=new Date(date+'T12:00:00-03:00');
+      if(!Number.isNaN(parsed.getTime()))schedule=parsed.toLocaleDateString('pt-BR',{dateStyle:'long',timeZone:'America/Sao_Paulo'});
+    }
+    const rawPrice=String($('jojoPpvPrice')?.value||'').trim();
+    const price=Number(rawPrice.replace(/\s/g,'').replace(',','.'));
+    const priceLabel=rawPrice&&Number.isFinite(price)
+      ?new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(price)
+      :'Preço ainda não informado';
+    const days=String($('jojoPpvDays')?.value||'').trim();
+    const months=String($('jojoPpvMonths')?.value||'1').trim();
+    const validity=subscription
+      ?(months?months+' '+(months==='1'?'mês':'meses'):'Duração a confirmar')
+      :(days?days+' '+(days==='1'?'dia':'dias'):'Sem expiração');
+    const description=String($('jojoPpvProductDescription')?.value||'').trim().slice(0,500)
+      ||(subscription?'Confira na Loja os eventos incluídos neste plano.':(eventTitle?'Acesso individual ao evento '+eventTitle+'.':'Acesso individual conforme os detalhes da oferta na Loja.'));
+    const title=('🛍️ Nova oferta: '+name).slice(0,100);
+    const body=[
+      'A JOJO Library publicou uma nova '+(subscription?'assinatura':'oferta de compra única')+'.',
+      '',
+      '🛍️ OFERTA: '+name,
+      '💳 TIPO: '+(subscription?'Assinatura':'Compra única'),
+      ...(!subscription&&eventTitle?['🎟️ EVENTO: '+eventTitle]:[]),
+      ...(!subscription&&company?['🏢 EMPRESA: '+company.toUpperCase()]:[]),
+      ...(!subscription&&show?['📺 SHOW / MARCA: '+show]:[]),
+      ...(!subscription?['📅 DATA E HORÁRIO (BRASÍLIA): '+schedule]:[]),
+      '💰 PREÇO: '+priceLabel+(rawPrice&&price===0?' · GRATUITO':''),
+      '⌛ VALIDADE: '+validity,
+      '📦 O QUE VOCÊ RECEBE: '+description,
+      '',
+      'Acesse a aba Loja da JOJO Library para conferir os detalhes e contratar esta oferta.'
+    ].join('\n').slice(0,1200);
+    return {title,body};
+  }
+  function refreshInboxComposerDraft(formId, force=false){
+    const wrap=$(formId)?.querySelector('[data-jojo-inbox-composer]');
+    if(!wrap)return;
+    const title=wrap.querySelector('[data-inbox-title]');
+    const body=wrap.querySelector('[data-inbox-body]');
+    if(!title||!body)return;
+    const draft=buildOfferInboxDraft();
+    const syncField=(field,value)=>{
+      const previous=String(field.dataset.inboxGenerated||field.dataset.inboxDefault||'');
+      const current=String(field.value||'');
+      if(force||!current||current===previous||current===String(field.dataset.inboxDefault||''))field.value=value;
+      field.dataset.inboxGenerated=value;
+    };
+    syncField(title,draft.title);
+    syncField(body,draft.body);
+  }
+
   function installInboxComposer(formId, key, titleDefault, bodyDefault, forcedMember=false){
     const form=$(formId);if(!form||form.querySelector('[data-jojo-inbox-composer]'))return;
     const wrap=document.createElement('section');wrap.className='jojoPpvInboxOptions';wrap.dataset.jojoInboxComposer=key;
@@ -122,7 +188,14 @@
     const targetLabel=document.createElement('label');targetLabel.textContent=forcedMember?'Destinatário: membro que recebeu a cortesia':'Destinatários';targetLabel.append(type);
     if(forcedMember){type.replaceChildren(new Option('Somente o membro selecionado','member'));type.disabled=true;}
     fields.append(targetLabel,companyLabel,title,body);
-    const sync=()=>{fields.hidden=!toggle.checked;companyLabel.hidden=type.value!=='favorite_company';};
+    if(key==='product'){
+      const generate=document.createElement('button');
+      generate.type='button';generate.textContent='↻ Gerar mensagem com os dados atuais';
+      generate.style.cssText='justify-self:start;padding:8px 11px;border:1px solid #806b42;border-radius:7px;background:#30263d;color:#f3d78c;font-weight:700;cursor:pointer';
+      generate.addEventListener('click',()=>refreshInboxComposerDraft(formId,true));
+      fields.append(generate);
+    }
+    const sync=()=>{fields.hidden=!toggle.checked;companyLabel.hidden=type.value!=='favorite_company';if(toggle.checked&&key==='product')refreshInboxComposerDraft(formId);};
     toggle.addEventListener('change',sync);type.addEventListener('change',sync);
     wrap.append(toggleLabel,fields);
     const submit=form.querySelector('[type=submit]');
@@ -157,6 +230,13 @@
         actionUrl='https://jojomds11.github.io/wrestling-chronology-feed/';
         actionLabel=hasOffer?'Ver evento e comprar':'Ver evento na JOJO Library';
       }
+      if(kind==='offer'){
+        const draft=buildOfferInboxDraft();
+        smartTitle=draft.title;
+        smartBody=draft.body;
+        actionUrl='https://jojomds11.github.io/wrestling-chronology-feed/';
+        actionLabel='Abrir Loja da JOJO Library';
+      }
       if(kind==='grant'){
         const grantEventId=String($('jojoPpvGrantEvent')?.value||'');
         const grantEvent=state.events.find(e=>String(e.event_id)===grantEventId);
@@ -190,8 +270,8 @@
       const bodyField=wrap.querySelector('[data-inbox-body]');
       const titleValue=String(titleField?.value||'').trim();
       const bodyValue=String(bodyField?.value||'').trim();
-      const titleIsCustom=!!titleValue&&titleValue!==String(titleField?.dataset.inboxDefault||'');
-      const bodyIsCustom=!!bodyValue&&bodyValue!==String(bodyField?.dataset.inboxDefault||'');
+      const titleIsCustom=!!titleValue&&titleValue!==String(titleField?.dataset.inboxGenerated||titleField?.dataset.inboxDefault||'');
+      const bodyIsCustom=!!bodyValue&&bodyValue!==String(bodyField?.dataset.inboxGenerated||bodyField?.dataset.inboxDefault||'');
       const result=await window.__jojoInboxSend({title:titleIsCustom?titleValue:smartTitle,
         body:bodyIsCustom?bodyValue:smartBody,kind,action_url:actionUrl,action_label:actionLabel,
         target_type:forcedMemberId?'member':(target?.value||'all'),
@@ -315,12 +395,19 @@
     event.preventDefault();const b=event.submitter;b.disabled=true;
     try{
       if(!selectedGrantMember)throw Error('Selecione um membro da lista.');
-      await request('/api/library/ppv-admin/grants/create',{method:'POST',body:JSON.stringify({
+      const sendNotification=$('jojoPpvGrantSendNotice')?.checked===true;
+      const grantResult=await request('/api/library/ppv-admin/grants/create',{method:'POST',body:JSON.stringify({
         member_id:selectedGrantMember.id,member_name:selectedGrantMember.name,
-        event_id:$('jojoPpvGrantEvent').value,valid_until:null,note:'Cortesia administrativa concedida pelo painel JOJO Library'
+        event_id:$('jojoPpvGrantEvent').value,valid_until:null,note:'Cortesia administrativa concedida pelo painel JOJO Library',
+        send_notification:sendNotification
       })});
       $('jojoPpvGrantDialog').close();await load();
-      status('Acesso concedido a '+selectedGrantMember.name+'. Uma única notificação detalhada foi enviada automaticamente para a caixa do membro.');
+      const notificationStatus=!sendNotification
+        ?' Nenhuma mensagem foi enviada, conforme sua escolha.'
+        :(grantResult.notification_sent
+          ?' A mensagem detalhada foi enviada para a caixa de entrada do membro.'
+          :' A cortesia foi concedida, mas o envio da mensagem não foi confirmado.');
+      status('Acesso concedido a '+selectedGrantMember.name+'.'+notificationStatus);
     }catch(e){$('jojoPpvGrantFeedback').textContent=e.message}finally{b.disabled=false}
   });
   $('jojoPpvAuditFilter')?.addEventListener('change',renderGrants);
@@ -333,7 +420,9 @@
     const b=event.target.closest('[data-grant-member]');if(!b)return;
     selectedGrantMember=members.find(m=>String(m.id)===b.dataset.grantMember);if(!selectedGrantMember)return;
     $('jojoPpvGrantMemberLabel').textContent=`${selectedGrantMember.name} · ${selectedGrantMember.id}`;
-    $('jojoPpvGrantFeedback').textContent='';$('jojoPpvGrantEvent').value='';$('jojoPpvGrantDialog').showModal();
+    $('jojoPpvGrantFeedback').textContent='';$('jojoPpvGrantEvent').value='';
+    if($('jojoPpvGrantSendNotice'))$('jojoPpvGrantSendNotice').checked=false;
+    $('jojoPpvGrantDialog').showModal();
   });
   function syncNewProductMode(){
     const billing=$('jojoPpvBilling');
@@ -364,6 +453,7 @@
   syncNewProductMode();
 
   installInboxComposer('jojoPpvProductForm','product','Nova oferta JOJO Library','Uma nova oferta foi publicada na JOJO Library. Confira a aba Loja.');
+  refreshInboxComposerDraft('jojoPpvProductForm');
   $('jojoPpvProductForm')?.addEventListener('submit',async event=>{
     const form=event.currentTarget;
     event.preventDefault();const b=event.submitter;if(b)b.disabled=true;
@@ -407,8 +497,9 @@
       status(baseStatus+inboxNote,inboxNote.startsWith(' Atenção:'));
     }catch(e){status(e.message,true)}finally{if(b)b.disabled=false}
   });
-  ['jojoPpvProductName','jojoPpvProductEvent','jojoPpvProductEventDate','jojoPpvProductEventTime','jojoPpvPrice','jojoPpvDays','jojoPpvMonths','jojoPpvProductDescription','jojoPpvImage'].forEach(id=>{
-    $(id)?.addEventListener('input',updateProductPreview);$(id)?.addEventListener('change',updateProductPreview);
+  ['jojoPpvProductName','jojoPpvBilling','jojoPpvProductEvent','jojoPpvProductEventDate','jojoPpvProductEventTime','jojoPpvPrice','jojoPpvDays','jojoPpvMonths','jojoPpvProductDescription','jojoPpvImage'].forEach(id=>{
+    $(id)?.addEventListener('input',()=>{updateProductPreview();refreshInboxComposerDraft('jojoPpvProductForm');});
+    $(id)?.addEventListener('change',()=>{updateProductPreview();refreshInboxComposerDraft('jojoPpvProductForm');});
   });
   $('jojoPpvImage')?.addEventListener('input',()=>{
     const input=$('jojoPpvImage');
@@ -419,7 +510,7 @@
     syncOfferImageFromEvent(e);
     setOfferEventDateTime('jojoPpvProductEvent',e);
     renderOfferEventCoverage(e,false);
-    updateProductPreview();
+    updateProductPreview();refreshInboxComposerDraft('jojoPpvProductForm');
   });
 
   $('jojoPpvEventsRows')?.addEventListener('click',async event=>{
