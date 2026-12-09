@@ -305,7 +305,9 @@ test('rich CAGEMATCH clipboard keeps the individual Matchguide link instead of c
 test('notes-only import accepts plain text without fight URLs and never borrows the event reference', async () => {
   const fs = await import('node:fs/promises');
   const js = await fs.readFile(new URL('../assets/push2fast/card-admin-rc5.js', import.meta.url), 'utf8');
-  assert.match(js, /const sourceUrl=isNotesOnly\?'':selectedSource\(parsedMatches\)/);
+  assert.match(js, /const sourceUrl=selectedSource\(parsedMatches\)/);
+  assert.match(js, /if\(isNotesOnly\)\{[\s\S]*?if\(exactRef\)\{match\.cageSource=exactRef;match\.source=exactRef;\}[\s\S]*?return match;/);
+  assert.match(js, /sourceValue=sourceUrl\|\|sourceValue/);
   assert.doesNotMatch(js, /missingFightReferences/);
   assert.match(js, /Referência CAGEMATCH desta luta/);
   assert.match(js, /const exactRef=exactCagematchMatchReference\(match\.cageSource\)\|\|exactCagematchMatchReference\(match\.source\)/);
