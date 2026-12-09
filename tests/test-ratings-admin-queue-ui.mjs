@@ -54,12 +54,12 @@ test('all entry-point imports and the page use the new cache version', () => {
   assert.ok(adminEntry.includes("cards-admin-rc7.js?v=20261208ratingsonly2"));
   assert.ok(notes.includes("admin-mega21.js?v=20261207cagematchstats2"));
   assert.ok(core.includes("admin1937.js?v=20261208ratingsonly2"));
-  assert.ok(core.includes("account.js?v=20261209inbox2"));
+  assert.ok(core.includes("account.js?v=20261209inbox3"));
   assert.ok(core.includes("community.js?v=20261208cardnotesbutton8"));
   assert.ok(community.includes("card-admin-rc5.js?v=20261208cardnotesbutton8"));
   assert.ok(notes.includes("admin-mega21.js?v=20261207cagematchstats2"));
-  assert.ok(index.includes("core.js?v=20261209inbox2"));
-  assert.ok(index.includes("ppv-admin.js?v=20261209inbox2"));
+  assert.ok(index.includes("core.js?v=20261209inbox3"));
+  assert.ok(index.includes("ppv-admin.js?v=20261209inbox3"));
   assert.ok(index.includes("ratings-rc9.css?v=20261207cagematchbatch2"));
 });
 

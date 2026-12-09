@@ -12,7 +12,7 @@ import {create_player} from './player.js?v=20261208eventdelete1';
 import {create_catalogue} from './catalogue.js?v=20261207cagematchfix1';
 import {create_editor_audit} from './editor-audit.js?v=20261208bilibiliBV2';
 import {create_live} from './live.js?v=20261207storegarimpo53';
-import {create_account} from './account.js?v=20261209inbox2';
+import {create_account} from './account.js?v=20261209inbox3';
 import {create_community} from './community.js?v=20261208cardnotesbutton8';
 
 (function(){'use strict';

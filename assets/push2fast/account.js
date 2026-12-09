@@ -268,22 +268,30 @@ function jojoInboxRender(rows){
   empty.append(icon,heading,hint);root.append(empty);return;
  }
  visible.forEach(function(message){
-  var item=document.createElement('article');item.className='jojo-inbox-message'+(message.read_at?'':' unread');item.dataset.unread=String(!message.read_at);
+  var item=document.createElement('article');item.className='jojo-inbox-message'+(message.read_at?'':' unread');
   var head=document.createElement('div');head.className='jojo-inbox-message-head';
   var meta=document.createElement('div');meta.className='jojo-inbox-message-meta';
   var kind=document.createElement('span');kind.className='jojo-inbox-message-kind';
-  var labels={general:'ADMIN',event:'EVENTO',grant:'ACESSO',offer:'OFERTA',product:'OFERTA',purchase:'PPV',system:'SISTEMA'};
+  var labels={general:'ADMIN',event:'EVENTO',grant:'ACESSO',access:'ACESSO',offer:'OFERTA',product:'OFERTA',purchase:'PPV',sale:'COMPRA',system:'SISTEMA'};
   kind.textContent=labels[String(message.kind||'general').toLowerCase()]||'AVISO';
   var time=document.createElement('span');time.textContent=jojoInboxTime(message.created_at);
   meta.append(kind,time);head.append(meta);
+  var controls=document.createElement('div');controls.className='jojo-inbox-message-actions';
   if(!message.read_at){
-   var button=document.createElement('button');button.className='jojo-inbox-mark-read';button.type='button';button.textContent='Marcar como lida';
-   button.onclick=async function(){button.disabled=true;try{await (0,__jojoRuntime.jojoAccount)('inbox_mark_read',{ids:[message.id]});await jojoInboxLoad()}catch(e){button.disabled=false;(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('jojoInboxStatus'),e.message)}};
-   head.append(button);
+   var read=document.createElement('button');read.className='jojo-inbox-mark-read';read.type='button';read.textContent='Marcar como lida';
+   read.onclick=async function(){read.disabled=true;try{await (0,__jojoRuntime.jojoAccount)('inbox_mark_read',{ids:[message.id]});await jojoInboxLoad()}catch(e){read.disabled=false;(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('jojoInboxStatus'),e.message)}};
+   controls.append(read);
   }
+  var remove=document.createElement('button');remove.className='jojo-inbox-delete';remove.type='button';remove.textContent='🗑 Excluir';
+  remove.onclick=async function(){if(!confirm('Excluir esta mensagem da sua caixa?'))return;remove.disabled=true;try{await (0,__jojoRuntime.jojoAccount)('inbox_delete',{ids:[message.id]});await jojoInboxLoad()}catch(e){remove.disabled=false;(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('jojoInboxStatus'),e.message)}};
+  controls.append(remove);head.append(controls);
   var title=document.createElement('strong');title.textContent=message.title||'Mensagem JOJO';
   var body=document.createElement('p');body.textContent=message.body||'';
-  item.append(head,title,body);root.append(item);
+  item.append(head,title,body);
+  if(message.action_url&&/^https:\/\//i.test(message.action_url)){
+   var link=document.createElement('a');link.className='jojo-inbox-cta';link.href=message.action_url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=message.action_label||'Abrir';item.append(link);
+  }
+  root.append(item);
  });
 }
 async function jojoInboxLoad(){
@@ -291,6 +299,35 @@ async function jojoInboxLoad(){
  if(status)status.textContent='Carregando mensagens…';
  try{var d=await (0,__jojoRuntime.jojoAccount)('inbox_list',{limit:100});jojoInboxRender(d.messages||[]);jojoInboxSetBadge(d.unread_count);if(status)status.textContent=(Number(d.unread_count)||0)+' mensagem(ns) não lida(s).';var counter=(0,__jojoRuntime.$)('jojoInboxUnreadCounter');if(counter)counter.textContent=(Number(d.unread_count)||0)+' não lidas';}
  catch(e){if(status)status.textContent=e.message;if(rows)rows.replaceChildren()}
+}
+async function jojoInboxLoadSent(){
+ var root=(0,__jojoRuntime.$)('jojoInboxSentRows'),status=(0,__jojoRuntime.$)('jojoInboxSentStatus');if(!root)return;
+ root.replaceChildren();if(status)status.textContent='Carregando enviadas…';
+ try{
+  var d=await (0,__jojoRuntime.jojoAccount)('inbox_sent');
+  (d.messages||[]).forEach(function(message){
+   var item=document.createElement('article');item.className='jojo-inbox-message'+(message.withdrawn_at?' withdrawn':'');
+   var head=document.createElement('div');head.className='jojo-inbox-message-head';
+   var meta=document.createElement('div');meta.className='jojo-inbox-message-meta';
+   var kind=document.createElement('span');kind.className='jojo-inbox-message-kind';kind.textContent=String(message.kind||'general').toUpperCase();
+   var time=document.createElement('span');time.textContent=jojoInboxTime(message.created_at);
+   meta.append(kind,time);head.append(meta);
+   var state=document.createElement('span');state.className='jojo-inbox-delivery-state';
+   state.textContent=message.withdrawn_at?'CANCELADA':(Number(message.read_count||0)+' de '+Number(message.recipients||0)+' lida(s)');
+   head.append(state);
+   var title=document.createElement('strong');title.textContent=message.title||'Mensagem JOJO';
+   var body=document.createElement('p');body.textContent=message.body||'';
+   item.append(head,title,body);
+   if(!message.withdrawn_at){
+    var cancel=document.createElement('button');cancel.className='jojo-inbox-withdraw';cancel.type='button';cancel.textContent='Cancelar e retirar de todas as caixas';
+    cancel.onclick=async function(){if(!confirm('Cancelar esta mensagem e removê-la da caixa de todos os destinatários, mesmo de quem ainda não leu?'))return;cancel.disabled=true;try{await (0,__jojoRuntime.jojoAccount)('inbox_withdraw',{id:message.id});await jojoInboxLoadSent();await jojoInboxRefreshBadge()}catch(e){cancel.disabled=false;if(status)status.textContent=e.message}};
+    item.append(cancel);
+   }
+   root.append(item);
+  });
+  if(!root.childElementCount){var empty=document.createElement('div');empty.className='jojo-inbox-empty';empty.textContent='Você ainda não enviou mensagens.';root.append(empty)}
+  if(status)status.textContent=(d.messages||[]).length+' mensagem(ns) enviada(s).';
+ }catch(e){if(status)status.textContent=e.message}
 }
 async function jojoInboxLoadAdminTargets(){
  var select=(0,__jojoRuntime.$)('jojoInboxTargetMember');if(!select||select.dataset.loaded==='1')return;
@@ -308,6 +345,9 @@ function jojoInitInbox(){
  open.onclick=async function(){if(!__jojoRuntime.jojoMemberSession?.token)return;dialog.showModal();await jojoInboxLoad();};
  (0,__jojoRuntime.$)('jojoInboxClose').onclick=function(){dialog.close()};
  (0,__jojoRuntime.$)('jojoInboxRefresh').onclick=()=>jojoInboxLoad();
+ var receivedTab=(0,__jojoRuntime.$)('jojoInboxReceivedTab'),sentTab=(0,__jojoRuntime.$)('jojoInboxSentTab');
+ if(receivedTab)receivedTab.onclick=function(){(0,__jojoRuntime.$)('jojoInboxRows').hidden=false;(0,__jojoRuntime.$)('jojoInboxSentRows').hidden=true;(0,__jojoRuntime.$)('jojoInboxStatus').hidden=false;(0,__jojoRuntime.$)('jojoInboxSentStatus').hidden=true;receivedTab.classList.add('is-active');sentTab?.classList.remove('is-active');jojoInboxLoad()};
+ if(sentTab)sentTab.onclick=function(){(0,__jojoRuntime.$)('jojoInboxRows').hidden=true;(0,__jojoRuntime.$)('jojoInboxSentRows').hidden=false;(0,__jojoRuntime.$)('jojoInboxStatus').hidden=true;(0,__jojoRuntime.$)('jojoInboxSentStatus').hidden=false;sentTab.classList.add('is-active');receivedTab?.classList.remove('is-active');jojoInboxLoadSent()};
  ['jojoInboxFilterAll','jojoInboxFilterUnread'].forEach(function(id){var button=(0,__jojoRuntime.$)(id);if(button)button.onclick=function(){jojoInboxSetFilter(id==='jojoInboxFilterUnread'?'unread':'all')}});
  (0,__jojoRuntime.$)('jojoInboxSendForm').onsubmit=async function(event){
   var form=event.currentTarget;
@@ -318,7 +358,7 @@ function jojoInitInbox(){
   finally{button.disabled=false}
  };
  (0,__jojoRuntime.$)('jojoInboxTargetType').onchange=jojoInboxTargetChanged;
- var admin=(0,__jojoRuntime.jojoIsAdmin)();dialog.classList.toggle('has-admin',admin);(0,__jojoRuntime.$)('jojoInboxAdmin').hidden=!admin;
+ var admin=(0,__jojoRuntime.jojoIsAdmin)();if(sentTab)sentTab.hidden=!admin;dialog.classList.toggle('has-admin',admin);(0,__jojoRuntime.$)('jojoInboxAdmin').hidden=!admin;
  if(admin)jojoInboxLoadAdminTargets().catch(function(error){(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('jojoInboxAdminStatus'),error.message)});
  jojoInboxSetBadge(0);
  dialog.addEventListener('close',function(){(0,__jojoRuntime.$)('jojoInboxRows').replaceChildren();jojoInboxSetFilter('all')});
