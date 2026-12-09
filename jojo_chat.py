@@ -105,7 +105,131 @@ def connect():
     )""")
     db.execute('CREATE INDEX IF NOT EXISTS historical_submitted_candidates_updated_idx ON historical_submitted_candidates(updated_at DESC)')
     db.execute('CREATE TABLE IF NOT EXISTS historical_submitted_seed(id INTEGER PRIMARY KEY CHECK(id=1), seeded_at INTEGER NOT NULL)')
+    # JOJO INBOX V1 — internal notifications shared by the website and TV.
+    db.execute("""CREATE TABLE IF NOT EXISTS member_preferences_state(
+        member_id TEXT PRIMARY KEY REFERENCES members(id) ON DELETE CASCADE,
+        updated_at INTEGER NOT NULL
+    )""")
+    db.execute("""CREATE TABLE IF NOT EXISTS member_favorite_companies(
+        member_id TEXT NOT NULL REFERENCES members(id) ON DELETE CASCADE,
+        company_code TEXT NOT NULL,
+        PRIMARY KEY(member_id, company_code)
+    )""")
+    db.execute("""CREATE TABLE IF NOT EXISTS member_favorite_shows(
+        member_id TEXT NOT NULL REFERENCES members(id) ON DELETE CASCADE,
+        show_code TEXT NOT NULL,
+        PRIMARY KEY(member_id, show_code)
+    )""")
+    db.execute("""CREATE TABLE IF NOT EXISTS member_inbox_messages(
+        id TEXT PRIMARY KEY,
+        title TEXT NOT NULL,
+        body TEXT NOT NULL,
+        kind TEXT NOT NULL DEFAULT 'general',
+        target_type TEXT NOT NULL,
+        target_value TEXT NOT NULL DEFAULT '',
+        sender_id TEXT REFERENCES members(id) ON DELETE SET NULL,
+        created_at INTEGER NOT NULL,
+        external_ref TEXT UNIQUE
+    )""")
+    db.execute("""CREATE TABLE IF NOT EXISTS member_inbox_recipients(
+        message_id TEXT NOT NULL REFERENCES member_inbox_messages(id) ON DELETE CASCADE,
+        member_id TEXT NOT NULL REFERENCES members(id) ON DELETE CASCADE,
+        delivered_at INTEGER NOT NULL,
+        read_at INTEGER,
+        PRIMARY KEY(message_id, member_id)
+    )""")
+    db.execute('CREATE INDEX IF NOT EXISTS member_inbox_recipient_unread_idx ON member_inbox_recipients(member_id, read_at, delivered_at DESC)')
+    db.execute('CREATE INDEX IF NOT EXISTS member_inbox_message_created_idx ON member_inbox_messages(created_at DESC)')
+
     db.commit(); return db
+
+
+def inbox_clean_text(value, limit, label):
+    if not isinstance(value, str):
+        raise ValueError(label + ' inválido')
+    value = value.strip()
+    if not 1 <= len(value) <= limit or any(ord(ch) < 32 and ch not in '\\n\\t' for ch in value):
+        raise ValueError(label + ' deve ter de 1 a %d caracteres' % limit)
+    return value
+
+
+def inbox_code_list(values, limit=24):
+    if not isinstance(values, list) or len(values) > limit:
+        raise ValueError('Lista de favoritos inválida')
+    result = []
+    for value in values:
+        if not isinstance(value, str):
+            continue
+        code = re.sub(r'[^a-z0-9_-]', '', value.strip().lower())[:40]
+        if code and code not in result:
+            result.append(code)
+    return result
+
+
+def inbox_create_message(db, title, body, kind, target_type, target_value, sender_id, now, external_ref=None):
+    if external_ref:
+        previous = db.execute('SELECT id FROM member_inbox_messages WHERE external_ref=?', (external_ref,)).fetchone()
+        if previous:
+            count = db.execute('SELECT COUNT(*) FROM member_inbox_recipients WHERE message_id=?', (previous['id'],)).fetchone()[0]
+            return {'id': previous['id'], 'recipients': int(count), 'already': True}
+
+    if target_type == 'all':
+        targets = db.execute('SELECT id FROM members WHERE active=1 ORDER BY id').fetchall()
+    elif target_type == 'member':
+        member = db.execute('SELECT id FROM members WHERE id=? AND active=1', (target_value,)).fetchone()
+        targets = [member] if member else []
+    elif target_type == 'favorite_company':
+        targets = db.execute("""SELECT DISTINCT m.id FROM members m
+            JOIN member_favorite_companies f ON f.member_id=m.id
+            WHERE m.active=1 AND lower(f.company_code)=lower(?)
+            ORDER BY m.id""", (target_value,)).fetchall()
+    elif target_type == 'subscription_plan':
+        raise ValueError('O filtro de assinaturas ficará disponível quando os planos e os vínculos ativos forem conectados à conta JOJO.')
+    else:
+        raise ValueError('Filtro de destinatários inválido')
+
+    if not targets:
+        raise ValueError('Nenhum membro ativo corresponde a esse filtro.')
+    ident = secrets.token_hex(16)
+    db.execute("""INSERT INTO member_inbox_messages
+        (id,title,body,kind,target_type,target_value,sender_id,created_at,external_ref)
+        VALUES(?,?,?,?,?,?,?,?,?)""",
+        (ident, title, body, kind, target_type, target_value or '', sender_id, now, external_ref))
+    db.executemany("""INSERT INTO member_inbox_recipients(message_id,member_id,delivered_at)
+        VALUES(?,?,?)""", [(ident, target['id'], now) for target in targets])
+    return {'id': ident, 'recipients': len(targets), 'already': False}
+
+
+def inbox_service_send(body):
+    if not isinstance(body, dict):
+        return 400, {'message': 'Pedido inválido'}
+    member_id = body.get('member_id')
+    if not isinstance(member_id, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', member_id):
+        return 400, {'message': 'Membro inválido'}
+    try:
+        title = inbox_clean_text(body.get('title'), 100, 'Título')
+        text = inbox_clean_text(body.get('body'), 1200, 'Mensagem')
+        external_ref = body.get('external_ref')
+        if external_ref is not None:
+            if not isinstance(external_ref, str) or not re.fullmatch(r'[A-Za-z0-9:_-]{1,120}', external_ref):
+                raise ValueError('Referência de mensagem inválida')
+        kind = body.get('kind', 'sale')
+        if kind not in ('sale', 'access', 'offer', 'event', 'general'):
+            raise ValueError('Tipo de mensagem inválido')
+        now = int(time.time())
+        db = connect()
+        try:
+            with db:
+                db.execute('BEGIN IMMEDIATE')
+                result = inbox_create_message(db, title, text, kind, 'member', member_id, None, now, external_ref)
+                return 200, {'success': True, **result}
+        finally:
+            db.close()
+    except ValueError as exc:
+        return 400, {'message': str(exc)}
+    except (OSError, sqlite3.Error):
+        return 503, {'message': 'Caixa de mensagens temporariamente indisponível'}
+
 
 def public(row,now): return dict(id=row['id'],name=row['name'],role=row['role'],avatar=row['avatar'],active=bool(row['active']),online=bool(row['active'] and row['seen']>=now-90),elite=bool(row['member_elite']))
 def rating_preference(db,member):
@@ -1000,6 +1124,73 @@ def request(body,client_ip='local'):
             if action=='logout': db.execute('DELETE FROM member_sessions WHERE hash=?',(digest(body['token']),)); return 200,{}
             if action=='me': return 200,{'member':public(dict(row,seen=now),now),'hideRatings':rating_preference(db,row['id']),'expiresAt':row['expires']*1000}
             if action=='referral_info': return 200,{'referral':referral_info(db,mid)}
+            if action == 'member_preferences_save':
+                companies = inbox_code_list(body.get('companies', []))
+                shows = inbox_code_list(body.get('shows', []))
+                db.execute('DELETE FROM member_favorite_companies WHERE member_id=?', (mid,))
+                db.execute('DELETE FROM member_favorite_shows WHERE member_id=?', (mid,))
+                db.executemany('INSERT INTO member_favorite_companies(member_id,company_code) VALUES(?,?)',
+                    [(mid, code) for code in companies])
+                db.executemany('INSERT INTO member_favorite_shows(member_id,show_code) VALUES(?,?)',
+                    [(mid, code) for code in shows])
+                db.execute('INSERT OR REPLACE INTO member_preferences_state(member_id,updated_at) VALUES(?,?)', (mid, now))
+                return 200, {'success': True, 'companies': companies, 'shows': shows}
+            if action == 'member_preferences_get':
+                saved = db.execute('SELECT 1 FROM member_preferences_state WHERE member_id=?', (mid,)).fetchone() is not None
+                companies = [r['company_code'] for r in db.execute(
+                    'SELECT company_code FROM member_favorite_companies WHERE member_id=? ORDER BY company_code', (mid,))]
+                shows = [r['show_code'] for r in db.execute(
+                    'SELECT show_code FROM member_favorite_shows WHERE member_id=? ORDER BY show_code', (mid,))]
+                return 200, {'success': True, 'saved': saved, 'companies': companies, 'shows': shows}
+            if action == 'inbox_list':
+                limit = body.get('limit', 60)
+                if type(limit) is not int or limit < 1 or limit > 100:
+                    limit = 60
+                rows = db.execute("""SELECT x.id,x.title,x.body,x.kind,x.created_at,r.read_at
+                    FROM member_inbox_recipients r
+                    JOIN member_inbox_messages x ON x.id=r.message_id
+                    WHERE r.member_id=?
+                    ORDER BY x.created_at DESC,x.id DESC LIMIT ?""", (mid, limit)).fetchall()
+                unread = db.execute('SELECT COUNT(*) FROM member_inbox_recipients WHERE member_id=? AND read_at IS NULL', (mid,)).fetchone()[0]
+                return 200, {'success': True, 'messages': [dict(item) for item in rows], 'unread_count': int(unread)}
+            if action == 'inbox_mark_read':
+                ids = body.get('ids', [])
+                if body.get('mark_all') is True:
+                    changed = db.execute('UPDATE member_inbox_recipients SET read_at=? WHERE member_id=? AND read_at IS NULL', (now, mid)).rowcount
+                else:
+                    if not isinstance(ids, list) or len(ids) > 100 or any(not isinstance(x, str) or not re.fullmatch(r'[a-f0-9]{32}', x) for x in ids):
+                        raise ValueError('Lista de mensagens inválida')
+                    changed = 0
+                    for ident in set(ids):
+                        changed += db.execute('UPDATE member_inbox_recipients SET read_at=? WHERE member_id=? AND message_id=? AND read_at IS NULL', (now, mid, ident)).rowcount
+                unread = db.execute('SELECT COUNT(*) FROM member_inbox_recipients WHERE member_id=? AND read_at IS NULL', (mid,)).fetchone()[0]
+                return 200, {'success': True, 'marked': int(changed), 'unread_count': int(unread)}
+            if action == 'inbox_send':
+                if not admin:
+                    return 403, {'message': 'Apenas administradores podem enviar mensagens'}
+                title = inbox_clean_text(body.get('title'), 100, 'Título')
+                text = inbox_clean_text(body.get('body'), 1200, 'Mensagem')
+                target_type = body.get('target_type', 'all')
+                target_value = body.get('target_value', '')
+                if target_type == 'member':
+                    if not isinstance(target_value, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', target_value):
+                        raise ValueError('Selecione um membro válido')
+                elif target_type == 'favorite_company':
+                    if not isinstance(target_value, str) or not re.fullmatch(r'[a-z0-9_-]{1,40}', target_value.lower()):
+                        raise ValueError('Selecione uma empresa favorita válida')
+                    target_value = target_value.lower()
+                elif target_type == 'subscription_plan':
+                    raise ValueError('O filtro de assinaturas ficará disponível quando os vínculos de assinatura estiverem ativos.')
+                elif target_type == 'all':
+                    target_value = ''
+                else:
+                    raise ValueError('Filtro de destinatários inválido')
+                kind = body.get('kind', 'general')
+                if kind not in ('general', 'access', 'offer', 'event', 'grant', 'sale'):
+                    raise ValueError('Tipo de mensagem inválido')
+                result = inbox_create_message(db, title, text, kind, target_type, target_value, mid, now)
+                return 200, {'success': True, **result}
+
             if action=='change_code':
                 old=find_code(db,body.get('currentCode'))
                 if not old or old['id']!=mid: return 403,{'message':'Código atual incorreto'}
@@ -1135,7 +1326,11 @@ def handle(handler):
     except (ValueError, TypeError, UnicodeError, OSError):
         return handler.respond(400, {'message': 'Pedido inválido'})
 
-    if service and (not isinstance(body, dict) or body.get('action') not in ('me', 'list')):
+    if service and isinstance(body, dict) and body.get('action') == 'inbox_system_send':
+        code, data = inbox_service_send(body)
+        return handler.respond(code, data)
+
+    if service and (not isinstance(body, dict) or body.get('action') not in ('me', 'list', 'inbox_list', 'inbox_mark_read', 'member_preferences_get', 'member_preferences_save')):
         return handler.respond(403, {'message': 'Ação não permitida para o serviço PPV'})
 
     try:

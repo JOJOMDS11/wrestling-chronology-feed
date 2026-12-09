@@ -12,7 +12,7 @@ import {create_player} from './player.js?v=20261208eventdelete1';
 import {create_catalogue} from './catalogue.js?v=20261207cagematchfix1';
 import {create_editor_audit} from './editor-audit.js?v=20261208bilibiliBV2';
 import {create_live} from './live.js?v=20261207storegarimpo53';
-import {create_account} from './account.js?v=20261207cagematchfix1';
+import {create_account} from './account.js?v=20261209inbox1';
 import {create_community} from './community.js?v=20261208cardnotesbutton8';
 
 (function(){'use strict';
@@ -723,12 +723,14 @@ jojoResizeAvatar=__jojo_account.jojoResizeAvatar,
 jojoMemberLine=__jojo_account.jojoMemberLine,
 jojoRefreshMembers=__jojo_account.jojoRefreshMembers,
 jojoManage=__jojo_account.jojoManage,
+jojoInboxSend=__jojo_account.jojoInboxSend,
 jojoInitMembers=__jojo_account.jojoInitMembers,
 jl17WatchData=__jojo_account.jl17WatchData,
 jl17Persist=__jojo_account.jl17Persist,
 jl17Measure=__jojo_account.jl17Measure,
 jl17Duration=__jojo_account.jl17Duration,
 jl17ProfileDraw=__jojo_account.jl17ProfileDraw;
+window.__jojoInboxSend=(payload)=>jojoInboxSend(payload);
 const __jojo_community=create_community(__jojoRuntime);
 var jcButton=__jojo_community.jcButton,
 jcField=__jojo_community.jcField,
