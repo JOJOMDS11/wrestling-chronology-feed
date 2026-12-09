@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-08T23:37:52.707879+00:00",
-  "cursor": 7,
+  "generatedAt": "2026-12-09T11:39:13.915521+00:00",
+  "cursor": 8,
   "done": [
     "njpw|1989",
     "njpw|1990",
@@ -8,14 +8,15 @@
     "njpw|1992",
     "njpw|1993",
     "njpw|1994",
-    "njpw|1995"
+    "njpw|1995",
+    "njpw|1996"
   ],
   "progress": {
-    "processed": 7,
+    "processed": 8,
     "total": 104,
     "lastGroup": [
       "njpw",
-      "1995"
+      "1996"
     ]
   },
   "warnings": [],
@@ -124,12 +125,33 @@
       "title": "Battle 7",
       "company": "njpw",
       "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:1996-06-01:world-wrestling-peace-festival",
+      "date": "1996-06-01",
+      "title": "World Wrestling Peace Festival",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:1996-04-29:battle-formation",
+      "date": "1996-04-29",
+      "title": "Battle Formation",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:1996-01-04:wrestling-world",
+      "date": "1996-01-04",
+      "title": "Wrestling World",
+      "company": "njpw",
+      "candidates": []
     }
   ],
   "references": [],
   "dailyPages": {
     "njpw_fan": 3,
-    "SenorLARIATO": 2,
+    "SenorLARIATO": 3,
     "lapida_ph": 2,
     "braunnnie": 2
   },
@@ -1090,6 +1112,456 @@
         "origin": "Dailymotion SenorLARIATO",
         "duration": 1795,
         "scope": "match"
+      },
+      {
+        "title": "Stan Hansen vs Toshiaki Kawada - (AJPW 03/24/94)",
+        "url": "https://www.dailymotion.com/video/x12tery",
+        "platform": "dailymotion",
+        "videoId": "x12tery",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1250,
+        "scope": "match"
+      },
+      {
+        "title": "Jumbo Tsuruta (c) vs Harley Race - (AJPW 08/01/82)",
+        "url": "https://www.dailymotion.com/video/x12hwvm",
+        "platform": "dailymotion",
+        "videoId": "x12hwvm",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1153,
+        "scope": "match"
+      },
+      {
+        "title": "Miracle Violence Connection vs Misawa & Kawada - (07/10/90)",
+        "url": "https://www.dailymotion.com/video/x10xm28",
+        "platform": "dailymotion",
+        "videoId": "x10xm28",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1206,
+        "scope": "match"
+      },
+      {
+        "title": "05. KAI vs Masayuki Kono - (AJPW 06/02/13)",
+        "url": "https://www.dailymotion.com/video/x10wrsm",
+        "platform": "dailymotion",
+        "videoId": "x10wrsm",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 865,
+        "scope": "match"
+      },
+      {
+        "title": "Shinsuke Nakamura (c) vs La Sombra - (CMLL 05/31/13)",
+        "url": "https://www.dailymotion.com/video/x10qxnq",
+        "platform": "dailymotion",
+        "videoId": "x10qxnq",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1483,
+        "scope": "match"
+      },
+      {
+        "title": "04. Ayumi Kurihara vs Aja Kong - (OZ 05/12/13)",
+        "url": "https://www.dailymotion.com/video/x10qcuc",
+        "platform": "dailymotion",
+        "videoId": "x10qcuc",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1560,
+        "scope": "match"
+      },
+      {
+        "title": "03. Yumi Ohka vs Sonoko Kato - (OZ 05/12/13)",
+        "url": "https://www.dailymotion.com/video/x10qck0",
+        "platform": "dailymotion",
+        "videoId": "x10qck0",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1300,
+        "scope": "match"
+      },
+      {
+        "title": "02. Meiko Satomura vs Carlos Amano - (OZ 04/24/13)",
+        "url": "https://www.dailymotion.com/video/x10qbco",
+        "platform": "dailymotion",
+        "videoId": "x10qbco",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 160,
+        "scope": "match"
+      },
+      {
+        "title": "01. Kansai & Toyota vs Hamada & Ohka - (OZ 04/24/13)",
+        "url": "https://www.dailymotion.com/video/x10qb8m",
+        "platform": "dailymotion",
+        "videoId": "x10qb8m",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 212,
+        "scope": "match"
+      },
+      {
+        "title": "Kobashi, Misawa & Akiyama vs Hansen, Taue & Omori - (AJPW 01/31/00)",
+        "url": "https://www.dailymotion.com/video/x10o7mf",
+        "platform": "dailymotion",
+        "videoId": "x10o7mf",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1538,
+        "scope": "match"
+      },
+      {
+        "title": "Ikeda & Ishikawa vs Mashimo & Hashi - (Futen 01/30/11)",
+        "url": "https://www.dailymotion.com/video/xzvh54",
+        "platform": "dailymotion",
+        "videoId": "xzvh54",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1719,
+        "scope": "match"
+      },
+      {
+        "title": "07. Champion Carnival 2013 - FINAL - (AJPW 04/29/13)",
+        "url": "https://www.dailymotion.com/video/xzpfai",
+        "platform": "dailymotion",
+        "videoId": "xzpfai",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1775,
+        "scope": "unknown"
+      },
+      {
+        "title": "02. Go Shiozaki vs KAI - (AJPW 04/29/13)",
+        "url": "https://www.dailymotion.com/video/xzpelw",
+        "platform": "dailymotion",
+        "videoId": "xzpelw",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1373,
+        "scope": "match"
+      },
+      {
+        "title": "Super Tiger vs Yoshiaki Fujiwara - (UWF 12/05/84)",
+        "url": "https://www.dailymotion.com/video/xzny2l",
+        "platform": "dailymotion",
+        "videoId": "xzny2l",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1678,
+        "scope": "match"
+      },
+      {
+        "title": "08. Jun Akiyama vs Masakatsu Funaki - (AJPW 04/27/13)",
+        "url": "https://www.dailymotion.com/video/xzmc4h",
+        "platform": "dailymotion",
+        "videoId": "xzmc4h",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 840,
+        "scope": "match"
+      },
+      {
+        "title": "07. Suwama vs Takao Omori - (AJPW 04/27/13)",
+        "url": "https://www.dailymotion.com/video/xzmbzu",
+        "platform": "dailymotion",
+        "videoId": "xzmbzu",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1111,
+        "scope": "match"
+      },
+      {
+        "title": "06. Go Shiozaki vs Ryota Hama - (AJPW 04/27/13)",
+        "url": "https://www.dailymotion.com/video/xzmbv6",
+        "platform": "dailymotion",
+        "videoId": "xzmbv6",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 932,
+        "scope": "match"
+      },
+      {
+        "title": "05. KAI vs Joe Doering - (AJPW 04/27/13)",
+        "url": "https://www.dailymotion.com/video/xzmbuk",
+        "platform": "dailymotion",
+        "videoId": "xzmbuk",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 511,
+        "scope": "match"
+      },
+      {
+        "title": "04. Seiya Sanada vs Masayuki Kono - (AJPW 04/27/13)",
+        "url": "https://www.dailymotion.com/video/xzmbqw",
+        "platform": "dailymotion",
+        "videoId": "xzmbqw",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 838,
+        "scope": "match"
+      },
+      {
+        "title": "03. Akebono vs KENSO - (AJPW 04/27/13)",
+        "url": "https://www.dailymotion.com/video/xzmbos",
+        "platform": "dailymotion",
+        "videoId": "xzmbos",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1069,
+        "scope": "match"
+      },
+      {
+        "title": "02. Kanemoto, Minoru & Fuke vs Kanemaru, Suzuki & Aoki - (AJPW 04/27/13)",
+        "url": "https://www.dailymotion.com/video/xzmblq",
+        "platform": "dailymotion",
+        "videoId": "xzmblq",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 979,
+        "scope": "match"
+      },
+      {
+        "title": "01. Hayashi, Kondo & Yamato vs HUB, SUSHI & Nakanoue - (AJPW 04/27/13)",
+        "url": "https://www.dailymotion.com/video/xzmbjq",
+        "platform": "dailymotion",
+        "videoId": "xzmbjq",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1053,
+        "scope": "match"
+      },
+      {
+        "title": "08. Yoshinobu Kanemaru (c) vs SUSHI - (AJPW 04/26/13)",
+        "url": "https://www.dailymotion.com/video/xzibrq",
+        "platform": "dailymotion",
+        "videoId": "xzibrq",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1385,
+        "scope": "match"
+      },
+      {
+        "title": "07. Jun Akiyama vs Joe Doering - (AJPW 04/26/13)",
+        "url": "https://www.dailymotion.com/video/xzibpe",
+        "platform": "dailymotion",
+        "videoId": "xzibpe",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 654,
+        "scope": "match"
+      },
+      {
+        "title": "05. Stack of Arms vs Last Revolution - (AJPW 04/26/13)",
+        "url": "https://www.dailymotion.com/video/xzib8m",
+        "platform": "dailymotion",
+        "videoId": "xzib8m",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 518,
+        "scope": "match"
+      },
+      {
+        "title": "04. KENSO vs KAI - (AJPW 04/26/13)",
+        "url": "https://www.dailymotion.com/video/xziaej",
+        "platform": "dailymotion",
+        "videoId": "xziaej",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1317,
+        "scope": "match"
+      },
+      {
+        "title": "03. Masayuki Kono vs Ryota Hama - (AJPW 04/26/13)",
+        "url": "https://www.dailymotion.com/video/xziacj",
+        "platform": "dailymotion",
+        "videoId": "xziacj",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 711,
+        "scope": "match"
+      },
+      {
+        "title": "02. Akebono & Yamato vs Omori & HUB - (AJPW 04/26/13)",
+        "url": "https://www.dailymotion.com/video/xzia73",
+        "platform": "dailymotion",
+        "videoId": "xzia73",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 920,
+        "scope": "match"
+      },
+      {
+        "title": "01. Kanemoto & Nakanoue vs Suzuki & Aoki - (AJPW 04/26/13)",
+        "url": "https://www.dailymotion.com/video/xzia56",
+        "platform": "dailymotion",
+        "videoId": "xzia56",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 826,
+        "scope": "match"
+      },
+      {
+        "title": "07. Kanemoto & Minoru (c) vs Suzuki & Aoki - (AJPW 04/25/13)",
+        "url": "https://www.dailymotion.com/video/xzgub3",
+        "platform": "dailymotion",
+        "videoId": "xzgub3",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1902,
+        "scope": "match"
+      },
+      {
+        "title": "06. Jun Akiyama vs Akebono - (AJPW 04/25/13)",
+        "url": "https://www.dailymotion.com/video/xzgu6x",
+        "platform": "dailymotion",
+        "videoId": "xzgu6x",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 578,
+        "scope": "match"
+      },
+      {
+        "title": "05. Seiya Sanada vs Suwama - (AJPW 04/25/13)",
+        "url": "https://www.dailymotion.com/video/xzgtsy",
+        "platform": "dailymotion",
+        "videoId": "xzgtsy",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1243,
+        "scope": "match"
+      },
+      {
+        "title": "04. Go Shiozaki vs Takao Omori - (AJPW 04/25/13)",
+        "url": "https://www.dailymotion.com/video/xzgtdl",
+        "platform": "dailymotion",
+        "videoId": "xzgtdl",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1478,
+        "scope": "match"
+      },
+      {
+        "title": "03. Joe Doering vs KENSO - (AJPW 04/25/13)",
+        "url": "https://www.dailymotion.com/video/xzgt8u",
+        "platform": "dailymotion",
+        "videoId": "xzgt8u",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 987,
+        "scope": "match"
+      },
+      {
+        "title": "02. KAI, Hayashi, Kondo & Hama vs Funaki, Kono, SUSHI & Nakanoue - (AJPW 04/25/13)",
+        "url": "https://www.dailymotion.com/video/xzgt6b",
+        "platform": "dailymotion",
+        "videoId": "xzgt6b",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 878,
+        "scope": "match"
+      },
+      {
+        "title": "01. Hiroshi Yamato vs Yoshinobu Kanemaru - (AJPW 04/25/13)",
+        "url": "https://www.dailymotion.com/video/xzgt5r",
+        "platform": "dailymotion",
+        "videoId": "xzgt5r",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 719,
+        "scope": "match"
+      },
+      {
+        "title": "07. Suwama vs Ryota Hama - (AJPW 04/24/13)",
+        "url": "https://www.dailymotion.com/video/xzgmh1",
+        "platform": "dailymotion",
+        "videoId": "xzgmh1",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1169,
+        "scope": "match"
+      },
+      {
+        "title": "06. Akebono vs Joe Doering - (AJPW 04/24/13)",
+        "url": "https://www.dailymotion.com/video/xzgmfa",
+        "platform": "dailymotion",
+        "videoId": "xzgmfa",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 534,
+        "scope": "match"
+      },
+      {
+        "title": "05. Sanada & SUSHI vs Akiyama & Kanemaru - (AJPW 04/24/13)",
+        "url": "https://www.dailymotion.com/video/xzglxl",
+        "platform": "dailymotion",
+        "videoId": "xzglxl",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1060,
+        "scope": "match"
+      },
+      {
+        "title": "04. KAI, Kanemoto & Minoru vs Shiozaki, Suzui & Aoki - (AJPW 04/24/13)",
+        "url": "https://www.dailymotion.com/video/xzglm9",
+        "platform": "dailymotion",
+        "videoId": "xzglm9",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1247,
+        "scope": "match"
+      },
+      {
+        "title": "03. Masakatsu Funaki vs KENSO - (AJPW 04/24/13)",
+        "url": "https://www.dailymotion.com/video/xzglcr",
+        "platform": "dailymotion",
+        "videoId": "xzglcr",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1122,
+        "scope": "match"
+      },
+      {
+        "title": "02. Masayuki Kono vs Takao Omori - (AJPW 04/24/13)",
+        "url": "https://www.dailymotion.com/video/xzglac",
+        "platform": "dailymotion",
+        "videoId": "xzglac",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1096,
+        "scope": "match"
+      },
+      {
+        "title": "01. Hayashi & Kondo vs Yamato & Nakanoue - (AJPW 04/24/13)",
+        "url": "https://www.dailymotion.com/video/xzgl88",
+        "platform": "dailymotion",
+        "videoId": "xzgl88",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 869,
+        "scope": "match"
+      },
+      {
+        "title": "07. Jun Akiyama vs KAI - (AJPW 04/21/13)",
+        "url": "https://www.dailymotion.com/video/xzfig3",
+        "platform": "dailymotion",
+        "videoId": "xzfig3",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1262,
+        "scope": "match"
+      },
+      {
+        "title": "06. Masakatsu Funaki vs Akebono - (AJPW 04/21/13/)",
+        "url": "https://www.dailymotion.com/video/xzfiey",
+        "platform": "dailymotion",
+        "videoId": "xzfiey",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 601,
+        "scope": "match"
+      },
+      {
+        "title": "01. Shuji Kondo vs Yasufumi Nakanoue - (AJPW 04/21/13)",
+        "url": "https://www.dailymotion.com/video/xzfhbp",
+        "platform": "dailymotion",
+        "videoId": "xzfhbp",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 587,
+        "scope": "match"
+      },
+      {
+        "title": "07. Suwama vs Masayuki Kono - (AJPW 04/20/13)",
+        "url": "https://www.dailymotion.com/video/xzeo6l",
+        "platform": "dailymotion",
+        "videoId": "xzeo6l",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1478,
+        "scope": "match"
+      },
+      {
+        "title": "06. Masakatsu Funaki vs Joe Doering - (AJPW 04/20/13)",
+        "url": "https://www.dailymotion.com/video/xzeo5i",
+        "platform": "dailymotion",
+        "videoId": "xzeo5i",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 734,
+        "scope": "match"
+      },
+      {
+        "title": "05. Sanada & SUSHI vs Akiyama & Kanemaru - (AJPW 04/20/13)",
+        "url": "https://www.dailymotion.com/video/xzenzf",
+        "platform": "dailymotion",
+        "videoId": "xzenzf",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1050,
+        "scope": "match"
+      },
+      {
+        "title": "04. KENSO, Kanemoto & Minoru vs Shiozaki, Suzuki & Aoki - (AJPW 04/20/13)",
+        "url": "https://www.dailymotion.com/video/xzenr3",
+        "platform": "dailymotion",
+        "videoId": "xzenr3",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1363,
+        "scope": "match"
       }
     ],
     "lapida_ph": [
@@ -1997,7 +2469,7 @@
       }
     ]
   },
-  "profileCursor": 6,
+  "profileCursor": 7,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -4037,6 +4509,552 @@
           "scope": "unknown"
         }
       ]
+    },
+    "NJPW World Wrestling Peace Festival 1996-06-01": {
+      "at": 1796816350.94334,
+      "items": [
+        {
+          "title": "BIG New Japan News! WWE Wrestler RELEASED! | WrestleTalk News May 2018",
+          "url": "https://www.dailymotion.com/video/x6lt2te",
+          "platform": "dailymotion",
+          "videoId": "x6lt2te",
+          "origin": "Dailymotion pesquisa",
+          "duration": 283,
+          "scope": "unknown"
+        },
+        {
+          "title": "You Are a Viking: A Full Year in the Life of a Norse Farmer (History for Sleep)",
+          "url": "https://www.dailymotion.com/video/xc3h5ie",
+          "platform": "dailymotion",
+          "videoId": "xc3h5ie",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3241,
+          "scope": "unknown"
+        },
+        {
+          "title": "6-PACK vs SUIT_ Kissing Strangers!! (Social Experiment)",
+          "url": "https://www.dailymotion.com/video/x899hsj",
+          "platform": "dailymotion",
+          "videoId": "x899hsj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 516,
+          "scope": "match"
+        },
+        {
+          "title": "Picking up Gay Men in West Hollywood… (Social Experiment)",
+          "url": "https://www.dailymotion.com/video/x8966lf",
+          "platform": "dailymotion",
+          "videoId": "x8966lf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 414,
+          "scope": "unknown"
+        },
+        {
+          "title": "How GAY are you",
+          "url": "https://www.dailymotion.com/video/x89542u",
+          "platform": "dailymotion",
+          "videoId": "x89542u",
+          "origin": "Dailymotion pesquisa",
+          "duration": 434,
+          "scope": "unknown"
+        },
+        {
+          "title": "Sorta Straight...",
+          "url": "https://www.dailymotion.com/video/x892325",
+          "platform": "dailymotion",
+          "videoId": "x892325",
+          "origin": "Dailymotion pesquisa",
+          "duration": 528,
+          "scope": "unknown"
+        },
+        {
+          "title": "Male Models Kissing at Magazine Editorial Photoshoot",
+          "url": "https://www.dailymotion.com/video/x8968yf",
+          "platform": "dailymotion",
+          "videoId": "x8968yf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 524,
+          "scope": "unknown"
+        },
+        {
+          "title": "KISSING STRANGERS",
+          "url": "https://www.dailymotion.com/video/x894y3j",
+          "platform": "dailymotion",
+          "videoId": "x894y3j",
+          "origin": "Dailymotion pesquisa",
+          "duration": 457,
+          "scope": "unknown"
+        },
+        {
+          "title": "What Straight Guys do for Money...",
+          "url": "https://www.dailymotion.com/video/x894vl2",
+          "platform": "dailymotion",
+          "videoId": "x894vl2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 519,
+          "scope": "unknown"
+        },
+        {
+          "title": "INSANE UNDERWEAR SHOOT + MALE MODEL WORKOUT!",
+          "url": "https://www.dailymotion.com/video/x899ki6",
+          "platform": "dailymotion",
+          "videoId": "x899ki6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 403,
+          "scope": "unknown"
+        },
+        {
+          "title": "FACE vs BODY! Asking Strangers to Rate me!  What do Girls REALLY want_! (SOCIAL EXPERIMENT)",
+          "url": "https://www.dailymotion.com/video/x899j5a",
+          "platform": "dailymotion",
+          "videoId": "x899j5a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 565,
+          "scope": "match"
+        },
+        {
+          "title": "Hitchhiking in my Underwear!! (SOCIAL EXPERIMENT)",
+          "url": "https://www.dailymotion.com/video/x899fh8",
+          "platform": "dailymotion",
+          "videoId": "x899fh8",
+          "origin": "Dailymotion pesquisa",
+          "duration": 528,
+          "scope": "unknown"
+        },
+        {
+          "title": "SNEAKING into Berlin Fashion Week wearing HIGH HEELS!!",
+          "url": "https://www.dailymotion.com/video/x899ifg",
+          "platform": "dailymotion",
+          "videoId": "x899ifg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 521,
+          "scope": "unknown"
+        },
+        {
+          "title": "What DRUNK MEN do for $1... (Social Experiment)",
+          "url": "https://www.dailymotion.com/video/x8969lk",
+          "platform": "dailymotion",
+          "videoId": "x8969lk",
+          "origin": "Dailymotion pesquisa",
+          "duration": 515,
+          "scope": "unknown"
+        },
+        {
+          "title": "MODEL VS BODYBUILDER! Who gets the Ladies _Boys_!",
+          "url": "https://www.dailymotion.com/video/x899ew8",
+          "platform": "dailymotion",
+          "videoId": "x899ew8",
+          "origin": "Dailymotion pesquisa",
+          "duration": 562,
+          "scope": "match"
+        },
+        {
+          "title": "Mario Adrion: Katy Perry Challenges Shirtless Model To A WALK-OFF! All Hell Breaks Loose!",
+          "url": "https://www.dailymotion.com/video/x8922mj",
+          "platform": "dailymotion",
+          "videoId": "x8922mj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 249,
+          "scope": "unknown"
+        },
+        {
+          "title": "Top 10 Hottest Female Celebrities In The World",
+          "url": "https://www.dailymotion.com/video/x891eey",
+          "platform": "dailymotion",
+          "videoId": "x891eey",
+          "origin": "Dailymotion pesquisa",
+          "duration": 298,
+          "scope": "unknown"
+        },
+        {
+          "title": "He wouldn't stop touching me...Sexual Assault as a Man",
+          "url": "https://www.dailymotion.com/video/x895188",
+          "platform": "dailymotion",
+          "videoId": "x895188",
+          "origin": "Dailymotion pesquisa",
+          "duration": 398,
+          "scope": "unknown"
+        },
+        {
+          "title": "BUDAYA SILAT MUNA (EWA WUNA)",
+          "url": "https://www.dailymotion.com/video/x87dolm",
+          "platform": "dailymotion",
+          "videoId": "x87dolm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 163,
+          "scope": "unknown"
+        },
+        {
+          "title": "10 LAZY BEAUTY HACKS THAT WORK  TRIED AND TESTED",
+          "url": "https://www.dailymotion.com/video/x6hblzm",
+          "platform": "dailymotion",
+          "videoId": "x6hblzm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 516,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "NJPW Battle Formation 1996-04-29": {
+      "at": 1796816350.94334,
+      "items": [
+        {
+          "title": "The Great Muta vs. Jinsei Shinzaki: Battle Formation '96 (4/29/1996) Tokyo Dome",
+          "url": "https://www.dailymotion.com/video/x9mixkq",
+          "platform": "dailymotion",
+          "videoId": "x9mixkq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1371,
+          "scope": "match"
+        },
+        {
+          "title": "Genichiro Tenryu vs Tatsumi Fujinami (NJPW Battle Formation In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbum3ai",
+          "platform": "dailymotion",
+          "videoId": "xbum3ai",
+          "origin": "Dailymotion pesquisa",
+          "duration": 620,
+          "scope": "match"
+        },
+        {
+          "title": "Great Muta vs Jinsei Shinzaki (NJPW Battle Formation In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbum436",
+          "platform": "dailymotion",
+          "videoId": "xbum436",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1371,
+          "scope": "match"
+        },
+        {
+          "title": "Nobuhiko Takada vs Shinya Hashimoto (NJPW Battle Formation In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbum9ji",
+          "platform": "dailymotion",
+          "videoId": "xbum9ji",
+          "origin": "Dailymotion pesquisa",
+          "duration": 949,
+          "scope": "match"
+        },
+        {
+          "title": "04/29  1996 DREAMLAND WHISTLEBLOWER..INTO THE LIGHT",
+          "url": "https://www.dailymotion.com/video/xbvixj",
+          "platform": "dailymotion",
+          "videoId": "xbvixj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 565,
+          "scope": "unknown"
+        },
+        {
+          "title": "JA2 20H : émission du 29 avril 1996",
+          "url": "https://www.dailymotion.com/video/xfblxa",
+          "platform": "dailymotion",
+          "videoId": "xfblxa",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2351,
+          "scope": "unknown"
+        },
+        {
+          "title": "Pierre Dubuc (OpenClassrooms) : OpenClassrooms lève 70 millions d'euros pour accélérer son modèle de formation en ligne - 29/04",
+          "url": "https://www.dailymotion.com/video/x80ygfo",
+          "platform": "dailymotion",
+          "videoId": "x80ygfo",
+          "origin": "Dailymotion pesquisa",
+          "duration": 363,
+          "scope": "unknown"
+        },
+        {
+          "title": "Big Van Vader vs. Shinya Hashimoto (Referee: Lou Thesz)",
+          "url": "https://www.dailymotion.com/video/x7hiiaq",
+          "platform": "dailymotion",
+          "videoId": "x7hiiaq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 904,
+          "scope": "match"
+        },
+        {
+          "title": "Héroes Del Silencio - Maldito Duende (En Vivo MTV Hora Prima 1996)",
+          "url": "https://www.dailymotion.com/video/xi7px2",
+          "platform": "dailymotion",
+          "videoId": "xi7px2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 319,
+          "scope": "unknown"
+        },
+        {
+          "title": "Trabzonspor 3-3 FC Schalke 04 29.10.1996 - 1996-1997 UEFA Cup 2nd Round 2nd Leg",
+          "url": "https://www.dailymotion.com/video/x845f40",
+          "platform": "dailymotion",
+          "videoId": "x845f40",
+          "origin": "Dailymotion pesquisa",
+          "duration": 224,
+          "scope": "unknown"
+        },
+        {
+          "title": "20 ans après, le siège de Sarajevo est encore dans les mémoires",
+          "url": "https://www.dailymotion.com/video/xpxp78",
+          "platform": "dailymotion",
+          "videoId": "xpxp78",
+          "origin": "Dailymotion pesquisa",
+          "duration": 124,
+          "scope": "unknown"
+        },
+        {
+          "title": "L'entraîneur du Martigues Volley Ball Christophe Charroux",
+          "url": "https://www.dailymotion.com/video/x69mgnl",
+          "platform": "dailymotion",
+          "videoId": "x69mgnl",
+          "origin": "Dailymotion pesquisa",
+          "duration": 89,
+          "scope": "unknown"
+        },
+        {
+          "title": "La logistique: un secteur pas si précaire et qui recrute!",
+          "url": "https://www.dailymotion.com/video/x8afl0v",
+          "platform": "dailymotion",
+          "videoId": "x8afl0v",
+          "origin": "Dailymotion pesquisa",
+          "duration": 150,
+          "scope": "unknown"
+        },
+        {
+          "title": "Les futurs nageurs sauveteurs témoignent.",
+          "url": "https://www.dailymotion.com/video/x69h3nm",
+          "platform": "dailymotion",
+          "videoId": "x69h3nm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 131,
+          "scope": "unknown"
+        },
+        {
+          "title": "Alestorm Hellfest 2015",
+          "url": "https://www.dailymotion.com/video/x2va5nf",
+          "platform": "dailymotion",
+          "videoId": "x2va5nf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3130,
+          "scope": "unknown"
+        },
+        {
+          "title": "Pre-Crazymen-Band -Demos 2001-2002- Full Album",
+          "url": "https://www.dailymotion.com/video/x286atm",
+          "platform": "dailymotion",
+          "videoId": "x286atm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1960,
+          "scope": "unknown"
+        },
+        {
+          "title": "Vers une réforme des stages de 3e et de 2de ? La ministre de l'Enseignement est notre invitée",
+          "url": "https://www.dailymotion.com/video/xa7ep7w",
+          "platform": "dailymotion",
+          "videoId": "xa7ep7w",
+          "origin": "Dailymotion pesquisa",
+          "duration": 563,
+          "scope": "unknown"
+        },
+        {
+          "title": "Israeli strikes kill eight in southern Lebanon, including three rescue workers",
+          "url": "https://www.dailymotion.com/video/xa7gfq4",
+          "platform": "dailymotion",
+          "videoId": "xa7gfq4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 80,
+          "scope": "unknown"
+        },
+        {
+          "title": "Les explications de Georges Papilon, responsable de formation chez Artech.",
+          "url": "https://www.dailymotion.com/video/x69xir5",
+          "platform": "dailymotion",
+          "videoId": "x69xir5",
+          "origin": "Dailymotion pesquisa",
+          "duration": 159,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "NJPW Wrestling World 1996-01-04": {
+      "at": 1796816350.94334,
+      "items": [
+        {
+          "title": "NJPW World Pro Wrestling 1 September 2012",
+          "url": "https://www.dailymotion.com/video/xt7nhu",
+          "platform": "dailymotion",
+          "videoId": "xt7nhu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1620,
+          "scope": "unknown"
+        },
+        {
+          "title": "Genichiro Tenryu vs Kensuke Sasaki (NJPW Wrestling World 2000)",
+          "url": "https://www.dailymotion.com/video/xbyn6ua",
+          "platform": "dailymotion",
+          "videoId": "xbyn6ua",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1143,
+          "scope": "match"
+        },
+        {
+          "title": "Kensuke Sasaki vs Toshiaki Kawada (NJPW Wrestling World 2001)",
+          "url": "https://www.dailymotion.com/video/xbyucae",
+          "platform": "dailymotion",
+          "videoId": "xbyucae",
+          "origin": "Dailymotion pesquisa",
+          "duration": 867,
+          "scope": "match"
+        },
+        {
+          "title": "NJPW Otani vs Kakihara 01 03 1996",
+          "url": "https://www.dailymotion.com/video/x4n3vgy",
+          "platform": "dailymotion",
+          "videoId": "x4n3vgy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 561,
+          "scope": "match"
+        },
+        {
+          "title": "Josh Barnett vs Yuji Nagata - NJPW Wrestling World 2003 Opening Package",
+          "url": "https://www.dailymotion.com/video/x6obn1a",
+          "platform": "dailymotion",
+          "videoId": "x6obn1a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 91,
+          "scope": "match"
+        },
+        {
+          "title": "01-11-92.World Wide Wrestling",
+          "url": "https://www.dailymotion.com/video/x4thtcz",
+          "platform": "dailymotion",
+          "videoId": "x4thtcz",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2615,
+          "scope": "unknown"
+        },
+        {
+          "title": "01-18-92.World Wide Wrestling",
+          "url": "https://www.dailymotion.com/video/x4thtd1",
+          "platform": "dailymotion",
+          "videoId": "x4thtd1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2590,
+          "scope": "unknown"
+        },
+        {
+          "title": "Atsushi Onita vs Kensuke Sasaki (NJPW Wrestling World In Tokyo Dome 1999)",
+          "url": "https://www.dailymotion.com/video/xbyaqwu",
+          "platform": "dailymotion",
+          "videoId": "xbyaqwu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 677,
+          "scope": "match"
+        },
+        {
+          "title": "El Phantasmo vs Konosuke Takeshita - NJPW WORLD TV Championship Match: NJPW Wrestling DONTAKU 2025 Day 1 (5/3/2025)",
+          "url": "https://www.dailymotion.com/video/x9ixsrc",
+          "platform": "dailymotion",
+          "videoId": "x9ixsrc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1415,
+          "scope": "match"
+        },
+        {
+          "title": "Konosuke Takeshita (C) vs. Chase Owens - NJPW World TV Championship: NJPW Wrestling Dontaku 2026 Day 2 (5/4/2026)",
+          "url": "https://www.dailymotion.com/video/xa88304",
+          "platform": "dailymotion",
+          "videoId": "xa88304",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1166,
+          "scope": "match"
+        },
+        {
+          "title": "Hydro-Québec Infiltré (01-04-1996)",
+          "url": "https://www.dailymotion.com/video/x1dwbnr",
+          "platform": "dailymotion",
+          "videoId": "x1dwbnr",
+          "origin": "Dailymotion pesquisa",
+          "duration": 157,
+          "scope": "unknown"
+        },
+        {
+          "title": "Keiji Muto vs. Nobuhiko Takada - IWGP Heavyweight Championship Match: Wrestling World 1996 in Toukon Dome (1/4/1996)",
+          "url": "https://www.dailymotion.com/video/x9mixkg",
+          "platform": "dailymotion",
+          "videoId": "x9mixkg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1435,
+          "scope": "match"
+        },
+        {
+          "title": "Antonio Inoki vs. Big Van Vader - INOKI FINAL COUNTDOWN 5th: Wrestling World 1996 in Toukon Dome (1/4/1996)",
+          "url": "https://www.dailymotion.com/video/x9mixks",
+          "platform": "dailymotion",
+          "videoId": "x9mixks",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1006,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Zack Sabre Jr. - NJPW WORLD TV CHAMPIONSHIP MATCH: NJPW WRESTLE KINGDOM 18（1/4/24）",
+          "url": "https://www.dailymotion.com/video/x9dsypq",
+          "platform": "dailymotion",
+          "videoId": "x9dsypq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1152,
+          "scope": "match"
+        },
+        {
+          "title": "Great-O-Khan vs El Phantasmo - NJPW WORLD TV Championship Match: Wrestling Hizen no Kuni (4/29/2025)",
+          "url": "https://www.dailymotion.com/video/x9ipbg4",
+          "platform": "dailymotion",
+          "videoId": "x9ipbg4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1360,
+          "scope": "match"
+        },
+        {
+          "title": "TNA One Night Only: World Cup of Wrestling 4 (2016) - Part 01",
+          "url": "https://www.dailymotion.com/video/x4nw6hl",
+          "platform": "dailymotion",
+          "videoId": "x4nw6hl",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3361,
+          "scope": "unknown"
+        },
+        {
+          "title": "Kazuchika Okada (c) vs. Tetsuya Naito - IWGP World Heavyweight Title Match: NJPW Wrestling Dontaku 2022 (5/1/2022)",
+          "url": "https://www.dailymotion.com/video/x9xe5na",
+          "platform": "dailymotion",
+          "videoId": "x9xe5na",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2782,
+          "scope": "match"
+        },
+        {
+          "title": "El Phantasmo (c) vs. Hiroshi Tanahashi - NJPW World TV Championship/ELP 20th Anniversary/Hiroshi Tanahashi Final Road ~Connection~: NJPW King Of Pro-Wrestling (10/13/2025)",
+          "url": "https://www.dailymotion.com/video/x9s2pc8",
+          "platform": "dailymotion",
+          "videoId": "x9s2pc8",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1394,
+          "scope": "match"
+        },
+        {
+          "title": "Yota Tsuji vs. Ryohei Oiwa - IWGP World Heavyweight Championship Match: NJPW KING OF PRO-WRESTLING 2026 (10/12/2026)",
+          "url": "https://www.dailymotion.com/video/xbmak86",
+          "platform": "dailymotion",
+          "videoId": "xbmak86",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2833,
+          "scope": "match"
+        },
+        {
+          "title": "Hirooki Goto vs Callum Newman - IWGP World Heavyweight Championship Match: NJPW Wrestling DONTAKU 2025 Day 2 (5/4/2025)",
+          "url": "https://www.dailymotion.com/video/x9iyhzc",
+          "platform": "dailymotion",
+          "videoId": "x9iyhzc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2974,
+          "scope": "match"
+        }
+      ]
     }
   },
   "dailySearchCursor": {
@@ -4044,7 +5062,8 @@
     "njpw|1992": 0,
     "njpw|1993": 0,
     "njpw|1994": 0,
-    "njpw|1995": 5
+    "njpw|1995": 5,
+    "njpw|1996": 0
   },
   "individualCandidates": [
     {
@@ -5017,6 +6036,456 @@
       "videoId": "x1331r2",
       "origin": "Dailymotion SenorLARIATO",
       "duration": 1795,
+      "scope": "match"
+    },
+    {
+      "title": "Stan Hansen vs Toshiaki Kawada - (AJPW 03/24/94)",
+      "url": "https://www.dailymotion.com/video/x12tery",
+      "platform": "dailymotion",
+      "videoId": "x12tery",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1250,
+      "scope": "match"
+    },
+    {
+      "title": "Jumbo Tsuruta (c) vs Harley Race - (AJPW 08/01/82)",
+      "url": "https://www.dailymotion.com/video/x12hwvm",
+      "platform": "dailymotion",
+      "videoId": "x12hwvm",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1153,
+      "scope": "match"
+    },
+    {
+      "title": "Miracle Violence Connection vs Misawa & Kawada - (07/10/90)",
+      "url": "https://www.dailymotion.com/video/x10xm28",
+      "platform": "dailymotion",
+      "videoId": "x10xm28",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1206,
+      "scope": "match"
+    },
+    {
+      "title": "05. KAI vs Masayuki Kono - (AJPW 06/02/13)",
+      "url": "https://www.dailymotion.com/video/x10wrsm",
+      "platform": "dailymotion",
+      "videoId": "x10wrsm",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 865,
+      "scope": "match"
+    },
+    {
+      "title": "Shinsuke Nakamura (c) vs La Sombra - (CMLL 05/31/13)",
+      "url": "https://www.dailymotion.com/video/x10qxnq",
+      "platform": "dailymotion",
+      "videoId": "x10qxnq",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1483,
+      "scope": "match"
+    },
+    {
+      "title": "04. Ayumi Kurihara vs Aja Kong - (OZ 05/12/13)",
+      "url": "https://www.dailymotion.com/video/x10qcuc",
+      "platform": "dailymotion",
+      "videoId": "x10qcuc",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1560,
+      "scope": "match"
+    },
+    {
+      "title": "03. Yumi Ohka vs Sonoko Kato - (OZ 05/12/13)",
+      "url": "https://www.dailymotion.com/video/x10qck0",
+      "platform": "dailymotion",
+      "videoId": "x10qck0",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1300,
+      "scope": "match"
+    },
+    {
+      "title": "02. Meiko Satomura vs Carlos Amano - (OZ 04/24/13)",
+      "url": "https://www.dailymotion.com/video/x10qbco",
+      "platform": "dailymotion",
+      "videoId": "x10qbco",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 160,
+      "scope": "match"
+    },
+    {
+      "title": "01. Kansai & Toyota vs Hamada & Ohka - (OZ 04/24/13)",
+      "url": "https://www.dailymotion.com/video/x10qb8m",
+      "platform": "dailymotion",
+      "videoId": "x10qb8m",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 212,
+      "scope": "match"
+    },
+    {
+      "title": "Kobashi, Misawa & Akiyama vs Hansen, Taue & Omori - (AJPW 01/31/00)",
+      "url": "https://www.dailymotion.com/video/x10o7mf",
+      "platform": "dailymotion",
+      "videoId": "x10o7mf",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1538,
+      "scope": "match"
+    },
+    {
+      "title": "Ikeda & Ishikawa vs Mashimo & Hashi - (Futen 01/30/11)",
+      "url": "https://www.dailymotion.com/video/xzvh54",
+      "platform": "dailymotion",
+      "videoId": "xzvh54",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1719,
+      "scope": "match"
+    },
+    {
+      "title": "07. Champion Carnival 2013 - FINAL - (AJPW 04/29/13)",
+      "url": "https://www.dailymotion.com/video/xzpfai",
+      "platform": "dailymotion",
+      "videoId": "xzpfai",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1775,
+      "scope": "unknown"
+    },
+    {
+      "title": "02. Go Shiozaki vs KAI - (AJPW 04/29/13)",
+      "url": "https://www.dailymotion.com/video/xzpelw",
+      "platform": "dailymotion",
+      "videoId": "xzpelw",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1373,
+      "scope": "match"
+    },
+    {
+      "title": "Super Tiger vs Yoshiaki Fujiwara - (UWF 12/05/84)",
+      "url": "https://www.dailymotion.com/video/xzny2l",
+      "platform": "dailymotion",
+      "videoId": "xzny2l",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1678,
+      "scope": "match"
+    },
+    {
+      "title": "08. Jun Akiyama vs Masakatsu Funaki - (AJPW 04/27/13)",
+      "url": "https://www.dailymotion.com/video/xzmc4h",
+      "platform": "dailymotion",
+      "videoId": "xzmc4h",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 840,
+      "scope": "match"
+    },
+    {
+      "title": "07. Suwama vs Takao Omori - (AJPW 04/27/13)",
+      "url": "https://www.dailymotion.com/video/xzmbzu",
+      "platform": "dailymotion",
+      "videoId": "xzmbzu",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1111,
+      "scope": "match"
+    },
+    {
+      "title": "06. Go Shiozaki vs Ryota Hama - (AJPW 04/27/13)",
+      "url": "https://www.dailymotion.com/video/xzmbv6",
+      "platform": "dailymotion",
+      "videoId": "xzmbv6",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 932,
+      "scope": "match"
+    },
+    {
+      "title": "05. KAI vs Joe Doering - (AJPW 04/27/13)",
+      "url": "https://www.dailymotion.com/video/xzmbuk",
+      "platform": "dailymotion",
+      "videoId": "xzmbuk",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 511,
+      "scope": "match"
+    },
+    {
+      "title": "04. Seiya Sanada vs Masayuki Kono - (AJPW 04/27/13)",
+      "url": "https://www.dailymotion.com/video/xzmbqw",
+      "platform": "dailymotion",
+      "videoId": "xzmbqw",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 838,
+      "scope": "match"
+    },
+    {
+      "title": "03. Akebono vs KENSO - (AJPW 04/27/13)",
+      "url": "https://www.dailymotion.com/video/xzmbos",
+      "platform": "dailymotion",
+      "videoId": "xzmbos",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1069,
+      "scope": "match"
+    },
+    {
+      "title": "02. Kanemoto, Minoru & Fuke vs Kanemaru, Suzuki & Aoki - (AJPW 04/27/13)",
+      "url": "https://www.dailymotion.com/video/xzmblq",
+      "platform": "dailymotion",
+      "videoId": "xzmblq",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 979,
+      "scope": "match"
+    },
+    {
+      "title": "01. Hayashi, Kondo & Yamato vs HUB, SUSHI & Nakanoue - (AJPW 04/27/13)",
+      "url": "https://www.dailymotion.com/video/xzmbjq",
+      "platform": "dailymotion",
+      "videoId": "xzmbjq",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1053,
+      "scope": "match"
+    },
+    {
+      "title": "08. Yoshinobu Kanemaru (c) vs SUSHI - (AJPW 04/26/13)",
+      "url": "https://www.dailymotion.com/video/xzibrq",
+      "platform": "dailymotion",
+      "videoId": "xzibrq",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1385,
+      "scope": "match"
+    },
+    {
+      "title": "07. Jun Akiyama vs Joe Doering - (AJPW 04/26/13)",
+      "url": "https://www.dailymotion.com/video/xzibpe",
+      "platform": "dailymotion",
+      "videoId": "xzibpe",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 654,
+      "scope": "match"
+    },
+    {
+      "title": "05. Stack of Arms vs Last Revolution - (AJPW 04/26/13)",
+      "url": "https://www.dailymotion.com/video/xzib8m",
+      "platform": "dailymotion",
+      "videoId": "xzib8m",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 518,
+      "scope": "match"
+    },
+    {
+      "title": "04. KENSO vs KAI - (AJPW 04/26/13)",
+      "url": "https://www.dailymotion.com/video/xziaej",
+      "platform": "dailymotion",
+      "videoId": "xziaej",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1317,
+      "scope": "match"
+    },
+    {
+      "title": "03. Masayuki Kono vs Ryota Hama - (AJPW 04/26/13)",
+      "url": "https://www.dailymotion.com/video/xziacj",
+      "platform": "dailymotion",
+      "videoId": "xziacj",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 711,
+      "scope": "match"
+    },
+    {
+      "title": "02. Akebono & Yamato vs Omori & HUB - (AJPW 04/26/13)",
+      "url": "https://www.dailymotion.com/video/xzia73",
+      "platform": "dailymotion",
+      "videoId": "xzia73",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 920,
+      "scope": "match"
+    },
+    {
+      "title": "01. Kanemoto & Nakanoue vs Suzuki & Aoki - (AJPW 04/26/13)",
+      "url": "https://www.dailymotion.com/video/xzia56",
+      "platform": "dailymotion",
+      "videoId": "xzia56",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 826,
+      "scope": "match"
+    },
+    {
+      "title": "07. Kanemoto & Minoru (c) vs Suzuki & Aoki - (AJPW 04/25/13)",
+      "url": "https://www.dailymotion.com/video/xzgub3",
+      "platform": "dailymotion",
+      "videoId": "xzgub3",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1902,
+      "scope": "match"
+    },
+    {
+      "title": "06. Jun Akiyama vs Akebono - (AJPW 04/25/13)",
+      "url": "https://www.dailymotion.com/video/xzgu6x",
+      "platform": "dailymotion",
+      "videoId": "xzgu6x",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 578,
+      "scope": "match"
+    },
+    {
+      "title": "05. Seiya Sanada vs Suwama - (AJPW 04/25/13)",
+      "url": "https://www.dailymotion.com/video/xzgtsy",
+      "platform": "dailymotion",
+      "videoId": "xzgtsy",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1243,
+      "scope": "match"
+    },
+    {
+      "title": "04. Go Shiozaki vs Takao Omori - (AJPW 04/25/13)",
+      "url": "https://www.dailymotion.com/video/xzgtdl",
+      "platform": "dailymotion",
+      "videoId": "xzgtdl",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1478,
+      "scope": "match"
+    },
+    {
+      "title": "03. Joe Doering vs KENSO - (AJPW 04/25/13)",
+      "url": "https://www.dailymotion.com/video/xzgt8u",
+      "platform": "dailymotion",
+      "videoId": "xzgt8u",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 987,
+      "scope": "match"
+    },
+    {
+      "title": "02. KAI, Hayashi, Kondo & Hama vs Funaki, Kono, SUSHI & Nakanoue - (AJPW 04/25/13)",
+      "url": "https://www.dailymotion.com/video/xzgt6b",
+      "platform": "dailymotion",
+      "videoId": "xzgt6b",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 878,
+      "scope": "match"
+    },
+    {
+      "title": "01. Hiroshi Yamato vs Yoshinobu Kanemaru - (AJPW 04/25/13)",
+      "url": "https://www.dailymotion.com/video/xzgt5r",
+      "platform": "dailymotion",
+      "videoId": "xzgt5r",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 719,
+      "scope": "match"
+    },
+    {
+      "title": "07. Suwama vs Ryota Hama - (AJPW 04/24/13)",
+      "url": "https://www.dailymotion.com/video/xzgmh1",
+      "platform": "dailymotion",
+      "videoId": "xzgmh1",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1169,
+      "scope": "match"
+    },
+    {
+      "title": "06. Akebono vs Joe Doering - (AJPW 04/24/13)",
+      "url": "https://www.dailymotion.com/video/xzgmfa",
+      "platform": "dailymotion",
+      "videoId": "xzgmfa",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 534,
+      "scope": "match"
+    },
+    {
+      "title": "05. Sanada & SUSHI vs Akiyama & Kanemaru - (AJPW 04/24/13)",
+      "url": "https://www.dailymotion.com/video/xzglxl",
+      "platform": "dailymotion",
+      "videoId": "xzglxl",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1060,
+      "scope": "match"
+    },
+    {
+      "title": "04. KAI, Kanemoto & Minoru vs Shiozaki, Suzui & Aoki - (AJPW 04/24/13)",
+      "url": "https://www.dailymotion.com/video/xzglm9",
+      "platform": "dailymotion",
+      "videoId": "xzglm9",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1247,
+      "scope": "match"
+    },
+    {
+      "title": "03. Masakatsu Funaki vs KENSO - (AJPW 04/24/13)",
+      "url": "https://www.dailymotion.com/video/xzglcr",
+      "platform": "dailymotion",
+      "videoId": "xzglcr",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1122,
+      "scope": "match"
+    },
+    {
+      "title": "02. Masayuki Kono vs Takao Omori - (AJPW 04/24/13)",
+      "url": "https://www.dailymotion.com/video/xzglac",
+      "platform": "dailymotion",
+      "videoId": "xzglac",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1096,
+      "scope": "match"
+    },
+    {
+      "title": "01. Hayashi & Kondo vs Yamato & Nakanoue - (AJPW 04/24/13)",
+      "url": "https://www.dailymotion.com/video/xzgl88",
+      "platform": "dailymotion",
+      "videoId": "xzgl88",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 869,
+      "scope": "match"
+    },
+    {
+      "title": "07. Jun Akiyama vs KAI - (AJPW 04/21/13)",
+      "url": "https://www.dailymotion.com/video/xzfig3",
+      "platform": "dailymotion",
+      "videoId": "xzfig3",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1262,
+      "scope": "match"
+    },
+    {
+      "title": "06. Masakatsu Funaki vs Akebono - (AJPW 04/21/13/)",
+      "url": "https://www.dailymotion.com/video/xzfiey",
+      "platform": "dailymotion",
+      "videoId": "xzfiey",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 601,
+      "scope": "match"
+    },
+    {
+      "title": "01. Shuji Kondo vs Yasufumi Nakanoue - (AJPW 04/21/13)",
+      "url": "https://www.dailymotion.com/video/xzfhbp",
+      "platform": "dailymotion",
+      "videoId": "xzfhbp",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 587,
+      "scope": "match"
+    },
+    {
+      "title": "07. Suwama vs Masayuki Kono - (AJPW 04/20/13)",
+      "url": "https://www.dailymotion.com/video/xzeo6l",
+      "platform": "dailymotion",
+      "videoId": "xzeo6l",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1478,
+      "scope": "match"
+    },
+    {
+      "title": "06. Masakatsu Funaki vs Joe Doering - (AJPW 04/20/13)",
+      "url": "https://www.dailymotion.com/video/xzeo5i",
+      "platform": "dailymotion",
+      "videoId": "xzeo5i",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 734,
+      "scope": "match"
+    },
+    {
+      "title": "05. Sanada & SUSHI vs Akiyama & Kanemaru - (AJPW 04/20/13)",
+      "url": "https://www.dailymotion.com/video/xzenzf",
+      "platform": "dailymotion",
+      "videoId": "xzenzf",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1050,
+      "scope": "match"
+    },
+    {
+      "title": "04. KENSO, Kanemoto & Minoru vs Shiozaki, Suzuki & Aoki - (AJPW 04/20/13)",
+      "url": "https://www.dailymotion.com/video/xzenr3",
+      "platform": "dailymotion",
+      "videoId": "xzenr3",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1363,
       "scope": "match"
     },
     {
@@ -7358,6 +8827,492 @@
       "origin": "Dailymotion pesquisa",
       "duration": 1699,
       "scope": "unknown"
+    },
+    {
+      "title": "BIG New Japan News! WWE Wrestler RELEASED! | WrestleTalk News May 2018",
+      "url": "https://www.dailymotion.com/video/x6lt2te",
+      "platform": "dailymotion",
+      "videoId": "x6lt2te",
+      "origin": "Dailymotion pesquisa",
+      "duration": 283,
+      "scope": "unknown"
+    },
+    {
+      "title": "You Are a Viking: A Full Year in the Life of a Norse Farmer (History for Sleep)",
+      "url": "https://www.dailymotion.com/video/xc3h5ie",
+      "platform": "dailymotion",
+      "videoId": "xc3h5ie",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3241,
+      "scope": "unknown"
+    },
+    {
+      "title": "6-PACK vs SUIT_ Kissing Strangers!! (Social Experiment)",
+      "url": "https://www.dailymotion.com/video/x899hsj",
+      "platform": "dailymotion",
+      "videoId": "x899hsj",
+      "origin": "Dailymotion pesquisa",
+      "duration": 516,
+      "scope": "match"
+    },
+    {
+      "title": "Picking up Gay Men in West Hollywood… (Social Experiment)",
+      "url": "https://www.dailymotion.com/video/x8966lf",
+      "platform": "dailymotion",
+      "videoId": "x8966lf",
+      "origin": "Dailymotion pesquisa",
+      "duration": 414,
+      "scope": "unknown"
+    },
+    {
+      "title": "How GAY are you",
+      "url": "https://www.dailymotion.com/video/x89542u",
+      "platform": "dailymotion",
+      "videoId": "x89542u",
+      "origin": "Dailymotion pesquisa",
+      "duration": 434,
+      "scope": "unknown"
+    },
+    {
+      "title": "Sorta Straight...",
+      "url": "https://www.dailymotion.com/video/x892325",
+      "platform": "dailymotion",
+      "videoId": "x892325",
+      "origin": "Dailymotion pesquisa",
+      "duration": 528,
+      "scope": "unknown"
+    },
+    {
+      "title": "Male Models Kissing at Magazine Editorial Photoshoot",
+      "url": "https://www.dailymotion.com/video/x8968yf",
+      "platform": "dailymotion",
+      "videoId": "x8968yf",
+      "origin": "Dailymotion pesquisa",
+      "duration": 524,
+      "scope": "unknown"
+    },
+    {
+      "title": "KISSING STRANGERS",
+      "url": "https://www.dailymotion.com/video/x894y3j",
+      "platform": "dailymotion",
+      "videoId": "x894y3j",
+      "origin": "Dailymotion pesquisa",
+      "duration": 457,
+      "scope": "unknown"
+    },
+    {
+      "title": "What Straight Guys do for Money...",
+      "url": "https://www.dailymotion.com/video/x894vl2",
+      "platform": "dailymotion",
+      "videoId": "x894vl2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 519,
+      "scope": "unknown"
+    },
+    {
+      "title": "INSANE UNDERWEAR SHOOT + MALE MODEL WORKOUT!",
+      "url": "https://www.dailymotion.com/video/x899ki6",
+      "platform": "dailymotion",
+      "videoId": "x899ki6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 403,
+      "scope": "unknown"
+    },
+    {
+      "title": "FACE vs BODY! Asking Strangers to Rate me!  What do Girls REALLY want_! (SOCIAL EXPERIMENT)",
+      "url": "https://www.dailymotion.com/video/x899j5a",
+      "platform": "dailymotion",
+      "videoId": "x899j5a",
+      "origin": "Dailymotion pesquisa",
+      "duration": 565,
+      "scope": "match"
+    },
+    {
+      "title": "Hitchhiking in my Underwear!! (SOCIAL EXPERIMENT)",
+      "url": "https://www.dailymotion.com/video/x899fh8",
+      "platform": "dailymotion",
+      "videoId": "x899fh8",
+      "origin": "Dailymotion pesquisa",
+      "duration": 528,
+      "scope": "unknown"
+    },
+    {
+      "title": "SNEAKING into Berlin Fashion Week wearing HIGH HEELS!!",
+      "url": "https://www.dailymotion.com/video/x899ifg",
+      "platform": "dailymotion",
+      "videoId": "x899ifg",
+      "origin": "Dailymotion pesquisa",
+      "duration": 521,
+      "scope": "unknown"
+    },
+    {
+      "title": "What DRUNK MEN do for $1... (Social Experiment)",
+      "url": "https://www.dailymotion.com/video/x8969lk",
+      "platform": "dailymotion",
+      "videoId": "x8969lk",
+      "origin": "Dailymotion pesquisa",
+      "duration": 515,
+      "scope": "unknown"
+    },
+    {
+      "title": "MODEL VS BODYBUILDER! Who gets the Ladies _Boys_!",
+      "url": "https://www.dailymotion.com/video/x899ew8",
+      "platform": "dailymotion",
+      "videoId": "x899ew8",
+      "origin": "Dailymotion pesquisa",
+      "duration": 562,
+      "scope": "match"
+    },
+    {
+      "title": "Mario Adrion: Katy Perry Challenges Shirtless Model To A WALK-OFF! All Hell Breaks Loose!",
+      "url": "https://www.dailymotion.com/video/x8922mj",
+      "platform": "dailymotion",
+      "videoId": "x8922mj",
+      "origin": "Dailymotion pesquisa",
+      "duration": 249,
+      "scope": "unknown"
+    },
+    {
+      "title": "Top 10 Hottest Female Celebrities In The World",
+      "url": "https://www.dailymotion.com/video/x891eey",
+      "platform": "dailymotion",
+      "videoId": "x891eey",
+      "origin": "Dailymotion pesquisa",
+      "duration": 298,
+      "scope": "unknown"
+    },
+    {
+      "title": "He wouldn't stop touching me...Sexual Assault as a Man",
+      "url": "https://www.dailymotion.com/video/x895188",
+      "platform": "dailymotion",
+      "videoId": "x895188",
+      "origin": "Dailymotion pesquisa",
+      "duration": 398,
+      "scope": "unknown"
+    },
+    {
+      "title": "BUDAYA SILAT MUNA (EWA WUNA)",
+      "url": "https://www.dailymotion.com/video/x87dolm",
+      "platform": "dailymotion",
+      "videoId": "x87dolm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 163,
+      "scope": "unknown"
+    },
+    {
+      "title": "10 LAZY BEAUTY HACKS THAT WORK  TRIED AND TESTED",
+      "url": "https://www.dailymotion.com/video/x6hblzm",
+      "platform": "dailymotion",
+      "videoId": "x6hblzm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 516,
+      "scope": "unknown"
+    },
+    {
+      "title": "The Great Muta vs. Jinsei Shinzaki: Battle Formation '96 (4/29/1996) Tokyo Dome",
+      "url": "https://www.dailymotion.com/video/x9mixkq",
+      "platform": "dailymotion",
+      "videoId": "x9mixkq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1371,
+      "scope": "match"
+    },
+    {
+      "title": "04/29  1996 DREAMLAND WHISTLEBLOWER..INTO THE LIGHT",
+      "url": "https://www.dailymotion.com/video/xbvixj",
+      "platform": "dailymotion",
+      "videoId": "xbvixj",
+      "origin": "Dailymotion pesquisa",
+      "duration": 565,
+      "scope": "unknown"
+    },
+    {
+      "title": "JA2 20H : émission du 29 avril 1996",
+      "url": "https://www.dailymotion.com/video/xfblxa",
+      "platform": "dailymotion",
+      "videoId": "xfblxa",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2351,
+      "scope": "unknown"
+    },
+    {
+      "title": "Pierre Dubuc (OpenClassrooms) : OpenClassrooms lève 70 millions d'euros pour accélérer son modèle de formation en ligne - 29/04",
+      "url": "https://www.dailymotion.com/video/x80ygfo",
+      "platform": "dailymotion",
+      "videoId": "x80ygfo",
+      "origin": "Dailymotion pesquisa",
+      "duration": 363,
+      "scope": "unknown"
+    },
+    {
+      "title": "Héroes Del Silencio - Maldito Duende (En Vivo MTV Hora Prima 1996)",
+      "url": "https://www.dailymotion.com/video/xi7px2",
+      "platform": "dailymotion",
+      "videoId": "xi7px2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 319,
+      "scope": "unknown"
+    },
+    {
+      "title": "Trabzonspor 3-3 FC Schalke 04 29.10.1996 - 1996-1997 UEFA Cup 2nd Round 2nd Leg",
+      "url": "https://www.dailymotion.com/video/x845f40",
+      "platform": "dailymotion",
+      "videoId": "x845f40",
+      "origin": "Dailymotion pesquisa",
+      "duration": 224,
+      "scope": "unknown"
+    },
+    {
+      "title": "20 ans après, le siège de Sarajevo est encore dans les mémoires",
+      "url": "https://www.dailymotion.com/video/xpxp78",
+      "platform": "dailymotion",
+      "videoId": "xpxp78",
+      "origin": "Dailymotion pesquisa",
+      "duration": 124,
+      "scope": "unknown"
+    },
+    {
+      "title": "L'entraîneur du Martigues Volley Ball Christophe Charroux",
+      "url": "https://www.dailymotion.com/video/x69mgnl",
+      "platform": "dailymotion",
+      "videoId": "x69mgnl",
+      "origin": "Dailymotion pesquisa",
+      "duration": 89,
+      "scope": "unknown"
+    },
+    {
+      "title": "La logistique: un secteur pas si précaire et qui recrute!",
+      "url": "https://www.dailymotion.com/video/x8afl0v",
+      "platform": "dailymotion",
+      "videoId": "x8afl0v",
+      "origin": "Dailymotion pesquisa",
+      "duration": 150,
+      "scope": "unknown"
+    },
+    {
+      "title": "Les futurs nageurs sauveteurs témoignent.",
+      "url": "https://www.dailymotion.com/video/x69h3nm",
+      "platform": "dailymotion",
+      "videoId": "x69h3nm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 131,
+      "scope": "unknown"
+    },
+    {
+      "title": "Alestorm Hellfest 2015",
+      "url": "https://www.dailymotion.com/video/x2va5nf",
+      "platform": "dailymotion",
+      "videoId": "x2va5nf",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3130,
+      "scope": "unknown"
+    },
+    {
+      "title": "Pre-Crazymen-Band -Demos 2001-2002- Full Album",
+      "url": "https://www.dailymotion.com/video/x286atm",
+      "platform": "dailymotion",
+      "videoId": "x286atm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1960,
+      "scope": "unknown"
+    },
+    {
+      "title": "Vers une réforme des stages de 3e et de 2de ? La ministre de l'Enseignement est notre invitée",
+      "url": "https://www.dailymotion.com/video/xa7ep7w",
+      "platform": "dailymotion",
+      "videoId": "xa7ep7w",
+      "origin": "Dailymotion pesquisa",
+      "duration": 563,
+      "scope": "unknown"
+    },
+    {
+      "title": "Israeli strikes kill eight in southern Lebanon, including three rescue workers",
+      "url": "https://www.dailymotion.com/video/xa7gfq4",
+      "platform": "dailymotion",
+      "videoId": "xa7gfq4",
+      "origin": "Dailymotion pesquisa",
+      "duration": 80,
+      "scope": "unknown"
+    },
+    {
+      "title": "Les explications de Georges Papilon, responsable de formation chez Artech.",
+      "url": "https://www.dailymotion.com/video/x69xir5",
+      "platform": "dailymotion",
+      "videoId": "x69xir5",
+      "origin": "Dailymotion pesquisa",
+      "duration": 159,
+      "scope": "unknown"
+    },
+    {
+      "title": "NJPW World Pro Wrestling 1 September 2012",
+      "url": "https://www.dailymotion.com/video/xt7nhu",
+      "platform": "dailymotion",
+      "videoId": "xt7nhu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1620,
+      "scope": "unknown"
+    },
+    {
+      "title": "Genichiro Tenryu vs Kensuke Sasaki (NJPW Wrestling World 2000)",
+      "url": "https://www.dailymotion.com/video/xbyn6ua",
+      "platform": "dailymotion",
+      "videoId": "xbyn6ua",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1143,
+      "scope": "match"
+    },
+    {
+      "title": "Kensuke Sasaki vs Toshiaki Kawada (NJPW Wrestling World 2001)",
+      "url": "https://www.dailymotion.com/video/xbyucae",
+      "platform": "dailymotion",
+      "videoId": "xbyucae",
+      "origin": "Dailymotion pesquisa",
+      "duration": 867,
+      "scope": "match"
+    },
+    {
+      "title": "Josh Barnett vs Yuji Nagata - NJPW Wrestling World 2003 Opening Package",
+      "url": "https://www.dailymotion.com/video/x6obn1a",
+      "platform": "dailymotion",
+      "videoId": "x6obn1a",
+      "origin": "Dailymotion pesquisa",
+      "duration": 91,
+      "scope": "match"
+    },
+    {
+      "title": "01-11-92.World Wide Wrestling",
+      "url": "https://www.dailymotion.com/video/x4thtcz",
+      "platform": "dailymotion",
+      "videoId": "x4thtcz",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2615,
+      "scope": "unknown"
+    },
+    {
+      "title": "01-18-92.World Wide Wrestling",
+      "url": "https://www.dailymotion.com/video/x4thtd1",
+      "platform": "dailymotion",
+      "videoId": "x4thtd1",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2590,
+      "scope": "unknown"
+    },
+    {
+      "title": "Atsushi Onita vs Kensuke Sasaki (NJPW Wrestling World In Tokyo Dome 1999)",
+      "url": "https://www.dailymotion.com/video/xbyaqwu",
+      "platform": "dailymotion",
+      "videoId": "xbyaqwu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 677,
+      "scope": "match"
+    },
+    {
+      "title": "El Phantasmo vs Konosuke Takeshita - NJPW WORLD TV Championship Match: NJPW Wrestling DONTAKU 2025 Day 1 (5/3/2025)",
+      "url": "https://www.dailymotion.com/video/x9ixsrc",
+      "platform": "dailymotion",
+      "videoId": "x9ixsrc",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1415,
+      "scope": "match"
+    },
+    {
+      "title": "Konosuke Takeshita (C) vs. Chase Owens - NJPW World TV Championship: NJPW Wrestling Dontaku 2026 Day 2 (5/4/2026)",
+      "url": "https://www.dailymotion.com/video/xa88304",
+      "platform": "dailymotion",
+      "videoId": "xa88304",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1166,
+      "scope": "match"
+    },
+    {
+      "title": "Hydro-Québec Infiltré (01-04-1996)",
+      "url": "https://www.dailymotion.com/video/x1dwbnr",
+      "platform": "dailymotion",
+      "videoId": "x1dwbnr",
+      "origin": "Dailymotion pesquisa",
+      "duration": 157,
+      "scope": "unknown"
+    },
+    {
+      "title": "Keiji Muto vs. Nobuhiko Takada - IWGP Heavyweight Championship Match: Wrestling World 1996 in Toukon Dome (1/4/1996)",
+      "url": "https://www.dailymotion.com/video/x9mixkg",
+      "platform": "dailymotion",
+      "videoId": "x9mixkg",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1435,
+      "scope": "match"
+    },
+    {
+      "title": "Antonio Inoki vs. Big Van Vader - INOKI FINAL COUNTDOWN 5th: Wrestling World 1996 in Toukon Dome (1/4/1996)",
+      "url": "https://www.dailymotion.com/video/x9mixks",
+      "platform": "dailymotion",
+      "videoId": "x9mixks",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1006,
+      "scope": "match"
+    },
+    {
+      "title": "Hiroshi Tanahashi vs Zack Sabre Jr. - NJPW WORLD TV CHAMPIONSHIP MATCH: NJPW WRESTLE KINGDOM 18（1/4/24）",
+      "url": "https://www.dailymotion.com/video/x9dsypq",
+      "platform": "dailymotion",
+      "videoId": "x9dsypq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1152,
+      "scope": "match"
+    },
+    {
+      "title": "Great-O-Khan vs El Phantasmo - NJPW WORLD TV Championship Match: Wrestling Hizen no Kuni (4/29/2025)",
+      "url": "https://www.dailymotion.com/video/x9ipbg4",
+      "platform": "dailymotion",
+      "videoId": "x9ipbg4",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1360,
+      "scope": "match"
+    },
+    {
+      "title": "TNA One Night Only: World Cup of Wrestling 4 (2016) - Part 01",
+      "url": "https://www.dailymotion.com/video/x4nw6hl",
+      "platform": "dailymotion",
+      "videoId": "x4nw6hl",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3361,
+      "scope": "unknown"
+    },
+    {
+      "title": "Kazuchika Okada (c) vs. Tetsuya Naito - IWGP World Heavyweight Title Match: NJPW Wrestling Dontaku 2022 (5/1/2022)",
+      "url": "https://www.dailymotion.com/video/x9xe5na",
+      "platform": "dailymotion",
+      "videoId": "x9xe5na",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2782,
+      "scope": "match"
+    },
+    {
+      "title": "El Phantasmo (c) vs. Hiroshi Tanahashi - NJPW World TV Championship/ELP 20th Anniversary/Hiroshi Tanahashi Final Road ~Connection~: NJPW King Of Pro-Wrestling (10/13/2025)",
+      "url": "https://www.dailymotion.com/video/x9s2pc8",
+      "platform": "dailymotion",
+      "videoId": "x9s2pc8",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1394,
+      "scope": "match"
+    },
+    {
+      "title": "Yota Tsuji vs. Ryohei Oiwa - IWGP World Heavyweight Championship Match: NJPW KING OF PRO-WRESTLING 2026 (10/12/2026)",
+      "url": "https://www.dailymotion.com/video/xbmak86",
+      "platform": "dailymotion",
+      "videoId": "xbmak86",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2833,
+      "scope": "match"
+    },
+    {
+      "title": "Hirooki Goto vs Callum Newman - IWGP World Heavyweight Championship Match: NJPW Wrestling DONTAKU 2025 Day 2 (5/4/2025)",
+      "url": "https://www.dailymotion.com/video/x9iyhzc",
+      "platform": "dailymotion",
+      "videoId": "x9iyhzc",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2974,
+      "scope": "match"
     }
   ],
   "enabled": true
