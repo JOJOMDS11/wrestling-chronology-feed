@@ -129,7 +129,8 @@ test('manual PPV access grants use the selected event details and smart text unl
   assert.ok(admin.includes("if(kind==='grant'){"));
   assert.ok(admin.includes("smartTitle=('🎟️ Acesso liberado: '+eventTitle).slice(0,100)"));
   assert.ok(admin.includes("'📅 DATA E HORÁRIO (BRASÍLIA): '+scheduleLabel"));
-  assert.ok(admin.includes("actionLabel=grantEvent?.watch_url?'Abrir transmissão':'Ver evento na JOJO Library'"));
+  assert.ok(admin.includes("actionLabel=watchUrl?'Abrir transmissão':'Ver evento na JOJO Library'"));
+  assert.ok(!admin.includes("body:wrap.querySelector('[data-inbox-body]').value.trim()||smartBody"));
   assert.ok(admin.includes("title:titleIsCustom?titleValue:smartTitle"));
   assert.ok(admin.includes("body:bodyIsCustom?bodyValue:smartBody"));
 });
