@@ -99,8 +99,17 @@ test('site cache points to the updated catalogue, player, admin and PPV modules'
   assert.match(index, /core\.js\?v=(20261206hostsync1|20261206bugreports1|20261207ratingsadminqueue1|20261207ratingsinline2|20261207wrestlefileaudit1|20261207cagematchstats1|20261207cagematchbatch2|20261207wikicardpaste1|20261207complete52b|20261207storegarimpo53|20261207cagematchstats2|20261207cagematchfix1|20261208cagematchfinalpreview2|20261208admincardpaste2|20261208smartmatch1|20261208cardstagesfix1|20261208cardnotesbutton1|20261208cardnotesbutton2|20261208cardnotesbutton3|20261208cardnotesbutton4|20261208cardnotesbutton5|20261208cardnotesbutton6|20261208cardnotesbutton7|20261208cardnotesbutton8|20261208ratingsonly2|20261209inbox3)/);
   assert.match(core, /admin1937\.js\?v=(20261207cagematchstats1|20261207cagematchbatch2|20261207wikicardpaste1|20261207complete52b|20261207cagematchstats2|20261207cagematchfix1|20261208cagematchfinalpreview2|20261208admincardpaste2|20261208smartmatch1|20261208cardstagesfix1|20261208cardnotesbutton1|20261208ratingsonly2)/);
   assert.match(core, /account\.js\?v=(20261206ratingslongtimeout1|20261206bugreports1|20261206bugreports2|20261207wrestlefileaudit1|20261207cagematchstats1|20261207cagematchbatch2|20261207complete52b|20261207cagematchfix1|20261208cagematchfinalpreview2|20261209inbox3)/);
-  assert.match(index, /ppv-admin\.js\?v=(20261206ppv-sort1|20261207brandshortcuts1|20261207logosnxt52|20261207storegarimpo53|20261209ppvstartedgrants1|20261209eventpriceimages1|20261209inbox3|20261209smartgrant1|20261209accessnotice2)/);
+  assert.match(index, /ppv-admin\.js\?v=(20261206ppv-sort1|20261207brandshortcuts1|20261207logosnxt52|20261207storegarimpo53|20261209ppvstartedgrants1|20261209eventpriceimages1|20261209inbox3|20261209smartgrant1|20261209accessnotice2|20261209granttoggle1)/);
 });
+test('PPV courtesy inbox notification is opt-in and sent only once by the backend', () => {
+  assert.match(index, /id="jojoPpvGrantSendNotice" type="checkbox"/);
+  assert.match(ppvAdmin, /send_notification:sendNotification/);
+  assert.match(ppvAdmin, /grantResult\.notification_sent/);
+  assert.doesNotMatch(ppvAdmin, /sendOptionalInbox\(['"]jojoPpvGrantForm/);
+  assert.match(server, /if \(req\.body\?\.send_notification === true\)/);
+  assert.match(server, /notification_sent: notificationSent/);
+});
+
 test('historical Ratings operations get a longer request timeout than ordinary account calls', () => {
   assert.match(account, /community_mega21_ratings_preview/);
   assert.match(account, /community_mega21_ratings_approve/);
