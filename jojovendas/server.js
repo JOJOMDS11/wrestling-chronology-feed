@@ -2497,7 +2497,7 @@ app.post('/api/library/ppv-admin/grants/create', ppvLibraryAuth(true), async (re
 
     try {
         const event = await db.one(
-            'SELECT event_id FROM public.ppv_events WHERE event_id=$1',
+            'SELECT event_id, company, title, show_name, event_date, event_starts_at FROM public.ppv_events WHERE event_id=$1',
             [eventId]
         );
 
@@ -2530,6 +2530,22 @@ app.post('/api/library/ppv-admin/grants/create', ppvLibraryAuth(true), async (re
             note
         ]);
 
+        const eventLabel = ppvSafeText(event.title || event.show_name || event.event_id, 180);
+        const eventDate = event.event_starts_at || event.event_date;
+        const dateLabel = eventDate ? new Date(eventDate).toLocaleDateString('pt-BR', { timeZone: 'UTC' }) : 'data ainda não informada';
+        const companyLabel = ppvSafeText(String(event.company || '').toUpperCase(), 40);
+        await ppvSendInboxSystemMessage({
+            member_id: memberId,
+            title: 'Acesso liberado: ' + eventLabel,
+            body: 'Olá, ' + memberName + '! A administração liberou seu acesso ao evento ' + eventLabel +
+                (companyLabel ? ' (' + companyLabel + ')' : '') + '. Data do evento: ' + dateLabel +
+                (validUntil ? '. Seu acesso é válido até ' + new Date(validUntil).toLocaleDateString('pt-BR') : '') +
+                '. Motivo: ' + note + '. Abra a JOJO Library para encontrar o evento e assistir pelo JOJO WATCH.',
+            kind: 'access',
+            action_url: 'https://jojomds11.github.io/wrestling-chronology-feed/',
+            action_label: 'Abrir JOJO Library',
+            external_ref: 'manual-grant:' + String(row.id)
+        });
         res.set('Cache-Control', 'no-store');
         return res.json({ success: true, grant: row });
     } catch (err) {
