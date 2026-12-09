@@ -391,9 +391,9 @@ test('Apply Notes 2 performs Oracle preview and approval in the same click', asy
   const end = js.indexOf('notesBox.append(notePasteInput,noteConvert,notePasteStatus);', start);
   assert.ok(start >= 0 && end > start);
   const handler = js.slice(start, end);
-  assert.match(handler, /const sourceUrl=selectedSource\(result\.matches\)/);
-  assert.match(handler, /source:sourceUrl/);
-  assert.match(handler, /ratingsOnly:true,mode:'ratings_only'/);
+  assert.doesNotMatch(handler, /selectedSource\(result\.matches\)|source:sourceUrl|fonte HTTPS/);
+  assert.match(handler, /const draft=\{id:event\.id,matches,complete:false,ratingsOnly:true,mode:'ratings_only'\}/);
+  assert.match(handler, /some\(item=>!item\.existing\|\|item\.reorder\)/);
   assert.match(handler, /R\.jojoAccount\('community_rc5_preview',draft\)/);
   assert.match(handler, /R\.jojoAccount\('community_rc5_approve',\{\.\.\.draft,preview:data\.token,verified:true\}\)/);
   assert.doesNotMatch(handler, /previewBtn\.click\(\)/);
