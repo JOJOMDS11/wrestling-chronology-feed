@@ -2639,12 +2639,24 @@ app.post('/api/ppv/library/free-access', ppvLibraryAuth(false), async (req, res)
             return { already: false, entitlement_id: inserted.rows[0]?.id || null };
         });
         if (!result.already) {
+            const eventInfo = product.event_id ? await db.one(
+                'SELECT title, company, event_date, event_starts_at FROM public.ppv_events WHERE event_id=$1',
+                [product.event_id]
+            ) : null;
+            const eventTitle = ppvSafeText(eventInfo?.title || product.name || 'JOJO Library', 180);
+            const eventDate = eventInfo?.event_starts_at || eventInfo?.event_date;
+            const dateLabel = eventDate ? new Date(eventDate).toLocaleDateString('pt-BR', { timeZone: 'UTC' }) : '';
+            const companyLabel = ppvSafeText(String(eventInfo?.company || '').toUpperCase(), 40);
             await ppvSendInboxSystemMessage({
                 member_id: String(req.ppvLibraryMember.id),
-                title: 'Acesso gratuito liberado',
-                body: 'A oferta "' + ppvSafeText(product.name || 'JOJO Library', 100) +
-                    '" foi liberada na sua conta. Nenhum pagamento ou e-mail foi enviado. Abra JOJO WATCH para assistir aos eventos cobertos.',
+                title: 'Acesso liberado: ' + eventTitle,
+                body: 'A oferta "' + ppvSafeText(product.name || 'JOJO Library', 100) + '" foi liberada na sua conta.' +
+                    (companyLabel ? ' Empresa: ' + companyLabel + '.' : '') +
+                    (dateLabel ? ' Data do evento: ' + dateLabel + '.' : '') +
+                    ' Nenhum pagamento foi cobrado. Abra a JOJO Library para encontrar o evento e assistir pelo JOJO WATCH.',
                 kind: 'access',
+                action_url: 'https://jojomds11.github.io/wrestling-chronology-feed/',
+                action_label: 'Abrir JOJO Library',
                 external_ref: 'free-offer:' + String(result.entitlement_id || product.id)
             });
         }
@@ -4007,12 +4019,25 @@ async function deliverPaidOrder(paymentId) {
             await client.query(`UPDATE pix_orders SET status = 'paid', purple_coin_code = NULL,
                 paid_at = COALESCE(paid_at, NOW()) WHERE payment_id = $1`, [String(paymentId)]);
             console.log(`✅ Acesso PPV liberado para membro ${order.jojo_member_id} · ${product.scope_key}`);
+            const eventInfoResult = product.event_id ? await client.query(
+                'SELECT title, company, event_date, event_starts_at FROM public.ppv_events WHERE event_id=$1',
+                [product.event_id]
+            ) : { rows: [] };
+            const eventInfo = eventInfoResult.rows[0] || null;
+            const eventTitle = ppvSafeText(eventInfo?.title || product.name || 'PPV', 180);
+            const eventDate = eventInfo?.event_starts_at || eventInfo?.event_date;
+            const dateLabel = eventDate ? new Date(eventDate).toLocaleDateString('pt-BR', { timeZone: 'UTC' }) : '';
+            const companyLabel = ppvSafeText(String(eventInfo?.company || '').toUpperCase(), 40);
             return { message: 'Acesso PPV liberado', code: null, inboxNotification: {
                 member_id: String(order.jojo_member_id),
-                title: 'Compra confirmada: ' + ppvSafeText(product.name || 'PPV', 90),
-                body: 'O pagamento foi confirmado e o acesso a "' + ppvSafeText(product.name || 'este PPV', 100) +
-                    '" já está disponível na sua conta JOJO Library. Abra JOJO WATCH para assistir.',
+                title: 'Compra confirmada: ' + eventTitle,
+                body: 'Pagamento confirmado! O acesso a "' + eventTitle + '" já está disponível na sua conta JOJO Library.' +
+                    (companyLabel ? ' Empresa: ' + companyLabel + '.' : '') +
+                    (dateLabel ? ' Data do evento: ' + dateLabel + '.' : '') +
+                    ' Abra a JOJO Library para acessar o evento e assistir pelo JOJO WATCH.',
                 kind: 'sale',
+                action_url: 'https://jojomds11.github.io/wrestling-chronology-feed/',
+                action_label: 'Abrir JOJO Library',
                 external_ref: 'ppv-paid:' + String(order.id)
             } };
         }
