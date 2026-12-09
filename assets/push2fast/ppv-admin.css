@@ -385,3 +385,33 @@
 #jojoPpvAdminManager #jojoPpvEventSubscriptionsWrap[hidden] {
   display:none !important;
 }
+
+
+/* JOJO PPV admin: explicit opt-in for courtesy inbox notification. */
+#jojoPpvAdminManager .jojo-ppv-grant-notice {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(167,139,250,.32);
+  border-radius: 10px;
+  background: rgba(167,139,250,.07);
+}
+#jojoPpvAdminManager .jojo-ppv-grant-notice > label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  cursor: pointer;
+  font-weight: 700;
+}
+#jojoPpvAdminManager .jojo-ppv-grant-notice input[type="checkbox"] {
+  flex: 0 0 18px;
+  margin: 0;
+}
+#jojoPpvAdminManager .jojo-ppv-grant-notice small {
+  display: block;
+  margin: 7px 0 0 28px;
+  color: var(--ppv-muted);
+  line-height: 1.45;
+}
