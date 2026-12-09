@@ -318,7 +318,7 @@ function jojoInitInbox(){
   finally{button.disabled=false}
  };
  (0,__jojoRuntime.$)('jojoInboxTargetType').onchange=jojoInboxTargetChanged;
- var admin=(0,__jojoRuntime.jojoIsAdmin)();(0,__jojoRuntime.$)('jojoInboxAdmin').hidden=!admin;
+ var admin=(0,__jojoRuntime.jojoIsAdmin)();dialog.classList.toggle('has-admin',admin);(0,__jojoRuntime.$)('jojoInboxAdmin').hidden=!admin;
  if(admin)jojoInboxLoadAdminTargets().catch(function(error){(0,__jojoRuntime.txt)((0,__jojoRuntime.$)('jojoInboxAdminStatus'),error.message)});
  jojoInboxSetBadge(0);
  dialog.addEventListener('close',function(){(0,__jojoRuntime.$)('jojoInboxRows').replaceChildren();jojoInboxSetFilter('all')});
