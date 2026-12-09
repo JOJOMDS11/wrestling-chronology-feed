@@ -545,22 +545,55 @@ export function mountCardAdmin(R,root,event,{valid,ready=async()=>{},onSaved=()=
   input.scrollIntoView({block:'nearest'});
  });
  const noteConvert=button('Aplicar notas 2',async()=>{
+  if(!active()||noteConvert.disabled)return;
   if(!linkedCardMatches.length){notePasteStatus.textContent='Ainda não tem card vinculado a este evento. Vincule e salve o card primeiro; depois clique em “Aplicar notas 2”.';return;}
   if(!notePasteInput.value.trim()){notePasteStatus.textContent='Cole o bloco completo do CAGEMATCH primeiro.';return;}
   const notes=parseCagematchRatingPaste(notePasteInput.value,notePasteClipboardHtml);
   if(!notes.length){notePasteStatus.textContent='Não encontrei notas Matchguide Rating / WON nesse bloco. Nenhuma alteração foi feita.';return;}
   const result=matchCagematchRatingsToCard(linkedCardMatches,notes);
-  if(!result.matched){notePasteStatus.textContent='Não consegui associar as notas a nenhuma luta do card salvo pelos links dos participantes. Nada foi alterado.';return;}
-  stagedMatchedNotes=result.matched;stagedUnmatchedNotes=result.unmatched+result.ambiguous;
-  importStage='notes';
-  const exactSource=result.matches.map(item=>exactCagematchMatchReference(item.cageSource)||exactCagematchMatchReference(item.source)).find(Boolean)||'';
-  fill(result.matches,exactSource,'notes');
-  notePasteStatus.textContent=result.matched+' luta(s) associadas para atualizar notas · '+result.unmatched+' sem correspondência · '+result.ambiguous+' ambígua(s). Referências individuais já existentes foram preservadas; nenhuma referência genérica foi inventada.';
-  previewBtn.click();
+  if(!result.matched){notePasteStatus.textContent='Não consegui associar as notas a nenhuma luta do card salvo pelos participantes. Nada foi alterado.';return;}
+  noteConvert.disabled=true;
+  previewBtn.hidden=true;
+  notePasteStatus.textContent='Aplicando notas às '+result.matched+' luta(s)…';
+  try{
+   const sourceUrl=selectedSource(result.matches);
+   if(!sourceUrl)throw Error('Este evento ainda não tem uma fonte HTTPS cadastrada. A referência do evento que já está no cadastro será usada automaticamente.');
+   const matches=normalizeCardCandidateMatches(result.matches).map(item=>Object.fromEntries(
+    ['label','stipulation','stars','source','cage','cageVotes','cageSource']
+     .filter(key=>item[key]!==undefined).map(key=>[key,item[key]])
+   ));
+   const draft={id:event.id,source:sourceUrl,matches,complete:true,expected:matches.length,ratingsOnly:true,mode:'ratings_only'};
+   await ensureReady();if(!active())return;
+   // A Oracle validates a preview and approves it inside this same user click.
+   const data=await R.jojoAccount('community_rc5_preview',draft);
+   if(!active())return;
+   if(!data?.token)throw Error('A Oracle não devolveu a confirmação temporária. Nenhuma nota foi salva.');
+   if((data.changes||[]).some(item=>item.existing!==true||item.reorder))
+    throw Error('A validação detectou alteração de participante ou posição. Por segurança, nenhuma nota foi salva.');
+   await R.jojoAccount('community_rc5_approve',{...draft,preview:data.token,verified:true});
+   if(!active())return;
+   stagedMatchedNotes=result.matched;
+   stagedUnmatchedNotes=result.unmatched+result.ambiguous;
+   importStage='notes';
+   sourceValue=sourceUrl;
+   notePasteStatus.textContent=result.matched+' luta(s) atualizadas · '+result.unmatched+' sem correspondência · '+result.ambiguous+' ambígua(s). Notas WON, CAGEMATCH e votos salvos; card preservado.';
+   preview.replaceChildren(
+    el('strong','Notas WON / CAGEMATCH aplicadas com sucesso.'),
+    el('p',result.matched+' luta(s) atualizadas. Participantes, ordem, estipulações e referências individuais existentes foram preservados.')
+   );
+   try{await onSaved();}catch{}
+  }catch(error){
+   if(active()){
+    notePasteStatus.textContent='Não foi possível aplicar as notas: '+(error?.message||String(error));
+    previewBtn.hidden=false;
+   }
+  }finally{
+   if(active())noteConvert.disabled=false;
+  }
  });
  notesBox.append(notePasteInput,noteConvert,notePasteStatus);
  const schema=el('details');schema.append(el('summary','Como funciona'),
-  el('p','Etapa 1 salva apenas participantes, ordem e estipulações. Etapa 2 usa os links dos lutadores para localizar a mesma luta e atualiza somente WON, CAGEMATCH, votos e referências. Vencedores, resultados, duração e TITLE CHANGE nunca são gravados.'));
+  el('p','Cole o bloco completo e clique uma vez em “Aplicar notas 2”. O sistema valida e salva WON, CAGEMATCH e votos, sem mudar participantes, ordem ou estipulações. Referências individuais já existentes são preservadas; vencedores, resultados, duração e TITLE CHANGE nunca são gravados.'));
  const inlineEditor=el('section','','rc5-inline-match-editor');
  const preview=el('div','','rc5-preview');preview.setAttribute('aria-live','polite');
  const previewBtn=button('Gerar prévia do card',async()=>{
