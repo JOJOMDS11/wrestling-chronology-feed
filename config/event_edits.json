@@ -2236,6 +2236,25 @@
       "sourceEmbeds": {},
       "thumbnailUrl": "",
       "updatedAt": "2026-12-08T23:01:31Z"
+    },
+    "auto:wwe:2026-12-08:nxt": {
+      "revision": 2,
+      "removed": [],
+      "added": [
+        {
+          "type": "okru",
+          "videoId": "16740679682638",
+          "url": "https://ok.ru/video/16740679682638",
+          "label": "Adição manual · okru",
+          "part": 0,
+          "partTotal": 0
+        }
+      ],
+      "sourceThumbnails": {},
+      "sourceParts": {},
+      "sourceEmbeds": {},
+      "thumbnailUrl": "https://www.wwe.com/f/styles/wwe_16_9_xl/public/2026/12/20261203_NXT_Match_MensTag_16x9_tonight.jpg",
+      "updatedAt": "2026-12-10T00:14:03Z"
     }
   },
   "manualEvents": {
