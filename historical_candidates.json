@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T03:17:42.425983+00:00",
-  "cursor": 9,
+  "generatedAt": "2026-12-10T23:00:46.501806+00:00",
+  "cursor": 10,
   "done": [
     "njpw|1989",
     "njpw|1990",
@@ -10,14 +10,15 @@
     "njpw|1994",
     "njpw|1995",
     "njpw|1996",
-    "njpw|1997"
+    "njpw|1997",
+    "njpw|1998"
   ],
   "progress": {
-    "processed": 9,
+    "processed": 10,
     "total": 104,
     "lastGroup": [
       "njpw",
-      "1997"
+      "1998"
     ]
   },
   "warnings": [],
@@ -175,6 +176,27 @@
       "title": "Battle Formation",
       "company": "njpw",
       "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:1998-08-08:rising-the-next-generations-in-osaka-dome",
+      "date": "1998-08-08",
+      "title": "Rising The Next Generations in Osaka Dome",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:1998-04-04:antonio-inoki-retirement-show",
+      "date": "1998-04-04",
+      "title": "Antonio Inoki Retirement Show",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:1998-01-04:final-power-hall-in-tokyo-dome",
+      "date": "1998-01-04",
+      "title": "Final Power Hall in Tokyo Dome",
+      "company": "njpw",
+      "candidates": []
     }
   ],
   "references": [],
@@ -182,7 +204,7 @@
     "njpw_fan": 3,
     "SenorLARIATO": 3,
     "lapida_ph": 3,
-    "braunnnie": 2
+    "braunnnie": 3
   },
   "dailyCache": {
     "njpw_fan": [
@@ -2945,10 +2967,190 @@
         "origin": "Dailymotion braunnnie",
         "duration": 1445,
         "scope": "match"
+      },
+      {
+        "title": "Hayabusa & Jinsei Shinzaki vs NO FEAR (Takao Omori & Yoshihiro Takayama) (AJPW Super Power Series 1999 - Tag 10)",
+        "url": "https://www.dailymotion.com/video/xc10kpe",
+        "platform": "dailymotion",
+        "videoId": "xc10kpe",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2103,
+        "scope": "match"
+      },
+      {
+        "title": "Mitsuharu Misawa vs Kenta Kobashi (AJPW Super Power Series 1999 - Tag 14)",
+        "url": "https://www.dailymotion.com/video/xc10jwy",
+        "platform": "dailymotion",
+        "videoId": "xc10jwy",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2751,
+        "scope": "match"
+      },
+      {
+        "title": "Kenta Kobashi & Toshiaki Kawada vs Akira Taue & Mitsuharu Misawa (AJPW Super Power Series 1999 - Tag 10)",
+        "url": "https://www.dailymotion.com/video/xc10k9m",
+        "platform": "dailymotion",
+        "videoId": "xc10k9m",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1669,
+        "scope": "match"
+      },
+      {
+        "title": "Jun Akiyama & Kenta Kobashi vs Mitsuharu Misawa & Yoshinari Ogawa (AJPW Excite Series 1999 - Tag 11)",
+        "url": "https://www.dailymotion.com/video/xc10i6m",
+        "platform": "dailymotion",
+        "videoId": "xc10i6m",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2356,
+        "scope": "match"
+      },
+      {
+        "title": "Akira Taue & Toshiaki Kawada vs Jun Akiyama & Kenta Kobashi (AJPW New Year Giant Series 1999 - Tag 5)",
+        "url": "https://www.dailymotion.com/video/xc10hoq",
+        "platform": "dailymotion",
+        "videoId": "xc10hoq",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1297,
+        "scope": "match"
+      },
+      {
+        "title": "Yoshinari Ogawa vs Masahito Kakihara (AJPW New Year Giant Series 1999 - Tag 11)",
+        "url": "https://www.dailymotion.com/video/xc0rh42",
+        "platform": "dailymotion",
+        "videoId": "xc0rh42",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1307,
+        "scope": "match"
+      },
+      {
+        "title": "Jun Izumida & Tamon Honda vs Hayabusa & Jinsei Shinzaki (AJPW New Year Giant Series 1999 - Tag 12)",
+        "url": "https://www.dailymotion.com/video/xc0rg0i",
+        "platform": "dailymotion",
+        "videoId": "xc0rg0i",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1708,
+        "scope": "match"
+      },
+      {
+        "title": "Kenta Kobashi vs Vader (AJPW New Year Giant Series 1999 - Tag 11)",
+        "url": "https://www.dailymotion.com/video/xc0rgk6",
+        "platform": "dailymotion",
+        "videoId": "xc0rgk6",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1527,
+        "scope": "match"
+      },
+      {
+        "title": "Stan Hansen & Vader vs Burning (Jun Akiyama & Kenta Kobashi) (A JPW Real World Tag League 1998 - Tag 16)",
+        "url": "https://www.dailymotion.com/video/xc0re8a",
+        "platform": "dailymotion",
+        "videoId": "xc0re8a",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1962,
+        "scope": "match"
+      },
+      {
+        "title": "Kenta Kobashi vs Akira Taue (AJPW Summer Action Series II 1998 - Tag 15)",
+        "url": "https://www.dailymotion.com/video/xc0rcty",
+        "platform": "dailymotion",
+        "videoId": "xc0rcty",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1903,
+        "scope": "match"
+      },
+      {
+        "title": "Kenta Kobashi vs Jun Akiyama (AJPW Summer Action Series 1998 - Tag 15)",
+        "url": "https://www.dailymotion.com/video/xc0rbpi",
+        "platform": "dailymotion",
+        "videoId": "xc0rbpi",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2400,
+        "scope": "match"
+      },
+      {
+        "title": "Akira Taue & Toshiaki Kawada vs Johnny Ace & Kenta Kobashi (AJPW Super Power Series 1998 - Tag 9)",
+        "url": "https://www.dailymotion.com/video/xc0raoq",
+        "platform": "dailymotion",
+        "videoId": "xc0raoq",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2088,
+        "scope": "match"
+      },
+      {
+        "title": "Toshiaki Kawada vs Kenta Kobashi (AJPW Super Power Series 1998 - Tag 14)",
+        "url": "https://www.dailymotion.com/video/xc0r9z6",
+        "platform": "dailymotion",
+        "videoId": "xc0r9z6",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2491,
+        "scope": "match"
+      },
+      {
+        "title": "Mitsuharu Misawa vs Toshiaki Kawada (AJPW 25th Anniversary)",
+        "url": "https://www.dailymotion.com/video/xc0r81i",
+        "platform": "dailymotion",
+        "videoId": "xc0r81i",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2400,
+        "scope": "match"
+      },
+      {
+        "title": "Jun Akiyama vs Mitsuharu Misawa (AJPW Champion Carnival 1998 - Tag 20)",
+        "url": "https://www.dailymotion.com/video/xc0r6fm",
+        "platform": "dailymotion",
+        "videoId": "xc0r6fm",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1631,
+        "scope": "match"
+      },
+      {
+        "title": "Akira Taue & Toshiaki Kawada vs Jun Akiyama & Mitsuharu Misawa (All Japan Pro Wrestling AJPW Real World Tag League 1997 - Tag 15)",
+        "url": "https://www.dailymotion.com/video/xc0gw22",
+        "platform": "dailymotion",
+        "videoId": "xc0gw22",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2484,
+        "scope": "match"
+      },
+      {
+        "title": "Hiroshi Hase, Mitsuharu Misawa & Toshiaki Kawada vs Akira Taue, Jun Akiyama & Kenta Kobashi (AJPW Fan Appreciation Day)",
+        "url": "https://www.dailymotion.com/video/xc0gp2u",
+        "platform": "dailymotion",
+        "videoId": "xc0gp2u",
+        "origin": "Dailymotion braunnnie",
+        "duration": 3765,
+        "scope": "match"
+      },
+      {
+        "title": "Hayabusa & Jinsei Shinzaki vs Holy Demon Army (Akira Taue & Toshiaki Kawada) (AJPW Real World Tag League 1997 - Tag 7)",
+        "url": "https://www.dailymotion.com/video/xc0gna6",
+        "platform": "dailymotion",
+        "videoId": "xc0gna6",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1499,
+        "scope": "match"
+      },
+      {
+        "title": "Hayabusa & Jinsei Shinzaki vs Super Generation Army (Jun Akiyama & Mitsuharu Misawa) (AJPW Real World Tag League 1997 - Tag 10)",
+        "url": "https://www.dailymotion.com/video/xc0gmye",
+        "platform": "dailymotion",
+        "videoId": "xc0gmye",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1770,
+        "scope": "match"
+      },
+      {
+        "title": "Kenta Kobashi vs Hiroshi Hase (AJPW Summer Action Series II 1997 - Tag 8)",
+        "url": "https://www.dailymotion.com/video/xc0gkby",
+        "platform": "dailymotion",
+        "videoId": "xc0gkby",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2155,
+        "scope": "match"
       }
     ]
   },
-  "profileCursor": 8,
+  "profileCursor": 9,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -6085,6 +6287,399 @@
           "scope": "unknown"
         }
       ]
+    },
+    "NJPW Rising The Next Generations in Osaka Dome 1998-08-08": {
+      "at": 1796943643.604611,
+      "items": [
+        {
+          "title": "Dr. Wagner Jr. & Koji Kanemoto vs. Shinjiro Otani & Tatsuhito Takaiwa",
+          "url": "https://www.dailymotion.com/video/x7f1486",
+          "platform": "dailymotion",
+          "videoId": "x7f1486",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1361,
+          "scope": "match"
+        },
+        {
+          "title": "Shinjiro Otani & Tatsuhito Takaiwa vs. Koji Kanemoto & Dr. Wagner Jr. (NJPW 8/8/1998)",
+          "url": "https://www.dailymotion.com/video/x7f6fxd",
+          "platform": "dailymotion",
+          "videoId": "x7f6fxd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1836,
+          "scope": "match"
+        },
+        {
+          "title": "AEW Debut Of Ex-WWE Star Cancelled, NJPW Invades Dynamite!",
+          "url": "https://www.dailymotion.com/video/x8fr1yl",
+          "platform": "dailymotion",
+          "videoId": "x8fr1yl",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1189,
+          "scope": "unknown"
+        },
+        {
+          "title": "6-PACK vs SUIT_ Kissing Strangers!! (Social Experiment)",
+          "url": "https://www.dailymotion.com/video/x899hsj",
+          "platform": "dailymotion",
+          "videoId": "x899hsj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 516,
+          "scope": "match"
+        },
+        {
+          "title": "INSANE UNDERWEAR SHOOT + MALE MODEL WORKOUT!",
+          "url": "https://www.dailymotion.com/video/x899ki6",
+          "platform": "dailymotion",
+          "videoId": "x899ki6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 403,
+          "scope": "unknown"
+        },
+        {
+          "title": "10 LAZY BEAUTY HACKS THAT WORK  TRIED AND TESTED",
+          "url": "https://www.dailymotion.com/video/x6hblzm",
+          "platform": "dailymotion",
+          "videoId": "x6hblzm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 516,
+          "scope": "unknown"
+        },
+        {
+          "title": "Hitchhiking in my Underwear!! (SOCIAL EXPERIMENT)",
+          "url": "https://www.dailymotion.com/video/x899fh8",
+          "platform": "dailymotion",
+          "videoId": "x899fh8",
+          "origin": "Dailymotion pesquisa",
+          "duration": 528,
+          "scope": "unknown"
+        },
+        {
+          "title": "FACE vs BODY! Asking Strangers to Rate me!  What do Girls REALLY want_! (SOCIAL EXPERIMENT)",
+          "url": "https://www.dailymotion.com/video/x899j5a",
+          "platform": "dailymotion",
+          "videoId": "x899j5a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 565,
+          "scope": "match"
+        },
+        {
+          "title": "SNEAKING into Berlin Fashion Week wearing HIGH HEELS!!",
+          "url": "https://www.dailymotion.com/video/x899ifg",
+          "platform": "dailymotion",
+          "videoId": "x899ifg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 521,
+          "scope": "unknown"
+        },
+        {
+          "title": "MODEL VS BODYBUILDER! Who gets the Ladies _Boys_!",
+          "url": "https://www.dailymotion.com/video/x899ew8",
+          "platform": "dailymotion",
+          "videoId": "x899ew8",
+          "origin": "Dailymotion pesquisa",
+          "duration": 562,
+          "scope": "match"
+        }
+      ]
+    },
+    "NJPW Antonio Inoki Retirement Show 1998-04-04": {
+      "at": 1796943643.604611,
+      "items": [
+        {
+          "title": "Antonio Inoki vs. Don Frye – Antonio Inoki Retirement Match: Moeru Toukon (4/4/1998) Tokyo Dome",
+          "url": "https://www.dailymotion.com/video/x9m7p2y",
+          "platform": "dailymotion",
+          "videoId": "x9m7p2y",
+          "origin": "Dailymotion pesquisa",
+          "duration": 707,
+          "scope": "match"
+        },
+        {
+          "title": "Antonio Inoki (c) vs. Pedro Morales (NJPW - 04.12.1979)",
+          "url": "https://www.dailymotion.com/video/x2wdqan",
+          "platform": "dailymotion",
+          "videoId": "x2wdqan",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1129,
+          "scope": "match"
+        },
+        {
+          "title": "Antonio Inoki vs Don Frye (4/4/1998)",
+          "url": "https://www.dailymotion.com/video/x9e4ml0",
+          "platform": "dailymotion",
+          "videoId": "x9e4ml0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 708,
+          "scope": "match"
+        },
+        {
+          "title": "Adrian Adonis & Bob Orton Jr vs. Kengo Kimura & Antonio Inoki 3/4/1983 and vs. Rusher Kimura & Animal Hamaguchi 3/11/83 NJPW",
+          "url": "https://www.dailymotion.com/video/x7v6lkz",
+          "platform": "dailymotion",
+          "videoId": "x7v6lkz",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1267,
+          "scope": "match"
+        },
+        {
+          "title": "Big Van Vader vs Antonio Inoki (New Japan 01/04/1988)",
+          "url": "https://www.dailymotion.com/video/x24cy2e",
+          "platform": "dailymotion",
+          "videoId": "x24cy2e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 906,
+          "scope": "match"
+        },
+        {
+          "title": "Michael Jordan the Living Legend",
+          "url": "https://www.dailymotion.com/video/x9k9iwu",
+          "platform": "dailymotion",
+          "videoId": "x9k9iwu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 670,
+          "scope": "unknown"
+        },
+        {
+          "title": "Top 10 Dynastien der NBA",
+          "url": "https://www.dailymotion.com/video/x7bmdjx",
+          "platform": "dailymotion",
+          "videoId": "x7bmdjx",
+          "origin": "Dailymotion pesquisa",
+          "duration": 85,
+          "scope": "unknown"
+        },
+        {
+          "title": "Top 10 Dynasties in NBA",
+          "url": "https://www.dailymotion.com/video/x75b42b",
+          "platform": "dailymotion",
+          "videoId": "x75b42b",
+          "origin": "Dailymotion pesquisa",
+          "duration": 90,
+          "scope": "unknown"
+        },
+        {
+          "title": "WWE Accusations! Major Shows Canceled? WWE NXT Review! | WrestleTalk",
+          "url": "https://www.dailymotion.com/video/x9toq8i",
+          "platform": "dailymotion",
+          "videoId": "x9toq8i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 672,
+          "scope": "unknown"
+        },
+        {
+          "title": "Roy Jones Jr - Amazing Speed (FASTEST EVER!!)",
+          "url": "https://www.dailymotion.com/video/x60hxry",
+          "platform": "dailymotion",
+          "videoId": "x60hxry",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1235,
+          "scope": "unknown"
+        },
+        {
+          "title": "TARDE DE TOROS-EL CORDOBES-VICENTE BARRERA-MANOLO SANCHEZ-QUINTA DE ABONO-24 09 1998-",
+          "url": "https://www.dailymotion.com/video/x8q3nby",
+          "platform": "dailymotion",
+          "videoId": "x8q3nby",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3150,
+          "scope": "unknown"
+        },
+        {
+          "title": "TARDE DE TOROS-ORTEGA CANO-JESULIN DE UBRIQUE-DAVID LUGUILLANO-VALLADOLID-22.09.98-3º ABONO",
+          "url": "https://www.dailymotion.com/video/x8pmgb6",
+          "platform": "dailymotion",
+          "videoId": "x8pmgb6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2695,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "NJPW Final Power Hall in Tokyo Dome 1998-01-04": {
+      "at": 1796943643.604611,
+      "items": [
+        {
+          "title": "Shinjiro Otani vs Ultimo Dragon (NJPW Final Power Hall In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbyao0e",
+          "platform": "dailymotion",
+          "videoId": "xbyao0e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1132,
+          "scope": "match"
+        },
+        {
+          "title": "Ren Narita vs Zack Sabre Jr. - NJPW WORLD TV CHAMPIONSHIP TOURNAMENT FINAL: WRESTLE KINGDOM 17 in TOKYO DOME (1/4/2023)",
+          "url": "https://www.dailymotion.com/video/x9er7p0",
+          "platform": "dailymotion",
+          "videoId": "x9er7p0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1077,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs. El Desperado - Hiroshi Tanahashi Final Road 〜Connection～: NJPW Road To Tokyo Dome 2025 Day 2 (12/21/2025)",
+          "url": "https://www.dailymotion.com/video/x9w5a9m",
+          "platform": "dailymotion",
+          "videoId": "x9w5a9m",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3062,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Kosei Fujita - Hiroshi Tanahashi Final Road 〜Connection～: NJPW Road To Tokyo Dome 2025 Day 3 (12/22/2025)",
+          "url": "https://www.dailymotion.com/video/x9w7we4",
+          "platform": "dailymotion",
+          "videoId": "x9w7we4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2769,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Hiromu Takahashi - Hiroshi Tanahashi Final Road 〜Connection～: NJPW Road To Tokyo Dome 2025 Day 1 (12/19/2025)",
+          "url": "https://www.dailymotion.com/video/x9w16t2",
+          "platform": "dailymotion",
+          "videoId": "x9w16t2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2995,
+          "scope": "match"
+        },
+        {
+          "title": "Big Van Vader vs. Shinya Hashimoto (Referee: Lou Thesz)",
+          "url": "https://www.dailymotion.com/video/x7hiiaq",
+          "platform": "dailymotion",
+          "videoId": "x7hiiaq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 904,
+          "scope": "match"
+        },
+        {
+          "title": "Yoshihiro Tajiri vs Minoru Tanaka",
+          "url": "https://www.dailymotion.com/video/x7fysn7",
+          "platform": "dailymotion",
+          "videoId": "x7fysn7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 557,
+          "scope": "match"
+        },
+        {
+          "title": "Brock Lesnar vs Kurt Angle - NJPW Tokyo Dome Wrestle Kingdom Arena - WWE 2K16",
+          "url": "https://www.dailymotion.com/video/x4b28a5",
+          "platform": "dailymotion",
+          "videoId": "x4b28a5",
+          "origin": "Dailymotion pesquisa",
+          "duration": 326,
+          "scope": "match"
+        },
+        {
+          "title": "DOLL$BOXX L.1-1",
+          "url": "https://www.dailymotion.com/video/x7opltm",
+          "platform": "dailymotion",
+          "videoId": "x7opltm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2688,
+          "scope": "unknown"
+        },
+        {
+          "title": "Peter Aerts Vs Francois Botha 2004",
+          "url": "https://www.dailymotion.com/video/x3eks4",
+          "platform": "dailymotion",
+          "videoId": "x3eks4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 282,
+          "scope": "match"
+        },
+        {
+          "title": "24.07.2016 EVL & Ngt",
+          "url": "https://www.dailymotion.com/video/x4lob41",
+          "platform": "dailymotion",
+          "videoId": "x4lob41",
+          "origin": "Dailymotion pesquisa",
+          "duration": 682,
+          "scope": "unknown"
+        },
+        {
+          "title": "20.07.2016 Gurukun & Ken",
+          "url": "https://www.dailymotion.com/video/x4l5fdy",
+          "platform": "dailymotion",
+          "videoId": "x4l5fdy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 726,
+          "scope": "unknown"
+        },
+        {
+          "title": "20.07.2016 KUSHI & Ishi",
+          "url": "https://www.dailymotion.com/video/x4l5fgb",
+          "platform": "dailymotion",
+          "videoId": "x4l5fgb",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1022,
+          "scope": "unknown"
+        },
+        {
+          "title": "Mariah Carey - My All",
+          "url": "https://www.dailymotion.com/video/x1yqyz",
+          "platform": "dailymotion",
+          "videoId": "x1yqyz",
+          "origin": "Dailymotion pesquisa",
+          "duration": 245,
+          "scope": "unknown"
+        },
+        {
+          "title": "BOSJ 2016 （03.06.2016）08",
+          "url": "https://www.dailymotion.com/video/x4ehh04",
+          "platform": "dailymotion",
+          "videoId": "x4ehh04",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1005,
+          "scope": "unknown"
+        },
+        {
+          "title": "BOSJ 2016 （03.06.2016）07",
+          "url": "https://www.dailymotion.com/video/x4ehcca",
+          "platform": "dailymotion",
+          "videoId": "x4ehcca",
+          "origin": "Dailymotion pesquisa",
+          "duration": 653,
+          "scope": "unknown"
+        },
+        {
+          "title": "NJPW Wrestle Kingdom 12 IWGP US Heavyweight Title Kenny Omega vs. Chris Jericho Predictions WWE 2K18",
+          "url": "https://www.dailymotion.com/video/x6azfxu",
+          "platform": "dailymotion",
+          "videoId": "x6azfxu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 624,
+          "scope": "match"
+        },
+        {
+          "title": "ゴリラパンチ〜Chai Maxx ZERO - ももいろクローバーZ",
+          "url": "https://www.dailymotion.com/video/x4bokak",
+          "platform": "dailymotion",
+          "videoId": "x4bokak",
+          "origin": "Dailymotion pesquisa",
+          "duration": 593,
+          "scope": "unknown"
+        },
+        {
+          "title": "Fuego, KUSHIDA, Tiger Mask & Titan vs. Niebla Roja, Rey Escorpion, Vangelis & YOSHI-HASHI (NJPW)",
+          "url": "https://www.dailymotion.com/video/x19ysiv",
+          "platform": "dailymotion",
+          "videoId": "x19ysiv",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1124,
+          "scope": "match"
+        },
+        {
+          "title": "Rey Cometa & Stuka Jr. vs. OKUMURA & Yujiro Takahashi (NJPW)",
+          "url": "https://www.dailymotion.com/video/x19yrzf",
+          "platform": "dailymotion",
+          "videoId": "x19yrzf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 872,
+          "scope": "match"
+        }
+      ]
     }
   },
   "dailySearchCursor": {
@@ -6094,7 +6689,8 @@
     "njpw|1994": 0,
     "njpw|1995": 5,
     "njpw|1996": 0,
-    "njpw|1997": 0
+    "njpw|1997": 0,
+    "njpw|1998": 0
   },
   "individualCandidates": [
     {
@@ -8870,6 +9466,186 @@
       "scope": "match"
     },
     {
+      "title": "Hayabusa & Jinsei Shinzaki vs NO FEAR (Takao Omori & Yoshihiro Takayama) (AJPW Super Power Series 1999 - Tag 10)",
+      "url": "https://www.dailymotion.com/video/xc10kpe",
+      "platform": "dailymotion",
+      "videoId": "xc10kpe",
+      "origin": "Dailymotion braunnnie",
+      "duration": 2103,
+      "scope": "match"
+    },
+    {
+      "title": "Mitsuharu Misawa vs Kenta Kobashi (AJPW Super Power Series 1999 - Tag 14)",
+      "url": "https://www.dailymotion.com/video/xc10jwy",
+      "platform": "dailymotion",
+      "videoId": "xc10jwy",
+      "origin": "Dailymotion braunnnie",
+      "duration": 2751,
+      "scope": "match"
+    },
+    {
+      "title": "Kenta Kobashi & Toshiaki Kawada vs Akira Taue & Mitsuharu Misawa (AJPW Super Power Series 1999 - Tag 10)",
+      "url": "https://www.dailymotion.com/video/xc10k9m",
+      "platform": "dailymotion",
+      "videoId": "xc10k9m",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1669,
+      "scope": "match"
+    },
+    {
+      "title": "Jun Akiyama & Kenta Kobashi vs Mitsuharu Misawa & Yoshinari Ogawa (AJPW Excite Series 1999 - Tag 11)",
+      "url": "https://www.dailymotion.com/video/xc10i6m",
+      "platform": "dailymotion",
+      "videoId": "xc10i6m",
+      "origin": "Dailymotion braunnnie",
+      "duration": 2356,
+      "scope": "match"
+    },
+    {
+      "title": "Akira Taue & Toshiaki Kawada vs Jun Akiyama & Kenta Kobashi (AJPW New Year Giant Series 1999 - Tag 5)",
+      "url": "https://www.dailymotion.com/video/xc10hoq",
+      "platform": "dailymotion",
+      "videoId": "xc10hoq",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1297,
+      "scope": "match"
+    },
+    {
+      "title": "Yoshinari Ogawa vs Masahito Kakihara (AJPW New Year Giant Series 1999 - Tag 11)",
+      "url": "https://www.dailymotion.com/video/xc0rh42",
+      "platform": "dailymotion",
+      "videoId": "xc0rh42",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1307,
+      "scope": "match"
+    },
+    {
+      "title": "Jun Izumida & Tamon Honda vs Hayabusa & Jinsei Shinzaki (AJPW New Year Giant Series 1999 - Tag 12)",
+      "url": "https://www.dailymotion.com/video/xc0rg0i",
+      "platform": "dailymotion",
+      "videoId": "xc0rg0i",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1708,
+      "scope": "match"
+    },
+    {
+      "title": "Kenta Kobashi vs Vader (AJPW New Year Giant Series 1999 - Tag 11)",
+      "url": "https://www.dailymotion.com/video/xc0rgk6",
+      "platform": "dailymotion",
+      "videoId": "xc0rgk6",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1527,
+      "scope": "match"
+    },
+    {
+      "title": "Stan Hansen & Vader vs Burning (Jun Akiyama & Kenta Kobashi) (A JPW Real World Tag League 1998 - Tag 16)",
+      "url": "https://www.dailymotion.com/video/xc0re8a",
+      "platform": "dailymotion",
+      "videoId": "xc0re8a",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1962,
+      "scope": "match"
+    },
+    {
+      "title": "Kenta Kobashi vs Akira Taue (AJPW Summer Action Series II 1998 - Tag 15)",
+      "url": "https://www.dailymotion.com/video/xc0rcty",
+      "platform": "dailymotion",
+      "videoId": "xc0rcty",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1903,
+      "scope": "match"
+    },
+    {
+      "title": "Kenta Kobashi vs Jun Akiyama (AJPW Summer Action Series 1998 - Tag 15)",
+      "url": "https://www.dailymotion.com/video/xc0rbpi",
+      "platform": "dailymotion",
+      "videoId": "xc0rbpi",
+      "origin": "Dailymotion braunnnie",
+      "duration": 2400,
+      "scope": "match"
+    },
+    {
+      "title": "Akira Taue & Toshiaki Kawada vs Johnny Ace & Kenta Kobashi (AJPW Super Power Series 1998 - Tag 9)",
+      "url": "https://www.dailymotion.com/video/xc0raoq",
+      "platform": "dailymotion",
+      "videoId": "xc0raoq",
+      "origin": "Dailymotion braunnnie",
+      "duration": 2088,
+      "scope": "match"
+    },
+    {
+      "title": "Toshiaki Kawada vs Kenta Kobashi (AJPW Super Power Series 1998 - Tag 14)",
+      "url": "https://www.dailymotion.com/video/xc0r9z6",
+      "platform": "dailymotion",
+      "videoId": "xc0r9z6",
+      "origin": "Dailymotion braunnnie",
+      "duration": 2491,
+      "scope": "match"
+    },
+    {
+      "title": "Mitsuharu Misawa vs Toshiaki Kawada (AJPW 25th Anniversary)",
+      "url": "https://www.dailymotion.com/video/xc0r81i",
+      "platform": "dailymotion",
+      "videoId": "xc0r81i",
+      "origin": "Dailymotion braunnnie",
+      "duration": 2400,
+      "scope": "match"
+    },
+    {
+      "title": "Jun Akiyama vs Mitsuharu Misawa (AJPW Champion Carnival 1998 - Tag 20)",
+      "url": "https://www.dailymotion.com/video/xc0r6fm",
+      "platform": "dailymotion",
+      "videoId": "xc0r6fm",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1631,
+      "scope": "match"
+    },
+    {
+      "title": "Akira Taue & Toshiaki Kawada vs Jun Akiyama & Mitsuharu Misawa (All Japan Pro Wrestling AJPW Real World Tag League 1997 - Tag 15)",
+      "url": "https://www.dailymotion.com/video/xc0gw22",
+      "platform": "dailymotion",
+      "videoId": "xc0gw22",
+      "origin": "Dailymotion braunnnie",
+      "duration": 2484,
+      "scope": "match"
+    },
+    {
+      "title": "Hiroshi Hase, Mitsuharu Misawa & Toshiaki Kawada vs Akira Taue, Jun Akiyama & Kenta Kobashi (AJPW Fan Appreciation Day)",
+      "url": "https://www.dailymotion.com/video/xc0gp2u",
+      "platform": "dailymotion",
+      "videoId": "xc0gp2u",
+      "origin": "Dailymotion braunnnie",
+      "duration": 3765,
+      "scope": "match"
+    },
+    {
+      "title": "Hayabusa & Jinsei Shinzaki vs Holy Demon Army (Akira Taue & Toshiaki Kawada) (AJPW Real World Tag League 1997 - Tag 7)",
+      "url": "https://www.dailymotion.com/video/xc0gna6",
+      "platform": "dailymotion",
+      "videoId": "xc0gna6",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1499,
+      "scope": "match"
+    },
+    {
+      "title": "Hayabusa & Jinsei Shinzaki vs Super Generation Army (Jun Akiyama & Mitsuharu Misawa) (AJPW Real World Tag League 1997 - Tag 10)",
+      "url": "https://www.dailymotion.com/video/xc0gmye",
+      "platform": "dailymotion",
+      "videoId": "xc0gmye",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1770,
+      "scope": "match"
+    },
+    {
+      "title": "Kenta Kobashi vs Hiroshi Hase (AJPW Summer Action Series II 1997 - Tag 8)",
+      "url": "https://www.dailymotion.com/video/xc0gkby",
+      "platform": "dailymotion",
+      "videoId": "xc0gkby",
+      "origin": "Dailymotion braunnnie",
+      "duration": 2155,
+      "scope": "match"
+    },
+    {
       "title": "Genichiro Tenryu vs Tatsumi Fujinami (NJPW Battle Formation In Tokyo Dome)",
       "url": "https://www.dailymotion.com/video/xbum3ai",
       "platform": "dailymotion",
@@ -11163,6 +11939,276 @@
       "origin": "Dailymotion pesquisa",
       "duration": 299,
       "scope": "unknown"
+    },
+    {
+      "title": "Dr. Wagner Jr. & Koji Kanemoto vs. Shinjiro Otani & Tatsuhito Takaiwa",
+      "url": "https://www.dailymotion.com/video/x7f1486",
+      "platform": "dailymotion",
+      "videoId": "x7f1486",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1361,
+      "scope": "match"
+    },
+    {
+      "title": "Shinjiro Otani & Tatsuhito Takaiwa vs. Koji Kanemoto & Dr. Wagner Jr. (NJPW 8/8/1998)",
+      "url": "https://www.dailymotion.com/video/x7f6fxd",
+      "platform": "dailymotion",
+      "videoId": "x7f6fxd",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1836,
+      "scope": "match"
+    },
+    {
+      "title": "AEW Debut Of Ex-WWE Star Cancelled, NJPW Invades Dynamite!",
+      "url": "https://www.dailymotion.com/video/x8fr1yl",
+      "platform": "dailymotion",
+      "videoId": "x8fr1yl",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1189,
+      "scope": "unknown"
+    },
+    {
+      "title": "Antonio Inoki vs. Don Frye – Antonio Inoki Retirement Match: Moeru Toukon (4/4/1998) Tokyo Dome",
+      "url": "https://www.dailymotion.com/video/x9m7p2y",
+      "platform": "dailymotion",
+      "videoId": "x9m7p2y",
+      "origin": "Dailymotion pesquisa",
+      "duration": 707,
+      "scope": "match"
+    },
+    {
+      "title": "Antonio Inoki (c) vs. Pedro Morales (NJPW - 04.12.1979)",
+      "url": "https://www.dailymotion.com/video/x2wdqan",
+      "platform": "dailymotion",
+      "videoId": "x2wdqan",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1129,
+      "scope": "match"
+    },
+    {
+      "title": "Antonio Inoki vs Don Frye (4/4/1998)",
+      "url": "https://www.dailymotion.com/video/x9e4ml0",
+      "platform": "dailymotion",
+      "videoId": "x9e4ml0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 708,
+      "scope": "match"
+    },
+    {
+      "title": "Adrian Adonis & Bob Orton Jr vs. Kengo Kimura & Antonio Inoki 3/4/1983 and vs. Rusher Kimura & Animal Hamaguchi 3/11/83 NJPW",
+      "url": "https://www.dailymotion.com/video/x7v6lkz",
+      "platform": "dailymotion",
+      "videoId": "x7v6lkz",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1267,
+      "scope": "match"
+    },
+    {
+      "title": "Big Van Vader vs Antonio Inoki (New Japan 01/04/1988)",
+      "url": "https://www.dailymotion.com/video/x24cy2e",
+      "platform": "dailymotion",
+      "videoId": "x24cy2e",
+      "origin": "Dailymotion pesquisa",
+      "duration": 906,
+      "scope": "match"
+    },
+    {
+      "title": "Michael Jordan the Living Legend",
+      "url": "https://www.dailymotion.com/video/x9k9iwu",
+      "platform": "dailymotion",
+      "videoId": "x9k9iwu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 670,
+      "scope": "unknown"
+    },
+    {
+      "title": "Top 10 Dynastien der NBA",
+      "url": "https://www.dailymotion.com/video/x7bmdjx",
+      "platform": "dailymotion",
+      "videoId": "x7bmdjx",
+      "origin": "Dailymotion pesquisa",
+      "duration": 85,
+      "scope": "unknown"
+    },
+    {
+      "title": "Top 10 Dynasties in NBA",
+      "url": "https://www.dailymotion.com/video/x75b42b",
+      "platform": "dailymotion",
+      "videoId": "x75b42b",
+      "origin": "Dailymotion pesquisa",
+      "duration": 90,
+      "scope": "unknown"
+    },
+    {
+      "title": "WWE Accusations! Major Shows Canceled? WWE NXT Review! | WrestleTalk",
+      "url": "https://www.dailymotion.com/video/x9toq8i",
+      "platform": "dailymotion",
+      "videoId": "x9toq8i",
+      "origin": "Dailymotion pesquisa",
+      "duration": 672,
+      "scope": "unknown"
+    },
+    {
+      "title": "Roy Jones Jr - Amazing Speed (FASTEST EVER!!)",
+      "url": "https://www.dailymotion.com/video/x60hxry",
+      "platform": "dailymotion",
+      "videoId": "x60hxry",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1235,
+      "scope": "unknown"
+    },
+    {
+      "title": "TARDE DE TOROS-EL CORDOBES-VICENTE BARRERA-MANOLO SANCHEZ-QUINTA DE ABONO-24 09 1998-",
+      "url": "https://www.dailymotion.com/video/x8q3nby",
+      "platform": "dailymotion",
+      "videoId": "x8q3nby",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3150,
+      "scope": "unknown"
+    },
+    {
+      "title": "TARDE DE TOROS-ORTEGA CANO-JESULIN DE UBRIQUE-DAVID LUGUILLANO-VALLADOLID-22.09.98-3º ABONO",
+      "url": "https://www.dailymotion.com/video/x8pmgb6",
+      "platform": "dailymotion",
+      "videoId": "x8pmgb6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2695,
+      "scope": "unknown"
+    },
+    {
+      "title": "Ren Narita vs Zack Sabre Jr. - NJPW WORLD TV CHAMPIONSHIP TOURNAMENT FINAL: WRESTLE KINGDOM 17 in TOKYO DOME (1/4/2023)",
+      "url": "https://www.dailymotion.com/video/x9er7p0",
+      "platform": "dailymotion",
+      "videoId": "x9er7p0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1077,
+      "scope": "match"
+    },
+    {
+      "title": "Hiroshi Tanahashi vs. El Desperado - Hiroshi Tanahashi Final Road 〜Connection～: NJPW Road To Tokyo Dome 2025 Day 2 (12/21/2025)",
+      "url": "https://www.dailymotion.com/video/x9w5a9m",
+      "platform": "dailymotion",
+      "videoId": "x9w5a9m",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3062,
+      "scope": "match"
+    },
+    {
+      "title": "Hiroshi Tanahashi vs Kosei Fujita - Hiroshi Tanahashi Final Road 〜Connection～: NJPW Road To Tokyo Dome 2025 Day 3 (12/22/2025)",
+      "url": "https://www.dailymotion.com/video/x9w7we4",
+      "platform": "dailymotion",
+      "videoId": "x9w7we4",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2769,
+      "scope": "match"
+    },
+    {
+      "title": "Hiroshi Tanahashi vs Hiromu Takahashi - Hiroshi Tanahashi Final Road 〜Connection～: NJPW Road To Tokyo Dome 2025 Day 1 (12/19/2025)",
+      "url": "https://www.dailymotion.com/video/x9w16t2",
+      "platform": "dailymotion",
+      "videoId": "x9w16t2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2995,
+      "scope": "match"
+    },
+    {
+      "title": "Yoshihiro Tajiri vs Minoru Tanaka",
+      "url": "https://www.dailymotion.com/video/x7fysn7",
+      "platform": "dailymotion",
+      "videoId": "x7fysn7",
+      "origin": "Dailymotion pesquisa",
+      "duration": 557,
+      "scope": "match"
+    },
+    {
+      "title": "Peter Aerts Vs Francois Botha 2004",
+      "url": "https://www.dailymotion.com/video/x3eks4",
+      "platform": "dailymotion",
+      "videoId": "x3eks4",
+      "origin": "Dailymotion pesquisa",
+      "duration": 282,
+      "scope": "match"
+    },
+    {
+      "title": "24.07.2016 EVL & Ngt",
+      "url": "https://www.dailymotion.com/video/x4lob41",
+      "platform": "dailymotion",
+      "videoId": "x4lob41",
+      "origin": "Dailymotion pesquisa",
+      "duration": 682,
+      "scope": "unknown"
+    },
+    {
+      "title": "20.07.2016 Gurukun & Ken",
+      "url": "https://www.dailymotion.com/video/x4l5fdy",
+      "platform": "dailymotion",
+      "videoId": "x4l5fdy",
+      "origin": "Dailymotion pesquisa",
+      "duration": 726,
+      "scope": "unknown"
+    },
+    {
+      "title": "20.07.2016 KUSHI & Ishi",
+      "url": "https://www.dailymotion.com/video/x4l5fgb",
+      "platform": "dailymotion",
+      "videoId": "x4l5fgb",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1022,
+      "scope": "unknown"
+    },
+    {
+      "title": "Mariah Carey - My All",
+      "url": "https://www.dailymotion.com/video/x1yqyz",
+      "platform": "dailymotion",
+      "videoId": "x1yqyz",
+      "origin": "Dailymotion pesquisa",
+      "duration": 245,
+      "scope": "unknown"
+    },
+    {
+      "title": "BOSJ 2016 （03.06.2016）08",
+      "url": "https://www.dailymotion.com/video/x4ehh04",
+      "platform": "dailymotion",
+      "videoId": "x4ehh04",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1005,
+      "scope": "unknown"
+    },
+    {
+      "title": "BOSJ 2016 （03.06.2016）07",
+      "url": "https://www.dailymotion.com/video/x4ehcca",
+      "platform": "dailymotion",
+      "videoId": "x4ehcca",
+      "origin": "Dailymotion pesquisa",
+      "duration": 653,
+      "scope": "unknown"
+    },
+    {
+      "title": "ゴリラパンチ〜Chai Maxx ZERO - ももいろクローバーZ",
+      "url": "https://www.dailymotion.com/video/x4bokak",
+      "platform": "dailymotion",
+      "videoId": "x4bokak",
+      "origin": "Dailymotion pesquisa",
+      "duration": 593,
+      "scope": "unknown"
+    },
+    {
+      "title": "Fuego, KUSHIDA, Tiger Mask & Titan vs. Niebla Roja, Rey Escorpion, Vangelis & YOSHI-HASHI (NJPW)",
+      "url": "https://www.dailymotion.com/video/x19ysiv",
+      "platform": "dailymotion",
+      "videoId": "x19ysiv",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1124,
+      "scope": "match"
+    },
+    {
+      "title": "Rey Cometa & Stuka Jr. vs. OKUMURA & Yujiro Takahashi (NJPW)",
+      "url": "https://www.dailymotion.com/video/x19yrzf",
+      "platform": "dailymotion",
+      "videoId": "x19yrzf",
+      "origin": "Dailymotion pesquisa",
+      "duration": 872,
+      "scope": "match"
     }
   ],
   "enabled": true
