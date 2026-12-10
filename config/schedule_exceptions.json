@@ -1091,6 +1091,18 @@
       "status": "awaiting_video"
     },
     {
+      "id": "auto:wwe:2026-12-08:nxt",
+      "company": "wwe",
+      "date": "2026-12-08",
+      "year": 2026,
+      "title": "WWE NXT",
+      "show": "NXT",
+      "official_url": "https://www.wwe.com/shows/wwenxt/2026-12-08",
+      "provisional": false,
+      "sources": [],
+      "status": "awaiting_video"
+    },
+    {
       "id": "auto:aew:2026-12-09:dynamite",
       "company": "aew",
       "date": "2026-12-09",
