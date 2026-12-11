@@ -709,6 +709,65 @@
       "sourceProfiles": [
         "Internet Archive - PPV pendente"
       ]
+    },
+    {
+      "videoId": "a84b9e26d9b94bdb8eae682a976221f28",
+      "platform": "archive",
+      "url": "https://archive.org/download/wwe.-raw.-2026.12.07.-nf.-def.-720p.-webrip.-hfr.h-264-heel/WWE.RAW.2026.12.07.NF.DEF.720p.WEBRip.HFR.h264-HEEL.mp4",
+      "duration": "2:16:51",
+      "detail": "https://archive.org/details/wwe.-raw.-2026.12.07.-nf.-def.-720p.-webrip.-hfr.h-264-heel",
+      "title": "WWE. RAW. 2026.12.07. NF. DEF. 720p. WEBRip. HFR.h 264 HEEL",
+      "filename": "WWE.RAW.2026.12.07.NF.DEF.720p.WEBRip.HFR.h264-HEEL.mp4",
+      "publishedAt": "2026-12-10T19:45:23Z",
+      "thumbnailUrl": "https://archive.org/services/img/wwe.-raw.-2026.12.07.-nf.-def.-720p.-webrip.-hfr.h-264-heel",
+      "possibleEventIds": [
+        "auto:wwe:2026-12-07:raw"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "ac39aee2793c0cea673de8b6d403b0ed6",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew-dynamite-winter-is-coming-2026-on-my-aew-09-12-26/AEW%20Dynamite%20Winter%20Is%20Coming%202026%20on%20MyAEW%2009-12-26.ia.mp4",
+      "duration": "2:06:30",
+      "detail": "https://archive.org/details/aew-dynamite-winter-is-coming-2026-on-my-aew-09-12-26",
+      "title": "AEW Dynamite Winter Is Coming 2026 on MyAEW 09-12-26",
+      "filename": "AEW Dynamite Winter Is Coming 2026 on MyAEW 09-12-26.ia.mp4",
+      "publishedAt": "2026-12-10T15:44:39Z",
+      "thumbnailUrl": "https://archive.org/services/img/aew-dynamite-winter-is-coming-2026-on-my-aew-09-12-26",
+      "possibleEventIds": [
+        "auto:aew:2026-12-09:dynamite",
+        "official:aew:2026-12-09:dynamite"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "a721fdb50aabe670ec459f18ec39c0356",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew-dynamite-winter-is-coming-2026-on-my-aew-09-12-26/AEW%20Dynamite%20Winter%20Is%20Coming%202026%20on%20MyAEW%2009-12-26.mp4",
+      "duration": "2:06:30",
+      "detail": "https://archive.org/details/aew-dynamite-winter-is-coming-2026-on-my-aew-09-12-26",
+      "title": "AEW Dynamite Winter Is Coming 2026 on MyAEW 09-12-26",
+      "filename": "AEW Dynamite Winter Is Coming 2026 on MyAEW 09-12-26.mp4",
+      "publishedAt": "2026-12-10T15:44:39Z",
+      "thumbnailUrl": "https://archive.org/services/img/aew-dynamite-winter-is-coming-2026-on-my-aew-09-12-26",
+      "possibleEventIds": [
+        "auto:aew:2026-12-09:dynamite",
+        "official:aew:2026-12-09:dynamite"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
     }
   ]
 }

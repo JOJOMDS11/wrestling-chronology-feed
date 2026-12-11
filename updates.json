@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T08:33:39.739926Z",
+  "generatedAt": "2026-12-11T02:40:48Z",
   "events": [
     {
       "id": "aew:2025-10-22:dynamite",
@@ -2878,6 +2878,17 @@
       "status": "awaiting_video",
       "sources": [],
       "description": "Previsão semanal automática para data futura; não confirma que a emissora realizará o show nesta data. Confirme a programação oficial antes de vincular vídeo."
+    },
+    {
+      "id": "official:aew:2026-12-09:dynamite",
+      "company": "aew",
+      "date": "2026-12-09",
+      "year": 2026,
+      "title": "Dynamite",
+      "show": "Dynamite",
+      "official_url": "https://www.allelitewrestling.com/news/aew-dynamite-winter-is-coming-results-december-9-2026",
+      "status": "awaiting_video",
+      "sources": []
     },
     {
       "id": "auto:roh:2026-12-10:honorclub",
