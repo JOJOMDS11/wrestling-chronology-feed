@@ -2255,6 +2255,25 @@
       "sourceEmbeds": {},
       "thumbnailUrl": "https://www.wwe.com/f/styles/wwe_16_9_xl/public/2026/12/20261203_NXT_Match_MensTag_16x9_tonight.jpg",
       "updatedAt": "2026-12-10T00:14:03Z"
+    },
+    "auto:aew:2026-12-09:dynamite": {
+      "revision": 1,
+      "removed": [],
+      "added": [
+        {
+          "type": "okru",
+          "videoId": "17386125855481",
+          "url": "https://ok.ru/video/17386125855481",
+          "label": "Adição manual · okru",
+          "part": 0,
+          "partTotal": 0
+        }
+      ],
+      "sourceThumbnails": {},
+      "sourceParts": {},
+      "sourceEmbeds": {},
+      "thumbnailUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTF8OnaYBH5JcKthFL0oNPw8O5LeHdNuk5I0cjOJM-BrAeekiaJZ1rEV68&s=10",
+      "updatedAt": "2026-12-11T00:43:30Z"
     }
   },
   "manualEvents": {
