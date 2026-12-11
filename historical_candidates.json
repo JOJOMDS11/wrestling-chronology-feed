@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T23:00:46.501806+00:00",
-  "cursor": 10,
+  "generatedAt": "2026-12-11T15:21:00.292434+00:00",
+  "cursor": 11,
   "done": [
     "njpw|1989",
     "njpw|1990",
@@ -11,14 +11,15 @@
     "njpw|1995",
     "njpw|1996",
     "njpw|1997",
-    "njpw|1998"
+    "njpw|1998",
+    "njpw|1999"
   ],
   "progress": {
-    "processed": 10,
+    "processed": 11,
     "total": 104,
     "lastGroup": [
       "njpw",
-      "1998"
+      "1999"
     ]
   },
   "warnings": [],
@@ -197,11 +198,39 @@
       "title": "Final Power Hall in Tokyo Dome",
       "company": "njpw",
       "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:1999-10-11:final-dome",
+      "date": "1999-10-11",
+      "title": "Final Dome",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:1999-08-08:jingu-climax",
+      "date": "1999-08-08",
+      "title": "Jingu Climax",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:1999-04-10:strong-style-symphony-new-japan-spirit",
+      "date": "1999-04-10",
+      "title": "Strong Style Symphony - New Japan Spirit",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:1999-01-04:wrestling-world",
+      "date": "1999-01-04",
+      "title": "Wrestling World",
+      "company": "njpw",
+      "candidates": []
     }
   ],
   "references": [],
   "dailyPages": {
-    "njpw_fan": 3,
+    "njpw_fan": 4,
     "SenorLARIATO": 3,
     "lapida_ph": 3,
     "braunnnie": 3
@@ -710,6 +739,276 @@
         "videoId": "xc14fcm",
         "origin": "Dailymotion njpw_fan",
         "duration": 2282,
+        "scope": "match"
+      },
+      {
+        "title": "Yuto-Ice vs. Fuminori Abe - Special Singles Match: NJPW Bound for Unbound (11/20/2026)",
+        "url": "https://www.dailymotion.com/video/xbygf7i",
+        "platform": "dailymotion",
+        "videoId": "xbygf7i",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1256,
+        "scope": "match"
+      },
+      {
+        "title": "Gedo vs. Dick Togo - Special Singles Match: NJPW Bound for Unbound (11/20/2026)",
+        "url": "https://www.dailymotion.com/video/xbygfsa",
+        "platform": "dailymotion",
+        "videoId": "xbygfsa",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 952,
+        "scope": "match"
+      },
+      {
+        "title": "OSKAR vs. Lance Archer - Special Singles Match: NJPW Bound for Unbound (11/20/2026)",
+        "url": "https://www.dailymotion.com/video/xbygf7m",
+        "platform": "dailymotion",
+        "videoId": "xbygf7m",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 921,
+        "scope": "match"
+      },
+      {
+        "title": "Natsupoi & Shingo Takagi vs. Chihiro Hashimoto & Jeff Cobb - Special Mixed Tag Team Match: NJPW Bound for Unbound (11/20/2026)",
+        "url": "https://www.dailymotion.com/video/xbygeqq",
+        "platform": "dailymotion",
+        "videoId": "xbygeqq",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 2885,
+        "scope": "match"
+      },
+      {
+        "title": "Philip Marlowe Jr. vs. BUSHI - Special Singles Match: NJPW Bound for Unbound (11/20/2026)",
+        "url": "https://www.dailymotion.com/video/xbygequ",
+        "platform": "dailymotion",
+        "videoId": "xbygequ",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1142,
+        "scope": "match"
+      },
+      {
+        "title": "Robbie X vs. Dragon Kid - Special Singles Match: NJPW Bound for Unbound (11/20/2026)",
+        "url": "https://www.dailymotion.com/video/xbygeqm",
+        "platform": "dailymotion",
+        "videoId": "xbygeqm",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1076,
+        "scope": "match"
+      },
+      {
+        "title": "Aya Sakura & Sayaka Kurara vs. Natsupoi & Rian - Tag Team Match: 16th Goddesses of STARDOM Tag League in KORAKUEN vol.2 (11/18/2026)",
+        "url": "https://www.dailymotion.com/video/xbyfu5a",
+        "platform": "dailymotion",
+        "videoId": "xbyfu5a",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 947,
+        "scope": "match"
+      },
+      {
+        "title": "Mei Seira & Ema Maishima vs. Kian Furusawa & Sayaka Koryu - Red Goddess Official Match: 16th Goddesses of STARDOM Tag League in KORAKUEN vol.2 (11/18/2026)",
+        "url": "https://www.dailymotion.com/video/xbyfu5e",
+        "platform": "dailymotion",
+        "videoId": "xbyfu5e",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 599,
+        "scope": "match"
+      },
+      {
+        "title": "Hina, Lady C, & Ranna Yagami vs. Yuria Hime, Mato Hamabe, & Akira Tetsu - 6-Woman Tag Team Match: 16th Goddesses of STARDOM Tag League in KORAKUEN vol.2 (11/18/2026)",
+        "url": "https://www.dailymotion.com/video/xbyfu5i",
+        "platform": "dailymotion",
+        "videoId": "xbyfu5i",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 721,
+        "scope": "match"
+      },
+      {
+        "title": "Hazuki & Koguma vs. Dark Silueta & Valkyria - Blue Goddess Official Match: 16th Goddesses of STARDOM Tag League in KORAKUEN vol.2 (11/18/2026)",
+        "url": "https://www.dailymotion.com/video/xbyftuq",
+        "platform": "dailymotion",
+        "videoId": "xbyftuq",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1099,
+        "scope": "match"
+      },
+      {
+        "title": "Hanan & Waka Tsukiyama vs. Yuna Mizumori & Anne Kanaya - Red Goddess Official Match: 16th Goddesses of STARDOM Tag League in KORAKUEN vol.2 (11/18/2026)",
+        "url": "https://www.dailymotion.com/video/xbyfsx2",
+        "platform": "dailymotion",
+        "videoId": "xbyfsx2",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1596,
+        "scope": "match"
+      },
+      {
+        "title": "Maika & HANAKO vs. Starlight Kid & Maki Itoh - Red Goddess Official Match: 16th Goddesses of STARDOM Tag League in KORAKUEN vol.2 (11/18/2026)",
+        "url": "https://www.dailymotion.com/video/xbyfsx6",
+        "platform": "dailymotion",
+        "videoId": "xbyfsx6",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1083,
+        "scope": "match"
+      },
+      {
+        "title": "Suzu Suzuki & Rina Yamashita vs. Konami & Rina - Blue Goddess Official Match: 16th Goddesses of STARDOM Tag League in KORAKUEN vol.2 (11/18/2026)",
+        "url": "https://www.dailymotion.com/video/xbyfswy",
+        "platform": "dailymotion",
+        "videoId": "xbyfswy",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1261,
+        "scope": "match"
+      },
+      {
+        "title": "Saya Iida & Utami Hayashishita vs. Natsuko Tora & Ruaka - Blue Goddess Official Match: 16th Goddesses of STARDOM Tag League in KORAKUEN vol.2 (11/18/2026)",
+        "url": "https://www.dailymotion.com/video/xbyfswu",
+        "platform": "dailymotion",
+        "videoId": "xbyfswu",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1715,
+        "scope": "match"
+      },
+      {
+        "title": "Shoma Kato, Yutani, Black Tiger & KUSHIDA vs. Furia Roja, Barboza, Difunto & Sandokan Jr. - Eight Man Tag Team Match: NJPW & CMLL LUCHA KINGDOM (11/16/2026)",
+        "url": "https://www.dailymotion.com/video/xbxr6fy",
+        "platform": "dailymotion",
+        "videoId": "xbxr6fy",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1492,
+        "scope": "match"
+      },
+      {
+        "title": "Guerrero Maya Jr. & Xelhua vs. SHO & DOUKI - Tag Team Match: NJPW & CMLL LUCHA KINGDOM (11/16/2026)",
+        "url": "https://www.dailymotion.com/video/xbxr6g6",
+        "platform": "dailymotion",
+        "videoId": "xbxr6g6",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 951,
+        "scope": "match"
+      },
+      {
+        "title": "Syuri vs. Kira - IWGP Women's Championship Match: NJPW & CMLL LUCHA KINGDOM (11/16/2026)",
+        "url": "https://www.dailymotion.com/video/xbxr6g2",
+        "platform": "dailymotion",
+        "videoId": "xbxr6g2",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1056,
+        "scope": "match"
+      },
+      {
+        "title": "Rey Pegasus, Capitán Suicida & Brillante Jr. vs. OKUMURA, Master Wato & YOH - Six Man Tag Team Match: NJPW & CMLL LUCHA KINGDOM (11/16/2026)",
+        "url": "https://www.dailymotion.com/video/xbxr6fu",
+        "platform": "dailymotion",
+        "videoId": "xbxr6fu",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1122,
+        "scope": "match"
+      },
+      {
+        "title": "Niebla Roja & Ángel de Oro vs. Taiji Ishimori & Titán vs. Francesco Akira & Templario - STRONG Openweight Tag Team Championship Three Way Match: NJPW & CMLL LUCHA KINGDOM (11/16/2026)",
+        "url": "https://www.dailymotion.com/video/xbxr3fu",
+        "platform": "dailymotion",
+        "videoId": "xbxr3fu",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 925,
+        "scope": "match"
+      },
+      {
+        "title": "Soberano Jr. vs. Shota Umino - CMLL vs. NJPW Singles Match: NJPW & CMLL LUCHA KINGDOM (11/16/2026)",
+        "url": "https://www.dailymotion.com/video/xbxr3fq",
+        "platform": "dailymotion",
+        "videoId": "xbxr3fq",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1043,
+        "scope": "match"
+      },
+      {
+        "title": "Bárbaro Cavernario vs. KONOSUKE TAKESHITA - CMLL vs. NJPW Singles Match: NJPW & CMLL LUCHA KINGDOM (11/16/2026)",
+        "url": "https://www.dailymotion.com/video/xbxr3fy",
+        "platform": "dailymotion",
+        "videoId": "xbxr3fy",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1079,
+        "scope": "match"
+      },
+      {
+        "title": "Hechicero vs. Zack Sabre Jr. - CMLL World Heavyweight Championship Match: NJPW & CMLL LUCHA KINGDOM (11/16/2026)",
+        "url": "https://www.dailymotion.com/video/xbxr3g2",
+        "platform": "dailymotion",
+        "videoId": "xbxr3g2",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1576,
+        "scope": "match"
+      },
+      {
+        "title": "Último Guerrero & Místico vs. Hirooki Goto & Yota Tsuji - CMLL vs. NJPW Relevos Increíbles Tag Team Match: NJPW & CMLL LUCHA KINGDOM (11/16/2026)",
+        "url": "https://www.dailymotion.com/video/xbxr3fm",
+        "platform": "dailymotion",
+        "videoId": "xbxr3fm",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1619,
+        "scope": "match"
+      },
+      {
+        "title": "Tetsuya Naito (c) vs. Kenoh - GHC Heavyweight Championship Match: NOAH NOAH Jr. GRAND PRIX 2 〜LEGACY RISE 2026〜 (11/9/2026)",
+        "url": "https://www.dailymotion.com/video/xbv9fgq",
+        "platform": "dailymotion",
+        "videoId": "xbv9fgq",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 2844,
+        "scope": "match"
+      },
+      {
+        "title": "Kaito Kiyomiya, Yoshiki Inamura & Daiki Odashima vs. OZAWA, Alpha Wolf & Jun Masaoka - 6-Man Tag Team Match: NOAH NOAH Jr. GRAND PRIX 2 〜LEGACY RISE 2026〜 (11/9/2026)",
+        "url": "https://www.dailymotion.com/video/xbv9fgm",
+        "platform": "dailymotion",
+        "videoId": "xbv9fgm",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1096,
+        "scope": "match"
+      },
+      {
+        "title": "Sidney Akeem vs. Kid Lykos - NOAH Jr. GRAND PRIX 2 First Round Match: NOAH NOAH Jr. GRAND PRIX 2 〜LEGACY RISE 2026〜 (11/9/2026)",
+        "url": "https://www.dailymotion.com/video/xbv9fgu",
+        "platform": "dailymotion",
+        "videoId": "xbv9fgu",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 800,
+        "scope": "match"
+      },
+      {
+        "title": "Kai Fujimura vs. BUSHI - NOAH Jr. GRAND PRIX 2 First Round Match: NOAH NOAH Jr. GRAND PRIX 2 〜LEGACY RISE 2026〜 (11/9/2026)",
+        "url": "https://www.dailymotion.com/video/xbv9fgi",
+        "platform": "dailymotion",
+        "videoId": "xbv9fgi",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1155,
+        "scope": "match"
+      },
+      {
+        "title": "YOSHI-HASHI & Hirooki Goto vs. Mason Madden & Mansoor - Secret Surprise Last Tag Team Match: \"GAS\"PE invitacional (11/9/2026)",
+        "url": "https://www.dailymotion.com/video/xbv9edy",
+        "platform": "dailymotion",
+        "videoId": "xbv9edy",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1980,
+        "scope": "match"
+      },
+      {
+        "title": "Taiji Ishimori vs. Naruki Doi - Special Present Singles Match: \"GAS\"PE invitacional (11/9/2026)",
+        "url": "https://www.dailymotion.com/video/xbv9ee2",
+        "platform": "dailymotion",
+        "videoId": "xbv9ee2",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 307,
+        "scope": "match"
+      },
+      {
+        "title": "Mason Madden, Mansoor & El Desperado vs. Maki Itoh, Kazuki Hirata & CIMA - Italian No-Touch Rules Six Man Tag Team Match: \"GAS\"PE invitacional (11/9/2026)",
+        "url": "https://www.dailymotion.com/video/xbv9edu",
+        "platform": "dailymotion",
+        "videoId": "xbv9edu",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1737,
         "scope": "match"
       }
     ],
@@ -3150,7 +3449,7 @@
       }
     ]
   },
-  "profileCursor": 9,
+  "profileCursor": 10,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -6680,6 +6979,746 @@
           "scope": "match"
         }
       ]
+    },
+    "NJPW Final Dome 1999-10-11": {
+      "at": 1797002456.556682,
+      "items": [
+        {
+          "title": "Atsushi Onita vs Kensuke Sasaki (NJPW Wrestling World In Tokyo Dome 1999)",
+          "url": "https://www.dailymotion.com/video/xbyaqwu",
+          "platform": "dailymotion",
+          "videoId": "xbyaqwu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 677,
+          "scope": "match"
+        },
+        {
+          "title": "Koji Kanemoto vs. Shinjiro Otani (NJPW 4/10/1999)",
+          "url": "https://www.dailymotion.com/video/x7e9vqd",
+          "platform": "dailymotion",
+          "videoId": "x7e9vqd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 907,
+          "scope": "match"
+        },
+        {
+          "title": "Shinjiro Otani vs Ultimo Dragon (NJPW Final Power Hall In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbyao0e",
+          "platform": "dailymotion",
+          "videoId": "xbyao0e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1132,
+          "scope": "match"
+        },
+        {
+          "title": "KUSHIDA vs Hiromu Takahashi (NJPW Wrestle Kingdom 11 In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbl6iva",
+          "platform": "dailymotion",
+          "videoId": "xbl6iva",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1497,
+          "scope": "match"
+        },
+        {
+          "title": "Kenny Omega vs KUSHIDA (NJPW Wrestle Kingdom 10 In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbl6ahy",
+          "platform": "dailymotion",
+          "videoId": "xbl6ahy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1281,
+          "scope": "match"
+        },
+        {
+          "title": "Keiji Muto vs Genichiro Tenryu (NJPW Battle Final 1999 - Tag 17)",
+          "url": "https://www.dailymotion.com/video/xbyaw3i",
+          "platform": "dailymotion",
+          "videoId": "xbyaw3i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1660,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs. Kenny Omega (NJPW Wrestle Kingdom 11 In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbl6gke",
+          "platform": "dailymotion",
+          "videoId": "xbl6gke",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4293,
+          "scope": "match"
+        },
+        {
+          "title": "Tetsuya Naito vs Hiroshi Tanahashi (NJPW Wrestle Kingdom 11 In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbl6hsi",
+          "platform": "dailymotion",
+          "videoId": "xbl6hsi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2563,
+          "scope": "match"
+        },
+        {
+          "title": "WCW vs NJPW Final Match",
+          "url": "https://www.dailymotion.com/video/xdfu3a",
+          "platform": "dailymotion",
+          "videoId": "xdfu3a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 702,
+          "scope": "match"
+        },
+        {
+          "title": "GLAY　『ビリビリクラッシュメン』DOME TOUR pure soul  1999 !　HD",
+          "url": "https://www.dailymotion.com/video/x4ija9k",
+          "platform": "dailymotion",
+          "videoId": "x4ija9k",
+          "origin": "Dailymotion pesquisa",
+          "duration": 311,
+          "scope": "unknown"
+        },
+        {
+          "title": "Juice Robinson vs Cody - SPECIAL SINGLE MATCH: NJPW WRESTLE KINGDOM 11 in Tokyo Dome (1/4/2017)",
+          "url": "https://www.dailymotion.com/video/x9htr7q",
+          "platform": "dailymotion",
+          "videoId": "x9htr7q",
+          "origin": "Dailymotion pesquisa",
+          "duration": 935,
+          "scope": "match"
+        },
+        {
+          "title": "Great Muta vs Jinsei Shinzaki (NJPW Battle Formation In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbum436",
+          "platform": "dailymotion",
+          "videoId": "xbum436",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1371,
+          "scope": "match"
+        },
+        {
+          "title": "Minoru Suzuki vs Yuji Nagata (NJPW Wrestle Kingdom In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbk961m",
+          "platform": "dailymotion",
+          "videoId": "xbk961m",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1187,
+          "scope": "match"
+        },
+        {
+          "title": "Nobuhiko Takada vs Shinya Hashimoto (NJPW Battle Formation In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbum9ji",
+          "platform": "dailymotion",
+          "videoId": "xbum9ji",
+          "origin": "Dailymotion pesquisa",
+          "duration": 949,
+          "scope": "match"
+        },
+        {
+          "title": "Tiger Mask W vs Tiger the Dark: NJPW WRESTLE KINGDOM 11 in Tokyo Dome (1/4/2017)",
+          "url": "https://www.dailymotion.com/video/x9hts0m",
+          "platform": "dailymotion",
+          "videoId": "x9hts0m",
+          "origin": "Dailymotion pesquisa",
+          "duration": 709,
+          "scope": "match"
+        },
+        {
+          "title": "Miss Venezuela 1999 Final",
+          "url": "https://www.dailymotion.com/video/x33qn0",
+          "platform": "dailymotion",
+          "videoId": "x33qn0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 267,
+          "scope": "unknown"
+        },
+        {
+          "title": "Genichiro Tenryu vs Tatsumi Fujinami (NJPW Battle Formation In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbum3ai",
+          "platform": "dailymotion",
+          "videoId": "xbum3ai",
+          "origin": "Dailymotion pesquisa",
+          "duration": 620,
+          "scope": "match"
+        },
+        {
+          "title": "1999 Final Fantasy VIII",
+          "url": "https://www.dailymotion.com/video/xb41ht2",
+          "platform": "dailymotion",
+          "videoId": "xb41ht2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 30,
+          "scope": "unknown"
+        },
+        {
+          "title": "Death Dome O FINAL (Boss Apelão!?)",
+          "url": "https://www.dailymotion.com/video/x6g66iw",
+          "platform": "dailymotion",
+          "videoId": "x6g66iw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 545,
+          "scope": "unknown"
+        },
+        {
+          "title": "GLAY　『pure soul』DOME TOUR pure soul  1999　HD",
+          "url": "https://www.dailymotion.com/video/x4ihh2l",
+          "platform": "dailymotion",
+          "videoId": "x4ihh2l",
+          "origin": "Dailymotion pesquisa",
+          "duration": 460,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "NJPW Jingu Climax 1999-08-08": {
+      "at": 1797002456.556682,
+      "items": [
+        {
+          "title": "08 GP Grande-Bretagne 1999 p6",
+          "url": "https://www.dailymotion.com/video/x6a2zgs",
+          "platform": "dailymotion",
+          "videoId": "x6a2zgs",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1017,
+          "scope": "unknown"
+        },
+        {
+          "title": "Bad Girls 1999-S07-Ep-08",
+          "url": "https://www.dailymotion.com/video/x999d8u",
+          "platform": "dailymotion",
+          "videoId": "x999d8u",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2849,
+          "scope": "unknown"
+        },
+        {
+          "title": "JA2 20H  EMISSION DU 8 AOUT 1999",
+          "url": "https://www.dailymotion.com/video/xfc3in",
+          "platform": "dailymotion",
+          "videoId": "xfc3in",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2134,
+          "scope": "unknown"
+        },
+        {
+          "title": "JA2 20H EMISSION DU 08/11/1999",
+          "url": "https://www.dailymotion.com/video/xfc3ur",
+          "platform": "dailymotion",
+          "videoId": "xfc3ur",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2304,
+          "scope": "unknown"
+        },
+        {
+          "title": "Muse - Showbiz, Bizarre Festival, 08/21/1999",
+          "url": "https://www.dailymotion.com/video/x4x5w56",
+          "platform": "dailymotion",
+          "videoId": "x4x5w56",
+          "origin": "Dailymotion pesquisa",
+          "duration": 344,
+          "scope": "unknown"
+        },
+        {
+          "title": "Tiểu Lý Phi Đao | 1999 | Tập 08 | GIALAC0210",
+          "url": "https://www.dailymotion.com/video/x6o9bda",
+          "platform": "dailymotion",
+          "videoId": "x6o9bda",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2693,
+          "scope": "unknown"
+        },
+        {
+          "title": "[ENG SUB] Street King 08 (The Boss) 1999",
+          "url": "https://www.dailymotion.com/video/x9sdkea",
+          "platform": "dailymotion",
+          "videoId": "x9sdkea",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3334,
+          "scope": "unknown"
+        },
+        {
+          "title": "EVIL vs SANADA (NJPW G1 Climax 2019 - Tag 5)",
+          "url": "https://www.dailymotion.com/video/xayqtom",
+          "platform": "dailymotion",
+          "videoId": "xayqtom",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1518,
+          "scope": "match"
+        },
+        {
+          "title": "Ryohei Oiwa Wins G1 Climax 36: NJPW G1 Climax 36 Final (8/16/2026)",
+          "url": "https://www.dailymotion.com/video/xaybtge",
+          "platform": "dailymotion",
+          "videoId": "xaybtge",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1431,
+          "scope": "unknown"
+        },
+        {
+          "title": "JA2 20H : EMISSION DU 25 AOUT 1999",
+          "url": "https://www.dailymotion.com/video/xfc3jw",
+          "platform": "dailymotion",
+          "videoId": "xfc3jw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2164,
+          "scope": "unknown"
+        },
+        {
+          "title": "JA2 20H  EMISSION DU 8 FEVRIER 1999",
+          "url": "https://www.dailymotion.com/video/xfc2u9",
+          "platform": "dailymotion",
+          "videoId": "xfc2u9",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3731,
+          "scope": "unknown"
+        },
+        {
+          "title": "JA2 20H  EMISSION DU 7 AOUT 1999",
+          "url": "https://www.dailymotion.com/video/xfc3ik",
+          "platform": "dailymotion",
+          "videoId": "xfc3ik",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2167,
+          "scope": "unknown"
+        },
+        {
+          "title": "JA2 20H  EMISSION DU 24 AOUT 1999",
+          "url": "https://www.dailymotion.com/video/xfc3js",
+          "platform": "dailymotion",
+          "videoId": "xfc3js",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2296,
+          "scope": "unknown"
+        },
+        {
+          "title": "JA2 20H  EMISSION DU  02 AOUT 1999",
+          "url": "https://www.dailymotion.com/video/xfc3i6",
+          "platform": "dailymotion",
+          "videoId": "xfc3i6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2168,
+          "scope": "unknown"
+        },
+        {
+          "title": "JA2 20H  EMISSION DU 23 AOUT 1999",
+          "url": "https://www.dailymotion.com/video/xfc3jq",
+          "platform": "dailymotion",
+          "videoId": "xfc3jq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2246,
+          "scope": "unknown"
+        },
+        {
+          "title": "JA2 20H  EMISSION DU 31 AOUT 1999",
+          "url": "https://www.dailymotion.com/video/xfc3l0",
+          "platform": "dailymotion",
+          "videoId": "xfc3l0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2183,
+          "scope": "unknown"
+        },
+        {
+          "title": "JA2 20H :  EMISSION DU 08 MARS 1999",
+          "url": "https://www.dailymotion.com/video/xfc2y0",
+          "platform": "dailymotion",
+          "videoId": "xfc2y0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2213,
+          "scope": "unknown"
+        },
+        {
+          "title": "JA2 20H  EMISSION DU 17 AOUT 1999",
+          "url": "https://www.dailymotion.com/video/xfc3jc",
+          "platform": "dailymotion",
+          "videoId": "xfc3jc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2211,
+          "scope": "unknown"
+        },
+        {
+          "title": "JA2 20H  EMISSION DU  01 AOUT 1999",
+          "url": "https://www.dailymotion.com/video/xfc3hx",
+          "platform": "dailymotion",
+          "videoId": "xfc3hx",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2171,
+          "scope": "unknown"
+        },
+        {
+          "title": "JA2 20H  EMISSION DU 5 AOUT 1999",
+          "url": "https://www.dailymotion.com/video/xfc3ii",
+          "platform": "dailymotion",
+          "videoId": "xfc3ii",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2119,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "NJPW Strong Style Symphony - New Japan Spirit 1999-04-10": {
+      "at": 1797002456.556682,
+      "items": [
+        {
+          "title": "Atsushi Onita vs Masahiro Chono (NJPW Strong Style Symphony - New Japan Spirit 1999)",
+          "url": "https://www.dailymotion.com/video/xbyat4u",
+          "platform": "dailymotion",
+          "videoId": "xbyat4u",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1406,
+          "scope": "match"
+        },
+        {
+          "title": "Atsushi Onita vs Masahiro Chono",
+          "url": "https://www.dailymotion.com/video/x7zhbah",
+          "platform": "dailymotion",
+          "videoId": "x7zhbah",
+          "origin": "Dailymotion pesquisa",
+          "duration": 412,
+          "scope": "match"
+        },
+        {
+          "title": "Koji Kanemoto vs. Shinjiro Otani (NJPW 4/10/1999)",
+          "url": "https://www.dailymotion.com/video/x7e9vqd",
+          "platform": "dailymotion",
+          "videoId": "x7e9vqd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 907,
+          "scope": "match"
+        },
+        {
+          "title": "non merciful lion attacks a buffalo when it gives birth , the brave mother defends her baby",
+          "url": "https://www.dailymotion.com/video/x89qgdm",
+          "platform": "dailymotion",
+          "videoId": "x89qgdm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 344,
+          "scope": "unknown"
+        },
+        {
+          "title": "the most insane between lion and buffaloes",
+          "url": "https://www.dailymotion.com/video/x89qg73",
+          "platform": "dailymotion",
+          "videoId": "x89qg73",
+          "origin": "Dailymotion pesquisa",
+          "duration": 399,
+          "scope": "unknown"
+        },
+        {
+          "title": "Top 10 Moments Lions are Killed by Their Prey",
+          "url": "https://www.dailymotion.com/video/x89qg3z",
+          "platform": "dailymotion",
+          "videoId": "x89qg3z",
+          "origin": "Dailymotion pesquisa",
+          "duration": 605,
+          "scope": "unknown"
+        },
+        {
+          "title": "15 Drastically Unbelievable Moments Of A Predator Hunting",
+          "url": "https://www.dailymotion.com/video/x89qgdn",
+          "platform": "dailymotion",
+          "videoId": "x89qgdn",
+          "origin": "Dailymotion pesquisa",
+          "duration": 187,
+          "scope": "unknown"
+        },
+        {
+          "title": "most insane fight between lions and giraffe",
+          "url": "https://www.dailymotion.com/video/x89qg7c",
+          "platform": "dailymotion",
+          "videoId": "x89qg7c",
+          "origin": "Dailymotion pesquisa",
+          "duration": 314,
+          "scope": "unknown"
+        },
+        {
+          "title": "Hyena VS wild dogs, the winner met the Leopard",
+          "url": "https://www.dailymotion.com/video/x89xj5t",
+          "platform": "dailymotion",
+          "videoId": "x89xj5t",
+          "origin": "Dailymotion pesquisa",
+          "duration": 639,
+          "scope": "match"
+        },
+        {
+          "title": "how fit and neat this cat is ?! jump from this high building while carrying another cat !",
+          "url": "https://www.dailymotion.com/video/x89qg92",
+          "platform": "dailymotion",
+          "videoId": "x89qg92",
+          "origin": "Dailymotion pesquisa",
+          "duration": 21,
+          "scope": "unknown"
+        },
+        {
+          "title": "Baboons chivalry, when a baboons do a favor to an Impala , and  fight a tiger  to save her life !",
+          "url": "https://www.dailymotion.com/video/x89xjdb",
+          "platform": "dailymotion",
+          "videoId": "x89xjdb",
+          "origin": "Dailymotion pesquisa",
+          "duration": 629,
+          "scope": "unknown"
+        },
+        {
+          "title": "when 2 lions haunt a calf, and they paid an expensive price to their foolish decision! no one mess with their babies!",
+          "url": "https://www.dailymotion.com/video/x89xjc1",
+          "platform": "dailymotion",
+          "videoId": "x89xjc1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 621,
+          "scope": "unknown"
+        },
+        {
+          "title": "$300,000 Influencer Trivia Tournament!",
+          "url": "https://www.dailymotion.com/video/x89w0vc",
+          "platform": "dailymotion",
+          "videoId": "x89w0vc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1444,
+          "scope": "unknown"
+        },
+        {
+          "title": "the most dangerous scene you would see, this mongoose fought  Leopard, Lion, Snakes to save his life",
+          "url": "https://www.dailymotion.com/video/x89xj61",
+          "platform": "dailymotion",
+          "videoId": "x89xj61",
+          "origin": "Dailymotion pesquisa",
+          "duration": 629,
+          "scope": "unknown"
+        },
+        {
+          "title": "what would a mother elephant do protecting her babies from a lion !? lion remoras",
+          "url": "https://www.dailymotion.com/video/x89qg8z",
+          "platform": "dailymotion",
+          "videoId": "x89qg8z",
+          "origin": "Dailymotion pesquisa",
+          "duration": 245,
+          "scope": "unknown"
+        },
+        {
+          "title": "when Animals messed with the wrong crocodile !",
+          "url": "https://www.dailymotion.com/video/x89qg75",
+          "platform": "dailymotion",
+          "videoId": "x89qg75",
+          "origin": "Dailymotion pesquisa",
+          "duration": 625,
+          "scope": "unknown"
+        },
+        {
+          "title": "15 Lions VS one Buffalo ,drag it to water and cut it into pieces",
+          "url": "https://www.dailymotion.com/video/x89xj52",
+          "platform": "dailymotion",
+          "videoId": "x89xj52",
+          "origin": "Dailymotion pesquisa",
+          "duration": 624,
+          "scope": "match"
+        },
+        {
+          "title": "the prey turned to be a hunter ! is this even possible",
+          "url": "https://www.dailymotion.com/video/x89qgb7",
+          "platform": "dailymotion",
+          "videoId": "x89qgb7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 613,
+          "scope": "unknown"
+        },
+        {
+          "title": "Unbelievable crocodile attack that ever seen",
+          "url": "https://www.dailymotion.com/video/x89qg79",
+          "platform": "dailymotion",
+          "videoId": "x89qg79",
+          "origin": "Dailymotion pesquisa",
+          "duration": 602,
+          "scope": "unknown"
+        },
+        {
+          "title": "very touchy scene, Mother tiger risk with her self to save her babies from a lion attack",
+          "url": "https://www.dailymotion.com/video/x89xjam",
+          "platform": "dailymotion",
+          "videoId": "x89xjam",
+          "origin": "Dailymotion pesquisa",
+          "duration": 629,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "NJPW Wrestling World 1999-01-04": {
+      "at": 1797002456.556682,
+      "items": [
+        {
+          "title": "Atsushi Onita vs Kensuke Sasaki (NJPW Wrestling World In Tokyo Dome 1999)",
+          "url": "https://www.dailymotion.com/video/xbyaqwu",
+          "platform": "dailymotion",
+          "videoId": "xbyaqwu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 677,
+          "scope": "match"
+        },
+        {
+          "title": "NJPW World Pro Wrestling 1 September 2012",
+          "url": "https://www.dailymotion.com/video/xt7nhu",
+          "platform": "dailymotion",
+          "videoId": "xt7nhu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1620,
+          "scope": "unknown"
+        },
+        {
+          "title": "Genichiro Tenryu vs Kensuke Sasaki (NJPW Wrestling World 2000)",
+          "url": "https://www.dailymotion.com/video/xbyn6ua",
+          "platform": "dailymotion",
+          "videoId": "xbyn6ua",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1143,
+          "scope": "match"
+        },
+        {
+          "title": "Kensuke Sasaki vs Toshiaki Kawada (NJPW Wrestling World 2001)",
+          "url": "https://www.dailymotion.com/video/xbyucae",
+          "platform": "dailymotion",
+          "videoId": "xbyucae",
+          "origin": "Dailymotion pesquisa",
+          "duration": 867,
+          "scope": "match"
+        },
+        {
+          "title": "Josh Barnett vs Yuji Nagata - NJPW Wrestling World 2003 Opening Package",
+          "url": "https://www.dailymotion.com/video/x6obn1a",
+          "platform": "dailymotion",
+          "videoId": "x6obn1a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 91,
+          "scope": "match"
+        },
+        {
+          "title": "01-18-92.World Wide Wrestling",
+          "url": "https://www.dailymotion.com/video/x4thtd1",
+          "platform": "dailymotion",
+          "videoId": "x4thtd1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2590,
+          "scope": "unknown"
+        },
+        {
+          "title": "01-11-92.World Wide Wrestling",
+          "url": "https://www.dailymotion.com/video/x4thtcz",
+          "platform": "dailymotion",
+          "videoId": "x4thtcz",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2615,
+          "scope": "unknown"
+        },
+        {
+          "title": "El Phantasmo vs Konosuke Takeshita - NJPW WORLD TV Championship Match: NJPW Wrestling DONTAKU 2025 Day 1 (5/3/2025)",
+          "url": "https://www.dailymotion.com/video/x9ixsrc",
+          "platform": "dailymotion",
+          "videoId": "x9ixsrc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1415,
+          "scope": "match"
+        },
+        {
+          "title": "Konosuke Takeshita (C) vs. Chase Owens - NJPW World TV Championship: NJPW Wrestling Dontaku 2026 Day 2 (5/4/2026)",
+          "url": "https://www.dailymotion.com/video/xa88304",
+          "platform": "dailymotion",
+          "videoId": "xa88304",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1166,
+          "scope": "match"
+        },
+        {
+          "title": "Hollywood Hogan vs Disciple [1999-04-01]",
+          "url": "https://www.dailymotion.com/video/x805ra2",
+          "platform": "dailymotion",
+          "videoId": "x805ra2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 620,
+          "scope": "match"
+        },
+        {
+          "title": "nWo Locker Room Segment [1999-04-01]",
+          "url": "https://www.dailymotion.com/video/x805ra1",
+          "platform": "dailymotion",
+          "videoId": "x805ra1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 241,
+          "scope": "unknown"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Zack Sabre Jr. - NJPW WORLD TV CHAMPIONSHIP MATCH: NJPW WRESTLE KINGDOM 18（1/4/24）",
+          "url": "https://www.dailymotion.com/video/x9dsypq",
+          "platform": "dailymotion",
+          "videoId": "x9dsypq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1152,
+          "scope": "match"
+        },
+        {
+          "title": "Great-O-Khan vs El Phantasmo - NJPW WORLD TV Championship Match: Wrestling Hizen no Kuni (4/29/2025)",
+          "url": "https://www.dailymotion.com/video/x9ipbg4",
+          "platform": "dailymotion",
+          "videoId": "x9ipbg4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1360,
+          "scope": "match"
+        },
+        {
+          "title": "Flash Back - World Cup 1999 (04 - 02 - 2015)",
+          "url": "https://www.dailymotion.com/video/x2ge1zq",
+          "platform": "dailymotion",
+          "videoId": "x2ge1zq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 413,
+          "scope": "unknown"
+        },
+        {
+          "title": "WCW Nitro 01/04/1999 - Miss Elizabeth Backstage",
+          "url": "https://www.dailymotion.com/video/x9hipki",
+          "platform": "dailymotion",
+          "videoId": "x9hipki",
+          "origin": "Dailymotion pesquisa",
+          "duration": 352,
+          "scope": "unknown"
+        },
+        {
+          "title": "Kazuchika Okada (c) vs. Tetsuya Naito - IWGP World Heavyweight Title Match: NJPW Wrestling Dontaku 2022 (5/1/2022)",
+          "url": "https://www.dailymotion.com/video/x9xe5na",
+          "platform": "dailymotion",
+          "videoId": "x9xe5na",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2782,
+          "scope": "match"
+        },
+        {
+          "title": "TNA One Night Only: World Cup of Wrestling 4 (2016) - Part 01",
+          "url": "https://www.dailymotion.com/video/x4nw6hl",
+          "platform": "dailymotion",
+          "videoId": "x4nw6hl",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3361,
+          "scope": "unknown"
+        },
+        {
+          "title": "Jon Valera - World Championship 1999.(Weapon-Kama)-01",
+          "url": "https://www.dailymotion.com/video/xbhihi",
+          "platform": "dailymotion",
+          "videoId": "xbhihi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 144,
+          "scope": "unknown"
+        },
+        {
+          "title": "El Phantasmo (c) vs. Hiroshi Tanahashi - NJPW World TV Championship/ELP 20th Anniversary/Hiroshi Tanahashi Final Road ~Connection~: NJPW King Of Pro-Wrestling (10/13/2025)",
+          "url": "https://www.dailymotion.com/video/x9s2pc8",
+          "platform": "dailymotion",
+          "videoId": "x9s2pc8",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1394,
+          "scope": "match"
+        },
+        {
+          "title": "Hirooki Goto vs Callum Newman - IWGP World Heavyweight Championship Match: NJPW Wrestling DONTAKU 2025 Day 2 (5/4/2025)",
+          "url": "https://www.dailymotion.com/video/x9iyhzc",
+          "platform": "dailymotion",
+          "videoId": "x9iyhzc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2974,
+          "scope": "match"
+        }
+      ]
     }
   },
   "dailySearchCursor": {
@@ -6690,7 +7729,8 @@
     "njpw|1995": 5,
     "njpw|1996": 0,
     "njpw|1997": 0,
-    "njpw|1998": 0
+    "njpw|1998": 0,
+    "njpw|1999": 0
   },
   "individualCandidates": [
     {
@@ -7213,6 +8253,276 @@
       "videoId": "xc14fcm",
       "origin": "Dailymotion njpw_fan",
       "duration": 2282,
+      "scope": "match"
+    },
+    {
+      "title": "Yuto-Ice vs. Fuminori Abe - Special Singles Match: NJPW Bound for Unbound (11/20/2026)",
+      "url": "https://www.dailymotion.com/video/xbygf7i",
+      "platform": "dailymotion",
+      "videoId": "xbygf7i",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1256,
+      "scope": "match"
+    },
+    {
+      "title": "Gedo vs. Dick Togo - Special Singles Match: NJPW Bound for Unbound (11/20/2026)",
+      "url": "https://www.dailymotion.com/video/xbygfsa",
+      "platform": "dailymotion",
+      "videoId": "xbygfsa",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 952,
+      "scope": "match"
+    },
+    {
+      "title": "OSKAR vs. Lance Archer - Special Singles Match: NJPW Bound for Unbound (11/20/2026)",
+      "url": "https://www.dailymotion.com/video/xbygf7m",
+      "platform": "dailymotion",
+      "videoId": "xbygf7m",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 921,
+      "scope": "match"
+    },
+    {
+      "title": "Natsupoi & Shingo Takagi vs. Chihiro Hashimoto & Jeff Cobb - Special Mixed Tag Team Match: NJPW Bound for Unbound (11/20/2026)",
+      "url": "https://www.dailymotion.com/video/xbygeqq",
+      "platform": "dailymotion",
+      "videoId": "xbygeqq",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 2885,
+      "scope": "match"
+    },
+    {
+      "title": "Philip Marlowe Jr. vs. BUSHI - Special Singles Match: NJPW Bound for Unbound (11/20/2026)",
+      "url": "https://www.dailymotion.com/video/xbygequ",
+      "platform": "dailymotion",
+      "videoId": "xbygequ",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1142,
+      "scope": "match"
+    },
+    {
+      "title": "Robbie X vs. Dragon Kid - Special Singles Match: NJPW Bound for Unbound (11/20/2026)",
+      "url": "https://www.dailymotion.com/video/xbygeqm",
+      "platform": "dailymotion",
+      "videoId": "xbygeqm",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1076,
+      "scope": "match"
+    },
+    {
+      "title": "Aya Sakura & Sayaka Kurara vs. Natsupoi & Rian - Tag Team Match: 16th Goddesses of STARDOM Tag League in KORAKUEN vol.2 (11/18/2026)",
+      "url": "https://www.dailymotion.com/video/xbyfu5a",
+      "platform": "dailymotion",
+      "videoId": "xbyfu5a",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 947,
+      "scope": "match"
+    },
+    {
+      "title": "Mei Seira & Ema Maishima vs. Kian Furusawa & Sayaka Koryu - Red Goddess Official Match: 16th Goddesses of STARDOM Tag League in KORAKUEN vol.2 (11/18/2026)",
+      "url": "https://www.dailymotion.com/video/xbyfu5e",
+      "platform": "dailymotion",
+      "videoId": "xbyfu5e",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 599,
+      "scope": "match"
+    },
+    {
+      "title": "Hina, Lady C, & Ranna Yagami vs. Yuria Hime, Mato Hamabe, & Akira Tetsu - 6-Woman Tag Team Match: 16th Goddesses of STARDOM Tag League in KORAKUEN vol.2 (11/18/2026)",
+      "url": "https://www.dailymotion.com/video/xbyfu5i",
+      "platform": "dailymotion",
+      "videoId": "xbyfu5i",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 721,
+      "scope": "match"
+    },
+    {
+      "title": "Hazuki & Koguma vs. Dark Silueta & Valkyria - Blue Goddess Official Match: 16th Goddesses of STARDOM Tag League in KORAKUEN vol.2 (11/18/2026)",
+      "url": "https://www.dailymotion.com/video/xbyftuq",
+      "platform": "dailymotion",
+      "videoId": "xbyftuq",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1099,
+      "scope": "match"
+    },
+    {
+      "title": "Hanan & Waka Tsukiyama vs. Yuna Mizumori & Anne Kanaya - Red Goddess Official Match: 16th Goddesses of STARDOM Tag League in KORAKUEN vol.2 (11/18/2026)",
+      "url": "https://www.dailymotion.com/video/xbyfsx2",
+      "platform": "dailymotion",
+      "videoId": "xbyfsx2",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1596,
+      "scope": "match"
+    },
+    {
+      "title": "Maika & HANAKO vs. Starlight Kid & Maki Itoh - Red Goddess Official Match: 16th Goddesses of STARDOM Tag League in KORAKUEN vol.2 (11/18/2026)",
+      "url": "https://www.dailymotion.com/video/xbyfsx6",
+      "platform": "dailymotion",
+      "videoId": "xbyfsx6",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1083,
+      "scope": "match"
+    },
+    {
+      "title": "Suzu Suzuki & Rina Yamashita vs. Konami & Rina - Blue Goddess Official Match: 16th Goddesses of STARDOM Tag League in KORAKUEN vol.2 (11/18/2026)",
+      "url": "https://www.dailymotion.com/video/xbyfswy",
+      "platform": "dailymotion",
+      "videoId": "xbyfswy",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1261,
+      "scope": "match"
+    },
+    {
+      "title": "Saya Iida & Utami Hayashishita vs. Natsuko Tora & Ruaka - Blue Goddess Official Match: 16th Goddesses of STARDOM Tag League in KORAKUEN vol.2 (11/18/2026)",
+      "url": "https://www.dailymotion.com/video/xbyfswu",
+      "platform": "dailymotion",
+      "videoId": "xbyfswu",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1715,
+      "scope": "match"
+    },
+    {
+      "title": "Shoma Kato, Yutani, Black Tiger & KUSHIDA vs. Furia Roja, Barboza, Difunto & Sandokan Jr. - Eight Man Tag Team Match: NJPW & CMLL LUCHA KINGDOM (11/16/2026)",
+      "url": "https://www.dailymotion.com/video/xbxr6fy",
+      "platform": "dailymotion",
+      "videoId": "xbxr6fy",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1492,
+      "scope": "match"
+    },
+    {
+      "title": "Guerrero Maya Jr. & Xelhua vs. SHO & DOUKI - Tag Team Match: NJPW & CMLL LUCHA KINGDOM (11/16/2026)",
+      "url": "https://www.dailymotion.com/video/xbxr6g6",
+      "platform": "dailymotion",
+      "videoId": "xbxr6g6",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 951,
+      "scope": "match"
+    },
+    {
+      "title": "Syuri vs. Kira - IWGP Women's Championship Match: NJPW & CMLL LUCHA KINGDOM (11/16/2026)",
+      "url": "https://www.dailymotion.com/video/xbxr6g2",
+      "platform": "dailymotion",
+      "videoId": "xbxr6g2",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1056,
+      "scope": "match"
+    },
+    {
+      "title": "Rey Pegasus, Capitán Suicida & Brillante Jr. vs. OKUMURA, Master Wato & YOH - Six Man Tag Team Match: NJPW & CMLL LUCHA KINGDOM (11/16/2026)",
+      "url": "https://www.dailymotion.com/video/xbxr6fu",
+      "platform": "dailymotion",
+      "videoId": "xbxr6fu",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1122,
+      "scope": "match"
+    },
+    {
+      "title": "Niebla Roja & Ángel de Oro vs. Taiji Ishimori & Titán vs. Francesco Akira & Templario - STRONG Openweight Tag Team Championship Three Way Match: NJPW & CMLL LUCHA KINGDOM (11/16/2026)",
+      "url": "https://www.dailymotion.com/video/xbxr3fu",
+      "platform": "dailymotion",
+      "videoId": "xbxr3fu",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 925,
+      "scope": "match"
+    },
+    {
+      "title": "Soberano Jr. vs. Shota Umino - CMLL vs. NJPW Singles Match: NJPW & CMLL LUCHA KINGDOM (11/16/2026)",
+      "url": "https://www.dailymotion.com/video/xbxr3fq",
+      "platform": "dailymotion",
+      "videoId": "xbxr3fq",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1043,
+      "scope": "match"
+    },
+    {
+      "title": "Bárbaro Cavernario vs. KONOSUKE TAKESHITA - CMLL vs. NJPW Singles Match: NJPW & CMLL LUCHA KINGDOM (11/16/2026)",
+      "url": "https://www.dailymotion.com/video/xbxr3fy",
+      "platform": "dailymotion",
+      "videoId": "xbxr3fy",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1079,
+      "scope": "match"
+    },
+    {
+      "title": "Hechicero vs. Zack Sabre Jr. - CMLL World Heavyweight Championship Match: NJPW & CMLL LUCHA KINGDOM (11/16/2026)",
+      "url": "https://www.dailymotion.com/video/xbxr3g2",
+      "platform": "dailymotion",
+      "videoId": "xbxr3g2",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1576,
+      "scope": "match"
+    },
+    {
+      "title": "Último Guerrero & Místico vs. Hirooki Goto & Yota Tsuji - CMLL vs. NJPW Relevos Increíbles Tag Team Match: NJPW & CMLL LUCHA KINGDOM (11/16/2026)",
+      "url": "https://www.dailymotion.com/video/xbxr3fm",
+      "platform": "dailymotion",
+      "videoId": "xbxr3fm",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1619,
+      "scope": "match"
+    },
+    {
+      "title": "Tetsuya Naito (c) vs. Kenoh - GHC Heavyweight Championship Match: NOAH NOAH Jr. GRAND PRIX 2 〜LEGACY RISE 2026〜 (11/9/2026)",
+      "url": "https://www.dailymotion.com/video/xbv9fgq",
+      "platform": "dailymotion",
+      "videoId": "xbv9fgq",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 2844,
+      "scope": "match"
+    },
+    {
+      "title": "Kaito Kiyomiya, Yoshiki Inamura & Daiki Odashima vs. OZAWA, Alpha Wolf & Jun Masaoka - 6-Man Tag Team Match: NOAH NOAH Jr. GRAND PRIX 2 〜LEGACY RISE 2026〜 (11/9/2026)",
+      "url": "https://www.dailymotion.com/video/xbv9fgm",
+      "platform": "dailymotion",
+      "videoId": "xbv9fgm",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1096,
+      "scope": "match"
+    },
+    {
+      "title": "Sidney Akeem vs. Kid Lykos - NOAH Jr. GRAND PRIX 2 First Round Match: NOAH NOAH Jr. GRAND PRIX 2 〜LEGACY RISE 2026〜 (11/9/2026)",
+      "url": "https://www.dailymotion.com/video/xbv9fgu",
+      "platform": "dailymotion",
+      "videoId": "xbv9fgu",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 800,
+      "scope": "match"
+    },
+    {
+      "title": "Kai Fujimura vs. BUSHI - NOAH Jr. GRAND PRIX 2 First Round Match: NOAH NOAH Jr. GRAND PRIX 2 〜LEGACY RISE 2026〜 (11/9/2026)",
+      "url": "https://www.dailymotion.com/video/xbv9fgi",
+      "platform": "dailymotion",
+      "videoId": "xbv9fgi",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1155,
+      "scope": "match"
+    },
+    {
+      "title": "YOSHI-HASHI & Hirooki Goto vs. Mason Madden & Mansoor - Secret Surprise Last Tag Team Match: \"GAS\"PE invitacional (11/9/2026)",
+      "url": "https://www.dailymotion.com/video/xbv9edy",
+      "platform": "dailymotion",
+      "videoId": "xbv9edy",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1980,
+      "scope": "match"
+    },
+    {
+      "title": "Taiji Ishimori vs. Naruki Doi - Special Present Singles Match: \"GAS\"PE invitacional (11/9/2026)",
+      "url": "https://www.dailymotion.com/video/xbv9ee2",
+      "platform": "dailymotion",
+      "videoId": "xbv9ee2",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 307,
+      "scope": "match"
+    },
+    {
+      "title": "Mason Madden, Mansoor & El Desperado vs. Maki Itoh, Kazuki Hirata & CIMA - Italian No-Touch Rules Six Man Tag Team Match: \"GAS\"PE invitacional (11/9/2026)",
+      "url": "https://www.dailymotion.com/video/xbv9edu",
+      "platform": "dailymotion",
+      "videoId": "xbv9edu",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1737,
       "scope": "match"
     },
     {
@@ -12209,6 +13519,483 @@
       "origin": "Dailymotion pesquisa",
       "duration": 872,
       "scope": "match"
+    },
+    {
+      "title": "Koji Kanemoto vs. Shinjiro Otani (NJPW 4/10/1999)",
+      "url": "https://www.dailymotion.com/video/x7e9vqd",
+      "platform": "dailymotion",
+      "videoId": "x7e9vqd",
+      "origin": "Dailymotion pesquisa",
+      "duration": 907,
+      "scope": "match"
+    },
+    {
+      "title": "Keiji Muto vs Genichiro Tenryu (NJPW Battle Final 1999 - Tag 17)",
+      "url": "https://www.dailymotion.com/video/xbyaw3i",
+      "platform": "dailymotion",
+      "videoId": "xbyaw3i",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1660,
+      "scope": "match"
+    },
+    {
+      "title": "Tetsuya Naito vs Hiroshi Tanahashi (NJPW Wrestle Kingdom 11 In Tokyo Dome)",
+      "url": "https://www.dailymotion.com/video/xbl6hsi",
+      "platform": "dailymotion",
+      "videoId": "xbl6hsi",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2563,
+      "scope": "match"
+    },
+    {
+      "title": "GLAY　『ビリビリクラッシュメン』DOME TOUR pure soul  1999 !　HD",
+      "url": "https://www.dailymotion.com/video/x4ija9k",
+      "platform": "dailymotion",
+      "videoId": "x4ija9k",
+      "origin": "Dailymotion pesquisa",
+      "duration": 311,
+      "scope": "unknown"
+    },
+    {
+      "title": "Juice Robinson vs Cody - SPECIAL SINGLE MATCH: NJPW WRESTLE KINGDOM 11 in Tokyo Dome (1/4/2017)",
+      "url": "https://www.dailymotion.com/video/x9htr7q",
+      "platform": "dailymotion",
+      "videoId": "x9htr7q",
+      "origin": "Dailymotion pesquisa",
+      "duration": 935,
+      "scope": "match"
+    },
+    {
+      "title": "Tiger Mask W vs Tiger the Dark: NJPW WRESTLE KINGDOM 11 in Tokyo Dome (1/4/2017)",
+      "url": "https://www.dailymotion.com/video/x9hts0m",
+      "platform": "dailymotion",
+      "videoId": "x9hts0m",
+      "origin": "Dailymotion pesquisa",
+      "duration": 709,
+      "scope": "match"
+    },
+    {
+      "title": "Miss Venezuela 1999 Final",
+      "url": "https://www.dailymotion.com/video/x33qn0",
+      "platform": "dailymotion",
+      "videoId": "x33qn0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 267,
+      "scope": "unknown"
+    },
+    {
+      "title": "1999 Final Fantasy VIII",
+      "url": "https://www.dailymotion.com/video/xb41ht2",
+      "platform": "dailymotion",
+      "videoId": "xb41ht2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 30,
+      "scope": "unknown"
+    },
+    {
+      "title": "Death Dome O FINAL (Boss Apelão!?)",
+      "url": "https://www.dailymotion.com/video/x6g66iw",
+      "platform": "dailymotion",
+      "videoId": "x6g66iw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 545,
+      "scope": "unknown"
+    },
+    {
+      "title": "GLAY　『pure soul』DOME TOUR pure soul  1999　HD",
+      "url": "https://www.dailymotion.com/video/x4ihh2l",
+      "platform": "dailymotion",
+      "videoId": "x4ihh2l",
+      "origin": "Dailymotion pesquisa",
+      "duration": 460,
+      "scope": "unknown"
+    },
+    {
+      "title": "08 GP Grande-Bretagne 1999 p6",
+      "url": "https://www.dailymotion.com/video/x6a2zgs",
+      "platform": "dailymotion",
+      "videoId": "x6a2zgs",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1017,
+      "scope": "unknown"
+    },
+    {
+      "title": "Bad Girls 1999-S07-Ep-08",
+      "url": "https://www.dailymotion.com/video/x999d8u",
+      "platform": "dailymotion",
+      "videoId": "x999d8u",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2849,
+      "scope": "unknown"
+    },
+    {
+      "title": "JA2 20H  EMISSION DU 8 AOUT 1999",
+      "url": "https://www.dailymotion.com/video/xfc3in",
+      "platform": "dailymotion",
+      "videoId": "xfc3in",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2134,
+      "scope": "unknown"
+    },
+    {
+      "title": "JA2 20H EMISSION DU 08/11/1999",
+      "url": "https://www.dailymotion.com/video/xfc3ur",
+      "platform": "dailymotion",
+      "videoId": "xfc3ur",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2304,
+      "scope": "unknown"
+    },
+    {
+      "title": "Muse - Showbiz, Bizarre Festival, 08/21/1999",
+      "url": "https://www.dailymotion.com/video/x4x5w56",
+      "platform": "dailymotion",
+      "videoId": "x4x5w56",
+      "origin": "Dailymotion pesquisa",
+      "duration": 344,
+      "scope": "unknown"
+    },
+    {
+      "title": "Tiểu Lý Phi Đao | 1999 | Tập 08 | GIALAC0210",
+      "url": "https://www.dailymotion.com/video/x6o9bda",
+      "platform": "dailymotion",
+      "videoId": "x6o9bda",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2693,
+      "scope": "unknown"
+    },
+    {
+      "title": "[ENG SUB] Street King 08 (The Boss) 1999",
+      "url": "https://www.dailymotion.com/video/x9sdkea",
+      "platform": "dailymotion",
+      "videoId": "x9sdkea",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3334,
+      "scope": "unknown"
+    },
+    {
+      "title": "EVIL vs SANADA (NJPW G1 Climax 2019 - Tag 5)",
+      "url": "https://www.dailymotion.com/video/xayqtom",
+      "platform": "dailymotion",
+      "videoId": "xayqtom",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1518,
+      "scope": "match"
+    },
+    {
+      "title": "Ryohei Oiwa Wins G1 Climax 36: NJPW G1 Climax 36 Final (8/16/2026)",
+      "url": "https://www.dailymotion.com/video/xaybtge",
+      "platform": "dailymotion",
+      "videoId": "xaybtge",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1431,
+      "scope": "unknown"
+    },
+    {
+      "title": "JA2 20H : EMISSION DU 25 AOUT 1999",
+      "url": "https://www.dailymotion.com/video/xfc3jw",
+      "platform": "dailymotion",
+      "videoId": "xfc3jw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2164,
+      "scope": "unknown"
+    },
+    {
+      "title": "JA2 20H  EMISSION DU 8 FEVRIER 1999",
+      "url": "https://www.dailymotion.com/video/xfc2u9",
+      "platform": "dailymotion",
+      "videoId": "xfc2u9",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3731,
+      "scope": "unknown"
+    },
+    {
+      "title": "JA2 20H  EMISSION DU 7 AOUT 1999",
+      "url": "https://www.dailymotion.com/video/xfc3ik",
+      "platform": "dailymotion",
+      "videoId": "xfc3ik",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2167,
+      "scope": "unknown"
+    },
+    {
+      "title": "JA2 20H  EMISSION DU 24 AOUT 1999",
+      "url": "https://www.dailymotion.com/video/xfc3js",
+      "platform": "dailymotion",
+      "videoId": "xfc3js",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2296,
+      "scope": "unknown"
+    },
+    {
+      "title": "JA2 20H  EMISSION DU  02 AOUT 1999",
+      "url": "https://www.dailymotion.com/video/xfc3i6",
+      "platform": "dailymotion",
+      "videoId": "xfc3i6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2168,
+      "scope": "unknown"
+    },
+    {
+      "title": "JA2 20H  EMISSION DU 23 AOUT 1999",
+      "url": "https://www.dailymotion.com/video/xfc3jq",
+      "platform": "dailymotion",
+      "videoId": "xfc3jq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2246,
+      "scope": "unknown"
+    },
+    {
+      "title": "JA2 20H  EMISSION DU 31 AOUT 1999",
+      "url": "https://www.dailymotion.com/video/xfc3l0",
+      "platform": "dailymotion",
+      "videoId": "xfc3l0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2183,
+      "scope": "unknown"
+    },
+    {
+      "title": "JA2 20H :  EMISSION DU 08 MARS 1999",
+      "url": "https://www.dailymotion.com/video/xfc2y0",
+      "platform": "dailymotion",
+      "videoId": "xfc2y0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2213,
+      "scope": "unknown"
+    },
+    {
+      "title": "JA2 20H  EMISSION DU 17 AOUT 1999",
+      "url": "https://www.dailymotion.com/video/xfc3jc",
+      "platform": "dailymotion",
+      "videoId": "xfc3jc",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2211,
+      "scope": "unknown"
+    },
+    {
+      "title": "JA2 20H  EMISSION DU  01 AOUT 1999",
+      "url": "https://www.dailymotion.com/video/xfc3hx",
+      "platform": "dailymotion",
+      "videoId": "xfc3hx",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2171,
+      "scope": "unknown"
+    },
+    {
+      "title": "JA2 20H  EMISSION DU 5 AOUT 1999",
+      "url": "https://www.dailymotion.com/video/xfc3ii",
+      "platform": "dailymotion",
+      "videoId": "xfc3ii",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2119,
+      "scope": "unknown"
+    },
+    {
+      "title": "Atsushi Onita vs Masahiro Chono",
+      "url": "https://www.dailymotion.com/video/x7zhbah",
+      "platform": "dailymotion",
+      "videoId": "x7zhbah",
+      "origin": "Dailymotion pesquisa",
+      "duration": 412,
+      "scope": "match"
+    },
+    {
+      "title": "non merciful lion attacks a buffalo when it gives birth , the brave mother defends her baby",
+      "url": "https://www.dailymotion.com/video/x89qgdm",
+      "platform": "dailymotion",
+      "videoId": "x89qgdm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 344,
+      "scope": "unknown"
+    },
+    {
+      "title": "the most insane between lion and buffaloes",
+      "url": "https://www.dailymotion.com/video/x89qg73",
+      "platform": "dailymotion",
+      "videoId": "x89qg73",
+      "origin": "Dailymotion pesquisa",
+      "duration": 399,
+      "scope": "unknown"
+    },
+    {
+      "title": "Top 10 Moments Lions are Killed by Their Prey",
+      "url": "https://www.dailymotion.com/video/x89qg3z",
+      "platform": "dailymotion",
+      "videoId": "x89qg3z",
+      "origin": "Dailymotion pesquisa",
+      "duration": 605,
+      "scope": "unknown"
+    },
+    {
+      "title": "15 Drastically Unbelievable Moments Of A Predator Hunting",
+      "url": "https://www.dailymotion.com/video/x89qgdn",
+      "platform": "dailymotion",
+      "videoId": "x89qgdn",
+      "origin": "Dailymotion pesquisa",
+      "duration": 187,
+      "scope": "unknown"
+    },
+    {
+      "title": "most insane fight between lions and giraffe",
+      "url": "https://www.dailymotion.com/video/x89qg7c",
+      "platform": "dailymotion",
+      "videoId": "x89qg7c",
+      "origin": "Dailymotion pesquisa",
+      "duration": 314,
+      "scope": "unknown"
+    },
+    {
+      "title": "Hyena VS wild dogs, the winner met the Leopard",
+      "url": "https://www.dailymotion.com/video/x89xj5t",
+      "platform": "dailymotion",
+      "videoId": "x89xj5t",
+      "origin": "Dailymotion pesquisa",
+      "duration": 639,
+      "scope": "match"
+    },
+    {
+      "title": "how fit and neat this cat is ?! jump from this high building while carrying another cat !",
+      "url": "https://www.dailymotion.com/video/x89qg92",
+      "platform": "dailymotion",
+      "videoId": "x89qg92",
+      "origin": "Dailymotion pesquisa",
+      "duration": 21,
+      "scope": "unknown"
+    },
+    {
+      "title": "Baboons chivalry, when a baboons do a favor to an Impala , and  fight a tiger  to save her life !",
+      "url": "https://www.dailymotion.com/video/x89xjdb",
+      "platform": "dailymotion",
+      "videoId": "x89xjdb",
+      "origin": "Dailymotion pesquisa",
+      "duration": 629,
+      "scope": "unknown"
+    },
+    {
+      "title": "when 2 lions haunt a calf, and they paid an expensive price to their foolish decision! no one mess with their babies!",
+      "url": "https://www.dailymotion.com/video/x89xjc1",
+      "platform": "dailymotion",
+      "videoId": "x89xjc1",
+      "origin": "Dailymotion pesquisa",
+      "duration": 621,
+      "scope": "unknown"
+    },
+    {
+      "title": "$300,000 Influencer Trivia Tournament!",
+      "url": "https://www.dailymotion.com/video/x89w0vc",
+      "platform": "dailymotion",
+      "videoId": "x89w0vc",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1444,
+      "scope": "unknown"
+    },
+    {
+      "title": "the most dangerous scene you would see, this mongoose fought  Leopard, Lion, Snakes to save his life",
+      "url": "https://www.dailymotion.com/video/x89xj61",
+      "platform": "dailymotion",
+      "videoId": "x89xj61",
+      "origin": "Dailymotion pesquisa",
+      "duration": 629,
+      "scope": "unknown"
+    },
+    {
+      "title": "what would a mother elephant do protecting her babies from a lion !? lion remoras",
+      "url": "https://www.dailymotion.com/video/x89qg8z",
+      "platform": "dailymotion",
+      "videoId": "x89qg8z",
+      "origin": "Dailymotion pesquisa",
+      "duration": 245,
+      "scope": "unknown"
+    },
+    {
+      "title": "when Animals messed with the wrong crocodile !",
+      "url": "https://www.dailymotion.com/video/x89qg75",
+      "platform": "dailymotion",
+      "videoId": "x89qg75",
+      "origin": "Dailymotion pesquisa",
+      "duration": 625,
+      "scope": "unknown"
+    },
+    {
+      "title": "15 Lions VS one Buffalo ,drag it to water and cut it into pieces",
+      "url": "https://www.dailymotion.com/video/x89xj52",
+      "platform": "dailymotion",
+      "videoId": "x89xj52",
+      "origin": "Dailymotion pesquisa",
+      "duration": 624,
+      "scope": "match"
+    },
+    {
+      "title": "the prey turned to be a hunter ! is this even possible",
+      "url": "https://www.dailymotion.com/video/x89qgb7",
+      "platform": "dailymotion",
+      "videoId": "x89qgb7",
+      "origin": "Dailymotion pesquisa",
+      "duration": 613,
+      "scope": "unknown"
+    },
+    {
+      "title": "Unbelievable crocodile attack that ever seen",
+      "url": "https://www.dailymotion.com/video/x89qg79",
+      "platform": "dailymotion",
+      "videoId": "x89qg79",
+      "origin": "Dailymotion pesquisa",
+      "duration": 602,
+      "scope": "unknown"
+    },
+    {
+      "title": "very touchy scene, Mother tiger risk with her self to save her babies from a lion attack",
+      "url": "https://www.dailymotion.com/video/x89xjam",
+      "platform": "dailymotion",
+      "videoId": "x89xjam",
+      "origin": "Dailymotion pesquisa",
+      "duration": 629,
+      "scope": "unknown"
+    },
+    {
+      "title": "Hollywood Hogan vs Disciple [1999-04-01]",
+      "url": "https://www.dailymotion.com/video/x805ra2",
+      "platform": "dailymotion",
+      "videoId": "x805ra2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 620,
+      "scope": "match"
+    },
+    {
+      "title": "nWo Locker Room Segment [1999-04-01]",
+      "url": "https://www.dailymotion.com/video/x805ra1",
+      "platform": "dailymotion",
+      "videoId": "x805ra1",
+      "origin": "Dailymotion pesquisa",
+      "duration": 241,
+      "scope": "unknown"
+    },
+    {
+      "title": "Flash Back - World Cup 1999 (04 - 02 - 2015)",
+      "url": "https://www.dailymotion.com/video/x2ge1zq",
+      "platform": "dailymotion",
+      "videoId": "x2ge1zq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 413,
+      "scope": "unknown"
+    },
+    {
+      "title": "WCW Nitro 01/04/1999 - Miss Elizabeth Backstage",
+      "url": "https://www.dailymotion.com/video/x9hipki",
+      "platform": "dailymotion",
+      "videoId": "x9hipki",
+      "origin": "Dailymotion pesquisa",
+      "duration": 352,
+      "scope": "unknown"
+    },
+    {
+      "title": "Jon Valera - World Championship 1999.(Weapon-Kama)-01",
+      "url": "https://www.dailymotion.com/video/xbhihi",
+      "platform": "dailymotion",
+      "videoId": "xbhihi",
+      "origin": "Dailymotion pesquisa",
+      "duration": 144,
+      "scope": "unknown"
     }
   ],
   "enabled": true
