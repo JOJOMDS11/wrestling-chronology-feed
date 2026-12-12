@@ -768,6 +768,78 @@
       "sourceProfiles": [
         "Internet Archive"
       ]
+    },
+    {
+      "videoId": "acd0aadafa04ff1f9fcbf4a03ec54c77b",
+      "platform": "archive",
+      "url": "https://archive.org/download/tna-impact-wrestling-10-12-26/TNA%20Impact%20Wrestling%2010-12-26.ia.mp4",
+      "duration": "1:34:02",
+      "detail": "https://archive.org/details/tna-impact-wrestling-10-12-26",
+      "title": "TNA Impact Wrestling 10-12-26",
+      "filename": "TNA Impact Wrestling 10-12-26.ia.mp4",
+      "publishedAt": "2026-12-11T23:26:34Z",
+      "thumbnailUrl": "https://archive.org/services/img/tna-impact-wrestling-10-12-26",
+      "possibleEventIds": [
+        "auto:tna:2026-12-10:impact"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "addefd1244f778880706610271b54bacd",
+      "platform": "archive",
+      "url": "https://archive.org/download/tna-impact-wrestling-10-12-26/TNA%20Impact%20Wrestling%2010-12-26.mp4",
+      "duration": "1:34:02",
+      "detail": "https://archive.org/details/tna-impact-wrestling-10-12-26",
+      "title": "TNA Impact Wrestling 10-12-26",
+      "filename": "TNA Impact Wrestling 10-12-26.mp4",
+      "publishedAt": "2026-12-11T23:26:34Z",
+      "thumbnailUrl": "https://archive.org/services/img/tna-impact-wrestling-10-12-26",
+      "possibleEventIds": [
+        "auto:tna:2026-12-10:impact"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "a99bc4143945b4990ccc87ca5d531b888",
+      "platform": "archive",
+      "url": "https://archive.org/download/roh-on-honor-club-episode-196-10-12-26/ROH%20on%20HonorClub%20Episode%20196%2010-12-26.ia.mp4",
+      "detail": "https://archive.org/details/roh-on-honor-club-episode-196-10-12-26",
+      "title": "ROH on HonorClub Episode 196 10-12-26",
+      "filename": "ROH on HonorClub Episode 196 10-12-26.ia.mp4",
+      "thumbnailUrl": "https://archive.org/services/img/roh-on-honor-club-episode-196-10-12-26",
+      "possibleEventIds": [
+        "auto:roh:2026-12-10:honorclub"
+      ],
+      "confidence": "ROH Wrestling: assunto, título e data; reprodução/direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive · ROH Wrestling"
+      ]
+    },
+    {
+      "videoId": "a335b67fd8921e6c0193dd50e5ce6453e",
+      "platform": "archive",
+      "url": "https://archive.org/download/roh-on-honor-club-episode-196-10-12-26/ROH%20on%20HonorClub%20Episode%20196%2010-12-26.mp4",
+      "detail": "https://archive.org/details/roh-on-honor-club-episode-196-10-12-26",
+      "title": "ROH on HonorClub Episode 196 10-12-26",
+      "filename": "ROH on HonorClub Episode 196 10-12-26.mp4",
+      "thumbnailUrl": "https://archive.org/services/img/roh-on-honor-club-episode-196-10-12-26",
+      "possibleEventIds": [
+        "auto:roh:2026-12-10:honorclub"
+      ],
+      "confidence": "ROH Wrestling: assunto, título e data; reprodução/direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive · ROH Wrestling"
+      ]
     }
   ]
 }

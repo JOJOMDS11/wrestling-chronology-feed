@@ -1121,6 +1121,18 @@
       "sources": []
     },
     {
+      "id": "auto:wwe:2026-12-11:smackdown",
+      "company": "wwe",
+      "date": "2026-12-11",
+      "year": 2026,
+      "title": "Friday Night SmackDown",
+      "show": "SmackDown",
+      "official_url": "https://www.wwe.com/shows/smackdown/2026-12-11",
+      "provisional": false,
+      "sources": [],
+      "status": "awaiting_video"
+    },
+    {
       "id": "auto:aew:2026-12-16:dynamite",
       "company": "aew",
       "date": "2026-12-16",
