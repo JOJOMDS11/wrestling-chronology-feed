@@ -2235,34 +2235,47 @@ class Handler(BaseHTTPRequestHandler):
                 entries = raw.get('candidates', [])
                 if not isinstance(entries, list):
                     raise ValueError('Formato inválido')
+                removed_profiles = set()
+                try:
+                    source_doc = read_json(MONITORED_SOURCES_FILE, {})
+                    for profile in source_doc.get('profiles', []) if isinstance(source_doc, dict) else []:
+                        if isinstance(profile, dict) and str(profile.get('status') or '') == 'removed':
+                            if profile.get('id'):
+                                removed_profiles.add(str(profile['id']))
+                except (OSError, TypeError, ValueError):
+                    removed_profiles = set()
                 safe = []
                 for item in entries:
                     if not isinstance(item, dict):
                         continue
-                    # Fonte removida do AutoMatch: descartar candidatos exclusivos,
-                    # preservando os que tambem pertencem a outros perfis.
-                    group = 'okru-group-57754900103204'
+                    # Fonte removida: esconder candidatos exclusivos dela sem apagar
+                    # o histórico; manter vídeos que também vieram de outra fonte ativa.
                     origins = item.get('sourceProfiles') or ([item.get('origin')] if item.get('origin') else [])
                     origins = [str(x) for x in origins if x]
-                    if (str(item.get('origin') or '') == group or group in origins) and not any(x != group for x in origins) and not item.get('submittedForReview'):
+                    active_origins = [x for x in origins if x not in removed_profiles]
+                    if origins and not active_origins and any(x in removed_profiles for x in origins) and not item.get('submittedForReview'):
                         continue
+                    origins = active_origins
                     vid = str(item.get('videoId', ''))
                     platform = platform_of(item)
                     if not valid_source(platform, vid):
                         continue
                     title = str(item.get('title', ''))[:220]
+                    if re.fullmatch(r'[A-Za-z0-9_-]{12,32}', title.strip()):
+                        title = ''
                     image = str(item.get('thumbnailUrl', ''))[:700]
                     if not image.startswith('https://'):
                         image = ''
                     safe.append({'videoId': vid, 'platform': platform,
                                  'sourceKey': platform + ':' + vid, 'url': canonical_url(platform, vid),
                                  'title': title, 'duration': str(item.get('duration', ''))[:25],
+                                 'context': str(item.get('context', ''))[:320],
                                  'publishedAt': str(item.get('publishedAt', ''))[:40],
                                  'lastSeenAt': str(item.get('lastSeenAt', ''))[:40],
                                  'firstSeenAt': str(item.get('firstSeenAt', ''))[:40],
                                  'thumbnailUrl': image,
                                  'review': str(item.get('review', 'pendente'))[:25],
-                                 'sourceProfiles': [str(x)[:70] for x in origins if x != group][:10],
+                                 'sourceProfiles': origins[:10],
                                  'possibleEventIds': [str(x)[:180] for x in (item.get('possibleEventIds') or [])[:8]]})
                 approvals = read_json(APPROVAL_FILE, {'approved': []}).get('approved', [])
                 used = {(platform_of(x), str(x.get('videoId', ''))) for x in approvals if isinstance(x, dict)}
@@ -4812,34 +4825,47 @@ class Handler(BaseHTTPRequestHandler):
                 entries = raw.get('candidates', [])
                 if not isinstance(entries, list):
                     raise ValueError('Formato inválido')
+                removed_profiles = set()
+                try:
+                    source_doc = read_json(MONITORED_SOURCES_FILE, {})
+                    for profile in source_doc.get('profiles', []) if isinstance(source_doc, dict) else []:
+                        if isinstance(profile, dict) and str(profile.get('status') or '') == 'removed':
+                            if profile.get('id'):
+                                removed_profiles.add(str(profile['id']))
+                except (OSError, TypeError, ValueError):
+                    removed_profiles = set()
                 safe = []
                 for item in entries:
                     if not isinstance(item, dict):
                         continue
-                    # Fonte removida do AutoMatch: descartar candidatos exclusivos,
-                    # preservando os que tambem pertencem a outros perfis.
-                    group = 'okru-group-57754900103204'
+                    # Fonte removida: esconder candidatos exclusivos dela sem apagar
+                    # o histórico; manter vídeos que também vieram de outra fonte ativa.
                     origins = item.get('sourceProfiles') or ([item.get('origin')] if item.get('origin') else [])
                     origins = [str(x) for x in origins if x]
-                    if (str(item.get('origin') or '') == group or group in origins) and not any(x != group for x in origins) and not item.get('submittedForReview'):
+                    active_origins = [x for x in origins if x not in removed_profiles]
+                    if origins and not active_origins and any(x in removed_profiles for x in origins) and not item.get('submittedForReview'):
                         continue
+                    origins = active_origins
                     vid = str(item.get('videoId', ''))
                     platform = platform_of(item)
                     if not valid_source(platform, vid):
                         continue
                     title = str(item.get('title', ''))[:220]
+                    if re.fullmatch(r'[A-Za-z0-9_-]{12,32}', title.strip()):
+                        title = ''
                     image = str(item.get('thumbnailUrl', ''))[:700]
                     if not image.startswith('https://'):
                         image = ''
                     safe.append({'videoId': vid, 'platform': platform,
                                  'sourceKey': platform + ':' + vid, 'url': canonical_url(platform, vid),
                                  'title': title, 'duration': str(item.get('duration', ''))[:25],
+                                 'context': str(item.get('context', ''))[:320],
                                  'publishedAt': str(item.get('publishedAt', ''))[:40],
                                  'lastSeenAt': str(item.get('lastSeenAt', ''))[:40],
                                  'firstSeenAt': str(item.get('firstSeenAt', ''))[:40],
                                  'thumbnailUrl': image,
                                  'review': str(item.get('review', 'pendente'))[:25],
-                                 'sourceProfiles': [str(x)[:70] for x in origins if x != group][:10],
+                                 'sourceProfiles': origins[:10],
                                  'possibleEventIds': [str(x)[:180] for x in (item.get('possibleEventIds') or [])[:8]]})
                 approvals = read_json(APPROVAL_FILE, {'approved': []}).get('approved', [])
                 used = {(platform_of(x), str(x.get('videoId', ''))) for x in approvals if isinstance(x, dict)}
