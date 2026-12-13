@@ -1,6 +1,11 @@
 name: JOJO Library - AutoMatch e RAW
 run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.request_id != '' && format('JOJO Sync {0}', inputs.request_id) || 'JOJO Sync automática' }}
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - video_candidates.json
   workflow_dispatch:
     inputs:
       request_id:
