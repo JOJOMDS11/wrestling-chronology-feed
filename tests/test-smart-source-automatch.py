@@ -155,3 +155,54 @@ def test_okru_discovery_retains_a_full_show_duration_for_smart_checks():
     }])
     assert rows[0]["duration"] == "2:15:00"
     assert rows[0]["durationSeconds"] == 8100
+
+
+def test_okru_context_duration_handles_tight_suffix_and_three_part_runtime():
+    rows = monitor_module.unique_rows([
+        {
+            "videoId": "18339568487081",
+            "title": "Top-10 моментов NXT [24.11.2026]",
+            "context": "09:56Playback will start in 0 secTop-10 моментов NXT [24.11.2026]",
+        },
+        {
+            "videoId": "18339568487082",
+            "title": "The best of Cruz Montana in NXT",
+            "context": "1:04:31Playback will start in 0 secThe best of Cruz Montana in NXT",
+            "duration": "1:04",
+            "durationSeconds": 64,
+        },
+    ])
+    by_id = {row["videoId"]: row for row in rows}
+    assert by_id["18339568487081"]["duration"] == "09:56"
+    assert by_id["18339568487081"]["durationSeconds"] == 596
+    assert by_id["18339568487082"]["duration"] == "1:04:31"
+    assert by_id["18339568487082"]["durationSeconds"] == 3871
+
+
+def test_monitor_classifies_editorial_titles_as_clips():
+    assert monitor_module.classify_video_kind("Top-10 моментов NXT [24.11.2026]") == "clip"
+    assert monitor_module.classify_video_kind("Хайлайты NXT [24.11.2026]") == "clip"
+    assert monitor_module.classify_video_kind("The best of Cruz Montana in NXT") == "clip"
+    assert monitor_module.classify_video_kind("Roxanne Perez vs. Cora Jade - Weapons Wild Match") == "match_candidate"
+
+
+def test_smart_automatch_rejects_top_lists_highlight_reels_and_best_of():
+    source = profile()
+    source["smartMatch"]["targets"] = [{"company": "wwe", "show": "NXT"}]
+    event = raw_event()
+    event.update({
+        "id": "auto:wwe:2026-11-24:nxt",
+        "company": "wwe",
+        "date": "2026-11-24",
+        "title": "WWE NXT",
+        "show": "NXT",
+    })
+    fixtures = [
+        candidate(videoId="18339568487091", title="Top-10 моментов NXT [24.11.2026]",
+                  duration="09:56", durationSeconds=596, videoKind="clip"),
+        candidate(videoId="18339568487092", title="Хайлайты NXT [24.11.2026]",
+                  duration="09:56", durationSeconds=596, videoKind="clip"),
+        candidate(videoId="18339568487093", title="The best of Cruz Montana in NXT",
+                  duration="1:04:31", durationSeconds=3871, videoKind="clip"),
+    ]
+    assert run(fixtures, source=source, event=event) == []
