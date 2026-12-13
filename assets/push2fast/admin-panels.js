@@ -254,7 +254,7 @@ function am192CoverAudit(panel){
  for(let v of [type,co,q,year])v.onchange=()=>{page=0;render()};q.oninput=()=>{page=0;render()};box.append(E('h3','','🖼 Auditoria de capas'),bar,scan,status,list,pager);panel.append(box);
 }
 function am191Organize(panel){
- if(!panel||panel.querySelector('.am191-tabs'))return;
+ if(!panel||panel.querySelector('.am193-review-tabs'))return;
  const paneFor=node=>{let id=node.id;if(['reviewSourcesPanel'].includes(id))return 'sources';if(['linkHealthPanel','jl16Review','jl162AuditFeedback','jl13NVReport','jl15NJPW','jl1918StardomAudit'].includes(id))return 'audit';if(node.classList.contains('amSyncBar'))return 'sync';if(node.querySelector('#reviewManualUrl,#archInput')||id==='archPanel')return 'manual';if(node.classList.contains('reviewHead')||node.tagName==='P'&&!id&&node.classList.contains('reviewHint'))return '';return 'candidates'};
  for(let node of [...panel.children]){let pane=paneFor(node);if(pane)node.dataset.am191Pane=pane}
  am192CoverAudit(panel);mountAdminTools(panel,__jojoRuntime);
