@@ -1,20 +1,104 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-11-15T18:24:17Z",
+  "checkedAt": "2026-12-13T17:47:25Z",
   "profiles": [
     {
       "id": "okru-910420669433",
       "label": "OK.ru — perfil 910420669433",
       "url": "https://ok.ru/profile/910420669433/video",
-      "state": "acesso_restrito",
-      "found": 2
+      "state": "lista_lida",
+      "found": 70
     },
     {
       "id": "okru-910148261710",
-      "label": "OK.ru — perfil 910148261710",
+      "label": "OK.ru · perfil 910148261710 · RAW, SmackDown e NXT",
       "url": "https://ok.ru/profile/910148261710/video",
-      "state": "acesso_restrito",
-      "found": 2
+      "state": "lista_lida",
+      "found": 70
+    },
+    {
+      "id": "okru-579391530351",
+      "label": "OK.ru — perfil 579391530351",
+      "url": "https://ok.ru/profile/579391530351/video",
+      "state": "lista_lida",
+      "found": 69
+    },
+    {
+      "id": "bilibili-2027368045",
+      "label": "Bilibili · EliteOfHonor2 (AEW / ROH)",
+      "url": "https://www.bilibili.tv/en/space/2027368045",
+      "state": "lista_lida",
+      "found": 66
+    },
+    {
+      "id": "Internet Archive · ROH Wrestling",
+      "label": "Internet Archive · ROH Wrestling · busca diária por assunto",
+      "url": "https://archive.org/search?query=subject%3A%22ROH+Wrestling%22&sort=-addeddate",
+      "state": "coleta_archive_separada",
+      "found": null
+    },
+    {
+      "id": "custom-ba903e32ed9d8f83",
+      "label": "arabe",
+      "url": "https://ok.ru/profile/910622468192/video",
+      "state": "lista_lida",
+      "found": 70
+    },
+    {
+      "id": "custom-184a9d51b2846724",
+      "label": "STARDOM · perfil 1131940199",
+      "url": "https://www.bilibili.tv/en/space/1131940199",
+      "state": "lista_lida",
+      "found": 120
+    },
+    {
+      "id": "custom-9d15c9de57a13dc6",
+      "label": "STARDOM · perfil 1150072112",
+      "url": "https://www.bilibili.tv/en/space/1150072112",
+      "state": "lista_lida",
+      "found": 120
+    },
+    {
+      "id": "custom-b78d5a39b3c16fa0",
+      "label": "STARDOM Bilibili 03",
+      "url": "https://www.bilibili.tv/en/space/1944433218",
+      "state": "lista_lida",
+      "found": 120
+    },
+    {
+      "id": "youku-japan-pw",
+      "label": "Youku · Japan PW · NJPW, NOAH, AJPW, DDT, Marigold, SEAdLINNNG, BASARA, Ganbare, Sendai Girls, TJPW e Stardom",
+      "url": "https://www.youku.com/profile/index/?uid=UMTgyNDc4MjM5Ng==",
+      "state": "url_invalida",
+      "found": 0
+    },
+    {
+      "id": "youku-diconambrose",
+      "label": "Youku · DiconAmbrose · AEW, NJPW, TNA, ROH, NOAH, AJPW, TJPW, Dragon Gate, Stardom e Marigold",
+      "url": "https://www.youku.com/profile/index/?uid=UMzk5NjEzOTcwNA==",
+      "state": "url_invalida",
+      "found": 0
+    },
+    {
+      "id": "okru-wwe-vlog",
+      "label": "WWE VLOG · Wrestling",
+      "url": "https://ok.ru/group/70000044010647/video",
+      "state": "lista_lida",
+      "found": 108
+    },
+    {
+      "id": "okru-wrestling-live",
+      "label": "Wrestling-Live™",
+      "url": "https://ok.ru/wwerawsma/video",
+      "state": "url_invalida",
+      "found": 0
+    },
+    {
+      "id": "okru-oborona-reper",
+      "label": "ОБОРОНА РЭПЕР",
+      "url": "https://ok.ru/oboronarep/video",
+      "state": "url_invalida",
+      "found": 0
     }
   ],
   "links": {
@@ -22,92 +106,424 @@
       "status": "pagina_respondeu",
       "consecutiveMissing": 0,
       "httpStatus": 200,
-      "checkedAt": "2026-11-15T18:24:17Z"
+      "checkedAt": "2026-12-05T20:55:59Z"
     },
     "14340036627152": {
       "status": "pagina_respondeu",
       "consecutiveMissing": 0,
       "httpStatus": 200,
-      "checkedAt": "2026-11-15T18:24:17Z"
+      "checkedAt": "2026-12-05T20:55:59Z"
     },
     "14380354701935": {
       "status": "pagina_respondeu",
       "consecutiveMissing": 0,
       "httpStatus": 200,
-      "checkedAt": "2026-11-15T18:24:17Z"
+      "checkedAt": "2026-12-05T18:47:15Z"
     },
     "14454763948752": {
       "status": "pagina_respondeu",
       "consecutiveMissing": 0,
       "httpStatus": 200,
-      "checkedAt": "2026-11-15T18:24:17Z"
+      "checkedAt": "2026-12-05T18:47:15Z"
     },
     "14459261028975": {
       "status": "pagina_respondeu",
       "consecutiveMissing": 0,
       "httpStatus": 200,
-      "checkedAt": "2026-11-15T18:24:17Z"
+      "checkedAt": "2026-12-05T20:55:59Z"
     },
     "14472113425069": {
       "status": "pagina_respondeu",
       "consecutiveMissing": 0,
       "httpStatus": 200,
-      "checkedAt": "2026-11-15T18:24:17Z"
+      "checkedAt": "2026-12-05T23:07:10Z"
     },
     "14522429082223": {
       "status": "pagina_respondeu",
       "consecutiveMissing": 0,
       "httpStatus": 200,
-      "checkedAt": "2026-11-15T18:24:17Z"
+      "checkedAt": "2026-12-05T20:55:59Z"
     },
     "14556560099918": {
       "status": "pagina_respondeu",
       "consecutiveMissing": 0,
       "httpStatus": 200,
-      "checkedAt": "2026-11-15T18:24:17Z"
+      "checkedAt": "2026-12-05T18:47:15Z"
     },
     "14567879019216": {
       "status": "pagina_respondeu",
       "consecutiveMissing": 0,
       "httpStatus": 200,
-      "checkedAt": "2026-11-15T18:24:17Z"
+      "checkedAt": "2026-12-05T18:47:15Z"
     },
     "14584756374189": {
       "status": "pagina_respondeu",
       "consecutiveMissing": 0,
       "httpStatus": 200,
-      "checkedAt": "2026-11-15T18:24:17Z"
+      "checkedAt": "2026-12-05T18:47:15Z"
     },
     "14632642349679": {
       "status": "pagina_respondeu",
       "consecutiveMissing": 0,
       "httpStatus": 200,
-      "checkedAt": "2026-11-15T18:24:17Z"
+      "checkedAt": "2026-12-05T18:47:15Z"
     },
     "14635469703791": {
       "status": "pagina_respondeu",
       "consecutiveMissing": 0,
       "httpStatus": 200,
-      "checkedAt": "2026-11-15T18:24:17Z"
+      "checkedAt": "2026-12-05T20:55:59Z"
     },
     "14661755996750": {
       "status": "pagina_respondeu",
       "consecutiveMissing": 0,
       "httpStatus": 200,
-      "checkedAt": "2026-11-15T18:24:17Z"
+      "checkedAt": "2026-12-05T20:55:59Z"
     },
     "14674087643856": {
       "status": "pagina_respondeu",
       "consecutiveMissing": 0,
       "httpStatus": 200,
-      "checkedAt": "2026-11-15T18:24:17Z"
+      "checkedAt": "2026-12-05T20:55:59Z"
+    },
+    "16275297405518": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T23:07:10Z"
+    },
+    "16365068290638": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T23:07:10Z"
+    },
+    "16414871980622": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T20:55:59Z"
+    },
+    "16428225137230": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T20:55:59Z"
+    },
+    "16444091075150": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T20:55:59Z"
+    },
+    "16458775923278": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T20:55:59Z"
+    },
+    "16464708700750": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T23:07:10Z"
+    },
+    "16476789738062": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T18:47:15Z"
+    },
+    "16488528611918": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T18:47:15Z"
+    },
+    "16488608107086": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T23:07:10Z"
+    },
+    "16499752438350": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T23:07:10Z"
+    },
+    "16690073045615": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T16:38:53Z"
+    },
+    "16734986963567": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T20:55:59Z"
+    },
+    "16916107430649": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T16:38:53Z"
+    },
+    "16975515421433": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T18:47:15Z"
+    },
+    "17022650223353": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T18:47:15Z"
+    },
+    "16827985431151": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T23:07:10Z"
+    },
+    "17035794320121": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T20:55:59Z"
+    },
+    "16384681970254": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T23:07:10Z"
+    },
+    "16384811272782": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T23:07:10Z"
+    },
+    "16542685596238": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T18:47:15Z"
+    },
+    "16645524163183": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T23:07:10Z"
+    },
+    "18301469919840": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T20:55:59Z"
+    },
+    "16582354078286": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T18:47:15Z"
+    },
+    "16612648815182": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T18:47:15Z"
+    },
+    "16612766124622": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T20:55:59Z"
+    },
+    "16613050616398": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T20:55:59Z"
+    },
+    "18067918555744": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T23:07:10Z"
+    },
+    "18166883420768": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T23:07:10Z"
+    },
+    "18273116097120": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T16:38:53Z"
+    },
+    "18339568487008": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T18:47:15Z"
+    },
+    "18259290491488": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T16:38:53Z"
+    },
+    "16640565054030": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T23:07:10Z"
+    },
+    "16640850201166": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T23:07:10Z"
+    },
+    "16641002637902": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T23:07:10Z"
+    },
+    "16515499428430": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T23:07:10Z"
+    },
+    "16662520859214": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T16:38:53Z"
+    },
+    "18368279349856": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T18:47:15Z"
+    },
+    "18430354262624": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-05T18:47:15Z"
+    },
+    "14883036072559": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T17:47:25Z"
+    },
+    "14883036662383": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T17:47:25Z"
+    },
+    "15159954639471": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T17:47:25Z"
+    },
+    "15160313907823": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T17:47:25Z"
+    },
+    "15161696455279": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T17:47:25Z"
+    },
+    "15162425084527": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T17:47:25Z"
+    },
+    "15199014619759": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T17:47:25Z"
+    },
+    "15199016258159": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T17:47:25Z"
+    },
+    "15266724121199": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T17:47:25Z"
+    },
+    "15295103306351": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T17:47:25Z"
+    },
+    "15345254599279": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T17:47:25Z"
+    },
+    "15410336500335": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T17:47:25Z"
+    },
+    "15410337221231": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T17:47:25Z"
+    },
+    "15476128287343": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T17:47:25Z"
+    },
+    "15476129139311": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T17:47:25Z"
+    },
+    "15552167021167": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T17:47:25Z"
     }
   },
   "counts": {
-    "profilesConfigured": 2,
-    "profilesReadable": 0,
-    "candidatesPendingReview": 6,
-    "linksUnavailable": 0
+    "profilesConfigured": 14,
+    "profilesReadable": 9,
+    "candidatesPendingReview": 1056,
+    "linksUnavailable": 0,
+    "newCandidates": 1
   },
-  "note": "Acesso público pode ser bloqueado. Links não são substituídos automaticamente; candidatos exigem revisão de direitos e correspondência."
+  "note": "Monitor Oracle autenticado. Detecção de vídeos e disponibilidade são indicativas; fonte exige revisão e autorização.",
+  "phase": "concluido"
 }
