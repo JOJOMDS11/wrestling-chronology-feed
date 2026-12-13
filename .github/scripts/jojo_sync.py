@@ -600,62 +600,11 @@ def main():
     edits_mirrored = refresh_event_edits()
     refresh_trusted_sources()
 
-    smart_doc = read('config/smart_auto_approvals.json')
-    if not isinstance(smart_doc, dict) or not isinstance(smart_doc.get('approved'), list):
-        smart_doc = {'schemaVersion': 1, 'approved': []}
+    # AutoMatch é apenas sugestão no painel. Nenhum vídeo descoberto vira vínculo
+    # automaticamente; somente a fila de aprovações confirmadas pelo administrador
+    # pode ser materializada abaixo.
     smart_new = []
-    try:
-        req = urllib.request.Request(
-            MONITOR_SOURCES_API,
-            headers={'User-Agent': 'JOJO-GitHub-Action/2.0',
-                     'Origin': 'https://jojomds11.github.io',
-                     'Accept': 'application/json'})
-        with urllib.request.urlopen(req, timeout=18) as response:
-            content = response.read(1_000_001)
-        if len(content) > 1_000_000:
-            raise ValueError('Configuração de fontes acima do limite')
-        source_doc = json.loads(content.decode('utf-8'))
-        if not isinstance(source_doc, dict) or not isinstance(source_doc.get('profiles'), list):
-            raise ValueError('Fontes Smart em formato inválido')
-        candidates = read('video_candidates.json') if (BASE / 'video_candidates.json').exists() else {'candidates': []}
-        profiles = source_doc.get('profiles', [])
-        smart_profiles = [
-            p for p in profiles if isinstance(p, dict) and
-            p.get('status') == 'active' and p.get('enabled') is not False and
-            isinstance(p.get('smartMatch'), dict) and
-            p['smartMatch'].get('enabled') is True and
-            p['smartMatch'].get('authorized') is True and
-            str(p.get('platform') or '').lower() in ('okru', 'dailymotion')
-        ]
-        smart_ids = {str(p.get('id') or '') for p in smart_profiles if p.get('id')}
-        candidate_rows = candidates.get('candidates', []) if isinstance(candidates, dict) else []
-        linked_rows = [
-            c for c in candidate_rows if isinstance(c, dict) and
-            str(c.get('platform') or 'okru').lower() in ('okru', 'dailymotion') and
-            (str(c.get('origin') or '') in smart_ids or
-             bool(smart_ids.intersection(c.get('sourceProfiles') or [])))
-        ]
-        no_duration = sum(_smart_duration_seconds(c) <= 0 for c in linked_rows)
-        dated_releases = sum(
-            bool(_smart_title_dates(str(c.get('title') or ''))) and
-            bool(SMART_RELEASE_QUALITY.search(str(c.get('title') or ''))) and
-            not SMART_SINGLE_MATCH_WORDS.search(str(c.get('title') or ''))
-            for c in linked_rows
-        )
-        print('Smart Match diagnóstico: perfis autorizados:', len(smart_profiles),
-              '· candidatos nas fontes autorizadas:', len(linked_rows),
-              '· sem duração:', no_duration, '· releases com data/qualidade:', dated_releases)
-        smart_new = smart_auto_approvals(
-            updates, candidates, source_doc, smart_doc, dt.datetime.now(dt.timezone.utc))
-        if smart_new:
-            smart_doc['approved'] = (smart_doc.get('approved', []) + smart_new)[-5000:]
-            smart_doc['schemaVersion'] = 1
-            smart_doc['updatedAt'] = dt.datetime.now(dt.timezone.utc).isoformat().replace('+00:00', 'Z')
-            save('config/smart_auto_approvals.json', smart_doc)
-            print('Smart Match: vínculos autorizados preparados:', len(smart_new))
-    except Exception as ex:
-        # A consulta Smart é adicional. A publicação manual e a agenda RAW continuam funcionando.
-        print('Smart Match temporariamente indisponível:', type(ex).__name__)
+    print('Smart Match: sugestões apenas; vinculação automática desativada.')
 
     manual_approvals = []
     try:
@@ -671,9 +620,8 @@ def main():
     except Exception as ex:
         print('Fila de aprovações manuais temporariamente indisponível:', type(ex).__name__)
 
-    # Manual approvals keep their normal ledger; Smart approvals come from an
-    # explicit, source-level authorization and the full-episode matching rules.
-    combined = {'approved': manual_approvals + smart_doc.get('approved', [])[-5000:]}
+    # Somente aprovações explícitas feitas pelo administrador são publicadas.
+    combined = {'approved': manual_approvals}
     approved = 0
     try:
         edit_path = BASE / 'config/event_edits.json'
@@ -688,7 +636,7 @@ def main():
     print('RAW provisórias:', nraw,
           'Eventos especiais:', curated,
           'Semanais pendentes:', weeklies,
-          'Smart novos:', len(smart_new),
+          'Smart automáticos:', 'desativados',
           'Vínculos publicados:', approved,
           'Eventos editados:', edits_mirrored)
 
