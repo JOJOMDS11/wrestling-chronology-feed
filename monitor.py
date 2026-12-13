@@ -69,7 +69,10 @@ def normalized(value):
 
 def clean_title(value):
     value = re.sub(r'\s+', ' ', html.unescape(str(value or ''))).strip()[:220]
-    return '' if normalized(value) in GENERIC_TITLES else value
+    # Algumas páginas do OK.ru exibem apenas um código opaco como título.
+    # Não tratá-lo como nome de show; deixar a ficha como "título não identificado".
+    opaque = bool(re.fullmatch(r'[A-Za-z0-9_-]{12,32}', value))
+    return '' if normalized(value) in GENERIC_TITLES or opaque else value
 
 
 def date_variants(iso):
@@ -135,13 +138,21 @@ def evaluate_video_cards(page):
         const choices = [el.getAttribute('title'), el.getAttribute('aria-label'),
           heading?.getAttribute('title'), heading?.textContent,
           card.getAttribute('title'), el.textContent];
-        const title = choices.map(clean).find(x => x && !generic.has(x.toLowerCase())) || '';
+        const rawTitle = choices.map(clean).find(x => x && !generic.has(x.toLowerCase())) || '';
+        const title = /^[A-Za-z0-9_-]{12,32}$/.test(rawTitle) ? '' : rawTitle;
         const context = clean(card.textContent).slice(0,320);
         const durationMatch = context.match(/\b(?:(\d{1,2}):)?(\d{1,2}):([0-5]\d)\b/);
         const duration = durationMatch ? durationMatch[0] : '';
         const durationSeconds = durationMatch ? Number(durationMatch[1] || 0) * 3600 + Number(durationMatch[2]) * 60 + Number(durationMatch[3]) : 0;
+        const image = card.querySelector('img[src],img[data-src],img[data-original]');
+        const thumbRaw = image?.getAttribute('src') || image?.getAttribute('data-src') || image?.getAttribute('data-original') || '';
+        let thumbnailUrl = '';
+        try { const thumb = new URL(thumbRaw, location.href); if (thumb.protocol === 'https:') thumbnailUrl = thumb.href; } catch (_) {}
+        const timeNode = card.querySelector('time[datetime],[data-published-at],[data-ts]');
+        const publishedAt = timeNode?.getAttribute('datetime') || timeNode?.getAttribute('data-published-at') || '';
         result.push({videoId:id, url:`https://ok.ru/video/${id}`,
-                     title:title.slice(0,220), context, duration, durationSeconds});
+                     title:title.slice(0,220), context, duration, durationSeconds,
+                     thumbnailUrl, publishedAt});
       }
       return result;
     }''')
@@ -184,13 +195,19 @@ def unique_rows(rows):
             result[vid] = {'videoId': vid, 'url': f'https://ok.ru/video/{vid}',
                            'title': title, 'context': context,
                            'duration': str(entry.get('duration') or ''),
-                           'durationSeconds': int(entry.get('durationSeconds') or 0)}
+                           'durationSeconds': int(entry.get('durationSeconds') or 0),
+                           'thumbnailUrl': str(entry.get('thumbnailUrl') or '')[:700],
+                           'publishedAt': str(entry.get('publishedAt') or '')[:40]}
         else:
             if title and not result[vid]['title']:
                 result[vid].update(title=title, context=context)
             if entry.get('durationSeconds') and not result[vid].get('durationSeconds'):
                 result[vid].update(duration=str(entry.get('duration') or ''),
                                    durationSeconds=int(entry.get('durationSeconds') or 0))
+            if entry.get('thumbnailUrl') and not result[vid].get('thumbnailUrl'):
+                result[vid]['thumbnailUrl'] = str(entry.get('thumbnailUrl'))[:700]
+            if entry.get('publishedAt') and not result[vid].get('publishedAt'):
+                result[vid]['publishedAt'] = str(entry.get('publishedAt'))[:40]
     return list(result.values())[:MAX_LINKS_PER_PROFILE]
 
 
@@ -379,7 +396,9 @@ def build_report(config, updates, old_candidates, old_status, probe, gh=None, in
             continue
         vid, platform = str(item.get('videoId') or ''), str(item.get('platform') or 'okru')
         if vid and re.fullmatch(r'[A-Za-z0-9_-]{3,80}', vid):
-            known[platform + ':' + vid] = dict(item)
+            row = dict(item)
+            row['title'] = clean_title(row.get('title'))
+            known[platform + ':' + vid] = row
     for example in config.get('video_examples_for_review', []):
         vid = str(example.get('id', ''))
         if re.fullmatch(r'\d{8,20}', vid):
@@ -424,10 +443,13 @@ def build_report(config, updates, old_candidates, old_status, probe, gh=None, in
                 if len(known) >= MAX_CANDIDATES:
                     continue
                 new_count += 1
+                title = clean_title(title)
                 known[key] = {'videoId': vid, 'platform': entry_platform, 'url': entry.get('url', ''),
                     'title': title, 'duration': entry.get('duration', ''),
                     'durationSeconds': int(entry.get('durationSeconds') or 0),
                     'publishedAt': entry.get('publishedAt'), 'discoveredAt': checked_at,
+                    'thumbnailUrl': str(entry.get('thumbnailUrl') or '')[:700],
+                    'context': str(entry.get('context') or '')[:320],
                     'origin': item.get('id', entry_platform), 'sourceProfiles': [item.get('id')],
                     'review': 'pendente', 'videoKind': classify_video_kind(title),
                     'possibleEventIds': suggest_events(title, events)}
@@ -440,6 +462,8 @@ def build_report(config, updates, old_candidates, old_status, probe, gh=None, in
                     current['videoKind'] = classify_video_kind(title)
                     current['possibleEventIds'] = suggest_events(title, events)
                 if entry.get('duration') and not current.get('duration'): current['duration'] = entry.get('duration')
+                if entry.get('thumbnailUrl') and not current.get('thumbnailUrl'): current['thumbnailUrl'] = str(entry.get('thumbnailUrl'))[:700]
+                if entry.get('context') and not current.get('context'): current['context'] = str(entry.get('context'))[:320]
                 if entry.get('durationSeconds') and not current.get('durationSeconds'):
                     current['durationSeconds'] = int(entry.get('durationSeconds') or 0)
                 if entry.get('publishedAt') and (not current.get('publishedAt') or entry.get('publishedAt') > current.get('publishedAt')):
