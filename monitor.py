@@ -141,7 +141,7 @@ def evaluate_video_cards(page):
         const rawTitle = choices.map(clean).find(x => x && !generic.has(x.toLowerCase())) || '';
         const title = /^[A-Za-z0-9_-]{12,32}$/.test(rawTitle) ? '' : rawTitle;
         const context = clean(card.textContent).slice(0,320);
-        const durationMatch = context.match(/\b(?:(\d{1,2}):)?(\d{1,2}):([0-5]\d)\b/);
+        const durationMatch = context.match(/(?<!\d)(?:(\d{1,2}):)?(\d{1,2}):([0-5]\d)(?!\d)/);
         const duration = durationMatch ? durationMatch[0] : '';
         const durationSeconds = durationMatch ? Number(durationMatch[1] || 0) * 3600 + Number(durationMatch[2]) * 60 + Number(durationMatch[3]) : 0;
         const image = card.querySelector('img[src],img[data-src],img[data-original]');
@@ -183,6 +183,18 @@ def scan_profile_video_cards(page, scroll_steps=10):
     return unique_rows(all_rows)
 
 
+def duration_from_context(context):
+    """Parse OK.ru mm:ss/hh:mm:ss even when Playback text touches the timestamp."""
+    match = re.search(r'(?<!\d)(?:(\d{1,2}):)?(\d{1,2}):([0-5]\d)(?!\d)', str(context or ''))
+    if not match:
+        return '', 0
+    hours, minutes, seconds = match.groups()
+    hours, minutes, seconds = int(hours or 0), int(minutes), int(seconds)
+    if hours and minutes > 59:
+        return '', 0
+    return match.group(0), hours * 3600 + minutes * 60 + seconds
+
+
 def unique_rows(rows):
     result = {}
     for entry in rows:
@@ -191,19 +203,27 @@ def unique_rows(rows):
             continue
         title = clean_title(entry.get('title'))
         context = str(entry.get('context') or '')[:320]
+        context_duration, context_seconds = duration_from_context(context)
+        try:
+            supplied_seconds = int(entry.get('durationSeconds') or 0)
+        except (TypeError, ValueError):
+            supplied_seconds = 0
+        duration = context_duration or str(entry.get('duration') or '')
+        duration_seconds = context_seconds or supplied_seconds
         if vid not in result:
             result[vid] = {'videoId': vid, 'url': f'https://ok.ru/video/{vid}',
                            'title': title, 'context': context,
-                           'duration': str(entry.get('duration') or ''),
-                           'durationSeconds': int(entry.get('durationSeconds') or 0),
+                           'duration': duration,
+                           'durationSeconds': duration_seconds,
                            'thumbnailUrl': str(entry.get('thumbnailUrl') or '')[:700],
                            'publishedAt': str(entry.get('publishedAt') or '')[:40]}
         else:
             if title and not result[vid]['title']:
                 result[vid].update(title=title, context=context)
-            if entry.get('durationSeconds') and not result[vid].get('durationSeconds'):
-                result[vid].update(duration=str(entry.get('duration') or ''),
-                                   durationSeconds=int(entry.get('durationSeconds') or 0))
+            if context_seconds and context_seconds != result[vid].get('durationSeconds'):
+                result[vid].update(duration=context_duration, durationSeconds=context_seconds)
+            elif supplied_seconds and not result[vid].get('durationSeconds'):
+                result[vid].update(duration=duration, durationSeconds=supplied_seconds)
             if entry.get('thumbnailUrl') and not result[vid].get('thumbnailUrl'):
                 result[vid]['thumbnailUrl'] = str(entry.get('thumbnailUrl'))[:700]
             if entry.get('publishedAt') and not result[vid].get('publishedAt'):
@@ -378,7 +398,13 @@ def dailymotion_profile_entries(url):
 
 def classify_video_kind(title):
     raw = str(title or '')
-    if re.search(r'\b(highlights?|preview|trailer|teaser|recap|clips?|shorts?|reaction|review)\b', raw, re.I):
+    if re.search(
+        r'\b(?:highlights?|preview|trailer|teaser|recap|clips?|shorts?|reaction|review|'
+        r'top[\s._-]*\d+|moments?|best\s+of(?!\s+(?:the\s+)?super\s+juniors?))\b|'
+        r'топ[\s._-]*\d+|момент\w*|хайлайт\w*|нарезк\w*|обзор\w*|'
+        r'melhores?\s+momentos?|mejores?\s+momentos?|destaques?|resumo|resumen',
+        raw, re.I
+    ):
         return 'clip'
     if re.search(r'\b(full\s+(?:show|event|episode)|complete\s+(?:show|event|episode)|show completo|epis[oó]dio completo)\b', raw, re.I):
         return 'full_show_candidate'
