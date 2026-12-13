@@ -8,7 +8,7 @@ import {chooseEvent,namedMatch,stage,eventName,numericDates,displayEventTitle,no
 import {openPartialEditor} from './partial-matches.js?v=2026120242';
 import {mountDmMonitor,isDmUrl} from './dm-monitor.js?v=2026120242';
 import {mountAdminTools} from './admin-tools.js?v=20116';
-import {detectCompany1946,detectCompanies1946,parseEventDate1946,normalizeVideoTitle1946,classifyVideo1946,findVerifiedEventHint1946} from './video-review-matching1946.mjs?v=20261206smartresearch1';
+import {detectCompany1946,detectCompanies1946,parseEventDate1946,normalizeVideoTitle1946,classifyVideo1946,findVerifiedEventHint1946,isNonShowContentTitle1946} from './video-review-matching1946.mjs?v=20261213qualityfix1';
 // JOJO PUSH 2 FAST — admin-panels
 // Shared state is passed explicitly through the runtime; no globals or eval.
 export function create_admin_panels(__jojoRuntime){
@@ -583,11 +583,12 @@ function am191Organize(panel){
    });
    var metadata=(data[4]&&data[4].items)||{};
    candidates=Array.from(mergedCandidates.values()).map(function(c){var record=metadata[candidateKey(c)];if(record){c.title=record.title||c.title;c.manualQuality=record.quality;c.duration=record.duration||'';if(record.thumbnailUrl)c.thumbnailUrl=record.thumbnailUrl;}
-    // Calcular sugestoes sobre o calendario atual, sem criar vinculo.
-    var day=reviewDateFromTitle(c.title),programme=reviewSuggestedProgramme(c,detectedCompany(c));
-    var suggestions=(__jojoRuntime.state.updates||[]).filter(function(e){return day&&programme&&e.date===day&&(0,__jojoRuntime.clean)(e.show||'')===(0,__jojoRuntime.clean)(programme)&&
+    // Editorial clips and individual bouts must never be suggested as complete shows.
+    var nonShowContent=isNonShowContentTitle1946([c.title,c.context].filter(Boolean).join(' '));
+    var day=nonShowContent?'':reviewDateFromTitle(c.title),programme=nonShowContent?'':reviewSuggestedProgramme(c,detectedCompany(c));
+    var suggestions=nonShowContent?[]:(__jojoRuntime.state.updates||[]).filter(function(e){return day&&programme&&e.date===day&&(0,__jojoRuntime.clean)(e.show||'')===(0,__jojoRuntime.clean)(programme)&&
       (e.company===detectedCompany(c)||(programme==='NXT'&&e.company==='wwe'));}).map(function(e){return e.id});
-    c.possibleEventIds=Array.from(new Set((c.possibleEventIds||[]).concat(suggestions))).slice(0,8);
+    c.possibleEventIds=nonShowContent?[]:Array.from(new Set((c.possibleEventIds||[]).concat(suggestions))).slice(0,8);
     return c});
    var quota=data[0];
    (0,__jojoRuntime.txt)((0,__jojoRuntime.$)('reviewLinkQuota'),Number.isFinite(Number(quota.linksDailyLimit))&&quota.linksDailyLimit!=null?'🔗 Vinculações hoje: '+Number(quota.linksUsedToday||0)+' / '+Number(quota.linksDailyLimit)+' · restam '+Number(quota.linksRemainingToday||0)+' (reset 00h Brasília)':'🔗 Limite de vinculações: consulte a Oracle após instalar a API atualizada.');
@@ -760,20 +761,28 @@ function am191Organize(panel){
  }
  panel.__jojoRenderPendingShows=renderPendingShows;
 
- function durationMinutes(c){var v=String(c.duration||'').trim();if(!v)return 0;var p=v.split(':').map(Number);if(p.some(function(n){return !Number.isFinite(n)}))return 0;return p.reduce(function(t,n){return t*60+n},0)/60}
+ function durationMinutes(c){
+  // OK.ru appends "Playback will start..." directly after the timestamp.
+  // Prefer the raw card context and accept both mm:ss and hh:mm:ss.
+  var contextMatch=String(c.context||'').match(/(?<!\\d)(?:(\\d{1,2}):)?(\\d{1,2}):([0-5]\\d)(?!\\d)/);
+  if(contextMatch)return (Number(contextMatch[1]||0)*3600+Number(contextMatch[2])*60+Number(contextMatch[3]))/60;
+  var v=String(c.duration||'').trim();if(!v)return 0;
+  var p=v.split(':').map(Number);if(p.some(function(n){return !Number.isFinite(n)}))return 0;
+  return p.reduce(function(t,n){return t*60+n},0)/60;
+ }
  function quality(c){
+  var name=(0,__jojoRuntime.clean)(String(c.title||''));
+  // Strong negative evidence always wins, even over an old saved "best" override.
+  var excluded=isNonShowContentTitle1946([name,c.context].filter(Boolean).join(' '));
+  if(excluded)return 'extra';
   if(['extra','best','classic'].indexOf(c.manualQuality)>=0)return c.manualQuality;
-  var name=(0,__jojoRuntime.clean)(String(c.title||'')),m=durationMinutes(c),year=(name.match(/\b(20[0-3][0-9]|19[89][0-9])\b/)||[])[0];
+  var m=durationMinutes(c),year=(name.match(/\\b(20[0-3][0-9]|19[89][0-9])\\b/)||[])[0];
   var archive=year&&Number(year)<2025;
-  var excluded=/(trailer|teaser|preview|promo|highlights?|recap|review|reaction|press conference|podcast|interview|top 10|best moments|shorts?|compilation|watchalong|пресс.?конференц|подкаст|интервью|трейлер|нарезк|превью|обзор|реакци|промо|хайлайт)/i.test(name);
   var titleShow=/(aew|wwe|wwf|raw|smackdown|dynamite|collision|nxt|rampage|full gear|wrestlemania|royal rumble|summerslam|survivor series|all in|all out|double or nothing|revolution|forbidden door|blood and guts|wrestledream|elimination chamber|backlash|money in the bank|payback|crown jewel|полн|полное шоу)/i.test(name);
   var suggested=(c.possibleEventIds||[]).length>0;
-  // A clip can have show names in the title; duration and negative terms matter.
-  var best=!excluded && (m>=55 || (m>=28 && (suggested||titleShow))) && (titleShow||suggested);
+  // A date/company suggestion is not proof of a complete show: require a parsed runtime.
+  var best=(m>=55 || (m>=28 && (suggested||titleShow))) && (titleShow||suggested);
   if(m>0&&m<24)best=false;
-  // Archive suggestions are ranked from matching show/date metadata; full playback is still unverified.
-  if(c.platform==='archive'&&suggested&&!excluded&&m===0)best=true;
-  if(!excluded&&m===0&&suggested&&titleShow&&reviewDateFromTitle(c.title))best=true;
   if(archive&&best)return 'classic';
   if(best)return 'best';
   return 'extra';
