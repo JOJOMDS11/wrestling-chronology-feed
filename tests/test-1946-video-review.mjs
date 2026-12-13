@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  detectCompany1946, detectCompanies1946, parseEventDate1946, normalizeVideoTitle1946, classifyVideo1946, findVerifiedEventHint1946
+  detectCompany1946, detectCompanies1946, parseEventDate1946, normalizeVideoTitle1946, classifyVideo1946, findVerifiedEventHint1946, isNonShowContentTitle1946
 } from '../assets/push2fast/video-review-matching1946.mjs';
 
 const realVideoFixtures = [
@@ -200,4 +200,19 @@ test('public PPV cards can render product images and recover posters from both e
   assert.ok(shop.includes('/api/library/events/catalog'), 'shop should consult the central event poster catalogue');
   assert.ok(shop.includes("fetch('./updates.json?"), 'shop should recover posters from the updates feed');
   assert.ok(shop.includes('linked?.poster_url') && shop.includes('linked?.poster'), 'shop should use the linked event poster as fallback');
+});
+
+
+test('Top-10, highlights, wrestler best-of reels and individual matches are never full-show suggestions', () => {
+  assert.equal(isNonShowContentTitle1946('Top-10 моментов NXT [24.11.2026]'), true);
+  assert.equal(isNonShowContentTitle1946('Хайлайты NXT [24.11.2026]'), true);
+  assert.equal(isNonShowContentTitle1946('The best of Cruz Montana in NXT'), true);
+  assert.equal(isNonShowContentTitle1946('Roxanne Perez vs. Cora Jade - Weapons Wild Match: NXT Halloween Havoc 2022'), true);
+  assert.equal(isNonShowContentTitle1946('WWE NXT 2026.11.24 1080p Full Show'), false);
+  assert.equal(isNonShowContentTitle1946('NJPW Best of the Super Juniors 2026 Final'), false);
+
+  const panels = readFileSync(new URL('../assets/push2fast/admin-panels.js', import.meta.url), 'utf8');
+  assert.ok(panels.includes('isNonShowContentTitle1946([c.title,c.context].filter(Boolean).join'));
+  assert.ok(panels.includes('A date/company suggestion is not proof of a complete show'));
+  assert.ok(!panels.includes('if(!excluded&&m===0&&suggested&&titleShow&&reviewDateFromTitle(c.title))best=true;'));
 });
