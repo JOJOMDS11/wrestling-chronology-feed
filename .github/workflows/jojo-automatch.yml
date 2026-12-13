@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - video_candidates.json
+      - .github/scripts/jojo_sync.py
       - .github/workflows/jojo-automatch.yml
   workflow_dispatch:
     inputs:
