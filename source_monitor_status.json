@@ -1,104 +1,146 @@
 {
-  "schemaVersion": 1,
-  "checkedAt": "2026-12-13T17:47:25Z",
+  "schemaVersion": 2,
+  "checkedAt": "2026-12-13T19:59:05Z",
   "profiles": [
     {
       "id": "okru-910420669433",
       "label": "OK.ru — perfil 910420669433",
       "url": "https://ok.ru/profile/910420669433/video",
       "state": "lista_lida",
-      "found": 70
+      "found": 65,
+      "videoCount": null,
+      "latestPublication": null,
+      "checkedAt": "2026-12-13T19:59:05Z"
     },
     {
       "id": "okru-910148261710",
       "label": "OK.ru · perfil 910148261710 · RAW, SmackDown e NXT",
       "url": "https://ok.ru/profile/910148261710/video",
       "state": "lista_lida",
-      "found": 70
+      "found": 65,
+      "videoCount": null,
+      "latestPublication": null,
+      "checkedAt": "2026-12-13T19:59:05Z"
     },
     {
       "id": "okru-579391530351",
       "label": "OK.ru — perfil 579391530351",
       "url": "https://ok.ru/profile/579391530351/video",
       "state": "lista_lida",
-      "found": 69
+      "found": 60,
+      "videoCount": null,
+      "latestPublication": null,
+      "checkedAt": "2026-12-13T19:59:05Z"
     },
     {
       "id": "bilibili-2027368045",
       "label": "Bilibili · EliteOfHonor2 (AEW / ROH)",
       "url": "https://www.bilibili.tv/en/space/2027368045",
-      "state": "lista_lida",
-      "found": 66
+      "state": "coleta_bilibili_pendente",
+      "found": 0,
+      "videoCount": null,
+      "latestPublication": null,
+      "checkedAt": "2026-12-13T19:59:05Z"
     },
     {
       "id": "Internet Archive · ROH Wrestling",
       "label": "Internet Archive · ROH Wrestling · busca diária por assunto",
       "url": "https://archive.org/search?query=subject%3A%22ROH+Wrestling%22&sort=-addeddate",
       "state": "coleta_archive_separada",
-      "found": null
+      "found": 0,
+      "videoCount": null,
+      "latestPublication": null,
+      "checkedAt": "2026-12-13T19:59:05Z"
     },
     {
       "id": "custom-ba903e32ed9d8f83",
       "label": "arabe",
       "url": "https://ok.ru/profile/910622468192/video",
       "state": "lista_lida",
-      "found": 70
+      "found": 65,
+      "videoCount": null,
+      "latestPublication": null,
+      "checkedAt": "2026-12-13T19:59:05Z"
     },
     {
       "id": "custom-184a9d51b2846724",
       "label": "STARDOM · perfil 1131940199",
       "url": "https://www.bilibili.tv/en/space/1131940199",
-      "state": "lista_lida",
-      "found": 120
+      "state": "coleta_bilibili_pendente",
+      "found": 0,
+      "videoCount": null,
+      "latestPublication": null,
+      "checkedAt": "2026-12-13T19:59:05Z"
     },
     {
       "id": "custom-9d15c9de57a13dc6",
       "label": "STARDOM · perfil 1150072112",
       "url": "https://www.bilibili.tv/en/space/1150072112",
-      "state": "lista_lida",
-      "found": 120
+      "state": "coleta_bilibili_pendente",
+      "found": 0,
+      "videoCount": null,
+      "latestPublication": null,
+      "checkedAt": "2026-12-13T19:59:05Z"
     },
     {
       "id": "custom-b78d5a39b3c16fa0",
       "label": "STARDOM Bilibili 03",
       "url": "https://www.bilibili.tv/en/space/1944433218",
-      "state": "lista_lida",
-      "found": 120
+      "state": "coleta_bilibili_pendente",
+      "found": 0,
+      "videoCount": null,
+      "latestPublication": null,
+      "checkedAt": "2026-12-13T19:59:05Z"
     },
     {
       "id": "youku-japan-pw",
       "label": "Youku · Japan PW · NJPW, NOAH, AJPW, DDT, Marigold, SEAdLINNNG, BASARA, Ganbare, Sendai Girls, TJPW e Stardom",
       "url": "https://www.youku.com/profile/index/?uid=UMTgyNDc4MjM5Ng==",
-      "state": "url_invalida",
-      "found": 0
+      "state": "coleta_youku_pendente",
+      "found": 0,
+      "videoCount": null,
+      "latestPublication": null,
+      "checkedAt": "2026-12-13T19:59:05Z"
     },
     {
       "id": "youku-diconambrose",
       "label": "Youku · DiconAmbrose · AEW, NJPW, TNA, ROH, NOAH, AJPW, TJPW, Dragon Gate, Stardom e Marigold",
       "url": "https://www.youku.com/profile/index/?uid=UMzk5NjEzOTcwNA==",
-      "state": "url_invalida",
-      "found": 0
+      "state": "coleta_youku_pendente",
+      "found": 0,
+      "videoCount": null,
+      "latestPublication": null,
+      "checkedAt": "2026-12-13T19:59:05Z"
     },
     {
       "id": "okru-wwe-vlog",
       "label": "WWE VLOG · Wrestling",
       "url": "https://ok.ru/group/70000044010647/video",
       "state": "lista_lida",
-      "found": 108
+      "found": 65,
+      "videoCount": null,
+      "latestPublication": null,
+      "checkedAt": "2026-12-13T19:59:05Z"
     },
     {
       "id": "okru-wrestling-live",
       "label": "Wrestling-Live™",
       "url": "https://ok.ru/wwerawsma/video",
-      "state": "url_invalida",
-      "found": 0
+      "state": "lista_lida",
+      "found": 65,
+      "videoCount": null,
+      "latestPublication": null,
+      "checkedAt": "2026-12-13T19:59:05Z"
     },
     {
       "id": "okru-oborona-reper",
       "label": "ОБОРОНА РЭПЕР",
       "url": "https://ok.ru/oboronarep/video",
-      "state": "url_invalida",
-      "found": 0
+      "state": "lista_lida",
+      "found": 65,
+      "videoCount": null,
+      "latestPublication": null,
+      "checkedAt": "2026-12-13T19:59:05Z"
     }
   ],
   "links": {
@@ -515,15 +557,110 @@
       "consecutiveMissing": 0,
       "httpStatus": 200,
       "checkedAt": "2026-12-13T17:47:25Z"
+    },
+    "15565291981423": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T19:59:05Z"
+    },
+    "15639412542063": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T19:59:05Z"
+    },
+    "15705324259951": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T19:59:05Z"
+    },
+    "15767551216239": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T19:59:05Z"
+    },
+    "15899622574703": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T19:59:05Z"
+    },
+    "15899623033455": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T19:59:05Z"
+    },
+    "15909110024815": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T19:59:05Z"
+    },
+    "15954215766639": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T19:59:05Z"
+    },
+    "15954218257007": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T19:59:05Z"
+    },
+    "16011384719983": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T19:59:05Z"
+    },
+    "16020431637103": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T19:59:05Z"
+    },
+    "16095656807023": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T19:59:05Z"
+    },
+    "16095657462383": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T19:59:05Z"
+    },
+    "16095663688303": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T19:59:05Z"
+    },
+    "16099851438703": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T19:59:05Z"
+    },
+    "16099854518895": {
+      "status": "pagina_respondeu",
+      "consecutiveMissing": 0,
+      "httpStatus": 200,
+      "checkedAt": "2026-12-13T19:59:05Z"
     }
   },
   "counts": {
     "profilesConfigured": 14,
-    "profilesReadable": 9,
-    "candidatesPendingReview": 1056,
+    "profilesReadable": 7,
+    "candidatesPendingReview": 1189,
     "linksUnavailable": 0,
-    "newCandidates": 1
+    "newCandidates": 133
   },
-  "note": "Monitor Oracle autenticado. Detecção de vídeos e disponibilidade são indicativas; fonte exige revisão e autorização.",
-  "phase": "concluido"
+  "note": "A coleta encontra metadados; tipo de vídeo é apenas candidato. Nenhuma luta é vinculada a evento automaticamente."
 }
