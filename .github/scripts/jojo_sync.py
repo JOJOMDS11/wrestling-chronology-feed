@@ -402,8 +402,10 @@ SMART_SHOW_PATTERNS = {
 }
 SMART_CLIP_WORDS = re.compile(
     r'\b(?:highlights?|recap|review|reaction|trailer|teaser|promo|clip|shorts?|'
-    r'part\s*\d+|pt\.?\s*\d+|segment|press\s+conference|top[\s-]*\d+|moments?)\b|'
-    r'топ[\s-]*\d+|момент\w*', re.I
+    r'part\s*\d+|pt\.?\s*\d+|segment|press\s+conference|top[\s._-]*\d+|'
+    r'moments?|best\s+of(?!\s+(?:the\s+)?super\s+juniors?))\b|'
+    r'топ[\s._-]*\d+|момент\w*|хайлайт\w*|нарезк\w*|обзор\w*|'
+    r'melhores?\s+momentos?|mejores?\s+momentos?|destaques?|resumo|resumen', re.I
 )
 SMART_FULL_WORDS = re.compile(r'\b(?:full|complete|entire)\s+(?:show|episode|event)\b', re.I)
 # Some Oracle source feeds omit duration. An exact dated release filename plus a
