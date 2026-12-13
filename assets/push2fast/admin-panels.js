@@ -288,7 +288,7 @@ function am191Organize(panel){
   if(!d||!d.shared)return;
   trash=Object.fromEntries(Object.entries(Object.assign({},d.trash||{},legacyTrash)).map(([k,v])=>[reviewCanonical(k),v]));
   purged=new Set([].concat(Array.isArray(d.purged)?d.purged:[],Array.from(legacyPurged)).map(reviewCanonical));
-  reviewReady=!reviewWriting;reviewPersist();showLegacyButton();render();(0,__jojoRuntime.jojoRenderEventCandidates)();
+  reviewReady=!reviewWriting;reviewPersist();showLegacyButton();render();(0,__jojoRuntime.jojoRenderEventCandidates)();if(panel.__jojoRenderPendingShows)panel.__jojoRenderPendingShows();
  }
  function refreshRemoteReview(){if(reviewWriting||!cfg||!(0,__jojoRuntime.jojoIsAdmin)())return Promise.resolve();let gen=++reviewRevision;return Promise.all([fetch(cfg+'/api/jojo-monitor/review/state',{cache:'no-store',credentials:'omit'}).then(r=>{if(!r.ok)throw Error('Lixeira compartilhada indisponível');return r.json()}),(0,__jojoRuntime.jcCall)('review_excluded')]).then(([d,x])=>{if(gen!==reviewRevision||reviewWriting||!(0,__jojoRuntime.jojoIsAdmin)())return;if(!d||!d.shared)throw Error('Estado compartilhado não confirmado');reviewExcluded=new Set((x.keys||[]).map(reviewCanonical));setRemoteState(d)}).catch(e=>{if(gen===reviewRevision){reviewReady=false;setMsg('⚠️ Revisão indisponível; candidatos ocultos para não ressuscitar descartes. '+e.message);render()}})}
  function adminKey(){return (0,__jojoRuntime.jojoPromptMaster)('Master Key da Oracle para alterar a lixeira compartilhada:')}
@@ -601,7 +601,7 @@ function am191Organize(panel){
    });
    __jojoRuntime.state.autoMatchHints=hints;candidateLoadState='ok';
    (0,__jojoRuntime.jojoRenderEventCandidates)();renderRecentShortcuts();
-   applyThumbnailCandidates(candidates);render();return refreshRemoteReview();
+   applyThumbnailCandidates(candidates);render();renderPendingShows();return refreshRemoteReview();
   }).catch(function(err){candidateLoadState='error';(0,__jojoRuntime.jojoRenderEventCandidates)();if(!silent){setMsg('Não foi possível buscar os candidatos: '+err.message);grid.replaceChildren()}})
  }
 
@@ -663,6 +663,103 @@ function am191Organize(panel){
    .finally(()=>{loading=false;if(active.isConnected)draw();});
 
  }
+ 
+ function renderPendingShows(){
+  const pane=panel.querySelector('#am191PendingShows');if(!pane)return;
+  pane.replaceChildren();
+  const R=__jojoRuntime,E=(tag,t='',cls='')=>{const x=document.createElement(tag);x.textContent=t;x.className=cls;return x;};
+  const status=E('p','','jc-note');
+  pane.append(E('h3','','📋 Shows pendentes · sugestões AutoMatch'),status);
+  if(!R.jojoIsAdmin()){status.textContent='Acesso exclusivo da administração.';return;}
+  if(candidateLoadState!=='ok'){status.textContent=candidateLoadState==='loading'?'Atualizando candidatos da Oracle…':'Atualize os candidatos para montar as sugestões.';return;}
+  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  const part=k=>parts.find(x=>x.type===k)?.value;
+  const today=part('year')+'-'+part('month')+'-'+part('day');
+  const from=new Date(Date.now()-60*86400000).toISOString().slice(0,10);
+  const company=E('select'),query=document.createElement('input');
+  company.append(new Option('Todas as companhias',''));
+  for(const code of R.codes)company.append(new Option(R.names[code]||code,code));
+  query.type='search';query.placeholder='Pesquisar show, programa ou data';
+  const filters=E('div','','ja38-flex');filters.append(company,query);pane.append(filters);
+  const list=E('div','','ja38-pending');
+  pane.append(list);
+  const eventHasVideo=e=>{
+   if(R.jlHasVideo(e))return true;
+   const edit=(R.state.eventEdits||{})[e.id]||{},removed=new Set(Array.isArray(edit.removed)?edit.removed:[]);
+   const key=x=>String(x.type||'okru')+'|'+String(x.videoId||'');
+   const added=(edit.added||[]).some(x=>x&&x.url&&!removed.has(key(x)));
+   const approved=(R.state.approvedSources||{})[e.id]||[];
+   return added||approved.some(x=>x&&!removed.has(key(x)));
+  };
+  const noTitle=c=>{const t=String(c.title||'').trim();return !t||/^[A-Za-z0-9_-]{12,32}$/.test(t)};
+  const titleOf=c=>noTitle(c)?'Título não identificado · vídeo '+String(c.videoId||''):c.title;
+  const hrefOf=c=>/^https:\/\//.test(c.url||'')?c.url:(c.platform==='bilibili'?'https://www.bilibili.tv/en/video/'+encodeURIComponent(c.videoId):c.platform==='archive'?(c.detail||'https://archive.org/details/'+encodeURIComponent(c.videoId)):'https://ok.ru/video/'+encodeURIComponent(c.videoId));
+  const allCandidates=pendingList().filter(c=>!approvedIds.has(candidateKey(c))&&!linkedIds().has(candidateKey(c)));
+  const events=(R.state.updates||[]).filter(e=>e&&/^\d{4}-\d{2}-\d{2}$/.test(String(e.date||''))&&e.date>=from&&e.date<=today&&!R.jojoScheduleSuppressed(e)&&!eventHasVideo(e))
+   .sort((a,b)=>b.date.localeCompare(a.date));
+  const uniqueEvents=Array.from(new Map(events.map(e=>[e.id,e])).values());
+  const suggestionsFor=e=>allCandidates.filter(c=>
+   (c.possibleEventIds||[]).includes(e.id) ||
+   (typeof R.jojoEventMatch==='function'&&R.jojoEventMatch(c,e,reviewDateFromTitle(c.title)))
+  );
+  function draw(){
+   list.replaceChildren();
+   const filtered=uniqueEvents.filter(e=>{
+    const co=e._company||e.company||'';
+    const text=R.clean([e.title,e.show,e.date,co].join(' '));
+    return (!company.value||co===company.value)&&(!query.value||text.includes(R.clean(query.value)));
+   });
+   status.textContent=filtered.length+' shows sem vídeo nos últimos 60 dias · '+allCandidates.length+' candidatos pendentes. As sugestões não criam vínculos.';
+   if(!filtered.length)list.append(E('p','Nenhum show pendente neste filtro.'));
+   for(const e of filtered.slice(0,160)){
+    const co=e._company||e.company||'',matches=suggestionsFor(e);
+    const card=E('article','','ja38-pending-card');
+    card.append(E('small',(R.names[co]||co.toUpperCase())+' · '+R.cardDateBR(e.date)),E('strong',e.title||e.show||'Show sem título'));
+    const edit=E('button','✏ Editar show','act secondary');edit.type='button';edit.onclick=()=>{if(R.jojoIsAdmin())R.openEventEditor(e)};
+    const search=E('button','Buscar candidatos','act secondary');search.type='button';search.onclick=()=>{
+     target38=e;R.$('reviewProfile').value='';R.$('reviewPlatform').value='';R.$('reviewRelevance').value='all';
+     R.$('reviewSearch').value=e.show||e.title||e.date;page38=0;
+     const nav=panel.querySelector('.am191-tabs'),tab=nav&&Array.from(nav.children).find(x=>x.dataset.key==='candidates');if(tab)tab.click();render();grid.scrollIntoView({block:'start'});
+    };
+    card.append(edit,search);
+    if(matches.length){
+     card.append(E('small',matches.length+' candidato(s) sugerido(s) · correspondência por nome/data; confira o conteúdo antes de aprovar.'));
+     for(const c of matches.slice(0,8)){
+      const row=E('div','','ja38-cover-row');
+      if(c.thumbnailUrl){const im=document.createElement('img');im.loading='lazy';im.referrerPolicy='no-referrer';im.src=c.thumbnailUrl;im.alt='Miniatura do candidato';im.style.cssText='width:112px;max-height:70px;object-fit:cover;border-radius:8px';row.append(im);}
+      const info=E('div','','reviewInfo');
+      info.append(E('strong',titleOf(c)));
+      const labels=(c.sourceProfiles||[]).map(id=>monitoredProfileLabels.get(String(id))||id);
+      info.append(E('small',[c.platform||'OK.ru',c.duration?'⏱ '+c.duration:'Duração não identificada',c.publishedAt||'',labels.join(', ')].filter(Boolean).join(' · ')));
+      if(c.context)info.append(E('small',String(c.context).slice(0,200)));
+      const link=E('a','↗ Abrir vídeo','act secondary');link.href=hrefOf(c);link.target='_blank';link.rel='noopener noreferrer';
+      const finish=E('button','Concluir','act primary');finish.type='button';finish.onclick=()=>{if(R.jojoIsAdmin())openCandidate(c,null,e)};
+      row.append(info,link,finish);card.append(row);
+     }
+    }else{
+     card.append(E('small','Nenhuma correspondência segura por título e data. Não vamos adivinhar qual vídeo pertence a este show.'));
+    }
+    list.append(card);
+   }
+   const unknown=allCandidates.filter(c=>noTitle(c)&&!(c.possibleEventIds||[]).length);
+   if(unknown.length){
+    const section=E('section','','jc-panel');section.append(E('h4','Vídeos sem título identificável · '+unknown.length),E('p','','O OK.ru forneceu apenas códigos em vez do nome do show. Confira miniatura, duração e página de origem; a correspondência não é presumida.'));
+    unknown.slice(0,60).forEach(c=>{
+     const row=E('div','','ja38-cover-row');
+     if(c.thumbnailUrl){const im=document.createElement('img');im.loading='lazy';im.referrerPolicy='no-referrer';im.src=c.thumbnailUrl;im.alt='Miniatura';im.style.cssText='width:96px;max-height:64px;object-fit:cover;border-radius:8px';row.append(im);}
+     const info=E('div','','reviewInfo');
+     info.append(E('strong',titleOf(c)),E('small',[(c.duration?'⏱ '+c.duration:''),(c.context||''),(c.sourceProfiles||[]).map(id=>monitoredProfileLabels.get(String(id))||id).join(', ')].filter(Boolean).join(' · ')));
+     const link=E('a','↗ Abrir vídeo','act secondary');link.href=hrefOf(c);link.target='_blank';link.rel='noopener noreferrer';
+     const finish=E('button','Identificar / concluir','act primary');finish.type='button';finish.onclick=()=>{if(R.jojoIsAdmin())openCandidate(c)};
+     row.append(info,link,finish);section.append(row);
+    });
+    list.append(section);
+   }
+  }
+  company.onchange=draw;query.oninput=draw;draw();
+ }
+ panel.__jojoRenderPendingShows=renderPendingShows;
+
  function durationMinutes(c){var v=String(c.duration||'').trim();if(!v)return 0;var p=v.split(':').map(Number);if(p.some(function(n){return !Number.isFinite(n)}))return 0;return p.reduce(function(t,n){return t*60+n},0)/60}
  function quality(c){
   if(['extra','best','classic'].indexOf(c.manualQuality)>=0)return c.manualQuality;
@@ -717,8 +814,10 @@ function am191Organize(panel){
    im.alt='Miniatura do vídeo';im.loading='lazy';im.referrerPolicy='no-referrer';
    (0,__jojoRuntime.jojoSetPoster)(im,c.thumbnailUrl,c.title||('Vídeo '+c.videoId),c.platform==='archive'?'ARCHIVE':c.platform==='bilibili'?'BILIBILI':'OK.RU');
    info.append((0,__jojoRuntime.el)('span','reviewQuality '+(quality(c)==='best'?'best':quality(c)==='extra'?'extra':''),quality(c)==='best'?'✅ Possível show completo':quality(c)==='classic'?'📚 Arquivo antigo':'🗂 Revisão secundária'));
-   info.append((0,__jojoRuntime.el)('strong','',(c.platform==='archive'?'🟪 Internet Archive · ':c.platform==='bilibili'?'🟦 Bilibili · ':'🟠 OK.ru · ')+(c.title||'Vídeo '+c.videoId)));
-   info.append((0,__jojoRuntime.el)('small','',[(c.duration?'⏱ '+c.duration:''),(c.publishedAt||''),(c.sourceProfiles||[]).join(', ')].filter(Boolean).join(' · ')||'Título ou duração não identificados'));
+   var opaqueTitle=!c.title||/^[A-Za-z0-9_-]{12,32}$/.test(String(c.title).trim());
+   info.append((0,__jojoRuntime.el)('strong','',(c.platform==='archive'?'🟪 Internet Archive · ':c.platform==='bilibili'?'🟦 Bilibili · ':'🟠 OK.ru · ')+(opaqueTitle?'Título não identificado · vídeo '+c.videoId:c.title)));
+   info.append((0,__jojoRuntime.el)('small','',[(c.duration?'⏱ '+c.duration:''),(c.publishedAt||''),(c.sourceProfiles||[]).map(function(id){return monitoredProfileLabels.get(String(id))||id}).join(', ')].filter(Boolean).join(' · ')||'Duração ou origem não identificada'));
+   if(c.context)info.append((0,__jojoRuntime.el)('small','',String(c.context).slice(0,240)));
    if(c.platform==='archive')info.append((0,__jojoRuntime.el)('small','','⚠ Metadados do Archive: confira vídeo, direitos e correspondência antes de aprovar.'));
    if(c.platform==='bilibili')info.append((0,__jojoRuntime.el)('small','','🟦 Link encontrado · reprodução no JOJO não confirmada. Alguns vídeos exigem Premium ou acesso externo.'));
    var match=(0,__jojoRuntime.el)('div','ja38-match');match.append((0,__jojoRuntime.el)('strong','','Revisão necessária'));if((c.possibleEventIds||[]).length){var hints=(c.possibleEventIds||[]).map(function(id){var e=(__jojoRuntime.state.updates||[]).find(function(x){return x.id===id});return e?(e.date+' '+e.title):''}).filter(Boolean);if(hints.length){match.replaceChildren((0,__jojoRuntime.el)('strong','',hints.slice(0,2).join(' / ')),(0,__jojoRuntime.el)('small','','Sugestão por nome e data · conferir'))}}
