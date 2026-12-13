@@ -1,4 +1,5 @@
 import importlib.util
+import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -206,3 +207,14 @@ def test_smart_automatch_rejects_top_lists_highlight_reels_and_best_of():
                   duration="1:04:31", durationSeconds=3871, videoKind="clip"),
     ]
     assert run(fixtures, source=source, event=event) == []
+
+
+class TestFalsePositiveRegressions(unittest.TestCase):
+    def test_okru_context_duration_handles_tight_suffix_and_three_part_runtime(self):
+        test_okru_context_duration_handles_tight_suffix_and_three_part_runtime()
+
+    def test_monitor_classifies_editorial_titles_as_clips(self):
+        test_monitor_classifies_editorial_titles_as_clips()
+
+    def test_smart_automatch_rejects_top_lists_highlight_reels_and_best_of(self):
+        test_smart_automatch_rejects_top_lists_highlight_reels_and_best_of()
