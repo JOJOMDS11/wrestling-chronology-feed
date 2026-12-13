@@ -169,6 +169,16 @@ export function findVerifiedEventHint1946(candidate = {}, companyOverride = '') 
   }) || null;
 }
 
+
+/**
+ * Titles that describe clips/editorial compilations or one individual bout,
+ * never a complete weekly show. Checked before persisted quality overrides.
+ */
+export function isNonShowContentTitle1946(value = '') {
+  const text = String(value || '').normalize('NFKC').replace(/[_]+/g, ' ').toLowerCase();
+  return /(?:\\b(?:highlights?|preview|trailer|teaser|recap|clips?|shorts?|reaction|review|press\\s+conference|podcast|interview|promo|compilation|watchalong|top[\\s._-]*\\d+|moments?|best\\s+of(?!\\s+(?:the\\s+)?super\\s+juniors?))\\b|\\bvs\\.?(?=\\s|$)|\\bversus\\b|\\bmatches?\\b|\\bbout\\b|хайлайт[а-яё]*|топ[\\s._-]*\\d+|момент[а-яё]*|нарезк[а-яё]*|обзор[а-яё]*|реакци[а-яё]*|промо[а-яё]*|melhores?\\s+momentos?|mejores?\\s+momentos?|destaques?|resumo|resumen)/i.test(text);
+}
+
 export function classifyVideo1946(candidate = {}) {
   const hint = findVerifiedEventHint1946(candidate);
   if (hint) return hint.eventType;
