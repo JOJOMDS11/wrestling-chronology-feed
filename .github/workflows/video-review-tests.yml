@@ -24,6 +24,9 @@ on:
       - 'assets/push2fast/selective40.js'
       - 'stardom.json'
       - 'tests/test-1946-video-review.mjs'
+      - 'monitor.py'
+      - '.github/scripts/jojo_sync.py'
+      - 'tests/test-smart-source-automatch.py'
       - 'event_research1946.py'
       - 'tests/test_event_research_1949.py'
       - '.github/workflows/video-review-tests.yml'
@@ -49,6 +52,9 @@ on:
       - 'assets/push2fast/selective40.js'
       - 'stardom.json'
       - 'tests/test-1946-video-review.mjs'
+      - 'monitor.py'
+      - '.github/scripts/jojo_sync.py'
+      - 'tests/test-smart-source-automatch.py'
 
 jobs:
   checks:
@@ -58,6 +64,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Test monitor duration parsing and AutoMatch editorial exclusions
+        run: python -m unittest discover -s tests -p 'test-smart-source-automatch.py' -v
       - name: Test manual CAGEMATCH card import
         run: node --test tests/test_cagematch_manual_import.mjs
       - name: Test real-video metadata fixtures and date parsing
