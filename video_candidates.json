@@ -7417,7 +7417,9 @@
       "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=17934534707823&type=32&idx=0&scl=4&tkn=V7tMh1Nxmh0zNEzYIBwR5kUhJ_o&fn=external_8",
       "possibleEventIds": [],
       "firstSeenAt": "2026-11-28T18:13:29Z",
-      "lastSeenAt": "2026-12-13T17:47:25Z"
+      "lastSeenAt": "2026-12-13T17:47:25Z",
+      "context": "45:48Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelNarcos.S01E02.WEBRip.XviD.BGAUDiO-SiSO 82 views",
+      "videoKind": "unknown"
     },
     {
       "videoId": "16015746599535",
@@ -7432,7 +7434,9 @@
       "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=17934565509743&type=32&idx=1&scl=4&tkn=qCGXOX9ZnOjoS2ZiyOW0ma9-q2o&fn=external_8",
       "possibleEventIds": [],
       "firstSeenAt": "2026-11-28T18:13:29Z",
-      "lastSeenAt": "2026-12-13T17:47:25Z"
+      "lastSeenAt": "2026-12-13T17:47:25Z",
+      "context": "56:42Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelNarcos.S01E01.WEBRip.XviD.BGAUDiO-SiSO 100 views",
+      "videoKind": "unknown"
     },
     {
       "videoId": "16020431637103",
@@ -7449,7 +7453,11 @@
         "official:aew:2026-09-19:collision"
       ],
       "firstSeenAt": "2026-11-28T18:13:29Z",
-      "lastSeenAt": "2026-12-13T17:47:25Z"
+      "lastSeenAt": "2026-12-13T17:47:25Z",
+      "duration": "1:34",
+      "context": "1:34:19Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelCollision.2026.09.19. 59 views",
+      "durationSeconds": 94,
+      "videoKind": "unknown"
     },
     {
       "videoId": "16041365867086",
@@ -7515,7 +7523,11 @@
         "official:aew:2026-09-23:dynamite"
       ],
       "firstSeenAt": "2026-11-28T18:13:29Z",
-      "lastSeenAt": "2026-12-13T17:47:25Z"
+      "lastSeenAt": "2026-12-13T17:47:25Z",
+      "duration": "1:53",
+      "context": "1:53:55Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelDynamite.2026.09.23. 62 views",
+      "durationSeconds": 113,
+      "videoKind": "unknown"
     },
     {
       "videoId": "16095657462383",
@@ -10940,6 +10952,25 @@
       "possibleEventIds": [],
       "firstSeenAt": "2026-11-28T18:13:29Z",
       "lastSeenAt": "2026-12-05T05:59:42Z"
+    },
+    {
+      "videoId": "17056883673711",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17056883673711",
+      "title": "View",
+      "duration": "1:51",
+      "durationSeconds": 111,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-13T22:04:45Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=19642620775023&type=37&idx=2&scl=4&tkn=VKWl53vcl8gPNle_pUTtAE9ATy8&fn=external_8",
+      "context": "1:51:00Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelCollision.2026.12.12. 0 views",
+      "origin": "okru-579391530351",
+      "sourceProfiles": [
+        "okru-579391530351"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
     },
     {
       "videoId": "17057533135398",
@@ -18798,6 +18829,44 @@
       "context": "2:37:55Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelWWE.NXT.TLC.2026_1080p 25 views",
       "durationSeconds": 157,
       "videoKind": "unknown"
+    },
+    {
+      "videoId": "18559301847648",
+      "platform": "okru",
+      "url": "https://ok.ru/video/18559301847648",
+      "title": "View",
+      "duration": "",
+      "durationSeconds": 0,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-13T22:04:45Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=23426802256480&type=37&idx=3&scl=4&tkn=1EvDSZFX82vMw0HqmvyTNsUw9mw&fn=external_8",
+      "context": "44:44Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelNWA.Powerrr.2026.12.12_720p 1 view",
+      "origin": "custom-ba903e32ed9d8f83",
+      "sourceProfiles": [
+        "custom-ba903e32ed9d8f83"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
+      "videoId": "18559301913184",
+      "platform": "okru",
+      "url": "https://ok.ru/video/18559301913184",
+      "title": "View",
+      "duration": "1:26",
+      "durationSeconds": 86,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-13T22:04:45Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=23426814052960&type=37&idx=1&scl=4&tkn=JzqavgYC6g62j3u4LT3Zlyt8lQE&fn=external_8",
+      "context": "1:26:27Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelWWE SmackDown - 07-16-2021_720p 1 view",
+      "origin": "custom-ba903e32ed9d8f83",
+      "sourceProfiles": [
+        "custom-ba903e32ed9d8f83"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
     },
     {
       "videoId": "2027686563",
