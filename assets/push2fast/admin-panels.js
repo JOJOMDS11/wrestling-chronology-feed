@@ -8,7 +8,7 @@ import {chooseEvent,namedMatch,stage,eventName,numericDates,displayEventTitle,no
 import {openPartialEditor} from './partial-matches.js?v=2026120242';
 import {mountDmMonitor,isDmUrl} from './dm-monitor.js?v=2026120242';
 import {mountAdminTools} from './admin-tools.js?v=20116';
-import {detectCompany1946,detectCompanies1946,parseEventDate1946,normalizeVideoTitle1946,classifyVideo1946,findVerifiedEventHint1946,isNonShowContentTitle1946} from './video-review-matching1946.mjs?v=20261213qualityfix1';
+import {detectCompany1946,detectCompanies1946,parseEventDate1946,normalizeVideoTitle1946,classifyVideo1946,findVerifiedEventHint1946,isNonShowContentTitle1946} from './video-review-matching1946.mjs?v=20261213qualityfix2';
 // JOJO PUSH 2 FAST — admin-panels
 // Shared state is passed explicitly through the runtime; no globals or eval.
 export function create_admin_panels(__jojoRuntime){
@@ -764,7 +764,7 @@ function am191Organize(panel){
  function durationMinutes(c){
   // OK.ru appends "Playback will start..." directly after the timestamp.
   // Prefer the raw card context and accept both mm:ss and hh:mm:ss.
-  var contextMatch=String(c.context||'').match(/(?<!\\d)(?:(\\d{1,2}):)?(\\d{1,2}):([0-5]\\d)(?!\\d)/);
+  var contextMatch=String(c.context||'').match(/(?<!\d)(?:(\d{1,2}):)?(\d{1,2}):([0-5]\d)(?!\d)/);
   if(contextMatch)return (Number(contextMatch[1]||0)*3600+Number(contextMatch[2])*60+Number(contextMatch[3]))/60;
   var v=String(c.duration||'').trim();if(!v)return 0;
   var p=v.split(':').map(Number);if(p.some(function(n){return !Number.isFinite(n)}))return 0;
@@ -776,7 +776,7 @@ function am191Organize(panel){
   var excluded=isNonShowContentTitle1946([name,c.context].filter(Boolean).join(' '));
   if(excluded)return 'extra';
   if(['extra','best','classic'].indexOf(c.manualQuality)>=0)return c.manualQuality;
-  var m=durationMinutes(c),year=(name.match(/\\b(20[0-3][0-9]|19[89][0-9])\\b/)||[])[0];
+  var m=durationMinutes(c),year=(name.match(/\b(20[0-3][0-9]|19[89][0-9])\b/)||[])[0];
   var archive=year&&Number(year)<2025;
   var titleShow=/(aew|wwe|wwf|raw|smackdown|dynamite|collision|nxt|rampage|full gear|wrestlemania|royal rumble|summerslam|survivor series|all in|all out|double or nothing|revolution|forbidden door|blood and guts|wrestledream|elimination chamber|backlash|money in the bank|payback|crown jewel|полн|полное шоу)/i.test(name);
   var suggested=(c.possibleEventIds||[]).length>0;
