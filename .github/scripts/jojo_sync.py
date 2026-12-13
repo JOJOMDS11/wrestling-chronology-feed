@@ -402,9 +402,19 @@ SMART_SHOW_PATTERNS = {
 }
 SMART_CLIP_WORDS = re.compile(
     r'\b(?:highlights?|recap|review|reaction|trailer|teaser|promo|clip|shorts?|'
-    r'part\s*\d+|pt\.?\s*\d+|segment|press\s+conference)\b', re.I
+    r'part\s*\d+|pt\.?\s*\d+|segment|press\s+conference|top[\s-]*\d+|moments?)\b|'
+    r'топ[\s-]*\d+|момент\w*', re.I
 )
 SMART_FULL_WORDS = re.compile(r'\b(?:full|complete|entire)\s+(?:show|episode|event)\b', re.I)
+# Some Oracle source feeds omit duration. An exact dated release filename plus a
+# video-quality/codec marker is a conservative fallback for full weekly episodes.
+SMART_RELEASE_QUALITY = re.compile(
+    r'\b(?:480p|576p|720p|1080p|1440p|2160p|uhd|hdtv|web[._ -]?dl|webrip|'
+    r'nf|amzn|multi|x264|x265|h[._ -]?264|h[._ -]?265)\b', re.I
+)
+SMART_SINGLE_MATCH_WORDS = re.compile(
+    r'\b(?:versus|match|bout)\b|\bvs\.?(?=\s|$)', re.I
+)
 
 
 def _smart_dt(value):
@@ -503,13 +513,18 @@ def smart_auto_approvals(updates, candidates_doc, source_doc, previous=None, now
             if candidate.get('videoKind') == 'match_candidate':
                 continue
             duration = _smart_duration_seconds(candidate)
-            if duration < min_duration and not SMART_FULL_WORDS.search(title):
+            title_dates = _smart_title_dates(title)
+            dated_release = (
+                bool(title_dates) and
+                bool(SMART_RELEASE_QUALITY.search(title)) and
+                not SMART_SINGLE_MATCH_WORDS.search(title)
+            )
+            if duration < min_duration and not SMART_FULL_WORDS.search(title) and not dated_release:
                 continue
             discovered = _smart_dt(candidate.get('discoveredAt') or candidate.get('firstSeenAt'))
             # Old candidate rows without first-seen metadata remain manual-review only.
             if not discovered or (now - discovered).total_seconds() > 7 * 86400 or discovered > now + dt.timedelta(hours=2):
                 continue
-            title_dates = _smart_title_dates(title)
             for target in targets:
                 if not isinstance(target, dict):
                     continue
@@ -603,6 +618,33 @@ def main():
         if not isinstance(source_doc, dict) or not isinstance(source_doc.get('profiles'), list):
             raise ValueError('Fontes Smart em formato inválido')
         candidates = read('video_candidates.json') if (BASE / 'video_candidates.json').exists() else {'candidates': []}
+        profiles = source_doc.get('profiles', [])
+        smart_profiles = [
+            p for p in profiles if isinstance(p, dict) and
+            p.get('status') == 'active' and p.get('enabled') is not False and
+            isinstance(p.get('smartMatch'), dict) and
+            p['smartMatch'].get('enabled') is True and
+            p['smartMatch'].get('authorized') is True and
+            str(p.get('platform') or '').lower() in ('okru', 'dailymotion')
+        ]
+        smart_ids = {str(p.get('id') or '') for p in smart_profiles if p.get('id')}
+        candidate_rows = candidates.get('candidates', []) if isinstance(candidates, dict) else []
+        linked_rows = [
+            c for c in candidate_rows if isinstance(c, dict) and
+            str(c.get('platform') or 'okru').lower() in ('okru', 'dailymotion') and
+            (str(c.get('origin') or '') in smart_ids or
+             bool(smart_ids.intersection(c.get('sourceProfiles') or [])))
+        ]
+        no_duration = sum(_smart_duration_seconds(c) <= 0 for c in linked_rows)
+        dated_releases = sum(
+            bool(_smart_title_dates(str(c.get('title') or ''))) and
+            bool(SMART_RELEASE_QUALITY.search(str(c.get('title') or ''))) and
+            not SMART_SINGLE_MATCH_WORDS.search(str(c.get('title') or ''))
+            for c in linked_rows
+        )
+        print('Smart Match diagnóstico: perfis autorizados:', len(smart_profiles),
+              '· candidatos nas fontes autorizadas:', len(linked_rows),
+              '· sem duração:', no_duration, '· releases com data/qualidade:', dated_releases)
         smart_new = smart_auto_approvals(
             updates, candidates, source_doc, smart_doc, dt.datetime.now(dt.timezone.utc))
         if smart_new:
