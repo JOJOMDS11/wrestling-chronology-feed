@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T09:53:47.655068Z",
+  "generatedAt": "2026-12-13T18:02:51.574822Z",
   "events": [
     {
       "id": "aew:2025-10-22:dynamite",
@@ -2909,10 +2909,34 @@
       "year": 2026,
       "title": "TNA Impact",
       "show": "Impact",
-      "status": "awaiting_video",
-      "provisional": true,
-      "sources": [],
-      "description": "Previsão semanal automática para data futura; não confirma que a emissora realizará o show nesta data. Confirme a programação oficial antes de vincular vídeo."
+      "status": "video_available",
+      "provisional": false,
+      "sources": [
+        {
+          "type": "archive",
+          "videoId": "acd0aadafa04ff1f9fcbf4a03ec54c77b",
+          "url": "https://archive.org/download/tna-impact-wrestling-10-12-26/TNA%20Impact%20Wrestling%2010-12-26.ia.mp4",
+          "label": "Internet Archive · Revisão administrativa",
+          "thumbnail": "https://archive.org/services/img/tna-impact-wrestling-10-12-26"
+        },
+        {
+          "type": "archive",
+          "videoId": "addefd1244f778880706610271b54bacd",
+          "url": "https://archive.org/download/tna-impact-wrestling-10-12-26/TNA%20Impact%20Wrestling%2010-12-26.mp4",
+          "label": "Internet Archive · Revisão administrativa",
+          "thumbnail": "https://archive.org/services/img/tna-impact-wrestling-10-12-26"
+        },
+        {
+          "type": "okru",
+          "videoId": "18524586904160",
+          "url": "https://ok.ru/video/18524586904160",
+          "label": "OK.ru · Revisão administrativa",
+          "thumbnail": "https://iv.okcdn.ru/videoPreview?id=23364023487072&type=37&idx=2&scl=4&tkn=rHlK8Ll_IbxDD5PHoxlDk-l2sH8&fn=external_8"
+        }
+      ],
+      "description": "Previsão semanal automática para data futura; não confirma que a emissora realizará o show nesta data. Confirme a programação oficial antes de vincular vídeo.",
+      "approvedAt": "2026-12-13T18:02:48Z",
+      "thumbnail": "https://archive.org/services/img/tna-impact-wrestling-10-12-26"
     },
     {
       "id": "auto:tna:2026-12-11:xplosion",
