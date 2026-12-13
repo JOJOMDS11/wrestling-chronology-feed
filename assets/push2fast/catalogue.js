@@ -104,10 +104,15 @@ function nextWeeklyByShow(){var today=(0,__jojoRuntime.localISODate)(0),last=(0,
  (__jojoRuntime.state.rows||[]).forEach(function(r){if(!r.scheduled||(0,__jojoRuntime.isPpv)(r)||r.date<today||r.date>last)return;var key=(0,__jojoRuntime.weeklyBucket)(r);if(!out[key]||r.date<out[key])out[key]=r.date});return out;
 }
 
-function scheduledVisible(r,search){if(isSelective(r._company))return true;if(['lucha','stardom'].includes(r._company))return true;if((0,__jojoRuntime.jojoScheduleSuppressed)(r))return false;if(!r.scheduled||partialInfo(__jojoRuntime,r)?.count)return true;
- var today=(0,__jojoRuntime.localISODate)(0),label=(0,__jojoRuntime.clean)((r.show||'')+' '+(r.title||''));
+function scheduledVisible(r,search,includeUpcoming){
+ var today=(0,__jojoRuntime.localISODate)(0),date=String(r&&r.date||'');
+ // Na grade da Biblioteca, só listar um show quando sua data já chegou.
+ // A agenda separada de "Próximos eventos" pode continuar exibindo eventos futuros.
+ if(!includeUpcoming&&/^\d{4}-\d{2}-\d{2}$/.test(date)&&date>today)return false;
+ if(isSelective(r._company))return true;if(['lucha','stardom'].includes(r._company))return true;if((0,__jojoRuntime.jojoScheduleSuppressed)(r))return false;if(!r.scheduled||partialInfo(__jojoRuntime,r)?.count)return true;
+ var label=(0,__jojoRuntime.clean)((r.show||'')+' '+(r.title||''));
  if((0,__jojoRuntime.isPpv)(r))return r.date<=today||r.date.slice(0,7)===today.slice(0,7);
- if(r.date>today)return r.date<=(0,__jojoRuntime.localISODate)(7)&&r.date===((__jojoRuntime.state.nextWeekly||{})[(0,__jojoRuntime.weeklyBucket)(r)]||'');
+ if(r.date>today)return includeUpcoming&&r.date<=(0,__jojoRuntime.localISODate)(7)&&r.date===((__jojoRuntime.state.nextWeekly||{})[(0,__jojoRuntime.weeklyBucket)(r)]||'');
  if(search||(0,__jojoRuntime.$)('year').value||(0,__jojoRuntime.$)('showFilter').value)return true;
  // Não ocultar programas já exibidos, ainda sem vídeo, inclusive o histórico do semestre.
  if(r.date>=(0,__jojoRuntime.localISODate)(-155)&&/\b(raw|smackdown|nxt)\b/.test(label))return true;
@@ -118,7 +123,7 @@ function renderUpcoming(){var node=(0,__jojoRuntime.$)('upcomingPanel'),box=(0,_
  var today=(0,__jojoRuntime.jojoLiveDate)(0),future=(0,__jojoRuntime.jojoLiveDate)(30),week=(0,__jojoRuntime.localISODate)(7),rows=__jojoRuntime.state.rows.filter(function(r){return r.date>=today && (r.scheduled||r.date>today) &&
   (__jojoRuntime.state.company==='all'||r._company===__jojoRuntime.state.company)&&(!(0,__jojoRuntime.$)('ppvOnly').checked||(0,__jojoRuntime.isPpv)(r)) &&
   (((0,__jojoRuntime.isPpv)(r)&&r.date<=future) ||
-   (!(0,__jojoRuntime.isPpv)(r)&&r.date>=today&&r.date<=week&&(0,__jojoRuntime.scheduledVisible)(r)))});
+   (!(0,__jojoRuntime.isPpv)(r)&&r.date>=today&&r.date<=week&&(0,__jojoRuntime.scheduledVisible)(r,false,true)))});
  rows.sort(function(a,b){return (0,__jojoRuntime.chronology)(a,b)});rows=(0,__jojoRuntime.jl17DedupUpcoming)(rows).slice(0,12);
  node.hidden=!rows.length;rows.forEach(function(r){var b=(0,__jojoRuntime.el)('button','upcomingCard');b.type='button';
  var image=(0,__jojoRuntime.el)('img','thumb');image.alt='';image.loading='lazy';(0,__jojoRuntime.jl17UpcomingArt)(image,r);b.append(image,(0,__jojoRuntime.el)('strong','',r.title));var start=r.event_starts_at?new Date(r.event_starts_at):null,time=start&&!Number.isNaN(start.getTime())?new Intl.DateTimeFormat('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'}).format(start)+' BRT · ':'';var state=r.provisional?'Previsão semanal':(r.status==='video_found_unvalidated'?'Vídeo encontrado · não validado':(r.status==='video_available'||(r.sources||[]).length?'Vídeo reproduzível/cadastrado':(r.event_type==='special'||(0,__jojoRuntime.isPpv)(r)?'Evento especial · Aguardando vídeo':'Programação publicada · Aguardando vídeo')));b.append((0,__jojoRuntime.el)('small','',time+(0,__jojoRuntime.cardDateBR)(r.date)+' · '+__jojoRuntime.names[r._company]+' · '+state));b.addEventListener('click',function(){(0,__jojoRuntime.stOpenRow)(r)});box.append(b)});
