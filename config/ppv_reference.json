@@ -186,6 +186,25 @@
       "status": "awaiting_video",
       "sources": [],
       "referenceOnly": true
+    },
+    {
+      "id": "reference:nxt:2026-12-12:nxt-tlc-2026",
+      "company": "nxt",
+      "date": "2026-12-12",
+      "year": 2026,
+      "title": "NXT TLC: Tables, Ladders & Chairs 2026",
+      "show": "PPV",
+      "event_type": "ppv",
+      "event_starts_at": "2026-12-13T00:00:00.000Z",
+      "timezone": "America/New_York",
+      "local_start": "19:00",
+      "brt_start": "21:00",
+      "venue": "WWE Performance Center",
+      "official_url": "https://www.wwe.com/article/wwe-upcoming-events",
+      "status": "awaiting_video",
+      "sources": [],
+      "referenceOnly": true,
+      "description": "NXT TLC 2026, realizado em 12/12/2026 no WWE Performance Center, Orlando. Horário local 19:00 ET (21:00 BRT). Referência oficial WWE; fontes de vídeo não verificadas."
     }
   ]
 }
