@@ -8,6 +8,10 @@ on:
       - video_candidates.json
       - .github/scripts/jojo_sync.py
       - .github/workflows/jojo-automatch.yml
+      - assets/push2fast/admin-panels.js
+      - index.html
+      - monitor.py
+      - api.py
   workflow_dispatch:
     inputs:
       request_id:
@@ -32,6 +36,13 @@ jobs:
           ref: main
           fetch-depth: 0
           persist-credentials: true
+      - name: Validar sintaxe do AutoMatch
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m py_compile api.py monitor.py .github/scripts/jojo_sync.py
+          cp assets/push2fast/admin-panels.js /tmp/jojo-admin-panels.mjs
+          node --check /tmp/jojo-admin-panels.mjs
       - name: Recalcular e publicar em branch atual com retry seguro
         shell: bash
         env:
