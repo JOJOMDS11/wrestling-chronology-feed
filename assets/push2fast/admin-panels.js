@@ -257,8 +257,10 @@ function am191Organize(panel){
  if(!panel||panel.querySelector('.am191-tabs'))return;
  const paneFor=node=>{let id=node.id;if(['reviewSourcesPanel'].includes(id))return 'sources';if(['linkHealthPanel','jl16Review','jl162AuditFeedback','jl13NVReport','jl15NJPW','jl1918StardomAudit'].includes(id))return 'audit';if(node.classList.contains('amSyncBar'))return 'sync';if(node.querySelector('#reviewManualUrl,#archInput')||id==='archPanel')return 'manual';if(node.classList.contains('reviewHead')||node.tagName==='P'&&!id&&node.classList.contains('reviewHint'))return '';return 'candidates'};
  for(let node of [...panel.children]){let pane=paneFor(node);if(pane)node.dataset.am191Pane=pane}
- am192CoverAudit(panel);mountAdminTools(panel,__jojoRuntime);let tabs=document.createElement('nav');tabs.className='am191-tabs';tabs.setAttribute('aria-label','Áreas do AutoMatch');let defs=[['candidates','🎬 Candidatos'],['manual','🔗 Vincular manual'],['sources','📡 Fontes'],['audit','🔎 Auditorias'],['covers','🖼 Capas'],['sync','🔄 Sincronização'],['tools','🛠 Tools']];
- const show=key=>{panel.dataset.am191Active=key;for(let b of tabs.children){let active=b.dataset.key===key;b.setAttribute('aria-pressed',String(active));b.classList.toggle('primary',active)}if(key==='sources'){let d=panel.querySelector('#reviewSourcesPanel');if(d)d.open=true}};
+ am192CoverAudit(panel);mountAdminTools(panel,__jojoRuntime);
+ const pendingShows=document.createElement('section');pendingShows.id='am191PendingShows';pendingShows.className='jc-panel';pendingShows.dataset.am191Pane='pending-shows';pendingShows.hidden=true;panel.append(pendingShows);
+ let tabs=document.createElement('nav');tabs.className='am191-tabs';tabs.setAttribute('aria-label','Áreas do AutoMatch');let defs=[['candidates','🎬 Candidatos'],['pending-shows','📋 Shows pendentes'],['manual','🔗 Vincular manual'],['sources','📡 Fontes'],['audit','🔎 Auditorias'],['covers','🖼 Capas'],['sync','🔄 Sincronização'],['tools','🛠 Tools']];
+ const show=key=>{panel.dataset.am191Active=key;for(let node of panel.children){if(node.dataset.am191Pane)node.hidden=node.dataset.am191Pane!==key}for(let b of tabs.children){let active=b.dataset.key===key;b.setAttribute('aria-pressed',String(active));b.classList.toggle('primary',active)}if(key==='sources'){let d=panel.querySelector('#reviewSourcesPanel');if(d)d.open=true}if(key==='pending-shows'&&typeof panel.__jojoRenderPendingShows==='function')panel.__jojoRenderPendingShows()};
  for(let [k,label] of defs){let b=document.createElement('button');b.type='button';b.dataset.key=k;b.textContent=label;b.onclick=()=>show(k);tabs.append(b)}panel.querySelector('.reviewHead').after(tabs);show('candidates');new MutationObserver(()=>{if(panel.open)show('candidates')}).observe(panel,{attributes:true,attributeFilter:['open']});
 }
 
@@ -339,14 +341,6 @@ function am191Organize(panel){
  }
  function sourceField(id){return (0,__jojoRuntime.$)(id)}
  function sourceTags(id){return String(sourceField(id)?.value||'').split(/[,;\n]/).map(x=>x.trim()).filter(Boolean)}
- function smartTargets(){
-  const companyCodes={'wwe':'wwe','wwf':'wwe','nxt':'wwe','aew':'aew','tna':'tna','impact':'tna','roh':'roh','ring of honor':'roh'};
-  return String(sourceField('reviewSourceSmartTargets')?.value||'').split(/[,;\n]/).map(function(raw){
-   const pair=raw.split(':');if(pair.length<2)return null;
-   const company=companyCodes[pair.shift().trim().toLowerCase()],show=pair.join(':').trim();
-   return company&&show?{company:company,show:show}:null;
-  }).filter(Boolean);
- }
  function manageSource(action,profile,enabled){
   return sourceApiBase().then(base=>{
    const body={key:sourceKeyValue(),action};
@@ -361,9 +355,6 @@ function am191Organize(panel){
     body.priority=sourceField('reviewSourcePriority')?.value||'medium';
     body.status=sourceField('reviewSourceStatus')?.value||'pending_verification';
     body.notes=sourceField('reviewSourceNotes')?.value.trim()||'';
-    body.smartMatch={enabled:!!sourceField('reviewSourceSmartEnabled')?.checked,
-     authorized:!!sourceField('reviewSourceSmartAuthorized')?.checked,
-     targets:smartTargets(),minDurationSeconds:2400,lookbackDays:3};
    }
    if(action==='set_enabled')body.enabled=!!enabled;
    if(!body.key)throw Error('Entre na conta administradora ou informe a Master Key.');
@@ -371,13 +362,13 @@ function am191Organize(panel){
   });
  }
  var sourceEditingId='';
+ var monitoredProfileStates=new Map(),monitoredProfileLabels=new Map();
  function resetSourceForm(){
   sourceEditingId='';
-  const ids=['reviewSourceId','reviewSourceUrl','reviewSourceLabel','reviewSourcePermanentId','reviewSourceCompanies','reviewSourceCategories','reviewSourceSmartTargets','reviewSourceNotes'];
+  const ids=['reviewSourceId','reviewSourceUrl','reviewSourceLabel','reviewSourcePermanentId','reviewSourceCompanies','reviewSourceCategories','reviewSourceNotes'];
   ids.forEach(id=>{const el=sourceField(id);if(el)el.value='';});
   const platform=sourceField('reviewSourcePlatform'),priority=sourceField('reviewSourcePriority'),status=sourceField('reviewSourceStatus');
   if(platform)platform.value='auto';if(priority)priority.value='high';if(status)status.value='active';
-  const smart=sourceField('reviewSourceSmartEnabled'),authorized=sourceField('reviewSourceSmartAuthorized');if(smart)smart.checked=false;if(authorized)authorized.checked=false;
   const submit=sourceField('reviewSourceSubmit'),cancel=sourceField('reviewSourceCancel'),key=sourceField('reviewSourceKey');
   if(submit)submit.textContent='Salvar fonte';if(cancel)cancel.hidden=true;
   if(key&&!__jojoRuntime.jojoMemberSession?.token)key.value='';
@@ -387,6 +378,8 @@ function am191Organize(panel){
   var links=sourceField('reviewSourcesLinks'),note=sourceField('reviewSourcesNote'),candidateFilter=sourceField('reviewProfile');
   return sourceApiBase().then(base=>fetch(base+'/api/jojo-monitor/sources?t='+Date.now(),{cache:'no-store',credentials:'omit'}).then(r=>r.json().then(d=>{if(!r.ok)throw Error(d.message||'Fontes indisponíveis');return d;}))).then(function(config){
    var profiles=(config.profiles||[]).filter(function(p){return p&&p.id&&/^https:\/\//.test(p.url||'');});
+   monitoredProfileStates.clear();monitoredProfileLabels.clear();
+   profiles.forEach(function(p){monitoredProfileStates.set(String(p.id),p.status||(p.enabled?'active':'paused'));monitoredProfileLabels.set(String(p.id),String(p.label||p.id));});
    var report=config.report||{},found=new Map(((report&&report.profiles)||[]).map(function(p){return [p.id,p]}));
    var oldCandidate=candidateFilter.value;
    candidateFilter.replaceChildren(new Option('Todos os perfis ativos',''));
@@ -411,7 +404,7 @@ function am191Organize(panel){
     return (!selectedPlatform||(platformLabels[p.platform]||p.platform)===selectedPlatform)
       &&(!selectedCompany||(p.companies||[]).includes(selectedCompany))
       &&(!selectedCategory||(p.categories||[]).includes(selectedCategory))
-      &&(!selectedStatus||state===selectedStatus);
+      &&(selectedStatus?state===selectedStatus:state!=='removed');
    });
    links.replaceChildren();const make=(tag,text='',cls='')=>{const e=document.createElement(tag);e.textContent=text;e.className=cls;return e;};
    const wrap=make('div','','jf42-table-wrap'),table=make('table','','jf42-table'),head=make('thead'),tr=make('tr');
@@ -427,9 +420,8 @@ function am191Organize(panel){
     const latest=make('span',p.latestPublication?new Date(p.latestPublication).toLocaleDateString('pt-BR'):'não disponível');
     const checkedValue=p.lastVerifiedAt||check.checkedAt||report.checkedAt;
     const checked=make('span',checkedValue?new Date(checkedValue).toLocaleString('pt-BR'):'não disponível');
-    const status=p.status||(p.enabled?'active':'paused'),observed=check.state?stateNames[check.state]||check.state:'Aguardando leitura';
-    const smart=p.smartMatch||{},smartLabel=smart.enabled?' · Smart: '+(smart.targets||[]).map(x=>(x.company||'').toUpperCase()+'/'+(x.show||'')).join(', '):'';
-    const state=make('span',(statusNames[status]||status)+' · '+observed+smartLabel,'jf42-state jf42-status-'+status);
+    const status=p.status||(p.enabled?'active':'paused'),observed=status==='removed'?'Não será consultada':(check.state?stateNames[check.state]||check.state:'Aguardando leitura');
+    const state=make('span',(statusNames[status]||status)+' · '+observed,'jf42-state jf42-status-'+status);
     const cells=[platform,label,tags,stats,latest,checked,state];
     cells.forEach(value=>{const td=make('td');td.append(value);row.append(td);});
     const actions=make('td'),actionWrap=make('div','','ja38-actions');
@@ -450,9 +442,6 @@ function am191Organize(panel){
       sourceField('reviewSourceCompanies').value=(p.companies||[]).join(', ');sourceField('reviewSourceCategories').value=(p.categories||[]).join(', ');
       sourceField('reviewSourcePriority').value=p.priority||'medium';sourceField('reviewSourceStatus').value=status==='removed'?'pending_verification':status;
       sourceField('reviewSourceNotes').value=p.notes||'';
-      const smart=p.smartMatch||{};sourceField('reviewSourceSmartEnabled').checked=smart.enabled===true;
-      sourceField('reviewSourceSmartAuthorized').checked=smart.authorized===true;
-      sourceField('reviewSourceSmartTargets').value=(smart.targets||[]).map(x=>((x.company||'').toUpperCase()+': '+(x.show||''))).join(', ');
       sourceField('reviewSourceSubmit').textContent='Salvar alterações';sourceField('reviewSourceCancel').hidden=false;
       sourceField('reviewSourceFeedback').textContent='Editando '+(p.label||p.id)+'. As alterações serão salvas na Oracle.';
       sourceField('reviewSourceAddForm').scrollIntoView({block:'center'});sourceField('reviewSourceUrl').focus();
@@ -485,10 +474,6 @@ function am191Organize(panel){
  if(sourceCancel)sourceCancel.addEventListener('click',resetSourceForm);
  if(newSourceForm)newSourceForm.addEventListener('submit',function(e){
   e.preventDefault();var submit=(0,__jojoRuntime.$)('reviewSourceSubmit'),feedback=(0,__jojoRuntime.$)('reviewSourceFeedback'),url=sourceUrl.value.trim(),label=(0,__jojoRuntime.$)('reviewSourceLabel').value.trim();
-  if(sourceField('reviewSourceSmartEnabled')?.checked){
-   if(!sourceField('reviewSourceSmartAuthorized')?.checked){feedback.textContent='Para ativar o Smart, confirme que tem autorização para compartilhar os vídeos desta fonte.';return;}
-   if(!smartTargets().length){feedback.textContent='Defina ao menos um programa no formato WWE: RAW ou AEW: Dynamite.';return;}
-  }
   submit.disabled=true;feedback.textContent=sourceEditingId?'Salvando alterações na fonte…':'Cadastrando fonte no monitor…';
   manageSource(sourceEditingId?'update':'add',{id:sourceEditingId||undefined}).then(function(d){feedback.textContent='✓ '+d.message;resetSourceForm();loadReviewProfiles();})
    .catch(function(err){feedback.textContent='⚠ '+err.message;if(!__jojoRuntime.jojoMemberSession?.token)sourceKey.value='';})
@@ -579,14 +564,15 @@ function am191Organize(panel){
   if(!silent)setMsg('Consultando candidatos e aprovações na Oracle e Internet Archive…');
   return fetch('https://jojomds11.github.io/wrestling-chronology-feed/config/monitor_api.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('Sem configuração');return r.json()}).then(function(conf){
    cfg=String(conf.apiBase||'').replace(/\/+$/,'');if(!/^https:\/\/[^/\s?#]+$/.test(cfg))throw Error('Endereço HTTPS não configurado');
-   loadReviewProfiles();
-   return refreshRemoteReview().then(()=>Promise.all([fetch(cfg+'/api/jojo-monitor/candidates',{cache:'no-store',credentials:'omit'}),fetch(cfg+'/api/jojo-monitor/approved',{cache:'no-store',credentials:'omit'}),loadArchiveSuggestions(),loadSubmittedCandidates(),fetch(cfg+'/api/jojo-monitor/review/metadata',{cache:'no-store',credentials:'omit'}).then(function(r){return r.ok?r.json():{items:{}}}).catch(function(){return {items:{}}})]));
+   return loadReviewProfiles().then(()=>refreshRemoteReview()).then(()=>Promise.all([fetch(cfg+'/api/jojo-monitor/candidates',{cache:'no-store',credentials:'omit'}),fetch(cfg+'/api/jojo-monitor/approved',{cache:'no-store',credentials:'omit'}),loadArchiveSuggestions(),loadSubmittedCandidates(),fetch(cfg+'/api/jojo-monitor/review/metadata',{cache:'no-store',credentials:'omit'}).then(function(r){return r.ok?r.json():{items:{}}}).catch(function(){return {items:{}}})]));
   }).then(function(res){if(!res[0].ok||!res[1].ok)throw Error('API indisponível');return Promise.all([res[0].json(),res[1].json(),Promise.resolve(res[2]),Promise.resolve(res[3]),Promise.resolve(res[4])])}).then(function(data){
    var mergedCandidates=new Map();
    (Array.isArray(data[0].candidates)?data[0].candidates:[]).concat(data[2]||[],data[3]||[]).forEach(function(c){
-    var group='okru-group-57754900103204',origins=(c.sourceProfiles||[]).filter(function(x){return x&&x!==group});
-    if((c.sourceProfiles||[]).indexOf(group)>=0&&!origins.length&&!c.submittedForReview)return;
-    if(c.sourceProfiles)c.sourceProfiles=origins;
+    var origins=(c.sourceProfiles||[]).filter(Boolean).map(String);
+    if(!origins.length&&c.origin)origins=[String(c.origin)];
+    var activeOrigins=origins.filter(function(id){return monitoredProfileStates.get(id)!=='removed'});
+    if(origins.length&&!activeOrigins.length&&!c.submittedForReview)return;
+    if(c.sourceProfiles)c.sourceProfiles=activeOrigins;
     var k=candidateKey(c),prev=mergedCandidates.get(k);
     if(!prev){mergedCandidates.set(k,c);return}
     // Preserve the real Oracle title/thumbnail while adding an administrator's review hint.
@@ -649,7 +635,7 @@ function am191Organize(panel){
     search.type='button';search.onclick=()=>{R.$('reviewProfile').value='';R.$('reviewPlatform').value='';R.$('reviewRelevance').value='all';target38=e;R.$('reviewSearch').value=e.show||e.title;page38=0;render();grid.scrollIntoView({block:'start'})};
     card.append(search);
     if(!video&&found?.state!=='source_registered'){
-     const finish=E('button',done?'Reabrir':'Concluir','act secondary');
+     const finish=E('button',done?'Reabrir':'Marcar resolvido','act secondary');
      finish.type='button';finish.disabled=loading;
      finish.onclick=async()=>{
       finish.disabled=true;
