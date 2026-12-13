@@ -108,14 +108,14 @@ function scheduledVisible(r,search,includeUpcoming){
  var today=(0,__jojoRuntime.localISODate)(0),date=String(r&&r.date||'');
  // Na grade da Biblioteca, só listar um show quando sua data já chegou.
  // A agenda separada de "Próximos eventos" pode continuar exibindo eventos futuros.
- if(!includeUpcoming&&/^\\d{4}-\\d{2}-\\d{2}$/.test(date)&&date>today)return false;
+ if(!includeUpcoming&&/^\d{4}-\d{2}-\d{2}$/.test(date)&&date>today)return false;
  if(isSelective(r._company))return true;if(['lucha','stardom'].includes(r._company))return true;if((0,__jojoRuntime.jojoScheduleSuppressed)(r))return false;if(!r.scheduled||partialInfo(__jojoRuntime,r)?.count)return true;
  var label=(0,__jojoRuntime.clean)((r.show||'')+' '+(r.title||''));
  if((0,__jojoRuntime.isPpv)(r))return r.date<=today||r.date.slice(0,7)===today.slice(0,7);
  if(r.date>today)return includeUpcoming&&r.date<=(0,__jojoRuntime.localISODate)(7)&&r.date===((__jojoRuntime.state.nextWeekly||{})[(0,__jojoRuntime.weeklyBucket)(r)]||'');
  if(search||(0,__jojoRuntime.$)('year').value||(0,__jojoRuntime.$)('showFilter').value)return true;
  // Não ocultar programas já exibidos, ainda sem vídeo, inclusive o histórico do semestre.
- if(r.date>=(0,__jojoRuntime.localISODate)(-155)&&/\\b(raw|smackdown|nxt)\\b/.test(label))return true;
+ if(r.date>=(0,__jojoRuntime.localISODate)(-155)&&/\b(raw|smackdown|nxt)\b/.test(label))return true;
  return r.date>=(0,__jojoRuntime.localISODate)(/xplosion/.test(label)?-65:-21);
 }
 
