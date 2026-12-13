@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - video_candidates.json
+      - .github/workflows/jojo-automatch.yml
   workflow_dispatch:
     inputs:
       request_id:
