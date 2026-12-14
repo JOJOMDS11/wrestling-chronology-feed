@@ -19310,6 +19310,25 @@
       "possibleEventIds": []
     },
     {
+      "videoId": "18572397447776",
+      "platform": "okru",
+      "url": "https://ok.ru/video/18572397447776",
+      "title": "View",
+      "duration": "2:19",
+      "durationSeconds": 139,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-14T20:55:14Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=23450397313632&type=37&idx=3&scl=4&tkn=-_ZeDaORaoEaUhNo5k-Ns1T0WNM&fn=external_8",
+      "context": "2:19:06Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelWWE.RAW.2026.12.14_1080p 25 views",
+      "origin": "custom-ba903e32ed9d8f83",
+      "sourceProfiles": [
+        "custom-ba903e32ed9d8f83"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
       "videoId": "2027686563",
       "platform": "okru",
       "url": "https://ok.ru/video/2027686563",
