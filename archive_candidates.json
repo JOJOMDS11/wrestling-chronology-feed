@@ -840,6 +840,46 @@
       "sourceProfiles": [
         "Internet Archive · ROH Wrestling"
       ]
+    },
+    {
+      "videoId": "aab418963dc496468d9e3337a95725c5e",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew-collision-winter-is-coming-2026-on-my-aew-12-12-26/AEW%20Collision%20Winter%20Is%20Coming%202026%20on%20MyAEW%2012-12-26.ia.mp4",
+      "duration": "1:51:54",
+      "detail": "https://archive.org/details/aew-collision-winter-is-coming-2026-on-my-aew-12-12-26",
+      "title": "AEW Collision Winter Is Coming 2026 on MyAEW 12-12-26",
+      "filename": "AEW Collision Winter Is Coming 2026 on MyAEW 12-12-26.ia.mp4",
+      "publishedAt": "2026-12-13T19:24:07Z",
+      "thumbnailUrl": "https://archive.org/services/img/aew-collision-winter-is-coming-2026-on-my-aew-12-12-26",
+      "possibleEventIds": [
+        "auto:aew:2026-12-12:collision",
+        "official:aew:2026-12-12:collision"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "ae0cb62116aa964261b76be9a58424262",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew-collision-winter-is-coming-2026-on-my-aew-12-12-26/AEW%20Collision%20Winter%20Is%20Coming%202026%20on%20MyAEW%2012-12-26.mp4",
+      "duration": "1:51:54",
+      "detail": "https://archive.org/details/aew-collision-winter-is-coming-2026-on-my-aew-12-12-26",
+      "title": "AEW Collision Winter Is Coming 2026 on MyAEW 12-12-26",
+      "filename": "AEW Collision Winter Is Coming 2026 on MyAEW 12-12-26.mp4",
+      "publishedAt": "2026-12-13T19:24:07Z",
+      "thumbnailUrl": "https://archive.org/services/img/aew-collision-winter-is-coming-2026-on-my-aew-12-12-26",
+      "possibleEventIds": [
+        "auto:aew:2026-12-12:collision",
+        "official:aew:2026-12-12:collision"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
     }
   ]
 }
