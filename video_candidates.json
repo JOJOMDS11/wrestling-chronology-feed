@@ -13332,6 +13332,25 @@
       "durationSeconds": 195
     },
     {
+      "videoId": "17452658133753",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17452658133753",
+      "title": "View",
+      "duration": "2:18",
+      "durationSeconds": 138,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-14T14:40:04Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=21116513422073&type=37&idx=2&scl=4&tkn=wxD58YHpFt41WSSI8cWZPYYxhwA&fn=external_8",
+      "context": "2:18:52Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelnMoGf5lCXGroYuem 196 views",
+      "origin": "okru-910420669433",
+      "sourceProfiles": [
+        "okru-910420669433"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
       "videoId": "17490035673638",
       "platform": "okru",
       "url": "https://ok.ru/video/17490035673638",
@@ -16474,6 +16493,63 @@
       "discoveredAt": "2026-12-14T10:31:50Z",
       "thumbnailUrl": "https://iv.okcdn.ru/i?r=BDFSTM1h2o92P_v-s8DgGlgY1WEjfKdOT7XPkLhFUqPbF0Y9QQS4EFDoY-9cmPMrgIc&fn=external_8",
       "context": "16:32Playback will start in 0 secHangman Page vs Samoa Joe - AEW World Championship Steel Cage Match: AEW Full Gear 20250 views",
+      "origin": "okru-wwe-vlog",
+      "sourceProfiles": [
+        "okru-wwe-vlog"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
+      "videoId": "17816038738583",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17816038738583",
+      "title": "View",
+      "duration": "1:19",
+      "durationSeconds": 79,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-14T14:40:04Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/i?r=BDFSTM1h2o92P_v-s8DgGlgYY76fz8SNdMC9uEBs9AN27EXnH9dBRInn2sgxAkbUEE4&fn=external_8",
+      "context": "1:19:28Playback will start in 0 secBest of Rikishi - Classic battles against Austin, Rock, Cena, Lesnar and MORE1 view",
+      "origin": "okru-wwe-vlog",
+      "sourceProfiles": [
+        "okru-wwe-vlog"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
+      "videoId": "17816489364119",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17816489364119",
+      "title": "View",
+      "duration": "",
+      "durationSeconds": 0,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-14T14:40:04Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=21529513953863&type=37&idx=2&scl=4&tkn=UHOSchXBajKm9c1ppQSohiTChB0&fn=external_8",
+      "context": "48:52Playback will start in 0 secWWE Main Event 02.12.20260 views",
+      "origin": "okru-wwe-vlog",
+      "sourceProfiles": [
+        "okru-wwe-vlog"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
+      "videoId": "17817076697751",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17817076697751",
+      "title": "View",
+      "duration": "1:13",
+      "durationSeconds": 73,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-14T14:40:04Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/i?r=BDFSTM1h2o92P_v-s8DgGlgYYjlZYGBYfF1ZlWkVa0TcqZTY3ul934Q49Iti5EZzL-E&fn=external_8",
+      "context": "1:13:55Playback will start in 0 secAEW Collision 02.12.20260 views",
       "origin": "okru-wwe-vlog",
       "sourceProfiles": [
         "okru-wwe-vlog"
