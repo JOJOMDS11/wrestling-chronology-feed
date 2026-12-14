@@ -16559,6 +16559,25 @@
       "possibleEventIds": []
     },
     {
+      "videoId": "17819472038551",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17819472038551",
+      "title": "View",
+      "duration": "2:00",
+      "durationSeconds": 120,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-14T18:49:01Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/i?r=BDFSTM1h2o92P_v-s8DgGlgY8vowm733uT93JBXFTJUHpLdoQM-XdLnjtBNGwBmqNrU&fn=external_8",
+      "context": "2:00:17Playback will start in 0 secWWE Smackdown 04.12.20260 views",
+      "origin": "okru-wwe-vlog",
+      "sourceProfiles": [
+        "okru-wwe-vlog"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
       "videoId": "17874591156774",
       "platform": "okru",
       "url": "https://ok.ru/video/17874591156774",
