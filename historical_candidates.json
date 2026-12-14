@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-13T21:53:10.070078+00:00",
-  "cursor": 14,
+  "generatedAt": "2026-12-14T14:26:43.774495+00:00",
+  "cursor": 15,
   "done": [
     "njpw|1989",
     "njpw|1990",
@@ -15,14 +15,15 @@
     "njpw|1999",
     "njpw|2000",
     "njpw|2001",
-    "njpw|2002"
+    "njpw|2002",
+    "njpw|2003"
   ],
   "progress": {
-    "processed": 14,
+    "processed": 15,
     "total": 104,
     "lastGroup": [
       "njpw",
-      "2002"
+      "2003"
     ]
   },
   "warnings": [],
@@ -341,11 +342,46 @@
       "title": "Wrestling World",
       "company": "njpw",
       "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:2003-11-03:yokohama-dead-out",
+      "date": "2003-11-03",
+      "title": "Yokohama Dead Out",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:2003-10-13:ultimate-crush-ii",
+      "date": "2003-10-13",
+      "title": "Ultimate Crush II",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:2003-08-28:osaka-dream-night",
+      "date": "2003-08-28",
+      "title": "Osaka Dream Night",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:2003-05-02:ultimate-crush",
+      "date": "2003-05-02",
+      "title": "Ultimate Crush",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:2003-01-04:wrestling-world",
+      "date": "2003-01-04",
+      "title": "Wrestling World",
+      "company": "njpw",
+      "candidates": []
     }
   ],
   "references": [],
   "dailyPages": {
-    "njpw_fan": 4,
+    "njpw_fan": 5,
     "SenorLARIATO": 4,
     "lapida_ph": 4,
     "braunnnie": 4
@@ -1124,6 +1160,321 @@
         "videoId": "xbv9edu",
         "origin": "Dailymotion njpw_fan",
         "duration": 1737,
+        "scope": "match"
+      },
+      {
+        "title": "Mason Madden, Mansoor & El Desperado vs. Maki Itoh, Kazuki Hirata & CIMA - Italian No-Touch Rules Six Man Tag Team Rematch: \"GAS\"PE invitacional (11/9/2026)",
+        "url": "https://www.dailymotion.com/video/xbv9ee6",
+        "platform": "dailymotion",
+        "videoId": "xbv9ee6",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 2073,
+        "scope": "match"
+      },
+      {
+        "title": "Masatora Yasuda, KUSHIDA & Místico vs. Daiki Nagai, Gedo & Titán - Six Man Tag Team Match: NJPW POWER STRUGGLE ～SUPER Jr. TAG LEAGUE 2026～ (11/3/2026)",
+        "url": "https://www.dailymotion.com/video/xbtp0lu",
+        "platform": "dailymotion",
+        "videoId": "xbtp0lu",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 794,
+        "scope": "match"
+      },
+      {
+        "title": "Jeff Cobb & Shingo Takagi vs. Wheeler Yuta & Jon Moxley - Special Tag Team Match: NJPW POWER STRUGGLE ～SUPER Jr. TAG LEAGUE 2026～ (11/3/2026)",
+        "url": "https://www.dailymotion.com/video/xbtp0lq",
+        "platform": "dailymotion",
+        "videoId": "xbtp0lq",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1388,
+        "scope": "match"
+      },
+      {
+        "title": "Shota Umino, Hyo & YOH vs. Yujiro Takahashi, Dick Togo & SHO - Six Man Tag Team Match: NJPW POWER STRUGGLE ～SUPER Jr. TAG LEAGUE 2026～ (11/3/2026)",
+        "url": "https://www.dailymotion.com/video/xbtp0li",
+        "platform": "dailymotion",
+        "videoId": "xbtp0li",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1425,
+        "scope": "match"
+      },
+      {
+        "title": "Taichi vs. Gabe Kidd - IWGP Global Heavyweight Championship Match: NJPW POWER STRUGGLE ～SUPER Jr. TAG LEAGUE 2026～ (11/3/2026)",
+        "url": "https://www.dailymotion.com/video/xbtoyzm",
+        "platform": "dailymotion",
+        "videoId": "xbtoyzm",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 3231,
+        "scope": "match"
+      },
+      {
+        "title": "Kazuma Sumi, Ryusuke Taguchi, Toru Yano & Yuya Uemura vs. Yoshinobu Kanemaru, DOUKI, Shun Skywalker & Ren Narita - Eight Man Tag Team Match: NJPW POWER STRUGGLE ～SUPER Jr. TAG LEAGUE 2026～ (11/3/2026)",
+        "url": "https://www.dailymotion.com/video/xbtp0lm",
+        "platform": "dailymotion",
+        "videoId": "xbtp0lm",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 878,
+        "scope": "match"
+      },
+      {
+        "title": "KUUKAI, Master Wato & Aaron Wolf vs. Zane Jay, Jakob Austin Young & Francesco Akira - Six Man Tag Team Match: NJPW POWER STRUGGLE ～SUPER Jr. TAG LEAGUE 2026～ (11/3/2026)",
+        "url": "https://www.dailymotion.com/video/xbtoyzi",
+        "platform": "dailymotion",
+        "videoId": "xbtoyzi",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1041,
+        "scope": "match"
+      },
+      {
+        "title": "Hartley Jackson & Ryohei Oiwa vs. Lee Johnson & Blake Christian - Tag Team Match: NJPW POWER STRUGGLE ～SUPER Jr. TAG LEAGUE 2026～ (11/3/2026)",
+        "url": "https://www.dailymotion.com/video/xbtbeli",
+        "platform": "dailymotion",
+        "videoId": "xbtbeli",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1023,
+        "scope": "match"
+      },
+      {
+        "title": "Robbie X & Taiji Ishimori vs. Kosei Fujita & Robbie Eagles - Super Jr. Tag League 2026 Final Match: NJPW POWER STRUGGLE ～SUPER Jr. TAG LEAGUE 2026～ (11/3/2026)",
+        "url": "https://www.dailymotion.com/video/xbtbcne",
+        "platform": "dailymotion",
+        "videoId": "xbtbcne",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1520,
+        "scope": "match"
+      },
+      {
+        "title": "OSKAR & Yuto-Ice vs. Callum Newman & Will Ospreay - IWGP Tag Team Championship Match: NJPW POWER STRUGGLE ～SUPER Jr. TAG LEAGUE 2026～ (11/3/2026)",
+        "url": "https://www.dailymotion.com/video/xbtbc5u",
+        "platform": "dailymotion",
+        "videoId": "xbtbc5u",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1818,
+        "scope": "match"
+      },
+      {
+        "title": "Boltin Oleg vs. Yota Tsuji vs. Kenny Omega - Special Three Way Match: NJPW POWER STRUGGLE ～SUPER Jr. TAG LEAGUE 2026～ (11/3/2026)",
+        "url": "https://www.dailymotion.com/video/xbtb64q",
+        "platform": "dailymotion",
+        "videoId": "xbtb64q",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1418,
+        "scope": "match"
+      },
+      {
+        "title": "Saya Iida & Utami Hayashishita vs. Dark Silueta & Valkyria - Blue Goddess Official Match: 16th Goddesses of STARDOM Tag League Opening Match (11/1/2026)",
+        "url": "https://www.dailymotion.com/video/xbst9wa",
+        "platform": "dailymotion",
+        "videoId": "xbst9wa",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 967,
+        "scope": "match"
+      },
+      {
+        "title": "Natsupoi vs. Koguma vs. Yuria Hime - 3-Way Match: 16th Goddesses of STARDOM Tag League Opening Match (11/1/2026)",
+        "url": "https://www.dailymotion.com/video/xbst9we",
+        "platform": "dailymotion",
+        "videoId": "xbst9we",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 549,
+        "scope": "match"
+      },
+      {
+        "title": "Hazuki, Rian, & Mato Hamabe vs. Konami, Rina, & Bea Priestley - 6-Woman Tag Team Match: 16th Goddesses of STARDOM Tag League Opening Match (11/1/2026)",
+        "url": "https://www.dailymotion.com/video/xbst9fi",
+        "platform": "dailymotion",
+        "videoId": "xbst9fi",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 796,
+        "scope": "match"
+      },
+      {
+        "title": "Hina & Lady C vs. Ranna Yagami & Akira Tetsu - Blue Goddess Official Match: 16th Goddesses of STARDOM Tag League Opening Match (11/1/2026)",
+        "url": "https://www.dailymotion.com/video/xbst9fm",
+        "platform": "dailymotion",
+        "videoId": "xbst9fm",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 966,
+        "scope": "match"
+      },
+      {
+        "title": "Mei Seira & Ema Maishima vs. Starlight Kid & Maki Itoh - Red Goddess Official Match: 16th Goddesses of STARDOM Tag League Opening Match (11/1/2026)",
+        "url": "https://www.dailymotion.com/video/xbst8fq",
+        "platform": "dailymotion",
+        "videoId": "xbst8fq",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 964,
+        "scope": "match"
+      },
+      {
+        "title": "Suzu Suzuki & Rina Yamashita vs. Natsuko Tora & Ruaka - Blue Goddess Official Match: 16th Goddesses of STARDOM Tag League Opening Match (11/1/2026)",
+        "url": "https://www.dailymotion.com/video/xbst8fm",
+        "platform": "dailymotion",
+        "videoId": "xbst8fm",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1282,
+        "scope": "match"
+      },
+      {
+        "title": "Maika & HANAKO vs. Momo Watanabe & Saya Kamitani - Red Goddess Official Match: 16th Goddesses of STARDOM Tag League Opening Match (11/1/2026)",
+        "url": "https://www.dailymotion.com/video/xbst8fi",
+        "platform": "dailymotion",
+        "videoId": "xbst8fi",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1355,
+        "scope": "match"
+      },
+      {
+        "title": "Daiki Nagai & Titán vs. Dick Togo & SHO - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (11/1/2026)",
+        "url": "https://www.dailymotion.com/video/xbsshea",
+        "platform": "dailymotion",
+        "videoId": "xbsshea",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1177,
+        "scope": "match"
+      },
+      {
+        "title": "Gedo, Robbie X & Taiji Ishimori vs. Yujiro Takahashi, Yoshinobu Kanemaru & DOUKI - Six Man Tag Team Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (11/1/2026)",
+        "url": "https://www.dailymotion.com/video/xbssheu",
+        "platform": "dailymotion",
+        "videoId": "xbssheu",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 710,
+        "scope": "match"
+      },
+      {
+        "title": "Tatsuya Matsumoto, Kazuma Sumi & Ryusuke Taguchi vs. Taisei Nakahara, Nick Wayne & KUSHIDA - Six Man Tag Team Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (11/1/2026)",
+        "url": "https://www.dailymotion.com/video/xbsshei",
+        "platform": "dailymotion",
+        "videoId": "xbsshei",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 893,
+        "scope": "match"
+      },
+      {
+        "title": "Shota Umino, Masatora Yasuda & Místico vs. Yushin Hatazawa, KUUKAI & Master Wato - Six Man Tag Team Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (11/1/2026)",
+        "url": "https://www.dailymotion.com/video/xbsshem",
+        "platform": "dailymotion",
+        "videoId": "xbsshem",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 965,
+        "scope": "match"
+      },
+      {
+        "title": "Daiki Nagai & Titán vs. Dick Togo & SHO - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (11/1/2026)",
+        "url": "https://www.dailymotion.com/video/xbsshee",
+        "platform": "dailymotion",
+        "videoId": "xbsshee",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1169,
+        "scope": "match"
+      },
+      {
+        "title": "Hyo & YOH vs. Kosei Fujita & Robbie Eagles - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (11/1/2026)",
+        "url": "https://www.dailymotion.com/video/xbsshe6",
+        "platform": "dailymotion",
+        "videoId": "xbsshe6",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 2001,
+        "scope": "match"
+      },
+      {
+        "title": "Lee Johnson & Blake Christian vs. Jakob Austin Young & Francesco Akira - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (11/1/2026)",
+        "url": "https://www.dailymotion.com/video/xbssheq",
+        "platform": "dailymotion",
+        "videoId": "xbssheq",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1106,
+        "scope": "match"
+      },
+      {
+        "title": "Saori Anou & Aya Sakura vs. Bea Priestley & Saya Kamitani - Tag Team Match: STARDOM NIGHTER in KORAKUEN 2026 Oct.2 (10/27/2026)",
+        "url": "https://www.dailymotion.com/video/xbslcz6",
+        "platform": "dailymotion",
+        "videoId": "xbslcz6",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 981,
+        "scope": "match"
+      },
+      {
+        "title": "Ranna Yagami vs. Azusa Inaba - Future of STARDOM Title Match: STARDOM NIGHTER in KORAKUEN 2026 Oct.2 (10/27/2026)",
+        "url": "https://www.dailymotion.com/video/xbslbim",
+        "platform": "dailymotion",
+        "videoId": "xbslbim",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1528,
+        "scope": "match"
+      },
+      {
+        "title": "Starlight Kid & Natsupoi vs. Suzu Suzuki & Natsuko Tora - Tag Team Match: STARDOM NIGHTER in KORAKUEN 2026 Oct.2 (10/27/2026)",
+        "url": "https://www.dailymotion.com/video/xbslbii",
+        "platform": "dailymotion",
+        "videoId": "xbslbii",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1827,
+        "scope": "match"
+      },
+      {
+        "title": "Tatsuya Matsumoto, Hyo & YOH vs. Hartley Jackson, Kosei Fujita & Robbie Eagles - Six Man Tag Team Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/31/2026)",
+        "url": "https://www.dailymotion.com/video/xbsl5wu",
+        "platform": "dailymotion",
+        "videoId": "xbsl5wu",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1188,
+        "scope": "match"
+      },
+      {
+        "title": "Taisei Nakahara, Satoshi Kojima, Yuya Uemura & Taichi vs. Toru Yano, Shota Umino, Boltin Oleg & Aaron Wolf - Eight Man Tag Team Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/31/2026)",
+        "url": "https://www.dailymotion.com/video/xbsl5wy",
+        "platform": "dailymotion",
+        "videoId": "xbsl5wy",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1088,
+        "scope": "match"
+      },
+      {
+        "title": "Yushin Hatazawa, Lee Johnson & Blake Christian vs. Zane Jay, Jakob Austin Young & Francesco Akira - Six Man Tag Team Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/31/2026)",
+        "url": "https://www.dailymotion.com/video/xbsl5wq",
+        "platform": "dailymotion",
+        "videoId": "xbsl5wq",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 902,
+        "scope": "match"
+      },
+      {
+        "title": "Gedo, Daiki Nagai & Titán vs. Yujiro Takahashi, Dick Togo & SHO - Six Man Tag Team Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/31/2026)",
+        "url": "https://www.dailymotion.com/video/xbsl5wa",
+        "platform": "dailymotion",
+        "videoId": "xbsl5wa",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 942,
+        "scope": "match"
+      },
+      {
+        "title": "Masatora Yasuda & Místico vs. Kazuma Sumi & Ryusuke Taguchi - Super Jr. Tag League 2026 Block A Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/31/2026)",
+        "url": "https://www.dailymotion.com/video/xbsl5wi",
+        "platform": "dailymotion",
+        "videoId": "xbsl5wi",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1150,
+        "scope": "match"
+      },
+      {
+        "title": "Nick Wayne & KUSHIDA vs. Robbie X & Taiji Ishimori - Super Jr. Tag League 2026 Block A Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/31/2026)",
+        "url": "https://www.dailymotion.com/video/xbsl5wm",
+        "platform": "dailymotion",
+        "videoId": "xbsl5wm",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1367,
+        "scope": "match"
+      },
+      {
+        "title": "KUUKAI & Master Wato vs. Yoshinobu Kanemaru & DOUKI - Super Jr. Tag League 2026 Block A Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/31/2026)",
+        "url": "https://www.dailymotion.com/video/xbsl5we",
+        "platform": "dailymotion",
+        "videoId": "xbsl5we",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1169,
         "scope": "match"
       }
     ],
@@ -4707,7 +5058,7 @@
       }
     ]
   },
-  "profileCursor": 13,
+  "profileCursor": 14,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -11432,6 +11783,868 @@
           "scope": "match"
         }
       ]
+    },
+    "NJPW Yokohama Dead Out 2003-11-03": {
+      "at": 1797258398.90371,
+      "items": [
+        {
+          "title": "Dead Clowns (2003) Part 1/13",
+          "url": "https://www.dailymotion.com/video/xee2gi",
+          "platform": "dailymotion",
+          "videoId": "xee2gi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 39,
+          "scope": "unknown"
+        },
+        {
+          "title": "Dead Infection - Live at  Extreme 2003",
+          "url": "https://www.dailymotion.com/video/x7n8in",
+          "platform": "dailymotion",
+          "videoId": "x7n8in",
+          "origin": "Dailymotion pesquisa",
+          "duration": 585,
+          "scope": "unknown"
+        },
+        {
+          "title": "Evil Dead, la comédie musicale (2003)",
+          "url": "https://www.dailymotion.com/video/x4hmtow",
+          "platform": "dailymotion",
+          "videoId": "x4hmtow",
+          "origin": "Dailymotion pesquisa",
+          "duration": 300,
+          "scope": "unknown"
+        },
+        {
+          "title": "HOT TENSION - HELIOS DEAD sur PFM (28 décembre 2003)",
+          "url": "https://www.dailymotion.com/video/xzt8u1",
+          "platform": "dailymotion",
+          "videoId": "xzt8u1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 232,
+          "scope": "unknown"
+        },
+        {
+          "title": "Texas Chainsaw Massacre (2003 Reboot) KILL COUNT by Dead Meat REACTION [T-Bear The DJ Reupload #1]",
+          "url": "https://www.dailymotion.com/video/x7x6tbm",
+          "platform": "dailymotion",
+          "videoId": "x7x6tbm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1710,
+          "scope": "unknown"
+        },
+        {
+          "title": "Génération Dancehall -  Lotsy / Bad Boy Ghetto Dance",
+          "url": "https://www.dailymotion.com/video/x2y3xs",
+          "platform": "dailymotion",
+          "videoId": "x2y3xs",
+          "origin": "Dailymotion pesquisa",
+          "duration": 197,
+          "scope": "unknown"
+        },
+        {
+          "title": "CM Punk SCREWED! WWE Promotion DEAD? Real Reason AEW Stars Left! | WrestleTalk",
+          "url": "https://www.dailymotion.com/video/x9bjsg8",
+          "platform": "dailymotion",
+          "videoId": "x9bjsg8",
+          "origin": "Dailymotion pesquisa",
+          "duration": 612,
+          "scope": "unknown"
+        },
+        {
+          "title": "Sum 41 - Sake Bombs and Happy Endings (Full Show)",
+          "url": "https://www.dailymotion.com/video/x225iif",
+          "platform": "dailymotion",
+          "videoId": "x225iif",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3834,
+          "scope": "show"
+        },
+        {
+          "title": "Warren Zevon — Wanted Dead Or Alive 1970 (USA, Psychedelic,Blues Rock)",
+          "url": "https://www.dailymotion.com/video/x9k2ua4",
+          "platform": "dailymotion",
+          "videoId": "x9k2ua4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1881,
+          "scope": "unknown"
+        },
+        {
+          "title": "The Insane Speed of the Black Death...",
+          "url": "https://www.dailymotion.com/video/xatvea6",
+          "platform": "dailymotion",
+          "videoId": "xatvea6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1121,
+          "scope": "unknown"
+        },
+        {
+          "title": "Top 3 Richest and Successful College Dropouts, Bill Gates/Steve Jobs/Mark Zuckerberg",
+          "url": "https://www.dailymotion.com/video/x6hr6os",
+          "platform": "dailymotion",
+          "videoId": "x6hr6os",
+          "origin": "Dailymotion pesquisa",
+          "duration": 369,
+          "scope": "unknown"
+        },
+        {
+          "title": "Sorta Straight...",
+          "url": "https://www.dailymotion.com/video/x892325",
+          "platform": "dailymotion",
+          "videoId": "x892325",
+          "origin": "Dailymotion pesquisa",
+          "duration": 528,
+          "scope": "unknown"
+        },
+        {
+          "title": "6-PACK vs SUIT_ Kissing Strangers!! (Social Experiment)",
+          "url": "https://www.dailymotion.com/video/x899hsj",
+          "platform": "dailymotion",
+          "videoId": "x899hsj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 516,
+          "scope": "match"
+        },
+        {
+          "title": "How GAY are you",
+          "url": "https://www.dailymotion.com/video/x89542u",
+          "platform": "dailymotion",
+          "videoId": "x89542u",
+          "origin": "Dailymotion pesquisa",
+          "duration": 434,
+          "scope": "unknown"
+        },
+        {
+          "title": "He wouldn't stop touching me...Sexual Assault as a Man",
+          "url": "https://www.dailymotion.com/video/x895188",
+          "platform": "dailymotion",
+          "videoId": "x895188",
+          "origin": "Dailymotion pesquisa",
+          "duration": 398,
+          "scope": "unknown"
+        },
+        {
+          "title": "Top 10 Hottest Female Celebrities In The World",
+          "url": "https://www.dailymotion.com/video/x891eey",
+          "platform": "dailymotion",
+          "videoId": "x891eey",
+          "origin": "Dailymotion pesquisa",
+          "duration": 298,
+          "scope": "unknown"
+        },
+        {
+          "title": "INSANE UNDERWEAR SHOOT + MALE MODEL WORKOUT!",
+          "url": "https://www.dailymotion.com/video/x899ki6",
+          "platform": "dailymotion",
+          "videoId": "x899ki6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 403,
+          "scope": "unknown"
+        },
+        {
+          "title": "What Straight Guys do for Money...",
+          "url": "https://www.dailymotion.com/video/x894vl2",
+          "platform": "dailymotion",
+          "videoId": "x894vl2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 519,
+          "scope": "unknown"
+        },
+        {
+          "title": "KISSING STRANGERS",
+          "url": "https://www.dailymotion.com/video/x894y3j",
+          "platform": "dailymotion",
+          "videoId": "x894y3j",
+          "origin": "Dailymotion pesquisa",
+          "duration": 457,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "NJPW Ultimate Crush II 2003-10-13": {
+      "at": 1797258398.90371,
+      "items": [
+        {
+          "title": "Josh Barnett vs. Yoshiki Takahashi",
+          "url": "https://www.dailymotion.com/video/x1cduh",
+          "platform": "dailymotion",
+          "videoId": "x1cduh",
+          "origin": "Dailymotion pesquisa",
+          "duration": 911,
+          "scope": "match"
+        },
+        {
+          "title": "Kenta Kobashi vs. Masahiro Chono - NJPW 5/2/03",
+          "url": "https://www.dailymotion.com/video/x1a59iu",
+          "platform": "dailymotion",
+          "videoId": "x1a59iu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2413,
+          "scope": "match"
+        },
+        {
+          "title": "Tsuyoshi Kohsaka  v Yoshihiro Takayama",
+          "url": "https://www.dailymotion.com/video/x6lfikq",
+          "platform": "dailymotion",
+          "videoId": "x6lfikq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1303,
+          "scope": "unknown"
+        },
+        {
+          "title": "NJPW 05-02-2003 Kobashi versus Chono GHC Championship-2",
+          "url": "https://www.dailymotion.com/video/x7ig56",
+          "platform": "dailymotion",
+          "videoId": "x7ig56",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1026,
+          "scope": "match"
+        },
+        {
+          "title": "King of Colosseum II | Vansack Acid vs Mitsu Hirai Jr",
+          "url": "https://www.dailymotion.com/video/x9kaps6",
+          "platform": "dailymotion",
+          "videoId": "x9kaps6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 538,
+          "scope": "match"
+        },
+        {
+          "title": "NJPW 1982 08 05 Dynamite Kid vs. Tiger Mask",
+          "url": "https://www.dailymotion.com/video/x9ic0n6",
+          "platform": "dailymotion",
+          "videoId": "x9ic0n6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1029,
+          "scope": "match"
+        },
+        {
+          "title": "Crazy Dogs (Enson Inoue, Hiro Saito, Michiyoshi Ohara & Tatsutoshi Goto) vs. Makai Club (Kazunari Murakami, Makai #1, Ryushi Yanagisawa & Tadao Yasuda) (w/Kantaro Hoshino) - NJPW Hyper Battle 2003 Day 4",
+          "url": "https://www.dailymotion.com/video/x6omcf0",
+          "platform": "dailymotion",
+          "videoId": "x6omcf0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1003,
+          "scope": "match"
+        },
+        {
+          "title": "Infernal Affairs II 無間道II (2003) - Graveyard / Cemetery Scene (HD)",
+          "url": "https://www.dailymotion.com/video/x2y8zda",
+          "platform": "dailymotion",
+          "videoId": "x2y8zda",
+          "origin": "Dailymotion pesquisa",
+          "duration": 285,
+          "scope": "unknown"
+        },
+        {
+          "title": "Cyberlan Arena II - Un joueur sur Unreal",
+          "url": "https://www.dailymotion.com/video/x36d81",
+          "platform": "dailymotion",
+          "videoId": "x36d81",
+          "origin": "Dailymotion pesquisa",
+          "duration": 29,
+          "scope": "unknown"
+        },
+        {
+          "title": "Bad Boys II (2003) - Haitian Gang Shootout Scene (210)  Movieclips",
+          "url": "https://www.dailymotion.com/video/x78htxm",
+          "platform": "dailymotion",
+          "videoId": "x78htxm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 207,
+          "scope": "unknown"
+        },
+        {
+          "title": "Smakosz 2 (Jeepers Creepers II) - 2003 - zwiastun - HardSubPL",
+          "url": "https://www.dailymotion.com/video/x306er4",
+          "platform": "dailymotion",
+          "videoId": "x306er4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 128,
+          "scope": "unknown"
+        },
+        {
+          "title": "Contrato Secreto do Meu Crush II Filme completo",
+          "url": "https://www.dailymotion.com/video/xbyt78u",
+          "platform": "dailymotion",
+          "videoId": "xbyt78u",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2577,
+          "scope": "unknown"
+        },
+        {
+          "title": "Contrato Secreto do Meu Crush II Filme completo 2026",
+          "url": "https://www.dailymotion.com/video/xbywb0i",
+          "platform": "dailymotion",
+          "videoId": "xbywb0i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2577,
+          "scope": "unknown"
+        },
+        {
+          "title": "Contrato Secreto do Meu Crush II PTBR",
+          "url": "https://www.dailymotion.com/video/xbzhty6",
+          "platform": "dailymotion",
+          "videoId": "xbzhty6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2577,
+          "scope": "unknown"
+        },
+        {
+          "title": "101 Dalmatians II Patch's London Adventure (2002 and 2003) VHS previews",
+          "url": "https://www.dailymotion.com/video/x6ixjty",
+          "platform": "dailymotion",
+          "videoId": "x6ixjty",
+          "origin": "Dailymotion pesquisa",
+          "duration": 588,
+          "scope": "unknown"
+        },
+        {
+          "title": "Best of Nick Bockwinkel Volume 2",
+          "url": "https://www.dailymotion.com/video/x56c87s",
+          "platform": "dailymotion",
+          "videoId": "x56c87s",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3504,
+          "scope": "unknown"
+        },
+        {
+          "title": "Candy Crush Soda Level 2003",
+          "url": "https://www.dailymotion.com/video/x6clhce",
+          "platform": "dailymotion",
+          "videoId": "x6clhce",
+          "origin": "Dailymotion pesquisa",
+          "duration": 169,
+          "scope": "unknown"
+        },
+        {
+          "title": "Apocalyptica - Toreador II (rock im park 2003)",
+          "url": "https://www.dailymotion.com/video/x3pg6x",
+          "platform": "dailymotion",
+          "videoId": "x3pg6x",
+          "origin": "Dailymotion pesquisa",
+          "duration": 210,
+          "scope": "unknown"
+        },
+        {
+          "title": "2003 World Rowing Cup II - Munich (GER) - Full program",
+          "url": "https://www.dailymotion.com/video/x8ca0hi",
+          "platform": "dailymotion",
+          "videoId": "x8ca0hi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 14168,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "NJPW Osaka Dream Night 2003-08-28": {
+      "at": 1797258398.90371,
+      "items": [
+        {
+          "title": "Osaka Pro Saturday Night Story (05-28-05)",
+          "url": "https://www.dailymotion.com/video/x7agctv",
+          "platform": "dailymotion",
+          "videoId": "x7agctv",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3480,
+          "scope": "unknown"
+        },
+        {
+          "title": "Dr. Wagner Jr. & Koji Kanemoto vs. Shinjiro Otani & Tatsuhito Takaiwa",
+          "url": "https://www.dailymotion.com/video/x7f1486",
+          "platform": "dailymotion",
+          "videoId": "x7f1486",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1361,
+          "scope": "match"
+        },
+        {
+          "title": "Used Bike Heaven: Ep. 33",
+          "url": "https://www.dailymotion.com/video/x6ipkpe",
+          "platform": "dailymotion",
+          "videoId": "x6ipkpe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1344,
+          "scope": "unknown"
+        },
+        {
+          "title": "Used Bike Heaven: Ep. 34",
+          "url": "https://www.dailymotion.com/video/x6ipkpl",
+          "platform": "dailymotion",
+          "videoId": "x6ipkpl",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1354,
+          "scope": "unknown"
+        },
+        {
+          "title": "Pugma-Ho! — Pugma-Ho! 1969-2004 (UK, Heavy Psychedelic-Hard Rock)",
+          "url": "https://www.dailymotion.com/video/xa3c2g4",
+          "platform": "dailymotion",
+          "videoId": "xa3c2g4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4649,
+          "scope": "unknown"
+        },
+        {
+          "title": "Japan According to Omen 44,Dj Tomo a.k.a Ta-mu",
+          "url": "https://www.dailymotion.com/video/x5crnnc",
+          "platform": "dailymotion",
+          "videoId": "x5crnnc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3313,
+          "scope": "unknown"
+        },
+        {
+          "title": "小林麻美 (Asami Kobayashi) - 01 - 1973 - 落葉のメロディー (Melody of Deciduous Leaves) [full album]",
+          "url": "https://www.dailymotion.com/video/x6kx36t",
+          "platform": "dailymotion",
+          "videoId": "x6kx36t",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2053,
+          "scope": "unknown"
+        },
+        {
+          "title": "Adventures In Odyssey - 08. Go West, Young Man 1995 (Unofficial Soundtrack)",
+          "url": "https://www.dailymotion.com/video/x8zwrfo",
+          "platform": "dailymotion",
+          "videoId": "x8zwrfo",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1680,
+          "scope": "unknown"
+        },
+        {
+          "title": "Adventures In Odyssey - 03.  A Fine Feathered Frenzy 1992 (Unofficial Soundtrack)",
+          "url": "https://www.dailymotion.com/video/x8zql02",
+          "platform": "dailymotion",
+          "videoId": "x8zql02",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1470,
+          "scope": "unknown"
+        },
+        {
+          "title": "Adventures In Odyssey - 13. Baby Daze 1998 (Unofficial Soundtrack)",
+          "url": "https://www.dailymotion.com/video/x8zwtja",
+          "platform": "dailymotion",
+          "videoId": "x8zwtja",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1620,
+          "scope": "unknown"
+        },
+        {
+          "title": "3 Histoires SORDIDES : Elisa Lam / Ed Gein / Les Silent Twins",
+          "url": "https://www.dailymotion.com/video/x8naye3",
+          "platform": "dailymotion",
+          "videoId": "x8naye3",
+          "origin": "Dailymotion pesquisa",
+          "duration": 670,
+          "scope": "unknown"
+        },
+        {
+          "title": "Flying Movie Montage",
+          "url": "https://www.dailymotion.com/video/x1qt8kp",
+          "platform": "dailymotion",
+          "videoId": "x1qt8kp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 310,
+          "scope": "unknown"
+        },
+        {
+          "title": "See the Different styles of Animals hunting , wild dogs crocodile,Bird, lion",
+          "url": "https://www.dailymotion.com/video/x8a1fl3",
+          "platform": "dailymotion",
+          "videoId": "x8a1fl3",
+          "origin": "Dailymotion pesquisa",
+          "duration": 622,
+          "scope": "unknown"
+        },
+        {
+          "title": "10 LAZY BEAUTY HACKS THAT WORK  TRIED AND TESTED",
+          "url": "https://www.dailymotion.com/video/x6hblzm",
+          "platform": "dailymotion",
+          "videoId": "x6hblzm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 516,
+          "scope": "unknown"
+        },
+        {
+          "title": "Sorta Straight...",
+          "url": "https://www.dailymotion.com/video/x892325",
+          "platform": "dailymotion",
+          "videoId": "x892325",
+          "origin": "Dailymotion pesquisa",
+          "duration": 528,
+          "scope": "unknown"
+        },
+        {
+          "title": "What Straight Guys do for Money...",
+          "url": "https://www.dailymotion.com/video/x894vl2",
+          "platform": "dailymotion",
+          "videoId": "x894vl2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 519,
+          "scope": "unknown"
+        },
+        {
+          "title": "KISSING STRANGERS",
+          "url": "https://www.dailymotion.com/video/x894y3j",
+          "platform": "dailymotion",
+          "videoId": "x894y3j",
+          "origin": "Dailymotion pesquisa",
+          "duration": 457,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "NJPW Ultimate Crush 2003-05-02": {
+      "at": 1797258398.90371,
+      "items": [
+        {
+          "title": "NJPW 05-02-2003 Kobashi versus Chono GHC Championship-2",
+          "url": "https://www.dailymotion.com/video/x7ig56",
+          "platform": "dailymotion",
+          "videoId": "x7ig56",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1026,
+          "scope": "match"
+        },
+        {
+          "title": "Candy Crush Soda Level 2003",
+          "url": "https://www.dailymotion.com/video/x6clhce",
+          "platform": "dailymotion",
+          "videoId": "x6clhce",
+          "origin": "Dailymotion pesquisa",
+          "duration": 169,
+          "scope": "unknown"
+        },
+        {
+          "title": "20 heures le journal : [émission du 2 Mai 2003]",
+          "url": "https://www.dailymotion.com/video/xfbzo4",
+          "platform": "dailymotion",
+          "videoId": "xfbzo4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2590,
+          "scope": "unknown"
+        },
+        {
+          "title": "20 heures le journal : [émission du 5 Février 2003]",
+          "url": "https://www.dailymotion.com/video/xfc44e",
+          "platform": "dailymotion",
+          "videoId": "xfc44e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2518,
+          "scope": "unknown"
+        },
+        {
+          "title": "Amy Jackson Deepika Padukone is my ultimate girl crush (02-10-2015)",
+          "url": "https://www.dailymotion.com/video/x38cvqv",
+          "platform": "dailymotion",
+          "videoId": "x38cvqv",
+          "origin": "Dailymotion pesquisa",
+          "duration": 202,
+          "scope": "unknown"
+        },
+        {
+          "title": "Opening to Blue Crush 2003 DVD Australia",
+          "url": "https://www.dailymotion.com/video/xaz82ra",
+          "platform": "dailymotion",
+          "videoId": "xaz82ra",
+          "origin": "Dailymotion pesquisa",
+          "duration": 87,
+          "scope": "unknown"
+        },
+        {
+          "title": "France-Finlande Championnat d'Europe d'ultimate frisbee 2003",
+          "url": "https://www.dailymotion.com/video/x6oll9",
+          "platform": "dailymotion",
+          "videoId": "x6oll9",
+          "origin": "Dailymotion pesquisa",
+          "duration": 575,
+          "scope": "unknown"
+        },
+        {
+          "title": "Crushed! Fifa 14 WC Ultimate Team",
+          "url": "https://www.dailymotion.com/video/x3vineo",
+          "platform": "dailymotion",
+          "videoId": "x3vineo",
+          "origin": "Dailymotion pesquisa",
+          "duration": 194,
+          "scope": "unknown"
+        },
+        {
+          "title": "JOIN: Search for the Ultimate Campus Crush",
+          "url": "https://www.dailymotion.com/video/x2qcdjb",
+          "platform": "dailymotion",
+          "videoId": "x2qcdjb",
+          "origin": "Dailymotion pesquisa",
+          "duration": 684,
+          "scope": "unknown"
+        },
+        {
+          "title": "Satisfying video | Crushing Everything Ultimate Hydraulic Press Satisfaction",
+          "url": "https://www.dailymotion.com/video/x8mpolc",
+          "platform": "dailymotion",
+          "videoId": "x8mpolc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 882,
+          "scope": "unknown"
+        },
+        {
+          "title": "TiktoClock: Jayson Gainza, ultimate crush si Eula Valdez!",
+          "url": "https://www.dailymotion.com/video/xbsvv6i",
+          "platform": "dailymotion",
+          "videoId": "xbsvv6i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 462,
+          "scope": "unknown"
+        },
+        {
+          "title": "Elephant Watermelon Feast - Ultimate Crushing & Eating ASMR Satisfaction 🐘🍉",
+          "url": "https://www.dailymotion.com/video/x9sd1b4",
+          "platform": "dailymotion",
+          "videoId": "x9sd1b4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 82,
+          "scope": "unknown"
+        },
+        {
+          "title": "Hydraulic Press Crushing Foam Castle 🏰💥 Ultimate Compression Test",
+          "url": "https://www.dailymotion.com/video/xahg86u",
+          "platform": "dailymotion",
+          "videoId": "xahg86u",
+          "origin": "Dailymotion pesquisa",
+          "duration": 8,
+          "scope": "unknown"
+        },
+        {
+          "title": "2003 Subaru Impreza STi - The Ultimate Practical High Performance Car?",
+          "url": "https://www.dailymotion.com/video/x6ipxhf",
+          "platform": "dailymotion",
+          "videoId": "x6ipxhf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 138,
+          "scope": "unknown"
+        },
+        {
+          "title": "Ultimate Best of Ratatat / 2003-2012 / HQ Audio quality (1080p)",
+          "url": "https://www.dailymotion.com/video/x2as3ha",
+          "platform": "dailymotion",
+          "videoId": "x2as3ha",
+          "origin": "Dailymotion pesquisa",
+          "duration": 7597,
+          "scope": "unknown"
+        },
+        {
+          "title": "\"Ultimate Hydraulic Press ASMR: Satisfying Crushing Sounds You Can't Miss!\"",
+          "url": "https://www.dailymotion.com/video/x9hix18",
+          "platform": "dailymotion",
+          "videoId": "x9hix18",
+          "origin": "Dailymotion pesquisa",
+          "duration": 43,
+          "scope": "unknown"
+        },
+        {
+          "title": "TiktoClock: Myrtle Sarrosa, sino ang ULTIMATE CRUSH na news anchor?",
+          "url": "https://www.dailymotion.com/video/x8r3zqh",
+          "platform": "dailymotion",
+          "videoId": "x8r3zqh",
+          "origin": "Dailymotion pesquisa",
+          "duration": 214,
+          "scope": "unknown"
+        },
+        {
+          "title": "💥 HYDRAULIC PRESS VS KNIGHT! Can Armor Survive the Ultimate Crush?",
+          "url": "https://www.dailymotion.com/video/xaa3p7a",
+          "platform": "dailymotion",
+          "videoId": "xaa3p7a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 8,
+          "scope": "match"
+        }
+      ]
+    },
+    "NJPW Wrestling World 2003-01-04": {
+      "at": 1797258398.90371,
+      "items": [
+        {
+          "title": "Josh Barnett vs Yuji Nagata - NJPW Wrestling World 2003 Opening Package",
+          "url": "https://www.dailymotion.com/video/x6obn1a",
+          "platform": "dailymotion",
+          "videoId": "x6obn1a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 91,
+          "scope": "match"
+        },
+        {
+          "title": "NJPW World Pro Wrestling 1 September 2012",
+          "url": "https://www.dailymotion.com/video/xt7nhu",
+          "platform": "dailymotion",
+          "videoId": "xt7nhu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1620,
+          "scope": "unknown"
+        },
+        {
+          "title": "Genichiro Tenryu vs Kensuke Sasaki (NJPW Wrestling World 2000)",
+          "url": "https://www.dailymotion.com/video/xbyn6ua",
+          "platform": "dailymotion",
+          "videoId": "xbyn6ua",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1143,
+          "scope": "match"
+        },
+        {
+          "title": "Kensuke Sasaki vs Toshiaki Kawada (NJPW Wrestling World 2001)",
+          "url": "https://www.dailymotion.com/video/xbyucae",
+          "platform": "dailymotion",
+          "videoId": "xbyucae",
+          "origin": "Dailymotion pesquisa",
+          "duration": 867,
+          "scope": "match"
+        },
+        {
+          "title": "01-18-92.World Wide Wrestling",
+          "url": "https://www.dailymotion.com/video/x4thtd1",
+          "platform": "dailymotion",
+          "videoId": "x4thtd1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2590,
+          "scope": "unknown"
+        },
+        {
+          "title": "01-11-92.World Wide Wrestling",
+          "url": "https://www.dailymotion.com/video/x4thtcz",
+          "platform": "dailymotion",
+          "videoId": "x4thtcz",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2615,
+          "scope": "unknown"
+        },
+        {
+          "title": "Atsushi Onita vs Kensuke Sasaki (NJPW Wrestling World In Tokyo Dome 1999)",
+          "url": "https://www.dailymotion.com/video/xbyaqwu",
+          "platform": "dailymotion",
+          "videoId": "xbyaqwu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 677,
+          "scope": "match"
+        },
+        {
+          "title": "VLADIMIR BOCHKARYOV WORLD CHAMPION GRECO-ROMAN VETERAN WRESTLING UKRAINE 2003",
+          "url": "https://www.dailymotion.com/video/xqluob",
+          "platform": "dailymotion",
+          "videoId": "xqluob",
+          "origin": "Dailymotion pesquisa",
+          "duration": 676,
+          "scope": "unknown"
+        },
+        {
+          "title": "El Phantasmo vs Konosuke Takeshita - NJPW WORLD TV Championship Match: NJPW Wrestling DONTAKU 2025 Day 1 (5/3/2025)",
+          "url": "https://www.dailymotion.com/video/x9ixsrc",
+          "platform": "dailymotion",
+          "videoId": "x9ixsrc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1415,
+          "scope": "match"
+        },
+        {
+          "title": "Konosuke Takeshita (C) vs. Chase Owens - NJPW World TV Championship: NJPW Wrestling Dontaku 2026 Day 2 (5/4/2026)",
+          "url": "https://www.dailymotion.com/video/xa88304",
+          "platform": "dailymotion",
+          "videoId": "xa88304",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1166,
+          "scope": "match"
+        },
+        {
+          "title": "Tsuyoshi Kohsaka  v Yoshihiro Takayama",
+          "url": "https://www.dailymotion.com/video/x6lfikq",
+          "platform": "dailymotion",
+          "videoId": "x6lfikq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1303,
+          "scope": "unknown"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Zack Sabre Jr. - NJPW WORLD TV CHAMPIONSHIP MATCH: NJPW WRESTLE KINGDOM 18（1/4/24）",
+          "url": "https://www.dailymotion.com/video/x9dsypq",
+          "platform": "dailymotion",
+          "videoId": "x9dsypq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1152,
+          "scope": "match"
+        },
+        {
+          "title": "Great-O-Khan vs El Phantasmo - NJPW WORLD TV Championship Match: Wrestling Hizen no Kuni (4/29/2025)",
+          "url": "https://www.dailymotion.com/video/x9ipbg4",
+          "platform": "dailymotion",
+          "videoId": "x9ipbg4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1360,
+          "scope": "match"
+        },
+        {
+          "title": "TNA One Night Only: World Cup of Wrestling 4 (2016) - Part 01",
+          "url": "https://www.dailymotion.com/video/x4nw6hl",
+          "platform": "dailymotion",
+          "videoId": "x4nw6hl",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3361,
+          "scope": "unknown"
+        },
+        {
+          "title": "Kazuchika Okada (c) vs. Tetsuya Naito - IWGP World Heavyweight Title Match: NJPW Wrestling Dontaku 2022 (5/1/2022)",
+          "url": "https://www.dailymotion.com/video/x9xe5na",
+          "platform": "dailymotion",
+          "videoId": "x9xe5na",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2782,
+          "scope": "match"
+        },
+        {
+          "title": "El Phantasmo (c) vs. Hiroshi Tanahashi - NJPW World TV Championship/ELP 20th Anniversary/Hiroshi Tanahashi Final Road ~Connection~: NJPW King Of Pro-Wrestling (10/13/2025)",
+          "url": "https://www.dailymotion.com/video/x9s2pc8",
+          "platform": "dailymotion",
+          "videoId": "x9s2pc8",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1394,
+          "scope": "match"
+        },
+        {
+          "title": "2003-01-04 - Yuji Nagata vs. Josh Barnett",
+          "url": "https://www.dailymotion.com/video/x2dgbqu",
+          "platform": "dailymotion",
+          "videoId": "x2dgbqu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 866,
+          "scope": "match"
+        },
+        {
+          "title": "2003/01/04 Bruel : Entre Deux (France 2)",
+          "url": "https://www.dailymotion.com/video/x3s3347",
+          "platform": "dailymotion",
+          "videoId": "x3s3347",
+          "origin": "Dailymotion pesquisa",
+          "duration": 801,
+          "scope": "unknown"
+        },
+        {
+          "title": "Yota Tsuji vs. Ryohei Oiwa - IWGP World Heavyweight Championship Match: NJPW KING OF PRO-WRESTLING 2026 (10/12/2026)",
+          "url": "https://www.dailymotion.com/video/xbmak86",
+          "platform": "dailymotion",
+          "videoId": "xbmak86",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2833,
+          "scope": "match"
+        },
+        {
+          "title": "Hirooki Goto vs Callum Newman - IWGP World Heavyweight Championship Match: NJPW Wrestling DONTAKU 2025 Day 2 (5/4/2025)",
+          "url": "https://www.dailymotion.com/video/x9iyhzc",
+          "platform": "dailymotion",
+          "videoId": "x9iyhzc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2974,
+          "scope": "match"
+        }
+      ]
     }
   },
   "dailySearchCursor": {
@@ -11446,7 +12659,8 @@
     "njpw|1999": 0,
     "njpw|2000": 5,
     "njpw|2001": 5,
-    "njpw|2002": 0
+    "njpw|2002": 0,
+    "njpw|2003": 0
   },
   "individualCandidates": [
     {
@@ -12743,6 +13957,321 @@
       "videoId": "xbv9edu",
       "origin": "Dailymotion njpw_fan",
       "duration": 1737,
+      "scope": "match"
+    },
+    {
+      "title": "Mason Madden, Mansoor & El Desperado vs. Maki Itoh, Kazuki Hirata & CIMA - Italian No-Touch Rules Six Man Tag Team Rematch: \"GAS\"PE invitacional (11/9/2026)",
+      "url": "https://www.dailymotion.com/video/xbv9ee6",
+      "platform": "dailymotion",
+      "videoId": "xbv9ee6",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 2073,
+      "scope": "match"
+    },
+    {
+      "title": "Masatora Yasuda, KUSHIDA & Místico vs. Daiki Nagai, Gedo & Titán - Six Man Tag Team Match: NJPW POWER STRUGGLE ～SUPER Jr. TAG LEAGUE 2026～ (11/3/2026)",
+      "url": "https://www.dailymotion.com/video/xbtp0lu",
+      "platform": "dailymotion",
+      "videoId": "xbtp0lu",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 794,
+      "scope": "match"
+    },
+    {
+      "title": "Jeff Cobb & Shingo Takagi vs. Wheeler Yuta & Jon Moxley - Special Tag Team Match: NJPW POWER STRUGGLE ～SUPER Jr. TAG LEAGUE 2026～ (11/3/2026)",
+      "url": "https://www.dailymotion.com/video/xbtp0lq",
+      "platform": "dailymotion",
+      "videoId": "xbtp0lq",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1388,
+      "scope": "match"
+    },
+    {
+      "title": "Shota Umino, Hyo & YOH vs. Yujiro Takahashi, Dick Togo & SHO - Six Man Tag Team Match: NJPW POWER STRUGGLE ～SUPER Jr. TAG LEAGUE 2026～ (11/3/2026)",
+      "url": "https://www.dailymotion.com/video/xbtp0li",
+      "platform": "dailymotion",
+      "videoId": "xbtp0li",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1425,
+      "scope": "match"
+    },
+    {
+      "title": "Taichi vs. Gabe Kidd - IWGP Global Heavyweight Championship Match: NJPW POWER STRUGGLE ～SUPER Jr. TAG LEAGUE 2026～ (11/3/2026)",
+      "url": "https://www.dailymotion.com/video/xbtoyzm",
+      "platform": "dailymotion",
+      "videoId": "xbtoyzm",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 3231,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuma Sumi, Ryusuke Taguchi, Toru Yano & Yuya Uemura vs. Yoshinobu Kanemaru, DOUKI, Shun Skywalker & Ren Narita - Eight Man Tag Team Match: NJPW POWER STRUGGLE ～SUPER Jr. TAG LEAGUE 2026～ (11/3/2026)",
+      "url": "https://www.dailymotion.com/video/xbtp0lm",
+      "platform": "dailymotion",
+      "videoId": "xbtp0lm",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 878,
+      "scope": "match"
+    },
+    {
+      "title": "KUUKAI, Master Wato & Aaron Wolf vs. Zane Jay, Jakob Austin Young & Francesco Akira - Six Man Tag Team Match: NJPW POWER STRUGGLE ～SUPER Jr. TAG LEAGUE 2026～ (11/3/2026)",
+      "url": "https://www.dailymotion.com/video/xbtoyzi",
+      "platform": "dailymotion",
+      "videoId": "xbtoyzi",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1041,
+      "scope": "match"
+    },
+    {
+      "title": "Hartley Jackson & Ryohei Oiwa vs. Lee Johnson & Blake Christian - Tag Team Match: NJPW POWER STRUGGLE ～SUPER Jr. TAG LEAGUE 2026～ (11/3/2026)",
+      "url": "https://www.dailymotion.com/video/xbtbeli",
+      "platform": "dailymotion",
+      "videoId": "xbtbeli",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1023,
+      "scope": "match"
+    },
+    {
+      "title": "Robbie X & Taiji Ishimori vs. Kosei Fujita & Robbie Eagles - Super Jr. Tag League 2026 Final Match: NJPW POWER STRUGGLE ～SUPER Jr. TAG LEAGUE 2026～ (11/3/2026)",
+      "url": "https://www.dailymotion.com/video/xbtbcne",
+      "platform": "dailymotion",
+      "videoId": "xbtbcne",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1520,
+      "scope": "match"
+    },
+    {
+      "title": "OSKAR & Yuto-Ice vs. Callum Newman & Will Ospreay - IWGP Tag Team Championship Match: NJPW POWER STRUGGLE ～SUPER Jr. TAG LEAGUE 2026～ (11/3/2026)",
+      "url": "https://www.dailymotion.com/video/xbtbc5u",
+      "platform": "dailymotion",
+      "videoId": "xbtbc5u",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1818,
+      "scope": "match"
+    },
+    {
+      "title": "Boltin Oleg vs. Yota Tsuji vs. Kenny Omega - Special Three Way Match: NJPW POWER STRUGGLE ～SUPER Jr. TAG LEAGUE 2026～ (11/3/2026)",
+      "url": "https://www.dailymotion.com/video/xbtb64q",
+      "platform": "dailymotion",
+      "videoId": "xbtb64q",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1418,
+      "scope": "match"
+    },
+    {
+      "title": "Saya Iida & Utami Hayashishita vs. Dark Silueta & Valkyria - Blue Goddess Official Match: 16th Goddesses of STARDOM Tag League Opening Match (11/1/2026)",
+      "url": "https://www.dailymotion.com/video/xbst9wa",
+      "platform": "dailymotion",
+      "videoId": "xbst9wa",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 967,
+      "scope": "match"
+    },
+    {
+      "title": "Natsupoi vs. Koguma vs. Yuria Hime - 3-Way Match: 16th Goddesses of STARDOM Tag League Opening Match (11/1/2026)",
+      "url": "https://www.dailymotion.com/video/xbst9we",
+      "platform": "dailymotion",
+      "videoId": "xbst9we",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 549,
+      "scope": "match"
+    },
+    {
+      "title": "Hazuki, Rian, & Mato Hamabe vs. Konami, Rina, & Bea Priestley - 6-Woman Tag Team Match: 16th Goddesses of STARDOM Tag League Opening Match (11/1/2026)",
+      "url": "https://www.dailymotion.com/video/xbst9fi",
+      "platform": "dailymotion",
+      "videoId": "xbst9fi",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 796,
+      "scope": "match"
+    },
+    {
+      "title": "Hina & Lady C vs. Ranna Yagami & Akira Tetsu - Blue Goddess Official Match: 16th Goddesses of STARDOM Tag League Opening Match (11/1/2026)",
+      "url": "https://www.dailymotion.com/video/xbst9fm",
+      "platform": "dailymotion",
+      "videoId": "xbst9fm",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 966,
+      "scope": "match"
+    },
+    {
+      "title": "Mei Seira & Ema Maishima vs. Starlight Kid & Maki Itoh - Red Goddess Official Match: 16th Goddesses of STARDOM Tag League Opening Match (11/1/2026)",
+      "url": "https://www.dailymotion.com/video/xbst8fq",
+      "platform": "dailymotion",
+      "videoId": "xbst8fq",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 964,
+      "scope": "match"
+    },
+    {
+      "title": "Suzu Suzuki & Rina Yamashita vs. Natsuko Tora & Ruaka - Blue Goddess Official Match: 16th Goddesses of STARDOM Tag League Opening Match (11/1/2026)",
+      "url": "https://www.dailymotion.com/video/xbst8fm",
+      "platform": "dailymotion",
+      "videoId": "xbst8fm",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1282,
+      "scope": "match"
+    },
+    {
+      "title": "Maika & HANAKO vs. Momo Watanabe & Saya Kamitani - Red Goddess Official Match: 16th Goddesses of STARDOM Tag League Opening Match (11/1/2026)",
+      "url": "https://www.dailymotion.com/video/xbst8fi",
+      "platform": "dailymotion",
+      "videoId": "xbst8fi",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1355,
+      "scope": "match"
+    },
+    {
+      "title": "Daiki Nagai & Titán vs. Dick Togo & SHO - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (11/1/2026)",
+      "url": "https://www.dailymotion.com/video/xbsshea",
+      "platform": "dailymotion",
+      "videoId": "xbsshea",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1177,
+      "scope": "match"
+    },
+    {
+      "title": "Gedo, Robbie X & Taiji Ishimori vs. Yujiro Takahashi, Yoshinobu Kanemaru & DOUKI - Six Man Tag Team Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (11/1/2026)",
+      "url": "https://www.dailymotion.com/video/xbssheu",
+      "platform": "dailymotion",
+      "videoId": "xbssheu",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 710,
+      "scope": "match"
+    },
+    {
+      "title": "Tatsuya Matsumoto, Kazuma Sumi & Ryusuke Taguchi vs. Taisei Nakahara, Nick Wayne & KUSHIDA - Six Man Tag Team Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (11/1/2026)",
+      "url": "https://www.dailymotion.com/video/xbsshei",
+      "platform": "dailymotion",
+      "videoId": "xbsshei",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 893,
+      "scope": "match"
+    },
+    {
+      "title": "Shota Umino, Masatora Yasuda & Místico vs. Yushin Hatazawa, KUUKAI & Master Wato - Six Man Tag Team Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (11/1/2026)",
+      "url": "https://www.dailymotion.com/video/xbsshem",
+      "platform": "dailymotion",
+      "videoId": "xbsshem",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 965,
+      "scope": "match"
+    },
+    {
+      "title": "Daiki Nagai & Titán vs. Dick Togo & SHO - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (11/1/2026)",
+      "url": "https://www.dailymotion.com/video/xbsshee",
+      "platform": "dailymotion",
+      "videoId": "xbsshee",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1169,
+      "scope": "match"
+    },
+    {
+      "title": "Hyo & YOH vs. Kosei Fujita & Robbie Eagles - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (11/1/2026)",
+      "url": "https://www.dailymotion.com/video/xbsshe6",
+      "platform": "dailymotion",
+      "videoId": "xbsshe6",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 2001,
+      "scope": "match"
+    },
+    {
+      "title": "Lee Johnson & Blake Christian vs. Jakob Austin Young & Francesco Akira - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (11/1/2026)",
+      "url": "https://www.dailymotion.com/video/xbssheq",
+      "platform": "dailymotion",
+      "videoId": "xbssheq",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1106,
+      "scope": "match"
+    },
+    {
+      "title": "Saori Anou & Aya Sakura vs. Bea Priestley & Saya Kamitani - Tag Team Match: STARDOM NIGHTER in KORAKUEN 2026 Oct.2 (10/27/2026)",
+      "url": "https://www.dailymotion.com/video/xbslcz6",
+      "platform": "dailymotion",
+      "videoId": "xbslcz6",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 981,
+      "scope": "match"
+    },
+    {
+      "title": "Ranna Yagami vs. Azusa Inaba - Future of STARDOM Title Match: STARDOM NIGHTER in KORAKUEN 2026 Oct.2 (10/27/2026)",
+      "url": "https://www.dailymotion.com/video/xbslbim",
+      "platform": "dailymotion",
+      "videoId": "xbslbim",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1528,
+      "scope": "match"
+    },
+    {
+      "title": "Starlight Kid & Natsupoi vs. Suzu Suzuki & Natsuko Tora - Tag Team Match: STARDOM NIGHTER in KORAKUEN 2026 Oct.2 (10/27/2026)",
+      "url": "https://www.dailymotion.com/video/xbslbii",
+      "platform": "dailymotion",
+      "videoId": "xbslbii",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1827,
+      "scope": "match"
+    },
+    {
+      "title": "Tatsuya Matsumoto, Hyo & YOH vs. Hartley Jackson, Kosei Fujita & Robbie Eagles - Six Man Tag Team Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/31/2026)",
+      "url": "https://www.dailymotion.com/video/xbsl5wu",
+      "platform": "dailymotion",
+      "videoId": "xbsl5wu",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1188,
+      "scope": "match"
+    },
+    {
+      "title": "Taisei Nakahara, Satoshi Kojima, Yuya Uemura & Taichi vs. Toru Yano, Shota Umino, Boltin Oleg & Aaron Wolf - Eight Man Tag Team Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/31/2026)",
+      "url": "https://www.dailymotion.com/video/xbsl5wy",
+      "platform": "dailymotion",
+      "videoId": "xbsl5wy",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1088,
+      "scope": "match"
+    },
+    {
+      "title": "Yushin Hatazawa, Lee Johnson & Blake Christian vs. Zane Jay, Jakob Austin Young & Francesco Akira - Six Man Tag Team Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/31/2026)",
+      "url": "https://www.dailymotion.com/video/xbsl5wq",
+      "platform": "dailymotion",
+      "videoId": "xbsl5wq",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 902,
+      "scope": "match"
+    },
+    {
+      "title": "Gedo, Daiki Nagai & Titán vs. Yujiro Takahashi, Dick Togo & SHO - Six Man Tag Team Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/31/2026)",
+      "url": "https://www.dailymotion.com/video/xbsl5wa",
+      "platform": "dailymotion",
+      "videoId": "xbsl5wa",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 942,
+      "scope": "match"
+    },
+    {
+      "title": "Masatora Yasuda & Místico vs. Kazuma Sumi & Ryusuke Taguchi - Super Jr. Tag League 2026 Block A Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/31/2026)",
+      "url": "https://www.dailymotion.com/video/xbsl5wi",
+      "platform": "dailymotion",
+      "videoId": "xbsl5wi",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1150,
+      "scope": "match"
+    },
+    {
+      "title": "Nick Wayne & KUSHIDA vs. Robbie X & Taiji Ishimori - Super Jr. Tag League 2026 Block A Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/31/2026)",
+      "url": "https://www.dailymotion.com/video/xbsl5wm",
+      "platform": "dailymotion",
+      "videoId": "xbsl5wm",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1367,
+      "scope": "match"
+    },
+    {
+      "title": "KUUKAI & Master Wato vs. Yoshinobu Kanemaru & DOUKI - Super Jr. Tag League 2026 Block A Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/31/2026)",
+      "url": "https://www.dailymotion.com/video/xbsl5we",
+      "platform": "dailymotion",
+      "videoId": "xbsl5we",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1169,
       "scope": "match"
     },
     {
@@ -20816,6 +22345,546 @@
       "videoId": "x1u8ek",
       "origin": "Dailymotion pesquisa",
       "duration": 701,
+      "scope": "unknown"
+    },
+    {
+      "title": "Dead Clowns (2003) Part 1/13",
+      "url": "https://www.dailymotion.com/video/xee2gi",
+      "platform": "dailymotion",
+      "videoId": "xee2gi",
+      "origin": "Dailymotion pesquisa",
+      "duration": 39,
+      "scope": "unknown"
+    },
+    {
+      "title": "Dead Infection - Live at  Extreme 2003",
+      "url": "https://www.dailymotion.com/video/x7n8in",
+      "platform": "dailymotion",
+      "videoId": "x7n8in",
+      "origin": "Dailymotion pesquisa",
+      "duration": 585,
+      "scope": "unknown"
+    },
+    {
+      "title": "Evil Dead, la comédie musicale (2003)",
+      "url": "https://www.dailymotion.com/video/x4hmtow",
+      "platform": "dailymotion",
+      "videoId": "x4hmtow",
+      "origin": "Dailymotion pesquisa",
+      "duration": 300,
+      "scope": "unknown"
+    },
+    {
+      "title": "HOT TENSION - HELIOS DEAD sur PFM (28 décembre 2003)",
+      "url": "https://www.dailymotion.com/video/xzt8u1",
+      "platform": "dailymotion",
+      "videoId": "xzt8u1",
+      "origin": "Dailymotion pesquisa",
+      "duration": 232,
+      "scope": "unknown"
+    },
+    {
+      "title": "Texas Chainsaw Massacre (2003 Reboot) KILL COUNT by Dead Meat REACTION [T-Bear The DJ Reupload #1]",
+      "url": "https://www.dailymotion.com/video/x7x6tbm",
+      "platform": "dailymotion",
+      "videoId": "x7x6tbm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1710,
+      "scope": "unknown"
+    },
+    {
+      "title": "Génération Dancehall -  Lotsy / Bad Boy Ghetto Dance",
+      "url": "https://www.dailymotion.com/video/x2y3xs",
+      "platform": "dailymotion",
+      "videoId": "x2y3xs",
+      "origin": "Dailymotion pesquisa",
+      "duration": 197,
+      "scope": "unknown"
+    },
+    {
+      "title": "CM Punk SCREWED! WWE Promotion DEAD? Real Reason AEW Stars Left! | WrestleTalk",
+      "url": "https://www.dailymotion.com/video/x9bjsg8",
+      "platform": "dailymotion",
+      "videoId": "x9bjsg8",
+      "origin": "Dailymotion pesquisa",
+      "duration": 612,
+      "scope": "unknown"
+    },
+    {
+      "title": "Warren Zevon — Wanted Dead Or Alive 1970 (USA, Psychedelic,Blues Rock)",
+      "url": "https://www.dailymotion.com/video/x9k2ua4",
+      "platform": "dailymotion",
+      "videoId": "x9k2ua4",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1881,
+      "scope": "unknown"
+    },
+    {
+      "title": "The Insane Speed of the Black Death...",
+      "url": "https://www.dailymotion.com/video/xatvea6",
+      "platform": "dailymotion",
+      "videoId": "xatvea6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1121,
+      "scope": "unknown"
+    },
+    {
+      "title": "Top 3 Richest and Successful College Dropouts, Bill Gates/Steve Jobs/Mark Zuckerberg",
+      "url": "https://www.dailymotion.com/video/x6hr6os",
+      "platform": "dailymotion",
+      "videoId": "x6hr6os",
+      "origin": "Dailymotion pesquisa",
+      "duration": 369,
+      "scope": "unknown"
+    },
+    {
+      "title": "Josh Barnett vs. Yoshiki Takahashi",
+      "url": "https://www.dailymotion.com/video/x1cduh",
+      "platform": "dailymotion",
+      "videoId": "x1cduh",
+      "origin": "Dailymotion pesquisa",
+      "duration": 911,
+      "scope": "match"
+    },
+    {
+      "title": "Kenta Kobashi vs. Masahiro Chono - NJPW 5/2/03",
+      "url": "https://www.dailymotion.com/video/x1a59iu",
+      "platform": "dailymotion",
+      "videoId": "x1a59iu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2413,
+      "scope": "match"
+    },
+    {
+      "title": "Tsuyoshi Kohsaka  v Yoshihiro Takayama",
+      "url": "https://www.dailymotion.com/video/x6lfikq",
+      "platform": "dailymotion",
+      "videoId": "x6lfikq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1303,
+      "scope": "unknown"
+    },
+    {
+      "title": "NJPW 05-02-2003 Kobashi versus Chono GHC Championship-2",
+      "url": "https://www.dailymotion.com/video/x7ig56",
+      "platform": "dailymotion",
+      "videoId": "x7ig56",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1026,
+      "scope": "match"
+    },
+    {
+      "title": "King of Colosseum II | Vansack Acid vs Mitsu Hirai Jr",
+      "url": "https://www.dailymotion.com/video/x9kaps6",
+      "platform": "dailymotion",
+      "videoId": "x9kaps6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 538,
+      "scope": "match"
+    },
+    {
+      "title": "NJPW 1982 08 05 Dynamite Kid vs. Tiger Mask",
+      "url": "https://www.dailymotion.com/video/x9ic0n6",
+      "platform": "dailymotion",
+      "videoId": "x9ic0n6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1029,
+      "scope": "match"
+    },
+    {
+      "title": "Crazy Dogs (Enson Inoue, Hiro Saito, Michiyoshi Ohara & Tatsutoshi Goto) vs. Makai Club (Kazunari Murakami, Makai #1, Ryushi Yanagisawa & Tadao Yasuda) (w/Kantaro Hoshino) - NJPW Hyper Battle 2003 Day 4",
+      "url": "https://www.dailymotion.com/video/x6omcf0",
+      "platform": "dailymotion",
+      "videoId": "x6omcf0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1003,
+      "scope": "match"
+    },
+    {
+      "title": "Infernal Affairs II 無間道II (2003) - Graveyard / Cemetery Scene (HD)",
+      "url": "https://www.dailymotion.com/video/x2y8zda",
+      "platform": "dailymotion",
+      "videoId": "x2y8zda",
+      "origin": "Dailymotion pesquisa",
+      "duration": 285,
+      "scope": "unknown"
+    },
+    {
+      "title": "Cyberlan Arena II - Un joueur sur Unreal",
+      "url": "https://www.dailymotion.com/video/x36d81",
+      "platform": "dailymotion",
+      "videoId": "x36d81",
+      "origin": "Dailymotion pesquisa",
+      "duration": 29,
+      "scope": "unknown"
+    },
+    {
+      "title": "Bad Boys II (2003) - Haitian Gang Shootout Scene (210)  Movieclips",
+      "url": "https://www.dailymotion.com/video/x78htxm",
+      "platform": "dailymotion",
+      "videoId": "x78htxm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 207,
+      "scope": "unknown"
+    },
+    {
+      "title": "Smakosz 2 (Jeepers Creepers II) - 2003 - zwiastun - HardSubPL",
+      "url": "https://www.dailymotion.com/video/x306er4",
+      "platform": "dailymotion",
+      "videoId": "x306er4",
+      "origin": "Dailymotion pesquisa",
+      "duration": 128,
+      "scope": "unknown"
+    },
+    {
+      "title": "Contrato Secreto do Meu Crush II Filme completo",
+      "url": "https://www.dailymotion.com/video/xbyt78u",
+      "platform": "dailymotion",
+      "videoId": "xbyt78u",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2577,
+      "scope": "unknown"
+    },
+    {
+      "title": "Contrato Secreto do Meu Crush II Filme completo 2026",
+      "url": "https://www.dailymotion.com/video/xbywb0i",
+      "platform": "dailymotion",
+      "videoId": "xbywb0i",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2577,
+      "scope": "unknown"
+    },
+    {
+      "title": "Contrato Secreto do Meu Crush II PTBR",
+      "url": "https://www.dailymotion.com/video/xbzhty6",
+      "platform": "dailymotion",
+      "videoId": "xbzhty6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2577,
+      "scope": "unknown"
+    },
+    {
+      "title": "101 Dalmatians II Patch's London Adventure (2002 and 2003) VHS previews",
+      "url": "https://www.dailymotion.com/video/x6ixjty",
+      "platform": "dailymotion",
+      "videoId": "x6ixjty",
+      "origin": "Dailymotion pesquisa",
+      "duration": 588,
+      "scope": "unknown"
+    },
+    {
+      "title": "Best of Nick Bockwinkel Volume 2",
+      "url": "https://www.dailymotion.com/video/x56c87s",
+      "platform": "dailymotion",
+      "videoId": "x56c87s",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3504,
+      "scope": "unknown"
+    },
+    {
+      "title": "Candy Crush Soda Level 2003",
+      "url": "https://www.dailymotion.com/video/x6clhce",
+      "platform": "dailymotion",
+      "videoId": "x6clhce",
+      "origin": "Dailymotion pesquisa",
+      "duration": 169,
+      "scope": "unknown"
+    },
+    {
+      "title": "Apocalyptica - Toreador II (rock im park 2003)",
+      "url": "https://www.dailymotion.com/video/x3pg6x",
+      "platform": "dailymotion",
+      "videoId": "x3pg6x",
+      "origin": "Dailymotion pesquisa",
+      "duration": 210,
+      "scope": "unknown"
+    },
+    {
+      "title": "2003 World Rowing Cup II - Munich (GER) - Full program",
+      "url": "https://www.dailymotion.com/video/x8ca0hi",
+      "platform": "dailymotion",
+      "videoId": "x8ca0hi",
+      "origin": "Dailymotion pesquisa",
+      "duration": 14168,
+      "scope": "unknown"
+    },
+    {
+      "title": "Osaka Pro Saturday Night Story (05-28-05)",
+      "url": "https://www.dailymotion.com/video/x7agctv",
+      "platform": "dailymotion",
+      "videoId": "x7agctv",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3480,
+      "scope": "unknown"
+    },
+    {
+      "title": "Used Bike Heaven: Ep. 33",
+      "url": "https://www.dailymotion.com/video/x6ipkpe",
+      "platform": "dailymotion",
+      "videoId": "x6ipkpe",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1344,
+      "scope": "unknown"
+    },
+    {
+      "title": "Used Bike Heaven: Ep. 34",
+      "url": "https://www.dailymotion.com/video/x6ipkpl",
+      "platform": "dailymotion",
+      "videoId": "x6ipkpl",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1354,
+      "scope": "unknown"
+    },
+    {
+      "title": "Pugma-Ho! — Pugma-Ho! 1969-2004 (UK, Heavy Psychedelic-Hard Rock)",
+      "url": "https://www.dailymotion.com/video/xa3c2g4",
+      "platform": "dailymotion",
+      "videoId": "xa3c2g4",
+      "origin": "Dailymotion pesquisa",
+      "duration": 4649,
+      "scope": "unknown"
+    },
+    {
+      "title": "Japan According to Omen 44,Dj Tomo a.k.a Ta-mu",
+      "url": "https://www.dailymotion.com/video/x5crnnc",
+      "platform": "dailymotion",
+      "videoId": "x5crnnc",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3313,
+      "scope": "unknown"
+    },
+    {
+      "title": "小林麻美 (Asami Kobayashi) - 01 - 1973 - 落葉のメロディー (Melody of Deciduous Leaves) [full album]",
+      "url": "https://www.dailymotion.com/video/x6kx36t",
+      "platform": "dailymotion",
+      "videoId": "x6kx36t",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2053,
+      "scope": "unknown"
+    },
+    {
+      "title": "Adventures In Odyssey - 08. Go West, Young Man 1995 (Unofficial Soundtrack)",
+      "url": "https://www.dailymotion.com/video/x8zwrfo",
+      "platform": "dailymotion",
+      "videoId": "x8zwrfo",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1680,
+      "scope": "unknown"
+    },
+    {
+      "title": "Adventures In Odyssey - 03.  A Fine Feathered Frenzy 1992 (Unofficial Soundtrack)",
+      "url": "https://www.dailymotion.com/video/x8zql02",
+      "platform": "dailymotion",
+      "videoId": "x8zql02",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1470,
+      "scope": "unknown"
+    },
+    {
+      "title": "Adventures In Odyssey - 13. Baby Daze 1998 (Unofficial Soundtrack)",
+      "url": "https://www.dailymotion.com/video/x8zwtja",
+      "platform": "dailymotion",
+      "videoId": "x8zwtja",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1620,
+      "scope": "unknown"
+    },
+    {
+      "title": "3 Histoires SORDIDES : Elisa Lam / Ed Gein / Les Silent Twins",
+      "url": "https://www.dailymotion.com/video/x8naye3",
+      "platform": "dailymotion",
+      "videoId": "x8naye3",
+      "origin": "Dailymotion pesquisa",
+      "duration": 670,
+      "scope": "unknown"
+    },
+    {
+      "title": "Flying Movie Montage",
+      "url": "https://www.dailymotion.com/video/x1qt8kp",
+      "platform": "dailymotion",
+      "videoId": "x1qt8kp",
+      "origin": "Dailymotion pesquisa",
+      "duration": 310,
+      "scope": "unknown"
+    },
+    {
+      "title": "See the Different styles of Animals hunting , wild dogs crocodile,Bird, lion",
+      "url": "https://www.dailymotion.com/video/x8a1fl3",
+      "platform": "dailymotion",
+      "videoId": "x8a1fl3",
+      "origin": "Dailymotion pesquisa",
+      "duration": 622,
+      "scope": "unknown"
+    },
+    {
+      "title": "20 heures le journal : [émission du 2 Mai 2003]",
+      "url": "https://www.dailymotion.com/video/xfbzo4",
+      "platform": "dailymotion",
+      "videoId": "xfbzo4",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2590,
+      "scope": "unknown"
+    },
+    {
+      "title": "20 heures le journal : [émission du 5 Février 2003]",
+      "url": "https://www.dailymotion.com/video/xfc44e",
+      "platform": "dailymotion",
+      "videoId": "xfc44e",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2518,
+      "scope": "unknown"
+    },
+    {
+      "title": "Amy Jackson Deepika Padukone is my ultimate girl crush (02-10-2015)",
+      "url": "https://www.dailymotion.com/video/x38cvqv",
+      "platform": "dailymotion",
+      "videoId": "x38cvqv",
+      "origin": "Dailymotion pesquisa",
+      "duration": 202,
+      "scope": "unknown"
+    },
+    {
+      "title": "Opening to Blue Crush 2003 DVD Australia",
+      "url": "https://www.dailymotion.com/video/xaz82ra",
+      "platform": "dailymotion",
+      "videoId": "xaz82ra",
+      "origin": "Dailymotion pesquisa",
+      "duration": 87,
+      "scope": "unknown"
+    },
+    {
+      "title": "France-Finlande Championnat d'Europe d'ultimate frisbee 2003",
+      "url": "https://www.dailymotion.com/video/x6oll9",
+      "platform": "dailymotion",
+      "videoId": "x6oll9",
+      "origin": "Dailymotion pesquisa",
+      "duration": 575,
+      "scope": "unknown"
+    },
+    {
+      "title": "Crushed! Fifa 14 WC Ultimate Team",
+      "url": "https://www.dailymotion.com/video/x3vineo",
+      "platform": "dailymotion",
+      "videoId": "x3vineo",
+      "origin": "Dailymotion pesquisa",
+      "duration": 194,
+      "scope": "unknown"
+    },
+    {
+      "title": "JOIN: Search for the Ultimate Campus Crush",
+      "url": "https://www.dailymotion.com/video/x2qcdjb",
+      "platform": "dailymotion",
+      "videoId": "x2qcdjb",
+      "origin": "Dailymotion pesquisa",
+      "duration": 684,
+      "scope": "unknown"
+    },
+    {
+      "title": "Satisfying video | Crushing Everything Ultimate Hydraulic Press Satisfaction",
+      "url": "https://www.dailymotion.com/video/x8mpolc",
+      "platform": "dailymotion",
+      "videoId": "x8mpolc",
+      "origin": "Dailymotion pesquisa",
+      "duration": 882,
+      "scope": "unknown"
+    },
+    {
+      "title": "TiktoClock: Jayson Gainza, ultimate crush si Eula Valdez!",
+      "url": "https://www.dailymotion.com/video/xbsvv6i",
+      "platform": "dailymotion",
+      "videoId": "xbsvv6i",
+      "origin": "Dailymotion pesquisa",
+      "duration": 462,
+      "scope": "unknown"
+    },
+    {
+      "title": "Elephant Watermelon Feast - Ultimate Crushing & Eating ASMR Satisfaction 🐘🍉",
+      "url": "https://www.dailymotion.com/video/x9sd1b4",
+      "platform": "dailymotion",
+      "videoId": "x9sd1b4",
+      "origin": "Dailymotion pesquisa",
+      "duration": 82,
+      "scope": "unknown"
+    },
+    {
+      "title": "Hydraulic Press Crushing Foam Castle 🏰💥 Ultimate Compression Test",
+      "url": "https://www.dailymotion.com/video/xahg86u",
+      "platform": "dailymotion",
+      "videoId": "xahg86u",
+      "origin": "Dailymotion pesquisa",
+      "duration": 8,
+      "scope": "unknown"
+    },
+    {
+      "title": "2003 Subaru Impreza STi - The Ultimate Practical High Performance Car?",
+      "url": "https://www.dailymotion.com/video/x6ipxhf",
+      "platform": "dailymotion",
+      "videoId": "x6ipxhf",
+      "origin": "Dailymotion pesquisa",
+      "duration": 138,
+      "scope": "unknown"
+    },
+    {
+      "title": "Ultimate Best of Ratatat / 2003-2012 / HQ Audio quality (1080p)",
+      "url": "https://www.dailymotion.com/video/x2as3ha",
+      "platform": "dailymotion",
+      "videoId": "x2as3ha",
+      "origin": "Dailymotion pesquisa",
+      "duration": 7597,
+      "scope": "unknown"
+    },
+    {
+      "title": "\"Ultimate Hydraulic Press ASMR: Satisfying Crushing Sounds You Can't Miss!\"",
+      "url": "https://www.dailymotion.com/video/x9hix18",
+      "platform": "dailymotion",
+      "videoId": "x9hix18",
+      "origin": "Dailymotion pesquisa",
+      "duration": 43,
+      "scope": "unknown"
+    },
+    {
+      "title": "TiktoClock: Myrtle Sarrosa, sino ang ULTIMATE CRUSH na news anchor?",
+      "url": "https://www.dailymotion.com/video/x8r3zqh",
+      "platform": "dailymotion",
+      "videoId": "x8r3zqh",
+      "origin": "Dailymotion pesquisa",
+      "duration": 214,
+      "scope": "unknown"
+    },
+    {
+      "title": "💥 HYDRAULIC PRESS VS KNIGHT! Can Armor Survive the Ultimate Crush?",
+      "url": "https://www.dailymotion.com/video/xaa3p7a",
+      "platform": "dailymotion",
+      "videoId": "xaa3p7a",
+      "origin": "Dailymotion pesquisa",
+      "duration": 8,
+      "scope": "match"
+    },
+    {
+      "title": "VLADIMIR BOCHKARYOV WORLD CHAMPION GRECO-ROMAN VETERAN WRESTLING UKRAINE 2003",
+      "url": "https://www.dailymotion.com/video/xqluob",
+      "platform": "dailymotion",
+      "videoId": "xqluob",
+      "origin": "Dailymotion pesquisa",
+      "duration": 676,
+      "scope": "unknown"
+    },
+    {
+      "title": "2003-01-04 - Yuji Nagata vs. Josh Barnett",
+      "url": "https://www.dailymotion.com/video/x2dgbqu",
+      "platform": "dailymotion",
+      "videoId": "x2dgbqu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 866,
+      "scope": "match"
+    },
+    {
+      "title": "2003/01/04 Bruel : Entre Deux (France 2)",
+      "url": "https://www.dailymotion.com/video/x3s3347",
+      "platform": "dailymotion",
+      "videoId": "x3s3347",
+      "origin": "Dailymotion pesquisa",
+      "duration": 801,
       "scope": "unknown"
     }
   ],
