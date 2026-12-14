@@ -17636,6 +17636,25 @@
       "lastSeenAt": "2026-12-05T23:07:10Z"
     },
     {
+      "videoId": "18230470052390",
+      "platform": "okru",
+      "url": "https://ok.ru/video/18230470052390",
+      "title": "View",
+      "duration": "",
+      "durationSeconds": 0,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-14T16:44:27Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/i?r=BDFSTM1h2o92P_v-s8DgGlgYsPfTMHbnT7qMkvMejr3NanzHHQ1xoPo3OafJCqNvyZQ&fn=external_8",
+      "context": "33:14Playback will start in 0 secЗАЙЧИК: ПОКА ТЫ РЯДОМ. ОБЗОР МОДА.1 view",
+      "origin": "okru-oborona-reper",
+      "sourceProfiles": [
+        "okru-oborona-reper"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
       "videoId": "18251981458016",
       "platform": "okru",
       "url": "https://ok.ru/video/18251981458016",
