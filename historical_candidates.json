@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-14T14:26:43.774495+00:00",
-  "cursor": 15,
+  "generatedAt": "2026-12-15T12:04:50.422712+00:00",
+  "cursor": 16,
   "done": [
     "njpw|1989",
     "njpw|1990",
@@ -16,14 +16,15 @@
     "njpw|2000",
     "njpw|2001",
     "njpw|2002",
-    "njpw|2003"
+    "njpw|2003",
+    "njpw|2004"
   ],
   "progress": {
-    "processed": 15,
+    "processed": 16,
     "total": 104,
     "lastGroup": [
       "njpw",
-      "2003"
+      "2004"
     ]
   },
   "warnings": [],
@@ -377,12 +378,40 @@
       "title": "Wrestling World",
       "company": "njpw",
       "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:2004-11-13:toukon-festival",
+      "date": "2004-11-13",
+      "title": "Toukon Festival",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:2004-05-03:nexess",
+      "date": "2004-05-03",
+      "title": "Nexess",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:2004-03-28:king-of-sports",
+      "date": "2004-03-28",
+      "title": "King of Sports",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:2004-01-04:wrestling-world",
+      "date": "2004-01-04",
+      "title": "Wrestling World",
+      "company": "njpw",
+      "candidates": []
     }
   ],
   "references": [],
   "dailyPages": {
     "njpw_fan": 5,
-    "SenorLARIATO": 4,
+    "SenorLARIATO": 5,
     "lapida_ph": 4,
     "braunnnie": 4
   },
@@ -2828,6 +2857,456 @@
         "origin": "Dailymotion SenorLARIATO",
         "duration": 1637,
         "scope": "match"
+      },
+      {
+        "title": "06. Akiyama, Shiozaki & Aoki vs Suwama, Hayashi & Kondo - (NOAH 06/03/12)",
+        "url": "https://www.dailymotion.com/video/xrvlu3",
+        "platform": "dailymotion",
+        "videoId": "xrvlu3",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1918,
+        "scope": "match"
+      },
+      {
+        "title": "05. Marufuji & Yone vs Nagata & Inoue - (NOAH 06/03/12)",
+        "url": "https://www.dailymotion.com/video/xrvlsi",
+        "platform": "dailymotion",
+        "videoId": "xrvlsi",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1578,
+        "scope": "match"
+      },
+      {
+        "title": "04. Sasaki, Miyahara & Kajiwara vs Takayama, Maybach & Genba - (NOAH 06/03/12)",
+        "url": "https://www.dailymotion.com/video/xrvldr",
+        "platform": "dailymotion",
+        "videoId": "xrvldr",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1130,
+        "scope": "match"
+      },
+      {
+        "title": "03. Nicholls & Haste vs Strong & Gallows - (NOAH 06/03/12)",
+        "url": "https://www.dailymotion.com/video/xrvld1",
+        "platform": "dailymotion",
+        "videoId": "xrvld1",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 774,
+        "scope": "match"
+      },
+      {
+        "title": "02. Ishimori & Marvin vs Suzuki & Aoyagi - (NOAH 06/03/12)",
+        "url": "https://www.dailymotion.com/video/xrvkw2",
+        "platform": "dailymotion",
+        "videoId": "xrvkw2",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 920,
+        "scope": "match"
+      },
+      {
+        "title": "01. Katsuhiko Nakajima vs Bobby Fish - (NOAH 06/03/12)",
+        "url": "https://www.dailymotion.com/video/xrvkok",
+        "platform": "dailymotion",
+        "videoId": "xrvkok",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1013,
+        "scope": "match"
+      },
+      {
+        "title": "04. Toshiaki Kawada (c) vs Kenta Kobashi - (AJPW 01/19/95)",
+        "url": "https://www.dailymotion.com/video/xrqfc9",
+        "platform": "dailymotion",
+        "videoId": "xrqfc9",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 3583,
+        "scope": "match"
+      },
+      {
+        "title": "03. Baba, Tsuruta & Misawa vs Akiyama, Omori & Honda - (AJPW 01/19/95)",
+        "url": "https://www.dailymotion.com/video/xrqf1d",
+        "platform": "dailymotion",
+        "videoId": "xrqf1d",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1143,
+        "scope": "match"
+      },
+      {
+        "title": "02. Hansen, Furnas & Kroffat vs Williams, Ace & Smith - (AJPW 01/19/95)",
+        "url": "https://www.dailymotion.com/video/xrqerk",
+        "platform": "dailymotion",
+        "videoId": "xrqerk",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 869,
+        "scope": "match"
+      },
+      {
+        "title": "01. Tommy Dreamer vs Akira Taue - (AJPW 01/19/95)",
+        "url": "https://www.dailymotion.com/video/xrqeqi",
+        "platform": "dailymotion",
+        "videoId": "xrqeqi",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 486,
+        "scope": "match"
+      },
+      {
+        "title": "05. Harada, Kotoge & Tadasuke vs Buffalo, Billy Ken & Tigers Mask - (OSAKA 04/29/12)",
+        "url": "https://www.dailymotion.com/video/xrpp9p",
+        "platform": "dailymotion",
+        "videoId": "xrpp9p",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 2652,
+        "scope": "match"
+      },
+      {
+        "title": "04. Ebessan III (c) vs Kuishinbo Kamen vs Kikutaro - (OSAKA 04/29/12)",
+        "url": "https://www.dailymotion.com/video/xrpp20",
+        "platform": "dailymotion",
+        "videoId": "xrpp20",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 2199,
+        "scope": "match"
+      },
+      {
+        "title": "03. Kuuga, Hideyoshi & Masamune vs Fujiwara, Chul & Mihara - (OSAKA 04/29/12)",
+        "url": "https://www.dailymotion.com/video/xrpodi",
+        "platform": "dailymotion",
+        "videoId": "xrpodi",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1105,
+        "scope": "match"
+      },
+      {
+        "title": "01. Tsubasa, Zeus & Setoguchi vs Orochi, HAYATA & Spider J - (OSAKA 04/29/12)",
+        "url": "https://www.dailymotion.com/video/xrpnzs",
+        "platform": "dailymotion",
+        "videoId": "xrpnzs",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 867,
+        "scope": "match"
+      },
+      {
+        "title": "01. Nao Komatsu vs Leon - (OZ 04/07/12)",
+        "url": "https://www.dailymotion.com/video/xragw8",
+        "platform": "dailymotion",
+        "videoId": "xragw8",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 384,
+        "scope": "match"
+      },
+      {
+        "title": "08. Takeshi Morishima (c) vs Maybach Taniguchi - (NOAH 05/09/12)",
+        "url": "https://www.dailymotion.com/video/xraf02",
+        "platform": "dailymotion",
+        "videoId": "xraf02",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 2418,
+        "scope": "match"
+      },
+      {
+        "title": "07. Katsuhiko Nakajima (c) vs Yoshinobu Kanemaru - (NOAH 05/09/12)",
+        "url": "https://www.dailymotion.com/video/xraexr",
+        "platform": "dailymotion",
+        "videoId": "xraexr",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1448,
+        "scope": "match"
+      },
+      {
+        "title": "06. Jun Akiyama vs Mohammed Yone - (NOAH 05/09/12)",
+        "url": "https://www.dailymotion.com/video/xraeo8",
+        "platform": "dailymotion",
+        "videoId": "xraeo8",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 948,
+        "scope": "match"
+      },
+      {
+        "title": "05. Naomichi Marufuji vs Akitoshi Saito - (NOAH 05/09/12)",
+        "url": "https://www.dailymotion.com/video/xrael0",
+        "platform": "dailymotion",
+        "videoId": "xrael0",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1180,
+        "scope": "match"
+      },
+      {
+        "title": "04. Shiozaki, Suzuki & Aoki vs Ohtani, Hidaka & Hashimoto - (NOAH 05/09/12)",
+        "url": "https://www.dailymotion.com/video/xrae8j",
+        "platform": "dailymotion",
+        "videoId": "xrae8j",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1565,
+        "scope": "match"
+      },
+      {
+        "title": "03. Sasaki & Miyahara vs Takayama & Genba - (NOAH 05/09/12)",
+        "url": "https://www.dailymotion.com/video/xrae7i",
+        "platform": "dailymotion",
+        "videoId": "xrae7i",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 701,
+        "scope": "match"
+      },
+      {
+        "title": "02. Marvin & Ishimori vs Nicholls & Haste - (NOAH 05/09/12)",
+        "url": "https://www.dailymotion.com/video/xrae0j",
+        "platform": "dailymotion",
+        "videoId": "xrae0j",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 906,
+        "scope": "match"
+      },
+      {
+        "title": "01. Atsushi Kotoge vs Zack Sabre Jr. - (NOAH 05/09/12)",
+        "url": "https://www.dailymotion.com/video/xradwd",
+        "platform": "dailymotion",
+        "videoId": "xradwd",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 764,
+        "scope": "match"
+      },
+      {
+        "title": "01. Osamu Nishimura vs Yasufume Nakanoue - (AJPW 05/07/12)",
+        "url": "https://www.dailymotion.com/video/xqp891",
+        "platform": "dailymotion",
+        "videoId": "xqp891",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 391,
+        "scope": "match"
+      },
+      {
+        "title": "08. Abdullah Kobayashi (c) vs Shuji Ishikawa - (BJW 05/05/12)",
+        "url": "https://www.dailymotion.com/video/xqmwuf",
+        "platform": "dailymotion",
+        "videoId": "xqmwuf",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 2712,
+        "scope": "match"
+      },
+      {
+        "title": "07. Yoshihito Sasaki vs Big Van Walter - (BJW 05/05/12)",
+        "url": "https://www.dailymotion.com/video/xqmwo6",
+        "platform": "dailymotion",
+        "videoId": "xqmwo6",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1663,
+        "scope": "match"
+      },
+      {
+        "title": "06. Sekimoto & Okabayashi (c) vs The Brahman Brothers - (BJW 05/05/12)",
+        "url": "https://www.dailymotion.com/video/xqmw7d",
+        "platform": "dailymotion",
+        "videoId": "xqmw7d",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 2020,
+        "scope": "match"
+      },
+      {
+        "title": "04. Numazawa, Miyamoto & Kodaka vs Takeda, Inematsu & Shinobu",
+        "url": "https://www.dailymotion.com/video/xqmvri",
+        "platform": "dailymotion",
+        "videoId": "xqmvri",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1085,
+        "scope": "match"
+      },
+      {
+        "title": "03. Shinya Ishikawa vs Osamu Nishimura - (BJW 05/05/12)",
+        "url": "https://www.dailymotion.com/video/xqmvq1",
+        "platform": "dailymotion",
+        "videoId": "xqmvq1",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1172,
+        "scope": "match"
+      },
+      {
+        "title": "02. Oishi, Asahi & Okimoto vs Shimizu, Ogawauchi & Amigo - (BJW 05/05/12)",
+        "url": "https://www.dailymotion.com/video/xqmvnp",
+        "platform": "dailymotion",
+        "videoId": "xqmvnp",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 647,
+        "scope": "match"
+      },
+      {
+        "title": "01. K. Hashimoto, Tsukamoto & Otani vs D. Hashimoto, Ueda & Primo - (BJW 05/05/12)",
+        "url": "https://www.dailymotion.com/video/xqmvbs",
+        "platform": "dailymotion",
+        "videoId": "xqmvbs",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1309,
+        "scope": "match"
+      },
+      {
+        "title": "08. GLOBAL TAG LEAGUE 2012 - FINAL - (NOAH 04/29/12)",
+        "url": "https://www.dailymotion.com/video/xqmryy",
+        "platform": "dailymotion",
+        "videoId": "xqmryy",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1842,
+        "scope": "unknown"
+      },
+      {
+        "title": "07. Akiyama & Saito vs Yone & Marufuji - (NOAH 04/29/12)",
+        "url": "https://www.dailymotion.com/video/xqmrxz",
+        "platform": "dailymotion",
+        "videoId": "xqmrxz",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1513,
+        "scope": "match"
+      },
+      {
+        "title": "06. Morishima & Nakajima vs Ohtani & Hashimoto - (NOAH 04/29/12)",
+        "url": "https://www.dailymotion.com/video/xqmrpd",
+        "platform": "dailymotion",
+        "videoId": "xqmrpd",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1644,
+        "scope": "match"
+      },
+      {
+        "title": "05. Sasaki & Miyahara vs Shiozaki & Honda - (NOAH 04/29/12)",
+        "url": "https://www.dailymotion.com/video/xqmrk9",
+        "platform": "dailymotion",
+        "videoId": "xqmrk9",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1260,
+        "scope": "match"
+      },
+      {
+        "title": "04. Edwards & Cabana vs Takayama & Maybach - (NOAH 04/29/12)",
+        "url": "https://www.dailymotion.com/video/xqmri9",
+        "platform": "dailymotion",
+        "videoId": "xqmri9",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 775,
+        "scope": "match"
+      },
+      {
+        "title": "03. Zack Sabre Jr. vs Yoshinobu Kanemaru - (NOAH 04/29/12)",
+        "url": "https://www.dailymotion.com/video/xqmrhr",
+        "platform": "dailymotion",
+        "videoId": "xqmrhr",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 482,
+        "scope": "match"
+      },
+      {
+        "title": "02. Suzuki & Aoki vs Marvin & Ishimori - (NOAH 04/29/12)",
+        "url": "https://www.dailymotion.com/video/xqmrd4",
+        "platform": "dailymotion",
+        "videoId": "xqmrd4",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 568,
+        "scope": "match"
+      },
+      {
+        "title": "01. Masao Inoue vs Genba Hirayanagi - (NOAH 04/29/12)",
+        "url": "https://www.dailymotion.com/video/xqmr9t",
+        "platform": "dailymotion",
+        "videoId": "xqmr9t",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 626,
+        "scope": "match"
+      },
+      {
+        "title": "Jinsei Shinzaki vs TAKA Michinoku - (M-PRO 12/17/96)",
+        "url": "https://www.dailymotion.com/video/xqm9oj",
+        "platform": "dailymotion",
+        "videoId": "xqm9oj",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 962,
+        "scope": "match"
+      },
+      {
+        "title": "Great Sasuke vs TAKA Michinoku - (M-PRO 12/15/94)",
+        "url": "https://www.dailymotion.com/video/xqm9ij",
+        "platform": "dailymotion",
+        "videoId": "xqm9ij",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1085,
+        "scope": "match"
+      },
+      {
+        "title": "07. Morishima & Nakajima vs Akiyama & Saito - (NOAH 04/22/12)",
+        "url": "https://www.dailymotion.com/video/xqidra",
+        "platform": "dailymotion",
+        "videoId": "xqidra",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 2011,
+        "scope": "match"
+      },
+      {
+        "title": "06. Sasaki & Miyahara vs Cabana & Edwards - (NOAH 04/22/12)",
+        "url": "https://www.dailymotion.com/video/xqidkq",
+        "platform": "dailymotion",
+        "videoId": "xqidkq",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1461,
+        "scope": "match"
+      },
+      {
+        "title": "05. Go Shiozaki vs Maybach Taniguchi - (NOAH 04/22/12)",
+        "url": "https://www.dailymotion.com/video/xqidix",
+        "platform": "dailymotion",
+        "videoId": "xqidix",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1243,
+        "scope": "match"
+      },
+      {
+        "title": "03. Suzuki & Aoki vs Marvin & Sabre Jr - (NOAH 04/22/12)",
+        "url": "https://www.dailymotion.com/video/xqid8n",
+        "platform": "dailymotion",
+        "videoId": "xqid8n",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1098,
+        "scope": "match"
+      },
+      {
+        "title": "04. Yone & Marufuji vs Sano & Kikuchi - (NOAH 04/22/12)",
+        "url": "https://www.dailymotion.com/video/xqid9l",
+        "platform": "dailymotion",
+        "videoId": "xqid9l",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1322,
+        "scope": "match"
+      },
+      {
+        "title": "02. Taiji Ishimori vs Genba Hirayanagi - (NOAH 04/22/12)",
+        "url": "https://www.dailymotion.com/video/xqid2y",
+        "platform": "dailymotion",
+        "videoId": "xqid2y",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 846,
+        "scope": "match"
+      },
+      {
+        "title": "01. Kikutaro vs Yoshinobu Kanemaru - (NOAH 04/22/12)",
+        "url": "https://www.dailymotion.com/video/xqid1c",
+        "platform": "dailymotion",
+        "videoId": "xqid1c",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 887,
+        "scope": "match"
+      },
+      {
+        "title": "08. Suwama vs Takao Omori - (AJPW 04/21/12)",
+        "url": "https://www.dailymotion.com/video/xqbfqz",
+        "platform": "dailymotion",
+        "videoId": "xqbfqz",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1591,
+        "scope": "match"
+      },
+      {
+        "title": "05. Daisuke Harada (c) vs Black Buffalo - (OSAKA 03/25/12)",
+        "url": "https://www.dailymotion.com/video/xq8l2c",
+        "platform": "dailymotion",
+        "videoId": "xq8l2c",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 2864,
+        "scope": "match"
       }
     ],
     "lapida_ph": [
@@ -5058,7 +5537,7 @@
       }
     ]
   },
-  "profileCursor": 14,
+  "profileCursor": 15,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -12645,6 +13124,737 @@
           "scope": "match"
         }
       ]
+    },
+    "NJPW Toukon Festival 2004-11-13": {
+      "at": 1797336286.714133,
+      "items": [
+        {
+          "title": "Yuji Nagata vs Yoshihiro Takayama (NJPW Toukon Memorial Day 30th Anniversary)",
+          "url": "https://www.dailymotion.com/video/xbyud6m",
+          "platform": "dailymotion",
+          "videoId": "xbyud6m",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1042,
+          "scope": "match"
+        },
+        {
+          "title": "Brock Lesnar vs. Shinsuke Nakamura IWGP Heavyweight Title Match NJPW Toukon Shidou 2006",
+          "url": "https://www.dailymotion.com/video/x8p108b",
+          "platform": "dailymotion",
+          "videoId": "x8p108b",
+          "origin": "Dailymotion pesquisa",
+          "duration": 407,
+          "scope": "match"
+        },
+        {
+          "title": "boom festival 2004",
+          "url": "https://www.dailymotion.com/video/x3xug",
+          "platform": "dailymotion",
+          "videoId": "x3xug",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1682,
+          "scope": "unknown"
+        },
+        {
+          "title": "Festival Euroclassique 2004",
+          "url": "https://www.dailymotion.com/video/xizwph",
+          "platform": "dailymotion",
+          "videoId": "xizwph",
+          "origin": "Dailymotion pesquisa",
+          "duration": 179,
+          "scope": "unknown"
+        },
+        {
+          "title": "ULTRAMAN FESTIVAL 2004",
+          "url": "https://www.dailymotion.com/video/xalw92m",
+          "platform": "dailymotion",
+          "videoId": "xalw92m",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1866,
+          "scope": "unknown"
+        },
+        {
+          "title": "Bande-annonce Festival 2004",
+          "url": "https://www.dailymotion.com/video/xfofiz",
+          "platform": "dailymotion",
+          "videoId": "xfofiz",
+          "origin": "Dailymotion pesquisa",
+          "duration": 178,
+          "scope": "unknown"
+        },
+        {
+          "title": "noxious art festival 2004",
+          "url": "https://www.dailymotion.com/video/x5ymu",
+          "platform": "dailymotion",
+          "videoId": "x5ymu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 169,
+          "scope": "unknown"
+        },
+        {
+          "title": "Étrange Festival 2004 - Gaspar Noé",
+          "url": "https://www.dailymotion.com/video/x8mbk0",
+          "platform": "dailymotion",
+          "videoId": "x8mbk0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 242,
+          "scope": "unknown"
+        },
+        {
+          "title": "Keane-Glastonbury Festival 2004.Part1",
+          "url": "https://www.dailymotion.com/video/x1ba7j",
+          "platform": "dailymotion",
+          "videoId": "x1ba7j",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1020,
+          "scope": "unknown"
+        },
+        {
+          "title": "Swarup @ Boom Festival 2004 - PT",
+          "url": "https://www.dailymotion.com/video/x2lzk",
+          "platform": "dailymotion",
+          "videoId": "x2lzk",
+          "origin": "Dailymotion pesquisa",
+          "duration": 166,
+          "scope": "unknown"
+        },
+        {
+          "title": "Keane-Glastonbury Festival 2004.Part2",
+          "url": "https://www.dailymotion.com/video/x1baug",
+          "platform": "dailymotion",
+          "videoId": "x1baug",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1057,
+          "scope": "unknown"
+        },
+        {
+          "title": "Damageplan Live Download Festival 2004",
+          "url": "https://www.dailymotion.com/video/xnnle",
+          "platform": "dailymotion",
+          "videoId": "xnnle",
+          "origin": "Dailymotion pesquisa",
+          "duration": 195,
+          "scope": "unknown"
+        },
+        {
+          "title": "Crosroad festival 2004 Hubert SUMLIM",
+          "url": "https://www.dailymotion.com/video/x2ylfl",
+          "platform": "dailymotion",
+          "videoId": "x2ylfl",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1000,
+          "scope": "unknown"
+        },
+        {
+          "title": "Keane-Glastonbury Festival 2004.Part3",
+          "url": "https://www.dailymotion.com/video/x1bb1u",
+          "platform": "dailymotion",
+          "videoId": "x1bb1u",
+          "origin": "Dailymotion pesquisa",
+          "duration": 588,
+          "scope": "unknown"
+        },
+        {
+          "title": "ZZ Top - Crossroads Festival 2004",
+          "url": "https://www.dailymotion.com/video/x125kd",
+          "platform": "dailymotion",
+          "videoId": "x125kd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 523,
+          "scope": "unknown"
+        },
+        {
+          "title": "Festival de sardanes Céret 2004",
+          "url": "https://www.dailymotion.com/video/xwdaiw",
+          "platform": "dailymotion",
+          "videoId": "xwdaiw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 553,
+          "scope": "unknown"
+        },
+        {
+          "title": "Festival L'avis de Château 2004",
+          "url": "https://www.dailymotion.com/video/x5c4z3",
+          "platform": "dailymotion",
+          "videoId": "x5c4z3",
+          "origin": "Dailymotion pesquisa",
+          "duration": 255,
+          "scope": "unknown"
+        },
+        {
+          "title": "Brock Lesnar vs. Kazuyuki Fujita vs. Masahiro Chono IWGP Heavyweight Title Three Way Match NJPW Toukon Souzou New Chapter 2005",
+          "url": "https://www.dailymotion.com/video/x8oxpni",
+          "platform": "dailymotion",
+          "videoId": "x8oxpni",
+          "origin": "Dailymotion pesquisa",
+          "duration": 35,
+          "scope": "match"
+        },
+        {
+          "title": "From the Archives: Train Festival 2004",
+          "url": "https://www.dailymotion.com/video/x54n8r",
+          "platform": "dailymotion",
+          "videoId": "x54n8r",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1195,
+          "scope": "unknown"
+        },
+        {
+          "title": "PJ Harvey Fugi Rock Festival 2004",
+          "url": "https://www.dailymotion.com/video/x4l8qt7",
+          "platform": "dailymotion",
+          "videoId": "x4l8qt7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 529,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "NJPW Nexess 2004-05-03": {
+      "at": 1797336286.714133,
+      "items": [
+        {
+          "title": "2004-05-03 [SMAPxSMAP]",
+          "url": "https://www.dailymotion.com/video/x2dza5l",
+          "platform": "dailymotion",
+          "videoId": "x2dza5l",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3170,
+          "scope": "unknown"
+        },
+        {
+          "title": "Canal 13 Satelital 🇦🇷 - Tanda Publicitaria (05/03/2004)",
+          "url": "https://www.dailymotion.com/video/x99n9sq",
+          "platform": "dailymotion",
+          "videoId": "x99n9sq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 391,
+          "scope": "unknown"
+        },
+        {
+          "title": "Allan Green vs Laverne Clark [2004-03-05]",
+          "url": "https://www.dailymotion.com/video/x6t28bx",
+          "platform": "dailymotion",
+          "videoId": "x6t28bx",
+          "origin": "Dailymotion pesquisa",
+          "duration": 603,
+          "scope": "match"
+        },
+        {
+          "title": "Trecho inicial do Vídeo Show em 03/05/2004",
+          "url": "https://www.dailymotion.com/video/x97vgos",
+          "platform": "dailymotion",
+          "videoId": "x97vgos",
+          "origin": "Dailymotion pesquisa",
+          "duration": 570,
+          "scope": "unknown"
+        },
+        {
+          "title": "2004-05-2380",
+          "url": "https://www.dailymotion.com/video/x4py5",
+          "platform": "dailymotion",
+          "videoId": "x4py5",
+          "origin": "Dailymotion pesquisa",
+          "duration": 15,
+          "scope": "unknown"
+        },
+        {
+          "title": "2004/05 - Liverpool",
+          "url": "https://www.dailymotion.com/video/xswouc",
+          "platform": "dailymotion",
+          "videoId": "xswouc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 436,
+          "scope": "unknown"
+        },
+        {
+          "title": "Microcochtrls - 2004/05",
+          "url": "https://www.dailymotion.com/video/x9g8do",
+          "platform": "dailymotion",
+          "videoId": "x9g8do",
+          "origin": "Dailymotion pesquisa",
+          "duration": 711,
+          "scope": "unknown"
+        },
+        {
+          "title": "Free_Open_Festival_01-05-2004",
+          "url": "https://www.dailymotion.com/video/x2nd2l",
+          "platform": "dailymotion",
+          "videoId": "x2nd2l",
+          "origin": "Dailymotion pesquisa",
+          "duration": 887,
+          "scope": "unknown"
+        },
+        {
+          "title": "1eS3 2004-05",
+          "url": "https://www.dailymotion.com/video/x2t0bf",
+          "platform": "dailymotion",
+          "videoId": "x2t0bf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 341,
+          "scope": "unknown"
+        },
+        {
+          "title": "Allan Green vs Laverne Clark (05-03-2004) Full Fight",
+          "url": "https://www.dailymotion.com/video/x8e5jks",
+          "platform": "dailymotion",
+          "videoId": "x8e5jks",
+          "origin": "Dailymotion pesquisa",
+          "duration": 741,
+          "scope": "match"
+        },
+        {
+          "title": "2004/05 FEELINGS",
+          "url": "https://www.dailymotion.com/video/xrate",
+          "platform": "dailymotion",
+          "videoId": "xrate",
+          "origin": "Dailymotion pesquisa",
+          "duration": 222,
+          "scope": "unknown"
+        },
+        {
+          "title": "Campanadas 2004-05",
+          "url": "https://www.dailymotion.com/video/x152jl",
+          "platform": "dailymotion",
+          "videoId": "x152jl",
+          "origin": "Dailymotion pesquisa",
+          "duration": 953,
+          "scope": "unknown"
+        },
+        {
+          "title": "été 2004- 05",
+          "url": "https://www.dailymotion.com/video/x4pbpu",
+          "platform": "dailymotion",
+          "videoId": "x4pbpu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 459,
+          "scope": "unknown"
+        },
+        {
+          "title": "03 - Napoli - Cittadella 3-3 - 26.09.2004 - Serie C1B 2004-05",
+          "url": "https://www.dailymotion.com/video/xpahx3",
+          "platform": "dailymotion",
+          "videoId": "xpahx3",
+          "origin": "Dailymotion pesquisa",
+          "duration": 136,
+          "scope": "unknown"
+        },
+        {
+          "title": "Marseillan 2004 03",
+          "url": "https://www.dailymotion.com/video/x24jz",
+          "platform": "dailymotion",
+          "videoId": "x24jz",
+          "origin": "Dailymotion pesquisa",
+          "duration": 17,
+          "scope": "unknown"
+        },
+        {
+          "title": "Vídeo Show - vinheta de patrocínio • Rede Globo, 03/05/2004",
+          "url": "https://www.dailymotion.com/video/x8t61jo",
+          "platform": "dailymotion",
+          "videoId": "x8t61jo",
+          "origin": "Dailymotion pesquisa",
+          "duration": 11,
+          "scope": "unknown"
+        },
+        {
+          "title": "Star Wars Weekends 2004 (2004-05-15)",
+          "url": "https://www.dailymotion.com/video/x81efei",
+          "platform": "dailymotion",
+          "videoId": "x81efei",
+          "origin": "Dailymotion pesquisa",
+          "duration": 427,
+          "scope": "unknown"
+        },
+        {
+          "title": "20 heures le journal : [émission du 3 mai 2004]",
+          "url": "https://www.dailymotion.com/video/xfbvtr",
+          "platform": "dailymotion",
+          "videoId": "xfbvtr",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2576,
+          "scope": "unknown"
+        },
+        {
+          "title": "03 Slipknot - (The Blister Exists) Live in London 2004 05-24",
+          "url": "https://www.dailymotion.com/video/x37ikg",
+          "platform": "dailymotion",
+          "videoId": "x37ikg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 321,
+          "scope": "unknown"
+        },
+        {
+          "title": "Maxi Test (05/2004)",
+          "url": "https://www.dailymotion.com/video/x34p5t",
+          "platform": "dailymotion",
+          "videoId": "x34p5t",
+          "origin": "Dailymotion pesquisa",
+          "duration": 26,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "NJPW King of Sports 2004-03-28": {
+      "at": 1797336286.714133,
+      "items": [
+        {
+          "title": "SPORTS : Agenda des sports du 28 03 14",
+          "url": "https://www.dailymotion.com/video/x6h9yib",
+          "platform": "dailymotion",
+          "videoId": "x6h9yib",
+          "origin": "Dailymotion pesquisa",
+          "duration": 869,
+          "scope": "unknown"
+        },
+        {
+          "title": "SPORTS : Journal des sports du 28 03 2011",
+          "url": "https://www.dailymotion.com/video/x6h90fx",
+          "platform": "dailymotion",
+          "videoId": "x6h90fx",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1380,
+          "scope": "unknown"
+        },
+        {
+          "title": "WWE Heat - Lita vs Jazz - 03-28-2004",
+          "url": "https://www.dailymotion.com/video/x8eghoc",
+          "platform": "dailymotion",
+          "videoId": "x8eghoc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 475,
+          "scope": "match"
+        },
+        {
+          "title": "Encerramento Corujão e Início Angel (28/03/2004) (SIMULAÇÃO)",
+          "url": "https://www.dailymotion.com/video/x9bwyta",
+          "platform": "dailymotion",
+          "videoId": "x9bwyta",
+          "origin": "Dailymotion pesquisa",
+          "duration": 71,
+          "scope": "unknown"
+        },
+        {
+          "title": "Sports Illustrated Swimsuit 2004",
+          "url": "https://www.dailymotion.com/video/x7uijci",
+          "platform": "dailymotion",
+          "videoId": "x7uijci",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3543,
+          "scope": "unknown"
+        },
+        {
+          "title": "Playground Of Power (2004) - (Action, Family, Documentary, Sports)",
+          "url": "https://www.dailymotion.com/video/x736wug",
+          "platform": "dailymotion",
+          "videoId": "x736wug",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3439,
+          "scope": "unknown"
+        },
+        {
+          "title": "Badwam Sports News on Adom TV (28-03-23)",
+          "url": "https://www.dailymotion.com/video/x8jir0a",
+          "platform": "dailymotion",
+          "videoId": "x8jir0a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 666,
+          "scope": "unknown"
+        },
+        {
+          "title": "McDonald's Commercial (Lego Sports) 2004",
+          "url": "https://www.dailymotion.com/video/x5fjlcu",
+          "platform": "dailymotion",
+          "videoId": "x5fjlcu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 30,
+          "scope": "unknown"
+        },
+        {
+          "title": "Vídeo Show Retrô 2004 – Completo (28/12/2004)",
+          "url": "https://www.dailymotion.com/video/x73h5ma",
+          "platform": "dailymotion",
+          "videoId": "x73h5ma",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3195,
+          "scope": "unknown"
+        },
+        {
+          "title": "SPORTS : Compte rendu du match St PRIEST FCM - 28 03 2006",
+          "url": "https://www.dailymotion.com/video/x6h8sx3",
+          "platform": "dailymotion",
+          "videoId": "x6h8sx3",
+          "origin": "Dailymotion pesquisa",
+          "duration": 793,
+          "scope": "unknown"
+        },
+        {
+          "title": "20 heures le journal : [émission du 28 mars 2004]",
+          "url": "https://www.dailymotion.com/video/xfbvmi",
+          "platform": "dailymotion",
+          "videoId": "xfbvmi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 431,
+          "scope": "unknown"
+        },
+        {
+          "title": "SPORTS : Journal des sports - 28 09 2009",
+          "url": "https://www.dailymotion.com/video/x6h8ya7",
+          "platform": "dailymotion",
+          "videoId": "x6h8ya7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 538,
+          "scope": "unknown"
+        },
+        {
+          "title": "11/28: Sports Beat",
+          "url": "https://www.dailymotion.com/video/x53tzx0",
+          "platform": "dailymotion",
+          "videoId": "x53tzx0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 160,
+          "scope": "unknown"
+        },
+        {
+          "title": "Genghis Khan 2004 Ep 28",
+          "url": "https://www.dailymotion.com/video/x8bvk10",
+          "platform": "dailymotion",
+          "videoId": "x8bvk10",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2431,
+          "scope": "unknown"
+        },
+        {
+          "title": "Malhação 2004 (Vagabanda) Capitulo 28",
+          "url": "https://www.dailymotion.com/video/x8o8kjf",
+          "platform": "dailymotion",
+          "videoId": "x8o8kjf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1582,
+          "scope": "unknown"
+        },
+        {
+          "title": "2004/10/31「PRIDE.28」",
+          "url": "https://www.dailymotion.com/video/x9eb8uw",
+          "platform": "dailymotion",
+          "videoId": "x9eb8uw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3824,
+          "scope": "unknown"
+        },
+        {
+          "title": "Congrès UMP - 28 Novembre 2004",
+          "url": "https://www.dailymotion.com/video/x3cdpt",
+          "platform": "dailymotion",
+          "videoId": "x3cdpt",
+          "origin": "Dailymotion pesquisa",
+          "duration": 300,
+          "scope": "unknown"
+        },
+        {
+          "title": "Tetsujin 28-go (2004) OP",
+          "url": "https://www.dailymotion.com/video/x5z7kbw",
+          "platform": "dailymotion",
+          "videoId": "x5z7kbw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 91,
+          "scope": "unknown"
+        },
+        {
+          "title": "2004-05-28 lazio corteo",
+          "url": "https://www.dailymotion.com/video/xs2ir",
+          "platform": "dailymotion",
+          "videoId": "xs2ir",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3547,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "NJPW Wrestling World 2004-01-04": {
+      "at": 1797336286.714133,
+      "items": [
+        {
+          "title": "NJPW World Pro Wrestling 1 September 2012",
+          "url": "https://www.dailymotion.com/video/xt7nhu",
+          "platform": "dailymotion",
+          "videoId": "xt7nhu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1620,
+          "scope": "unknown"
+        },
+        {
+          "title": "Genichiro Tenryu vs Kensuke Sasaki (NJPW Wrestling World 2000)",
+          "url": "https://www.dailymotion.com/video/xbyn6ua",
+          "platform": "dailymotion",
+          "videoId": "xbyn6ua",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1143,
+          "scope": "match"
+        },
+        {
+          "title": "Kensuke Sasaki vs Toshiaki Kawada (NJPW Wrestling World 2001)",
+          "url": "https://www.dailymotion.com/video/xbyucae",
+          "platform": "dailymotion",
+          "videoId": "xbyucae",
+          "origin": "Dailymotion pesquisa",
+          "duration": 867,
+          "scope": "match"
+        },
+        {
+          "title": "Josh Barnett vs Yuji Nagata - NJPW Wrestling World 2003 Opening Package",
+          "url": "https://www.dailymotion.com/video/x6obn1a",
+          "platform": "dailymotion",
+          "videoId": "x6obn1a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 91,
+          "scope": "match"
+        },
+        {
+          "title": "01-11-92.World Wide Wrestling",
+          "url": "https://www.dailymotion.com/video/x4thtcz",
+          "platform": "dailymotion",
+          "videoId": "x4thtcz",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2615,
+          "scope": "unknown"
+        },
+        {
+          "title": "01-18-92.World Wide Wrestling",
+          "url": "https://www.dailymotion.com/video/x4thtd1",
+          "platform": "dailymotion",
+          "videoId": "x4thtd1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2590,
+          "scope": "unknown"
+        },
+        {
+          "title": "Atsushi Onita vs Kensuke Sasaki (NJPW Wrestling World In Tokyo Dome 1999)",
+          "url": "https://www.dailymotion.com/video/xbyaqwu",
+          "platform": "dailymotion",
+          "videoId": "xbyaqwu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 677,
+          "scope": "match"
+        },
+        {
+          "title": "El Phantasmo vs Konosuke Takeshita - NJPW WORLD TV Championship Match: NJPW Wrestling DONTAKU 2025 Day 1 (5/3/2025)",
+          "url": "https://www.dailymotion.com/video/x9ixsrc",
+          "platform": "dailymotion",
+          "videoId": "x9ixsrc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1415,
+          "scope": "match"
+        },
+        {
+          "title": "Konosuke Takeshita (C) vs. Chase Owens - NJPW World TV Championship: NJPW Wrestling Dontaku 2026 Day 2 (5/4/2026)",
+          "url": "https://www.dailymotion.com/video/xa88304",
+          "platform": "dailymotion",
+          "videoId": "xa88304",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1166,
+          "scope": "match"
+        },
+        {
+          "title": "2004-01-04 domenica in",
+          "url": "https://www.dailymotion.com/video/xs1w8",
+          "platform": "dailymotion",
+          "videoId": "xs1w8",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1024,
+          "scope": "unknown"
+        },
+        {
+          "title": "VLADIMIR BOCHKARYOV WORLD CHAMPION IN GRECO-ROMAN VETERAN WRESTLING FINLAND 2004",
+          "url": "https://www.dailymotion.com/video/xqk78f",
+          "platform": "dailymotion",
+          "videoId": "xqk78f",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1184,
+          "scope": "unknown"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Zack Sabre Jr. - NJPW WORLD TV CHAMPIONSHIP MATCH: NJPW WRESTLE KINGDOM 18（1/4/24）",
+          "url": "https://www.dailymotion.com/video/x9dsypq",
+          "platform": "dailymotion",
+          "videoId": "x9dsypq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1152,
+          "scope": "match"
+        },
+        {
+          "title": "Great-O-Khan vs El Phantasmo - NJPW WORLD TV Championship Match: Wrestling Hizen no Kuni (4/29/2025)",
+          "url": "https://www.dailymotion.com/video/x9ipbg4",
+          "platform": "dailymotion",
+          "videoId": "x9ipbg4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1360,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada (c) vs. Tetsuya Naito - IWGP World Heavyweight Title Match: NJPW Wrestling Dontaku 2022 (5/1/2022)",
+          "url": "https://www.dailymotion.com/video/x9xe5na",
+          "platform": "dailymotion",
+          "videoId": "x9xe5na",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2782,
+          "scope": "match"
+        },
+        {
+          "title": "TNA One Night Only: World Cup of Wrestling 4 (2016) - Part 01",
+          "url": "https://www.dailymotion.com/video/x4nw6hl",
+          "platform": "dailymotion",
+          "videoId": "x4nw6hl",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3361,
+          "scope": "unknown"
+        },
+        {
+          "title": "El Phantasmo (c) vs. Hiroshi Tanahashi - NJPW World TV Championship/ELP 20th Anniversary/Hiroshi Tanahashi Final Road ~Connection~: NJPW King Of Pro-Wrestling (10/13/2025)",
+          "url": "https://www.dailymotion.com/video/x9s2pc8",
+          "platform": "dailymotion",
+          "videoId": "x9s2pc8",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1394,
+          "scope": "match"
+        },
+        {
+          "title": "Yota Tsuji vs. Ryohei Oiwa - IWGP World Heavyweight Championship Match: NJPW KING OF PRO-WRESTLING 2026 (10/12/2026)",
+          "url": "https://www.dailymotion.com/video/xbmak86",
+          "platform": "dailymotion",
+          "videoId": "xbmak86",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2833,
+          "scope": "match"
+        },
+        {
+          "title": "Hirooki Goto vs Callum Newman - IWGP World Heavyweight Championship Match: NJPW Wrestling DONTAKU 2025 Day 2 (5/4/2025)",
+          "url": "https://www.dailymotion.com/video/x9iyhzc",
+          "platform": "dailymotion",
+          "videoId": "x9iyhzc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2974,
+          "scope": "match"
+        },
+        {
+          "title": "El Phantasmo (c) vs. Chris Brookes - NJPW World Television Title Match: NJPW WRESTLE KINGDOM 20 in Tokyo Dome (1/4/2026)",
+          "url": "https://www.dailymotion.com/video/x9yjf8g",
+          "platform": "dailymotion",
+          "videoId": "x9yjf8g",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1171,
+          "scope": "match"
+        },
+        {
+          "title": "Résumé AC Ajaccio-Gueugnon (0-2) 04-01-2004",
+          "url": "https://www.dailymotion.com/video/x7yy8jn",
+          "platform": "dailymotion",
+          "videoId": "x7yy8jn",
+          "origin": "Dailymotion pesquisa",
+          "duration": 95,
+          "scope": "unknown"
+        }
+      ]
     }
   },
   "dailySearchCursor": {
@@ -12660,7 +13870,8 @@
     "njpw|2000": 5,
     "njpw|2001": 5,
     "njpw|2002": 0,
-    "njpw|2003": 0
+    "njpw|2003": 0,
+    "njpw|2004": 0
   },
   "individualCandidates": [
     {
@@ -15622,6 +16833,456 @@
       "videoId": "xrvmo8",
       "origin": "Dailymotion SenorLARIATO",
       "duration": 1637,
+      "scope": "match"
+    },
+    {
+      "title": "06. Akiyama, Shiozaki & Aoki vs Suwama, Hayashi & Kondo - (NOAH 06/03/12)",
+      "url": "https://www.dailymotion.com/video/xrvlu3",
+      "platform": "dailymotion",
+      "videoId": "xrvlu3",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1918,
+      "scope": "match"
+    },
+    {
+      "title": "05. Marufuji & Yone vs Nagata & Inoue - (NOAH 06/03/12)",
+      "url": "https://www.dailymotion.com/video/xrvlsi",
+      "platform": "dailymotion",
+      "videoId": "xrvlsi",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1578,
+      "scope": "match"
+    },
+    {
+      "title": "04. Sasaki, Miyahara & Kajiwara vs Takayama, Maybach & Genba - (NOAH 06/03/12)",
+      "url": "https://www.dailymotion.com/video/xrvldr",
+      "platform": "dailymotion",
+      "videoId": "xrvldr",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1130,
+      "scope": "match"
+    },
+    {
+      "title": "03. Nicholls & Haste vs Strong & Gallows - (NOAH 06/03/12)",
+      "url": "https://www.dailymotion.com/video/xrvld1",
+      "platform": "dailymotion",
+      "videoId": "xrvld1",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 774,
+      "scope": "match"
+    },
+    {
+      "title": "02. Ishimori & Marvin vs Suzuki & Aoyagi - (NOAH 06/03/12)",
+      "url": "https://www.dailymotion.com/video/xrvkw2",
+      "platform": "dailymotion",
+      "videoId": "xrvkw2",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 920,
+      "scope": "match"
+    },
+    {
+      "title": "01. Katsuhiko Nakajima vs Bobby Fish - (NOAH 06/03/12)",
+      "url": "https://www.dailymotion.com/video/xrvkok",
+      "platform": "dailymotion",
+      "videoId": "xrvkok",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1013,
+      "scope": "match"
+    },
+    {
+      "title": "04. Toshiaki Kawada (c) vs Kenta Kobashi - (AJPW 01/19/95)",
+      "url": "https://www.dailymotion.com/video/xrqfc9",
+      "platform": "dailymotion",
+      "videoId": "xrqfc9",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 3583,
+      "scope": "match"
+    },
+    {
+      "title": "03. Baba, Tsuruta & Misawa vs Akiyama, Omori & Honda - (AJPW 01/19/95)",
+      "url": "https://www.dailymotion.com/video/xrqf1d",
+      "platform": "dailymotion",
+      "videoId": "xrqf1d",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1143,
+      "scope": "match"
+    },
+    {
+      "title": "02. Hansen, Furnas & Kroffat vs Williams, Ace & Smith - (AJPW 01/19/95)",
+      "url": "https://www.dailymotion.com/video/xrqerk",
+      "platform": "dailymotion",
+      "videoId": "xrqerk",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 869,
+      "scope": "match"
+    },
+    {
+      "title": "01. Tommy Dreamer vs Akira Taue - (AJPW 01/19/95)",
+      "url": "https://www.dailymotion.com/video/xrqeqi",
+      "platform": "dailymotion",
+      "videoId": "xrqeqi",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 486,
+      "scope": "match"
+    },
+    {
+      "title": "05. Harada, Kotoge & Tadasuke vs Buffalo, Billy Ken & Tigers Mask - (OSAKA 04/29/12)",
+      "url": "https://www.dailymotion.com/video/xrpp9p",
+      "platform": "dailymotion",
+      "videoId": "xrpp9p",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 2652,
+      "scope": "match"
+    },
+    {
+      "title": "04. Ebessan III (c) vs Kuishinbo Kamen vs Kikutaro - (OSAKA 04/29/12)",
+      "url": "https://www.dailymotion.com/video/xrpp20",
+      "platform": "dailymotion",
+      "videoId": "xrpp20",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 2199,
+      "scope": "match"
+    },
+    {
+      "title": "03. Kuuga, Hideyoshi & Masamune vs Fujiwara, Chul & Mihara - (OSAKA 04/29/12)",
+      "url": "https://www.dailymotion.com/video/xrpodi",
+      "platform": "dailymotion",
+      "videoId": "xrpodi",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1105,
+      "scope": "match"
+    },
+    {
+      "title": "01. Tsubasa, Zeus & Setoguchi vs Orochi, HAYATA & Spider J - (OSAKA 04/29/12)",
+      "url": "https://www.dailymotion.com/video/xrpnzs",
+      "platform": "dailymotion",
+      "videoId": "xrpnzs",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 867,
+      "scope": "match"
+    },
+    {
+      "title": "01. Nao Komatsu vs Leon - (OZ 04/07/12)",
+      "url": "https://www.dailymotion.com/video/xragw8",
+      "platform": "dailymotion",
+      "videoId": "xragw8",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 384,
+      "scope": "match"
+    },
+    {
+      "title": "08. Takeshi Morishima (c) vs Maybach Taniguchi - (NOAH 05/09/12)",
+      "url": "https://www.dailymotion.com/video/xraf02",
+      "platform": "dailymotion",
+      "videoId": "xraf02",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 2418,
+      "scope": "match"
+    },
+    {
+      "title": "07. Katsuhiko Nakajima (c) vs Yoshinobu Kanemaru - (NOAH 05/09/12)",
+      "url": "https://www.dailymotion.com/video/xraexr",
+      "platform": "dailymotion",
+      "videoId": "xraexr",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1448,
+      "scope": "match"
+    },
+    {
+      "title": "06. Jun Akiyama vs Mohammed Yone - (NOAH 05/09/12)",
+      "url": "https://www.dailymotion.com/video/xraeo8",
+      "platform": "dailymotion",
+      "videoId": "xraeo8",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 948,
+      "scope": "match"
+    },
+    {
+      "title": "05. Naomichi Marufuji vs Akitoshi Saito - (NOAH 05/09/12)",
+      "url": "https://www.dailymotion.com/video/xrael0",
+      "platform": "dailymotion",
+      "videoId": "xrael0",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1180,
+      "scope": "match"
+    },
+    {
+      "title": "04. Shiozaki, Suzuki & Aoki vs Ohtani, Hidaka & Hashimoto - (NOAH 05/09/12)",
+      "url": "https://www.dailymotion.com/video/xrae8j",
+      "platform": "dailymotion",
+      "videoId": "xrae8j",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1565,
+      "scope": "match"
+    },
+    {
+      "title": "03. Sasaki & Miyahara vs Takayama & Genba - (NOAH 05/09/12)",
+      "url": "https://www.dailymotion.com/video/xrae7i",
+      "platform": "dailymotion",
+      "videoId": "xrae7i",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 701,
+      "scope": "match"
+    },
+    {
+      "title": "02. Marvin & Ishimori vs Nicholls & Haste - (NOAH 05/09/12)",
+      "url": "https://www.dailymotion.com/video/xrae0j",
+      "platform": "dailymotion",
+      "videoId": "xrae0j",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 906,
+      "scope": "match"
+    },
+    {
+      "title": "01. Atsushi Kotoge vs Zack Sabre Jr. - (NOAH 05/09/12)",
+      "url": "https://www.dailymotion.com/video/xradwd",
+      "platform": "dailymotion",
+      "videoId": "xradwd",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 764,
+      "scope": "match"
+    },
+    {
+      "title": "01. Osamu Nishimura vs Yasufume Nakanoue - (AJPW 05/07/12)",
+      "url": "https://www.dailymotion.com/video/xqp891",
+      "platform": "dailymotion",
+      "videoId": "xqp891",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 391,
+      "scope": "match"
+    },
+    {
+      "title": "08. Abdullah Kobayashi (c) vs Shuji Ishikawa - (BJW 05/05/12)",
+      "url": "https://www.dailymotion.com/video/xqmwuf",
+      "platform": "dailymotion",
+      "videoId": "xqmwuf",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 2712,
+      "scope": "match"
+    },
+    {
+      "title": "07. Yoshihito Sasaki vs Big Van Walter - (BJW 05/05/12)",
+      "url": "https://www.dailymotion.com/video/xqmwo6",
+      "platform": "dailymotion",
+      "videoId": "xqmwo6",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1663,
+      "scope": "match"
+    },
+    {
+      "title": "06. Sekimoto & Okabayashi (c) vs The Brahman Brothers - (BJW 05/05/12)",
+      "url": "https://www.dailymotion.com/video/xqmw7d",
+      "platform": "dailymotion",
+      "videoId": "xqmw7d",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 2020,
+      "scope": "match"
+    },
+    {
+      "title": "04. Numazawa, Miyamoto & Kodaka vs Takeda, Inematsu & Shinobu",
+      "url": "https://www.dailymotion.com/video/xqmvri",
+      "platform": "dailymotion",
+      "videoId": "xqmvri",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1085,
+      "scope": "match"
+    },
+    {
+      "title": "03. Shinya Ishikawa vs Osamu Nishimura - (BJW 05/05/12)",
+      "url": "https://www.dailymotion.com/video/xqmvq1",
+      "platform": "dailymotion",
+      "videoId": "xqmvq1",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1172,
+      "scope": "match"
+    },
+    {
+      "title": "02. Oishi, Asahi & Okimoto vs Shimizu, Ogawauchi & Amigo - (BJW 05/05/12)",
+      "url": "https://www.dailymotion.com/video/xqmvnp",
+      "platform": "dailymotion",
+      "videoId": "xqmvnp",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 647,
+      "scope": "match"
+    },
+    {
+      "title": "01. K. Hashimoto, Tsukamoto & Otani vs D. Hashimoto, Ueda & Primo - (BJW 05/05/12)",
+      "url": "https://www.dailymotion.com/video/xqmvbs",
+      "platform": "dailymotion",
+      "videoId": "xqmvbs",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1309,
+      "scope": "match"
+    },
+    {
+      "title": "08. GLOBAL TAG LEAGUE 2012 - FINAL - (NOAH 04/29/12)",
+      "url": "https://www.dailymotion.com/video/xqmryy",
+      "platform": "dailymotion",
+      "videoId": "xqmryy",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1842,
+      "scope": "unknown"
+    },
+    {
+      "title": "07. Akiyama & Saito vs Yone & Marufuji - (NOAH 04/29/12)",
+      "url": "https://www.dailymotion.com/video/xqmrxz",
+      "platform": "dailymotion",
+      "videoId": "xqmrxz",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1513,
+      "scope": "match"
+    },
+    {
+      "title": "06. Morishima & Nakajima vs Ohtani & Hashimoto - (NOAH 04/29/12)",
+      "url": "https://www.dailymotion.com/video/xqmrpd",
+      "platform": "dailymotion",
+      "videoId": "xqmrpd",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1644,
+      "scope": "match"
+    },
+    {
+      "title": "05. Sasaki & Miyahara vs Shiozaki & Honda - (NOAH 04/29/12)",
+      "url": "https://www.dailymotion.com/video/xqmrk9",
+      "platform": "dailymotion",
+      "videoId": "xqmrk9",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1260,
+      "scope": "match"
+    },
+    {
+      "title": "04. Edwards & Cabana vs Takayama & Maybach - (NOAH 04/29/12)",
+      "url": "https://www.dailymotion.com/video/xqmri9",
+      "platform": "dailymotion",
+      "videoId": "xqmri9",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 775,
+      "scope": "match"
+    },
+    {
+      "title": "03. Zack Sabre Jr. vs Yoshinobu Kanemaru - (NOAH 04/29/12)",
+      "url": "https://www.dailymotion.com/video/xqmrhr",
+      "platform": "dailymotion",
+      "videoId": "xqmrhr",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 482,
+      "scope": "match"
+    },
+    {
+      "title": "02. Suzuki & Aoki vs Marvin & Ishimori - (NOAH 04/29/12)",
+      "url": "https://www.dailymotion.com/video/xqmrd4",
+      "platform": "dailymotion",
+      "videoId": "xqmrd4",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 568,
+      "scope": "match"
+    },
+    {
+      "title": "01. Masao Inoue vs Genba Hirayanagi - (NOAH 04/29/12)",
+      "url": "https://www.dailymotion.com/video/xqmr9t",
+      "platform": "dailymotion",
+      "videoId": "xqmr9t",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 626,
+      "scope": "match"
+    },
+    {
+      "title": "Jinsei Shinzaki vs TAKA Michinoku - (M-PRO 12/17/96)",
+      "url": "https://www.dailymotion.com/video/xqm9oj",
+      "platform": "dailymotion",
+      "videoId": "xqm9oj",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 962,
+      "scope": "match"
+    },
+    {
+      "title": "Great Sasuke vs TAKA Michinoku - (M-PRO 12/15/94)",
+      "url": "https://www.dailymotion.com/video/xqm9ij",
+      "platform": "dailymotion",
+      "videoId": "xqm9ij",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1085,
+      "scope": "match"
+    },
+    {
+      "title": "07. Morishima & Nakajima vs Akiyama & Saito - (NOAH 04/22/12)",
+      "url": "https://www.dailymotion.com/video/xqidra",
+      "platform": "dailymotion",
+      "videoId": "xqidra",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 2011,
+      "scope": "match"
+    },
+    {
+      "title": "06. Sasaki & Miyahara vs Cabana & Edwards - (NOAH 04/22/12)",
+      "url": "https://www.dailymotion.com/video/xqidkq",
+      "platform": "dailymotion",
+      "videoId": "xqidkq",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1461,
+      "scope": "match"
+    },
+    {
+      "title": "05. Go Shiozaki vs Maybach Taniguchi - (NOAH 04/22/12)",
+      "url": "https://www.dailymotion.com/video/xqidix",
+      "platform": "dailymotion",
+      "videoId": "xqidix",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1243,
+      "scope": "match"
+    },
+    {
+      "title": "03. Suzuki & Aoki vs Marvin & Sabre Jr - (NOAH 04/22/12)",
+      "url": "https://www.dailymotion.com/video/xqid8n",
+      "platform": "dailymotion",
+      "videoId": "xqid8n",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1098,
+      "scope": "match"
+    },
+    {
+      "title": "04. Yone & Marufuji vs Sano & Kikuchi - (NOAH 04/22/12)",
+      "url": "https://www.dailymotion.com/video/xqid9l",
+      "platform": "dailymotion",
+      "videoId": "xqid9l",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1322,
+      "scope": "match"
+    },
+    {
+      "title": "02. Taiji Ishimori vs Genba Hirayanagi - (NOAH 04/22/12)",
+      "url": "https://www.dailymotion.com/video/xqid2y",
+      "platform": "dailymotion",
+      "videoId": "xqid2y",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 846,
+      "scope": "match"
+    },
+    {
+      "title": "01. Kikutaro vs Yoshinobu Kanemaru - (NOAH 04/22/12)",
+      "url": "https://www.dailymotion.com/video/xqid1c",
+      "platform": "dailymotion",
+      "videoId": "xqid1c",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 887,
+      "scope": "match"
+    },
+    {
+      "title": "08. Suwama vs Takao Omori - (AJPW 04/21/12)",
+      "url": "https://www.dailymotion.com/video/xqbfqz",
+      "platform": "dailymotion",
+      "videoId": "xqbfqz",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1591,
+      "scope": "match"
+    },
+    {
+      "title": "05. Daisuke Harada (c) vs Black Buffalo - (OSAKA 03/25/12)",
+      "url": "https://www.dailymotion.com/video/xq8l2c",
+      "platform": "dailymotion",
+      "videoId": "xq8l2c",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 2864,
       "scope": "match"
     },
     {
@@ -22885,6 +24546,546 @@
       "videoId": "x3s3347",
       "origin": "Dailymotion pesquisa",
       "duration": 801,
+      "scope": "unknown"
+    },
+    {
+      "title": "boom festival 2004",
+      "url": "https://www.dailymotion.com/video/x3xug",
+      "platform": "dailymotion",
+      "videoId": "x3xug",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1682,
+      "scope": "unknown"
+    },
+    {
+      "title": "Festival Euroclassique 2004",
+      "url": "https://www.dailymotion.com/video/xizwph",
+      "platform": "dailymotion",
+      "videoId": "xizwph",
+      "origin": "Dailymotion pesquisa",
+      "duration": 179,
+      "scope": "unknown"
+    },
+    {
+      "title": "ULTRAMAN FESTIVAL 2004",
+      "url": "https://www.dailymotion.com/video/xalw92m",
+      "platform": "dailymotion",
+      "videoId": "xalw92m",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1866,
+      "scope": "unknown"
+    },
+    {
+      "title": "Bande-annonce Festival 2004",
+      "url": "https://www.dailymotion.com/video/xfofiz",
+      "platform": "dailymotion",
+      "videoId": "xfofiz",
+      "origin": "Dailymotion pesquisa",
+      "duration": 178,
+      "scope": "unknown"
+    },
+    {
+      "title": "noxious art festival 2004",
+      "url": "https://www.dailymotion.com/video/x5ymu",
+      "platform": "dailymotion",
+      "videoId": "x5ymu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 169,
+      "scope": "unknown"
+    },
+    {
+      "title": "Étrange Festival 2004 - Gaspar Noé",
+      "url": "https://www.dailymotion.com/video/x8mbk0",
+      "platform": "dailymotion",
+      "videoId": "x8mbk0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 242,
+      "scope": "unknown"
+    },
+    {
+      "title": "Keane-Glastonbury Festival 2004.Part1",
+      "url": "https://www.dailymotion.com/video/x1ba7j",
+      "platform": "dailymotion",
+      "videoId": "x1ba7j",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1020,
+      "scope": "unknown"
+    },
+    {
+      "title": "Swarup @ Boom Festival 2004 - PT",
+      "url": "https://www.dailymotion.com/video/x2lzk",
+      "platform": "dailymotion",
+      "videoId": "x2lzk",
+      "origin": "Dailymotion pesquisa",
+      "duration": 166,
+      "scope": "unknown"
+    },
+    {
+      "title": "Keane-Glastonbury Festival 2004.Part2",
+      "url": "https://www.dailymotion.com/video/x1baug",
+      "platform": "dailymotion",
+      "videoId": "x1baug",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1057,
+      "scope": "unknown"
+    },
+    {
+      "title": "Damageplan Live Download Festival 2004",
+      "url": "https://www.dailymotion.com/video/xnnle",
+      "platform": "dailymotion",
+      "videoId": "xnnle",
+      "origin": "Dailymotion pesquisa",
+      "duration": 195,
+      "scope": "unknown"
+    },
+    {
+      "title": "Crosroad festival 2004 Hubert SUMLIM",
+      "url": "https://www.dailymotion.com/video/x2ylfl",
+      "platform": "dailymotion",
+      "videoId": "x2ylfl",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1000,
+      "scope": "unknown"
+    },
+    {
+      "title": "Keane-Glastonbury Festival 2004.Part3",
+      "url": "https://www.dailymotion.com/video/x1bb1u",
+      "platform": "dailymotion",
+      "videoId": "x1bb1u",
+      "origin": "Dailymotion pesquisa",
+      "duration": 588,
+      "scope": "unknown"
+    },
+    {
+      "title": "ZZ Top - Crossroads Festival 2004",
+      "url": "https://www.dailymotion.com/video/x125kd",
+      "platform": "dailymotion",
+      "videoId": "x125kd",
+      "origin": "Dailymotion pesquisa",
+      "duration": 523,
+      "scope": "unknown"
+    },
+    {
+      "title": "Festival de sardanes Céret 2004",
+      "url": "https://www.dailymotion.com/video/xwdaiw",
+      "platform": "dailymotion",
+      "videoId": "xwdaiw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 553,
+      "scope": "unknown"
+    },
+    {
+      "title": "Festival L'avis de Château 2004",
+      "url": "https://www.dailymotion.com/video/x5c4z3",
+      "platform": "dailymotion",
+      "videoId": "x5c4z3",
+      "origin": "Dailymotion pesquisa",
+      "duration": 255,
+      "scope": "unknown"
+    },
+    {
+      "title": "Brock Lesnar vs. Kazuyuki Fujita vs. Masahiro Chono IWGP Heavyweight Title Three Way Match NJPW Toukon Souzou New Chapter 2005",
+      "url": "https://www.dailymotion.com/video/x8oxpni",
+      "platform": "dailymotion",
+      "videoId": "x8oxpni",
+      "origin": "Dailymotion pesquisa",
+      "duration": 35,
+      "scope": "match"
+    },
+    {
+      "title": "From the Archives: Train Festival 2004",
+      "url": "https://www.dailymotion.com/video/x54n8r",
+      "platform": "dailymotion",
+      "videoId": "x54n8r",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1195,
+      "scope": "unknown"
+    },
+    {
+      "title": "PJ Harvey Fugi Rock Festival 2004",
+      "url": "https://www.dailymotion.com/video/x4l8qt7",
+      "platform": "dailymotion",
+      "videoId": "x4l8qt7",
+      "origin": "Dailymotion pesquisa",
+      "duration": 529,
+      "scope": "unknown"
+    },
+    {
+      "title": "2004-05-03 [SMAPxSMAP]",
+      "url": "https://www.dailymotion.com/video/x2dza5l",
+      "platform": "dailymotion",
+      "videoId": "x2dza5l",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3170,
+      "scope": "unknown"
+    },
+    {
+      "title": "Canal 13 Satelital 🇦🇷 - Tanda Publicitaria (05/03/2004)",
+      "url": "https://www.dailymotion.com/video/x99n9sq",
+      "platform": "dailymotion",
+      "videoId": "x99n9sq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 391,
+      "scope": "unknown"
+    },
+    {
+      "title": "Allan Green vs Laverne Clark [2004-03-05]",
+      "url": "https://www.dailymotion.com/video/x6t28bx",
+      "platform": "dailymotion",
+      "videoId": "x6t28bx",
+      "origin": "Dailymotion pesquisa",
+      "duration": 603,
+      "scope": "match"
+    },
+    {
+      "title": "Trecho inicial do Vídeo Show em 03/05/2004",
+      "url": "https://www.dailymotion.com/video/x97vgos",
+      "platform": "dailymotion",
+      "videoId": "x97vgos",
+      "origin": "Dailymotion pesquisa",
+      "duration": 570,
+      "scope": "unknown"
+    },
+    {
+      "title": "2004-05-2380",
+      "url": "https://www.dailymotion.com/video/x4py5",
+      "platform": "dailymotion",
+      "videoId": "x4py5",
+      "origin": "Dailymotion pesquisa",
+      "duration": 15,
+      "scope": "unknown"
+    },
+    {
+      "title": "2004/05 - Liverpool",
+      "url": "https://www.dailymotion.com/video/xswouc",
+      "platform": "dailymotion",
+      "videoId": "xswouc",
+      "origin": "Dailymotion pesquisa",
+      "duration": 436,
+      "scope": "unknown"
+    },
+    {
+      "title": "Microcochtrls - 2004/05",
+      "url": "https://www.dailymotion.com/video/x9g8do",
+      "platform": "dailymotion",
+      "videoId": "x9g8do",
+      "origin": "Dailymotion pesquisa",
+      "duration": 711,
+      "scope": "unknown"
+    },
+    {
+      "title": "Free_Open_Festival_01-05-2004",
+      "url": "https://www.dailymotion.com/video/x2nd2l",
+      "platform": "dailymotion",
+      "videoId": "x2nd2l",
+      "origin": "Dailymotion pesquisa",
+      "duration": 887,
+      "scope": "unknown"
+    },
+    {
+      "title": "1eS3 2004-05",
+      "url": "https://www.dailymotion.com/video/x2t0bf",
+      "platform": "dailymotion",
+      "videoId": "x2t0bf",
+      "origin": "Dailymotion pesquisa",
+      "duration": 341,
+      "scope": "unknown"
+    },
+    {
+      "title": "Allan Green vs Laverne Clark (05-03-2004) Full Fight",
+      "url": "https://www.dailymotion.com/video/x8e5jks",
+      "platform": "dailymotion",
+      "videoId": "x8e5jks",
+      "origin": "Dailymotion pesquisa",
+      "duration": 741,
+      "scope": "match"
+    },
+    {
+      "title": "2004/05 FEELINGS",
+      "url": "https://www.dailymotion.com/video/xrate",
+      "platform": "dailymotion",
+      "videoId": "xrate",
+      "origin": "Dailymotion pesquisa",
+      "duration": 222,
+      "scope": "unknown"
+    },
+    {
+      "title": "Campanadas 2004-05",
+      "url": "https://www.dailymotion.com/video/x152jl",
+      "platform": "dailymotion",
+      "videoId": "x152jl",
+      "origin": "Dailymotion pesquisa",
+      "duration": 953,
+      "scope": "unknown"
+    },
+    {
+      "title": "été 2004- 05",
+      "url": "https://www.dailymotion.com/video/x4pbpu",
+      "platform": "dailymotion",
+      "videoId": "x4pbpu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 459,
+      "scope": "unknown"
+    },
+    {
+      "title": "03 - Napoli - Cittadella 3-3 - 26.09.2004 - Serie C1B 2004-05",
+      "url": "https://www.dailymotion.com/video/xpahx3",
+      "platform": "dailymotion",
+      "videoId": "xpahx3",
+      "origin": "Dailymotion pesquisa",
+      "duration": 136,
+      "scope": "unknown"
+    },
+    {
+      "title": "Marseillan 2004 03",
+      "url": "https://www.dailymotion.com/video/x24jz",
+      "platform": "dailymotion",
+      "videoId": "x24jz",
+      "origin": "Dailymotion pesquisa",
+      "duration": 17,
+      "scope": "unknown"
+    },
+    {
+      "title": "Vídeo Show - vinheta de patrocínio • Rede Globo, 03/05/2004",
+      "url": "https://www.dailymotion.com/video/x8t61jo",
+      "platform": "dailymotion",
+      "videoId": "x8t61jo",
+      "origin": "Dailymotion pesquisa",
+      "duration": 11,
+      "scope": "unknown"
+    },
+    {
+      "title": "Star Wars Weekends 2004 (2004-05-15)",
+      "url": "https://www.dailymotion.com/video/x81efei",
+      "platform": "dailymotion",
+      "videoId": "x81efei",
+      "origin": "Dailymotion pesquisa",
+      "duration": 427,
+      "scope": "unknown"
+    },
+    {
+      "title": "20 heures le journal : [émission du 3 mai 2004]",
+      "url": "https://www.dailymotion.com/video/xfbvtr",
+      "platform": "dailymotion",
+      "videoId": "xfbvtr",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2576,
+      "scope": "unknown"
+    },
+    {
+      "title": "03 Slipknot - (The Blister Exists) Live in London 2004 05-24",
+      "url": "https://www.dailymotion.com/video/x37ikg",
+      "platform": "dailymotion",
+      "videoId": "x37ikg",
+      "origin": "Dailymotion pesquisa",
+      "duration": 321,
+      "scope": "unknown"
+    },
+    {
+      "title": "Maxi Test (05/2004)",
+      "url": "https://www.dailymotion.com/video/x34p5t",
+      "platform": "dailymotion",
+      "videoId": "x34p5t",
+      "origin": "Dailymotion pesquisa",
+      "duration": 26,
+      "scope": "unknown"
+    },
+    {
+      "title": "SPORTS : Agenda des sports du 28 03 14",
+      "url": "https://www.dailymotion.com/video/x6h9yib",
+      "platform": "dailymotion",
+      "videoId": "x6h9yib",
+      "origin": "Dailymotion pesquisa",
+      "duration": 869,
+      "scope": "unknown"
+    },
+    {
+      "title": "SPORTS : Journal des sports du 28 03 2011",
+      "url": "https://www.dailymotion.com/video/x6h90fx",
+      "platform": "dailymotion",
+      "videoId": "x6h90fx",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1380,
+      "scope": "unknown"
+    },
+    {
+      "title": "WWE Heat - Lita vs Jazz - 03-28-2004",
+      "url": "https://www.dailymotion.com/video/x8eghoc",
+      "platform": "dailymotion",
+      "videoId": "x8eghoc",
+      "origin": "Dailymotion pesquisa",
+      "duration": 475,
+      "scope": "match"
+    },
+    {
+      "title": "Encerramento Corujão e Início Angel (28/03/2004) (SIMULAÇÃO)",
+      "url": "https://www.dailymotion.com/video/x9bwyta",
+      "platform": "dailymotion",
+      "videoId": "x9bwyta",
+      "origin": "Dailymotion pesquisa",
+      "duration": 71,
+      "scope": "unknown"
+    },
+    {
+      "title": "Sports Illustrated Swimsuit 2004",
+      "url": "https://www.dailymotion.com/video/x7uijci",
+      "platform": "dailymotion",
+      "videoId": "x7uijci",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3543,
+      "scope": "unknown"
+    },
+    {
+      "title": "Playground Of Power (2004) - (Action, Family, Documentary, Sports)",
+      "url": "https://www.dailymotion.com/video/x736wug",
+      "platform": "dailymotion",
+      "videoId": "x736wug",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3439,
+      "scope": "unknown"
+    },
+    {
+      "title": "Badwam Sports News on Adom TV (28-03-23)",
+      "url": "https://www.dailymotion.com/video/x8jir0a",
+      "platform": "dailymotion",
+      "videoId": "x8jir0a",
+      "origin": "Dailymotion pesquisa",
+      "duration": 666,
+      "scope": "unknown"
+    },
+    {
+      "title": "McDonald's Commercial (Lego Sports) 2004",
+      "url": "https://www.dailymotion.com/video/x5fjlcu",
+      "platform": "dailymotion",
+      "videoId": "x5fjlcu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 30,
+      "scope": "unknown"
+    },
+    {
+      "title": "Vídeo Show Retrô 2004 – Completo (28/12/2004)",
+      "url": "https://www.dailymotion.com/video/x73h5ma",
+      "platform": "dailymotion",
+      "videoId": "x73h5ma",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3195,
+      "scope": "unknown"
+    },
+    {
+      "title": "SPORTS : Compte rendu du match St PRIEST FCM - 28 03 2006",
+      "url": "https://www.dailymotion.com/video/x6h8sx3",
+      "platform": "dailymotion",
+      "videoId": "x6h8sx3",
+      "origin": "Dailymotion pesquisa",
+      "duration": 793,
+      "scope": "unknown"
+    },
+    {
+      "title": "20 heures le journal : [émission du 28 mars 2004]",
+      "url": "https://www.dailymotion.com/video/xfbvmi",
+      "platform": "dailymotion",
+      "videoId": "xfbvmi",
+      "origin": "Dailymotion pesquisa",
+      "duration": 431,
+      "scope": "unknown"
+    },
+    {
+      "title": "SPORTS : Journal des sports - 28 09 2009",
+      "url": "https://www.dailymotion.com/video/x6h8ya7",
+      "platform": "dailymotion",
+      "videoId": "x6h8ya7",
+      "origin": "Dailymotion pesquisa",
+      "duration": 538,
+      "scope": "unknown"
+    },
+    {
+      "title": "11/28: Sports Beat",
+      "url": "https://www.dailymotion.com/video/x53tzx0",
+      "platform": "dailymotion",
+      "videoId": "x53tzx0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 160,
+      "scope": "unknown"
+    },
+    {
+      "title": "Genghis Khan 2004 Ep 28",
+      "url": "https://www.dailymotion.com/video/x8bvk10",
+      "platform": "dailymotion",
+      "videoId": "x8bvk10",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2431,
+      "scope": "unknown"
+    },
+    {
+      "title": "Malhação 2004 (Vagabanda) Capitulo 28",
+      "url": "https://www.dailymotion.com/video/x8o8kjf",
+      "platform": "dailymotion",
+      "videoId": "x8o8kjf",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1582,
+      "scope": "unknown"
+    },
+    {
+      "title": "2004/10/31「PRIDE.28」",
+      "url": "https://www.dailymotion.com/video/x9eb8uw",
+      "platform": "dailymotion",
+      "videoId": "x9eb8uw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3824,
+      "scope": "unknown"
+    },
+    {
+      "title": "Congrès UMP - 28 Novembre 2004",
+      "url": "https://www.dailymotion.com/video/x3cdpt",
+      "platform": "dailymotion",
+      "videoId": "x3cdpt",
+      "origin": "Dailymotion pesquisa",
+      "duration": 300,
+      "scope": "unknown"
+    },
+    {
+      "title": "Tetsujin 28-go (2004) OP",
+      "url": "https://www.dailymotion.com/video/x5z7kbw",
+      "platform": "dailymotion",
+      "videoId": "x5z7kbw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 91,
+      "scope": "unknown"
+    },
+    {
+      "title": "2004-05-28 lazio corteo",
+      "url": "https://www.dailymotion.com/video/xs2ir",
+      "platform": "dailymotion",
+      "videoId": "xs2ir",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3547,
+      "scope": "unknown"
+    },
+    {
+      "title": "2004-01-04 domenica in",
+      "url": "https://www.dailymotion.com/video/xs1w8",
+      "platform": "dailymotion",
+      "videoId": "xs1w8",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1024,
+      "scope": "unknown"
+    },
+    {
+      "title": "VLADIMIR BOCHKARYOV WORLD CHAMPION IN GRECO-ROMAN VETERAN WRESTLING FINLAND 2004",
+      "url": "https://www.dailymotion.com/video/xqk78f",
+      "platform": "dailymotion",
+      "videoId": "xqk78f",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1184,
+      "scope": "unknown"
+    },
+    {
+      "title": "Résumé AC Ajaccio-Gueugnon (0-2) 04-01-2004",
+      "url": "https://www.dailymotion.com/video/x7yy8jn",
+      "platform": "dailymotion",
+      "videoId": "x7yy8jn",
+      "origin": "Dailymotion pesquisa",
+      "duration": 95,
       "scope": "unknown"
     }
   ],
