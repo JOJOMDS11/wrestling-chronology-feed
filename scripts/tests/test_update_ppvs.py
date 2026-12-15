@@ -3,7 +3,7 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from update_ppvs import parse_events, merge_preserving_sources
+from update_ppvs import parse_events, merge_preserving_sources, find_same_event
 
 
 class TestListing(unittest.TestCase):
@@ -26,6 +26,32 @@ class TestListing(unittest.TestCase):
         html = '<h3>DOMINION</h3><p>SUN.Jun.14.2026</p><h3>DOMINION</h3><p>SUN.Jun.14.2026</p>'
         rows = parse_events(html, 'njpw', dt.date(2026, 6, 14))
         self.assertEqual(len(rows), 1)
+
+    def test_wwe_named_specials_are_not_classified_as_ppvs(self):
+        html = '''<h2>UPCOMING</h2>
+                  <p>The John Cena Classic</p><p>Monday, Dec. 14, 2026, Orlando</p>
+                  <p>Worlds Collide</p><p>Tuesday, Dec. 15, 2026, Orlando</p>'''
+        rows = parse_events(html, 'wwe', dt.date(2026, 12, 15))
+        self.assertEqual([r['title'] for r in rows],
+                         ['The John Cena Classic', 'Worlds Collide: Doomsday'])
+        self.assertEqual([r['show'] for r in rows], ['Special', 'Special'])
+        self.assertTrue(all(r['event_type'] == 'special' for r in rows))
+        self.assertEqual(rows[0]['official_url'],
+                         'https://www.wwe.com/shows/the-john-cena-classic/2026')
+        self.assertEqual(rows[1]['official_url'],
+                         'https://www.wwe.com/article/wwe-walt-disney-company-john-cena-classic-avenger-doomsday-worlds-collide')
+        self.assertTrue(all(r['sources'] == [] for r in rows))
+
+    def test_same_day_specials_are_not_collapsed_by_category(self):
+        saved = {
+            'cena': {'company': 'wwe', 'date': '2026-12-14', 'show': 'Special',
+                     'title': 'The John Cena Classic'}
+        }
+        different = {'company': 'wwe', 'date': '2026-12-14', 'show': 'Special',
+                     'title': 'Worlds Collide: Doomsday'}
+        same = dict(saved['cena'])
+        self.assertIsNone(find_same_event(saved, different))
+        self.assertEqual(find_same_event(saved, same), 'cena')
 
     def test_keep_reviewed_existing_video_on_event_refresh(self):
         previous = {'id': 'x', 'sources': [{'type': 'okru', 'videoId': '123456789'}],
