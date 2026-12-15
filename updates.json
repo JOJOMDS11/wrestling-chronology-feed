@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T06:18:50.435933Z",
+  "generatedAt": "2026-12-15T05:19:03.876280Z",
   "events": [
     {
       "id": "aew:2025-10-22:dynamite",
@@ -3215,6 +3215,18 @@
       "year": 2026,
       "title": "Monday Night RAW",
       "show": "RAW",
+      "status": "awaiting_video",
+      "provisional": true,
+      "sources": [],
+      "description": "Previsão semanal automática para data futura; não confirma que a emissora realizará o show nesta data. Confirme a programação oficial antes de vincular vídeo."
+    },
+    {
+      "id": "auto:wwe:2026-12-29:nxt",
+      "company": "wwe",
+      "date": "2026-12-29",
+      "year": 2026,
+      "title": "WWE NXT",
+      "show": "NXT",
       "status": "awaiting_video",
       "provisional": true,
       "sources": [],
