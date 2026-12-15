@@ -149,10 +149,11 @@ test('manual video search is available in the event editor and each pending show
 
 test('Cards productivity indicators filter the table and each event opens the existing manual curator', () => {
   const cards = readFileSync('assets/push2fast/cards-admin-rc7.js', 'utf8');
+  const curator = readFileSync('assets/push2fast/card-admin-rc5.js', 'utf8');
   assert.match(cards, /rc7-metric/);
   assert.match(cards, /Abrir itens/);
   assert.match(cards, /Revisão automática/);
   assert.match(cards, /open\(\{\.\.\.e,status:'review'\}\)/);
   assert.match(cards, /mountCardAdmin\(R,inspector/);
-  assert.match(cards, /Confirmar e salvar card/);
+  assert.match(curator, /Confirmar e salvar card/);
 });
