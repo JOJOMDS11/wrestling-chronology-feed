@@ -16730,6 +16730,63 @@
       "possibleEventIds": []
     },
     {
+      "videoId": "17821281159831",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17821281159831",
+      "title": "View",
+      "duration": "2:05",
+      "durationSeconds": 125,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-15T01:03:57Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/i?r=BDFSTM1h2o92P_v-s8DgGlgYx_DDw8iEZu7V58c0i3vsA9cij1CU6uRD9dc3ZUaAn5g&fn=external_8",
+      "context": "2:05:44Playback will start in 0 secStory of The Undertaker: Chapter 11 - End of the Badass (2003)0 views",
+      "origin": "okru-wwe-vlog",
+      "sourceProfiles": [
+        "okru-wwe-vlog"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
+      "videoId": "17821335489175",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17821335489175",
+      "title": "View",
+      "duration": "",
+      "durationSeconds": 0,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-15T01:03:57Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/i?r=BDFSTM1h2o92P_v-s8DgGlgYtNAQQFG3s_fESau-aGUcVTJ_9KGT5TXQYAUIAdgCrws&fn=external_8",
+      "context": "55:20Playback will start in 0 secLucha Libre AAA 05.12.20260 views",
+      "origin": "okru-wwe-vlog",
+      "sourceProfiles": [
+        "okru-wwe-vlog"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
+      "videoId": "17821445327511",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17821445327511",
+      "title": "View",
+      "duration": "1:42",
+      "durationSeconds": 102,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-15T01:03:57Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/i?r=BDFSTM1h2o92P_v-s8DgGlgYKr3q5Y5KMZ_dOIc831vmCXhVGl2FNrTDNq9Yz2-qxW4&fn=external_8",
+      "context": "1:42:02Playback will start in 0 secWWE NXT 01.12.20260 views",
+      "origin": "okru-wwe-vlog",
+      "sourceProfiles": [
+        "okru-wwe-vlog"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
       "videoId": "17874591156774",
       "platform": "okru",
       "url": "https://ok.ru/video/17874591156774",
@@ -19472,6 +19529,44 @@
       "discoveredAt": "2026-12-14T20:55:14Z",
       "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=23450397313632&type=37&idx=3&scl=4&tkn=-_ZeDaORaoEaUhNo5k-Ns1T0WNM&fn=external_8",
       "context": "2:19:06Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelWWE.RAW.2026.12.14_1080p 25 views",
+      "origin": "custom-ba903e32ed9d8f83",
+      "sourceProfiles": [
+        "custom-ba903e32ed9d8f83"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
+      "videoId": "18573611895392",
+      "platform": "okru",
+      "url": "https://ok.ru/video/18573611895392",
+      "title": "View",
+      "duration": "2:36",
+      "durationSeconds": 156,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-15T01:03:57Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=23452291893856&type=37&idx=0&scl=4&tkn=GltS5VrOu199zRadnvQvBn8nJF0&fn=external_8",
+      "context": "2:36:29Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelWWE.RAW.2026.11.30.Ara_1080p 0 views",
+      "origin": "custom-ba903e32ed9d8f83",
+      "sourceProfiles": [
+        "custom-ba903e32ed9d8f83"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
+      "videoId": "18573611960928",
+      "platform": "okru",
+      "url": "https://ok.ru/video/18573611960928",
+      "title": "View",
+      "duration": "2:40",
+      "durationSeconds": 160,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-15T01:03:57Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=23452302576224&type=37&idx=1&scl=4&tkn=H4dJtKOFCQAfdOt58G_DBP84Zvk&fn=external_8",
+      "context": "2:40:19Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelWWE.NXT.TLC.2026.Ara_1080p 0 views",
       "origin": "custom-ba903e32ed9d8f83",
       "sourceProfiles": [
         "custom-ba903e32ed9d8f83"
