@@ -124,3 +124,35 @@ test('Card curator offers a quick Conferir action and explicit approval, hiding 
   assert.match(cards, /Detalhes de participantes ocultados para evitar spoilers da Royal Rumble/);
   assert.match(cards, /initialMatches:matches/);
 });
+
+test('manual video search is available in the event editor and each pending show without auto-linking', () => {
+  const search = readFileSync('assets/push2fast/manual-video-search.js', 'utf8');
+  const editor = readFileSync('assets/push2fast/editor-audit.js', 'utf8');
+  const adminPanels = readFileSync('assets/push2fast/admin-panels.js', 'utf8');
+  assert.match(search, /Busca direta na plataforma/);
+  assert.match(search, /Busca avançada no Google/);
+  for (const platform of ['OK.ru', 'Bilibili', 'Dailymotion', 'Youku', 'Internet Archive', 'YouTube']) {
+    assert.ok(search.includes(platform));
+  }
+  assert.match(search, /options\.onAdd\(direct\)/);
+  assert.match(search, /nenhum vídeo é associado automaticamente/i);
+  assert.match(editor, /mountManualVideoSearch/);
+  assert.match(editor, /eventEditManualSearch/);
+  assert.match(editor, /addManualVideoToEventEditor/);
+  assert.match(editor, /eventEditAdd/);
+  assert.match(adminPanels, /__jojoRuntime\.pfFullCatalogues\(\)/);
+  assert.match(adminPanels, /pendingShowUniverse/);
+  assert.match(adminPanels, /Busca manual de vídeo/);
+  assert.match(adminPanels, /pageSize=50/);
+  assert.match(adminPanels, /R\.jl162OpenLink\(e,null,url\)/);
+});
+
+test('Cards productivity indicators filter the table and each event opens the existing manual curator', () => {
+  const cards = readFileSync('assets/push2fast/cards-admin-rc7.js', 'utf8');
+  assert.match(cards, /rc7-metric/);
+  assert.match(cards, /Abrir itens/);
+  assert.match(cards, /Revisão automática/);
+  assert.match(cards, /open\(\{\.\.\.e,status:'review'\}\)/);
+  assert.match(cards, /mountCardAdmin\(R,inspector/);
+  assert.match(cards, /Confirmar e salvar card/);
+});
