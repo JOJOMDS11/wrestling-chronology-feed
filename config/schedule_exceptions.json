@@ -1133,6 +1133,18 @@
       "status": "awaiting_video"
     },
     {
+      "id": "auto:wwe:2026-12-14:raw",
+      "company": "wwe",
+      "date": "2026-12-14",
+      "year": 2026,
+      "title": "Monday Night RAW",
+      "show": "RAW",
+      "official_url": "https://www.wwe.com/shows/raw/2026-12-14",
+      "provisional": false,
+      "sources": [],
+      "status": "awaiting_video"
+    },
+    {
       "id": "auto:aew:2026-12-16:dynamite",
       "company": "aew",
       "date": "2026-12-16",

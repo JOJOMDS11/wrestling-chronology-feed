@@ -880,6 +880,46 @@
       "sourceProfiles": [
         "Internet Archive"
       ]
+    },
+    {
+      "videoId": "a4894dca0965435733095b87b0179c666",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew.-collision.-2026.12.12.-max.-720p.-webrip.-hfr.h-264-heel/AEW.Collision.2026.12.12.MAX.720p.WEBRip.HFR.h264-HEEL.mp4",
+      "duration": "1:37:59",
+      "detail": "https://archive.org/details/aew.-collision.-2026.12.12.-max.-720p.-webrip.-hfr.h-264-heel",
+      "title": "AEW. Collision. 2026.12.12. MAX. 720p. WEBRip. HFR.h 264 HEEL",
+      "filename": "AEW.Collision.2026.12.12.MAX.720p.WEBRip.HFR.h264-HEEL.mp4",
+      "publishedAt": "2026-12-14T19:11:58Z",
+      "thumbnailUrl": "https://archive.org/services/img/aew.-collision.-2026.12.12.-max.-720p.-webrip.-hfr.h-264-heel",
+      "possibleEventIds": [
+        "auto:aew:2026-12-12:collision",
+        "official:aew:2026-12-12:collision"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "a5bb6a58e91418a4bf0b3a0b02a234f4e",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew.-collision.-2026.12.12.-max.-720p.-webrip.-hfr.h-264-heel/AEW.Collision.2026.12.12.MyAEW.720p.WEB.h264-D1GTL.mp4",
+      "duration": "1:51:00",
+      "detail": "https://archive.org/details/aew.-collision.-2026.12.12.-max.-720p.-webrip.-hfr.h-264-heel",
+      "title": "AEW. Collision. 2026.12.12. MAX. 720p. WEBRip. HFR.h 264 HEEL",
+      "filename": "AEW.Collision.2026.12.12.MyAEW.720p.WEB.h264-D1GTL.mp4",
+      "publishedAt": "2026-12-14T19:11:58Z",
+      "thumbnailUrl": "https://archive.org/services/img/aew.-collision.-2026.12.12.-max.-720p.-webrip.-hfr.h-264-heel",
+      "possibleEventIds": [
+        "auto:aew:2026-12-12:collision",
+        "official:aew:2026-12-12:collision"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
     }
   ]
 }
