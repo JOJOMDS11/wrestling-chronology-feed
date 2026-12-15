@@ -1031,18 +1031,6 @@
       "sources": []
     },
     {
-      "id": "auto:wwe:2026-12-04:smackdown",
-      "company": "wwe",
-      "date": "2026-12-04",
-      "year": 2026,
-      "title": "Friday Night SmackDown",
-      "show": "SmackDown",
-      "official_url": "https://www.wwe.com/shows/smackdown/2026-12-04",
-      "provisional": false,
-      "sources": [],
-      "status": "awaiting_video"
-    },
-    {
       "id": "official:roh:2026-12-04:final-battle-2026",
       "company": "roh",
       "date": "2026-12-04",
@@ -1059,6 +1047,18 @@
       "provisional": false,
       "status": "awaiting_video",
       "sources": []
+    },
+    {
+      "id": "auto:wwe:2026-12-04:smackdown",
+      "company": "wwe",
+      "date": "2026-12-04",
+      "year": 2026,
+      "title": "Friday Night SmackDown",
+      "show": "SmackDown",
+      "official_url": "https://www.wwe.com/shows/smackdown/2026-12-04",
+      "provisional": false,
+      "sources": [],
+      "status": "awaiting_video"
     },
     {
       "id": "auto:aew:2026-12-05:collision",
@@ -1143,6 +1143,32 @@
       "provisional": false,
       "sources": [],
       "status": "awaiting_video"
+    },
+    {
+      "id": "official:wwe:2026-12-14:the-john-cena-classic",
+      "company": "wwe",
+      "date": "2026-12-14",
+      "year": 2026,
+      "title": "The John Cena Classic",
+      "show": "Special",
+      "event_type": "special",
+      "official_url": "https://www.wwe.com/shows/the-john-cena-classic/2026",
+      "description": "Edição especial do Monday Night Raw e segundo Raw exibido em 14/12/2026. Mantido como evento separado do RAW de Perth.",
+      "status": "awaiting_video",
+      "sources": []
+    },
+    {
+      "id": "official:wwe:2026-12-15:worlds-collide-doomsday",
+      "company": "wwe",
+      "date": "2026-12-15",
+      "year": 2026,
+      "title": "Worlds Collide: Doomsday",
+      "show": "Special",
+      "event_type": "special",
+      "official_url": "https://www.wwe.com/article/wwe-walt-disney-company-john-cena-classic-avenger-doomsday-worlds-collide",
+      "description": "Edição temática Avengers: Doomsday anunciada oficialmente pela WWE para 15/12/2026. Horário e janela de transmissão não foram inferidos.",
+      "status": "awaiting_video",
+      "sources": []
     },
     {
       "id": "auto:aew:2026-12-16:dynamite",
