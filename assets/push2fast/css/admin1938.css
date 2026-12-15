@@ -70,3 +70,25 @@
 #stAdminPage #am191PendingShows .reviewInfo{display:flex;flex-direction:column;gap:4px;min-width:0;overflow-wrap:anywhere}
 #stAdminPage #am191PendingShows .reviewInfo small{overflow-wrap:anywhere}
 @media(max-width:700px){#stAdminPage .am193-review-tabs{overflow-x:auto;flex-wrap:nowrap}#stAdminPage .am193-review-tabs button{flex:0 0 auto}#stAdminPage #am191PendingShows .ja38-cover-row{grid-template-columns:80px minmax(0,1fr);gap:8px}#stAdminPage #am191PendingShows .ja38-cover-row a,#stAdminPage #am191PendingShows .ja38-cover-row button{grid-column:2;justify-self:start}}
+
+
+/* JOJO 2026-12-15 · busca manual de vídeos, lista completa de pendências e atalhos de revisão */
+.jojoManualVideoSearch{display:grid;gap:10px;margin:10px 0;padding:12px;border:1px solid #655477;border-radius:8px;background:#191620;color:#e8e1ef;min-width:0}
+.jojoManualVideoSearch>strong{font-size:13px;color:#f0d78b}
+.jojoManualVideoSearch>p{margin:0;font-size:11px;line-height:1.45;color:#c9bfd5}
+.jojoManualVideoSearchFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.jojoManualVideoSearchFields label{display:grid;gap:4px;min-width:0;font-size:11px;color:#c9bfd5}
+.jojoManualVideoSearchFields :is(input,select),.jojoManualVideoSearchAdd input{width:100%;min-width:0;box-sizing:border-box;background:#0f0d14;color:#eee;border:1px solid #51465e;border-radius:5px;padding:8px;font:12px/1.4 Inter,system-ui,sans-serif}
+.jojoManualVideoSearchActions,.jojoManualVideoSearchAdd{display:flex;gap:7px;align-items:center;flex-wrap:wrap;min-width:0}
+.jojoManualVideoSearchAdd input{flex:1 1 250px}
+.jojoManualVideoSearchStatus{margin:0;font-size:11px;line-height:1.45;color:#c9bfd5}
+.jojoManualVideoSearch [hidden]{display:none!important}
+#stAdminPage .jojoPendingManualSearch{margin-top:5px;padding-top:5px;border-top:1px solid #4a445455}
+#stAdminPage .jojoPendingManualSearch>summary{cursor:pointer;color:#d7c2ff;font-size:11px;font-weight:650;padding:4px 0}
+#stAdminPage .jojoPendingManualSearch[open]{width:100%}
+#stAdminPage .jojoManualVideoSearch{margin:6px 0}
+#stAdminPage .rc7-metric{display:grid;gap:4px;text-align:left;min-height:78px;align-content:start;cursor:pointer}
+#stAdminPage .rc7-metric:hover{border-color:#a277ff;background:#302a3a}
+#stAdminPage .rc7-metric h3{margin:0;font:700 22px Manrope,Inter,sans-serif;color:#e7c355}
+#stAdminPage .rc7-metric-hint{font-size:10px;color:#d1bcff}
+@media(max-width:650px){.jojoManualVideoSearchFields{grid-template-columns:1fr}.jojoManualVideoSearchAdd{display:grid;grid-template-columns:1fr}.jojoManualVideoSearchAdd button{width:100%}}
