@@ -8,6 +8,7 @@ import {chooseEvent,namedMatch,stage,eventName,numericDates,displayEventTitle,no
 import {openPartialEditor} from './partial-matches.js?v=2026120242';
 import {mountDmMonitor,isDmUrl} from './dm-monitor.js?v=2026120242';
 import {mountAdminTools} from './admin-tools.js?v=20116';
+import {mountManualVideoSearch} from './manual-video-search.js?v=20261215manual1';
 import {detectCompany1946,detectCompanies1946,parseEventDate1946,normalizeVideoTitle1946,classifyVideo1946,findVerifiedEventHint1946,isNonShowContentTitle1946} from './video-review-matching1946.mjs?v=20261213qualityfix2';
 // JOJO PUSH 2 FAST — admin-panels
 // Shared state is passed explicitly through the runtime; no globals or eval.
@@ -601,6 +602,7 @@ function am191Organize(panel){
     (c.possibleEventIds||[]).forEach(function(id){if(typeof id==='string')hints[id]=(hints[id]||0)+1});
    });
    __jojoRuntime.state.autoMatchHints=hints;candidateLoadState='ok';
+   pendingShowCache=null;
    (0,__jojoRuntime.jojoRenderEventCandidates)();renderRecentShortcuts();
    applyThumbnailCandidates(candidates);render();renderPendingShows();return refreshRemoteReview();
   }).catch(function(err){candidateLoadState='error';(0,__jojoRuntime.jojoRenderEventCandidates)();if(!silent){setMsg('Não foi possível buscar os candidatos: '+err.message);grid.replaceChildren()}})
@@ -665,71 +667,114 @@ function am191Organize(panel){
 
  }
  
+ let pendingShowCache=null,pendingShowCacheJob=null;
+ function pendingShowCategory(e){
+  const label=__jojoRuntime.clean([e.event_type,e.show,e.title].join(' '));
+  if(typeof __jojoRuntime.isPpv==='function'&&__jojoRuntime.isPpv(e))return 'ppv';
+  if(/\b(?:special|especial|john cena classic|worlds collide)\b/.test(label))return 'special';
+  if(/\b(?:tour|turn[eê]|tournament|torneio|grand prix|cup|league)\b/.test(label))return 'tour';
+  return 'weekly';
+ }
+ function pendingShowUniverse(){
+  if(pendingShowCache)return Promise.resolve(pendingShowCache);
+  if(pendingShowCacheJob)return pendingShowCacheJob;
+  if(typeof __jojoRuntime.pfFullCatalogues!=='function'||typeof __jojoRuntime.mergeUpdates!=='function')return Promise.reject(Error('Catálogos completos indisponíveis no runtime.'));
+  pendingShowCacheJob=__jojoRuntime.pfFullCatalogues().then(groups=>{
+   const rows=[];
+   __jojoRuntime.codes.forEach((code,index)=>{
+    const base=Array.isArray(groups[index])?groups[index]:[];
+    const merged=__jojoRuntime.mergeManualPpvs(code,__jojoRuntime.mergeUpdates(code,base));
+    merged.forEach(event=>{
+     if(event&&event.id&&typeof __jojoRuntime.applyEventEditRow==='function')__jojoRuntime.applyEventEditRow(event);
+     if(event&&event.id)rows.push(event);
+    });
+   });
+   const unique=new Map();
+   rows.forEach(event=>{
+    const key=String(event.id||[event.company,event.date,event.title].join('|'));
+    const old=unique.get(key);
+    if(!old||(!(old.sources||[]).length&&(event.sources||[]).length))unique.set(key,event);
+   });
+   pendingShowCache=Array.from(unique.values());
+   return pendingShowCache;
+  }).finally(()=>{pendingShowCacheJob=null;});
+  return pendingShowCacheJob;
+ }
  function renderPendingShows(){
   const pane=panel.querySelector('#am191PendingShows');if(!pane)return;
   pane.replaceChildren();
   const R=__jojoRuntime,E=(tag,t='',cls='')=>{const x=document.createElement(tag);x.textContent=t;x.className=cls;return x;};
   const status=E('p','','jc-note');
-  pane.append(E('h3','📋 Shows pendentes · sugestões AutoMatch'),status);
+  pane.append(E('h3','📋 Shows pendentes · catálogo completo'),status);
   if(!R.jojoIsAdmin()){status.textContent='Acesso exclusivo da administração.';return;}
-  if(candidateLoadState!=='ok'){status.textContent=candidateLoadState==='loading'?'Atualizando candidatos da Oracle…':'Atualize os candidatos para montar as sugestões.';return;}
-  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
-  const part=k=>parts.find(x=>x.type===k)?.value;
-  const today=part('year')+'-'+part('month')+'-'+part('day');
-  const from=new Date(Date.now()-60*86400000).toISOString().slice(0,10);
-  const company=E('select'),query=document.createElement('input');
+  const filters=E('div','','ja38-flex'),company=E('select'),kind=E('select'),query=document.createElement('input');
   company.append(new Option('Todas as companhias',''));
   for(const code of R.codes)company.append(new Option(R.names[code]||code,code));
+  kind.append(new Option('Todos os tipos',''),new Option('PPVs / PLEs','ppv'),new Option('Turnês / torneios','tour'),new Option('Especiais','special'),new Option('Semanais comuns','weekly'));
   query.type='search';query.placeholder='Pesquisar show, programa ou data';
-  const filters=E('div','','ja38-flex');filters.append(company,query);pane.append(filters);
-  const list=E('div','','ja38-pending');
-  pane.append(list);
+  filters.append(company,kind,query);pane.append(filters);
+  const list=E('div','','ja38-pending');pane.append(list);
+  const from=typeof R.localISODate==='function'?R.localISODate(-60):new Date(Date.now()-60*86400000).toISOString().slice(0,10);
+  const today=typeof R.localISODate==='function'?R.localISODate(0):new Date().toISOString().slice(0,10);
+  const noTitle=c=>{const t=String(c.title||'').trim();return !t||/^[A-Za-z0-9_-]{12,32}$/.test(t)};
+  const titleOf=c=>noTitle(c)?'Título não identificado · vídeo '+String(c.videoId||''):c.title;
+  const hrefOf=c=>/^https:\/\//.test(c.url||'')?c.url:(c.platform==='bilibili'?'https://www.bilibili.tv/en/video/'+encodeURIComponent(c.videoId):c.platform==='archive'?(c.detail||'https://archive.org/details/'+encodeURIComponent(c.videoId)):c.platform==='dailymotion'?'https://www.dailymotion.com/video/'+encodeURIComponent(c.videoId):c.platform==='youku'?'https://v.youku.com/v_show/id_'+encodeURIComponent(c.videoId)+'.html':c.platform==='youtube'?'https://www.youtube.com/watch?v='+encodeURIComponent(c.videoId):'https://ok.ru/video/'+encodeURIComponent(c.videoId));
   const eventHasVideo=e=>{
-   if(R.jlHasVideo(e))return true;
+   if(typeof R.applyEventEditRow==='function')R.applyEventEditRow(e);
+   if(typeof R.jlHasVideo==='function'&&R.jlHasVideo(e))return true;
    const edit=(R.state.eventEdits||{})[e.id]||{},removed=new Set(Array.isArray(edit.removed)?edit.removed:[]);
-   const key=x=>String(x.type||'okru')+'|'+String(x.videoId||'');
+   const key=x=>typeof R.editSourceKey==='function'?R.editSourceKey(x):String(x.type||'okru')+'|'+String(x.videoId||'');
    const added=(edit.added||[]).some(x=>x&&x.url&&!removed.has(key(x)));
    const approved=(R.state.approvedSources||{})[e.id]||[];
    return added||approved.some(x=>x&&!removed.has(key(x)));
   };
-  const noTitle=c=>{const t=String(c.title||'').trim();return !t||/^[A-Za-z0-9_-]{12,32}$/.test(t)};
-  const titleOf=c=>noTitle(c)?'Título não identificado · vídeo '+String(c.videoId||''):c.title;
-  const hrefOf=c=>/^https:\/\//.test(c.url||'')?c.url:(c.platform==='bilibili'?'https://www.bilibili.tv/en/video/'+encodeURIComponent(c.videoId):c.platform==='archive'?(c.detail||'https://archive.org/details/'+encodeURIComponent(c.videoId)):'https://ok.ru/video/'+encodeURIComponent(c.videoId));
-  const allCandidates=pendingList().filter(c=>!approvedIds.has(candidateKey(c))&&!linkedIds().has(candidateKey(c)));
-  const events=(R.state.updates||[]).filter(e=>e&&/^\d{4}-\d{2}-\d{2}$/.test(String(e.date||''))&&e.date>=from&&e.date<=today&&!R.jojoScheduleSuppressed(e)&&!eventHasVideo(e))
-   .sort((a,b)=>b.date.localeCompare(a.date));
-  const uniqueEvents=Array.from(new Map(events.map(e=>[e.id,e])).values());
-  const suggestionsFor=e=>allCandidates.filter(c=>
-   (c.possibleEventIds||[]).includes(e.id) ||
-   (typeof R.jojoEventMatch==='function'&&R.jojoEventMatch(c,e,reviewDateFromTitle(c.title)))
-  );
+  let uniqueEvents=[],allCandidates=[],page=0,pageSize=50,ready=false;
+  function suggestionsFor(e){
+   if(candidateLoadState!=='ok')return [];
+   return allCandidates.filter(c=>(c.possibleEventIds||[]).includes(e.id)||
+    (typeof R.jojoEventMatch==='function'&&R.jojoEventMatch(c,e,reviewDateFromTitle(c.title))));
+  }
   function draw(){
    list.replaceChildren();
    const filtered=uniqueEvents.filter(e=>{
-    const co=e._company||e.company||'';
-    const text=R.clean([e.title,e.show,e.date,co].join(' '));
-    return (!company.value||co===company.value)&&(!query.value||text.includes(R.clean(query.value)));
+    const co=e._company||e.company||'',category=pendingShowCategory(e);
+    const text=R.clean([e.title,e.show,e.date,co,category].join(' '));
+    return (!company.value||co===company.value)&&(!kind.value||category===kind.value)&&(!query.value||text.includes(R.clean(query.value)));
    });
-   status.textContent=filtered.length+' shows sem vídeo nos últimos 60 dias · '+allCandidates.length+' candidatos pendentes. As sugestões não criam vínculos.';
+   page=Math.min(page,Math.max(0,Math.ceil(filtered.length/pageSize)-1));
+   status.textContent=filtered.length+' shows sem vídeo nos últimos 60 dias · '+allCandidates.length+' candidatos pendentes. A lista vem dos catálogos completos; sugestões não criam vínculos.';
+   if(candidateLoadState!=='ok')status.textContent+=' · Sugestões AutoMatch indisponíveis nesta leitura.';
    if(!filtered.length)list.append(E('p','Nenhum show pendente neste filtro.'));
-   for(const e of filtered.slice(0,160)){
-    const co=e._company||e.company||'',matches=suggestionsFor(e);
-    const card=E('article','','ja38-pending-card');
-    card.append(E('small',(R.names[co]||co.toUpperCase())+' · '+R.cardDateBR(e.date)),E('strong',e.title||e.show||'Show sem título'));
+   for(const e of filtered.slice(page*pageSize,(page+1)*pageSize)){
+    const co=e._company||e.company||'',matches=suggestionsFor(e),card=E('article','','ja38-pending-card');
+    card.append(E('small',(R.names[co]||co.toUpperCase())+' · '+R.cardDateBR(e.date)+' · '+({ppv:'PPV / PLE',tour:'Turnê / torneio',special:'Especial',weekly:'Semanal'}[pendingShowCategory(e)])),E('strong',e.title||e.show||'Show sem título'));
     const edit=E('button','✏ Editar show','act secondary');edit.type='button';edit.onclick=()=>{if(R.jojoIsAdmin())R.openEventEditor(e)};
-    const search=E('button','Buscar candidatos','act secondary');search.type='button';search.onclick=()=>{
+    const search=E('button','Buscar candidatos coletados','act secondary');search.type='button';search.onclick=()=>{
      target38=e;R.$('reviewProfile').value='';R.$('reviewPlatform').value='';R.$('reviewRelevance').value='all';
      R.$('reviewSearch').value=e.show||e.title||e.date;page38=0;
-     const nav=panel.querySelector('.am191-tabs'),tab=nav&&Array.from(nav.children).find(x=>x.dataset.key==='candidates');if(tab)tab.click();render();grid.scrollIntoView({block:'start'});
+     const nav=panel.querySelector('.am193-review-tabs'),tab=nav&&Array.from(nav.children).find(x=>x.dataset.key==='candidates');if(tab)tab.click();
+     render();grid.scrollIntoView({block:'start'});
     };
     card.append(edit,search);
+    const manual=E('details','','jojoPendingManualSearch');
+    manual.append(E('summary','🔎 Busca manual de vídeo'));
+    mountManualVideoSearch(manual,{
+     title:e.title||e.show||'',date:e.date||'',company:R.names[co]||co,
+     heading:'Buscar este show em plataformas externas',
+     addLabel:'Abrir editor com este vídeo',
+     onAdd:url=>{
+      if(typeof R.jl162OpenLink!=='function')throw Error('Editor de fontes indisponível.');
+      R.jl162OpenLink(e,null,url);
+      return 'Link preparado no editor. Confira a correspondência, confirme os direitos e salve manualmente.';
+     }
+    });
+    card.append(manual);
     if(matches.length){
-     card.append(E('small',matches.length+' candidato(s) sugerido(s) · correspondência por nome/data; confira o conteúdo antes de aprovar.'));
+     card.append(E('small',matches.length+' candidato(s) coletado(s) sugerido(s) · correspondência por nome/data; confira o conteúdo antes de concluir.'));
      for(const c of matches.slice(0,8)){
       const row=E('div','','ja38-cover-row');
       if(c.thumbnailUrl){const im=document.createElement('img');im.loading='lazy';im.referrerPolicy='no-referrer';im.src=c.thumbnailUrl;im.alt='Miniatura do candidato';im.style.cssText='width:112px;max-height:70px;object-fit:cover;border-radius:8px';row.append(im);}
-      const info=E('div','','reviewInfo');
-      info.append(E('strong',titleOf(c)));
+      const info=E('div','','reviewInfo');info.append(E('strong',titleOf(c)));
       const labels=(c.sourceProfiles||[]).map(id=>monitoredProfileLabels.get(String(id))||id);
       info.append(E('small',[c.platform||'OK.ru',c.duration?'⏱ '+c.duration:'Duração não identificada',c.publishedAt||'',labels.join(', ')].filter(Boolean).join(' · ')));
       if(c.context)info.append(E('small',String(c.context).slice(0,200)));
@@ -737,19 +782,23 @@ function am191Organize(panel){
       const finish=E('button','Concluir','act primary');finish.type='button';finish.onclick=()=>{if(R.jojoIsAdmin())openCandidate(c,null,e)};
       row.append(info,link,finish);card.append(row);
      }
-    }else{
-     card.append(E('small','Nenhuma correspondência segura por título e data. Não vamos adivinhar qual vídeo pertence a este show.'));
-    }
+    }else card.append(E('small',candidateLoadState==='ok'?'Nenhuma correspondência segura nos candidatos coletados. Use a busca manual para pesquisar fora da Oracle.':'Aguardando candidatos do AutoMatch.'));
     list.append(card);
    }
+   const pager=E('div','','ja38-pager');
+   const prev=E('button','‹ Anterior','act secondary'),next=E('button','Próxima ›','act secondary');
+   prev.type=next.type='button';prev.disabled=page===0;next.disabled=(page+1)*pageSize>=filtered.length;
+   prev.onclick=()=>{page=Math.max(0,page-1);draw();};
+   next.onclick=()=>{page++;draw();};
+   pager.append(prev,E('span',(filtered.length?String(page*pageSize+1):'0')+'–'+Math.min(filtered.length,(page+1)*pageSize)+' de '+filtered.length),next);
+   if(filtered.length>pageSize)list.append(pager);
    const unknown=allCandidates.filter(c=>noTitle(c)&&!(c.possibleEventIds||[]).length);
    if(unknown.length){
     const section=E('section','','jc-panel');section.append(E('h4','Vídeos sem título identificável · '+unknown.length),E('p','O OK.ru forneceu apenas códigos em vez do nome do show. Confira miniatura, duração e página de origem; a correspondência não é presumida.'));
-    unknown.slice(0,60).forEach(c=>{
+    unknown.slice(0,40).forEach(c=>{
      const row=E('div','','ja38-cover-row');
      if(c.thumbnailUrl){const im=document.createElement('img');im.loading='lazy';im.referrerPolicy='no-referrer';im.src=c.thumbnailUrl;im.alt='Miniatura';im.style.cssText='width:96px;max-height:64px;object-fit:cover;border-radius:8px';row.append(im);}
-     const info=E('div','','reviewInfo');
-     info.append(E('strong',titleOf(c)),E('small',[(c.duration?'⏱ '+c.duration:''),(c.context||''),(c.sourceProfiles||[]).map(id=>monitoredProfileLabels.get(String(id))||id).join(', ')].filter(Boolean).join(' · ')));
+     const info=E('div','','reviewInfo');info.append(E('strong',titleOf(c)),E('small',[(c.duration?'⏱ '+c.duration:''),(c.context||''),(c.sourceProfiles||[]).map(id=>monitoredProfileLabels.get(String(id))||id).join(', ')].filter(Boolean).join(' · ')));
      const link=E('a','↗ Abrir vídeo','act secondary');link.href=hrefOf(c);link.target='_blank';link.rel='noopener noreferrer';
      const finish=E('button','Identificar / concluir','act primary');finish.type='button';finish.onclick=()=>{if(R.jojoIsAdmin())openCandidate(c)};
      row.append(info,link,finish);section.append(row);
@@ -757,7 +806,20 @@ function am191Organize(panel){
     list.append(section);
    }
   }
-  company.onchange=draw;query.oninput=draw;draw();
+  company.onchange=()=>{page=0;draw();};kind.onchange=()=>{page=0;draw();};query.oninput=()=>{page=0;draw();};
+  status.textContent='Carregando todos os catálogos para montar a lista de shows…';
+  pendingShowUniverse().then(rows=>{
+   if(!pane.isConnected||!R.jojoIsAdmin())return;
+   const filtered=rows.filter(e=>{
+    const date=String(e.date||''),co=e._company||e.company||'';
+    return /^\d{4}-\d{2}-\d{2}$/.test(date)&&date>=from&&date<=today&&
+      !R.jojoScheduleSuppressed(e)&&!eventHasVideo(e);
+   });
+   uniqueEvents=Array.from(new Map(filtered.map(e=>[String(e.id||[e.company,e.date,e.title].join('|')),e])).values())
+    .sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(a.title||'').localeCompare(String(b.title||'')));
+   allCandidates=candidateLoadState==='ok'?pendingList().filter(c=>!approvedIds.has(candidateKey(c))&&!linkedIds().has(candidateKey(c))):[];
+   ready=true;draw();
+  }).catch(error=>{if(pane.isConnected)status.textContent='Não foi possível montar a lista de shows: '+error.message;});
  }
  panel.__jojoRenderPendingShows=renderPendingShows;
 
