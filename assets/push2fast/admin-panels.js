@@ -669,8 +669,8 @@ function am191Organize(panel){
  
  let pendingShowCache=null,pendingShowCacheJob=null;
  function pendingShowCategory(e){
-  const label=R.clean([e.event_type,e.show,e.title].join(' '));
-  if(typeof R.isPpv==='function'&&R.isPpv(e))return 'ppv';
+  const label=__jojoRuntime.clean([e.event_type,e.show,e.title].join(' '));
+  if(typeof __jojoRuntime.isPpv==='function'&&__jojoRuntime.isPpv(e))return 'ppv';
   if(/\b(?:special|especial|john cena classic|worlds collide)\b/.test(label))return 'special';
   if(/\b(?:tour|turn[eê]|tournament|torneio|grand prix|cup|league)\b/.test(label))return 'tour';
   return 'weekly';
@@ -678,14 +678,14 @@ function am191Organize(panel){
  function pendingShowUniverse(){
   if(pendingShowCache)return Promise.resolve(pendingShowCache);
   if(pendingShowCacheJob)return pendingShowCacheJob;
-  if(typeof R.pfFullCatalogues!=='function'||typeof R.mergeUpdates!=='function')return Promise.reject(Error('Catálogos completos indisponíveis no runtime.'));
-  pendingShowCacheJob=R.pfFullCatalogues().then(groups=>{
+  if(typeof __jojoRuntime.pfFullCatalogues!=='function'||typeof __jojoRuntime.mergeUpdates!=='function')return Promise.reject(Error('Catálogos completos indisponíveis no runtime.'));
+  pendingShowCacheJob=__jojoRuntime.pfFullCatalogues().then(groups=>{
    const rows=[];
-   R.codes.forEach((code,index)=>{
+   __jojoRuntime.codes.forEach((code,index)=>{
     const base=Array.isArray(groups[index])?groups[index]:[];
-    const merged=R.mergeManualPpvs(code,R.mergeUpdates(code,base));
+    const merged=__jojoRuntime.mergeManualPpvs(code,__jojoRuntime.mergeUpdates(code,base));
     merged.forEach(event=>{
-     if(event&&event.id&&typeof R.applyEventEditRow==='function')R.applyEventEditRow(event);
+     if(event&&event.id&&typeof __jojoRuntime.applyEventEditRow==='function')__jojoRuntime.applyEventEditRow(event);
      if(event&&event.id)rows.push(event);
     });
    });
