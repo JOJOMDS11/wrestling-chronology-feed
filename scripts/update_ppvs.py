@@ -29,6 +29,12 @@ DATE = re.compile(r'\b(?:Mon(?:day)?|Tue(?:sday)?|Wed(?:nesday)?|Thu(?:rsday)?|F
 WWE_PPV = re.compile(r'\b(?:WrestleMania|Royal Rumble|SummerSlam|Survivor Series|Money in the Bank|Elimination Chamber|'
                      r'Backlash|Crown Jewel|Wrestlepalooza|Clash at the Castle|Clash in Paris|'
                      r'Night of Champions|Evolution|King and Queen of the Ring|Saturday Night.s Main Event)\b', re.I)
+# Named WWE specials are separate catalogue events, not PPVs and not weekly episodes.
+WWE_SPECIAL = re.compile(r'\b(?:The\s+John\s+Cena\s+Classic|Worlds\s+Collide)\b', re.I)
+WWE_SPECIAL_URLS = {
+    'john cena classic': 'https://www.wwe.com/shows/the-john-cena-classic/2026',
+    'worlds collide': 'https://www.wwe.com/article/wwe-walt-disney-company-john-cena-classic-avenger-doomsday-worlds-collide',
+}
 # NJPW publishes many local shows; restrict this list to marquee cards.
 NJPW_PPV = re.compile(r'\b(?:WRESTLE KINGDOM|DOMINION|POWER STRUGGLE|SAKURA GENESIS|KING OF PRO.WRESTLING|'
                       r'DESTRUCTION IN|NEW BEGINNING IN|RESURGENCE|BATTLE IN THE VALLEY|'
@@ -78,6 +84,25 @@ def parse_date(text):
         return None
 
 
+def event_title_key(value):
+    """Normalize a title only for same-event reconciliation; date/company/show remain mandatory."""
+    text = re.sub(r'\bthe\b', ' ', str(value or '').casefold())
+    text = re.sub(r'\b(?:19|20)\d{2}\b', ' ', text)
+    return re.sub(r'[^a-z0-9]+', '', text)
+
+
+def find_same_event(saved, event):
+    """Find an existing event without collapsing different same-day specials."""
+    key = event_title_key(event.get('title'))
+    if not key:
+        return None
+    return next((ident for ident, row in saved.items()
+                 if row.get('company') == event.get('company')
+                 and row.get('date') == event.get('date')
+                 and row.get('show') == event.get('show')
+                 and event_title_key(row.get('title')) == key), None)
+
+
 def parse_events(html, company, today=None):
     today = today or dt.datetime.now(dt.timezone.utc).date()
     earliest = today - dt.timedelta(days=45)
@@ -98,26 +123,42 @@ def parse_events(html, company, today=None):
         possible = [x.strip(' :\u2014-') for x in lines[max(0, i - 4):i]][::-1]
         noise = {'IMAGE','MATCH LINEUP','TICKETS','READ MORE','MORE DETAILS'}
         meaningful = [x for x in possible if x.upper() not in noise and not x.startswith('http')]
-        title = meaningful[0] if meaningful and keywords.search(meaningful[0]) and parse_date(meaningful[0]) is None and len(meaningful[0]) <= 110 else None
+        candidate = meaningful[0] if meaningful else ''
+        special_match = WWE_SPECIAL.search(candidate) if company == 'wwe' else None
+        marquee_match = keywords.search(candidate) if candidate else None
+        title = candidate if meaningful and (special_match or marquee_match) and parse_date(candidate) is None and len(candidate) <= 110 else None
         if not title:
             continue
         title = re.sub(r'\s+', ' ', title).strip()
         # Prevent accidental inclusion of headings and adjacent advertisements.
         if title.upper() in {'UPCOMING', 'SCHEDULE', 'MATCH LINEUP', 'TICKETS'}:
             continue
+        is_special = company == 'wwe' and WWE_SPECIAL.search(title) is not None
+        if is_special and re.search(r'john\s+cena', title, re.I):
+            title = 'The John Cena Classic'
+            official_url = WWE_SPECIAL_URLS['john cena classic']
+        elif is_special:
+            title = 'Worlds Collide: Doomsday'
+            official_url = WWE_SPECIAL_URLS['worlds collide']
+        else:
+            official_url = SOURCES[company]
+        show = 'Special' if is_special else 'PPV'
         id_base = re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')[:80]
         identity = f'official:{company}:{date.isoformat()}:{id_base}'
-        events[identity] = {
+        event = {
             'id': identity,
             'company': company,
             'title': title,
             'date': date.isoformat(),
             'year': date.year,
-            'show': 'PPV',
-            'official_url': SOURCES[company],
+            'show': show,
+            'official_url': official_url,
             'status': 'awaiting_video',
             'sources': [],
         }
+        if is_special:
+            event['event_type'] = 'special'
+        events[identity] = event
     return list(events.values())
 
 
@@ -233,7 +274,7 @@ def merge_preserving_sources(existing, discovered):
         result['status'] = old.get('status', 'video_available')
         if 'sourceReview' in old:
             result['sourceReview'] = old['sourceReview']
-    for field in ('description','approvedAt','provisional','thumbnail','poster','sourceReview'):
+    for field in ('description','event_type','approvedAt','provisional','thumbnail','poster','sourceReview'):
         if field in old:
             result[field] = old[field]
     return result
@@ -298,7 +339,7 @@ def run():
         for event in manual.get('events', []):
             if event.get('date','') > now.date().isoformat(): continue
             uid = event['id']
-            same = next((k for k,v in saved.items() if v.get('company') == event['company'] and v.get('date') == event['date'] and v.get('show') == event['show']), None)
+            same = find_same_event(saved, event)
             uid = uid if uid in saved else (same or uid)
             old = saved.get(uid, {})
             saved[uid] = merge_preserving_sources(old, dict(event,id=uid))
