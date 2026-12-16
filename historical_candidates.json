@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-15T12:04:50.422712+00:00",
-  "cursor": 16,
+  "generatedAt": "2026-12-16T05:59:36.546062+00:00",
+  "cursor": 17,
   "done": [
     "njpw|1989",
     "njpw|1990",
@@ -17,14 +17,15 @@
     "njpw|2001",
     "njpw|2002",
     "njpw|2003",
-    "njpw|2004"
+    "njpw|2004",
+    "njpw|2005"
   ],
   "progress": {
-    "processed": 16,
+    "processed": 17,
     "total": 104,
     "lastGroup": [
       "njpw",
-      "2004"
+      "2005"
     ]
   },
   "warnings": [],
@@ -406,13 +407,41 @@
       "title": "Wrestling World",
       "company": "njpw",
       "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:2005-10-08:toukon-souzou-new-chapter",
+      "date": "2005-10-08",
+      "title": "Toukon Souzou New Chapter",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:2005-05-14:nexess-vi",
+      "date": "2005-05-14",
+      "title": "Nexess VI",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:2005-03-26:nexess-v",
+      "date": "2005-03-26",
+      "title": "Nexess V",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:2005-01-04:toukon-festival-wrestling-world",
+      "date": "2005-01-04",
+      "title": "Toukon Festival: Wrestling World",
+      "company": "njpw",
+      "candidates": []
     }
   ],
   "references": [],
   "dailyPages": {
     "njpw_fan": 5,
     "SenorLARIATO": 5,
-    "lapida_ph": 4,
+    "lapida_ph": 5,
     "braunnnie": 4
   },
   "dailyCache": {
@@ -4659,6 +4688,456 @@
         "origin": "Dailymotion lapida_ph",
         "duration": 1044,
         "scope": "match"
+      },
+      {
+        "title": "AZM & Ema Maishima vs. Hazuki & Koguma (STARDOM QUEENS DYNASTY 2026.05.23)",
+        "url": "https://www.dailymotion.com/video/xaaz6zi",
+        "platform": "dailymotion",
+        "videoId": "xaaz6zi",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1400,
+        "scope": "match"
+      },
+      {
+        "title": "Saori Anou & Fuwa-chan vs. Saya Kamitani & Ruaka (STARDOM QUEENS DYNASTY 2026.05.23)",
+        "url": "https://www.dailymotion.com/video/xaaz6ze",
+        "platform": "dailymotion",
+        "videoId": "xaaz6ze",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 3179,
+        "scope": "match"
+      },
+      {
+        "title": "Sayaka Kurara, AZM, Miyu Amasaki, Ranna Yagami vs. Maki Itoh, Kikyo Furusawa, Hazuki, Koguma (STARDOM 2026.05.17)",
+        "url": "https://www.dailymotion.com/video/xaaxr2w",
+        "platform": "dailymotion",
+        "videoId": "xaaxr2w",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2573,
+        "scope": "match"
+      },
+      {
+        "title": "Konami, Rina, Fukigen Death vs. Hanan, Saya Iida, Momo Kohgo [Artist Of Stardom Title] (2026.05.17)",
+        "url": "https://www.dailymotion.com/video/xaaxr38",
+        "platform": "dailymotion",
+        "videoId": "xaaxr38",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2052,
+        "scope": "match"
+      },
+      {
+        "title": "Yuna Mizumori vs. Xena [High Speed Title] (STARDOM 2026.05.17)",
+        "url": "https://www.dailymotion.com/video/xaaxr36",
+        "platform": "dailymotion",
+        "videoId": "xaaxr36",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1323,
+        "scope": "match"
+      },
+      {
+        "title": "Giulia vs. AZM [NJPW Strong Women's Title] (STARDOM NAGOYA BIG WINTER 2023.12.02)",
+        "url": "https://www.dailymotion.com/video/xaajm1s",
+        "platform": "dailymotion",
+        "videoId": "xaajm1s",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1388,
+        "scope": "match"
+      },
+      {
+        "title": "Suzu Suzuki vs. Hazuki [World Of Stardom Title Contract] (STARDOM NAGOYA BIG WINTER 2023.12.02)",
+        "url": "https://www.dailymotion.com/video/xaac9du",
+        "platform": "dailymotion",
+        "videoId": "xaac9du",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1752,
+        "scope": "match"
+      },
+      {
+        "title": "Takumi Iroha vs. Sareee [AAAW Singles Title] (Marvelous 10th Anniversary - 2026.05.05)",
+        "url": "https://www.dailymotion.com/video/xaa26ay",
+        "platform": "dailymotion",
+        "videoId": "xaa26ay",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 3591,
+        "scope": "match"
+      },
+      {
+        "title": "Mio Momono vs. Mei Seira (Marvelous 10th Anniversary / 2026.05.05)",
+        "url": "https://www.dailymotion.com/video/xa9zt20",
+        "platform": "dailymotion",
+        "videoId": "xa9zt20",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1012,
+        "scope": "match"
+      },
+      {
+        "title": "Hazuki vs Suzu Suzuki [5STAR GP 2023 RED STARS] (STARDOM 2023.09.23)",
+        "url": "https://www.dailymotion.com/video/xa9yg8u",
+        "platform": "dailymotion",
+        "videoId": "xa9yg8u",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1186,
+        "scope": "match"
+      },
+      {
+        "title": "Hazuki vs Suzu Suzuki [5STAR GP 2022 BLUE STARS] (STARDOM 2022.08.20)",
+        "url": "https://www.dailymotion.com/video/xa9yg8q",
+        "platform": "dailymotion",
+        "videoId": "xa9yg8q",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 960,
+        "scope": "match"
+      },
+      {
+        "title": "Hazuki, Koguma, Maika, Maki Itoh vs. Ranna Yagami, HANAKO, Fuwa-chan, Kikyo Furusawa (STARDOM 2026.05.06)",
+        "url": "https://www.dailymotion.com/video/xa9x1wk",
+        "platform": "dailymotion",
+        "videoId": "xa9x1wk",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2860,
+        "scope": "match"
+      },
+      {
+        "title": "Hanan, Saya Iida, Momo Kohgo, Ami Sohrei, Lady C vs. Konami, Saya Kamitani, Rina, Fukigen Death, Bea Priestley (STARDOM 2026.05.06)",
+        "url": "https://www.dailymotion.com/video/xa9x1wg",
+        "platform": "dailymotion",
+        "videoId": "xa9x1wg",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1377,
+        "scope": "match"
+      },
+      {
+        "title": "Aya Sakura & Sayaka Kurara vs. Matoi Hamabe & Anne Kanaya [NEW BLOOD Tag Title] (STARDOM 2026.05.06)",
+        "url": "https://www.dailymotion.com/video/xa9x1wi",
+        "platform": "dailymotion",
+        "videoId": "xa9x1wi",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1567,
+        "scope": "match"
+      },
+      {
+        "title": "Sayaka Kurara, Yuna Mizumori, Aya Sakura vs. AZM, Maki Itoh, Xena (STARDOM 2026.05.04)",
+        "url": "https://www.dailymotion.com/video/xa9whb6",
+        "platform": "dailymotion",
+        "videoId": "xa9whb6",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2045,
+        "scope": "match"
+      },
+      {
+        "title": "Suzu Suzuki, Akira Kurogane, Maika, HANAKO vs. Natsuko Tora, Saya Kamitani, Ruaka, Azusa Inaba (STARDOM 2026.05.04)",
+        "url": "https://www.dailymotion.com/video/xa9whb8",
+        "platform": "dailymotion",
+        "videoId": "xa9whb8",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1228,
+        "scope": "match"
+      },
+      {
+        "title": "Ami Sohrei, Hina, Lady C vs. Miyu Amasaki, Starlight Kid, Ema Maishima (STARDOM 2026.05.04)",
+        "url": "https://www.dailymotion.com/video/xa9whb0",
+        "platform": "dailymotion",
+        "videoId": "xa9whb0",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1025,
+        "scope": "match"
+      },
+      {
+        "title": "Saya Iida & Momo Kohgo vs. Natsupoi & Rian (STARDOM 2026.05.04)",
+        "url": "https://www.dailymotion.com/video/xa9whb4",
+        "platform": "dailymotion",
+        "videoId": "xa9whb4",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1030,
+        "scope": "match"
+      },
+      {
+        "title": "Syuri, Tomoka Inaba, Ranna Yagami vs. Hazuki, Koguma, Kikyo Furusawa (STARDOM 2026.05.04)",
+        "url": "https://www.dailymotion.com/video/xa9whb2",
+        "platform": "dailymotion",
+        "videoId": "xa9whb2",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1111,
+        "scope": "match"
+      },
+      {
+        "title": "Hanan, Saya Iida, Momo Kohgo, Natsupoi, Saori Anou, Maika, HANAKO vs. Natsuko Tora, Konami, Saya Kamitani, Ruaka, Rina, Azusa Inaba, Bea Priestley (STARDOM 2026.05.02)",
+        "url": "https://www.dailymotion.com/video/xa9p9w8",
+        "platform": "dailymotion",
+        "videoId": "xa9p9w8",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1861,
+        "scope": "match"
+      },
+      {
+        "title": "Sayaka Kurara, AZM, Miyu Amasaki, Ranna Yagami vs. Hazuki, Koguma, Maki Itoh, Kikyo Furusawa (STARDOM 2026.05.02)",
+        "url": "https://www.dailymotion.com/video/xa9p9w6",
+        "platform": "dailymotion",
+        "videoId": "xa9p9w6",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1567,
+        "scope": "match"
+      },
+      {
+        "title": "Syuri, Hanan, Saya Iida, Momo Kohgo, Maika vs. Natsuko Tora, Konami, Saya Kamitani, Rina, Bea Priestley (STARDOM 2026.05.01)",
+        "url": "https://www.dailymotion.com/video/xa9p6tg",
+        "platform": "dailymotion",
+        "videoId": "xa9p6tg",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1792,
+        "scope": "match"
+      },
+      {
+        "title": "AZM, Miyu Amasaki, Starlight Kid, Rian vs. Ami Sohrei, Tomoka Inaba, Hazuki, Koguma (STARDOM 2026.05.01)",
+        "url": "https://www.dailymotion.com/video/xa9p6te",
+        "platform": "dailymotion",
+        "videoId": "xa9p6te",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1505,
+        "scope": "match"
+      },
+      {
+        "title": "Sayaka Kurara, Saori Anou, Aya Sakura, Anne Kanaya vs. Maki Itoh, Kikyo Furusawa, Waka Tsukiyama, Tabata (STARDOM 2026.05.01)",
+        "url": "https://www.dailymotion.com/video/xa9p6tc",
+        "platform": "dailymotion",
+        "videoId": "xa9p6tc",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1461,
+        "scope": "match"
+      },
+      {
+        "title": "MIRAI vs. Manjimaru (Michinoku Pro 2026.05.06)",
+        "url": "https://www.dailymotion.com/video/xa9p4jo",
+        "platform": "dailymotion",
+        "videoId": "xa9p4jo",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 714,
+        "scope": "match"
+      },
+      {
+        "title": "Hanan, Saya Iida, Momo Kohgo, HANAKO vs. Konami, Rina, Azusa Inaba, Bea Priestley (STARDOM 2026.04.29)",
+        "url": "https://www.dailymotion.com/video/xa9ecnm",
+        "platform": "dailymotion",
+        "videoId": "xa9ecnm",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1443,
+        "scope": "match"
+      },
+      {
+        "title": "Sayaka Kurara, Yuna Mizumori, Aya Sakura, Ranna Yagami vs. Maki Itoh, Kikyo Furusawa, Xena, Waka Tsukiyama (STARDOM 2026.04.29)",
+        "url": "https://www.dailymotion.com/video/xa9ecnk",
+        "platform": "dailymotion",
+        "videoId": "xa9ecnk",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1597,
+        "scope": "match"
+      },
+      {
+        "title": "Suzu Suzuki, Itsuki Aoki, Akira Kurogane vs. Natsuko Tora, Saya Kamitani, Ruaka (STARDOM 2026.04.29)",
+        "url": "https://www.dailymotion.com/video/xa9ecno",
+        "platform": "dailymotion",
+        "videoId": "xa9ecno",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1052,
+        "scope": "match"
+      },
+      {
+        "title": "Ryuji Ito vs. Kankuro Hoshino [200 Fluorescent Light Tubes Twin Towers & Free Weapons Death Match] (BJW 2011.06.27)",
+        "url": "https://www.dailymotion.com/video/xa9bqbk",
+        "platform": "dailymotion",
+        "videoId": "xa9bqbk",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2632,
+        "scope": "match"
+      },
+      {
+        "title": "Jun Kasai vs. Jaki Numazawa [The Madness Of Massacre The Beginning] (BJW 2013.03.01)",
+        "url": "https://www.dailymotion.com/video/xa8ency",
+        "platform": "dailymotion",
+        "videoId": "xa8ency",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2097,
+        "scope": "match"
+      },
+      {
+        "title": "Saya Kamitani vs. Sayaka Kurara [World Of Stardom Title] (ALL STAR GRAND QUEENDOM 2026.04.26)",
+        "url": "https://www.dailymotion.com/video/xa881zc",
+        "platform": "dailymotion",
+        "videoId": "xa881zc",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 3371,
+        "scope": "match"
+      },
+      {
+        "title": "Konami vs. Hanan [Wonder Of Stardom Title] (ALL STAR GRAND QUEENDOM 2026.04.26)",
+        "url": "https://www.dailymotion.com/video/xa881z6",
+        "platform": "dailymotion",
+        "videoId": "xa881z6",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2080,
+        "scope": "match"
+      },
+      {
+        "title": "Natsuko Tora & Ruaka vs. AZM & Miyu Amasaki [Goddesess Of Stardom Title] (ALL STAR GRAND QUEENDOM 2026.04.26)",
+        "url": "https://www.dailymotion.com/video/xa881z8",
+        "platform": "dailymotion",
+        "videoId": "xa881z8",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2314,
+        "scope": "match"
+      },
+      {
+        "title": "Syuri vs. Megan Bayne [IWGP Women's Title] (STARDOM ALL STAR GRAND QUEENDOM 2026.04.26)",
+        "url": "https://www.dailymotion.com/video/xa881za",
+        "platform": "dailymotion",
+        "videoId": "xa881za",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1611,
+        "scope": "match"
+      },
+      {
+        "title": "Suzu Suzuki & Rina Yamashita vs. Maika & HANAKO [Hardcore] (STARDOM ALL STAR GRAND QUEENDOM 2026.04.26)",
+        "url": "https://www.dailymotion.com/video/xa881z0",
+        "platform": "dailymotion",
+        "videoId": "xa881z0",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1611,
+        "scope": "match"
+      },
+      {
+        "title": "Saki Kashima Full Retirement Ceremony (STARDOM ALL STAR GRAND QUEENDOM 2026.04.26)",
+        "url": "https://www.dailymotion.com/video/xa881z4",
+        "platform": "dailymotion",
+        "videoId": "xa881z4",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1024,
+        "scope": "unknown"
+      },
+      {
+        "title": "Saori Anou vs. Fuwa-chan (STARDOM ALL STAR GRAND QUEENDOM 2026.04.26)",
+        "url": "https://www.dailymotion.com/video/xa881z2",
+        "platform": "dailymotion",
+        "videoId": "xa881z2",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1553,
+        "scope": "match"
+      },
+      {
+        "title": "Ranna Yagami vs. Ema Maishima [Future Of Stardom Title] (ALL STAR GRAND QUEENDOM 2026.04.26)",
+        "url": "https://www.dailymotion.com/video/xa881yy",
+        "platform": "dailymotion",
+        "videoId": "xa881yy",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 892,
+        "scope": "match"
+      },
+      {
+        "title": "Natsupoi vs. Maki Itoh (STARDOM ALL STAR GRAND QUEENDOM 2026.04.26)",
+        "url": "https://www.dailymotion.com/video/xa881zg",
+        "platform": "dailymotion",
+        "videoId": "xa881zg",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1372,
+        "scope": "match"
+      },
+      {
+        "title": "Aya Sakura vs. Kikyo Furusawa (STARDOM ALL STAR GRAND QUEENDOM 2026.04.26)",
+        "url": "https://www.dailymotion.com/video/xa881ze",
+        "platform": "dailymotion",
+        "videoId": "xa881ze",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 864,
+        "scope": "match"
+      },
+      {
+        "title": "Sayaka Kurara & Hanan vs. Saya Kamitani & Konami (STARDOM 2026.04.23)",
+        "url": "https://www.dailymotion.com/video/xa7xs2s",
+        "platform": "dailymotion",
+        "videoId": "xa7xs2s",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2044,
+        "scope": "match"
+      },
+      {
+        "title": "Saki Kashima & Syuri vs. Momo Watanabe & AZM (STARDOM 2026.04.23)",
+        "url": "https://www.dailymotion.com/video/xa7xs2u",
+        "platform": "dailymotion",
+        "videoId": "xa7xs2u",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1615,
+        "scope": "match"
+      },
+      {
+        "title": "Natsupoi, Saori Anou, Yuna Mizumori vs. Maki Itoh, Fuwa-chan, Kikyo Furusawa (STARDOM 2026.04.23)",
+        "url": "https://www.dailymotion.com/video/xa7xs2w",
+        "platform": "dailymotion",
+        "videoId": "xa7xs2w",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1189,
+        "scope": "match"
+      },
+      {
+        "title": "Yoshiki Inamura vs. Shane Haste [GHC Heavyweight Title] (NOAH SPRING MAYHEM RYOGOKU 2026.05.02)",
+        "url": "https://www.dailymotion.com/video/xa7wf7m",
+        "platform": "dailymotion",
+        "videoId": "xa7wf7m",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 3268,
+        "scope": "match"
+      },
+      {
+        "title": "AMAKUSA vs. Dragon Bane [GHC Jr Heavyweight Title] (NOAH SPRING MAYHEM RYOGOKU 2026.05.02)",
+        "url": "https://www.dailymotion.com/video/xa7wf7k",
+        "platform": "dailymotion",
+        "videoId": "xa7wf7k",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1552,
+        "scope": "match"
+      },
+      {
+        "title": "Sayaka Kurara, Natsupoi, Saori Anou, Yuna Mizumori, Aya Sakura, AZM, Miyu Amasaki vs. Saya Kamitani, Konami, Natsuko Tora, Ruaka, Rina, Fukigen Death, Azusa Inaba (STARDOM 2026.04.11)",
+        "url": "https://www.dailymotion.com/video/xa7ip5o",
+        "platform": "dailymotion",
+        "videoId": "xa7ip5o",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2171,
+        "scope": "match"
+      },
+      {
+        "title": "Ema Maishima vs. Kikyo Furusawa [Rookie Of Stardom 2026 Final] (2026.04.11)",
+        "url": "https://www.dailymotion.com/video/xa7ip5q",
+        "platform": "dailymotion",
+        "videoId": "xa7ip5q",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1424,
+        "scope": "match"
+      },
+      {
+        "title": "Saki Kashima, Hazuki, Koguma vs. Unagi Sayaka, Maika, Mei Seira (STARDOM 2026.04.11)",
+        "url": "https://www.dailymotion.com/video/xa7ip5m",
+        "platform": "dailymotion",
+        "videoId": "xa7ip5m",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1289,
+        "scope": "match"
+      },
+      {
+        "title": "Starlight Kid vs. Fuwa-chan (STARDOM 2026.04.11)",
+        "url": "https://www.dailymotion.com/video/xa7ip5s",
+        "platform": "dailymotion",
+        "videoId": "xa7ip5s",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1107,
+        "scope": "match"
+      },
+      {
+        "title": "Sayaka Kurara, Hanan, Saya Iida, Aya Sakura vs. Saya Kamitani, Konami, Rina, Azusa Inaba (STARDOM 2026.04.08)",
+        "url": "https://www.dailymotion.com/video/xa7gs4c",
+        "platform": "dailymotion",
+        "videoId": "xa7gs4c",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2125,
+        "scope": "match"
       }
     ],
     "braunnnie": [
@@ -5537,7 +6016,7 @@
       }
     ]
   },
-  "profileCursor": 15,
+  "profileCursor": 16,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -13855,6 +14334,449 @@
           "scope": "unknown"
         }
       ]
+    },
+    "NJPW Toukon Souzou New Chapter 2005-10-08": {
+      "at": 1797400773.316493,
+      "items": [
+        {
+          "title": "Brock Lesnar vs. Kazuyuki Fujita vs. Masahiro Chono IWGP Heavyweight Title Three Way Match NJPW Toukon Souzou New Chapter 2005",
+          "url": "https://www.dailymotion.com/video/x8oxpni",
+          "platform": "dailymotion",
+          "videoId": "x8oxpni",
+          "origin": "Dailymotion pesquisa",
+          "duration": 35,
+          "scope": "match"
+        },
+        {
+          "title": "Brock Lesnar vs. Shinsuke Nakamura IWGP Heavyweight Title Match NJPW Toukon Shidou 2006",
+          "url": "https://www.dailymotion.com/video/x8p108b",
+          "platform": "dailymotion",
+          "videoId": "x8p108b",
+          "origin": "Dailymotion pesquisa",
+          "duration": 407,
+          "scope": "match"
+        },
+        {
+          "title": "The Real Reason Melania Trump Banned Her Own Family From Mar-a-Lago",
+          "url": "https://www.dailymotion.com/video/xbpnf22",
+          "platform": "dailymotion",
+          "videoId": "xbpnf22",
+          "origin": "Dailymotion pesquisa",
+          "duration": 578,
+          "scope": "unknown"
+        },
+        {
+          "title": "Chicken Little 100% Walkthrough - Level 1 : Late For School | All 5 Collectibles [4K 60ᶠᵖˢ] (PC,PS2)",
+          "url": "https://www.dailymotion.com/video/x9yedy2",
+          "platform": "dailymotion",
+          "videoId": "x9yedy2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 859,
+          "scope": "unknown"
+        },
+        {
+          "title": "3 WORST and 4 BEST Used Porsche Models After Warranty (Don't Get Burned)",
+          "url": "https://www.dailymotion.com/video/xbkwase",
+          "platform": "dailymotion",
+          "videoId": "xbkwase",
+          "origin": "Dailymotion pesquisa",
+          "duration": 880,
+          "scope": "unknown"
+        },
+        {
+          "title": "10 LAZY BEAUTY HACKS THAT WORK  TRIED AND TESTED",
+          "url": "https://www.dailymotion.com/video/x6hblzm",
+          "platform": "dailymotion",
+          "videoId": "x6hblzm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 516,
+          "scope": "unknown"
+        },
+        {
+          "title": "You will like this Blue colour for iPhone",
+          "url": "https://www.dailymotion.com/video/x8a5zxh",
+          "platform": "dailymotion",
+          "videoId": "x8a5zxh",
+          "origin": "Dailymotion pesquisa",
+          "duration": 5,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "NJPW Nexess VI 2005-05-14": {
+      "at": 1797400773.316493,
+      "items": [
+        {
+          "title": "Brock Lesnar vs. Manabu Nakanishi NJPW Battle Final 2005",
+          "url": "https://www.dailymotion.com/video/x8oxplt",
+          "platform": "dailymotion",
+          "videoId": "x8oxplt",
+          "origin": "Dailymotion pesquisa",
+          "duration": 27,
+          "scope": "match"
+        },
+        {
+          "title": "20 heures le journal : [émission du 14 mai 2005]",
+          "url": "https://www.dailymotion.com/video/xfc906",
+          "platform": "dailymotion",
+          "videoId": "xfc906",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2359,
+          "scope": "unknown"
+        },
+        {
+          "title": "Jado & Gedo vs. Koji Kanemoto & Wataru Inoue (NJPW 3/4/2005)",
+          "url": "https://www.dailymotion.com/video/x7d89vg",
+          "platform": "dailymotion",
+          "videoId": "x7d89vg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2173,
+          "scope": "match"
+        },
+        {
+          "title": "Brock Lesnar vs. Kazuyuki Fujita vs. Masahiro Chono IWGP Heavyweight Title Three Way Match NJPW Toukon Souzou New Chapter 2005",
+          "url": "https://www.dailymotion.com/video/x8oxpni",
+          "platform": "dailymotion",
+          "videoId": "x8oxpni",
+          "origin": "Dailymotion pesquisa",
+          "duration": 35,
+          "scope": "match"
+        },
+        {
+          "title": "\"La Couleur du Mensonge\" : Scène de Boxe (2003)",
+          "url": "https://www.dailymotion.com/video/x2xcjt",
+          "platform": "dailymotion",
+          "videoId": "x2xcjt",
+          "origin": "Dailymotion pesquisa",
+          "duration": 77,
+          "scope": "unknown"
+        },
+        {
+          "title": "LEANDRO BRAVIN (MEIA ATACANTE 86 TIRANDO DUPLA CIDADANIA",
+          "url": "https://www.dailymotion.com/video/x3k7xp",
+          "platform": "dailymotion",
+          "videoId": "x3k7xp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 682,
+          "scope": "unknown"
+        },
+        {
+          "title": "Elio e Le Storie Tese - Shpalman \"Live in Villa Arconati 21.07.2005\"",
+          "url": "https://www.dailymotion.com/video/x4otqnq",
+          "platform": "dailymotion",
+          "videoId": "x4otqnq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 243,
+          "scope": "unknown"
+        },
+        {
+          "title": "Elio e Le Storie Tese - Discomusic \"Live in Villa Arconati 21.07.2005\"",
+          "url": "https://www.dailymotion.com/video/x4otri1",
+          "platform": "dailymotion",
+          "videoId": "x4otri1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 313,
+          "scope": "unknown"
+        },
+        {
+          "title": "Elio e Le Storie Tese - La terra dei cachi \"Live in Villa Arconati 21.07.2005\"",
+          "url": "https://www.dailymotion.com/video/x4otrir",
+          "platform": "dailymotion",
+          "videoId": "x4otrir",
+          "origin": "Dailymotion pesquisa",
+          "duration": 338,
+          "scope": "unknown"
+        },
+        {
+          "title": "Elio e Le Storie Tese - Tapparella \"Live in Villa Arconati 21.07.2005\"",
+          "url": "https://www.dailymotion.com/video/x4otrlr",
+          "platform": "dailymotion",
+          "videoId": "x4otrlr",
+          "origin": "Dailymotion pesquisa",
+          "duration": 607,
+          "scope": "unknown"
+        },
+        {
+          "title": "Elio e le Storie Tese - Nudo e senza cacchio \"Live in Villa Arconati 21/07/2005\"",
+          "url": "https://www.dailymotion.com/video/x4otrj5",
+          "platform": "dailymotion",
+          "videoId": "x4otrj5",
+          "origin": "Dailymotion pesquisa",
+          "duration": 338,
+          "scope": "unknown"
+        },
+        {
+          "title": "Elio e le Storie Tese - Grazie per la splendida serata \"Live in Villa Arconati 21/07/2005\"",
+          "url": "https://www.dailymotion.com/video/x4otstn",
+          "platform": "dailymotion",
+          "videoId": "x4otstn",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4141,
+          "scope": "unknown"
+        },
+        {
+          "title": "Elio e Le Storie Tese - Fossi figo \"Live in Villa Arconati 21.07.2005\"",
+          "url": "https://www.dailymotion.com/video/x4otria",
+          "platform": "dailymotion",
+          "videoId": "x4otria",
+          "origin": "Dailymotion pesquisa",
+          "duration": 418,
+          "scope": "unknown"
+        },
+        {
+          "title": "Elio e Le Storie Tese - L'astronauta pasticcione \"Live in Villa Arconati 21.07.2005\"",
+          "url": "https://www.dailymotion.com/video/x4otqot",
+          "platform": "dailymotion",
+          "videoId": "x4otqot",
+          "origin": "Dailymotion pesquisa",
+          "duration": 444,
+          "scope": "unknown"
+        },
+        {
+          "title": "Elio e Le Storie Tese - Bis \"Live in Villa Arconati 21.07.2005\"",
+          "url": "https://www.dailymotion.com/video/x4otrf7",
+          "platform": "dailymotion",
+          "videoId": "x4otrf7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 341,
+          "scope": "unknown"
+        },
+        {
+          "title": "Elio e Le Storie Tese - Gomito a gomito con l'aborto \"Live in Villa Arconati 21.07.2005\"",
+          "url": "https://www.dailymotion.com/video/x4otqoe",
+          "platform": "dailymotion",
+          "videoId": "x4otqoe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 446,
+          "scope": "unknown"
+        },
+        {
+          "title": "Elio e Le Storie Tese - Alfieri \"Live in Villa Arconati 21.07.2005\"",
+          "url": "https://www.dailymotion.com/video/x4otrgu",
+          "platform": "dailymotion",
+          "videoId": "x4otrgu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 361,
+          "scope": "unknown"
+        },
+        {
+          "title": "Elio e Le Storie Tese - Gimmi I. \"Live in Villa Arconati 21.07.2005\"",
+          "url": "https://www.dailymotion.com/video/x4otrdm",
+          "platform": "dailymotion",
+          "videoId": "x4otrdm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 282,
+          "scope": "unknown"
+        },
+        {
+          "title": "Star Wars Medley [Piano Tutorial] (Synthesia) // David Kaylor",
+          "url": "https://www.dailymotion.com/video/x43rok1",
+          "platform": "dailymotion",
+          "videoId": "x43rok1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1858,
+          "scope": "unknown"
+        },
+        {
+          "title": "Así Era Vivir En Tenochtitlan: La Ciudad Azteca Sobre Un Lago",
+          "url": "https://www.dailymotion.com/video/xc3snrm",
+          "platform": "dailymotion",
+          "videoId": "xc3snrm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1314,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "NJPW Nexess V 2005-03-26": {
+      "at": 1797400773.316493,
+      "items": [
+        {
+          "title": "20 heures le journal : [émission du 26 mars 2005]",
+          "url": "https://www.dailymotion.com/video/xfc8uf",
+          "platform": "dailymotion",
+          "videoId": "xfc8uf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2260,
+          "scope": "unknown"
+        },
+        {
+          "title": "Brock Lesnar vs. Manabu Nakanishi NJPW Battle Final 2005",
+          "url": "https://www.dailymotion.com/video/x8oxplt",
+          "platform": "dailymotion",
+          "videoId": "x8oxplt",
+          "origin": "Dailymotion pesquisa",
+          "duration": 27,
+          "scope": "match"
+        },
+        {
+          "title": "Brock Lesnar vs. Yuji Nagata NJPW Battle Final 2005",
+          "url": "https://www.dailymotion.com/video/x8oxq0b",
+          "platform": "dailymotion",
+          "videoId": "x8oxq0b",
+          "origin": "Dailymotion pesquisa",
+          "duration": 30,
+          "scope": "match"
+        },
+        {
+          "title": "Great Muta vs. Steven Regal",
+          "url": "https://www.dailymotion.com/video/xklcsr",
+          "platform": "dailymotion",
+          "videoId": "xklcsr",
+          "origin": "Dailymotion pesquisa",
+          "duration": 682,
+          "scope": "match"
+        },
+        {
+          "title": "03-21-94 Hashimoto vs Norton",
+          "url": "https://www.dailymotion.com/video/xjukwx",
+          "platform": "dailymotion",
+          "videoId": "xjukwx",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1296,
+          "scope": "match"
+        },
+        {
+          "title": "Brock Lesnar vs. Akebono IWGP Heavyweight Title Match NJPW Circuit 2006",
+          "url": "https://www.dailymotion.com/video/x8oxpl2",
+          "platform": "dailymotion",
+          "videoId": "x8oxpl2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 35,
+          "scope": "match"
+        },
+        {
+          "title": "WWE - Royal Rumble 2005 (Part 2/6)",
+          "url": "https://www.dailymotion.com/video/x87sqg",
+          "platform": "dailymotion",
+          "videoId": "x87sqg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 601,
+          "scope": "unknown"
+        },
+        {
+          "title": "Brock Lesnar vs. Kazuyuki Fujita vs. Masahiro Chono IWGP Heavyweight Title Three Way Match NJPW Toukon Souzou New Chapter 2005",
+          "url": "https://www.dailymotion.com/video/x8oxpni",
+          "platform": "dailymotion",
+          "videoId": "x8oxpni",
+          "origin": "Dailymotion pesquisa",
+          "duration": 35,
+          "scope": "match"
+        },
+        {
+          "title": "Далее на Fox Kids/Jetix/Disney Channel Russia (1999-2021)",
+          "url": "https://www.dailymotion.com/video/x88k6d5",
+          "platform": "dailymotion",
+          "videoId": "x88k6d5",
+          "origin": "Dailymotion pesquisa",
+          "duration": 258,
+          "scope": "unknown"
+        },
+        {
+          "title": "Brock Lesnar vs. Giant Bernard IWGP Heavyweight Title Match NJPW New Japan Cup 2006",
+          "url": "https://www.dailymotion.com/video/x8oxpgt",
+          "platform": "dailymotion",
+          "videoId": "x8oxpgt",
+          "origin": "Dailymotion pesquisa",
+          "duration": 52,
+          "scope": "match"
+        },
+        {
+          "title": "Le Banner Vs Akiyama 2005",
+          "url": "https://www.dailymotion.com/video/x4hmi0",
+          "platform": "dailymotion",
+          "videoId": "x4hmi0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 531,
+          "scope": "match"
+        },
+        {
+          "title": "Jado & Gedo vs. Koji Kanemoto & Wataru Inoue (NJPW 3/4/2005)",
+          "url": "https://www.dailymotion.com/video/x7d89vg",
+          "platform": "dailymotion",
+          "videoId": "x7d89vg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2173,
+          "scope": "match"
+        },
+        {
+          "title": "Kenta Kobashi vs. Masahiro Chono - NJPW 5/2/03",
+          "url": "https://www.dailymotion.com/video/x1a59iu",
+          "platform": "dailymotion",
+          "videoId": "x1a59iu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2413,
+          "scope": "match"
+        },
+        {
+          "title": "Kacchoiize!JAPAN[PV]v-u-den(2nd-050307)",
+          "url": "https://www.dailymotion.com/video/x1hjrc",
+          "platform": "dailymotion",
+          "videoId": "x1hjrc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 256,
+          "scope": "unknown"
+        },
+        {
+          "title": "Winter Love 2nd Last Episode 26_10_July_2026_[_Mawra_Hocane___Khushhal_Khan_-_HUM_TV(360p)",
+          "url": "https://www.dailymotion.com/video/xao67x2",
+          "platform": "dailymotion",
+          "videoId": "xao67x2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2164,
+          "scope": "unknown"
+        },
+        {
+          "title": "Đuổi Hình Bắt Chữ - 26/03/2005",
+          "url": "https://www.dailymotion.com/video/x3ttfuk",
+          "platform": "dailymotion",
+          "videoId": "x3ttfuk",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3114,
+          "scope": "unknown"
+        },
+        {
+          "title": "Dennis McCann vs Luis Moreno (26-03-2021) Full Fight",
+          "url": "https://www.dailymotion.com/video/x80ga9s",
+          "platform": "dailymotion",
+          "videoId": "x80ga9s",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1905,
+          "scope": "match"
+        },
+        {
+          "title": "S9x10 Skip's Big Idea (US DUB)",
+          "url": "https://www.dailymotion.com/video/x8ks70p",
+          "platform": "dailymotion",
+          "videoId": "x8ks70p",
+          "origin": "Dailymotion pesquisa",
+          "duration": 624,
+          "scope": "unknown"
+        },
+        {
+          "title": "Kelly Pavlik vs Dorian Beaupierre [2005-03-04]",
+          "url": "https://www.dailymotion.com/video/x6t28g5",
+          "platform": "dailymotion",
+          "videoId": "x6t28g5",
+          "origin": "Dailymotion pesquisa",
+          "duration": 984,
+          "scope": "match"
+        }
+      ]
+    },
+    "NJPW Toukon Festival: Wrestling World 2005-01-04": {
+      "at": 1797400773.316493,
+      "items": [
+        {
+          "title": "10 LAZY BEAUTY HACKS THAT WORK  TRIED AND TESTED",
+          "url": "https://www.dailymotion.com/video/x6hblzm",
+          "platform": "dailymotion",
+          "videoId": "x6hblzm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 516,
+          "scope": "unknown"
+        }
+      ]
     }
   },
   "dailySearchCursor": {
@@ -13871,7 +14793,8 @@
     "njpw|2001": 5,
     "njpw|2002": 0,
     "njpw|2003": 0,
-    "njpw|2004": 0
+    "njpw|2004": 0,
+    "njpw|2005": 0
   },
   "individualCandidates": [
     {
@@ -18633,6 +19556,456 @@
       "videoId": "xaaz6zm",
       "origin": "Dailymotion lapida_ph",
       "duration": 1044,
+      "scope": "match"
+    },
+    {
+      "title": "AZM & Ema Maishima vs. Hazuki & Koguma (STARDOM QUEENS DYNASTY 2026.05.23)",
+      "url": "https://www.dailymotion.com/video/xaaz6zi",
+      "platform": "dailymotion",
+      "videoId": "xaaz6zi",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1400,
+      "scope": "match"
+    },
+    {
+      "title": "Saori Anou & Fuwa-chan vs. Saya Kamitani & Ruaka (STARDOM QUEENS DYNASTY 2026.05.23)",
+      "url": "https://www.dailymotion.com/video/xaaz6ze",
+      "platform": "dailymotion",
+      "videoId": "xaaz6ze",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 3179,
+      "scope": "match"
+    },
+    {
+      "title": "Sayaka Kurara, AZM, Miyu Amasaki, Ranna Yagami vs. Maki Itoh, Kikyo Furusawa, Hazuki, Koguma (STARDOM 2026.05.17)",
+      "url": "https://www.dailymotion.com/video/xaaxr2w",
+      "platform": "dailymotion",
+      "videoId": "xaaxr2w",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 2573,
+      "scope": "match"
+    },
+    {
+      "title": "Konami, Rina, Fukigen Death vs. Hanan, Saya Iida, Momo Kohgo [Artist Of Stardom Title] (2026.05.17)",
+      "url": "https://www.dailymotion.com/video/xaaxr38",
+      "platform": "dailymotion",
+      "videoId": "xaaxr38",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 2052,
+      "scope": "match"
+    },
+    {
+      "title": "Yuna Mizumori vs. Xena [High Speed Title] (STARDOM 2026.05.17)",
+      "url": "https://www.dailymotion.com/video/xaaxr36",
+      "platform": "dailymotion",
+      "videoId": "xaaxr36",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1323,
+      "scope": "match"
+    },
+    {
+      "title": "Giulia vs. AZM [NJPW Strong Women's Title] (STARDOM NAGOYA BIG WINTER 2023.12.02)",
+      "url": "https://www.dailymotion.com/video/xaajm1s",
+      "platform": "dailymotion",
+      "videoId": "xaajm1s",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1388,
+      "scope": "match"
+    },
+    {
+      "title": "Suzu Suzuki vs. Hazuki [World Of Stardom Title Contract] (STARDOM NAGOYA BIG WINTER 2023.12.02)",
+      "url": "https://www.dailymotion.com/video/xaac9du",
+      "platform": "dailymotion",
+      "videoId": "xaac9du",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1752,
+      "scope": "match"
+    },
+    {
+      "title": "Takumi Iroha vs. Sareee [AAAW Singles Title] (Marvelous 10th Anniversary - 2026.05.05)",
+      "url": "https://www.dailymotion.com/video/xaa26ay",
+      "platform": "dailymotion",
+      "videoId": "xaa26ay",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 3591,
+      "scope": "match"
+    },
+    {
+      "title": "Mio Momono vs. Mei Seira (Marvelous 10th Anniversary / 2026.05.05)",
+      "url": "https://www.dailymotion.com/video/xa9zt20",
+      "platform": "dailymotion",
+      "videoId": "xa9zt20",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1012,
+      "scope": "match"
+    },
+    {
+      "title": "Hazuki vs Suzu Suzuki [5STAR GP 2023 RED STARS] (STARDOM 2023.09.23)",
+      "url": "https://www.dailymotion.com/video/xa9yg8u",
+      "platform": "dailymotion",
+      "videoId": "xa9yg8u",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1186,
+      "scope": "match"
+    },
+    {
+      "title": "Hazuki vs Suzu Suzuki [5STAR GP 2022 BLUE STARS] (STARDOM 2022.08.20)",
+      "url": "https://www.dailymotion.com/video/xa9yg8q",
+      "platform": "dailymotion",
+      "videoId": "xa9yg8q",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 960,
+      "scope": "match"
+    },
+    {
+      "title": "Hazuki, Koguma, Maika, Maki Itoh vs. Ranna Yagami, HANAKO, Fuwa-chan, Kikyo Furusawa (STARDOM 2026.05.06)",
+      "url": "https://www.dailymotion.com/video/xa9x1wk",
+      "platform": "dailymotion",
+      "videoId": "xa9x1wk",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 2860,
+      "scope": "match"
+    },
+    {
+      "title": "Hanan, Saya Iida, Momo Kohgo, Ami Sohrei, Lady C vs. Konami, Saya Kamitani, Rina, Fukigen Death, Bea Priestley (STARDOM 2026.05.06)",
+      "url": "https://www.dailymotion.com/video/xa9x1wg",
+      "platform": "dailymotion",
+      "videoId": "xa9x1wg",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1377,
+      "scope": "match"
+    },
+    {
+      "title": "Aya Sakura & Sayaka Kurara vs. Matoi Hamabe & Anne Kanaya [NEW BLOOD Tag Title] (STARDOM 2026.05.06)",
+      "url": "https://www.dailymotion.com/video/xa9x1wi",
+      "platform": "dailymotion",
+      "videoId": "xa9x1wi",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1567,
+      "scope": "match"
+    },
+    {
+      "title": "Sayaka Kurara, Yuna Mizumori, Aya Sakura vs. AZM, Maki Itoh, Xena (STARDOM 2026.05.04)",
+      "url": "https://www.dailymotion.com/video/xa9whb6",
+      "platform": "dailymotion",
+      "videoId": "xa9whb6",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 2045,
+      "scope": "match"
+    },
+    {
+      "title": "Suzu Suzuki, Akira Kurogane, Maika, HANAKO vs. Natsuko Tora, Saya Kamitani, Ruaka, Azusa Inaba (STARDOM 2026.05.04)",
+      "url": "https://www.dailymotion.com/video/xa9whb8",
+      "platform": "dailymotion",
+      "videoId": "xa9whb8",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1228,
+      "scope": "match"
+    },
+    {
+      "title": "Ami Sohrei, Hina, Lady C vs. Miyu Amasaki, Starlight Kid, Ema Maishima (STARDOM 2026.05.04)",
+      "url": "https://www.dailymotion.com/video/xa9whb0",
+      "platform": "dailymotion",
+      "videoId": "xa9whb0",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1025,
+      "scope": "match"
+    },
+    {
+      "title": "Saya Iida & Momo Kohgo vs. Natsupoi & Rian (STARDOM 2026.05.04)",
+      "url": "https://www.dailymotion.com/video/xa9whb4",
+      "platform": "dailymotion",
+      "videoId": "xa9whb4",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1030,
+      "scope": "match"
+    },
+    {
+      "title": "Syuri, Tomoka Inaba, Ranna Yagami vs. Hazuki, Koguma, Kikyo Furusawa (STARDOM 2026.05.04)",
+      "url": "https://www.dailymotion.com/video/xa9whb2",
+      "platform": "dailymotion",
+      "videoId": "xa9whb2",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1111,
+      "scope": "match"
+    },
+    {
+      "title": "Hanan, Saya Iida, Momo Kohgo, Natsupoi, Saori Anou, Maika, HANAKO vs. Natsuko Tora, Konami, Saya Kamitani, Ruaka, Rina, Azusa Inaba, Bea Priestley (STARDOM 2026.05.02)",
+      "url": "https://www.dailymotion.com/video/xa9p9w8",
+      "platform": "dailymotion",
+      "videoId": "xa9p9w8",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1861,
+      "scope": "match"
+    },
+    {
+      "title": "Sayaka Kurara, AZM, Miyu Amasaki, Ranna Yagami vs. Hazuki, Koguma, Maki Itoh, Kikyo Furusawa (STARDOM 2026.05.02)",
+      "url": "https://www.dailymotion.com/video/xa9p9w6",
+      "platform": "dailymotion",
+      "videoId": "xa9p9w6",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1567,
+      "scope": "match"
+    },
+    {
+      "title": "Syuri, Hanan, Saya Iida, Momo Kohgo, Maika vs. Natsuko Tora, Konami, Saya Kamitani, Rina, Bea Priestley (STARDOM 2026.05.01)",
+      "url": "https://www.dailymotion.com/video/xa9p6tg",
+      "platform": "dailymotion",
+      "videoId": "xa9p6tg",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1792,
+      "scope": "match"
+    },
+    {
+      "title": "AZM, Miyu Amasaki, Starlight Kid, Rian vs. Ami Sohrei, Tomoka Inaba, Hazuki, Koguma (STARDOM 2026.05.01)",
+      "url": "https://www.dailymotion.com/video/xa9p6te",
+      "platform": "dailymotion",
+      "videoId": "xa9p6te",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1505,
+      "scope": "match"
+    },
+    {
+      "title": "Sayaka Kurara, Saori Anou, Aya Sakura, Anne Kanaya vs. Maki Itoh, Kikyo Furusawa, Waka Tsukiyama, Tabata (STARDOM 2026.05.01)",
+      "url": "https://www.dailymotion.com/video/xa9p6tc",
+      "platform": "dailymotion",
+      "videoId": "xa9p6tc",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1461,
+      "scope": "match"
+    },
+    {
+      "title": "MIRAI vs. Manjimaru (Michinoku Pro 2026.05.06)",
+      "url": "https://www.dailymotion.com/video/xa9p4jo",
+      "platform": "dailymotion",
+      "videoId": "xa9p4jo",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 714,
+      "scope": "match"
+    },
+    {
+      "title": "Hanan, Saya Iida, Momo Kohgo, HANAKO vs. Konami, Rina, Azusa Inaba, Bea Priestley (STARDOM 2026.04.29)",
+      "url": "https://www.dailymotion.com/video/xa9ecnm",
+      "platform": "dailymotion",
+      "videoId": "xa9ecnm",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1443,
+      "scope": "match"
+    },
+    {
+      "title": "Sayaka Kurara, Yuna Mizumori, Aya Sakura, Ranna Yagami vs. Maki Itoh, Kikyo Furusawa, Xena, Waka Tsukiyama (STARDOM 2026.04.29)",
+      "url": "https://www.dailymotion.com/video/xa9ecnk",
+      "platform": "dailymotion",
+      "videoId": "xa9ecnk",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1597,
+      "scope": "match"
+    },
+    {
+      "title": "Suzu Suzuki, Itsuki Aoki, Akira Kurogane vs. Natsuko Tora, Saya Kamitani, Ruaka (STARDOM 2026.04.29)",
+      "url": "https://www.dailymotion.com/video/xa9ecno",
+      "platform": "dailymotion",
+      "videoId": "xa9ecno",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1052,
+      "scope": "match"
+    },
+    {
+      "title": "Ryuji Ito vs. Kankuro Hoshino [200 Fluorescent Light Tubes Twin Towers & Free Weapons Death Match] (BJW 2011.06.27)",
+      "url": "https://www.dailymotion.com/video/xa9bqbk",
+      "platform": "dailymotion",
+      "videoId": "xa9bqbk",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 2632,
+      "scope": "match"
+    },
+    {
+      "title": "Jun Kasai vs. Jaki Numazawa [The Madness Of Massacre The Beginning] (BJW 2013.03.01)",
+      "url": "https://www.dailymotion.com/video/xa8ency",
+      "platform": "dailymotion",
+      "videoId": "xa8ency",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 2097,
+      "scope": "match"
+    },
+    {
+      "title": "Saya Kamitani vs. Sayaka Kurara [World Of Stardom Title] (ALL STAR GRAND QUEENDOM 2026.04.26)",
+      "url": "https://www.dailymotion.com/video/xa881zc",
+      "platform": "dailymotion",
+      "videoId": "xa881zc",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 3371,
+      "scope": "match"
+    },
+    {
+      "title": "Konami vs. Hanan [Wonder Of Stardom Title] (ALL STAR GRAND QUEENDOM 2026.04.26)",
+      "url": "https://www.dailymotion.com/video/xa881z6",
+      "platform": "dailymotion",
+      "videoId": "xa881z6",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 2080,
+      "scope": "match"
+    },
+    {
+      "title": "Natsuko Tora & Ruaka vs. AZM & Miyu Amasaki [Goddesess Of Stardom Title] (ALL STAR GRAND QUEENDOM 2026.04.26)",
+      "url": "https://www.dailymotion.com/video/xa881z8",
+      "platform": "dailymotion",
+      "videoId": "xa881z8",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 2314,
+      "scope": "match"
+    },
+    {
+      "title": "Syuri vs. Megan Bayne [IWGP Women's Title] (STARDOM ALL STAR GRAND QUEENDOM 2026.04.26)",
+      "url": "https://www.dailymotion.com/video/xa881za",
+      "platform": "dailymotion",
+      "videoId": "xa881za",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1611,
+      "scope": "match"
+    },
+    {
+      "title": "Suzu Suzuki & Rina Yamashita vs. Maika & HANAKO [Hardcore] (STARDOM ALL STAR GRAND QUEENDOM 2026.04.26)",
+      "url": "https://www.dailymotion.com/video/xa881z0",
+      "platform": "dailymotion",
+      "videoId": "xa881z0",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1611,
+      "scope": "match"
+    },
+    {
+      "title": "Saki Kashima Full Retirement Ceremony (STARDOM ALL STAR GRAND QUEENDOM 2026.04.26)",
+      "url": "https://www.dailymotion.com/video/xa881z4",
+      "platform": "dailymotion",
+      "videoId": "xa881z4",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1024,
+      "scope": "unknown"
+    },
+    {
+      "title": "Saori Anou vs. Fuwa-chan (STARDOM ALL STAR GRAND QUEENDOM 2026.04.26)",
+      "url": "https://www.dailymotion.com/video/xa881z2",
+      "platform": "dailymotion",
+      "videoId": "xa881z2",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1553,
+      "scope": "match"
+    },
+    {
+      "title": "Ranna Yagami vs. Ema Maishima [Future Of Stardom Title] (ALL STAR GRAND QUEENDOM 2026.04.26)",
+      "url": "https://www.dailymotion.com/video/xa881yy",
+      "platform": "dailymotion",
+      "videoId": "xa881yy",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 892,
+      "scope": "match"
+    },
+    {
+      "title": "Natsupoi vs. Maki Itoh (STARDOM ALL STAR GRAND QUEENDOM 2026.04.26)",
+      "url": "https://www.dailymotion.com/video/xa881zg",
+      "platform": "dailymotion",
+      "videoId": "xa881zg",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1372,
+      "scope": "match"
+    },
+    {
+      "title": "Aya Sakura vs. Kikyo Furusawa (STARDOM ALL STAR GRAND QUEENDOM 2026.04.26)",
+      "url": "https://www.dailymotion.com/video/xa881ze",
+      "platform": "dailymotion",
+      "videoId": "xa881ze",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 864,
+      "scope": "match"
+    },
+    {
+      "title": "Sayaka Kurara & Hanan vs. Saya Kamitani & Konami (STARDOM 2026.04.23)",
+      "url": "https://www.dailymotion.com/video/xa7xs2s",
+      "platform": "dailymotion",
+      "videoId": "xa7xs2s",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 2044,
+      "scope": "match"
+    },
+    {
+      "title": "Saki Kashima & Syuri vs. Momo Watanabe & AZM (STARDOM 2026.04.23)",
+      "url": "https://www.dailymotion.com/video/xa7xs2u",
+      "platform": "dailymotion",
+      "videoId": "xa7xs2u",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1615,
+      "scope": "match"
+    },
+    {
+      "title": "Natsupoi, Saori Anou, Yuna Mizumori vs. Maki Itoh, Fuwa-chan, Kikyo Furusawa (STARDOM 2026.04.23)",
+      "url": "https://www.dailymotion.com/video/xa7xs2w",
+      "platform": "dailymotion",
+      "videoId": "xa7xs2w",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1189,
+      "scope": "match"
+    },
+    {
+      "title": "Yoshiki Inamura vs. Shane Haste [GHC Heavyweight Title] (NOAH SPRING MAYHEM RYOGOKU 2026.05.02)",
+      "url": "https://www.dailymotion.com/video/xa7wf7m",
+      "platform": "dailymotion",
+      "videoId": "xa7wf7m",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 3268,
+      "scope": "match"
+    },
+    {
+      "title": "AMAKUSA vs. Dragon Bane [GHC Jr Heavyweight Title] (NOAH SPRING MAYHEM RYOGOKU 2026.05.02)",
+      "url": "https://www.dailymotion.com/video/xa7wf7k",
+      "platform": "dailymotion",
+      "videoId": "xa7wf7k",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1552,
+      "scope": "match"
+    },
+    {
+      "title": "Sayaka Kurara, Natsupoi, Saori Anou, Yuna Mizumori, Aya Sakura, AZM, Miyu Amasaki vs. Saya Kamitani, Konami, Natsuko Tora, Ruaka, Rina, Fukigen Death, Azusa Inaba (STARDOM 2026.04.11)",
+      "url": "https://www.dailymotion.com/video/xa7ip5o",
+      "platform": "dailymotion",
+      "videoId": "xa7ip5o",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 2171,
+      "scope": "match"
+    },
+    {
+      "title": "Ema Maishima vs. Kikyo Furusawa [Rookie Of Stardom 2026 Final] (2026.04.11)",
+      "url": "https://www.dailymotion.com/video/xa7ip5q",
+      "platform": "dailymotion",
+      "videoId": "xa7ip5q",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1424,
+      "scope": "match"
+    },
+    {
+      "title": "Saki Kashima, Hazuki, Koguma vs. Unagi Sayaka, Maika, Mei Seira (STARDOM 2026.04.11)",
+      "url": "https://www.dailymotion.com/video/xa7ip5m",
+      "platform": "dailymotion",
+      "videoId": "xa7ip5m",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1289,
+      "scope": "match"
+    },
+    {
+      "title": "Starlight Kid vs. Fuwa-chan (STARDOM 2026.04.11)",
+      "url": "https://www.dailymotion.com/video/xa7ip5s",
+      "platform": "dailymotion",
+      "videoId": "xa7ip5s",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1107,
+      "scope": "match"
+    },
+    {
+      "title": "Sayaka Kurara, Hanan, Saya Iida, Aya Sakura vs. Saya Kamitani, Konami, Rina, Azusa Inaba (STARDOM 2026.04.08)",
+      "url": "https://www.dailymotion.com/video/xa7gs4c",
+      "platform": "dailymotion",
+      "videoId": "xa7gs4c",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 2125,
       "scope": "match"
     },
     {
@@ -25087,6 +26460,312 @@
       "origin": "Dailymotion pesquisa",
       "duration": 95,
       "scope": "unknown"
+    },
+    {
+      "title": "The Real Reason Melania Trump Banned Her Own Family From Mar-a-Lago",
+      "url": "https://www.dailymotion.com/video/xbpnf22",
+      "platform": "dailymotion",
+      "videoId": "xbpnf22",
+      "origin": "Dailymotion pesquisa",
+      "duration": 578,
+      "scope": "unknown"
+    },
+    {
+      "title": "Chicken Little 100% Walkthrough - Level 1 : Late For School | All 5 Collectibles [4K 60ᶠᵖˢ] (PC,PS2)",
+      "url": "https://www.dailymotion.com/video/x9yedy2",
+      "platform": "dailymotion",
+      "videoId": "x9yedy2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 859,
+      "scope": "unknown"
+    },
+    {
+      "title": "3 WORST and 4 BEST Used Porsche Models After Warranty (Don't Get Burned)",
+      "url": "https://www.dailymotion.com/video/xbkwase",
+      "platform": "dailymotion",
+      "videoId": "xbkwase",
+      "origin": "Dailymotion pesquisa",
+      "duration": 880,
+      "scope": "unknown"
+    },
+    {
+      "title": "You will like this Blue colour for iPhone",
+      "url": "https://www.dailymotion.com/video/x8a5zxh",
+      "platform": "dailymotion",
+      "videoId": "x8a5zxh",
+      "origin": "Dailymotion pesquisa",
+      "duration": 5,
+      "scope": "unknown"
+    },
+    {
+      "title": "20 heures le journal : [émission du 14 mai 2005]",
+      "url": "https://www.dailymotion.com/video/xfc906",
+      "platform": "dailymotion",
+      "videoId": "xfc906",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2359,
+      "scope": "unknown"
+    },
+    {
+      "title": "Jado & Gedo vs. Koji Kanemoto & Wataru Inoue (NJPW 3/4/2005)",
+      "url": "https://www.dailymotion.com/video/x7d89vg",
+      "platform": "dailymotion",
+      "videoId": "x7d89vg",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2173,
+      "scope": "match"
+    },
+    {
+      "title": "\"La Couleur du Mensonge\" : Scène de Boxe (2003)",
+      "url": "https://www.dailymotion.com/video/x2xcjt",
+      "platform": "dailymotion",
+      "videoId": "x2xcjt",
+      "origin": "Dailymotion pesquisa",
+      "duration": 77,
+      "scope": "unknown"
+    },
+    {
+      "title": "LEANDRO BRAVIN (MEIA ATACANTE 86 TIRANDO DUPLA CIDADANIA",
+      "url": "https://www.dailymotion.com/video/x3k7xp",
+      "platform": "dailymotion",
+      "videoId": "x3k7xp",
+      "origin": "Dailymotion pesquisa",
+      "duration": 682,
+      "scope": "unknown"
+    },
+    {
+      "title": "Elio e Le Storie Tese - Shpalman \"Live in Villa Arconati 21.07.2005\"",
+      "url": "https://www.dailymotion.com/video/x4otqnq",
+      "platform": "dailymotion",
+      "videoId": "x4otqnq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 243,
+      "scope": "unknown"
+    },
+    {
+      "title": "Elio e Le Storie Tese - Discomusic \"Live in Villa Arconati 21.07.2005\"",
+      "url": "https://www.dailymotion.com/video/x4otri1",
+      "platform": "dailymotion",
+      "videoId": "x4otri1",
+      "origin": "Dailymotion pesquisa",
+      "duration": 313,
+      "scope": "unknown"
+    },
+    {
+      "title": "Elio e Le Storie Tese - La terra dei cachi \"Live in Villa Arconati 21.07.2005\"",
+      "url": "https://www.dailymotion.com/video/x4otrir",
+      "platform": "dailymotion",
+      "videoId": "x4otrir",
+      "origin": "Dailymotion pesquisa",
+      "duration": 338,
+      "scope": "unknown"
+    },
+    {
+      "title": "Elio e Le Storie Tese - Tapparella \"Live in Villa Arconati 21.07.2005\"",
+      "url": "https://www.dailymotion.com/video/x4otrlr",
+      "platform": "dailymotion",
+      "videoId": "x4otrlr",
+      "origin": "Dailymotion pesquisa",
+      "duration": 607,
+      "scope": "unknown"
+    },
+    {
+      "title": "Elio e le Storie Tese - Nudo e senza cacchio \"Live in Villa Arconati 21/07/2005\"",
+      "url": "https://www.dailymotion.com/video/x4otrj5",
+      "platform": "dailymotion",
+      "videoId": "x4otrj5",
+      "origin": "Dailymotion pesquisa",
+      "duration": 338,
+      "scope": "unknown"
+    },
+    {
+      "title": "Elio e le Storie Tese - Grazie per la splendida serata \"Live in Villa Arconati 21/07/2005\"",
+      "url": "https://www.dailymotion.com/video/x4otstn",
+      "platform": "dailymotion",
+      "videoId": "x4otstn",
+      "origin": "Dailymotion pesquisa",
+      "duration": 4141,
+      "scope": "unknown"
+    },
+    {
+      "title": "Elio e Le Storie Tese - Fossi figo \"Live in Villa Arconati 21.07.2005\"",
+      "url": "https://www.dailymotion.com/video/x4otria",
+      "platform": "dailymotion",
+      "videoId": "x4otria",
+      "origin": "Dailymotion pesquisa",
+      "duration": 418,
+      "scope": "unknown"
+    },
+    {
+      "title": "Elio e Le Storie Tese - L'astronauta pasticcione \"Live in Villa Arconati 21.07.2005\"",
+      "url": "https://www.dailymotion.com/video/x4otqot",
+      "platform": "dailymotion",
+      "videoId": "x4otqot",
+      "origin": "Dailymotion pesquisa",
+      "duration": 444,
+      "scope": "unknown"
+    },
+    {
+      "title": "Elio e Le Storie Tese - Bis \"Live in Villa Arconati 21.07.2005\"",
+      "url": "https://www.dailymotion.com/video/x4otrf7",
+      "platform": "dailymotion",
+      "videoId": "x4otrf7",
+      "origin": "Dailymotion pesquisa",
+      "duration": 341,
+      "scope": "unknown"
+    },
+    {
+      "title": "Elio e Le Storie Tese - Gomito a gomito con l'aborto \"Live in Villa Arconati 21.07.2005\"",
+      "url": "https://www.dailymotion.com/video/x4otqoe",
+      "platform": "dailymotion",
+      "videoId": "x4otqoe",
+      "origin": "Dailymotion pesquisa",
+      "duration": 446,
+      "scope": "unknown"
+    },
+    {
+      "title": "Elio e Le Storie Tese - Alfieri \"Live in Villa Arconati 21.07.2005\"",
+      "url": "https://www.dailymotion.com/video/x4otrgu",
+      "platform": "dailymotion",
+      "videoId": "x4otrgu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 361,
+      "scope": "unknown"
+    },
+    {
+      "title": "Elio e Le Storie Tese - Gimmi I. \"Live in Villa Arconati 21.07.2005\"",
+      "url": "https://www.dailymotion.com/video/x4otrdm",
+      "platform": "dailymotion",
+      "videoId": "x4otrdm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 282,
+      "scope": "unknown"
+    },
+    {
+      "title": "Star Wars Medley [Piano Tutorial] (Synthesia) // David Kaylor",
+      "url": "https://www.dailymotion.com/video/x43rok1",
+      "platform": "dailymotion",
+      "videoId": "x43rok1",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1858,
+      "scope": "unknown"
+    },
+    {
+      "title": "Así Era Vivir En Tenochtitlan: La Ciudad Azteca Sobre Un Lago",
+      "url": "https://www.dailymotion.com/video/xc3snrm",
+      "platform": "dailymotion",
+      "videoId": "xc3snrm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1314,
+      "scope": "unknown"
+    },
+    {
+      "title": "20 heures le journal : [émission du 26 mars 2005]",
+      "url": "https://www.dailymotion.com/video/xfc8uf",
+      "platform": "dailymotion",
+      "videoId": "xfc8uf",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2260,
+      "scope": "unknown"
+    },
+    {
+      "title": "03-21-94 Hashimoto vs Norton",
+      "url": "https://www.dailymotion.com/video/xjukwx",
+      "platform": "dailymotion",
+      "videoId": "xjukwx",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1296,
+      "scope": "match"
+    },
+    {
+      "title": "Brock Lesnar vs. Akebono IWGP Heavyweight Title Match NJPW Circuit 2006",
+      "url": "https://www.dailymotion.com/video/x8oxpl2",
+      "platform": "dailymotion",
+      "videoId": "x8oxpl2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 35,
+      "scope": "match"
+    },
+    {
+      "title": "WWE - Royal Rumble 2005 (Part 2/6)",
+      "url": "https://www.dailymotion.com/video/x87sqg",
+      "platform": "dailymotion",
+      "videoId": "x87sqg",
+      "origin": "Dailymotion pesquisa",
+      "duration": 601,
+      "scope": "unknown"
+    },
+    {
+      "title": "Далее на Fox Kids/Jetix/Disney Channel Russia (1999-2021)",
+      "url": "https://www.dailymotion.com/video/x88k6d5",
+      "platform": "dailymotion",
+      "videoId": "x88k6d5",
+      "origin": "Dailymotion pesquisa",
+      "duration": 258,
+      "scope": "unknown"
+    },
+    {
+      "title": "Le Banner Vs Akiyama 2005",
+      "url": "https://www.dailymotion.com/video/x4hmi0",
+      "platform": "dailymotion",
+      "videoId": "x4hmi0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 531,
+      "scope": "match"
+    },
+    {
+      "title": "Kacchoiize!JAPAN[PV]v-u-den(2nd-050307)",
+      "url": "https://www.dailymotion.com/video/x1hjrc",
+      "platform": "dailymotion",
+      "videoId": "x1hjrc",
+      "origin": "Dailymotion pesquisa",
+      "duration": 256,
+      "scope": "unknown"
+    },
+    {
+      "title": "Winter Love 2nd Last Episode 26_10_July_2026_[_Mawra_Hocane___Khushhal_Khan_-_HUM_TV(360p)",
+      "url": "https://www.dailymotion.com/video/xao67x2",
+      "platform": "dailymotion",
+      "videoId": "xao67x2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2164,
+      "scope": "unknown"
+    },
+    {
+      "title": "Đuổi Hình Bắt Chữ - 26/03/2005",
+      "url": "https://www.dailymotion.com/video/x3ttfuk",
+      "platform": "dailymotion",
+      "videoId": "x3ttfuk",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3114,
+      "scope": "unknown"
+    },
+    {
+      "title": "Dennis McCann vs Luis Moreno (26-03-2021) Full Fight",
+      "url": "https://www.dailymotion.com/video/x80ga9s",
+      "platform": "dailymotion",
+      "videoId": "x80ga9s",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1905,
+      "scope": "match"
+    },
+    {
+      "title": "S9x10 Skip's Big Idea (US DUB)",
+      "url": "https://www.dailymotion.com/video/x8ks70p",
+      "platform": "dailymotion",
+      "videoId": "x8ks70p",
+      "origin": "Dailymotion pesquisa",
+      "duration": 624,
+      "scope": "unknown"
+    },
+    {
+      "title": "Kelly Pavlik vs Dorian Beaupierre [2005-03-04]",
+      "url": "https://www.dailymotion.com/video/x6t28g5",
+      "platform": "dailymotion",
+      "videoId": "x6t28g5",
+      "origin": "Dailymotion pesquisa",
+      "duration": 984,
+      "scope": "match"
     }
   ],
   "enabled": true
