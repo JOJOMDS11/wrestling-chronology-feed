@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T06:43:28Z",
+  "generatedAt": "2026-12-16T04:22:18Z",
   "events": [
     {
       "id": "aew:2025-10-22:dynamite",
@@ -2816,7 +2816,7 @@
       "poster": "https://iv.okcdn.ru/videoPreview?id=23209095793248&type=37&idx=3&scl=4&tkn=byHt5qV4Vdxgq81S9lbqxQGli28&fn=external_8"
     },
     {
-      "id": "official:aew:2026-12-05:collision",
+      "id": "auto:aew:2026-12-05:collision",
       "company": "aew",
       "date": "2026-12-05",
       "year": 2026,
@@ -2831,8 +2831,21 @@
       "official_url": "https://www.allelitewrestling.com/news/aew-dynamite-collision-results-december-2-2026",
       "provisional": false,
       "status": "awaiting_video",
+      "sources": []
+    },
+    {
+      "id": "official:aew:2026-12-05:collision",
+      "company": "aew",
+      "date": "2026-12-05",
+      "year": 2026,
+      "title": "Collision",
+      "show": "Collision",
+      "official_url": "https://www.allelitewrestling.com/news/aew-collision-results-december-5-2026",
+      "status": "awaiting_video",
       "sources": [],
-      "description": "AEW Collision chega ao Boeing Center at Tech Port com Mercedes Moné defendendo o AEW Women’s World Championship contra AZM, Jon Moxley enfrentando “Speedball” Mike Bailey no Continental Classic, Kevin Knight contra Nick Wayne, Bandido contra Ricochet, Hyan e Maya World contra Britt Baker e Persephone, além da cerimônia de aposentadoria de Adam Copeland. Card e participações sujeitos a alterações."
+      "description": "AEW Collision chega ao Boeing Center at Tech Port com Mercedes Moné defendendo o AEW Women’s World Championship contra AZM, Jon Moxley enfrentando “Speedball” Mike Bailey no Continental Classic, Kevin Knight contra Nick Wayne, Bandido contra Ricochet, Hyan e Maya World contra Britt Baker e Persephone, além da cerimônia de aposentadoria de Adam Copeland. Card e participações sujeitos a alterações.",
+      "event_type": "weekly",
+      "provisional": false
     },
     {
       "id": "auto:wwe:2026-12-07:raw",
@@ -3030,26 +3043,62 @@
       "description": "Previsão semanal automática para data futura; não confirma que a emissora realizará o show nesta data. Confirme a programação oficial antes de vincular vídeo."
     },
     {
+      "id": "official:wwe:2026-12-14:the-john-cena-classic",
+      "company": "wwe",
+      "date": "2026-12-14",
+      "year": 2026,
+      "title": "The John Cena Classic",
+      "show": "Special",
+      "event_type": "special",
+      "official_url": "https://www.wwe.com/shows/the-john-cena-classic/2026",
+      "description": "Edição especial do Monday Night Raw e segundo Raw exibido em 14/12/2026. Mantido como evento separado do RAW de Perth.",
+      "status": "awaiting_video",
+      "sources": [],
+      "provisional": false
+    },
+    {
       "id": "auto:wwe:2026-12-15:nxt",
       "company": "wwe",
       "date": "2026-12-15",
       "year": 2026,
       "title": "WWE NXT",
       "show": "NXT",
-      "status": "awaiting_video",
-      "provisional": true,
+      "official_url": "https://www.wwe.com/shows/wwenxt/2026-12-15",
+      "provisional": false,
       "sources": [],
+      "status": "awaiting_video",
       "description": "Previsão semanal automática para data futura; não confirma que a emissora realizará o show nesta data. Confirme a programação oficial antes de vincular vídeo."
+    },
+    {
+      "id": "official:wwe:2026-12-15:worlds-collide-doomsday",
+      "company": "wwe",
+      "date": "2026-12-15",
+      "year": 2026,
+      "title": "Worlds Collide: Doomsday",
+      "show": "Special",
+      "event_type": "special",
+      "official_url": "https://www.wwe.com/article/wwe-walt-disney-company-john-cena-classic-avenger-doomsday-worlds-collide",
+      "description": "Edição temática Avengers: Doomsday anunciada oficialmente pela WWE para 15/12/2026. Horário e janela de transmissão não foram inferidos.",
+      "status": "awaiting_video",
+      "sources": [],
+      "provisional": false
     },
     {
       "id": "auto:aew:2026-12-16:dynamite",
       "company": "aew",
       "date": "2026-12-16",
       "year": 2026,
-      "title": "AEW Dynamite",
-      "show": "Dynamite",
+      "title": "AEW Dynamite/Collision — Oklahoma City",
+      "show": "Dynamite + Collision",
+      "event_type": "special_tv",
+      "event_starts_at": "2026-12-17T00:30:00.000Z",
+      "timezone": "America/Chicago",
+      "local_start": "18:30",
+      "brt_start": "21:30",
+      "venue": "OG&E Coliseum",
+      "official_url": "https://www.allelitewrestling.com/events",
+      "provisional": false,
       "status": "awaiting_video",
-      "provisional": true,
       "sources": [],
       "description": "Previsão semanal automática para data futura; não confirma que a emissora realizará o show nesta data. Confirme a programação oficial antes de vincular vídeo."
     },
