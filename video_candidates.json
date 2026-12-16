@@ -13446,6 +13446,25 @@
       "possibleEventIds": []
     },
     {
+      "videoId": "17471019682553",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17471019682553",
+      "title": "View",
+      "duration": "1:17",
+      "durationSeconds": 77,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-16T04:06:36Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=21147936426745&type=37&idx=1&scl=4&ls=vs&tkn=l3DKBwLljKtO3NlY_qA6KWJZMc4&fn=external_8",
+      "context": "1:17:34Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelOtn2e2exZM6wuylt 47 views",
+      "origin": "okru-910420669433",
+      "sourceProfiles": [
+        "okru-910420669433"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
       "videoId": "17490035673638",
       "platform": "okru",
       "url": "https://ok.ru/video/17490035673638",
@@ -19852,6 +19871,101 @@
       "discoveredAt": "2026-12-15T19:46:36Z",
       "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=23474077436512&type=37&idx=2&scl=4&ls=vs&tkn=66Enes-dnyFEX0p812fzJk742JI&fn=external_8",
       "context": "2:50:31Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelWWE.RAW.2026.12.14.John.Cena.Classic.Ara_1080p 4 views",
+      "origin": "custom-ba903e32ed9d8f83",
+      "sourceProfiles": [
+        "custom-ba903e32ed9d8f83"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
+      "videoId": "18587419675232",
+      "platform": "okru",
+      "url": "https://ok.ru/video/18587419675232",
+      "title": "View",
+      "duration": "1:57",
+      "durationSeconds": 117,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-16T04:06:36Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=23477276904032&type=37&idx=1&scl=4&ls=vs&tkn=fGnJz-T9EOotuXby36j0PcRJIA0&fn=external_8",
+      "context": "1:57:35Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelCMLL.Sabados.De.Coliseo.2026.12.12_720p 0 views",
+      "origin": "custom-ba903e32ed9d8f83",
+      "sourceProfiles": [
+        "custom-ba903e32ed9d8f83"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
+      "videoId": "18587419740768",
+      "platform": "okru",
+      "url": "https://ok.ru/video/18587419740768",
+      "title": "View",
+      "duration": "3:29",
+      "durationSeconds": 209,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-16T04:06:36Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=23477271136864&type=37&idx=2&scl=4&ls=vs&tkn=DZPl7b0Ybr76Z0HIeRlhkx3f3no&fn=external_8",
+      "context": "3:29:57Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelNJPW.World.Tag.League.2026.12.13_720p 0 views",
+      "origin": "custom-ba903e32ed9d8f83",
+      "sourceProfiles": [
+        "custom-ba903e32ed9d8f83"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
+      "videoId": "18587419806304",
+      "platform": "okru",
+      "url": "https://ok.ru/video/18587419806304",
+      "title": "View",
+      "duration": "3:15",
+      "durationSeconds": 195,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-16T04:06:36Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=23477296564832&type=37&idx=2&scl=4&ls=vs&tkn=dIz2JHdUOp7ncDxWJzzU20_q-QA&fn=external_8",
+      "context": "3:15:11Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelGCW.Deck.The.Halls.With.Light.Tubes.2026.12.12_720p 0 views",
+      "origin": "custom-ba903e32ed9d8f83",
+      "sourceProfiles": [
+        "custom-ba903e32ed9d8f83"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
+      "videoId": "18587419871840",
+      "platform": "okru",
+      "url": "https://ok.ru/video/18587419871840",
+      "title": "View",
+      "duration": "2:35",
+      "durationSeconds": 155,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-16T04:06:36Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=23477301938784&type=37&idx=1&scl=4&ls=vs&tkn=MN9nVlmSqBytoBTd9Mj9uaUFtuM&fn=external_8",
+      "context": "2:35:45Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelCMLL.Viernes.Espectacular.2026.12.11_720p 0 views",
+      "origin": "custom-ba903e32ed9d8f83",
+      "sourceProfiles": [
+        "custom-ba903e32ed9d8f83"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
+      "videoId": "18587915913824",
+      "platform": "okru",
+      "url": "https://ok.ru/video/18587915913824",
+      "title": "View",
+      "duration": "1:17",
+      "durationSeconds": 77,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-16T04:06:36Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=23478104951392&type=37&idx=2&scl=4&ls=vs&tkn=ycmJxoQ_THXvLiS-7Z4c25KgknY&fn=external_8",
+      "context": "1:17:52Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelWWE.NXT.12.15.2026_1080p 0 views",
       "origin": "custom-ba903e32ed9d8f83",
       "sourceProfiles": [
         "custom-ba903e32ed9d8f83"
