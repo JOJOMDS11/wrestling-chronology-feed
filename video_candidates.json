@@ -10157,6 +10157,25 @@
       "possibleEventIds": []
     },
     {
+      "videoId": "16827372341838",
+      "platform": "okru",
+      "url": "https://ok.ru/video/16827372341838",
+      "title": "View",
+      "duration": "1:17",
+      "durationSeconds": 77,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-16T08:15:10Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=19615526292046&type=32&idx=2&scl=4&ls=vs&tkn=PUJSzmXlu9vN7q-nWcPeTTSgtU8&fn=external_8",
+      "context": "1:17:52Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelWwe.Nxt.2026.S20e56.15.Dezember.2026.540P.Nf.Multi 5 views",
+      "origin": "okru-910148261710",
+      "sourceProfiles": [
+        "okru-910148261710"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
       "videoId": "16827985431151",
       "platform": "okru",
       "url": "https://ok.ru/video/16827985431151",
