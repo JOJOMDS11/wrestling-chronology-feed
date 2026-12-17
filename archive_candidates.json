@@ -924,6 +924,25 @@
       "sourceProfiles": [
         "Internet Archive"
       ]
+    },
+    {
+      "videoId": "af51b1a38bd67e6c4886205edff2e52b5",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew-dynamite-collision-special-on-my-aew-16-12-26/AEW%20Dynamite%20%26%20Collision%20Special%20on%20MyAEW%2016-12-26.mp4",
+      "duration": "3:37:57",
+      "detail": "https://archive.org/details/aew-dynamite-collision-special-on-my-aew-16-12-26",
+      "title": "AEW Dynamite & Collision Special on MyAEW 16-12-26",
+      "filename": "AEW Dynamite & Collision Special on MyAEW 16-12-26.mp4",
+      "publishedAt": "2026-12-17T14:48:37Z",
+      "thumbnailUrl": "https://archive.org/services/img/aew-dynamite-collision-special-on-my-aew-16-12-26",
+      "possibleEventIds": [
+        "auto:aew:2026-12-16:dynamite"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
     }
   ]
 }
