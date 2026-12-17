@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-17T10:01:05.086647+00:00",
-  "cursor": 20,
+  "generatedAt": "2026-12-17T17:57:23.295254+00:00",
+  "cursor": 21,
   "done": [
     "njpw|1989",
     "njpw|1990",
@@ -21,14 +21,15 @@
     "njpw|2005",
     "njpw|2006",
     "njpw|2007",
-    "njpw|2008"
+    "njpw|2008",
+    "njpw|2009"
   ],
   "progress": {
-    "processed": 20,
+    "processed": 21,
     "total": 104,
     "lastGroup": [
       "njpw",
-      "2008"
+      "2009"
     ]
   },
   "warnings": [],
@@ -501,13 +502,69 @@
       "title": "Exciting Battle",
       "company": "njpw",
       "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2009-11-08|destruction 09",
+      "date": "2009-11-08",
+      "title": "Destruction '09",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2009-10-12|masahiro chono 25th anniversary",
+      "date": "2009-10-12",
+      "title": "Masahiro Chono 25th Anniversary",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2009-09-25|leonis iv",
+      "date": "2009-09-25",
+      "title": "Leonis IV",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2009-07-21|leonis iii",
+      "date": "2009-07-21",
+      "title": "Leonis III",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2009-06-20|dominion 6 20",
+      "date": "2009-06-20",
+      "title": "Dominion 6.20",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2009-04-05|resolution",
+      "date": "2009-04-05",
+      "title": "Resolution",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2009-03-19|leonis ii",
+      "date": "2009-03-19",
+      "title": "Leonis II",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2009-03-06|strong style 37th anniversary",
+      "date": "2009-03-06",
+      "title": "Strong Style 37th Anniversary",
+      "company": "njpw",
+      "candidates": []
     }
   ],
   "references": [],
   "dailyPages": {
     "njpw_fan": 6,
     "SenorLARIATO": 6,
-    "lapida_ph": 5,
+    "lapida_ph": 6,
     "braunnnie": 5
   },
   "dailyCache": {
@@ -6104,6 +6161,456 @@
         "origin": "Dailymotion lapida_ph",
         "duration": 2125,
         "scope": "match"
+      },
+      {
+        "title": "Natsupoi, Saori Anou, Yuna Mizumori vs. Maki Itoh, Fuwa-chan, Hazuki (STARDOM 2026.04.08)",
+        "url": "https://www.dailymotion.com/video/xa7gs4e",
+        "platform": "dailymotion",
+        "videoId": "xa7gs4e",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1667,
+        "scope": "match"
+      },
+      {
+        "title": "Kikyo Furusawa vs. Akira Kurogane [Rookie Of Stardom 2026 2nd Round] (STARDOM 2026.04.08)",
+        "url": "https://www.dailymotion.com/video/xa7gs4a",
+        "platform": "dailymotion",
+        "videoId": "xa7gs4a",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1081,
+        "scope": "match"
+      },
+      {
+        "title": "Ema Maishima vs. Yuria Hime [Rookie Of Stardom 2026 2nd Round] (2026.04.08)",
+        "url": "https://www.dailymotion.com/video/xa7gs4i",
+        "platform": "dailymotion",
+        "videoId": "xa7gs4i",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1023,
+        "scope": "match"
+      },
+      {
+        "title": "Saki Kashima & Syuri vs. Hina, Lady C, Tomoka Inaba, Ranna Yagami, Kiyoka Kotatsu (STARDOM 2026.04.08)",
+        "url": "https://www.dailymotion.com/video/xa7gs4g",
+        "platform": "dailymotion",
+        "videoId": "xa7gs4g",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1109,
+        "scope": "match"
+      },
+      {
+        "title": "Saki Kashima, Syuri, Hina, Ranna Yagami vs. Starlight Kid, Saya Iida, Hazuki, Waka Tsukiyama (STARDOM 2026.04.05)",
+        "url": "https://www.dailymotion.com/video/xa7gpd4",
+        "platform": "dailymotion",
+        "videoId": "xa7gpd4",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 899,
+        "scope": "match"
+      },
+      {
+        "title": "Matoi Hamabe vs. Akira Kurogane [Rookie Of Stardom 2026 1st Round] (2026.04.05)",
+        "url": "https://www.dailymotion.com/video/xa7gnnu",
+        "platform": "dailymotion",
+        "videoId": "xa7gnnu",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 985,
+        "scope": "match"
+      },
+      {
+        "title": "Radio X-Over #69 - Miyu Amasaki {天咲光由} (2026.04.27)",
+        "url": "https://www.dailymotion.com/video/xa7dcek",
+        "platform": "dailymotion",
+        "videoId": "xa7dcek",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1800,
+        "scope": "unknown"
+      },
+      {
+        "title": "Shadow WX vs. Yuko Miyamoto [Moonlight Darkness Lighttubes Death] (BJW 2008.03.24)",
+        "url": "https://www.dailymotion.com/video/xa7d4ba",
+        "platform": "dailymotion",
+        "videoId": "xa7d4ba",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1785,
+        "scope": "match"
+      },
+      {
+        "title": "Mayu Iwatani & Saki Kashima vs. AZM & Starlight Kid (STARDOM Dream Tag Festival 2023.09.10)",
+        "url": "https://www.dailymotion.com/video/xa77q7m",
+        "platform": "dailymotion",
+        "videoId": "xa77q7m",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1891,
+        "scope": "match"
+      },
+      {
+        "title": "Chihiro Hashimoto vs. Sareee vs. Saya Kamitani (FORTUNE DREAM 11 - 2026.04.16)",
+        "url": "https://www.dailymotion.com/video/xa76jck",
+        "platform": "dailymotion",
+        "videoId": "xa76jck",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2614,
+        "scope": "match"
+      },
+      {
+        "title": "Gianni Valletta vs. ISHIN [KING OF GATE 2025 Final] (DRAGONGATE 2025.12.03)",
+        "url": "https://www.dailymotion.com/video/xa70xgi",
+        "platform": "dailymotion",
+        "videoId": "xa70xgi",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1373,
+        "scope": "match"
+      },
+      {
+        "title": "Hiroyo Matsumoto vs. Ayame Sasamura [SEAdLINNNG Beyond The Sea Singles Title] (2026.04.17)",
+        "url": "https://www.dailymotion.com/video/xa70q5q",
+        "platform": "dailymotion",
+        "videoId": "xa70q5q",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1997,
+        "scope": "match"
+      },
+      {
+        "title": "Honori Hana & Unagi Sayaka vs. VENY & Selene Misora [SEAdLINNNG Beyond The Sea Tag Title] (2026.04.17)",
+        "url": "https://www.dailymotion.com/video/xa70q5o",
+        "platform": "dailymotion",
+        "videoId": "xa70q5o",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1938,
+        "scope": "match"
+      },
+      {
+        "title": "Miria Kouga vs. Syuri (SEAdLINNNG 2026.04.17)",
+        "url": "https://www.dailymotion.com/video/xa70q5s",
+        "platform": "dailymotion",
+        "videoId": "xa70q5s",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1034,
+        "scope": "match"
+      },
+      {
+        "title": "Hana Kimura & Kagetsu vs. Mayu Iwatani & Saki Kashima [Goddesses Of Stardom Title] (2018.06.03)",
+        "url": "https://www.dailymotion.com/video/xa6jbty",
+        "platform": "dailymotion",
+        "videoId": "xa6jbty",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2170,
+        "scope": "match"
+      },
+      {
+        "title": "Yuzuki Aikawa vs. Kairi Hojo [Wonder Of Stardom Title] (2013.01.14)",
+        "url": "https://www.dailymotion.com/video/xa66ryo",
+        "platform": "dailymotion",
+        "videoId": "xa66ryo",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1491,
+        "scope": "match"
+      },
+      {
+        "title": "Hina vs. Yuria Hime [Future Of Stardom Title] (2025.09.10)",
+        "url": "https://www.dailymotion.com/video/xa64s44",
+        "platform": "dailymotion",
+        "videoId": "xa64s44",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1368,
+        "scope": "match"
+      },
+      {
+        "title": "Mei Seira vs. Yuna Mizumori [High Speed Title] (STARDOM 2025.09.10)",
+        "url": "https://www.dailymotion.com/video/xa64s40",
+        "platform": "dailymotion",
+        "videoId": "xa64s40",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1298,
+        "scope": "match"
+      },
+      {
+        "title": "Starlight Kid, AZM, Miyu Amasaki vs. Konami, Rina, Fukigen Death [Artist Of Stardom Title] (2025.09.10)",
+        "url": "https://www.dailymotion.com/video/xa64s42",
+        "platform": "dailymotion",
+        "videoId": "xa64s42",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2594,
+        "scope": "match"
+      },
+      {
+        "title": "Hazuki & Koguma Vs. Suzu Suzuki & Mei Seira [Godesses Of Stardom] (2024.05.05)",
+        "url": "https://www.dailymotion.com/video/xa64lvo",
+        "platform": "dailymotion",
+        "videoId": "xa64lvo",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2374,
+        "scope": "match"
+      },
+      {
+        "title": "Mei Seira vs. Hazuki [High Speed Title] (STARDOM Supreme Fight 2024.02.04)",
+        "url": "https://www.dailymotion.com/video/xa64llm",
+        "platform": "dailymotion",
+        "videoId": "xa64llm",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1427,
+        "scope": "match"
+      },
+      {
+        "title": "Nanae Takahashi vs. Kyoko Kimura [World Of Stardom Title] (STARDOM 2013.01.14)",
+        "url": "https://www.dailymotion.com/video/xa5ulps",
+        "platform": "dailymotion",
+        "videoId": "xa5ulps",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1999,
+        "scope": "match"
+      },
+      {
+        "title": "Act Yasukawa, Natsuki Taiyo, Saki Kashima vs Kellie Skater, Portia Perez & Tomoka Nakagawa [Artist Of Stardom Title Tournament Final] (2013.01.14)",
+        "url": "https://www.dailymotion.com/video/xa5ulpq",
+        "platform": "dailymotion",
+        "videoId": "xa5ulpq",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 886,
+        "scope": "match"
+      },
+      {
+        "title": "Starlight Kid, AZM, Mei Seira vs. Kris Statlander, Willow Nightingale, Harley Cameron (STARDOM American Dream 2026.04.17)",
+        "url": "https://www.dailymotion.com/video/xa5ui80",
+        "platform": "dailymotion",
+        "videoId": "xa5ui80",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1260,
+        "scope": "match"
+      },
+      {
+        "title": "Alex Windsor vs. Saya Iida (STARDOM American Dream 2026.04.17)",
+        "url": "https://www.dailymotion.com/video/xa5uck2",
+        "platform": "dailymotion",
+        "videoId": "xa5uck2",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1004,
+        "scope": "match"
+      },
+      {
+        "title": "Athena vs. Rina (STARDOM American Dream 2026.04.17)",
+        "url": "https://www.dailymotion.com/video/xa5uck4",
+        "platform": "dailymotion",
+        "videoId": "xa5uck4",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1054,
+        "scope": "match"
+      },
+      {
+        "title": "Maika, Mina Shirakawa, HANAKO vs. Suzu Suzuki, Rina Yamashita, Hazuki (STARDOM American Dream 2026.04.17)",
+        "url": "https://www.dailymotion.com/video/xa5uck6",
+        "platform": "dailymotion",
+        "videoId": "xa5uck6",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1249,
+        "scope": "match"
+      },
+      {
+        "title": "Miku Aono vs. Komomo Minami (MARIGOLD Spring Victory Series 2026.04.14)",
+        "url": "https://www.dailymotion.com/video/xa5tnsy",
+        "platform": "dailymotion",
+        "videoId": "xa5tnsy",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1439,
+        "scope": "match"
+      },
+      {
+        "title": "Yuki Ueno vs. Yuki Iino [KO-D Openweight Title] (DDT Dream Lights 2026.04.15)",
+        "url": "https://www.dailymotion.com/video/xa5tnsw",
+        "platform": "dailymotion",
+        "videoId": "xa5tnsw",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2174,
+        "scope": "match"
+      },
+      {
+        "title": "Yuki Arai vs. J-Rod [Princess Of Princess Title] (TJPW 2026.04.16)",
+        "url": "https://www.dailymotion.com/video/xa5qekm",
+        "platform": "dailymotion",
+        "videoId": "xa5qekm",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1292,
+        "scope": "match"
+      },
+      {
+        "title": "Jessie McKay & Cassie Lee vs. Shoko Nakajima & Hyper Misao [Princess Tag Title] (TJPW 2026.04.16)",
+        "url": "https://www.dailymotion.com/video/xa5qekq",
+        "platform": "dailymotion",
+        "videoId": "xa5qekq",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1235,
+        "scope": "match"
+      },
+      {
+        "title": "Suzume vs. Sakura Hattori [International Princess Title] (TJPW 2026.04.16)",
+        "url": "https://www.dailymotion.com/video/xa5qeks",
+        "platform": "dailymotion",
+        "videoId": "xa5qeks",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 974,
+        "scope": "match"
+      },
+      {
+        "title": "Mizuki vs. Miyu Yamashita vs. Miu Watanabe (TJPW 2026.04.16)",
+        "url": "https://www.dailymotion.com/video/xa5qeko",
+        "platform": "dailymotion",
+        "videoId": "xa5qeko",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1146,
+        "scope": "match"
+      },
+      {
+        "title": "Hanan, Bea Priestley, Saori Anou, Sayaka Kurara, AZM, Miyu Amasaki vs. Saya Kamitani, Konami, Natsuko Tora, Ruaka, Rina, Azusa Inaba (STARDOM 2026.04.04)",
+        "url": "https://www.dailymotion.com/video/xa5kty4",
+        "platform": "dailymotion",
+        "videoId": "xa5kty4",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1444,
+        "scope": "match"
+      },
+      {
+        "title": "HANAKO vs. Aya Sakura (STARDOM 2026.04.04)",
+        "url": "https://www.dailymotion.com/video/xa5kty8",
+        "platform": "dailymotion",
+        "videoId": "xa5kty8",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1245,
+        "scope": "match"
+      },
+      {
+        "title": "Saki Kashima vs. Fukigen Death (STARDOM 2026.04.04)",
+        "url": "https://www.dailymotion.com/video/xa5kty6",
+        "platform": "dailymotion",
+        "videoId": "xa5kty6",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 797,
+        "scope": "match"
+      },
+      {
+        "title": "Yuria Hime vs. Anne Kanaya [Rookie Of Stardom 2026 1st Round] (2026.04.04)",
+        "url": "https://www.dailymotion.com/video/xa5ktya",
+        "platform": "dailymotion",
+        "videoId": "xa5ktya",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 837,
+        "scope": "match"
+      },
+      {
+        "title": "Yurika Oka & Mio Momono vs. Ryo Mizunami & Manami [SENDAI GIRLS World Tag Title] (2026.04.12)",
+        "url": "https://www.dailymotion.com/video/xa5kpmk",
+        "platform": "dailymotion",
+        "videoId": "xa5kpmk",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1964,
+        "scope": "match"
+      },
+      {
+        "title": "Syuri vs. Chihiro Hashimoto (SENDAI GIRLS 2026.04.12)",
+        "url": "https://www.dailymotion.com/video/xa5kpmo",
+        "platform": "dailymotion",
+        "videoId": "xa5kpmo",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1526,
+        "scope": "match"
+      },
+      {
+        "title": "Senka Akatsuki vs. Spike Nishimura [SENDAI GIRLS World Junior Title] (2026.04.12)",
+        "url": "https://www.dailymotion.com/video/xa5kpmi",
+        "platform": "dailymotion",
+        "videoId": "xa5kpmi",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 795,
+        "scope": "match"
+      },
+      {
+        "title": "Hazuki & Koguma vs. Mika Iwata & Miyuki Takase (SENDAI GIRLS 2026.04.12)",
+        "url": "https://www.dailymotion.com/video/xa5kpmm",
+        "platform": "dailymotion",
+        "videoId": "xa5kpmm",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1282,
+        "scope": "match"
+      },
+      {
+        "title": "Masaaki Mochizuki vs. Keisuke Ishii [Spirit Of Ganbare World Openweight Title] (Ganbare Pro Before Sunrise 2025.12.27)",
+        "url": "https://www.dailymotion.com/video/xa5cysw",
+        "platform": "dailymotion",
+        "videoId": "xa5cysw",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2160,
+        "scope": "match"
+      },
+      {
+        "title": "YuuRI vs. Sareee (Ganbare Pro Before Sunrise 2025.12.27)",
+        "url": "https://www.dailymotion.com/video/xa5cysy",
+        "platform": "dailymotion",
+        "videoId": "xa5cysy",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1361,
+        "scope": "match"
+      },
+      {
+        "title": "Momo Watanabe vs. Syuri [5STAR GP 2021 Final] (STARDOM 2021.09.25)",
+        "url": "https://www.dailymotion.com/video/xa55zpq",
+        "platform": "dailymotion",
+        "videoId": "xa55zpq",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2438,
+        "scope": "match"
+      },
+      {
+        "title": "Utami Hayashishita vs. Tam Nakano [5STAR GP 2021 BLUE STARS] (STARDOM 2021.09.25)",
+        "url": "https://www.dailymotion.com/video/xa55zpo",
+        "platform": "dailymotion",
+        "videoId": "xa55zpo",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1221,
+        "scope": "match"
+      },
+      {
+        "title": "Syuri vs. Takumi Iroha [5STAR GP 2021 BLUE STARS] (STARDOM 2021.09.25)",
+        "url": "https://www.dailymotion.com/video/xa53fcq",
+        "platform": "dailymotion",
+        "videoId": "xa53fcq",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1656,
+        "scope": "match"
+      },
+      {
+        "title": "Mika Iwata & Miyuki Takase vs. Hazuki & Mio Momono (SENDAI GIRLS 2026.03.27)",
+        "url": "https://www.dailymotion.com/video/xa51dy6",
+        "platform": "dailymotion",
+        "videoId": "xa51dy6",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1678,
+        "scope": "match"
+      },
+      {
+        "title": "Chihiro Hashimoto vs. Manami [SENDAI GIRLS World Title] (2026.03.27)",
+        "url": "https://www.dailymotion.com/video/xa51dy4",
+        "platform": "dailymotion",
+        "videoId": "xa51dy4",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2048,
+        "scope": "match"
+      },
+      {
+        "title": "Chihiro Hashimoto vs. YUNA (SENDAI GIRLS 2026.03.22)",
+        "url": "https://www.dailymotion.com/video/xa51dy2",
+        "platform": "dailymotion",
+        "videoId": "xa51dy2",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1323,
+        "scope": "match"
+      },
+      {
+        "title": "Miyu Yamashita vs. Miu Watanabe [Tokyo Princess Cup 2022 Semifinal] (TJPW 2022.08.13)",
+        "url": "https://www.dailymotion.com/video/xa4hd18",
+        "platform": "dailymotion",
+        "videoId": "xa4hd18",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1753,
+        "scope": "match"
       }
     ],
     "braunnnie": [
@@ -7180,7 +7687,7 @@
       }
     ]
   },
-  "profileCursor": 19,
+  "profileCursor": 20,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -17096,6 +17603,895 @@
     "NJPW Masahiro Chono Produce ~CRASH II~ 2008-03-21": {
       "at": 1797501657.827329,
       "items": []
+    },
+    "NJPW Destruction '09 2009-11-08": {
+      "at": 1797530239.269839,
+      "items": [
+        {
+          "title": "Shinsuke Nakamura vs Hiroshi Tanahashi (NJPW Destruction 2009)",
+          "url": "https://www.dailymotion.com/video/xbobtrm",
+          "platform": "dailymotion",
+          "videoId": "xbobtrm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2110,
+          "scope": "match"
+        },
+        {
+          "title": "2009 09 08 mektubat",
+          "url": "https://www.dailymotion.com/video/x8bnkij",
+          "platform": "dailymotion",
+          "videoId": "x8bnkij",
+          "origin": "Dailymotion pesquisa",
+          "duration": 5269,
+          "scope": "unknown"
+        },
+        {
+          "title": "2009 11 08 sifa",
+          "url": "https://www.dailymotion.com/video/x8bnfj8",
+          "platform": "dailymotion",
+          "videoId": "x8bnfj8",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4466,
+          "scope": "unknown"
+        },
+        {
+          "title": "Arrivée Longuyon - 09/08/2009",
+          "url": "https://www.dailymotion.com/video/xa5mk5",
+          "platform": "dailymotion",
+          "videoId": "xa5mk5",
+          "origin": "Dailymotion pesquisa",
+          "duration": 59,
+          "scope": "unknown"
+        },
+        {
+          "title": "NJPW Destruction Review | The Truepenny Show Podcast",
+          "url": "https://www.dailymotion.com/video/x6lswqa",
+          "platform": "dailymotion",
+          "videoId": "x6lswqa",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4587,
+          "scope": "unknown"
+        },
+        {
+          "title": "Amar Ezzahi 11/08/2009",
+          "url": "https://www.dailymotion.com/video/xa6ke9",
+          "platform": "dailymotion",
+          "videoId": "xa6ke9",
+          "origin": "Dailymotion pesquisa",
+          "duration": 474,
+          "scope": "unknown"
+        },
+        {
+          "title": "Togi Makabe vs Satoshi Kojima (NJPW Destruction 2010)",
+          "url": "https://www.dailymotion.com/video/xbobsjy",
+          "platform": "dailymotion",
+          "videoId": "xbobsjy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1796,
+          "scope": "match"
+        },
+        {
+          "title": "Lenny & Carsten (11/08/2009)",
+          "url": "https://www.dailymotion.com/video/x14859x",
+          "platform": "dailymotion",
+          "videoId": "x14859x",
+          "origin": "Dailymotion pesquisa",
+          "duration": 469,
+          "scope": "unknown"
+        },
+        {
+          "title": "Adam Cole entrance at NJPW Destruction in Hiroshima",
+          "url": "https://www.dailymotion.com/video/x4vhf1s",
+          "platform": "dailymotion",
+          "videoId": "x4vhf1s",
+          "origin": "Dailymotion pesquisa",
+          "duration": 78,
+          "scope": "unknown"
+        },
+        {
+          "title": "Raja Kaduwa 08 11 2009",
+          "url": "https://www.dailymotion.com/video/xb30wm",
+          "platform": "dailymotion",
+          "videoId": "xb30wm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1184,
+          "scope": "unknown"
+        },
+        {
+          "title": "Dave Meltzer on 'NJPW Destruction in Kobe 2014'",
+          "url": "https://www.dailymotion.com/video/x26ejj2",
+          "platform": "dailymotion",
+          "videoId": "x26ejj2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 954,
+          "scope": "unknown"
+        },
+        {
+          "title": "Kazuchika Okada vs Satoshi Kojima (NJPW Destruction 2013)",
+          "url": "https://www.dailymotion.com/video/xboblsu",
+          "platform": "dailymotion",
+          "videoId": "xboblsu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2805,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroyoshi Tenzan vs Takashi Iizuka (NJPW Destruction 2008)",
+          "url": "https://www.dailymotion.com/video/xbobzgi",
+          "platform": "dailymotion",
+          "videoId": "xbobzgi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1790,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Hirooki Goto (NJPW Destruction 2007)",
+          "url": "https://www.dailymotion.com/video/xboc052",
+          "platform": "dailymotion",
+          "videoId": "xboc052",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2639,
+          "scope": "match"
+        },
+        {
+          "title": "Keiji Muto vs Shinsuke Nakamura (NJPW Destruction 2008)",
+          "url": "https://www.dailymotion.com/video/xbobxzy",
+          "platform": "dailymotion",
+          "videoId": "xbobxzy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1514,
+          "scope": "match"
+        },
+        {
+          "title": "Tetsuya Naito vs Masato Tanaka (NJPW Destruction 2013)",
+          "url": "https://www.dailymotion.com/video/xbobn32",
+          "platform": "dailymotion",
+          "videoId": "xbobn32",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1641,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Prince Devitt (NJPW Destruction 2013)",
+          "url": "https://www.dailymotion.com/video/xbobnui",
+          "platform": "dailymotion",
+          "videoId": "xbobnui",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1193,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Tetsuya Naito (NJPW Destruction 2011)",
+          "url": "https://www.dailymotion.com/video/xbobqgq",
+          "platform": "dailymotion",
+          "videoId": "xbobqgq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3320,
+          "scope": "match"
+        },
+        {
+          "title": "11 septembre 2009, l'hécatombe continue - 11/09",
+          "url": "https://www.dailymotion.com/video/x7kwemk",
+          "platform": "dailymotion",
+          "videoId": "x7kwemk",
+          "origin": "Dailymotion pesquisa",
+          "duration": 173,
+          "scope": "unknown"
+        },
+        {
+          "title": "KUSHIDA vs Ryusuke Taguchi (NJPW Destruction In Kobe 2014)",
+          "url": "https://www.dailymotion.com/video/xbnt7am",
+          "platform": "dailymotion",
+          "videoId": "xbnt7am",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1568,
+          "scope": "match"
+        }
+      ]
+    },
+    "NJPW Masahiro Chono 25th Anniversary 2009-10-12": {
+      "at": 1797530239.269839,
+      "items": [
+        {
+          "title": "Shinsuke Nakamura vs Shinjiro Otani (NJPW Masahiro Chono 25th Anniversary)",
+          "url": "https://www.dailymotion.com/video/xbyunq2",
+          "platform": "dailymotion",
+          "videoId": "xbyunq2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1791,
+          "scope": "match"
+        },
+        {
+          "title": "Kenta Kobashi vs. Masahiro Chono - NJPW 5/2/03",
+          "url": "https://www.dailymotion.com/video/x1a59iu",
+          "platform": "dailymotion",
+          "videoId": "x1a59iu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2413,
+          "scope": "match"
+        },
+        {
+          "title": "Dave Sullivan vs Masahiro Chono Pro Nov 25th, 1995",
+          "url": "https://www.dailymotion.com/video/x8cn5eb",
+          "platform": "dailymotion",
+          "videoId": "x8cn5eb",
+          "origin": "Dailymotion pesquisa",
+          "duration": 531,
+          "scope": "match"
+        },
+        {
+          "title": "AJPW vs. NJPW - 10-27-2001 - Keiji Mutoh (c) vs. Masahiro Chono (Triple Crown Title)",
+          "url": "https://www.dailymotion.com/video/x7tx41d",
+          "platform": "dailymotion",
+          "videoId": "x7tx41d",
+          "origin": "Dailymotion pesquisa",
+          "duration": 848,
+          "scope": "match"
+        },
+        {
+          "title": "Atsushi Onita vs Masahiro Chono (NJPW Strong Style Symphony - New Japan Spirit 1999)",
+          "url": "https://www.dailymotion.com/video/xbyat4u",
+          "platform": "dailymotion",
+          "videoId": "xbyat4u",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1406,
+          "scope": "match"
+        },
+        {
+          "title": "Brock Lesnar vs. Kazuyuki Fujita vs. Masahiro Chono IWGP Heavyweight Title Three Way Match NJPW Toukon Souzou New Chapter 2005",
+          "url": "https://www.dailymotion.com/video/x8oxpni",
+          "platform": "dailymotion",
+          "videoId": "x8oxpni",
+          "origin": "Dailymotion pesquisa",
+          "duration": 35,
+          "scope": "match"
+        },
+        {
+          "title": "Metallica & Ozzy Osbourne - Iron Man & Paranoid - The 25th Anniversary Rock and Roll Hall of Fame 2009 HD",
+          "url": "https://www.dailymotion.com/video/x9x6s5e",
+          "platform": "dailymotion",
+          "videoId": "x9x6s5e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 329,
+          "scope": "unknown"
+        },
+        {
+          "title": "Ray Davies - All day and all of the night - 25th Anniversary Rock and Roll Hall of Fame Concert (2009)",
+          "url": "https://www.dailymotion.com/video/x39z5nr",
+          "platform": "dailymotion",
+          "videoId": "x39z5nr",
+          "origin": "Dailymotion pesquisa",
+          "duration": 213,
+          "scope": "unknown"
+        },
+        {
+          "title": "Masahiro Chono, Mutoh, and Kobashi vs. Nakanishi, Kojima, and Akiyama in New Japan on 10/12/09",
+          "url": "https://www.dailymotion.com/video/x2qfkr5",
+          "platform": "dailymotion",
+          "videoId": "x2qfkr5",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2419,
+          "scope": "match"
+        },
+        {
+          "title": "06-12-95 Hash Hirata vs Ten Chono",
+          "url": "https://www.dailymotion.com/video/xjulha",
+          "platform": "dailymotion",
+          "videoId": "xjulha",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1170,
+          "scope": "match"
+        },
+        {
+          "title": "Atsushi Onita vs Masahiro Chono",
+          "url": "https://www.dailymotion.com/video/x7zhbah",
+          "platform": "dailymotion",
+          "videoId": "x7zhbah",
+          "origin": "Dailymotion pesquisa",
+          "duration": 412,
+          "scope": "match"
+        },
+        {
+          "title": "NJPW 05-02-2003 Kobashi versus Chono GHC Championship-2",
+          "url": "https://www.dailymotion.com/video/x7ig56",
+          "platform": "dailymotion",
+          "videoId": "x7ig56",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1026,
+          "scope": "match"
+        },
+        {
+          "title": "Match #03",
+          "url": "https://www.dailymotion.com/video/x8x21j",
+          "platform": "dailymotion",
+          "videoId": "x8x21j",
+          "origin": "Dailymotion pesquisa",
+          "duration": 720,
+          "scope": "unknown"
+        },
+        {
+          "title": "Jado & Gedo vs Masahiro Chono & Riki Choshu",
+          "url": "https://www.dailymotion.com/video/x90f7o",
+          "platform": "dailymotion",
+          "videoId": "x90f7o",
+          "origin": "Dailymotion pesquisa",
+          "duration": 507,
+          "scope": "match"
+        },
+        {
+          "title": "Masahiro Chono,Yuji NagatavsTakashi Iizuka,Tomohiro Ishi 1-2",
+          "url": "https://www.dailymotion.com/video/xaapk1",
+          "platform": "dailymotion",
+          "videoId": "xaapk1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 402,
+          "scope": "unknown"
+        },
+        {
+          "title": "Masahiro Chono,Yuji NagatavsTakashi Iizuka,Tomohiro Ishi 2-2",
+          "url": "https://www.dailymotion.com/video/xaaqfm",
+          "platform": "dailymotion",
+          "videoId": "xaaqfm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 555,
+          "scope": "unknown"
+        },
+        {
+          "title": "SoCal Pro Wrestling 2 Year Anniversary Music Video",
+          "url": "https://www.dailymotion.com/video/x9490d",
+          "platform": "dailymotion",
+          "videoId": "x9490d",
+          "origin": "Dailymotion pesquisa",
+          "duration": 306,
+          "scope": "unknown"
+        },
+        {
+          "title": "Sesame Street: Follow That Bird- Mushroom City",
+          "url": "https://www.dailymotion.com/video/x8kdhh",
+          "platform": "dailymotion",
+          "videoId": "x8kdhh",
+          "origin": "Dailymotion pesquisa",
+          "duration": 92,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "NJPW Leonis IV 2009-09-25": {
+      "at": 1797530239.269839,
+      "items": [
+        {
+          "title": "IV. Subida a Udana 26-09-2009",
+          "url": "https://www.dailymotion.com/video/xampn0",
+          "platform": "dailymotion",
+          "videoId": "xampn0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 569,
+          "scope": "unknown"
+        },
+        {
+          "title": "2009-09-25 (Conveyor Belt)",
+          "url": "https://www.dailymotion.com/video/x8wjoyu",
+          "platform": "dailymotion",
+          "videoId": "x8wjoyu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 279,
+          "scope": "unknown"
+        },
+        {
+          "title": "REPORTAGES : EPONA - 25 09 2009",
+          "url": "https://www.dailymotion.com/video/x6h8y9z",
+          "platform": "dailymotion",
+          "videoId": "x6h8y9z",
+          "origin": "Dailymotion pesquisa",
+          "duration": 557,
+          "scope": "unknown"
+        },
+        {
+          "title": "Superdiretta Multiplayer.it #61 09/02/2009 Street Fighter IV",
+          "url": "https://www.dailymotion.com/video/xabj76w",
+          "platform": "dailymotion",
+          "videoId": "xabj76w",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3973,
+          "scope": "unknown"
+        },
+        {
+          "title": "Jean Pascal vs Silvio Branco 2009-09-25",
+          "url": "https://www.dailymotion.com/video/xo5yuh",
+          "platform": "dailymotion",
+          "videoId": "xo5yuh",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3368,
+          "scope": "match"
+        },
+        {
+          "title": "Miss America @ La Chimère, Lille 25-09-2009",
+          "url": "https://www.dailymotion.com/video/xam6d8",
+          "platform": "dailymotion",
+          "videoId": "xam6d8",
+          "origin": "Dailymotion pesquisa",
+          "duration": 487,
+          "scope": "unknown"
+        },
+        {
+          "title": "metin2 2009-09-02 21-13-25-62",
+          "url": "https://www.dailymotion.com/video/xad6j5",
+          "platform": "dailymotion",
+          "videoId": "xad6j5",
+          "origin": "Dailymotion pesquisa",
+          "duration": 9,
+          "scope": "unknown"
+        },
+        {
+          "title": "Meteo Italia 25/09/2009 - Previsioni by ilMeteo.it",
+          "url": "https://www.dailymotion.com/video/xifhkl",
+          "platform": "dailymotion",
+          "videoId": "xifhkl",
+          "origin": "Dailymotion pesquisa",
+          "duration": 114,
+          "scope": "unknown"
+        },
+        {
+          "title": "CULTURE : Whaou!!! Sortez d'chez vous! - 25 09 2009",
+          "url": "https://www.dailymotion.com/video/x6h8y9x",
+          "platform": "dailymotion",
+          "videoId": "x6h8y9x",
+          "origin": "Dailymotion pesquisa",
+          "duration": 247,
+          "scope": "unknown"
+        },
+        {
+          "title": "- gio 20 ago 2009 09:25:55 PDT",
+          "url": "https://www.dailymotion.com/video/x4hyyh5",
+          "platform": "dailymotion",
+          "videoId": "x4hyyh5",
+          "origin": "Dailymotion pesquisa",
+          "duration": 74,
+          "scope": "unknown"
+        },
+        {
+          "title": "Kurt Angle vs Hiroshi Tanahashi - IWGP Heavyweight Championship: NJPW Resolution'09 (4/5/2009）",
+          "url": "https://www.dailymotion.com/video/x9t20zo",
+          "platform": "dailymotion",
+          "videoId": "x9t20zo",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1949,
+          "scope": "match"
+        },
+        {
+          "title": "IV encuentro de improvisación poética de Oralitura Habana SOMOS 29-09-25",
+          "url": "https://www.dailymotion.com/video/x9reiny",
+          "platform": "dailymotion",
+          "videoId": "x9reiny",
+          "origin": "Dailymotion pesquisa",
+          "duration": 423,
+          "scope": "unknown"
+        },
+        {
+          "title": "WWE Smackdown 09/25/2009 - CM Punk v.s The Undertaker",
+          "url": "https://www.dailymotion.com/video/x4n9lng",
+          "platform": "dailymotion",
+          "videoId": "x4n9lng",
+          "origin": "Dailymotion pesquisa",
+          "duration": 922,
+          "scope": "unknown"
+        },
+        {
+          "title": "Beat Torrent Live @ Marsatac 2009",
+          "url": "https://www.dailymotion.com/video/xat02o",
+          "platform": "dailymotion",
+          "videoId": "xat02o",
+          "origin": "Dailymotion pesquisa",
+          "duration": 148,
+          "scope": "unknown"
+        },
+        {
+          "title": "CULTURE : Whaou!!! Sortez d'chez vous! - 16 09 2009",
+          "url": "https://www.dailymotion.com/video/x6h8y8i",
+          "platform": "dailymotion",
+          "videoId": "x6h8y8i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 229,
+          "scope": "unknown"
+        },
+        {
+          "title": "Exposition Brigitte Bardot",
+          "url": "https://www.dailymotion.com/video/xaqii4",
+          "platform": "dailymotion",
+          "videoId": "xaqii4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 144,
+          "scope": "unknown"
+        },
+        {
+          "title": "Laura_Prigent_France_2009",
+          "url": "https://www.dailymotion.com/video/x86t5v",
+          "platform": "dailymotion",
+          "videoId": "x86t5v",
+          "origin": "Dailymotion pesquisa",
+          "duration": 144,
+          "scope": "unknown"
+        },
+        {
+          "title": "Maikel Peréz Jackson en Neverland en MCC (25 01 2011) Part 1",
+          "url": "https://www.dailymotion.com/video/x37f1f0",
+          "platform": "dailymotion",
+          "videoId": "x37f1f0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 969,
+          "scope": "unknown"
+        },
+        {
+          "title": "REPORTAGES : Artn'drums 25 11 09",
+          "url": "https://www.dailymotion.com/video/x6h8ymm",
+          "platform": "dailymotion",
+          "videoId": "x6h8ymm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 193,
+          "scope": "unknown"
+        },
+        {
+          "title": "Jason Mraz : I'm Yours (Gratitude Café Tour - Spokane)",
+          "url": "https://www.dailymotion.com/video/xamfoz",
+          "platform": "dailymotion",
+          "videoId": "xamfoz",
+          "origin": "Dailymotion pesquisa",
+          "duration": 414,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "NJPW Leonis III 2009-07-21": {
+      "at": 1797530239.269839,
+      "items": [
+        {
+          "title": "JT du 21-07-2009",
+          "url": "https://www.dailymotion.com/video/xzyp1y",
+          "platform": "dailymotion",
+          "videoId": "xzyp1y",
+          "origin": "Dailymotion pesquisa",
+          "duration": 180,
+          "scope": "unknown"
+        },
+        {
+          "title": "III. Rallye Balcón de Bizkaia 07-11-2009",
+          "url": "https://www.dailymotion.com/video/xb5m9u",
+          "platform": "dailymotion",
+          "videoId": "xb5m9u",
+          "origin": "Dailymotion pesquisa",
+          "duration": 749,
+          "scope": "unknown"
+        },
+        {
+          "title": "Concert Jessy Matador 21/07/2009",
+          "url": "https://www.dailymotion.com/video/x9yhui",
+          "platform": "dailymotion",
+          "videoId": "x9yhui",
+          "origin": "Dailymotion pesquisa",
+          "duration": 52,
+          "scope": "unknown"
+        },
+        {
+          "title": "2009 07 10 21 29 30",
+          "url": "https://www.dailymotion.com/video/x4dqcdo",
+          "platform": "dailymotion",
+          "videoId": "x4dqcdo",
+          "origin": "Dailymotion pesquisa",
+          "duration": 47,
+          "scope": "unknown"
+        },
+        {
+          "title": "CULTURE : Le Festiv’Off des Webreporters - 21 07 2009",
+          "url": "https://www.dailymotion.com/video/x6h8y4v",
+          "platform": "dailymotion",
+          "videoId": "x6h8y4v",
+          "origin": "Dailymotion pesquisa",
+          "duration": 168,
+          "scope": "unknown"
+        },
+        {
+          "title": "Meteo Italia 21/07/2009 - Previsioni by ilMeteo.it",
+          "url": "https://www.dailymotion.com/video/xifgg6",
+          "platform": "dailymotion",
+          "videoId": "xifgg6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 115,
+          "scope": "unknown"
+        },
+        {
+          "title": "OM VS BORDEAUX (1.2) .LE 21/07/2009 MATCH AMICAL",
+          "url": "https://www.dailymotion.com/video/x9xkwo",
+          "platform": "dailymotion",
+          "videoId": "x9xkwo",
+          "origin": "Dailymotion pesquisa",
+          "duration": 63,
+          "scope": "match"
+        },
+        {
+          "title": "nikko fritz live  21 07 2009 hardtek tribe psy fruity loops",
+          "url": "https://www.dailymotion.com/video/xaiwer",
+          "platform": "dailymotion",
+          "videoId": "xaiwer",
+          "origin": "Dailymotion pesquisa",
+          "duration": 557,
+          "scope": "unknown"
+        },
+        {
+          "title": "2014 World Rowing Cup III - Lightweight Men's Double Sculls (LM2x) Final",
+          "url": "https://www.dailymotion.com/video/x83samg",
+          "platform": "dailymotion",
+          "videoId": "x83samg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 665,
+          "scope": "unknown"
+        },
+        {
+          "title": "Alberto Puello vs Jesus Antonio Rubio (21-07-2021) Full Fight",
+          "url": "https://www.dailymotion.com/video/x82zp42",
+          "platform": "dailymotion",
+          "videoId": "x82zp42",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3179,
+          "scope": "match"
+        },
+        {
+          "title": "Lloret de mar 2009 film",
+          "url": "https://www.dailymotion.com/video/xa8yl0",
+          "platform": "dailymotion",
+          "videoId": "xa8yl0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1150,
+          "scope": "unknown"
+        },
+        {
+          "title": "10 mistakes microISVs make",
+          "url": "https://www.dailymotion.com/video/xncqiv",
+          "platform": "dailymotion",
+          "videoId": "xncqiv",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1640,
+          "scope": "unknown"
+        },
+        {
+          "title": "U2  - With or without you - Live in Paris (11-07-2009)",
+          "url": "https://www.dailymotion.com/video/xd4682",
+          "platform": "dailymotion",
+          "videoId": "xd4682",
+          "origin": "Dailymotion pesquisa",
+          "duration": 324,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucky Fonz III interview - Otto Wichers (deel 2)",
+          "url": "https://www.dailymotion.com/video/xrwjgv",
+          "platform": "dailymotion",
+          "videoId": "xrwjgv",
+          "origin": "Dailymotion pesquisa",
+          "duration": 120,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucky Fonz III interview - Otto Wichers (deel 5)",
+          "url": "https://www.dailymotion.com/video/xrwjgo",
+          "platform": "dailymotion",
+          "videoId": "xrwjgo",
+          "origin": "Dailymotion pesquisa",
+          "duration": 233,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucky Fonz III interview - Otto Wichers (deel 4)",
+          "url": "https://www.dailymotion.com/video/xrwjgq",
+          "platform": "dailymotion",
+          "videoId": "xrwjgq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 262,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucky Fonz III interview - Otto Wichers  (deel 1)",
+          "url": "https://www.dailymotion.com/video/xruuuk",
+          "platform": "dailymotion",
+          "videoId": "xruuuk",
+          "origin": "Dailymotion pesquisa",
+          "duration": 338,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucky Fonz III interview - Otto Wichers (deel 6)",
+          "url": "https://www.dailymotion.com/video/xrwjgl",
+          "platform": "dailymotion",
+          "videoId": "xrwjgl",
+          "origin": "Dailymotion pesquisa",
+          "duration": 309,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucky Fonz III interview - Otto Wichers (deel 3)",
+          "url": "https://www.dailymotion.com/video/xrwjgt",
+          "platform": "dailymotion",
+          "videoId": "xrwjgt",
+          "origin": "Dailymotion pesquisa",
+          "duration": 116,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "NJPW Dominion 6.20 2009-06-20": {
+      "at": 1797530239.269839,
+      "items": [
+        {
+          "title": "Manabu Nakanishi vs Hiroshi Tanahashi (NJPW Dominion 6.20)",
+          "url": "https://www.dailymotion.com/video/xbs8sca",
+          "platform": "dailymotion",
+          "videoId": "xbs8sca",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2703,
+          "scope": "match"
+        },
+        {
+          "title": "Prince Devitt & Ryusuke Taguchi vs. Milano Collection A.T. & Taichi - IWGP Junior Heavyweight Tag Team Championship Number One Contenders Match: NJPW DOMINION 6.20 (6/20/2009)",
+          "url": "https://www.dailymotion.com/video/xbqke4m",
+          "platform": "dailymotion",
+          "videoId": "xbqke4m",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1026,
+          "scope": "match"
+        },
+        {
+          "title": "Kota Ibushi vs Ricochet (NJPW Dominion 6.21)",
+          "url": "https://www.dailymotion.com/video/xbshp3y",
+          "platform": "dailymotion",
+          "videoId": "xbshp3y",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1239,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Hirooki Goto (NJPW Dominion 6.18)",
+          "url": "https://www.dailymotion.com/video/xbs8z5q",
+          "platform": "dailymotion",
+          "videoId": "xbs8z5q",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3295,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Togi Makabe (NJPW Dominion 6.22)",
+          "url": "https://www.dailymotion.com/video/xbshny6",
+          "platform": "dailymotion",
+          "videoId": "xbshny6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2493,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada Vs Chris Jericho - NJPW dominion 2019",
+          "url": "https://www.dailymotion.com/video/x7an454",
+          "platform": "dailymotion",
+          "videoId": "x7an454",
+          "origin": "Dailymotion pesquisa",
+          "duration": 100,
+          "scope": "match"
+        },
+        {
+          "title": "Prince Devitt vs Naomichi Marufuji (NJPW Dominion 6.19)",
+          "url": "https://www.dailymotion.com/video/xbs8yjq",
+          "platform": "dailymotion",
+          "videoId": "xbs8yjq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1416,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Prince Devitt (NJPW Dominion 6.22)",
+          "url": "https://www.dailymotion.com/video/xbsho5i",
+          "platform": "dailymotion",
+          "videoId": "xbsho5i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1356,
+          "scope": "match"
+        },
+        {
+          "title": "AJ Styles vs. Kazuchika Okada: NJPW Dominion (7/5/2015)",
+          "url": "https://www.dailymotion.com/video/x9yf3za",
+          "platform": "dailymotion",
+          "videoId": "x9yf3za",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2465,
+          "scope": "match"
+        },
+        {
+          "title": "Prince Devitt vs Hiroshi Tanahashi: NJPW Dominion (6/22/2013)",
+          "url": "https://www.dailymotion.com/video/x9iacqm",
+          "platform": "dailymotion",
+          "videoId": "x9iacqm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1356,
+          "scope": "match"
+        },
+        {
+          "title": "NJPW Dominion 6.9 in Osaka-jo Hall | movie | 2019 | Official Featurette",
+          "url": "https://www.dailymotion.com/video/x8i2cts",
+          "platform": "dailymotion",
+          "videoId": "x8i2cts",
+          "origin": "Dailymotion pesquisa",
+          "duration": 116,
+          "scope": "unknown"
+        },
+        {
+          "title": "Alex Shelley, KUSHIDA vs Nick Jackson, Matt Jackson (NJPW Dominion 6.21)",
+          "url": "https://www.dailymotion.com/video/xbshpfe",
+          "platform": "dailymotion",
+          "videoId": "xbshpfe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1573,
+          "scope": "match"
+        },
+        {
+          "title": "SANADA vs Yota Tsuji (NJPW Dominion 6.4 In Osaka-Jo Hall)",
+          "url": "https://www.dailymotion.com/video/xbsy0yu",
+          "platform": "dailymotion",
+          "videoId": "xbsy0yu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2982,
+          "scope": "match"
+        },
+        {
+          "title": "Kenny Omega vs KUSHIDA (NJPW Dominion 7.5 In Osaka-Jo Hall)",
+          "url": "https://www.dailymotion.com/video/xbshr7e",
+          "platform": "dailymotion",
+          "videoId": "xbshr7e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2096,
+          "scope": "match"
+        },
+        {
+          "title": "SwitchFoot At Kings Dominion July 2009",
+          "url": "https://www.dailymotion.com/video/xb3uw3",
+          "platform": "dailymotion",
+          "videoId": "xb3uw3",
+          "origin": "Dailymotion pesquisa",
+          "duration": 172,
+          "scope": "unknown"
+        },
+        {
+          "title": "Shinsuke Nakamura, Tomohiro Ishii vs Minoru Suzuki, Shelton Benjamin (NJPW Dominion 6.22)",
+          "url": "https://www.dailymotion.com/video/xbshoq2",
+          "platform": "dailymotion",
+          "videoId": "xbshoq2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1130,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Kenny Omega (NJPW Dominion 6.9 In Osaka-Jo Hall)",
+          "url": "https://www.dailymotion.com/video/xbspvvm",
+          "platform": "dailymotion",
+          "videoId": "xbspvvm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 6183,
+          "scope": "match"
+        },
+        {
+          "title": "Tomoaki Honma, Yuji Nagata vs Katsuyori Shibata, Hirooki Goto (NJPW Dominion 6.21)",
+          "url": "https://www.dailymotion.com/video/xbshpaq",
+          "platform": "dailymotion",
+          "videoId": "xbshpaq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1035,
+          "scope": "match"
+        },
+        {
+          "title": "Togi Makabe vs Tomohiro Ishii (NJPW Dominion 7.5 In Osaka-Jo Hall)",
+          "url": "https://www.dailymotion.com/video/xbshqvi",
+          "platform": "dailymotion",
+          "videoId": "xbshqvi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1583,
+          "scope": "match"
+        }
+      ]
     }
   },
   "dailySearchCursor": {
@@ -17116,7 +18512,8 @@
     "njpw|2005": 0,
     "njpw|2006": 0,
     "njpw|2007": 0,
-    "njpw|2008": 5
+    "njpw|2008": 5,
+    "njpw|2009": 5
   },
   "individualCandidates": [
     {
@@ -23231,6 +24628,456 @@
       "scope": "match"
     },
     {
+      "title": "Natsupoi, Saori Anou, Yuna Mizumori vs. Maki Itoh, Fuwa-chan, Hazuki (STARDOM 2026.04.08)",
+      "url": "https://www.dailymotion.com/video/xa7gs4e",
+      "platform": "dailymotion",
+      "videoId": "xa7gs4e",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1667,
+      "scope": "match"
+    },
+    {
+      "title": "Kikyo Furusawa vs. Akira Kurogane [Rookie Of Stardom 2026 2nd Round] (STARDOM 2026.04.08)",
+      "url": "https://www.dailymotion.com/video/xa7gs4a",
+      "platform": "dailymotion",
+      "videoId": "xa7gs4a",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1081,
+      "scope": "match"
+    },
+    {
+      "title": "Ema Maishima vs. Yuria Hime [Rookie Of Stardom 2026 2nd Round] (2026.04.08)",
+      "url": "https://www.dailymotion.com/video/xa7gs4i",
+      "platform": "dailymotion",
+      "videoId": "xa7gs4i",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1023,
+      "scope": "match"
+    },
+    {
+      "title": "Saki Kashima & Syuri vs. Hina, Lady C, Tomoka Inaba, Ranna Yagami, Kiyoka Kotatsu (STARDOM 2026.04.08)",
+      "url": "https://www.dailymotion.com/video/xa7gs4g",
+      "platform": "dailymotion",
+      "videoId": "xa7gs4g",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1109,
+      "scope": "match"
+    },
+    {
+      "title": "Saki Kashima, Syuri, Hina, Ranna Yagami vs. Starlight Kid, Saya Iida, Hazuki, Waka Tsukiyama (STARDOM 2026.04.05)",
+      "url": "https://www.dailymotion.com/video/xa7gpd4",
+      "platform": "dailymotion",
+      "videoId": "xa7gpd4",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 899,
+      "scope": "match"
+    },
+    {
+      "title": "Matoi Hamabe vs. Akira Kurogane [Rookie Of Stardom 2026 1st Round] (2026.04.05)",
+      "url": "https://www.dailymotion.com/video/xa7gnnu",
+      "platform": "dailymotion",
+      "videoId": "xa7gnnu",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 985,
+      "scope": "match"
+    },
+    {
+      "title": "Radio X-Over #69 - Miyu Amasaki {天咲光由} (2026.04.27)",
+      "url": "https://www.dailymotion.com/video/xa7dcek",
+      "platform": "dailymotion",
+      "videoId": "xa7dcek",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1800,
+      "scope": "unknown"
+    },
+    {
+      "title": "Shadow WX vs. Yuko Miyamoto [Moonlight Darkness Lighttubes Death] (BJW 2008.03.24)",
+      "url": "https://www.dailymotion.com/video/xa7d4ba",
+      "platform": "dailymotion",
+      "videoId": "xa7d4ba",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1785,
+      "scope": "match"
+    },
+    {
+      "title": "Mayu Iwatani & Saki Kashima vs. AZM & Starlight Kid (STARDOM Dream Tag Festival 2023.09.10)",
+      "url": "https://www.dailymotion.com/video/xa77q7m",
+      "platform": "dailymotion",
+      "videoId": "xa77q7m",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1891,
+      "scope": "match"
+    },
+    {
+      "title": "Chihiro Hashimoto vs. Sareee vs. Saya Kamitani (FORTUNE DREAM 11 - 2026.04.16)",
+      "url": "https://www.dailymotion.com/video/xa76jck",
+      "platform": "dailymotion",
+      "videoId": "xa76jck",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 2614,
+      "scope": "match"
+    },
+    {
+      "title": "Gianni Valletta vs. ISHIN [KING OF GATE 2025 Final] (DRAGONGATE 2025.12.03)",
+      "url": "https://www.dailymotion.com/video/xa70xgi",
+      "platform": "dailymotion",
+      "videoId": "xa70xgi",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1373,
+      "scope": "match"
+    },
+    {
+      "title": "Hiroyo Matsumoto vs. Ayame Sasamura [SEAdLINNNG Beyond The Sea Singles Title] (2026.04.17)",
+      "url": "https://www.dailymotion.com/video/xa70q5q",
+      "platform": "dailymotion",
+      "videoId": "xa70q5q",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1997,
+      "scope": "match"
+    },
+    {
+      "title": "Honori Hana & Unagi Sayaka vs. VENY & Selene Misora [SEAdLINNNG Beyond The Sea Tag Title] (2026.04.17)",
+      "url": "https://www.dailymotion.com/video/xa70q5o",
+      "platform": "dailymotion",
+      "videoId": "xa70q5o",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1938,
+      "scope": "match"
+    },
+    {
+      "title": "Miria Kouga vs. Syuri (SEAdLINNNG 2026.04.17)",
+      "url": "https://www.dailymotion.com/video/xa70q5s",
+      "platform": "dailymotion",
+      "videoId": "xa70q5s",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1034,
+      "scope": "match"
+    },
+    {
+      "title": "Hana Kimura & Kagetsu vs. Mayu Iwatani & Saki Kashima [Goddesses Of Stardom Title] (2018.06.03)",
+      "url": "https://www.dailymotion.com/video/xa6jbty",
+      "platform": "dailymotion",
+      "videoId": "xa6jbty",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 2170,
+      "scope": "match"
+    },
+    {
+      "title": "Yuzuki Aikawa vs. Kairi Hojo [Wonder Of Stardom Title] (2013.01.14)",
+      "url": "https://www.dailymotion.com/video/xa66ryo",
+      "platform": "dailymotion",
+      "videoId": "xa66ryo",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1491,
+      "scope": "match"
+    },
+    {
+      "title": "Hina vs. Yuria Hime [Future Of Stardom Title] (2025.09.10)",
+      "url": "https://www.dailymotion.com/video/xa64s44",
+      "platform": "dailymotion",
+      "videoId": "xa64s44",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1368,
+      "scope": "match"
+    },
+    {
+      "title": "Mei Seira vs. Yuna Mizumori [High Speed Title] (STARDOM 2025.09.10)",
+      "url": "https://www.dailymotion.com/video/xa64s40",
+      "platform": "dailymotion",
+      "videoId": "xa64s40",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1298,
+      "scope": "match"
+    },
+    {
+      "title": "Starlight Kid, AZM, Miyu Amasaki vs. Konami, Rina, Fukigen Death [Artist Of Stardom Title] (2025.09.10)",
+      "url": "https://www.dailymotion.com/video/xa64s42",
+      "platform": "dailymotion",
+      "videoId": "xa64s42",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 2594,
+      "scope": "match"
+    },
+    {
+      "title": "Hazuki & Koguma Vs. Suzu Suzuki & Mei Seira [Godesses Of Stardom] (2024.05.05)",
+      "url": "https://www.dailymotion.com/video/xa64lvo",
+      "platform": "dailymotion",
+      "videoId": "xa64lvo",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 2374,
+      "scope": "match"
+    },
+    {
+      "title": "Mei Seira vs. Hazuki [High Speed Title] (STARDOM Supreme Fight 2024.02.04)",
+      "url": "https://www.dailymotion.com/video/xa64llm",
+      "platform": "dailymotion",
+      "videoId": "xa64llm",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1427,
+      "scope": "match"
+    },
+    {
+      "title": "Nanae Takahashi vs. Kyoko Kimura [World Of Stardom Title] (STARDOM 2013.01.14)",
+      "url": "https://www.dailymotion.com/video/xa5ulps",
+      "platform": "dailymotion",
+      "videoId": "xa5ulps",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1999,
+      "scope": "match"
+    },
+    {
+      "title": "Act Yasukawa, Natsuki Taiyo, Saki Kashima vs Kellie Skater, Portia Perez & Tomoka Nakagawa [Artist Of Stardom Title Tournament Final] (2013.01.14)",
+      "url": "https://www.dailymotion.com/video/xa5ulpq",
+      "platform": "dailymotion",
+      "videoId": "xa5ulpq",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 886,
+      "scope": "match"
+    },
+    {
+      "title": "Starlight Kid, AZM, Mei Seira vs. Kris Statlander, Willow Nightingale, Harley Cameron (STARDOM American Dream 2026.04.17)",
+      "url": "https://www.dailymotion.com/video/xa5ui80",
+      "platform": "dailymotion",
+      "videoId": "xa5ui80",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1260,
+      "scope": "match"
+    },
+    {
+      "title": "Alex Windsor vs. Saya Iida (STARDOM American Dream 2026.04.17)",
+      "url": "https://www.dailymotion.com/video/xa5uck2",
+      "platform": "dailymotion",
+      "videoId": "xa5uck2",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1004,
+      "scope": "match"
+    },
+    {
+      "title": "Athena vs. Rina (STARDOM American Dream 2026.04.17)",
+      "url": "https://www.dailymotion.com/video/xa5uck4",
+      "platform": "dailymotion",
+      "videoId": "xa5uck4",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1054,
+      "scope": "match"
+    },
+    {
+      "title": "Maika, Mina Shirakawa, HANAKO vs. Suzu Suzuki, Rina Yamashita, Hazuki (STARDOM American Dream 2026.04.17)",
+      "url": "https://www.dailymotion.com/video/xa5uck6",
+      "platform": "dailymotion",
+      "videoId": "xa5uck6",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1249,
+      "scope": "match"
+    },
+    {
+      "title": "Miku Aono vs. Komomo Minami (MARIGOLD Spring Victory Series 2026.04.14)",
+      "url": "https://www.dailymotion.com/video/xa5tnsy",
+      "platform": "dailymotion",
+      "videoId": "xa5tnsy",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1439,
+      "scope": "match"
+    },
+    {
+      "title": "Yuki Ueno vs. Yuki Iino [KO-D Openweight Title] (DDT Dream Lights 2026.04.15)",
+      "url": "https://www.dailymotion.com/video/xa5tnsw",
+      "platform": "dailymotion",
+      "videoId": "xa5tnsw",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 2174,
+      "scope": "match"
+    },
+    {
+      "title": "Yuki Arai vs. J-Rod [Princess Of Princess Title] (TJPW 2026.04.16)",
+      "url": "https://www.dailymotion.com/video/xa5qekm",
+      "platform": "dailymotion",
+      "videoId": "xa5qekm",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1292,
+      "scope": "match"
+    },
+    {
+      "title": "Jessie McKay & Cassie Lee vs. Shoko Nakajima & Hyper Misao [Princess Tag Title] (TJPW 2026.04.16)",
+      "url": "https://www.dailymotion.com/video/xa5qekq",
+      "platform": "dailymotion",
+      "videoId": "xa5qekq",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1235,
+      "scope": "match"
+    },
+    {
+      "title": "Suzume vs. Sakura Hattori [International Princess Title] (TJPW 2026.04.16)",
+      "url": "https://www.dailymotion.com/video/xa5qeks",
+      "platform": "dailymotion",
+      "videoId": "xa5qeks",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 974,
+      "scope": "match"
+    },
+    {
+      "title": "Mizuki vs. Miyu Yamashita vs. Miu Watanabe (TJPW 2026.04.16)",
+      "url": "https://www.dailymotion.com/video/xa5qeko",
+      "platform": "dailymotion",
+      "videoId": "xa5qeko",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1146,
+      "scope": "match"
+    },
+    {
+      "title": "Hanan, Bea Priestley, Saori Anou, Sayaka Kurara, AZM, Miyu Amasaki vs. Saya Kamitani, Konami, Natsuko Tora, Ruaka, Rina, Azusa Inaba (STARDOM 2026.04.04)",
+      "url": "https://www.dailymotion.com/video/xa5kty4",
+      "platform": "dailymotion",
+      "videoId": "xa5kty4",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1444,
+      "scope": "match"
+    },
+    {
+      "title": "HANAKO vs. Aya Sakura (STARDOM 2026.04.04)",
+      "url": "https://www.dailymotion.com/video/xa5kty8",
+      "platform": "dailymotion",
+      "videoId": "xa5kty8",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1245,
+      "scope": "match"
+    },
+    {
+      "title": "Saki Kashima vs. Fukigen Death (STARDOM 2026.04.04)",
+      "url": "https://www.dailymotion.com/video/xa5kty6",
+      "platform": "dailymotion",
+      "videoId": "xa5kty6",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 797,
+      "scope": "match"
+    },
+    {
+      "title": "Yuria Hime vs. Anne Kanaya [Rookie Of Stardom 2026 1st Round] (2026.04.04)",
+      "url": "https://www.dailymotion.com/video/xa5ktya",
+      "platform": "dailymotion",
+      "videoId": "xa5ktya",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 837,
+      "scope": "match"
+    },
+    {
+      "title": "Yurika Oka & Mio Momono vs. Ryo Mizunami & Manami [SENDAI GIRLS World Tag Title] (2026.04.12)",
+      "url": "https://www.dailymotion.com/video/xa5kpmk",
+      "platform": "dailymotion",
+      "videoId": "xa5kpmk",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1964,
+      "scope": "match"
+    },
+    {
+      "title": "Syuri vs. Chihiro Hashimoto (SENDAI GIRLS 2026.04.12)",
+      "url": "https://www.dailymotion.com/video/xa5kpmo",
+      "platform": "dailymotion",
+      "videoId": "xa5kpmo",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1526,
+      "scope": "match"
+    },
+    {
+      "title": "Senka Akatsuki vs. Spike Nishimura [SENDAI GIRLS World Junior Title] (2026.04.12)",
+      "url": "https://www.dailymotion.com/video/xa5kpmi",
+      "platform": "dailymotion",
+      "videoId": "xa5kpmi",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 795,
+      "scope": "match"
+    },
+    {
+      "title": "Hazuki & Koguma vs. Mika Iwata & Miyuki Takase (SENDAI GIRLS 2026.04.12)",
+      "url": "https://www.dailymotion.com/video/xa5kpmm",
+      "platform": "dailymotion",
+      "videoId": "xa5kpmm",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1282,
+      "scope": "match"
+    },
+    {
+      "title": "Masaaki Mochizuki vs. Keisuke Ishii [Spirit Of Ganbare World Openweight Title] (Ganbare Pro Before Sunrise 2025.12.27)",
+      "url": "https://www.dailymotion.com/video/xa5cysw",
+      "platform": "dailymotion",
+      "videoId": "xa5cysw",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 2160,
+      "scope": "match"
+    },
+    {
+      "title": "YuuRI vs. Sareee (Ganbare Pro Before Sunrise 2025.12.27)",
+      "url": "https://www.dailymotion.com/video/xa5cysy",
+      "platform": "dailymotion",
+      "videoId": "xa5cysy",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1361,
+      "scope": "match"
+    },
+    {
+      "title": "Momo Watanabe vs. Syuri [5STAR GP 2021 Final] (STARDOM 2021.09.25)",
+      "url": "https://www.dailymotion.com/video/xa55zpq",
+      "platform": "dailymotion",
+      "videoId": "xa55zpq",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 2438,
+      "scope": "match"
+    },
+    {
+      "title": "Utami Hayashishita vs. Tam Nakano [5STAR GP 2021 BLUE STARS] (STARDOM 2021.09.25)",
+      "url": "https://www.dailymotion.com/video/xa55zpo",
+      "platform": "dailymotion",
+      "videoId": "xa55zpo",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1221,
+      "scope": "match"
+    },
+    {
+      "title": "Syuri vs. Takumi Iroha [5STAR GP 2021 BLUE STARS] (STARDOM 2021.09.25)",
+      "url": "https://www.dailymotion.com/video/xa53fcq",
+      "platform": "dailymotion",
+      "videoId": "xa53fcq",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1656,
+      "scope": "match"
+    },
+    {
+      "title": "Mika Iwata & Miyuki Takase vs. Hazuki & Mio Momono (SENDAI GIRLS 2026.03.27)",
+      "url": "https://www.dailymotion.com/video/xa51dy6",
+      "platform": "dailymotion",
+      "videoId": "xa51dy6",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1678,
+      "scope": "match"
+    },
+    {
+      "title": "Chihiro Hashimoto vs. Manami [SENDAI GIRLS World Title] (2026.03.27)",
+      "url": "https://www.dailymotion.com/video/xa51dy4",
+      "platform": "dailymotion",
+      "videoId": "xa51dy4",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 2048,
+      "scope": "match"
+    },
+    {
+      "title": "Chihiro Hashimoto vs. YUNA (SENDAI GIRLS 2026.03.22)",
+      "url": "https://www.dailymotion.com/video/xa51dy2",
+      "platform": "dailymotion",
+      "videoId": "xa51dy2",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1323,
+      "scope": "match"
+    },
+    {
+      "title": "Miyu Yamashita vs. Miu Watanabe [Tokyo Princess Cup 2022 Semifinal] (TJPW 2022.08.13)",
+      "url": "https://www.dailymotion.com/video/xa4hd18",
+      "platform": "dailymotion",
+      "videoId": "xa4hd18",
+      "origin": "Dailymotion lapida_ph",
+      "duration": 1753,
+      "scope": "match"
+    },
+    {
       "title": "Kairi Hojo vs Meiko Satomura (Stardom X Stardom 2015 - Tag 1)",
       "url": "https://www.dailymotion.com/video/xc34zry",
       "platform": "dailymotion",
@@ -24207,7 +26054,7 @@
       "url": "https://www.dailymotion.com/video/xbyunq2",
       "platform": "dailymotion",
       "videoId": "xbyunq2",
-      "origin": "Dailymotion braunnnie",
+      "origin": "Dailymotion pesquisa",
       "duration": 1791,
       "scope": "match"
     },
@@ -31050,6 +32897,780 @@
       "origin": "Dailymotion pesquisa",
       "duration": 195,
       "scope": "unknown"
+    },
+    {
+      "title": "Shinsuke Nakamura vs Hiroshi Tanahashi (NJPW Destruction 2009)",
+      "url": "https://www.dailymotion.com/video/xbobtrm",
+      "platform": "dailymotion",
+      "videoId": "xbobtrm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2110,
+      "scope": "match"
+    },
+    {
+      "title": "2009 09 08 mektubat",
+      "url": "https://www.dailymotion.com/video/x8bnkij",
+      "platform": "dailymotion",
+      "videoId": "x8bnkij",
+      "origin": "Dailymotion pesquisa",
+      "duration": 5269,
+      "scope": "unknown"
+    },
+    {
+      "title": "2009 11 08 sifa",
+      "url": "https://www.dailymotion.com/video/x8bnfj8",
+      "platform": "dailymotion",
+      "videoId": "x8bnfj8",
+      "origin": "Dailymotion pesquisa",
+      "duration": 4466,
+      "scope": "unknown"
+    },
+    {
+      "title": "Arrivée Longuyon - 09/08/2009",
+      "url": "https://www.dailymotion.com/video/xa5mk5",
+      "platform": "dailymotion",
+      "videoId": "xa5mk5",
+      "origin": "Dailymotion pesquisa",
+      "duration": 59,
+      "scope": "unknown"
+    },
+    {
+      "title": "NJPW Destruction Review | The Truepenny Show Podcast",
+      "url": "https://www.dailymotion.com/video/x6lswqa",
+      "platform": "dailymotion",
+      "videoId": "x6lswqa",
+      "origin": "Dailymotion pesquisa",
+      "duration": 4587,
+      "scope": "unknown"
+    },
+    {
+      "title": "Amar Ezzahi 11/08/2009",
+      "url": "https://www.dailymotion.com/video/xa6ke9",
+      "platform": "dailymotion",
+      "videoId": "xa6ke9",
+      "origin": "Dailymotion pesquisa",
+      "duration": 474,
+      "scope": "unknown"
+    },
+    {
+      "title": "Togi Makabe vs Satoshi Kojima (NJPW Destruction 2010)",
+      "url": "https://www.dailymotion.com/video/xbobsjy",
+      "platform": "dailymotion",
+      "videoId": "xbobsjy",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1796,
+      "scope": "match"
+    },
+    {
+      "title": "Lenny & Carsten (11/08/2009)",
+      "url": "https://www.dailymotion.com/video/x14859x",
+      "platform": "dailymotion",
+      "videoId": "x14859x",
+      "origin": "Dailymotion pesquisa",
+      "duration": 469,
+      "scope": "unknown"
+    },
+    {
+      "title": "Adam Cole entrance at NJPW Destruction in Hiroshima",
+      "url": "https://www.dailymotion.com/video/x4vhf1s",
+      "platform": "dailymotion",
+      "videoId": "x4vhf1s",
+      "origin": "Dailymotion pesquisa",
+      "duration": 78,
+      "scope": "unknown"
+    },
+    {
+      "title": "Raja Kaduwa 08 11 2009",
+      "url": "https://www.dailymotion.com/video/xb30wm",
+      "platform": "dailymotion",
+      "videoId": "xb30wm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1184,
+      "scope": "unknown"
+    },
+    {
+      "title": "Dave Meltzer on 'NJPW Destruction in Kobe 2014'",
+      "url": "https://www.dailymotion.com/video/x26ejj2",
+      "platform": "dailymotion",
+      "videoId": "x26ejj2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 954,
+      "scope": "unknown"
+    },
+    {
+      "title": "Kazuchika Okada vs Satoshi Kojima (NJPW Destruction 2013)",
+      "url": "https://www.dailymotion.com/video/xboblsu",
+      "platform": "dailymotion",
+      "videoId": "xboblsu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2805,
+      "scope": "match"
+    },
+    {
+      "title": "Hiroyoshi Tenzan vs Takashi Iizuka (NJPW Destruction 2008)",
+      "url": "https://www.dailymotion.com/video/xbobzgi",
+      "platform": "dailymotion",
+      "videoId": "xbobzgi",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1790,
+      "scope": "match"
+    },
+    {
+      "title": "Keiji Muto vs Shinsuke Nakamura (NJPW Destruction 2008)",
+      "url": "https://www.dailymotion.com/video/xbobxzy",
+      "platform": "dailymotion",
+      "videoId": "xbobxzy",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1514,
+      "scope": "match"
+    },
+    {
+      "title": "Tetsuya Naito vs Masato Tanaka (NJPW Destruction 2013)",
+      "url": "https://www.dailymotion.com/video/xbobn32",
+      "platform": "dailymotion",
+      "videoId": "xbobn32",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1641,
+      "scope": "match"
+    },
+    {
+      "title": "Hiroshi Tanahashi vs Prince Devitt (NJPW Destruction 2013)",
+      "url": "https://www.dailymotion.com/video/xbobnui",
+      "platform": "dailymotion",
+      "videoId": "xbobnui",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1193,
+      "scope": "match"
+    },
+    {
+      "title": "Hiroshi Tanahashi vs Tetsuya Naito (NJPW Destruction 2011)",
+      "url": "https://www.dailymotion.com/video/xbobqgq",
+      "platform": "dailymotion",
+      "videoId": "xbobqgq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3320,
+      "scope": "match"
+    },
+    {
+      "title": "11 septembre 2009, l'hécatombe continue - 11/09",
+      "url": "https://www.dailymotion.com/video/x7kwemk",
+      "platform": "dailymotion",
+      "videoId": "x7kwemk",
+      "origin": "Dailymotion pesquisa",
+      "duration": 173,
+      "scope": "unknown"
+    },
+    {
+      "title": "KUSHIDA vs Ryusuke Taguchi (NJPW Destruction In Kobe 2014)",
+      "url": "https://www.dailymotion.com/video/xbnt7am",
+      "platform": "dailymotion",
+      "videoId": "xbnt7am",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1568,
+      "scope": "match"
+    },
+    {
+      "title": "Dave Sullivan vs Masahiro Chono Pro Nov 25th, 1995",
+      "url": "https://www.dailymotion.com/video/x8cn5eb",
+      "platform": "dailymotion",
+      "videoId": "x8cn5eb",
+      "origin": "Dailymotion pesquisa",
+      "duration": 531,
+      "scope": "match"
+    },
+    {
+      "title": "Metallica & Ozzy Osbourne - Iron Man & Paranoid - The 25th Anniversary Rock and Roll Hall of Fame 2009 HD",
+      "url": "https://www.dailymotion.com/video/x9x6s5e",
+      "platform": "dailymotion",
+      "videoId": "x9x6s5e",
+      "origin": "Dailymotion pesquisa",
+      "duration": 329,
+      "scope": "unknown"
+    },
+    {
+      "title": "Ray Davies - All day and all of the night - 25th Anniversary Rock and Roll Hall of Fame Concert (2009)",
+      "url": "https://www.dailymotion.com/video/x39z5nr",
+      "platform": "dailymotion",
+      "videoId": "x39z5nr",
+      "origin": "Dailymotion pesquisa",
+      "duration": 213,
+      "scope": "unknown"
+    },
+    {
+      "title": "Masahiro Chono, Mutoh, and Kobashi vs. Nakanishi, Kojima, and Akiyama in New Japan on 10/12/09",
+      "url": "https://www.dailymotion.com/video/x2qfkr5",
+      "platform": "dailymotion",
+      "videoId": "x2qfkr5",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2419,
+      "scope": "match"
+    },
+    {
+      "title": "Jado & Gedo vs Masahiro Chono & Riki Choshu",
+      "url": "https://www.dailymotion.com/video/x90f7o",
+      "platform": "dailymotion",
+      "videoId": "x90f7o",
+      "origin": "Dailymotion pesquisa",
+      "duration": 507,
+      "scope": "match"
+    },
+    {
+      "title": "Masahiro Chono,Yuji NagatavsTakashi Iizuka,Tomohiro Ishi 1-2",
+      "url": "https://www.dailymotion.com/video/xaapk1",
+      "platform": "dailymotion",
+      "videoId": "xaapk1",
+      "origin": "Dailymotion pesquisa",
+      "duration": 402,
+      "scope": "unknown"
+    },
+    {
+      "title": "Masahiro Chono,Yuji NagatavsTakashi Iizuka,Tomohiro Ishi 2-2",
+      "url": "https://www.dailymotion.com/video/xaaqfm",
+      "platform": "dailymotion",
+      "videoId": "xaaqfm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 555,
+      "scope": "unknown"
+    },
+    {
+      "title": "SoCal Pro Wrestling 2 Year Anniversary Music Video",
+      "url": "https://www.dailymotion.com/video/x9490d",
+      "platform": "dailymotion",
+      "videoId": "x9490d",
+      "origin": "Dailymotion pesquisa",
+      "duration": 306,
+      "scope": "unknown"
+    },
+    {
+      "title": "Sesame Street: Follow That Bird- Mushroom City",
+      "url": "https://www.dailymotion.com/video/x8kdhh",
+      "platform": "dailymotion",
+      "videoId": "x8kdhh",
+      "origin": "Dailymotion pesquisa",
+      "duration": 92,
+      "scope": "unknown"
+    },
+    {
+      "title": "IV. Subida a Udana 26-09-2009",
+      "url": "https://www.dailymotion.com/video/xampn0",
+      "platform": "dailymotion",
+      "videoId": "xampn0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 569,
+      "scope": "unknown"
+    },
+    {
+      "title": "2009-09-25 (Conveyor Belt)",
+      "url": "https://www.dailymotion.com/video/x8wjoyu",
+      "platform": "dailymotion",
+      "videoId": "x8wjoyu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 279,
+      "scope": "unknown"
+    },
+    {
+      "title": "REPORTAGES : EPONA - 25 09 2009",
+      "url": "https://www.dailymotion.com/video/x6h8y9z",
+      "platform": "dailymotion",
+      "videoId": "x6h8y9z",
+      "origin": "Dailymotion pesquisa",
+      "duration": 557,
+      "scope": "unknown"
+    },
+    {
+      "title": "Superdiretta Multiplayer.it #61 09/02/2009 Street Fighter IV",
+      "url": "https://www.dailymotion.com/video/xabj76w",
+      "platform": "dailymotion",
+      "videoId": "xabj76w",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3973,
+      "scope": "unknown"
+    },
+    {
+      "title": "Jean Pascal vs Silvio Branco 2009-09-25",
+      "url": "https://www.dailymotion.com/video/xo5yuh",
+      "platform": "dailymotion",
+      "videoId": "xo5yuh",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3368,
+      "scope": "match"
+    },
+    {
+      "title": "Miss America @ La Chimère, Lille 25-09-2009",
+      "url": "https://www.dailymotion.com/video/xam6d8",
+      "platform": "dailymotion",
+      "videoId": "xam6d8",
+      "origin": "Dailymotion pesquisa",
+      "duration": 487,
+      "scope": "unknown"
+    },
+    {
+      "title": "metin2 2009-09-02 21-13-25-62",
+      "url": "https://www.dailymotion.com/video/xad6j5",
+      "platform": "dailymotion",
+      "videoId": "xad6j5",
+      "origin": "Dailymotion pesquisa",
+      "duration": 9,
+      "scope": "unknown"
+    },
+    {
+      "title": "Meteo Italia 25/09/2009 - Previsioni by ilMeteo.it",
+      "url": "https://www.dailymotion.com/video/xifhkl",
+      "platform": "dailymotion",
+      "videoId": "xifhkl",
+      "origin": "Dailymotion pesquisa",
+      "duration": 114,
+      "scope": "unknown"
+    },
+    {
+      "title": "CULTURE : Whaou!!! Sortez d'chez vous! - 25 09 2009",
+      "url": "https://www.dailymotion.com/video/x6h8y9x",
+      "platform": "dailymotion",
+      "videoId": "x6h8y9x",
+      "origin": "Dailymotion pesquisa",
+      "duration": 247,
+      "scope": "unknown"
+    },
+    {
+      "title": "- gio 20 ago 2009 09:25:55 PDT",
+      "url": "https://www.dailymotion.com/video/x4hyyh5",
+      "platform": "dailymotion",
+      "videoId": "x4hyyh5",
+      "origin": "Dailymotion pesquisa",
+      "duration": 74,
+      "scope": "unknown"
+    },
+    {
+      "title": "Kurt Angle vs Hiroshi Tanahashi - IWGP Heavyweight Championship: NJPW Resolution'09 (4/5/2009）",
+      "url": "https://www.dailymotion.com/video/x9t20zo",
+      "platform": "dailymotion",
+      "videoId": "x9t20zo",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1949,
+      "scope": "match"
+    },
+    {
+      "title": "IV encuentro de improvisación poética de Oralitura Habana SOMOS 29-09-25",
+      "url": "https://www.dailymotion.com/video/x9reiny",
+      "platform": "dailymotion",
+      "videoId": "x9reiny",
+      "origin": "Dailymotion pesquisa",
+      "duration": 423,
+      "scope": "unknown"
+    },
+    {
+      "title": "WWE Smackdown 09/25/2009 - CM Punk v.s The Undertaker",
+      "url": "https://www.dailymotion.com/video/x4n9lng",
+      "platform": "dailymotion",
+      "videoId": "x4n9lng",
+      "origin": "Dailymotion pesquisa",
+      "duration": 922,
+      "scope": "unknown"
+    },
+    {
+      "title": "Beat Torrent Live @ Marsatac 2009",
+      "url": "https://www.dailymotion.com/video/xat02o",
+      "platform": "dailymotion",
+      "videoId": "xat02o",
+      "origin": "Dailymotion pesquisa",
+      "duration": 148,
+      "scope": "unknown"
+    },
+    {
+      "title": "CULTURE : Whaou!!! Sortez d'chez vous! - 16 09 2009",
+      "url": "https://www.dailymotion.com/video/x6h8y8i",
+      "platform": "dailymotion",
+      "videoId": "x6h8y8i",
+      "origin": "Dailymotion pesquisa",
+      "duration": 229,
+      "scope": "unknown"
+    },
+    {
+      "title": "Exposition Brigitte Bardot",
+      "url": "https://www.dailymotion.com/video/xaqii4",
+      "platform": "dailymotion",
+      "videoId": "xaqii4",
+      "origin": "Dailymotion pesquisa",
+      "duration": 144,
+      "scope": "unknown"
+    },
+    {
+      "title": "Laura_Prigent_France_2009",
+      "url": "https://www.dailymotion.com/video/x86t5v",
+      "platform": "dailymotion",
+      "videoId": "x86t5v",
+      "origin": "Dailymotion pesquisa",
+      "duration": 144,
+      "scope": "unknown"
+    },
+    {
+      "title": "Maikel Peréz Jackson en Neverland en MCC (25 01 2011) Part 1",
+      "url": "https://www.dailymotion.com/video/x37f1f0",
+      "platform": "dailymotion",
+      "videoId": "x37f1f0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 969,
+      "scope": "unknown"
+    },
+    {
+      "title": "REPORTAGES : Artn'drums 25 11 09",
+      "url": "https://www.dailymotion.com/video/x6h8ymm",
+      "platform": "dailymotion",
+      "videoId": "x6h8ymm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 193,
+      "scope": "unknown"
+    },
+    {
+      "title": "Jason Mraz : I'm Yours (Gratitude Café Tour - Spokane)",
+      "url": "https://www.dailymotion.com/video/xamfoz",
+      "platform": "dailymotion",
+      "videoId": "xamfoz",
+      "origin": "Dailymotion pesquisa",
+      "duration": 414,
+      "scope": "unknown"
+    },
+    {
+      "title": "JT du 21-07-2009",
+      "url": "https://www.dailymotion.com/video/xzyp1y",
+      "platform": "dailymotion",
+      "videoId": "xzyp1y",
+      "origin": "Dailymotion pesquisa",
+      "duration": 180,
+      "scope": "unknown"
+    },
+    {
+      "title": "III. Rallye Balcón de Bizkaia 07-11-2009",
+      "url": "https://www.dailymotion.com/video/xb5m9u",
+      "platform": "dailymotion",
+      "videoId": "xb5m9u",
+      "origin": "Dailymotion pesquisa",
+      "duration": 749,
+      "scope": "unknown"
+    },
+    {
+      "title": "Concert Jessy Matador 21/07/2009",
+      "url": "https://www.dailymotion.com/video/x9yhui",
+      "platform": "dailymotion",
+      "videoId": "x9yhui",
+      "origin": "Dailymotion pesquisa",
+      "duration": 52,
+      "scope": "unknown"
+    },
+    {
+      "title": "2009 07 10 21 29 30",
+      "url": "https://www.dailymotion.com/video/x4dqcdo",
+      "platform": "dailymotion",
+      "videoId": "x4dqcdo",
+      "origin": "Dailymotion pesquisa",
+      "duration": 47,
+      "scope": "unknown"
+    },
+    {
+      "title": "CULTURE : Le Festiv’Off des Webreporters - 21 07 2009",
+      "url": "https://www.dailymotion.com/video/x6h8y4v",
+      "platform": "dailymotion",
+      "videoId": "x6h8y4v",
+      "origin": "Dailymotion pesquisa",
+      "duration": 168,
+      "scope": "unknown"
+    },
+    {
+      "title": "Meteo Italia 21/07/2009 - Previsioni by ilMeteo.it",
+      "url": "https://www.dailymotion.com/video/xifgg6",
+      "platform": "dailymotion",
+      "videoId": "xifgg6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 115,
+      "scope": "unknown"
+    },
+    {
+      "title": "OM VS BORDEAUX (1.2) .LE 21/07/2009 MATCH AMICAL",
+      "url": "https://www.dailymotion.com/video/x9xkwo",
+      "platform": "dailymotion",
+      "videoId": "x9xkwo",
+      "origin": "Dailymotion pesquisa",
+      "duration": 63,
+      "scope": "match"
+    },
+    {
+      "title": "nikko fritz live  21 07 2009 hardtek tribe psy fruity loops",
+      "url": "https://www.dailymotion.com/video/xaiwer",
+      "platform": "dailymotion",
+      "videoId": "xaiwer",
+      "origin": "Dailymotion pesquisa",
+      "duration": 557,
+      "scope": "unknown"
+    },
+    {
+      "title": "2014 World Rowing Cup III - Lightweight Men's Double Sculls (LM2x) Final",
+      "url": "https://www.dailymotion.com/video/x83samg",
+      "platform": "dailymotion",
+      "videoId": "x83samg",
+      "origin": "Dailymotion pesquisa",
+      "duration": 665,
+      "scope": "unknown"
+    },
+    {
+      "title": "Alberto Puello vs Jesus Antonio Rubio (21-07-2021) Full Fight",
+      "url": "https://www.dailymotion.com/video/x82zp42",
+      "platform": "dailymotion",
+      "videoId": "x82zp42",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3179,
+      "scope": "match"
+    },
+    {
+      "title": "Lloret de mar 2009 film",
+      "url": "https://www.dailymotion.com/video/xa8yl0",
+      "platform": "dailymotion",
+      "videoId": "xa8yl0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1150,
+      "scope": "unknown"
+    },
+    {
+      "title": "10 mistakes microISVs make",
+      "url": "https://www.dailymotion.com/video/xncqiv",
+      "platform": "dailymotion",
+      "videoId": "xncqiv",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1640,
+      "scope": "unknown"
+    },
+    {
+      "title": "U2  - With or without you - Live in Paris (11-07-2009)",
+      "url": "https://www.dailymotion.com/video/xd4682",
+      "platform": "dailymotion",
+      "videoId": "xd4682",
+      "origin": "Dailymotion pesquisa",
+      "duration": 324,
+      "scope": "unknown"
+    },
+    {
+      "title": "Lucky Fonz III interview - Otto Wichers (deel 2)",
+      "url": "https://www.dailymotion.com/video/xrwjgv",
+      "platform": "dailymotion",
+      "videoId": "xrwjgv",
+      "origin": "Dailymotion pesquisa",
+      "duration": 120,
+      "scope": "unknown"
+    },
+    {
+      "title": "Lucky Fonz III interview - Otto Wichers (deel 5)",
+      "url": "https://www.dailymotion.com/video/xrwjgo",
+      "platform": "dailymotion",
+      "videoId": "xrwjgo",
+      "origin": "Dailymotion pesquisa",
+      "duration": 233,
+      "scope": "unknown"
+    },
+    {
+      "title": "Lucky Fonz III interview - Otto Wichers (deel 4)",
+      "url": "https://www.dailymotion.com/video/xrwjgq",
+      "platform": "dailymotion",
+      "videoId": "xrwjgq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 262,
+      "scope": "unknown"
+    },
+    {
+      "title": "Lucky Fonz III interview - Otto Wichers  (deel 1)",
+      "url": "https://www.dailymotion.com/video/xruuuk",
+      "platform": "dailymotion",
+      "videoId": "xruuuk",
+      "origin": "Dailymotion pesquisa",
+      "duration": 338,
+      "scope": "unknown"
+    },
+    {
+      "title": "Lucky Fonz III interview - Otto Wichers (deel 6)",
+      "url": "https://www.dailymotion.com/video/xrwjgl",
+      "platform": "dailymotion",
+      "videoId": "xrwjgl",
+      "origin": "Dailymotion pesquisa",
+      "duration": 309,
+      "scope": "unknown"
+    },
+    {
+      "title": "Lucky Fonz III interview - Otto Wichers (deel 3)",
+      "url": "https://www.dailymotion.com/video/xrwjgt",
+      "platform": "dailymotion",
+      "videoId": "xrwjgt",
+      "origin": "Dailymotion pesquisa",
+      "duration": 116,
+      "scope": "unknown"
+    },
+    {
+      "title": "Manabu Nakanishi vs Hiroshi Tanahashi (NJPW Dominion 6.20)",
+      "url": "https://www.dailymotion.com/video/xbs8sca",
+      "platform": "dailymotion",
+      "videoId": "xbs8sca",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2703,
+      "scope": "match"
+    },
+    {
+      "title": "Prince Devitt & Ryusuke Taguchi vs. Milano Collection A.T. & Taichi - IWGP Junior Heavyweight Tag Team Championship Number One Contenders Match: NJPW DOMINION 6.20 (6/20/2009)",
+      "url": "https://www.dailymotion.com/video/xbqke4m",
+      "platform": "dailymotion",
+      "videoId": "xbqke4m",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1026,
+      "scope": "match"
+    },
+    {
+      "title": "Kota Ibushi vs Ricochet (NJPW Dominion 6.21)",
+      "url": "https://www.dailymotion.com/video/xbshp3y",
+      "platform": "dailymotion",
+      "videoId": "xbshp3y",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1239,
+      "scope": "match"
+    },
+    {
+      "title": "Hiroshi Tanahashi vs Hirooki Goto (NJPW Dominion 6.18)",
+      "url": "https://www.dailymotion.com/video/xbs8z5q",
+      "platform": "dailymotion",
+      "videoId": "xbs8z5q",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3295,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada vs Togi Makabe (NJPW Dominion 6.22)",
+      "url": "https://www.dailymotion.com/video/xbshny6",
+      "platform": "dailymotion",
+      "videoId": "xbshny6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2493,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada Vs Chris Jericho - NJPW dominion 2019",
+      "url": "https://www.dailymotion.com/video/x7an454",
+      "platform": "dailymotion",
+      "videoId": "x7an454",
+      "origin": "Dailymotion pesquisa",
+      "duration": 100,
+      "scope": "match"
+    },
+    {
+      "title": "Prince Devitt vs Naomichi Marufuji (NJPW Dominion 6.19)",
+      "url": "https://www.dailymotion.com/video/xbs8yjq",
+      "platform": "dailymotion",
+      "videoId": "xbs8yjq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1416,
+      "scope": "match"
+    },
+    {
+      "title": "Hiroshi Tanahashi vs Prince Devitt (NJPW Dominion 6.22)",
+      "url": "https://www.dailymotion.com/video/xbsho5i",
+      "platform": "dailymotion",
+      "videoId": "xbsho5i",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1356,
+      "scope": "match"
+    },
+    {
+      "title": "AJ Styles vs. Kazuchika Okada: NJPW Dominion (7/5/2015)",
+      "url": "https://www.dailymotion.com/video/x9yf3za",
+      "platform": "dailymotion",
+      "videoId": "x9yf3za",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2465,
+      "scope": "match"
+    },
+    {
+      "title": "Prince Devitt vs Hiroshi Tanahashi: NJPW Dominion (6/22/2013)",
+      "url": "https://www.dailymotion.com/video/x9iacqm",
+      "platform": "dailymotion",
+      "videoId": "x9iacqm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1356,
+      "scope": "match"
+    },
+    {
+      "title": "NJPW Dominion 6.9 in Osaka-jo Hall | movie | 2019 | Official Featurette",
+      "url": "https://www.dailymotion.com/video/x8i2cts",
+      "platform": "dailymotion",
+      "videoId": "x8i2cts",
+      "origin": "Dailymotion pesquisa",
+      "duration": 116,
+      "scope": "unknown"
+    },
+    {
+      "title": "Alex Shelley, KUSHIDA vs Nick Jackson, Matt Jackson (NJPW Dominion 6.21)",
+      "url": "https://www.dailymotion.com/video/xbshpfe",
+      "platform": "dailymotion",
+      "videoId": "xbshpfe",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1573,
+      "scope": "match"
+    },
+    {
+      "title": "SANADA vs Yota Tsuji (NJPW Dominion 6.4 In Osaka-Jo Hall)",
+      "url": "https://www.dailymotion.com/video/xbsy0yu",
+      "platform": "dailymotion",
+      "videoId": "xbsy0yu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2982,
+      "scope": "match"
+    },
+    {
+      "title": "Kenny Omega vs KUSHIDA (NJPW Dominion 7.5 In Osaka-Jo Hall)",
+      "url": "https://www.dailymotion.com/video/xbshr7e",
+      "platform": "dailymotion",
+      "videoId": "xbshr7e",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2096,
+      "scope": "match"
+    },
+    {
+      "title": "SwitchFoot At Kings Dominion July 2009",
+      "url": "https://www.dailymotion.com/video/xb3uw3",
+      "platform": "dailymotion",
+      "videoId": "xb3uw3",
+      "origin": "Dailymotion pesquisa",
+      "duration": 172,
+      "scope": "unknown"
+    },
+    {
+      "title": "Shinsuke Nakamura, Tomohiro Ishii vs Minoru Suzuki, Shelton Benjamin (NJPW Dominion 6.22)",
+      "url": "https://www.dailymotion.com/video/xbshoq2",
+      "platform": "dailymotion",
+      "videoId": "xbshoq2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1130,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada vs Kenny Omega (NJPW Dominion 6.9 In Osaka-Jo Hall)",
+      "url": "https://www.dailymotion.com/video/xbspvvm",
+      "platform": "dailymotion",
+      "videoId": "xbspvvm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 6183,
+      "scope": "match"
+    },
+    {
+      "title": "Tomoaki Honma, Yuji Nagata vs Katsuyori Shibata, Hirooki Goto (NJPW Dominion 6.21)",
+      "url": "https://www.dailymotion.com/video/xbshpaq",
+      "platform": "dailymotion",
+      "videoId": "xbshpaq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1035,
+      "scope": "match"
+    },
+    {
+      "title": "Togi Makabe vs Tomohiro Ishii (NJPW Dominion 7.5 In Osaka-Jo Hall)",
+      "url": "https://www.dailymotion.com/video/xbshqvi",
+      "platform": "dailymotion",
+      "videoId": "xbshqvi",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1583,
+      "scope": "match"
     }
   ],
   "enabled": true
