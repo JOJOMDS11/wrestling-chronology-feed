@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-17T00:18:05.456595+00:00",
-  "cursor": 19,
+  "generatedAt": "2026-12-17T10:01:05.086647+00:00",
+  "cursor": 20,
   "done": [
     "njpw|1989",
     "njpw|1990",
@@ -20,14 +20,15 @@
     "njpw|2004",
     "njpw|2005",
     "njpw|2006",
-    "njpw|2007"
+    "njpw|2007",
+    "njpw|2008"
   ],
   "progress": {
-    "processed": 19,
+    "processed": 20,
     "total": 104,
     "lastGroup": [
       "njpw",
-      "2007"
+      "2008"
     ]
   },
   "warnings": [],
@@ -458,12 +459,54 @@
       "title": "Explosion '07",
       "company": "njpw",
       "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2008-10-20|leonis",
+      "date": "2008-10-20",
+      "title": "Leonis",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2008-08-26|red shoes unno 20th anniversary",
+      "date": "2008-08-26",
+      "title": "Red Shoes Unno 20th Anniversary",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2008-05-02|aggressive",
+      "date": "2008-05-02",
+      "title": "Aggressive",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2008-03-30|new dimension",
+      "date": "2008-03-30",
+      "title": "New Dimension",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2008-03-21|masahiro chono produce crash ii",
+      "date": "2008-03-21",
+      "title": "Masahiro Chono Produce ~CRASH II~",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2008-01-25|exciting battle",
+      "date": "2008-01-25",
+      "title": "Exciting Battle",
+      "company": "njpw",
+      "candidates": []
     }
   ],
   "references": [],
   "dailyPages": {
     "njpw_fan": 6,
-    "SenorLARIATO": 5,
+    "SenorLARIATO": 6,
     "lapida_ph": 5,
     "braunnnie": 5
   },
@@ -3809,6 +3852,456 @@
         "origin": "Dailymotion SenorLARIATO",
         "duration": 2864,
         "scope": "match"
+      },
+      {
+        "title": "04. Kotoge, Spider Jr & Mihara vs Kuuga, HAYATA & Tadasuke - (OSAKA 03/25/12)",
+        "url": "https://www.dailymotion.com/video/xq8kz9",
+        "platform": "dailymotion",
+        "videoId": "xq8kz9",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1458,
+        "scope": "match"
+      },
+      {
+        "title": "03. Ebessan, Kamen & Matsuyama vs Miracleman, Takoyakida & Ranmaru - (OSAKA 03/25/12)",
+        "url": "https://www.dailymotion.com/video/xq8kmk",
+        "platform": "dailymotion",
+        "videoId": "xq8kmk",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1454,
+        "scope": "match"
+      },
+      {
+        "title": "02. BillyKen, Tsubasa & Tigers vs Hideyoshi, Masamune & Orochi - (OSAKA 03/25/12)",
+        "url": "https://www.dailymotion.com/video/xq8kd6",
+        "platform": "dailymotion",
+        "videoId": "xq8kd6",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 985,
+        "scope": "match"
+      },
+      {
+        "title": "01. Naoki Setoguchi vs Yun Gang Chul - (OSAKA 03/25/12)",
+        "url": "https://www.dailymotion.com/video/xq8kc3",
+        "platform": "dailymotion",
+        "videoId": "xq8kc3",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 586,
+        "scope": "match"
+      },
+      {
+        "title": "03. Tsubasa Kuragaki vs Hiroyo Matsumoto - (OZ 03/25/12)",
+        "url": "https://www.dailymotion.com/video/xq7sae",
+        "platform": "dailymotion",
+        "videoId": "xq7sae",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 542,
+        "scope": "match"
+      },
+      {
+        "title": "01. Nao Komatsu vs Moeka Haruhi - (OZ 03/25/12)",
+        "url": "https://www.dailymotion.com/video/xq7s84",
+        "platform": "dailymotion",
+        "videoId": "xq7s84",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 310,
+        "scope": "match"
+      },
+      {
+        "title": "06. Akiyama & Saito vs Shiozaki & Honda - (NOAH 04/11/12)",
+        "url": "https://www.dailymotion.com/video/xq4g6k",
+        "platform": "dailymotion",
+        "videoId": "xq4g6k",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1524,
+        "scope": "match"
+      },
+      {
+        "title": "07. Morishima & Nakajima vs Yone & Marufuji - (NOAH 04/11/12)",
+        "url": "https://www.dailymotion.com/video/xq4g9b",
+        "platform": "dailymotion",
+        "videoId": "xq4g9b",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1624,
+        "scope": "match"
+      },
+      {
+        "title": "05. Sasaki & Miyahara vs Takayama & Maybach - (NOAH 04/11/12)",
+        "url": "https://www.dailymotion.com/video/xq4g0p",
+        "platform": "dailymotion",
+        "videoId": "xq4g0p",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 756,
+        "scope": "match"
+      },
+      {
+        "title": "04. Ohtani & Hashimoto vs Edwards & Cabana - (NOAH 04/11/12)",
+        "url": "https://www.dailymotion.com/video/xq4fme",
+        "platform": "dailymotion",
+        "videoId": "xq4fme",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1214,
+        "scope": "match"
+      },
+      {
+        "title": "03. Ishimori & Marvin vs Kanemaru & Genba - (NOAH 04/11/12)",
+        "url": "https://www.dailymotion.com/video/xq4ffn",
+        "platform": "dailymotion",
+        "videoId": "xq4ffn",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 701,
+        "scope": "match"
+      },
+      {
+        "title": "02. Kotaro Suzuki vs Masao Inoue - (NOAH 04/11/12)",
+        "url": "https://www.dailymotion.com/video/xq4f13",
+        "platform": "dailymotion",
+        "videoId": "xq4f13",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 766,
+        "scope": "match"
+      },
+      {
+        "title": "01. Zack Sabre Jr. vs Atsushi Aoki - (NOAH 04/11/12)",
+        "url": "https://www.dailymotion.com/video/xq4f0f",
+        "platform": "dailymotion",
+        "videoId": "xq4f0f",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 707,
+        "scope": "match"
+      },
+      {
+        "title": "06. Akiyama & Saito (c) vs Mutoh & Shiozaki - (NOAH 03/18/12)",
+        "url": "https://www.dailymotion.com/video/xpnm61",
+        "platform": "dailymotion",
+        "videoId": "xpnm61",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 2686,
+        "scope": "match"
+      },
+      {
+        "title": "07. Takeshi Morishima (c) vs Naomichi Marufuji - (NOAH 03/18/12)",
+        "url": "https://www.dailymotion.com/video/xpnmf9",
+        "platform": "dailymotion",
+        "videoId": "xpnmf9",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1821,
+        "scope": "match"
+      },
+      {
+        "title": "05. Suzuki & Aoki (c) vs Marvin & Super Crazy - (NOAH 03/18/12)",
+        "url": "https://www.dailymotion.com/video/xpnlgd",
+        "platform": "dailymotion",
+        "videoId": "xpnlgd",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 2224,
+        "scope": "match"
+      },
+      {
+        "title": "04. Kensuke Sasaki vs Mohammed Yone - (NOAH 03/18/12)",
+        "url": "https://www.dailymotion.com/video/xpnlfd",
+        "platform": "dailymotion",
+        "videoId": "xpnlfd",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1280,
+        "scope": "match"
+      },
+      {
+        "title": "03. Maybach Taniguchi vs Kento Miyahara - (NOAH 03/18/12)",
+        "url": "https://www.dailymotion.com/video/xpnld5",
+        "platform": "dailymotion",
+        "videoId": "xpnld5",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 694,
+        "scope": "match"
+      },
+      {
+        "title": "02. Nakajima & Kajiwara vs Kanemaru & Genba - (NOAH 03/18/12)",
+        "url": "https://www.dailymotion.com/video/xpnl51",
+        "platform": "dailymotion",
+        "videoId": "xpnl51",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1025,
+        "scope": "match"
+      },
+      {
+        "title": "01. Taiji Ishimori vs Harlem Bravado - (NOAH 03/18/12)",
+        "url": "https://www.dailymotion.com/video/xpnl32",
+        "platform": "dailymotion",
+        "videoId": "xpnl32",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 708,
+        "scope": "match"
+      },
+      {
+        "title": "06. Kengo Mashimo (c) vs GENTARO - (K-DOJO 02/26/12)",
+        "url": "https://www.dailymotion.com/video/xpn92g",
+        "platform": "dailymotion",
+        "videoId": "xpn92g",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1953,
+        "scope": "match"
+      },
+      {
+        "title": "05. Sekimoto & Okabayashi vs Hino & Inematsu - (K-DOJO 02/26/12)",
+        "url": "https://www.dailymotion.com/video/xpn8ox",
+        "platform": "dailymotion",
+        "videoId": "xpn8ox",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 898,
+        "scope": "match"
+      },
+      {
+        "title": "03. Oishi, Asahi, Sato & Tonai vs Cpt. NJ, Daigoro, Marines & Tomato - (K-DOJO 02/26/12)",
+        "url": "https://www.dailymotion.com/video/xpn8eq",
+        "platform": "dailymotion",
+        "videoId": "xpn8eq",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1232,
+        "scope": "match"
+      },
+      {
+        "title": "01. Ricky Fuji & YOSHIYA vs HIROKI & Raito - (K-DOJO 02/26/12)",
+        "url": "https://www.dailymotion.com/video/xpn83u",
+        "platform": "dailymotion",
+        "videoId": "xpn83u",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 503,
+        "scope": "match"
+      },
+      {
+        "title": "04. Inoue & Kuragaki vs Kong & Kato - (OZ 02/26/12)",
+        "url": "https://www.dailymotion.com/video/xpl1zb",
+        "platform": "dailymotion",
+        "videoId": "xpl1zb",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 660,
+        "scope": "match"
+      },
+      {
+        "title": "Tennozan 2011 - (OSAKA 12/18/11)",
+        "url": "https://www.dailymotion.com/video/xphkxk",
+        "platform": "dailymotion",
+        "videoId": "xphkxk",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 3187,
+        "scope": "unknown"
+      },
+      {
+        "title": "06. Morishima & Sasaki vs Sugiura & Marufuji - (NOAH 03/07/12)",
+        "url": "https://www.dailymotion.com/video/xpdq7o",
+        "platform": "dailymotion",
+        "videoId": "xpdq7o",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1505,
+        "scope": "match"
+      },
+      {
+        "title": "05. Katsuhiko Nakajima (c) vs Genba Hirayanagi - (NOAH 03/07/12)",
+        "url": "https://www.dailymotion.com/video/xpdq3v",
+        "platform": "dailymotion",
+        "videoId": "xpdq3v",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1600,
+        "scope": "match"
+      },
+      {
+        "title": "04. Akiyama, Saito & Sano vs Shiozaki, Honda & Inoue - (NOAH 03/07/12)",
+        "url": "https://www.dailymotion.com/video/xpdpx8",
+        "platform": "dailymotion",
+        "videoId": "xpdpx8",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1789,
+        "scope": "match"
+      },
+      {
+        "title": "03. Yone & Ishimori vs Taniguchi & Kanemaru - (NOAH 03/07/12)",
+        "url": "https://www.dailymotion.com/video/xpdpw7",
+        "platform": "dailymotion",
+        "videoId": "xpdpw7",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 565,
+        "scope": "match"
+      },
+      {
+        "title": "02. Kotaro Suzuki vs Super Crazy - (NOAH 03/07/12)",
+        "url": "https://www.dailymotion.com/video/xpdprs",
+        "platform": "dailymotion",
+        "videoId": "xpdprs",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 838,
+        "scope": "match"
+      },
+      {
+        "title": "01. Ricky Marvin vs Atsushi Aoki - (NOAH 03/07/12)",
+        "url": "https://www.dailymotion.com/video/xpdpr9",
+        "platform": "dailymotion",
+        "videoId": "xpdpr9",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 895,
+        "scope": "match"
+      },
+      {
+        "title": "07. Aja Kong (c) vs Dynamite Kansai - (JWP 05/22/94)",
+        "url": "https://www.dailymotion.com/video/xpb417",
+        "platform": "dailymotion",
+        "videoId": "xpb417",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 2203,
+        "scope": "match"
+      },
+      {
+        "title": "06. Masami & Nakano vs Fukuoka & Hasegawa - (JWP 05/22/94)",
+        "url": "https://www.dailymotion.com/video/xpb3t6",
+        "platform": "dailymotion",
+        "videoId": "xpb3t6",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 3095,
+        "scope": "match"
+      },
+      {
+        "title": "04. Mayumi Ozaki vs Chigusa Nagayo - (JWP 05/22/94)",
+        "url": "https://www.dailymotion.com/video/xpb3i9",
+        "platform": "dailymotion",
+        "videoId": "xpb3i9",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 2557,
+        "scope": "match"
+      },
+      {
+        "title": "05. Candy Okutsu vs Kyoko Inoue - (JWP 05/22/94)",
+        "url": "https://www.dailymotion.com/video/xpb3og",
+        "platform": "dailymotion",
+        "videoId": "xpb3og",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1434,
+        "scope": "match"
+      },
+      {
+        "title": "03. Cuty Suzuki vs Takako Inoue - (JWP 05/22/94)",
+        "url": "https://www.dailymotion.com/video/xpb3dx",
+        "platform": "dailymotion",
+        "videoId": "xpb3dx",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 2117,
+        "scope": "match"
+      },
+      {
+        "title": "02. Bolshoi Kid vs Command Bolshoi - (JWP 05/22/94)",
+        "url": "https://www.dailymotion.com/video/xpb3d5",
+        "platform": "dailymotion",
+        "videoId": "xpb3d5",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 861,
+        "scope": "match"
+      },
+      {
+        "title": "01. Yagi & Nouchi vs Maekawa & Tamada - (JWP 05/22/94)",
+        "url": "https://www.dailymotion.com/video/xpb385",
+        "platform": "dailymotion",
+        "videoId": "xpb385",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1210,
+        "scope": "match"
+      },
+      {
+        "title": "All Japan Excite Series 1990 - Closing Night - (AJPW 03/06/90)",
+        "url": "https://www.dailymotion.com/video/xp9x43",
+        "platform": "dailymotion",
+        "videoId": "xp9x43",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 2655,
+        "scope": "unknown"
+      },
+      {
+        "title": "All Japan 1990 Excite Series - 2nd Night - (AJPW 02/24/90)",
+        "url": "https://www.dailymotion.com/video/xp9w0p",
+        "platform": "dailymotion",
+        "videoId": "xp9w0p",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 2652,
+        "scope": "unknown"
+      },
+      {
+        "title": "All Japan 1990 Excite Series - 3rd Night - (AJPW 03/02/90)",
+        "url": "https://www.dailymotion.com/video/xp9wek",
+        "platform": "dailymotion",
+        "videoId": "xp9wek",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 2654,
+        "scope": "unknown"
+      },
+      {
+        "title": "All Japan 1990 Excite Series - Opening Night - (AJPW 02/21/90)",
+        "url": "https://www.dailymotion.com/video/xp9ust",
+        "platform": "dailymotion",
+        "videoId": "xp9ust",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 2652,
+        "scope": "unknown"
+      },
+      {
+        "title": "08. Go Shiozaki (c) vs Takeshi Morishima - (NOAH 01/22/12)",
+        "url": "https://www.dailymotion.com/video/xo42qz",
+        "platform": "dailymotion",
+        "videoId": "xo42qz",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 2190,
+        "scope": "match"
+      },
+      {
+        "title": "07. Bernard & Anderson (c) vs Akiyama & Saito - (NOAH 01/22/12)",
+        "url": "https://www.dailymotion.com/video/xo42bt",
+        "platform": "dailymotion",
+        "videoId": "xo42bt",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1697,
+        "scope": "match"
+      },
+      {
+        "title": "06. Suzuki & Aoki (c) vs Kotoge & Harada - (NOAH 01/22/12)",
+        "url": "https://www.dailymotion.com/video/xo41zn",
+        "platform": "dailymotion",
+        "videoId": "xo41zn",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 2150,
+        "scope": "match"
+      },
+      {
+        "title": "05. Kobashi & Taniguchi vs Sasaki & Nakajima - (NOAH 01/22/12)",
+        "url": "https://www.dailymotion.com/video/xo41kc",
+        "platform": "dailymotion",
+        "videoId": "xo41kc",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1388,
+        "scope": "match"
+      },
+      {
+        "title": "04. Sugiura & Marufuji vs Takayama & Genba - (NOAH 01/22/12)",
+        "url": "https://www.dailymotion.com/video/xo41bv",
+        "platform": "dailymotion",
+        "videoId": "xo41bv",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1173,
+        "scope": "match"
+      },
+      {
+        "title": "03. Mohammed Yone vs Yutaka Yoshie - (NOAH 01/22/12)",
+        "url": "https://www.dailymotion.com/video/xo4156",
+        "platform": "dailymotion",
+        "videoId": "xo4156",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 912,
+        "scope": "match"
+      },
+      {
+        "title": "02. Ishimori & Marvin vs Hijikata & L. Bravado - (NOAH 01/22/12)",
+        "url": "https://www.dailymotion.com/video/xo410i",
+        "platform": "dailymotion",
+        "videoId": "xo410i",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 801,
+        "scope": "match"
       }
     ],
     "lapida_ph": [
@@ -6687,7 +7180,7 @@
       }
     ]
   },
-  "profileCursor": 18,
+  "profileCursor": 19,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -15895,6 +16388,714 @@
           "scope": "unknown"
         }
       ]
+    },
+    "NJPW Leonis 2008-10-20": {
+      "at": 1797501657.827329,
+      "items": [
+        {
+          "title": "News www.veeduonline.com 2008-10-20",
+          "url": "https://www.dailymotion.com/video/x7582u",
+          "platform": "dailymotion",
+          "videoId": "x7582u",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1081,
+          "scope": "unknown"
+        },
+        {
+          "title": "JT du 20-10-2008",
+          "url": "https://www.dailymotion.com/video/xzyps5",
+          "platform": "dailymotion",
+          "videoId": "xzyps5",
+          "origin": "Dailymotion pesquisa",
+          "duration": 267,
+          "scope": "unknown"
+        },
+        {
+          "title": "EAG www.veeduonline.com 2008-10-20 CPt02",
+          "url": "https://www.dailymotion.com/video/x74ri5",
+          "platform": "dailymotion",
+          "videoId": "x74ri5",
+          "origin": "Dailymotion pesquisa",
+          "duration": 901,
+          "scope": "unknown"
+        },
+        {
+          "title": "Cookery Show www.veeduonline.com 2008-10-20",
+          "url": "https://www.dailymotion.com/video/x7bz97",
+          "platform": "dailymotion",
+          "videoId": "x7bz97",
+          "origin": "Dailymotion pesquisa",
+          "duration": 301,
+          "scope": "unknown"
+        },
+        {
+          "title": "アナ★バン! : 2008/10/20",
+          "url": "https://www.dailymotion.com/video/x75vbh",
+          "platform": "dailymotion",
+          "videoId": "x75vbh",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1015,
+          "scope": "unknown"
+        },
+        {
+          "title": "EAG www.veeduonline.com 2008-10-20 Pt01",
+          "url": "https://www.dailymotion.com/video/x74rng",
+          "platform": "dailymotion",
+          "videoId": "x74rng",
+          "origin": "Dailymotion pesquisa",
+          "duration": 601,
+          "scope": "unknown"
+        },
+        {
+          "title": "20 heures : [émission du 10 avril 2008]",
+          "url": "https://www.dailymotion.com/video/xfcn28",
+          "platform": "dailymotion",
+          "videoId": "xfcn28",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2290,
+          "scope": "unknown"
+        },
+        {
+          "title": "Tafsut 20 avril 2008 _ 10 _ Djamel Allam",
+          "url": "https://www.dailymotion.com/video/x57k6v",
+          "platform": "dailymotion",
+          "videoId": "x57k6v",
+          "origin": "Dailymotion pesquisa",
+          "duration": 18,
+          "scope": "unknown"
+        },
+        {
+          "title": "Unforgiven  7. 9. 2008 ( parte 10.  20 )",
+          "url": "https://www.dailymotion.com/video/x6p8g8",
+          "platform": "dailymotion",
+          "videoId": "x6p8g8",
+          "origin": "Dailymotion pesquisa",
+          "duration": 518,
+          "scope": "unknown"
+        },
+        {
+          "title": "20 heures : [émission du 10 décembre 2008]",
+          "url": "https://www.dailymotion.com/video/xfco6i",
+          "platform": "dailymotion",
+          "videoId": "xfco6i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2297,
+          "scope": "unknown"
+        },
+        {
+          "title": "20 heures : [émission du 10 Octobre 2008]",
+          "url": "https://www.dailymotion.com/video/xfcnww",
+          "platform": "dailymotion",
+          "videoId": "xfcnww",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2332,
+          "scope": "unknown"
+        },
+        {
+          "title": "20 heures : [émission du 10 Juillet 2008]",
+          "url": "https://www.dailymotion.com/video/xfcnez",
+          "platform": "dailymotion",
+          "videoId": "xfcnez",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2119,
+          "scope": "unknown"
+        },
+        {
+          "title": "20 heures : [émission du 10 janvier 2008]",
+          "url": "https://www.dailymotion.com/video/xfcmhy",
+          "platform": "dailymotion",
+          "videoId": "xfcmhy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2410,
+          "scope": "unknown"
+        },
+        {
+          "title": "Les Guignols De L'info 20-10-2008",
+          "url": "https://www.dailymotion.com/video/x4jfjf0",
+          "platform": "dailymotion",
+          "videoId": "x4jfjf0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 533,
+          "scope": "unknown"
+        },
+        {
+          "title": "20 heures : [émission du 10 Mars 2008]",
+          "url": "https://www.dailymotion.com/video/xfcms1",
+          "platform": "dailymotion",
+          "videoId": "xfcms1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2158,
+          "scope": "unknown"
+        },
+        {
+          "title": "20 heures : [émission du 10 septembre 2008]",
+          "url": "https://www.dailymotion.com/video/xfcs7w",
+          "platform": "dailymotion",
+          "videoId": "xfcs7w",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2277,
+          "scope": "unknown"
+        },
+        {
+          "title": "20 heures : [émission du 10 mai 2008]",
+          "url": "https://www.dailymotion.com/video/xfcn56",
+          "platform": "dailymotion",
+          "videoId": "xfcn56",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2184,
+          "scope": "unknown"
+        },
+        {
+          "title": "20 heures : [émission du 10 février 2008]",
+          "url": "https://www.dailymotion.com/video/xfcml2",
+          "platform": "dailymotion",
+          "videoId": "xfcml2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2391,
+          "scope": "unknown"
+        },
+        {
+          "title": "20 heures : [émission du 10 juin 2008]",
+          "url": "https://www.dailymotion.com/video/xfcn7w",
+          "platform": "dailymotion",
+          "videoId": "xfcn7w",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2130,
+          "scope": "unknown"
+        },
+        {
+          "title": "20 heures : [émission du 10 novembre 2008]",
+          "url": "https://www.dailymotion.com/video/xfco2k",
+          "platform": "dailymotion",
+          "videoId": "xfco2k",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2322,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "NJPW Red Shoes Unno 20th Anniversary 2008-08-26": {
+      "at": 1797501657.827329,
+      "items": [
+        {
+          "title": "6-PACK vs SUIT_ Kissing Strangers!! (Social Experiment)",
+          "url": "https://www.dailymotion.com/video/x899hsj",
+          "platform": "dailymotion",
+          "videoId": "x899hsj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 516,
+          "scope": "match"
+        },
+        {
+          "title": "MODEL VS BODYBUILDER! Who gets the Ladies _Boys_!",
+          "url": "https://www.dailymotion.com/video/x899ew8",
+          "platform": "dailymotion",
+          "videoId": "x899ew8",
+          "origin": "Dailymotion pesquisa",
+          "duration": 562,
+          "scope": "match"
+        },
+        {
+          "title": "INSANE UNDERWEAR SHOOT + MALE MODEL WORKOUT!",
+          "url": "https://www.dailymotion.com/video/x899ki6",
+          "platform": "dailymotion",
+          "videoId": "x899ki6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 403,
+          "scope": "unknown"
+        },
+        {
+          "title": "Sorta Straight...",
+          "url": "https://www.dailymotion.com/video/x892325",
+          "platform": "dailymotion",
+          "videoId": "x892325",
+          "origin": "Dailymotion pesquisa",
+          "duration": 528,
+          "scope": "unknown"
+        },
+        {
+          "title": "Picking up Gay Men in West Hollywood… (Social Experiment)",
+          "url": "https://www.dailymotion.com/video/x8966lf",
+          "platform": "dailymotion",
+          "videoId": "x8966lf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 414,
+          "scope": "unknown"
+        },
+        {
+          "title": "He wouldn't stop touching me...Sexual Assault as a Man",
+          "url": "https://www.dailymotion.com/video/x895188",
+          "platform": "dailymotion",
+          "videoId": "x895188",
+          "origin": "Dailymotion pesquisa",
+          "duration": 398,
+          "scope": "unknown"
+        },
+        {
+          "title": "Top 10 Hottest Female Celebrities In The World",
+          "url": "https://www.dailymotion.com/video/x891eey",
+          "platform": "dailymotion",
+          "videoId": "x891eey",
+          "origin": "Dailymotion pesquisa",
+          "duration": 298,
+          "scope": "unknown"
+        },
+        {
+          "title": "Male Models Kissing at Magazine Editorial Photoshoot",
+          "url": "https://www.dailymotion.com/video/x8968yf",
+          "platform": "dailymotion",
+          "videoId": "x8968yf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 524,
+          "scope": "unknown"
+        },
+        {
+          "title": "What Straight Guys do for Money...",
+          "url": "https://www.dailymotion.com/video/x894vl2",
+          "platform": "dailymotion",
+          "videoId": "x894vl2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 519,
+          "scope": "unknown"
+        },
+        {
+          "title": "KISSING STRANGERS",
+          "url": "https://www.dailymotion.com/video/x894y3j",
+          "platform": "dailymotion",
+          "videoId": "x894y3j",
+          "origin": "Dailymotion pesquisa",
+          "duration": 457,
+          "scope": "unknown"
+        },
+        {
+          "title": "Mario Adrion: Katy Perry Challenges Shirtless Model To A WALK-OFF! All Hell Breaks Loose!",
+          "url": "https://www.dailymotion.com/video/x8922mj",
+          "platform": "dailymotion",
+          "videoId": "x8922mj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 249,
+          "scope": "unknown"
+        },
+        {
+          "title": "How GAY are you",
+          "url": "https://www.dailymotion.com/video/x89542u",
+          "platform": "dailymotion",
+          "videoId": "x89542u",
+          "origin": "Dailymotion pesquisa",
+          "duration": 434,
+          "scope": "unknown"
+        },
+        {
+          "title": "SNEAKING into Berlin Fashion Week wearing HIGH HEELS!!",
+          "url": "https://www.dailymotion.com/video/x899ifg",
+          "platform": "dailymotion",
+          "videoId": "x899ifg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 521,
+          "scope": "unknown"
+        },
+        {
+          "title": "Hitchhiking in my Underwear!! (SOCIAL EXPERIMENT)",
+          "url": "https://www.dailymotion.com/video/x899fh8",
+          "platform": "dailymotion",
+          "videoId": "x899fh8",
+          "origin": "Dailymotion pesquisa",
+          "duration": 528,
+          "scope": "unknown"
+        },
+        {
+          "title": "FACE vs BODY! Asking Strangers to Rate me!  What do Girls REALLY want_! (SOCIAL EXPERIMENT)",
+          "url": "https://www.dailymotion.com/video/x899j5a",
+          "platform": "dailymotion",
+          "videoId": "x899j5a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 565,
+          "scope": "match"
+        },
+        {
+          "title": "What DRUNK MEN do for $1... (Social Experiment)",
+          "url": "https://www.dailymotion.com/video/x8969lk",
+          "platform": "dailymotion",
+          "videoId": "x8969lk",
+          "origin": "Dailymotion pesquisa",
+          "duration": 515,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "NJPW Aggressive 2008-05-02": {
+      "at": 1797501657.827329,
+      "items": [
+        {
+          "title": "05-02-2008 Vasco",
+          "url": "https://www.dailymotion.com/video/x4a7wm",
+          "platform": "dailymotion",
+          "videoId": "x4a7wm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        },
+        {
+          "title": "2008-02-05-46449",
+          "url": "https://www.dailymotion.com/video/x4aknl",
+          "platform": "dailymotion",
+          "videoId": "x4aknl",
+          "origin": "Dailymotion pesquisa",
+          "duration": 40,
+          "scope": "unknown"
+        },
+        {
+          "title": "2008-05-02-68833",
+          "url": "https://www.dailymotion.com/video/x5ah5q",
+          "platform": "dailymotion",
+          "videoId": "x5ah5q",
+          "origin": "Dailymotion pesquisa",
+          "duration": 37,
+          "scope": "unknown"
+        },
+        {
+          "title": "2008-02-05 France 3",
+          "url": "https://www.dailymotion.com/video/x4aoqe",
+          "platform": "dailymotion",
+          "videoId": "x4aoqe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 66,
+          "scope": "unknown"
+        },
+        {
+          "title": "Vidim carnaval 05/02/2008",
+          "url": "https://www.dailymotion.com/video/x4beva",
+          "platform": "dailymotion",
+          "videoId": "x4beva",
+          "origin": "Dailymotion pesquisa",
+          "duration": 150,
+          "scope": "unknown"
+        },
+        {
+          "title": "JT du 05-02-2008",
+          "url": "https://www.dailymotion.com/video/xzyqnl",
+          "platform": "dailymotion",
+          "videoId": "xzyqnl",
+          "origin": "Dailymotion pesquisa",
+          "duration": 168,
+          "scope": "unknown"
+        },
+        {
+          "title": "Film 2008-05-09-02",
+          "url": "https://www.dailymotion.com/video/x5d3xx",
+          "platform": "dailymotion",
+          "videoId": "x5d3xx",
+          "origin": "Dailymotion pesquisa",
+          "duration": 12,
+          "scope": "unknown"
+        },
+        {
+          "title": "Thomas le 05/02/2008",
+          "url": "https://www.dailymotion.com/video/x4bttj",
+          "platform": "dailymotion",
+          "videoId": "x4bttj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 100,
+          "scope": "unknown"
+        },
+        {
+          "title": "NJPW 05-02-2003 Kobashi versus Chono GHC Championship-2",
+          "url": "https://www.dailymotion.com/video/x7ig56",
+          "platform": "dailymotion",
+          "videoId": "x7ig56",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1026,
+          "scope": "match"
+        },
+        {
+          "title": "Gamekult, l'émission du 05/02/2008",
+          "url": "https://www.dailymotion.com/video/x19k00z",
+          "platform": "dailymotion",
+          "videoId": "x19k00z",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2039,
+          "scope": "unknown"
+        },
+        {
+          "title": "Introduction Xavier Iacovelli 05/02/2008",
+          "url": "https://www.dailymotion.com/video/x4ad04",
+          "platform": "dailymotion",
+          "videoId": "x4ad04",
+          "origin": "Dailymotion pesquisa",
+          "duration": 169,
+          "scope": "unknown"
+        },
+        {
+          "title": "CARNAVAL 2008 A MOULE.05/02/2008 en  GUADELOUPE",
+          "url": "https://www.dailymotion.com/video/x4bsoo",
+          "platform": "dailymotion",
+          "videoId": "x4bsoo",
+          "origin": "Dailymotion pesquisa",
+          "duration": 66,
+          "scope": "unknown"
+        },
+        {
+          "title": "CARNAVAL 2008 A MOULE.05/02/2008 en  GUADELOUPE",
+          "url": "https://www.dailymotion.com/video/x4alrl",
+          "platform": "dailymotion",
+          "videoId": "x4alrl",
+          "origin": "Dailymotion pesquisa",
+          "duration": 109,
+          "scope": "unknown"
+        },
+        {
+          "title": "05-02-2008  Miam les pieds !",
+          "url": "https://www.dailymotion.com/video/x4gvwy",
+          "platform": "dailymotion",
+          "videoId": "x4gvwy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 345,
+          "scope": "unknown"
+        },
+        {
+          "title": "Vidéo 02 Jedi 05-04-2008",
+          "url": "https://www.dailymotion.com/video/x4zdhd",
+          "platform": "dailymotion",
+          "videoId": "x4zdhd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 149,
+          "scope": "unknown"
+        },
+        {
+          "title": "Canteloup : revue de presque 05/02/2008",
+          "url": "https://www.dailymotion.com/video/x4a5ox",
+          "platform": "dailymotion",
+          "videoId": "x4a5ox",
+          "origin": "Dailymotion pesquisa",
+          "duration": 543,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA 02. 05. 2008 ( PARTE 9.  9 )",
+          "url": "https://www.dailymotion.com/video/x5ahnt",
+          "platform": "dailymotion",
+          "videoId": "x5ahnt",
+          "origin": "Dailymotion pesquisa",
+          "duration": 413,
+          "scope": "unknown"
+        },
+        {
+          "title": "Cod4mp-2008-05-07-02-09-06",
+          "url": "https://www.dailymotion.com/video/x5c6e9",
+          "platform": "dailymotion",
+          "videoId": "x5c6e9",
+          "origin": "Dailymotion pesquisa",
+          "duration": 20,
+          "scope": "unknown"
+        },
+        {
+          "title": "C.MAE CONCERT toulouse zenith 02/05/2008",
+          "url": "https://www.dailymotion.com/video/x5at43",
+          "platform": "dailymotion",
+          "videoId": "x5at43",
+          "origin": "Dailymotion pesquisa",
+          "duration": 108,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA 02. 05. 2008 ( PARTE 1.  9 )",
+          "url": "https://www.dailymotion.com/video/x5ag6g",
+          "platform": "dailymotion",
+          "videoId": "x5ag6g",
+          "origin": "Dailymotion pesquisa",
+          "duration": 594,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "NJPW New Dimension 2008-03-30": {
+      "at": 1797501657.827329,
+      "items": [
+        {
+          "title": "Shinsuke Nakamura vs Hiroshi Tanahashi (NJPW New Dimension)",
+          "url": "https://www.dailymotion.com/video/xbyujwy",
+          "platform": "dailymotion",
+          "videoId": "xbyujwy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2277,
+          "scope": "match"
+        },
+        {
+          "title": "Shinsuke Nakamura vs Hirooki Goto (NJPW New Dimension)",
+          "url": "https://www.dailymotion.com/video/xbz5un2",
+          "platform": "dailymotion",
+          "videoId": "xbz5un2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1608,
+          "scope": "match"
+        },
+        {
+          "title": "2008-03-30",
+          "url": "https://www.dailymotion.com/video/x4wl0r",
+          "platform": "dailymotion",
+          "videoId": "x4wl0r",
+          "origin": "Dailymotion pesquisa",
+          "duration": 24,
+          "scope": "unknown"
+        },
+        {
+          "title": "2008-03-30-60174",
+          "url": "https://www.dailymotion.com/video/x4weii",
+          "platform": "dailymotion",
+          "videoId": "x4weii",
+          "origin": "Dailymotion pesquisa",
+          "duration": 22,
+          "scope": "unknown"
+        },
+        {
+          "title": "2008-03-30-60125",
+          "url": "https://www.dailymotion.com/video/x4wq0h",
+          "platform": "dailymotion",
+          "videoId": "x4wq0h",
+          "origin": "Dailymotion pesquisa",
+          "duration": 83,
+          "scope": "unknown"
+        },
+        {
+          "title": "2008 03 30 016",
+          "url": "https://www.dailymotion.com/video/x4wlmk",
+          "platform": "dailymotion",
+          "videoId": "x4wlmk",
+          "origin": "Dailymotion pesquisa",
+          "duration": 55,
+          "scope": "unknown"
+        },
+        {
+          "title": "Cali 30/03/2008",
+          "url": "https://www.dailymotion.com/video/x4wt0n",
+          "platform": "dailymotion",
+          "videoId": "x4wt0n",
+          "origin": "Dailymotion pesquisa",
+          "duration": 32,
+          "scope": "unknown"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Yuji Nagata (NJPW New Dimension ~Pray, Hope, Power~)",
+          "url": "https://www.dailymotion.com/video/xbz5zei",
+          "platform": "dailymotion",
+          "videoId": "xbz5zei",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3131,
+          "scope": "match"
+        },
+        {
+          "title": "Carte_Animée, Médérc-30-03-2008",
+          "url": "https://www.dailymotion.com/video/x51unh",
+          "platform": "dailymotion",
+          "videoId": "x51unh",
+          "origin": "Dailymotion pesquisa",
+          "duration": 85,
+          "scope": "unknown"
+        },
+        {
+          "title": "Cso interne 30 03 2008",
+          "url": "https://www.dailymotion.com/video/x4x54m",
+          "platform": "dailymotion",
+          "videoId": "x4x54m",
+          "origin": "Dailymotion pesquisa",
+          "duration": 725,
+          "scope": "unknown"
+        },
+        {
+          "title": "2008-03-30 17.18.20 kaag",
+          "url": "https://www.dailymotion.com/video/x5fxjl",
+          "platform": "dailymotion",
+          "videoId": "x5fxjl",
+          "origin": "Dailymotion pesquisa",
+          "duration": 37,
+          "scope": "unknown"
+        },
+        {
+          "title": "Pierre seance du 30-03-2008",
+          "url": "https://www.dailymotion.com/video/x4wd1d",
+          "platform": "dailymotion",
+          "videoId": "x4wd1d",
+          "origin": "Dailymotion pesquisa",
+          "duration": 239,
+          "scope": "unknown"
+        },
+        {
+          "title": "2008-02-03-14-24-30",
+          "url": "https://www.dailymotion.com/video/x49au6",
+          "platform": "dailymotion",
+          "videoId": "x49au6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 49,
+          "scope": "unknown"
+        },
+        {
+          "title": "Cali Vs Jordy 30/03/2008",
+          "url": "https://www.dailymotion.com/video/x4wmho",
+          "platform": "dailymotion",
+          "videoId": "x4wmho",
+          "origin": "Dailymotion pesquisa",
+          "duration": 107,
+          "scope": "match"
+        },
+        {
+          "title": "SeedTV 2008-03-30 seed news",
+          "url": "https://www.dailymotion.com/video/x4y24a",
+          "platform": "dailymotion",
+          "videoId": "x4y24a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 67,
+          "scope": "unknown"
+        },
+        {
+          "title": "CP Puget Nice 30 03 2008",
+          "url": "https://www.dailymotion.com/video/x4xsah",
+          "platform": "dailymotion",
+          "videoId": "x4xsah",
+          "origin": "Dailymotion pesquisa",
+          "duration": 659,
+          "scope": "unknown"
+        },
+        {
+          "title": "Bernard Thibault (Ripostes 30 03 2008)",
+          "url": "https://www.dailymotion.com/video/x4wo88",
+          "platform": "dailymotion",
+          "videoId": "x4wo88",
+          "origin": "Dailymotion pesquisa",
+          "duration": 856,
+          "scope": "unknown"
+        },
+        {
+          "title": "Film 2008-03-30 bahrain 1",
+          "url": "https://www.dailymotion.com/video/x4w8bw",
+          "platform": "dailymotion",
+          "videoId": "x4w8bw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 105,
+          "scope": "unknown"
+        },
+        {
+          "title": "Bounty 2008 03-30 Vigneux Jumping",
+          "url": "https://www.dailymotion.com/video/x4y9hg",
+          "platform": "dailymotion",
+          "videoId": "x4y9hg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 50,
+          "scope": "unknown"
+        },
+        {
+          "title": "Speedway at Nazareth 30-03-2008",
+          "url": "https://www.dailymotion.com/video/x4zmp6",
+          "platform": "dailymotion",
+          "videoId": "x4zmp6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 195,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "NJPW Masahiro Chono Produce ~CRASH II~ 2008-03-21": {
+      "at": 1797501657.827329,
+      "items": []
     }
   },
   "dailySearchCursor": {
@@ -15914,7 +17115,8 @@
     "njpw|2004": 0,
     "njpw|2005": 0,
     "njpw|2006": 0,
-    "njpw|2007": 0
+    "njpw|2007": 0,
+    "njpw|2008": 5
   },
   "individualCandidates": [
     {
@@ -19779,6 +20981,456 @@
       "scope": "match"
     },
     {
+      "title": "04. Kotoge, Spider Jr & Mihara vs Kuuga, HAYATA & Tadasuke - (OSAKA 03/25/12)",
+      "url": "https://www.dailymotion.com/video/xq8kz9",
+      "platform": "dailymotion",
+      "videoId": "xq8kz9",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1458,
+      "scope": "match"
+    },
+    {
+      "title": "03. Ebessan, Kamen & Matsuyama vs Miracleman, Takoyakida & Ranmaru - (OSAKA 03/25/12)",
+      "url": "https://www.dailymotion.com/video/xq8kmk",
+      "platform": "dailymotion",
+      "videoId": "xq8kmk",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1454,
+      "scope": "match"
+    },
+    {
+      "title": "02. BillyKen, Tsubasa & Tigers vs Hideyoshi, Masamune & Orochi - (OSAKA 03/25/12)",
+      "url": "https://www.dailymotion.com/video/xq8kd6",
+      "platform": "dailymotion",
+      "videoId": "xq8kd6",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 985,
+      "scope": "match"
+    },
+    {
+      "title": "01. Naoki Setoguchi vs Yun Gang Chul - (OSAKA 03/25/12)",
+      "url": "https://www.dailymotion.com/video/xq8kc3",
+      "platform": "dailymotion",
+      "videoId": "xq8kc3",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 586,
+      "scope": "match"
+    },
+    {
+      "title": "03. Tsubasa Kuragaki vs Hiroyo Matsumoto - (OZ 03/25/12)",
+      "url": "https://www.dailymotion.com/video/xq7sae",
+      "platform": "dailymotion",
+      "videoId": "xq7sae",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 542,
+      "scope": "match"
+    },
+    {
+      "title": "01. Nao Komatsu vs Moeka Haruhi - (OZ 03/25/12)",
+      "url": "https://www.dailymotion.com/video/xq7s84",
+      "platform": "dailymotion",
+      "videoId": "xq7s84",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 310,
+      "scope": "match"
+    },
+    {
+      "title": "06. Akiyama & Saito vs Shiozaki & Honda - (NOAH 04/11/12)",
+      "url": "https://www.dailymotion.com/video/xq4g6k",
+      "platform": "dailymotion",
+      "videoId": "xq4g6k",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1524,
+      "scope": "match"
+    },
+    {
+      "title": "07. Morishima & Nakajima vs Yone & Marufuji - (NOAH 04/11/12)",
+      "url": "https://www.dailymotion.com/video/xq4g9b",
+      "platform": "dailymotion",
+      "videoId": "xq4g9b",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1624,
+      "scope": "match"
+    },
+    {
+      "title": "05. Sasaki & Miyahara vs Takayama & Maybach - (NOAH 04/11/12)",
+      "url": "https://www.dailymotion.com/video/xq4g0p",
+      "platform": "dailymotion",
+      "videoId": "xq4g0p",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 756,
+      "scope": "match"
+    },
+    {
+      "title": "04. Ohtani & Hashimoto vs Edwards & Cabana - (NOAH 04/11/12)",
+      "url": "https://www.dailymotion.com/video/xq4fme",
+      "platform": "dailymotion",
+      "videoId": "xq4fme",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1214,
+      "scope": "match"
+    },
+    {
+      "title": "03. Ishimori & Marvin vs Kanemaru & Genba - (NOAH 04/11/12)",
+      "url": "https://www.dailymotion.com/video/xq4ffn",
+      "platform": "dailymotion",
+      "videoId": "xq4ffn",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 701,
+      "scope": "match"
+    },
+    {
+      "title": "02. Kotaro Suzuki vs Masao Inoue - (NOAH 04/11/12)",
+      "url": "https://www.dailymotion.com/video/xq4f13",
+      "platform": "dailymotion",
+      "videoId": "xq4f13",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 766,
+      "scope": "match"
+    },
+    {
+      "title": "01. Zack Sabre Jr. vs Atsushi Aoki - (NOAH 04/11/12)",
+      "url": "https://www.dailymotion.com/video/xq4f0f",
+      "platform": "dailymotion",
+      "videoId": "xq4f0f",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 707,
+      "scope": "match"
+    },
+    {
+      "title": "06. Akiyama & Saito (c) vs Mutoh & Shiozaki - (NOAH 03/18/12)",
+      "url": "https://www.dailymotion.com/video/xpnm61",
+      "platform": "dailymotion",
+      "videoId": "xpnm61",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 2686,
+      "scope": "match"
+    },
+    {
+      "title": "07. Takeshi Morishima (c) vs Naomichi Marufuji - (NOAH 03/18/12)",
+      "url": "https://www.dailymotion.com/video/xpnmf9",
+      "platform": "dailymotion",
+      "videoId": "xpnmf9",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1821,
+      "scope": "match"
+    },
+    {
+      "title": "05. Suzuki & Aoki (c) vs Marvin & Super Crazy - (NOAH 03/18/12)",
+      "url": "https://www.dailymotion.com/video/xpnlgd",
+      "platform": "dailymotion",
+      "videoId": "xpnlgd",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 2224,
+      "scope": "match"
+    },
+    {
+      "title": "04. Kensuke Sasaki vs Mohammed Yone - (NOAH 03/18/12)",
+      "url": "https://www.dailymotion.com/video/xpnlfd",
+      "platform": "dailymotion",
+      "videoId": "xpnlfd",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1280,
+      "scope": "match"
+    },
+    {
+      "title": "03. Maybach Taniguchi vs Kento Miyahara - (NOAH 03/18/12)",
+      "url": "https://www.dailymotion.com/video/xpnld5",
+      "platform": "dailymotion",
+      "videoId": "xpnld5",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 694,
+      "scope": "match"
+    },
+    {
+      "title": "02. Nakajima & Kajiwara vs Kanemaru & Genba - (NOAH 03/18/12)",
+      "url": "https://www.dailymotion.com/video/xpnl51",
+      "platform": "dailymotion",
+      "videoId": "xpnl51",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1025,
+      "scope": "match"
+    },
+    {
+      "title": "01. Taiji Ishimori vs Harlem Bravado - (NOAH 03/18/12)",
+      "url": "https://www.dailymotion.com/video/xpnl32",
+      "platform": "dailymotion",
+      "videoId": "xpnl32",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 708,
+      "scope": "match"
+    },
+    {
+      "title": "06. Kengo Mashimo (c) vs GENTARO - (K-DOJO 02/26/12)",
+      "url": "https://www.dailymotion.com/video/xpn92g",
+      "platform": "dailymotion",
+      "videoId": "xpn92g",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1953,
+      "scope": "match"
+    },
+    {
+      "title": "05. Sekimoto & Okabayashi vs Hino & Inematsu - (K-DOJO 02/26/12)",
+      "url": "https://www.dailymotion.com/video/xpn8ox",
+      "platform": "dailymotion",
+      "videoId": "xpn8ox",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 898,
+      "scope": "match"
+    },
+    {
+      "title": "03. Oishi, Asahi, Sato & Tonai vs Cpt. NJ, Daigoro, Marines & Tomato - (K-DOJO 02/26/12)",
+      "url": "https://www.dailymotion.com/video/xpn8eq",
+      "platform": "dailymotion",
+      "videoId": "xpn8eq",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1232,
+      "scope": "match"
+    },
+    {
+      "title": "01. Ricky Fuji & YOSHIYA vs HIROKI & Raito - (K-DOJO 02/26/12)",
+      "url": "https://www.dailymotion.com/video/xpn83u",
+      "platform": "dailymotion",
+      "videoId": "xpn83u",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 503,
+      "scope": "match"
+    },
+    {
+      "title": "04. Inoue & Kuragaki vs Kong & Kato - (OZ 02/26/12)",
+      "url": "https://www.dailymotion.com/video/xpl1zb",
+      "platform": "dailymotion",
+      "videoId": "xpl1zb",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 660,
+      "scope": "match"
+    },
+    {
+      "title": "Tennozan 2011 - (OSAKA 12/18/11)",
+      "url": "https://www.dailymotion.com/video/xphkxk",
+      "platform": "dailymotion",
+      "videoId": "xphkxk",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 3187,
+      "scope": "unknown"
+    },
+    {
+      "title": "06. Morishima & Sasaki vs Sugiura & Marufuji - (NOAH 03/07/12)",
+      "url": "https://www.dailymotion.com/video/xpdq7o",
+      "platform": "dailymotion",
+      "videoId": "xpdq7o",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1505,
+      "scope": "match"
+    },
+    {
+      "title": "05. Katsuhiko Nakajima (c) vs Genba Hirayanagi - (NOAH 03/07/12)",
+      "url": "https://www.dailymotion.com/video/xpdq3v",
+      "platform": "dailymotion",
+      "videoId": "xpdq3v",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1600,
+      "scope": "match"
+    },
+    {
+      "title": "04. Akiyama, Saito & Sano vs Shiozaki, Honda & Inoue - (NOAH 03/07/12)",
+      "url": "https://www.dailymotion.com/video/xpdpx8",
+      "platform": "dailymotion",
+      "videoId": "xpdpx8",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1789,
+      "scope": "match"
+    },
+    {
+      "title": "03. Yone & Ishimori vs Taniguchi & Kanemaru - (NOAH 03/07/12)",
+      "url": "https://www.dailymotion.com/video/xpdpw7",
+      "platform": "dailymotion",
+      "videoId": "xpdpw7",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 565,
+      "scope": "match"
+    },
+    {
+      "title": "02. Kotaro Suzuki vs Super Crazy - (NOAH 03/07/12)",
+      "url": "https://www.dailymotion.com/video/xpdprs",
+      "platform": "dailymotion",
+      "videoId": "xpdprs",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 838,
+      "scope": "match"
+    },
+    {
+      "title": "01. Ricky Marvin vs Atsushi Aoki - (NOAH 03/07/12)",
+      "url": "https://www.dailymotion.com/video/xpdpr9",
+      "platform": "dailymotion",
+      "videoId": "xpdpr9",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 895,
+      "scope": "match"
+    },
+    {
+      "title": "07. Aja Kong (c) vs Dynamite Kansai - (JWP 05/22/94)",
+      "url": "https://www.dailymotion.com/video/xpb417",
+      "platform": "dailymotion",
+      "videoId": "xpb417",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 2203,
+      "scope": "match"
+    },
+    {
+      "title": "06. Masami & Nakano vs Fukuoka & Hasegawa - (JWP 05/22/94)",
+      "url": "https://www.dailymotion.com/video/xpb3t6",
+      "platform": "dailymotion",
+      "videoId": "xpb3t6",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 3095,
+      "scope": "match"
+    },
+    {
+      "title": "04. Mayumi Ozaki vs Chigusa Nagayo - (JWP 05/22/94)",
+      "url": "https://www.dailymotion.com/video/xpb3i9",
+      "platform": "dailymotion",
+      "videoId": "xpb3i9",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 2557,
+      "scope": "match"
+    },
+    {
+      "title": "05. Candy Okutsu vs Kyoko Inoue - (JWP 05/22/94)",
+      "url": "https://www.dailymotion.com/video/xpb3og",
+      "platform": "dailymotion",
+      "videoId": "xpb3og",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1434,
+      "scope": "match"
+    },
+    {
+      "title": "03. Cuty Suzuki vs Takako Inoue - (JWP 05/22/94)",
+      "url": "https://www.dailymotion.com/video/xpb3dx",
+      "platform": "dailymotion",
+      "videoId": "xpb3dx",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 2117,
+      "scope": "match"
+    },
+    {
+      "title": "02. Bolshoi Kid vs Command Bolshoi - (JWP 05/22/94)",
+      "url": "https://www.dailymotion.com/video/xpb3d5",
+      "platform": "dailymotion",
+      "videoId": "xpb3d5",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 861,
+      "scope": "match"
+    },
+    {
+      "title": "01. Yagi & Nouchi vs Maekawa & Tamada - (JWP 05/22/94)",
+      "url": "https://www.dailymotion.com/video/xpb385",
+      "platform": "dailymotion",
+      "videoId": "xpb385",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1210,
+      "scope": "match"
+    },
+    {
+      "title": "All Japan Excite Series 1990 - Closing Night - (AJPW 03/06/90)",
+      "url": "https://www.dailymotion.com/video/xp9x43",
+      "platform": "dailymotion",
+      "videoId": "xp9x43",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 2655,
+      "scope": "unknown"
+    },
+    {
+      "title": "All Japan 1990 Excite Series - 2nd Night - (AJPW 02/24/90)",
+      "url": "https://www.dailymotion.com/video/xp9w0p",
+      "platform": "dailymotion",
+      "videoId": "xp9w0p",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 2652,
+      "scope": "unknown"
+    },
+    {
+      "title": "All Japan 1990 Excite Series - 3rd Night - (AJPW 03/02/90)",
+      "url": "https://www.dailymotion.com/video/xp9wek",
+      "platform": "dailymotion",
+      "videoId": "xp9wek",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 2654,
+      "scope": "unknown"
+    },
+    {
+      "title": "All Japan 1990 Excite Series - Opening Night - (AJPW 02/21/90)",
+      "url": "https://www.dailymotion.com/video/xp9ust",
+      "platform": "dailymotion",
+      "videoId": "xp9ust",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 2652,
+      "scope": "unknown"
+    },
+    {
+      "title": "08. Go Shiozaki (c) vs Takeshi Morishima - (NOAH 01/22/12)",
+      "url": "https://www.dailymotion.com/video/xo42qz",
+      "platform": "dailymotion",
+      "videoId": "xo42qz",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 2190,
+      "scope": "match"
+    },
+    {
+      "title": "07. Bernard & Anderson (c) vs Akiyama & Saito - (NOAH 01/22/12)",
+      "url": "https://www.dailymotion.com/video/xo42bt",
+      "platform": "dailymotion",
+      "videoId": "xo42bt",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1697,
+      "scope": "match"
+    },
+    {
+      "title": "06. Suzuki & Aoki (c) vs Kotoge & Harada - (NOAH 01/22/12)",
+      "url": "https://www.dailymotion.com/video/xo41zn",
+      "platform": "dailymotion",
+      "videoId": "xo41zn",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 2150,
+      "scope": "match"
+    },
+    {
+      "title": "05. Kobashi & Taniguchi vs Sasaki & Nakajima - (NOAH 01/22/12)",
+      "url": "https://www.dailymotion.com/video/xo41kc",
+      "platform": "dailymotion",
+      "videoId": "xo41kc",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1388,
+      "scope": "match"
+    },
+    {
+      "title": "04. Sugiura & Marufuji vs Takayama & Genba - (NOAH 01/22/12)",
+      "url": "https://www.dailymotion.com/video/xo41bv",
+      "platform": "dailymotion",
+      "videoId": "xo41bv",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1173,
+      "scope": "match"
+    },
+    {
+      "title": "03. Mohammed Yone vs Yutaka Yoshie - (NOAH 01/22/12)",
+      "url": "https://www.dailymotion.com/video/xo4156",
+      "platform": "dailymotion",
+      "videoId": "xo4156",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 912,
+      "scope": "match"
+    },
+    {
+      "title": "02. Ishimori & Marvin vs Hijikata & L. Bravado - (NOAH 01/22/12)",
+      "url": "https://www.dailymotion.com/video/xo410i",
+      "platform": "dailymotion",
+      "videoId": "xo410i",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 801,
+      "scope": "match"
+    },
+    {
       "title": "Momo Watanabe & Saya Kamitani vs. Suzu Suzuki & Rina Yamashita [16th Goddesses Of Stardom Final] (2026.11.29)",
       "url": "https://www.dailymotion.com/video/xc0ypea",
       "platform": "dailymotion",
@@ -22501,7 +24153,7 @@
       "url": "https://www.dailymotion.com/video/xbz5zei",
       "platform": "dailymotion",
       "videoId": "xbz5zei",
-      "origin": "Dailymotion braunnnie",
+      "origin": "Dailymotion pesquisa",
       "duration": 3131,
       "scope": "match"
     },
@@ -22546,7 +24198,7 @@
       "url": "https://www.dailymotion.com/video/xbz5un2",
       "platform": "dailymotion",
       "videoId": "xbz5un2",
-      "origin": "Dailymotion braunnnie",
+      "origin": "Dailymotion pesquisa",
       "duration": 1608,
       "scope": "match"
     },
@@ -22591,7 +24243,7 @@
       "url": "https://www.dailymotion.com/video/xbyujwy",
       "platform": "dailymotion",
       "videoId": "xbyujwy",
-      "origin": "Dailymotion braunnnie",
+      "origin": "Dailymotion pesquisa",
       "duration": 2277,
       "scope": "match"
     },
@@ -28893,6 +30545,510 @@
       "videoId": "x36kn5",
       "origin": "Dailymotion pesquisa",
       "duration": 700,
+      "scope": "unknown"
+    },
+    {
+      "title": "News www.veeduonline.com 2008-10-20",
+      "url": "https://www.dailymotion.com/video/x7582u",
+      "platform": "dailymotion",
+      "videoId": "x7582u",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1081,
+      "scope": "unknown"
+    },
+    {
+      "title": "JT du 20-10-2008",
+      "url": "https://www.dailymotion.com/video/xzyps5",
+      "platform": "dailymotion",
+      "videoId": "xzyps5",
+      "origin": "Dailymotion pesquisa",
+      "duration": 267,
+      "scope": "unknown"
+    },
+    {
+      "title": "EAG www.veeduonline.com 2008-10-20 CPt02",
+      "url": "https://www.dailymotion.com/video/x74ri5",
+      "platform": "dailymotion",
+      "videoId": "x74ri5",
+      "origin": "Dailymotion pesquisa",
+      "duration": 901,
+      "scope": "unknown"
+    },
+    {
+      "title": "Cookery Show www.veeduonline.com 2008-10-20",
+      "url": "https://www.dailymotion.com/video/x7bz97",
+      "platform": "dailymotion",
+      "videoId": "x7bz97",
+      "origin": "Dailymotion pesquisa",
+      "duration": 301,
+      "scope": "unknown"
+    },
+    {
+      "title": "アナ★バン! : 2008/10/20",
+      "url": "https://www.dailymotion.com/video/x75vbh",
+      "platform": "dailymotion",
+      "videoId": "x75vbh",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1015,
+      "scope": "unknown"
+    },
+    {
+      "title": "EAG www.veeduonline.com 2008-10-20 Pt01",
+      "url": "https://www.dailymotion.com/video/x74rng",
+      "platform": "dailymotion",
+      "videoId": "x74rng",
+      "origin": "Dailymotion pesquisa",
+      "duration": 601,
+      "scope": "unknown"
+    },
+    {
+      "title": "20 heures : [émission du 10 avril 2008]",
+      "url": "https://www.dailymotion.com/video/xfcn28",
+      "platform": "dailymotion",
+      "videoId": "xfcn28",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2290,
+      "scope": "unknown"
+    },
+    {
+      "title": "Tafsut 20 avril 2008 _ 10 _ Djamel Allam",
+      "url": "https://www.dailymotion.com/video/x57k6v",
+      "platform": "dailymotion",
+      "videoId": "x57k6v",
+      "origin": "Dailymotion pesquisa",
+      "duration": 18,
+      "scope": "unknown"
+    },
+    {
+      "title": "Unforgiven  7. 9. 2008 ( parte 10.  20 )",
+      "url": "https://www.dailymotion.com/video/x6p8g8",
+      "platform": "dailymotion",
+      "videoId": "x6p8g8",
+      "origin": "Dailymotion pesquisa",
+      "duration": 518,
+      "scope": "unknown"
+    },
+    {
+      "title": "20 heures : [émission du 10 décembre 2008]",
+      "url": "https://www.dailymotion.com/video/xfco6i",
+      "platform": "dailymotion",
+      "videoId": "xfco6i",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2297,
+      "scope": "unknown"
+    },
+    {
+      "title": "20 heures : [émission du 10 Octobre 2008]",
+      "url": "https://www.dailymotion.com/video/xfcnww",
+      "platform": "dailymotion",
+      "videoId": "xfcnww",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2332,
+      "scope": "unknown"
+    },
+    {
+      "title": "20 heures : [émission du 10 Juillet 2008]",
+      "url": "https://www.dailymotion.com/video/xfcnez",
+      "platform": "dailymotion",
+      "videoId": "xfcnez",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2119,
+      "scope": "unknown"
+    },
+    {
+      "title": "20 heures : [émission du 10 janvier 2008]",
+      "url": "https://www.dailymotion.com/video/xfcmhy",
+      "platform": "dailymotion",
+      "videoId": "xfcmhy",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2410,
+      "scope": "unknown"
+    },
+    {
+      "title": "Les Guignols De L'info 20-10-2008",
+      "url": "https://www.dailymotion.com/video/x4jfjf0",
+      "platform": "dailymotion",
+      "videoId": "x4jfjf0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 533,
+      "scope": "unknown"
+    },
+    {
+      "title": "20 heures : [émission du 10 Mars 2008]",
+      "url": "https://www.dailymotion.com/video/xfcms1",
+      "platform": "dailymotion",
+      "videoId": "xfcms1",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2158,
+      "scope": "unknown"
+    },
+    {
+      "title": "20 heures : [émission du 10 septembre 2008]",
+      "url": "https://www.dailymotion.com/video/xfcs7w",
+      "platform": "dailymotion",
+      "videoId": "xfcs7w",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2277,
+      "scope": "unknown"
+    },
+    {
+      "title": "20 heures : [émission du 10 mai 2008]",
+      "url": "https://www.dailymotion.com/video/xfcn56",
+      "platform": "dailymotion",
+      "videoId": "xfcn56",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2184,
+      "scope": "unknown"
+    },
+    {
+      "title": "20 heures : [émission du 10 février 2008]",
+      "url": "https://www.dailymotion.com/video/xfcml2",
+      "platform": "dailymotion",
+      "videoId": "xfcml2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2391,
+      "scope": "unknown"
+    },
+    {
+      "title": "20 heures : [émission du 10 juin 2008]",
+      "url": "https://www.dailymotion.com/video/xfcn7w",
+      "platform": "dailymotion",
+      "videoId": "xfcn7w",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2130,
+      "scope": "unknown"
+    },
+    {
+      "title": "20 heures : [émission du 10 novembre 2008]",
+      "url": "https://www.dailymotion.com/video/xfco2k",
+      "platform": "dailymotion",
+      "videoId": "xfco2k",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2322,
+      "scope": "unknown"
+    },
+    {
+      "title": "05-02-2008 Vasco",
+      "url": "https://www.dailymotion.com/video/x4a7wm",
+      "platform": "dailymotion",
+      "videoId": "x4a7wm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 36,
+      "scope": "unknown"
+    },
+    {
+      "title": "2008-02-05-46449",
+      "url": "https://www.dailymotion.com/video/x4aknl",
+      "platform": "dailymotion",
+      "videoId": "x4aknl",
+      "origin": "Dailymotion pesquisa",
+      "duration": 40,
+      "scope": "unknown"
+    },
+    {
+      "title": "2008-05-02-68833",
+      "url": "https://www.dailymotion.com/video/x5ah5q",
+      "platform": "dailymotion",
+      "videoId": "x5ah5q",
+      "origin": "Dailymotion pesquisa",
+      "duration": 37,
+      "scope": "unknown"
+    },
+    {
+      "title": "2008-02-05 France 3",
+      "url": "https://www.dailymotion.com/video/x4aoqe",
+      "platform": "dailymotion",
+      "videoId": "x4aoqe",
+      "origin": "Dailymotion pesquisa",
+      "duration": 66,
+      "scope": "unknown"
+    },
+    {
+      "title": "Vidim carnaval 05/02/2008",
+      "url": "https://www.dailymotion.com/video/x4beva",
+      "platform": "dailymotion",
+      "videoId": "x4beva",
+      "origin": "Dailymotion pesquisa",
+      "duration": 150,
+      "scope": "unknown"
+    },
+    {
+      "title": "JT du 05-02-2008",
+      "url": "https://www.dailymotion.com/video/xzyqnl",
+      "platform": "dailymotion",
+      "videoId": "xzyqnl",
+      "origin": "Dailymotion pesquisa",
+      "duration": 168,
+      "scope": "unknown"
+    },
+    {
+      "title": "Film 2008-05-09-02",
+      "url": "https://www.dailymotion.com/video/x5d3xx",
+      "platform": "dailymotion",
+      "videoId": "x5d3xx",
+      "origin": "Dailymotion pesquisa",
+      "duration": 12,
+      "scope": "unknown"
+    },
+    {
+      "title": "Thomas le 05/02/2008",
+      "url": "https://www.dailymotion.com/video/x4bttj",
+      "platform": "dailymotion",
+      "videoId": "x4bttj",
+      "origin": "Dailymotion pesquisa",
+      "duration": 100,
+      "scope": "unknown"
+    },
+    {
+      "title": "Gamekult, l'émission du 05/02/2008",
+      "url": "https://www.dailymotion.com/video/x19k00z",
+      "platform": "dailymotion",
+      "videoId": "x19k00z",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2039,
+      "scope": "unknown"
+    },
+    {
+      "title": "Introduction Xavier Iacovelli 05/02/2008",
+      "url": "https://www.dailymotion.com/video/x4ad04",
+      "platform": "dailymotion",
+      "videoId": "x4ad04",
+      "origin": "Dailymotion pesquisa",
+      "duration": 169,
+      "scope": "unknown"
+    },
+    {
+      "title": "CARNAVAL 2008 A MOULE.05/02/2008 en  GUADELOUPE",
+      "url": "https://www.dailymotion.com/video/x4bsoo",
+      "platform": "dailymotion",
+      "videoId": "x4bsoo",
+      "origin": "Dailymotion pesquisa",
+      "duration": 66,
+      "scope": "unknown"
+    },
+    {
+      "title": "CARNAVAL 2008 A MOULE.05/02/2008 en  GUADELOUPE",
+      "url": "https://www.dailymotion.com/video/x4alrl",
+      "platform": "dailymotion",
+      "videoId": "x4alrl",
+      "origin": "Dailymotion pesquisa",
+      "duration": 109,
+      "scope": "unknown"
+    },
+    {
+      "title": "05-02-2008  Miam les pieds !",
+      "url": "https://www.dailymotion.com/video/x4gvwy",
+      "platform": "dailymotion",
+      "videoId": "x4gvwy",
+      "origin": "Dailymotion pesquisa",
+      "duration": 345,
+      "scope": "unknown"
+    },
+    {
+      "title": "Vidéo 02 Jedi 05-04-2008",
+      "url": "https://www.dailymotion.com/video/x4zdhd",
+      "platform": "dailymotion",
+      "videoId": "x4zdhd",
+      "origin": "Dailymotion pesquisa",
+      "duration": 149,
+      "scope": "unknown"
+    },
+    {
+      "title": "Canteloup : revue de presque 05/02/2008",
+      "url": "https://www.dailymotion.com/video/x4a5ox",
+      "platform": "dailymotion",
+      "videoId": "x4a5ox",
+      "origin": "Dailymotion pesquisa",
+      "duration": 543,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA 02. 05. 2008 ( PARTE 9.  9 )",
+      "url": "https://www.dailymotion.com/video/x5ahnt",
+      "platform": "dailymotion",
+      "videoId": "x5ahnt",
+      "origin": "Dailymotion pesquisa",
+      "duration": 413,
+      "scope": "unknown"
+    },
+    {
+      "title": "Cod4mp-2008-05-07-02-09-06",
+      "url": "https://www.dailymotion.com/video/x5c6e9",
+      "platform": "dailymotion",
+      "videoId": "x5c6e9",
+      "origin": "Dailymotion pesquisa",
+      "duration": 20,
+      "scope": "unknown"
+    },
+    {
+      "title": "C.MAE CONCERT toulouse zenith 02/05/2008",
+      "url": "https://www.dailymotion.com/video/x5at43",
+      "platform": "dailymotion",
+      "videoId": "x5at43",
+      "origin": "Dailymotion pesquisa",
+      "duration": 108,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA 02. 05. 2008 ( PARTE 1.  9 )",
+      "url": "https://www.dailymotion.com/video/x5ag6g",
+      "platform": "dailymotion",
+      "videoId": "x5ag6g",
+      "origin": "Dailymotion pesquisa",
+      "duration": 594,
+      "scope": "unknown"
+    },
+    {
+      "title": "2008-03-30",
+      "url": "https://www.dailymotion.com/video/x4wl0r",
+      "platform": "dailymotion",
+      "videoId": "x4wl0r",
+      "origin": "Dailymotion pesquisa",
+      "duration": 24,
+      "scope": "unknown"
+    },
+    {
+      "title": "2008-03-30-60174",
+      "url": "https://www.dailymotion.com/video/x4weii",
+      "platform": "dailymotion",
+      "videoId": "x4weii",
+      "origin": "Dailymotion pesquisa",
+      "duration": 22,
+      "scope": "unknown"
+    },
+    {
+      "title": "2008-03-30-60125",
+      "url": "https://www.dailymotion.com/video/x4wq0h",
+      "platform": "dailymotion",
+      "videoId": "x4wq0h",
+      "origin": "Dailymotion pesquisa",
+      "duration": 83,
+      "scope": "unknown"
+    },
+    {
+      "title": "2008 03 30 016",
+      "url": "https://www.dailymotion.com/video/x4wlmk",
+      "platform": "dailymotion",
+      "videoId": "x4wlmk",
+      "origin": "Dailymotion pesquisa",
+      "duration": 55,
+      "scope": "unknown"
+    },
+    {
+      "title": "Cali 30/03/2008",
+      "url": "https://www.dailymotion.com/video/x4wt0n",
+      "platform": "dailymotion",
+      "videoId": "x4wt0n",
+      "origin": "Dailymotion pesquisa",
+      "duration": 32,
+      "scope": "unknown"
+    },
+    {
+      "title": "Carte_Animée, Médérc-30-03-2008",
+      "url": "https://www.dailymotion.com/video/x51unh",
+      "platform": "dailymotion",
+      "videoId": "x51unh",
+      "origin": "Dailymotion pesquisa",
+      "duration": 85,
+      "scope": "unknown"
+    },
+    {
+      "title": "Cso interne 30 03 2008",
+      "url": "https://www.dailymotion.com/video/x4x54m",
+      "platform": "dailymotion",
+      "videoId": "x4x54m",
+      "origin": "Dailymotion pesquisa",
+      "duration": 725,
+      "scope": "unknown"
+    },
+    {
+      "title": "2008-03-30 17.18.20 kaag",
+      "url": "https://www.dailymotion.com/video/x5fxjl",
+      "platform": "dailymotion",
+      "videoId": "x5fxjl",
+      "origin": "Dailymotion pesquisa",
+      "duration": 37,
+      "scope": "unknown"
+    },
+    {
+      "title": "Pierre seance du 30-03-2008",
+      "url": "https://www.dailymotion.com/video/x4wd1d",
+      "platform": "dailymotion",
+      "videoId": "x4wd1d",
+      "origin": "Dailymotion pesquisa",
+      "duration": 239,
+      "scope": "unknown"
+    },
+    {
+      "title": "2008-02-03-14-24-30",
+      "url": "https://www.dailymotion.com/video/x49au6",
+      "platform": "dailymotion",
+      "videoId": "x49au6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 49,
+      "scope": "unknown"
+    },
+    {
+      "title": "Cali Vs Jordy 30/03/2008",
+      "url": "https://www.dailymotion.com/video/x4wmho",
+      "platform": "dailymotion",
+      "videoId": "x4wmho",
+      "origin": "Dailymotion pesquisa",
+      "duration": 107,
+      "scope": "match"
+    },
+    {
+      "title": "SeedTV 2008-03-30 seed news",
+      "url": "https://www.dailymotion.com/video/x4y24a",
+      "platform": "dailymotion",
+      "videoId": "x4y24a",
+      "origin": "Dailymotion pesquisa",
+      "duration": 67,
+      "scope": "unknown"
+    },
+    {
+      "title": "CP Puget Nice 30 03 2008",
+      "url": "https://www.dailymotion.com/video/x4xsah",
+      "platform": "dailymotion",
+      "videoId": "x4xsah",
+      "origin": "Dailymotion pesquisa",
+      "duration": 659,
+      "scope": "unknown"
+    },
+    {
+      "title": "Bernard Thibault (Ripostes 30 03 2008)",
+      "url": "https://www.dailymotion.com/video/x4wo88",
+      "platform": "dailymotion",
+      "videoId": "x4wo88",
+      "origin": "Dailymotion pesquisa",
+      "duration": 856,
+      "scope": "unknown"
+    },
+    {
+      "title": "Film 2008-03-30 bahrain 1",
+      "url": "https://www.dailymotion.com/video/x4w8bw",
+      "platform": "dailymotion",
+      "videoId": "x4w8bw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 105,
+      "scope": "unknown"
+    },
+    {
+      "title": "Bounty 2008 03-30 Vigneux Jumping",
+      "url": "https://www.dailymotion.com/video/x4y9hg",
+      "platform": "dailymotion",
+      "videoId": "x4y9hg",
+      "origin": "Dailymotion pesquisa",
+      "duration": 50,
+      "scope": "unknown"
+    },
+    {
+      "title": "Speedway at Nazareth 30-03-2008",
+      "url": "https://www.dailymotion.com/video/x4zmp6",
+      "platform": "dailymotion",
+      "videoId": "x4zmp6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 195,
       "scope": "unknown"
     }
   ],
