@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-16T17:23:01.402931+00:00",
-  "cursor": 18,
+  "generatedAt": "2026-12-17T00:18:05.456595+00:00",
+  "cursor": 19,
   "done": [
     "njpw|1989",
     "njpw|1990",
@@ -19,14 +19,15 @@
     "njpw|2003",
     "njpw|2004",
     "njpw|2005",
-    "njpw|2006"
+    "njpw|2006",
+    "njpw|2007"
   ],
   "progress": {
-    "processed": 18,
+    "processed": 19,
     "total": 104,
     "lastGroup": [
       "njpw",
-      "2006"
+      "2007"
     ]
   },
   "warnings": [],
@@ -443,11 +444,25 @@
       "title": "Toukon Shidou Chapter 1",
       "company": "njpw",
       "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:2007-11-11:destruction-07",
+      "date": "2007-11-11",
+      "title": "Destruction '07",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:njpw:2007-10-08:explosion-07",
+      "date": "2007-10-08",
+      "title": "Explosion '07",
+      "company": "njpw",
+      "candidates": []
     }
   ],
   "references": [],
   "dailyPages": {
-    "njpw_fan": 5,
+    "njpw_fan": 6,
     "SenorLARIATO": 5,
     "lapida_ph": 5,
     "braunnnie": 5
@@ -1541,6 +1556,456 @@
         "videoId": "xbsl5we",
         "origin": "Dailymotion njpw_fan",
         "duration": 1169,
+        "scope": "match"
+      },
+      {
+        "title": "AZM & Miyu Amasaki vs. Mei Seira & Ema Maishima - Tag Team Match: STARDOM CRIMSON NIGHTMARE 2026 (10/29/2026)",
+        "url": "https://www.dailymotion.com/video/xbsd992",
+        "platform": "dailymotion",
+        "videoId": "xbsd992",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 776,
+        "scope": "match"
+      },
+      {
+        "title": "Syuri, Ami Sohrei, & Hina vs. Rina Yamashita, Itsuki Aoki, & Akira Tetsu vs. Maki Itoh, Kian Furusawa, & Rian - 3-Way Trios Match: STARDOM CRIMSON NIGHTMARE 2026 (10/29/2026)",
+        "url": "https://www.dailymotion.com/video/xbsd8rm",
+        "platform": "dailymotion",
+        "videoId": "xbsd8rm",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1146,
+        "scope": "match"
+      },
+      {
+        "title": "Hanan, Saya Iida, Maika, Utami Hayashishita, HANAKO, Waka Tsukiyama, Yuria Hime, & Mato Hamabe vs. Natsuko Tora, Momo Watanabe, Konami, Saya Kamitani, Ruaka, Rina, Bea Priestley, & Azusa Inaba - STARS vs H.A.T.E. Elimination Match: STARDOM CRIMSON NI",
+        "url": "https://www.dailymotion.com/video/xbsd7fy",
+        "platform": "dailymotion",
+        "videoId": "xbsd7fy",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 2316,
+        "scope": "match"
+      },
+      {
+        "title": "Aya Sakura, Sayaka Kurara, Saori Anou, & Anne Kanaya vs. Lady C, Tomoka Inaba, Ranna Yagami, & Sayaka Koryu - 8-Woman Tag Team Match: STARDOM CRIMSON NIGHTMARE 2026 (10/29/2026)",
+        "url": "https://www.dailymotion.com/video/xbsd7fq",
+        "platform": "dailymotion",
+        "videoId": "xbsd7fq",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1217,
+        "scope": "match"
+      },
+      {
+        "title": "Suzu Suzuki vs. Starlight Kid - World of STARDOM Title Match: STARDOM CRIMSON NIGHTMARE 2026 (10/29/2026)",
+        "url": "https://www.dailymotion.com/video/xbsd5yi",
+        "platform": "dailymotion",
+        "videoId": "xbsd5yi",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 2933,
+        "scope": "match"
+      },
+      {
+        "title": "Taisei Nakahara, Nick Wayne & KUSHIDA vs. Gedo, Robbie X & Taiji Ishimori - Six Man Tag Team Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/30/2026)",
+        "url": "https://www.dailymotion.com/video/xbsd3pu",
+        "platform": "dailymotion",
+        "videoId": "xbsd3pu",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1020,
+        "scope": "match"
+      },
+      {
+        "title": "Satoshi Kojima, Yuya Uemura & Taichi vs. Toru Yano, Boltin Oleg & Aaron Wolf - Six Man Tag Team Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/30/2026)",
+        "url": "https://www.dailymotion.com/video/xbsd3pq",
+        "platform": "dailymotion",
+        "videoId": "xbsd3pq",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1058,
+        "scope": "match"
+      },
+      {
+        "title": "Yushin Hatazawa, KUUKAI & Master Wato vs. Yujiro Takahashi, Yoshinobu Kanemaru & DOUKI - Six Man Tag Team Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/30/2026)",
+        "url": "https://www.dailymotion.com/video/xbsd3pm",
+        "platform": "dailymotion",
+        "videoId": "xbsd3pm",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 850,
+        "scope": "match"
+      },
+      {
+        "title": "Shota Umino, Masatora Yasuda & Místico vs. Tatsuya Matsumoto, Kazuma Sumi & Ryusuke Taguchi - Six Man Tag Team Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/30/2026)",
+        "url": "https://www.dailymotion.com/video/xbsd3pi",
+        "platform": "dailymotion",
+        "videoId": "xbsd3pi",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 934,
+        "scope": "match"
+      },
+      {
+        "title": "Kosei Fujita & Robbie Eagles vs. Jakob Austin Young & Francesco Akira - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/30/2026)",
+        "url": "https://www.dailymotion.com/video/xbsd2cm",
+        "platform": "dailymotion",
+        "videoId": "xbsd2cm",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1692,
+        "scope": "match"
+      },
+      {
+        "title": "Hyo & YOH vs. Daiki Nagai & Titán - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/30/2026)",
+        "url": "https://www.dailymotion.com/video/xbsd2ci",
+        "platform": "dailymotion",
+        "videoId": "xbsd2ci",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1255,
+        "scope": "match"
+      },
+      {
+        "title": "Lee Johnson & Blake Christian vs. Dick Togo & SHO - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/30/2026)",
+        "url": "https://www.dailymotion.com/video/xbsd2ce",
+        "platform": "dailymotion",
+        "videoId": "xbsd2ce",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1140,
+        "scope": "match"
+      },
+      {
+        "title": "Taisei Nakahara, Yuya Uemura & Taichi vs. Toru Yano, Boltin Oleg & Aaron Wolf - Six Man Tag Team Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/27/2026)",
+        "url": "https://www.dailymotion.com/video/xbrrwum",
+        "platform": "dailymotion",
+        "videoId": "xbrrwum",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1042,
+        "scope": "match"
+      },
+      {
+        "title": "Tatsuya Matsumoto, Hyo & YOH vs. Gedo, Daiki Nagai & Titán - Six Man Tag Team Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/27/2026)",
+        "url": "https://www.dailymotion.com/video/xbrrwue",
+        "platform": "dailymotion",
+        "videoId": "xbrrwue",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1053,
+        "scope": "match"
+      },
+      {
+        "title": "Yushin Hatazawa, Lee Johnson & Blake Christian vs. Yujiro Takahashi, Dick Togo & SHO - Six Man Tag Team Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/27/2026)",
+        "url": "https://www.dailymotion.com/video/xbrrwui",
+        "platform": "dailymotion",
+        "videoId": "xbrrwui",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 816,
+        "scope": "match"
+      },
+      {
+        "title": "Hartley Jackson, Kosei Fujita & Robbie Eagles vs. Zane Jay, Jakob Austin Young & Francesco Akira - Six Man Tag Team Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/27/2026)",
+        "url": "https://www.dailymotion.com/video/xbrrwua",
+        "platform": "dailymotion",
+        "videoId": "xbrrwua",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 956,
+        "scope": "match"
+      },
+      {
+        "title": "KUUKAI & Master Wato vs. Robbie X & Taiji Ishimori - Super Jr. Tag League 2026 Block A Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/27/2026)",
+        "url": "https://www.dailymotion.com/video/xbrrvm6",
+        "platform": "dailymotion",
+        "videoId": "xbrrvm6",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1165,
+        "scope": "match"
+      },
+      {
+        "title": "Kazuma Sumi & Ryusuke Taguchi vs. Nick Wayne & KUSHIDA - Super Jr. Tag League 2026 Block A Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/27/2026)",
+        "url": "https://www.dailymotion.com/video/xbrrvm2",
+        "platform": "dailymotion",
+        "videoId": "xbrrvm2",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1504,
+        "scope": "match"
+      },
+      {
+        "title": "Masatora Yasuda & Místico vs. Yoshinobu Kanemaru & DOUKI - Super Jr. Tag League 2026 Block A Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/27/2026)",
+        "url": "https://www.dailymotion.com/video/xbrrvly",
+        "platform": "dailymotion",
+        "videoId": "xbrrvly",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 937,
+        "scope": "match"
+      },
+      {
+        "title": "Tetsuya Naito (c) vs. OZAWA - GHC Heavyweight Championship Match: NOAH WRESTLE ODYSSEY Ⅱ (10/25/2026)",
+        "url": "https://www.dailymotion.com/video/xbretci",
+        "platform": "dailymotion",
+        "videoId": "xbretci",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 3199,
+        "scope": "match"
+      },
+      {
+        "title": "Kai Fujimura (c) vs. Dragon Bane - GHC Junior Heavyweight Championship Match: NOAH WRESTLE ODYSSEY Ⅱ (10/25/2026)",
+        "url": "https://www.dailymotion.com/video/xbretna",
+        "platform": "dailymotion",
+        "videoId": "xbretna",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1377,
+        "scope": "match"
+      },
+      {
+        "title": "Manabu Soya & Yuki Iino (c) vs. Shane Haste & Mikey Nicholls vs. Karl Anderson & Doc Gallows - 3-Way GHC Tag Team Championship Match: NOAH WRESTLE ODYSSEY Ⅱ (10/25/2026)",
+        "url": "https://www.dailymotion.com/video/xbretne",
+        "platform": "dailymotion",
+        "videoId": "xbretne",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1132,
+        "scope": "match"
+      },
+      {
+        "title": "KUUKAI & Master Wato vs. Nick Wayne & KUSHIDA - Super Jr. Tag League 2026 Block A Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/26/2026)",
+        "url": "https://www.dailymotion.com/video/xbresry",
+        "platform": "dailymotion",
+        "videoId": "xbresry",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 830,
+        "scope": "match"
+      },
+      {
+        "title": "Hyo & YOH vs. Jakob Austin Young & Francesco Akira - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/26/2026)",
+        "url": "https://www.dailymotion.com/video/xbresru",
+        "platform": "dailymotion",
+        "videoId": "xbresru",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1229,
+        "scope": "match"
+      },
+      {
+        "title": "Daiki Nagai & Titán vs. Lee Johnson & Blake Christian - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/26/2026)",
+        "url": "https://www.dailymotion.com/video/xbresrm",
+        "platform": "dailymotion",
+        "videoId": "xbresrm",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 949,
+        "scope": "match"
+      },
+      {
+        "title": "Masatora Yasuda & Místico vs. Robbie X & Taiji Ishimori - Super Jr. Tag League 2026 Block A Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/26/2026)",
+        "url": "https://www.dailymotion.com/video/xbresdq",
+        "platform": "dailymotion",
+        "videoId": "xbresdq",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1870,
+        "scope": "match"
+      },
+      {
+        "title": "Taisei Nakahara vs. Yushin Hatazawa - Singles Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/26/2026)",
+        "url": "https://www.dailymotion.com/video/xbresrq",
+        "platform": "dailymotion",
+        "videoId": "xbresrq",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 516,
+        "scope": "match"
+      },
+      {
+        "title": "Kazuma Sumi & Ryusuke Taguchi vs. Yoshinobu Kanemaru & DOUKI - Super Jr. Tag League 2026 Block A Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/26/2026)",
+        "url": "https://www.dailymotion.com/video/xbresdy",
+        "platform": "dailymotion",
+        "videoId": "xbresdy",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1023,
+        "scope": "match"
+      },
+      {
+        "title": "Kosei Fujita & Robbie Eagles vs. Dick Togo & SHO - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/26/2026)",
+        "url": "https://www.dailymotion.com/video/xbresdu",
+        "platform": "dailymotion",
+        "videoId": "xbresdu",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1326,
+        "scope": "match"
+      },
+      {
+        "title": "Masatora Yasuda & Místico vs. Nick Wayne & KUSHIDA - Super Jr. Tag League 2026 Block A Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/25/2026)",
+        "url": "https://www.dailymotion.com/video/xbr701i",
+        "platform": "dailymotion",
+        "videoId": "xbr701i",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1063,
+        "scope": "match"
+      },
+      {
+        "title": "Kazuma Sumi & Ryusuke Taguchi vs. KUUKAI & Master Wato - Super Jr. Tag League 2026 Block A Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/25/2026)",
+        "url": "https://www.dailymotion.com/video/xbr701m",
+        "platform": "dailymotion",
+        "videoId": "xbr701m",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1020,
+        "scope": "match"
+      },
+      {
+        "title": "Daiki Nagai & Titán vs. Jakob Austin Young & Francesco Akira - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/25/2026)",
+        "url": "https://www.dailymotion.com/video/xbr701a",
+        "platform": "dailymotion",
+        "videoId": "xbr701a",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1109,
+        "scope": "match"
+      },
+      {
+        "title": "Kosei Fujita & Robbie Eagles vs. Lee Johnson & Blake Christian - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/25/2026)",
+        "url": "https://www.dailymotion.com/video/xbr700y",
+        "platform": "dailymotion",
+        "videoId": "xbr700y",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 2384,
+        "scope": "match"
+      },
+      {
+        "title": "Robbie X & Taiji Ishimori vs. Yoshinobu Kanemaru & DOUKI - Super Jr. Tag League 2026 Block A Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/25/2026)",
+        "url": "https://www.dailymotion.com/video/xbr7012",
+        "platform": "dailymotion",
+        "videoId": "xbr7012",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1049,
+        "scope": "match"
+      },
+      {
+        "title": "Tatsuya Matsumoto vs. Yushin Hatazawa - Singles Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/25/2026)",
+        "url": "https://www.dailymotion.com/video/xbr701e",
+        "platform": "dailymotion",
+        "videoId": "xbr701e",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 528,
+        "scope": "match"
+      },
+      {
+        "title": "Hyo & YOH vs. Dick Togo & SHO - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/25/2026)",
+        "url": "https://www.dailymotion.com/video/xbr7016",
+        "platform": "dailymotion",
+        "videoId": "xbr7016",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1346,
+        "scope": "match"
+      },
+      {
+        "title": "Nick Wayne & KUSHIDA vs. Yoshinobu Kanemaru & DOUKI - Super Jr. Tag League 2026 Block A Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/24/2026)",
+        "url": "https://www.dailymotion.com/video/xbr1446",
+        "platform": "dailymotion",
+        "videoId": "xbr1446",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 782,
+        "scope": "match"
+      },
+      {
+        "title": "Jakob Austin Young & Francesco Akira vs. Dick Togo & SHO - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/24/2026)",
+        "url": "https://www.dailymotion.com/video/xbr144i",
+        "platform": "dailymotion",
+        "videoId": "xbr144i",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 988,
+        "scope": "match"
+      },
+      {
+        "title": "Tatsuya Matsumoto vs. Taisei Nakahara - Singles Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/24/2026)",
+        "url": "https://www.dailymotion.com/video/xbr143y",
+        "platform": "dailymotion",
+        "videoId": "xbr143y",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 985,
+        "scope": "match"
+      },
+      {
+        "title": "Daiki Nagai & Titán vs. Kosei Fujita & Robbie Eagles - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/24/2026)",
+        "url": "https://www.dailymotion.com/video/xbr143u",
+        "platform": "dailymotion",
+        "videoId": "xbr143u",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 997,
+        "scope": "match"
+      },
+      {
+        "title": "Kazuma Sumi & Ryusuke Taguchi vs. Robbie X & Taiji Ishimori - Super Jr. Tag League 2026 Block A Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/24/2026)",
+        "url": "https://www.dailymotion.com/video/xbr144e",
+        "platform": "dailymotion",
+        "videoId": "xbr144e",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1068,
+        "scope": "match"
+      },
+      {
+        "title": "Hyo & YOH vs. Lee Johnson & Blake Christian - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/24/2026)",
+        "url": "https://www.dailymotion.com/video/xbr1442",
+        "platform": "dailymotion",
+        "videoId": "xbr1442",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1175,
+        "scope": "match"
+      },
+      {
+        "title": "Masatora Yasuda & Místico vs. KUUKAI & Master Wato - Super Jr. Tag League 2026 Block A Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/24/2026)",
+        "url": "https://www.dailymotion.com/video/xbr144a",
+        "platform": "dailymotion",
+        "videoId": "xbr144a",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1540,
+        "scope": "match"
+      },
+      {
+        "title": "MAO, KANON, Yuki Iino & Yukio Naya (with KIMIHIRO & YUZUKI) vs. Chris Brookes, HARASHIMA, Antonio Honda & Hinata Kasai - Road to Ultimate Party 2026! Special Elimination 8-Man Tag Team Match: DDT WRESTLING HARVEST 2026 ~Autumn Pro Wrestling Harvest F",
+        "url": "https://www.dailymotion.com/video/xbqlysu",
+        "platform": "dailymotion",
+        "videoId": "xbqlysu",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 2883,
+        "scope": "match"
+      },
+      {
+        "title": "Takeshi Masada & Yuya Koroku (c) vs. Soma Takao & Shota - KO-D Tag Team Championship Match: DDT WRESTLING HARVEST 2026 ~Autumn Pro Wrestling Harvest Festival~ (10/18/2026)",
+        "url": "https://www.dailymotion.com/video/xbqlzm2",
+        "platform": "dailymotion",
+        "videoId": "xbqlzm2",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1087,
+        "scope": "match"
+      },
+      {
+        "title": "HANAKO vs. Mato Hamabe - Singles Match: STARDOM NIGHTER in KORAKUEN 2026 Oct.1 (10/20/2026)",
+        "url": "https://www.dailymotion.com/video/xbqljsu",
+        "platform": "dailymotion",
+        "videoId": "xbqljsu",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 849,
+        "scope": "match"
+      },
+      {
+        "title": "Saya Iida & Yuria Hime vs. Rina & Azusa Inaba - Tag Team Match: STARDOM NIGHTER in KORAKUEN 2026 Oct.1 (10/20/2026)",
+        "url": "https://www.dailymotion.com/video/xbqljsm",
+        "platform": "dailymotion",
+        "videoId": "xbqljsm",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 870,
+        "scope": "match"
+      },
+      {
+        "title": "Ami Sohrei, Lady C, & Sayaka Koryu vs. Rina Yamashita, Itsuki Aoki, & Maki Itoh vs. Hazuki, Fuwa-chan, & Waka Tsukiyama - 3-Way Trios Match: STARDOM NIGHTER in KORAKUEN 2026 Oct.1 (10/20/2026)",
+        "url": "https://www.dailymotion.com/video/xbqljsy",
+        "platform": "dailymotion",
+        "videoId": "xbqljsy",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1105,
+        "scope": "match"
+      },
+      {
+        "title": "Natsupoi, Saori Anou, Yuna Mizumori, & Anne Kanaya vs. Syuri, Hina, Tomoka Inaba, & Ranna Yagami - 8-Woman Tag Team Match: STARDOM NIGHTER in KORAKUEN 2026 Oct.1 (10/20/2026)",
+        "url": "https://www.dailymotion.com/video/xbqljsi",
+        "platform": "dailymotion",
+        "videoId": "xbqljsi",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1260,
+        "scope": "match"
+      },
+      {
+        "title": "Suzu Suzuki & Akira Tetsu vs. Starlight Kid & Ema Maishima - Tag Team Match: STARDOM NIGHTER in KORAKUEN 2026 Oct.1 (10/20/2026)",
+        "url": "https://www.dailymotion.com/video/xbqljt2",
+        "platform": "dailymotion",
+        "videoId": "xbqljt2",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1107,
         "scope": "match"
       }
     ],
@@ -6222,7 +6687,7 @@
       }
     ]
   },
-  "profileCursor": 17,
+  "profileCursor": 18,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -15060,6 +15525,376 @@
           "scope": "unknown"
         }
       ]
+    },
+    "NJPW Destruction '07 2007-11-11": {
+      "at": 1797466683.014242,
+      "items": [
+        {
+          "title": "Blob 11/07/2007",
+          "url": "https://www.dailymotion.com/video/x2j69s",
+          "platform": "dailymotion",
+          "videoId": "x2j69s",
+          "origin": "Dailymotion pesquisa",
+          "duration": 983,
+          "scope": "unknown"
+        },
+        {
+          "title": "2007-11-07-44282",
+          "url": "https://www.dailymotion.com/video/x3ey5z",
+          "platform": "dailymotion",
+          "videoId": "x3ey5z",
+          "origin": "Dailymotion pesquisa",
+          "duration": 182,
+          "scope": "unknown"
+        },
+        {
+          "title": "Kane Destruction Promo 11/27/07",
+          "url": "https://www.dailymotion.com/video/x7ekomj",
+          "platform": "dailymotion",
+          "videoId": "x7ekomj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 71,
+          "scope": "unknown"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Hirooki Goto (NJPW Destruction 2007)",
+          "url": "https://www.dailymotion.com/video/xboc052",
+          "platform": "dailymotion",
+          "videoId": "xboc052",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2639,
+          "scope": "match"
+        },
+        {
+          "title": "JT du 07-11-2007",
+          "url": "https://www.dailymotion.com/video/xzyqgc",
+          "platform": "dailymotion",
+          "videoId": "xzyqgc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 217,
+          "scope": "unknown"
+        },
+        {
+          "title": "Gray Fox Mer 07/11/2007",
+          "url": "https://www.dailymotion.com/video/x3fcey",
+          "platform": "dailymotion",
+          "videoId": "x3fcey",
+          "origin": "Dailymotion pesquisa",
+          "duration": 26,
+          "scope": "unknown"
+        },
+        {
+          "title": "3000m steeple féminin 11/07/2007",
+          "url": "https://www.dailymotion.com/video/x2k1zo",
+          "platform": "dailymotion",
+          "videoId": "x2k1zo",
+          "origin": "Dailymotion pesquisa",
+          "duration": 161,
+          "scope": "unknown"
+        },
+        {
+          "title": "Foxxi misQ Bachoon Interview 2007-07-11",
+          "url": "https://www.dailymotion.com/video/x2j69p",
+          "platform": "dailymotion",
+          "videoId": "x2j69p",
+          "origin": "Dailymotion pesquisa",
+          "duration": 466,
+          "scope": "unknown"
+        },
+        {
+          "title": "2007-11-11 012",
+          "url": "https://www.dailymotion.com/video/x3g967",
+          "platform": "dailymotion",
+          "videoId": "x3g967",
+          "origin": "Dailymotion pesquisa",
+          "duration": 35,
+          "scope": "unknown"
+        },
+        {
+          "title": "309 destruction fatal 11",
+          "url": "https://www.dailymotion.com/video/xpaci",
+          "platform": "dailymotion",
+          "videoId": "xpaci",
+          "origin": "Dailymotion pesquisa",
+          "duration": 312,
+          "scope": "unknown"
+        },
+        {
+          "title": "Canteloup : revue de presque 07/11/2007",
+          "url": "https://www.dailymotion.com/video/x3eymo",
+          "platform": "dailymotion",
+          "videoId": "x3eymo",
+          "origin": "Dailymotion pesquisa",
+          "duration": 413,
+          "scope": "unknown"
+        },
+        {
+          "title": "Destruction express - Épisode 11",
+          "url": "https://www.dailymotion.com/video/xwwmsm",
+          "platform": "dailymotion",
+          "videoId": "xwwmsm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1308,
+          "scope": "unknown"
+        },
+        {
+          "title": "I Télé Soir : 21 11 07 2007",
+          "url": "https://www.dailymotion.com/video/x3jqu0",
+          "platform": "dailymotion",
+          "videoId": "x3jqu0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 797,
+          "scope": "unknown"
+        },
+        {
+          "title": "Premier Vol solo Gautier 07-11-2007",
+          "url": "https://www.dailymotion.com/video/x3i7b9",
+          "platform": "dailymotion",
+          "videoId": "x3i7b9",
+          "origin": "Dailymotion pesquisa",
+          "duration": 631,
+          "scope": "unknown"
+        },
+        {
+          "title": "Saisir et projeter Mer 07/11/2007",
+          "url": "https://www.dailymotion.com/video/x3f21p",
+          "platform": "dailymotion",
+          "videoId": "x3f21p",
+          "origin": "Dailymotion pesquisa",
+          "duration": 33,
+          "scope": "unknown"
+        },
+        {
+          "title": "Destruction | Revisiting 26/11",
+          "url": "https://www.dailymotion.com/video/x17xqic",
+          "platform": "dailymotion",
+          "videoId": "x17xqic",
+          "origin": "Dailymotion pesquisa",
+          "duration": 62,
+          "scope": "unknown"
+        },
+        {
+          "title": "FQR - Monza 11-11-2007",
+          "url": "https://www.dailymotion.com/video/x3hz8e",
+          "platform": "dailymotion",
+          "videoId": "x3hz8e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 571,
+          "scope": "unknown"
+        },
+        {
+          "title": "Edizione del 11/11/2007",
+          "url": "https://www.dailymotion.com/video/x3g2i4",
+          "platform": "dailymotion",
+          "videoId": "x3g2i4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 150,
+          "scope": "unknown"
+        },
+        {
+          "title": "Euroleague.TV News (11-11-2007)",
+          "url": "https://www.dailymotion.com/video/x5x99ak",
+          "platform": "dailymotion",
+          "videoId": "x5x99ak",
+          "origin": "Dailymotion pesquisa",
+          "duration": 260,
+          "scope": "unknown"
+        },
+        {
+          "title": "Concours 11/11/2007 Courcelles",
+          "url": "https://www.dailymotion.com/video/x4le4f",
+          "platform": "dailymotion",
+          "videoId": "x4le4f",
+          "origin": "Dailymotion pesquisa",
+          "duration": 54,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "NJPW Explosion '07 2007-10-08": {
+      "at": 1797466683.014242,
+      "items": [
+        {
+          "title": "Yuji Nagata vs Hiroshi Tanahashi (NJPW Explosion '07)",
+          "url": "https://www.dailymotion.com/video/xbyuioi",
+          "platform": "dailymotion",
+          "videoId": "xbyuioi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2566,
+          "scope": "match"
+        },
+        {
+          "title": "2007/07-08",
+          "url": "https://www.dailymotion.com/video/x4ioyn",
+          "platform": "dailymotion",
+          "videoId": "x4ioyn",
+          "origin": "Dailymotion pesquisa",
+          "duration": 113,
+          "scope": "unknown"
+        },
+        {
+          "title": "amistoso Eurobasket 2007 España  Alemania (28-08-07) 10",
+          "url": "https://www.dailymotion.com/video/x301fi",
+          "platform": "dailymotion",
+          "videoId": "x301fi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 540,
+          "scope": "unknown"
+        },
+        {
+          "title": "2007-07-08-OdP-France2",
+          "url": "https://www.dailymotion.com/video/x2hsc6",
+          "platform": "dailymotion",
+          "videoId": "x2hsc6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 133,
+          "scope": "unknown"
+        },
+        {
+          "title": "Japan Expo 08-07-2007",
+          "url": "https://www.dailymotion.com/video/x2hzpw",
+          "platform": "dailymotion",
+          "videoId": "x2hzpw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 26,
+          "scope": "unknown"
+        },
+        {
+          "title": "Bezczelnik 2007-07-10",
+          "url": "https://www.dailymotion.com/video/x2i5wo",
+          "platform": "dailymotion",
+          "videoId": "x2i5wo",
+          "origin": "Dailymotion pesquisa",
+          "duration": 465,
+          "scope": "unknown"
+        },
+        {
+          "title": "2007-07-10-70616",
+          "url": "https://www.dailymotion.com/video/x2ih2h",
+          "platform": "dailymotion",
+          "videoId": "x2ih2h",
+          "origin": "Dailymotion pesquisa",
+          "duration": 45,
+          "scope": "unknown"
+        },
+        {
+          "title": "Blob 10/07/2007",
+          "url": "https://www.dailymotion.com/video/x2j62j",
+          "platform": "dailymotion",
+          "videoId": "x2j62j",
+          "origin": "Dailymotion pesquisa",
+          "duration": 942,
+          "scope": "unknown"
+        },
+        {
+          "title": "Edizione del 07/08/2007",
+          "url": "https://www.dailymotion.com/video/x2palu",
+          "platform": "dailymotion",
+          "videoId": "x2palu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 148,
+          "scope": "unknown"
+        },
+        {
+          "title": "Corvette 07-10-2007",
+          "url": "https://www.dailymotion.com/video/x365ex",
+          "platform": "dailymotion",
+          "videoId": "x365ex",
+          "origin": "Dailymotion pesquisa",
+          "duration": 87,
+          "scope": "unknown"
+        },
+        {
+          "title": "JT 10 08 2007",
+          "url": "https://www.dailymotion.com/video/x2qxik",
+          "platform": "dailymotion",
+          "videoId": "x2qxik",
+          "origin": "Dailymotion pesquisa",
+          "duration": 929,
+          "scope": "unknown"
+        },
+        {
+          "title": "MOV00376 Rachid Taha 08/07/2007",
+          "url": "https://www.dailymotion.com/video/x5qjpr",
+          "platform": "dailymotion",
+          "videoId": "x5qjpr",
+          "origin": "Dailymotion pesquisa",
+          "duration": 71,
+          "scope": "unknown"
+        },
+        {
+          "title": "2007-07-08 A fireball  , GB",
+          "url": "https://www.dailymotion.com/video/x2ku5m",
+          "platform": "dailymotion",
+          "videoId": "x2ku5m",
+          "origin": "Dailymotion pesquisa",
+          "duration": 22,
+          "scope": "unknown"
+        },
+        {
+          "title": "20-08-07 FESTA LOMBA 2007",
+          "url": "https://www.dailymotion.com/video/x2ukz2",
+          "platform": "dailymotion",
+          "videoId": "x2ukz2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 114,
+          "scope": "unknown"
+        },
+        {
+          "title": "MOV00404 Rachid Taha 08/07/2007",
+          "url": "https://www.dailymotion.com/video/x5qjxb",
+          "platform": "dailymotion",
+          "videoId": "x5qjxb",
+          "origin": "Dailymotion pesquisa",
+          "duration": 136,
+          "scope": "unknown"
+        },
+        {
+          "title": "Gamekult, l'émission du 07/08/2007",
+          "url": "https://www.dailymotion.com/video/x19snpu",
+          "platform": "dailymotion",
+          "videoId": "x19snpu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1768,
+          "scope": "unknown"
+        },
+        {
+          "title": "Nena - Taff 10-08-2007",
+          "url": "https://www.dailymotion.com/video/x4yxhf8",
+          "platform": "dailymotion",
+          "videoId": "x4yxhf8",
+          "origin": "Dailymotion pesquisa",
+          "duration": 143,
+          "scope": "unknown"
+        },
+        {
+          "title": "Dijon - Nantes 08/10/2007",
+          "url": "https://www.dailymotion.com/video/x360x3",
+          "platform": "dailymotion",
+          "videoId": "x360x3",
+          "origin": "Dailymotion pesquisa",
+          "duration": 128,
+          "scope": "unknown"
+        },
+        {
+          "title": "Ftor creditlift 08-10-2007",
+          "url": "https://www.dailymotion.com/video/x3pmde",
+          "platform": "dailymotion",
+          "videoId": "x3pmde",
+          "origin": "Dailymotion pesquisa",
+          "duration": 93,
+          "scope": "unknown"
+        },
+        {
+          "title": "Circuit Chenevières 07/10/2007",
+          "url": "https://www.dailymotion.com/video/x36kn5",
+          "platform": "dailymotion",
+          "videoId": "x36kn5",
+          "origin": "Dailymotion pesquisa",
+          "duration": 700,
+          "scope": "unknown"
+        }
+      ]
     }
   },
   "dailySearchCursor": {
@@ -15078,7 +15913,8 @@
     "njpw|2003": 0,
     "njpw|2004": 0,
     "njpw|2005": 0,
-    "njpw|2006": 0
+    "njpw|2006": 0,
+    "njpw|2007": 0
   },
   "individualCandidates": [
     {
@@ -16690,6 +17526,456 @@
       "videoId": "xbsl5we",
       "origin": "Dailymotion njpw_fan",
       "duration": 1169,
+      "scope": "match"
+    },
+    {
+      "title": "AZM & Miyu Amasaki vs. Mei Seira & Ema Maishima - Tag Team Match: STARDOM CRIMSON NIGHTMARE 2026 (10/29/2026)",
+      "url": "https://www.dailymotion.com/video/xbsd992",
+      "platform": "dailymotion",
+      "videoId": "xbsd992",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 776,
+      "scope": "match"
+    },
+    {
+      "title": "Syuri, Ami Sohrei, & Hina vs. Rina Yamashita, Itsuki Aoki, & Akira Tetsu vs. Maki Itoh, Kian Furusawa, & Rian - 3-Way Trios Match: STARDOM CRIMSON NIGHTMARE 2026 (10/29/2026)",
+      "url": "https://www.dailymotion.com/video/xbsd8rm",
+      "platform": "dailymotion",
+      "videoId": "xbsd8rm",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1146,
+      "scope": "match"
+    },
+    {
+      "title": "Hanan, Saya Iida, Maika, Utami Hayashishita, HANAKO, Waka Tsukiyama, Yuria Hime, & Mato Hamabe vs. Natsuko Tora, Momo Watanabe, Konami, Saya Kamitani, Ruaka, Rina, Bea Priestley, & Azusa Inaba - STARS vs H.A.T.E. Elimination Match: STARDOM CRIMSON NI",
+      "url": "https://www.dailymotion.com/video/xbsd7fy",
+      "platform": "dailymotion",
+      "videoId": "xbsd7fy",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 2316,
+      "scope": "match"
+    },
+    {
+      "title": "Aya Sakura, Sayaka Kurara, Saori Anou, & Anne Kanaya vs. Lady C, Tomoka Inaba, Ranna Yagami, & Sayaka Koryu - 8-Woman Tag Team Match: STARDOM CRIMSON NIGHTMARE 2026 (10/29/2026)",
+      "url": "https://www.dailymotion.com/video/xbsd7fq",
+      "platform": "dailymotion",
+      "videoId": "xbsd7fq",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1217,
+      "scope": "match"
+    },
+    {
+      "title": "Suzu Suzuki vs. Starlight Kid - World of STARDOM Title Match: STARDOM CRIMSON NIGHTMARE 2026 (10/29/2026)",
+      "url": "https://www.dailymotion.com/video/xbsd5yi",
+      "platform": "dailymotion",
+      "videoId": "xbsd5yi",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 2933,
+      "scope": "match"
+    },
+    {
+      "title": "Taisei Nakahara, Nick Wayne & KUSHIDA vs. Gedo, Robbie X & Taiji Ishimori - Six Man Tag Team Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/30/2026)",
+      "url": "https://www.dailymotion.com/video/xbsd3pu",
+      "platform": "dailymotion",
+      "videoId": "xbsd3pu",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1020,
+      "scope": "match"
+    },
+    {
+      "title": "Satoshi Kojima, Yuya Uemura & Taichi vs. Toru Yano, Boltin Oleg & Aaron Wolf - Six Man Tag Team Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/30/2026)",
+      "url": "https://www.dailymotion.com/video/xbsd3pq",
+      "platform": "dailymotion",
+      "videoId": "xbsd3pq",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1058,
+      "scope": "match"
+    },
+    {
+      "title": "Yushin Hatazawa, KUUKAI & Master Wato vs. Yujiro Takahashi, Yoshinobu Kanemaru & DOUKI - Six Man Tag Team Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/30/2026)",
+      "url": "https://www.dailymotion.com/video/xbsd3pm",
+      "platform": "dailymotion",
+      "videoId": "xbsd3pm",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 850,
+      "scope": "match"
+    },
+    {
+      "title": "Shota Umino, Masatora Yasuda & Místico vs. Tatsuya Matsumoto, Kazuma Sumi & Ryusuke Taguchi - Six Man Tag Team Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/30/2026)",
+      "url": "https://www.dailymotion.com/video/xbsd3pi",
+      "platform": "dailymotion",
+      "videoId": "xbsd3pi",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 934,
+      "scope": "match"
+    },
+    {
+      "title": "Kosei Fujita & Robbie Eagles vs. Jakob Austin Young & Francesco Akira - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/30/2026)",
+      "url": "https://www.dailymotion.com/video/xbsd2cm",
+      "platform": "dailymotion",
+      "videoId": "xbsd2cm",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1692,
+      "scope": "match"
+    },
+    {
+      "title": "Hyo & YOH vs. Daiki Nagai & Titán - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/30/2026)",
+      "url": "https://www.dailymotion.com/video/xbsd2ci",
+      "platform": "dailymotion",
+      "videoId": "xbsd2ci",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1255,
+      "scope": "match"
+    },
+    {
+      "title": "Lee Johnson & Blake Christian vs. Dick Togo & SHO - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/30/2026)",
+      "url": "https://www.dailymotion.com/video/xbsd2ce",
+      "platform": "dailymotion",
+      "videoId": "xbsd2ce",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1140,
+      "scope": "match"
+    },
+    {
+      "title": "Taisei Nakahara, Yuya Uemura & Taichi vs. Toru Yano, Boltin Oleg & Aaron Wolf - Six Man Tag Team Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/27/2026)",
+      "url": "https://www.dailymotion.com/video/xbrrwum",
+      "platform": "dailymotion",
+      "videoId": "xbrrwum",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1042,
+      "scope": "match"
+    },
+    {
+      "title": "Tatsuya Matsumoto, Hyo & YOH vs. Gedo, Daiki Nagai & Titán - Six Man Tag Team Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/27/2026)",
+      "url": "https://www.dailymotion.com/video/xbrrwue",
+      "platform": "dailymotion",
+      "videoId": "xbrrwue",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1053,
+      "scope": "match"
+    },
+    {
+      "title": "Yushin Hatazawa, Lee Johnson & Blake Christian vs. Yujiro Takahashi, Dick Togo & SHO - Six Man Tag Team Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/27/2026)",
+      "url": "https://www.dailymotion.com/video/xbrrwui",
+      "platform": "dailymotion",
+      "videoId": "xbrrwui",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 816,
+      "scope": "match"
+    },
+    {
+      "title": "Hartley Jackson, Kosei Fujita & Robbie Eagles vs. Zane Jay, Jakob Austin Young & Francesco Akira - Six Man Tag Team Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/27/2026)",
+      "url": "https://www.dailymotion.com/video/xbrrwua",
+      "platform": "dailymotion",
+      "videoId": "xbrrwua",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 956,
+      "scope": "match"
+    },
+    {
+      "title": "KUUKAI & Master Wato vs. Robbie X & Taiji Ishimori - Super Jr. Tag League 2026 Block A Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/27/2026)",
+      "url": "https://www.dailymotion.com/video/xbrrvm6",
+      "platform": "dailymotion",
+      "videoId": "xbrrvm6",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1165,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuma Sumi & Ryusuke Taguchi vs. Nick Wayne & KUSHIDA - Super Jr. Tag League 2026 Block A Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/27/2026)",
+      "url": "https://www.dailymotion.com/video/xbrrvm2",
+      "platform": "dailymotion",
+      "videoId": "xbrrvm2",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1504,
+      "scope": "match"
+    },
+    {
+      "title": "Masatora Yasuda & Místico vs. Yoshinobu Kanemaru & DOUKI - Super Jr. Tag League 2026 Block A Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/27/2026)",
+      "url": "https://www.dailymotion.com/video/xbrrvly",
+      "platform": "dailymotion",
+      "videoId": "xbrrvly",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 937,
+      "scope": "match"
+    },
+    {
+      "title": "Tetsuya Naito (c) vs. OZAWA - GHC Heavyweight Championship Match: NOAH WRESTLE ODYSSEY Ⅱ (10/25/2026)",
+      "url": "https://www.dailymotion.com/video/xbretci",
+      "platform": "dailymotion",
+      "videoId": "xbretci",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 3199,
+      "scope": "match"
+    },
+    {
+      "title": "Kai Fujimura (c) vs. Dragon Bane - GHC Junior Heavyweight Championship Match: NOAH WRESTLE ODYSSEY Ⅱ (10/25/2026)",
+      "url": "https://www.dailymotion.com/video/xbretna",
+      "platform": "dailymotion",
+      "videoId": "xbretna",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1377,
+      "scope": "match"
+    },
+    {
+      "title": "Manabu Soya & Yuki Iino (c) vs. Shane Haste & Mikey Nicholls vs. Karl Anderson & Doc Gallows - 3-Way GHC Tag Team Championship Match: NOAH WRESTLE ODYSSEY Ⅱ (10/25/2026)",
+      "url": "https://www.dailymotion.com/video/xbretne",
+      "platform": "dailymotion",
+      "videoId": "xbretne",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1132,
+      "scope": "match"
+    },
+    {
+      "title": "KUUKAI & Master Wato vs. Nick Wayne & KUSHIDA - Super Jr. Tag League 2026 Block A Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/26/2026)",
+      "url": "https://www.dailymotion.com/video/xbresry",
+      "platform": "dailymotion",
+      "videoId": "xbresry",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 830,
+      "scope": "match"
+    },
+    {
+      "title": "Hyo & YOH vs. Jakob Austin Young & Francesco Akira - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/26/2026)",
+      "url": "https://www.dailymotion.com/video/xbresru",
+      "platform": "dailymotion",
+      "videoId": "xbresru",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1229,
+      "scope": "match"
+    },
+    {
+      "title": "Daiki Nagai & Titán vs. Lee Johnson & Blake Christian - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/26/2026)",
+      "url": "https://www.dailymotion.com/video/xbresrm",
+      "platform": "dailymotion",
+      "videoId": "xbresrm",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 949,
+      "scope": "match"
+    },
+    {
+      "title": "Masatora Yasuda & Místico vs. Robbie X & Taiji Ishimori - Super Jr. Tag League 2026 Block A Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/26/2026)",
+      "url": "https://www.dailymotion.com/video/xbresdq",
+      "platform": "dailymotion",
+      "videoId": "xbresdq",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1870,
+      "scope": "match"
+    },
+    {
+      "title": "Taisei Nakahara vs. Yushin Hatazawa - Singles Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/26/2026)",
+      "url": "https://www.dailymotion.com/video/xbresrq",
+      "platform": "dailymotion",
+      "videoId": "xbresrq",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 516,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuma Sumi & Ryusuke Taguchi vs. Yoshinobu Kanemaru & DOUKI - Super Jr. Tag League 2026 Block A Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/26/2026)",
+      "url": "https://www.dailymotion.com/video/xbresdy",
+      "platform": "dailymotion",
+      "videoId": "xbresdy",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1023,
+      "scope": "match"
+    },
+    {
+      "title": "Kosei Fujita & Robbie Eagles vs. Dick Togo & SHO - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/26/2026)",
+      "url": "https://www.dailymotion.com/video/xbresdu",
+      "platform": "dailymotion",
+      "videoId": "xbresdu",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1326,
+      "scope": "match"
+    },
+    {
+      "title": "Masatora Yasuda & Místico vs. Nick Wayne & KUSHIDA - Super Jr. Tag League 2026 Block A Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/25/2026)",
+      "url": "https://www.dailymotion.com/video/xbr701i",
+      "platform": "dailymotion",
+      "videoId": "xbr701i",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1063,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuma Sumi & Ryusuke Taguchi vs. KUUKAI & Master Wato - Super Jr. Tag League 2026 Block A Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/25/2026)",
+      "url": "https://www.dailymotion.com/video/xbr701m",
+      "platform": "dailymotion",
+      "videoId": "xbr701m",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1020,
+      "scope": "match"
+    },
+    {
+      "title": "Daiki Nagai & Titán vs. Jakob Austin Young & Francesco Akira - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/25/2026)",
+      "url": "https://www.dailymotion.com/video/xbr701a",
+      "platform": "dailymotion",
+      "videoId": "xbr701a",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1109,
+      "scope": "match"
+    },
+    {
+      "title": "Kosei Fujita & Robbie Eagles vs. Lee Johnson & Blake Christian - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/25/2026)",
+      "url": "https://www.dailymotion.com/video/xbr700y",
+      "platform": "dailymotion",
+      "videoId": "xbr700y",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 2384,
+      "scope": "match"
+    },
+    {
+      "title": "Robbie X & Taiji Ishimori vs. Yoshinobu Kanemaru & DOUKI - Super Jr. Tag League 2026 Block A Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/25/2026)",
+      "url": "https://www.dailymotion.com/video/xbr7012",
+      "platform": "dailymotion",
+      "videoId": "xbr7012",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1049,
+      "scope": "match"
+    },
+    {
+      "title": "Tatsuya Matsumoto vs. Yushin Hatazawa - Singles Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/25/2026)",
+      "url": "https://www.dailymotion.com/video/xbr701e",
+      "platform": "dailymotion",
+      "videoId": "xbr701e",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 528,
+      "scope": "match"
+    },
+    {
+      "title": "Hyo & YOH vs. Dick Togo & SHO - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/25/2026)",
+      "url": "https://www.dailymotion.com/video/xbr7016",
+      "platform": "dailymotion",
+      "videoId": "xbr7016",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1346,
+      "scope": "match"
+    },
+    {
+      "title": "Nick Wayne & KUSHIDA vs. Yoshinobu Kanemaru & DOUKI - Super Jr. Tag League 2026 Block A Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/24/2026)",
+      "url": "https://www.dailymotion.com/video/xbr1446",
+      "platform": "dailymotion",
+      "videoId": "xbr1446",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 782,
+      "scope": "match"
+    },
+    {
+      "title": "Jakob Austin Young & Francesco Akira vs. Dick Togo & SHO - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/24/2026)",
+      "url": "https://www.dailymotion.com/video/xbr144i",
+      "platform": "dailymotion",
+      "videoId": "xbr144i",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 988,
+      "scope": "match"
+    },
+    {
+      "title": "Tatsuya Matsumoto vs. Taisei Nakahara - Singles Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/24/2026)",
+      "url": "https://www.dailymotion.com/video/xbr143y",
+      "platform": "dailymotion",
+      "videoId": "xbr143y",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 985,
+      "scope": "match"
+    },
+    {
+      "title": "Daiki Nagai & Titán vs. Kosei Fujita & Robbie Eagles - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/24/2026)",
+      "url": "https://www.dailymotion.com/video/xbr143u",
+      "platform": "dailymotion",
+      "videoId": "xbr143u",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 997,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuma Sumi & Ryusuke Taguchi vs. Robbie X & Taiji Ishimori - Super Jr. Tag League 2026 Block A Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/24/2026)",
+      "url": "https://www.dailymotion.com/video/xbr144e",
+      "platform": "dailymotion",
+      "videoId": "xbr144e",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1068,
+      "scope": "match"
+    },
+    {
+      "title": "Hyo & YOH vs. Lee Johnson & Blake Christian - Super Jr. Tag League 2026 Block B Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/24/2026)",
+      "url": "https://www.dailymotion.com/video/xbr1442",
+      "platform": "dailymotion",
+      "videoId": "xbr1442",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1175,
+      "scope": "match"
+    },
+    {
+      "title": "Masatora Yasuda & Místico vs. KUUKAI & Master Wato - Super Jr. Tag League 2026 Block A Match: NJPW SUPER Jr. TAG LEAGUE 2026 ～Road to POWER STRUGGLE～ (10/24/2026)",
+      "url": "https://www.dailymotion.com/video/xbr144a",
+      "platform": "dailymotion",
+      "videoId": "xbr144a",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1540,
+      "scope": "match"
+    },
+    {
+      "title": "MAO, KANON, Yuki Iino & Yukio Naya (with KIMIHIRO & YUZUKI) vs. Chris Brookes, HARASHIMA, Antonio Honda & Hinata Kasai - Road to Ultimate Party 2026! Special Elimination 8-Man Tag Team Match: DDT WRESTLING HARVEST 2026 ~Autumn Pro Wrestling Harvest F",
+      "url": "https://www.dailymotion.com/video/xbqlysu",
+      "platform": "dailymotion",
+      "videoId": "xbqlysu",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 2883,
+      "scope": "match"
+    },
+    {
+      "title": "Takeshi Masada & Yuya Koroku (c) vs. Soma Takao & Shota - KO-D Tag Team Championship Match: DDT WRESTLING HARVEST 2026 ~Autumn Pro Wrestling Harvest Festival~ (10/18/2026)",
+      "url": "https://www.dailymotion.com/video/xbqlzm2",
+      "platform": "dailymotion",
+      "videoId": "xbqlzm2",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1087,
+      "scope": "match"
+    },
+    {
+      "title": "HANAKO vs. Mato Hamabe - Singles Match: STARDOM NIGHTER in KORAKUEN 2026 Oct.1 (10/20/2026)",
+      "url": "https://www.dailymotion.com/video/xbqljsu",
+      "platform": "dailymotion",
+      "videoId": "xbqljsu",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 849,
+      "scope": "match"
+    },
+    {
+      "title": "Saya Iida & Yuria Hime vs. Rina & Azusa Inaba - Tag Team Match: STARDOM NIGHTER in KORAKUEN 2026 Oct.1 (10/20/2026)",
+      "url": "https://www.dailymotion.com/video/xbqljsm",
+      "platform": "dailymotion",
+      "videoId": "xbqljsm",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 870,
+      "scope": "match"
+    },
+    {
+      "title": "Ami Sohrei, Lady C, & Sayaka Koryu vs. Rina Yamashita, Itsuki Aoki, & Maki Itoh vs. Hazuki, Fuwa-chan, & Waka Tsukiyama - 3-Way Trios Match: STARDOM NIGHTER in KORAKUEN 2026 Oct.1 (10/20/2026)",
+      "url": "https://www.dailymotion.com/video/xbqljsy",
+      "platform": "dailymotion",
+      "videoId": "xbqljsy",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1105,
+      "scope": "match"
+    },
+    {
+      "title": "Natsupoi, Saori Anou, Yuna Mizumori, & Anne Kanaya vs. Syuri, Hina, Tomoka Inaba, & Ranna Yagami - 8-Woman Tag Team Match: STARDOM NIGHTER in KORAKUEN 2026 Oct.1 (10/20/2026)",
+      "url": "https://www.dailymotion.com/video/xbqljsi",
+      "platform": "dailymotion",
+      "videoId": "xbqljsi",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1260,
+      "scope": "match"
+    },
+    {
+      "title": "Suzu Suzuki & Akira Tetsu vs. Starlight Kid & Ema Maishima - Tag Team Match: STARDOM NIGHTER in KORAKUEN 2026 Oct.1 (10/20/2026)",
+      "url": "https://www.dailymotion.com/video/xbqljt2",
+      "platform": "dailymotion",
+      "videoId": "xbqljt2",
+      "origin": "Dailymotion njpw_fan",
+      "duration": 1107,
       "scope": "match"
     },
     {
@@ -21296,7 +22582,7 @@
       "url": "https://www.dailymotion.com/video/xbyuioi",
       "platform": "dailymotion",
       "videoId": "xbyuioi",
-      "origin": "Dailymotion braunnnie",
+      "origin": "Dailymotion pesquisa",
       "duration": 2566,
       "scope": "match"
     },
@@ -27256,6 +28542,357 @@
       "videoId": "xblpzk6",
       "origin": "Dailymotion pesquisa",
       "duration": 638,
+      "scope": "unknown"
+    },
+    {
+      "title": "Blob 11/07/2007",
+      "url": "https://www.dailymotion.com/video/x2j69s",
+      "platform": "dailymotion",
+      "videoId": "x2j69s",
+      "origin": "Dailymotion pesquisa",
+      "duration": 983,
+      "scope": "unknown"
+    },
+    {
+      "title": "2007-11-07-44282",
+      "url": "https://www.dailymotion.com/video/x3ey5z",
+      "platform": "dailymotion",
+      "videoId": "x3ey5z",
+      "origin": "Dailymotion pesquisa",
+      "duration": 182,
+      "scope": "unknown"
+    },
+    {
+      "title": "Kane Destruction Promo 11/27/07",
+      "url": "https://www.dailymotion.com/video/x7ekomj",
+      "platform": "dailymotion",
+      "videoId": "x7ekomj",
+      "origin": "Dailymotion pesquisa",
+      "duration": 71,
+      "scope": "unknown"
+    },
+    {
+      "title": "Hiroshi Tanahashi vs Hirooki Goto (NJPW Destruction 2007)",
+      "url": "https://www.dailymotion.com/video/xboc052",
+      "platform": "dailymotion",
+      "videoId": "xboc052",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2639,
+      "scope": "match"
+    },
+    {
+      "title": "JT du 07-11-2007",
+      "url": "https://www.dailymotion.com/video/xzyqgc",
+      "platform": "dailymotion",
+      "videoId": "xzyqgc",
+      "origin": "Dailymotion pesquisa",
+      "duration": 217,
+      "scope": "unknown"
+    },
+    {
+      "title": "Gray Fox Mer 07/11/2007",
+      "url": "https://www.dailymotion.com/video/x3fcey",
+      "platform": "dailymotion",
+      "videoId": "x3fcey",
+      "origin": "Dailymotion pesquisa",
+      "duration": 26,
+      "scope": "unknown"
+    },
+    {
+      "title": "3000m steeple féminin 11/07/2007",
+      "url": "https://www.dailymotion.com/video/x2k1zo",
+      "platform": "dailymotion",
+      "videoId": "x2k1zo",
+      "origin": "Dailymotion pesquisa",
+      "duration": 161,
+      "scope": "unknown"
+    },
+    {
+      "title": "Foxxi misQ Bachoon Interview 2007-07-11",
+      "url": "https://www.dailymotion.com/video/x2j69p",
+      "platform": "dailymotion",
+      "videoId": "x2j69p",
+      "origin": "Dailymotion pesquisa",
+      "duration": 466,
+      "scope": "unknown"
+    },
+    {
+      "title": "2007-11-11 012",
+      "url": "https://www.dailymotion.com/video/x3g967",
+      "platform": "dailymotion",
+      "videoId": "x3g967",
+      "origin": "Dailymotion pesquisa",
+      "duration": 35,
+      "scope": "unknown"
+    },
+    {
+      "title": "309 destruction fatal 11",
+      "url": "https://www.dailymotion.com/video/xpaci",
+      "platform": "dailymotion",
+      "videoId": "xpaci",
+      "origin": "Dailymotion pesquisa",
+      "duration": 312,
+      "scope": "unknown"
+    },
+    {
+      "title": "Canteloup : revue de presque 07/11/2007",
+      "url": "https://www.dailymotion.com/video/x3eymo",
+      "platform": "dailymotion",
+      "videoId": "x3eymo",
+      "origin": "Dailymotion pesquisa",
+      "duration": 413,
+      "scope": "unknown"
+    },
+    {
+      "title": "Destruction express - Épisode 11",
+      "url": "https://www.dailymotion.com/video/xwwmsm",
+      "platform": "dailymotion",
+      "videoId": "xwwmsm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1308,
+      "scope": "unknown"
+    },
+    {
+      "title": "I Télé Soir : 21 11 07 2007",
+      "url": "https://www.dailymotion.com/video/x3jqu0",
+      "platform": "dailymotion",
+      "videoId": "x3jqu0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 797,
+      "scope": "unknown"
+    },
+    {
+      "title": "Premier Vol solo Gautier 07-11-2007",
+      "url": "https://www.dailymotion.com/video/x3i7b9",
+      "platform": "dailymotion",
+      "videoId": "x3i7b9",
+      "origin": "Dailymotion pesquisa",
+      "duration": 631,
+      "scope": "unknown"
+    },
+    {
+      "title": "Saisir et projeter Mer 07/11/2007",
+      "url": "https://www.dailymotion.com/video/x3f21p",
+      "platform": "dailymotion",
+      "videoId": "x3f21p",
+      "origin": "Dailymotion pesquisa",
+      "duration": 33,
+      "scope": "unknown"
+    },
+    {
+      "title": "Destruction | Revisiting 26/11",
+      "url": "https://www.dailymotion.com/video/x17xqic",
+      "platform": "dailymotion",
+      "videoId": "x17xqic",
+      "origin": "Dailymotion pesquisa",
+      "duration": 62,
+      "scope": "unknown"
+    },
+    {
+      "title": "FQR - Monza 11-11-2007",
+      "url": "https://www.dailymotion.com/video/x3hz8e",
+      "platform": "dailymotion",
+      "videoId": "x3hz8e",
+      "origin": "Dailymotion pesquisa",
+      "duration": 571,
+      "scope": "unknown"
+    },
+    {
+      "title": "Edizione del 11/11/2007",
+      "url": "https://www.dailymotion.com/video/x3g2i4",
+      "platform": "dailymotion",
+      "videoId": "x3g2i4",
+      "origin": "Dailymotion pesquisa",
+      "duration": 150,
+      "scope": "unknown"
+    },
+    {
+      "title": "Euroleague.TV News (11-11-2007)",
+      "url": "https://www.dailymotion.com/video/x5x99ak",
+      "platform": "dailymotion",
+      "videoId": "x5x99ak",
+      "origin": "Dailymotion pesquisa",
+      "duration": 260,
+      "scope": "unknown"
+    },
+    {
+      "title": "Concours 11/11/2007 Courcelles",
+      "url": "https://www.dailymotion.com/video/x4le4f",
+      "platform": "dailymotion",
+      "videoId": "x4le4f",
+      "origin": "Dailymotion pesquisa",
+      "duration": 54,
+      "scope": "unknown"
+    },
+    {
+      "title": "2007/07-08",
+      "url": "https://www.dailymotion.com/video/x4ioyn",
+      "platform": "dailymotion",
+      "videoId": "x4ioyn",
+      "origin": "Dailymotion pesquisa",
+      "duration": 113,
+      "scope": "unknown"
+    },
+    {
+      "title": "amistoso Eurobasket 2007 España  Alemania (28-08-07) 10",
+      "url": "https://www.dailymotion.com/video/x301fi",
+      "platform": "dailymotion",
+      "videoId": "x301fi",
+      "origin": "Dailymotion pesquisa",
+      "duration": 540,
+      "scope": "unknown"
+    },
+    {
+      "title": "2007-07-08-OdP-France2",
+      "url": "https://www.dailymotion.com/video/x2hsc6",
+      "platform": "dailymotion",
+      "videoId": "x2hsc6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 133,
+      "scope": "unknown"
+    },
+    {
+      "title": "Japan Expo 08-07-2007",
+      "url": "https://www.dailymotion.com/video/x2hzpw",
+      "platform": "dailymotion",
+      "videoId": "x2hzpw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 26,
+      "scope": "unknown"
+    },
+    {
+      "title": "Bezczelnik 2007-07-10",
+      "url": "https://www.dailymotion.com/video/x2i5wo",
+      "platform": "dailymotion",
+      "videoId": "x2i5wo",
+      "origin": "Dailymotion pesquisa",
+      "duration": 465,
+      "scope": "unknown"
+    },
+    {
+      "title": "2007-07-10-70616",
+      "url": "https://www.dailymotion.com/video/x2ih2h",
+      "platform": "dailymotion",
+      "videoId": "x2ih2h",
+      "origin": "Dailymotion pesquisa",
+      "duration": 45,
+      "scope": "unknown"
+    },
+    {
+      "title": "Blob 10/07/2007",
+      "url": "https://www.dailymotion.com/video/x2j62j",
+      "platform": "dailymotion",
+      "videoId": "x2j62j",
+      "origin": "Dailymotion pesquisa",
+      "duration": 942,
+      "scope": "unknown"
+    },
+    {
+      "title": "Edizione del 07/08/2007",
+      "url": "https://www.dailymotion.com/video/x2palu",
+      "platform": "dailymotion",
+      "videoId": "x2palu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 148,
+      "scope": "unknown"
+    },
+    {
+      "title": "Corvette 07-10-2007",
+      "url": "https://www.dailymotion.com/video/x365ex",
+      "platform": "dailymotion",
+      "videoId": "x365ex",
+      "origin": "Dailymotion pesquisa",
+      "duration": 87,
+      "scope": "unknown"
+    },
+    {
+      "title": "JT 10 08 2007",
+      "url": "https://www.dailymotion.com/video/x2qxik",
+      "platform": "dailymotion",
+      "videoId": "x2qxik",
+      "origin": "Dailymotion pesquisa",
+      "duration": 929,
+      "scope": "unknown"
+    },
+    {
+      "title": "MOV00376 Rachid Taha 08/07/2007",
+      "url": "https://www.dailymotion.com/video/x5qjpr",
+      "platform": "dailymotion",
+      "videoId": "x5qjpr",
+      "origin": "Dailymotion pesquisa",
+      "duration": 71,
+      "scope": "unknown"
+    },
+    {
+      "title": "2007-07-08 A fireball  , GB",
+      "url": "https://www.dailymotion.com/video/x2ku5m",
+      "platform": "dailymotion",
+      "videoId": "x2ku5m",
+      "origin": "Dailymotion pesquisa",
+      "duration": 22,
+      "scope": "unknown"
+    },
+    {
+      "title": "20-08-07 FESTA LOMBA 2007",
+      "url": "https://www.dailymotion.com/video/x2ukz2",
+      "platform": "dailymotion",
+      "videoId": "x2ukz2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 114,
+      "scope": "unknown"
+    },
+    {
+      "title": "MOV00404 Rachid Taha 08/07/2007",
+      "url": "https://www.dailymotion.com/video/x5qjxb",
+      "platform": "dailymotion",
+      "videoId": "x5qjxb",
+      "origin": "Dailymotion pesquisa",
+      "duration": 136,
+      "scope": "unknown"
+    },
+    {
+      "title": "Gamekult, l'émission du 07/08/2007",
+      "url": "https://www.dailymotion.com/video/x19snpu",
+      "platform": "dailymotion",
+      "videoId": "x19snpu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1768,
+      "scope": "unknown"
+    },
+    {
+      "title": "Nena - Taff 10-08-2007",
+      "url": "https://www.dailymotion.com/video/x4yxhf8",
+      "platform": "dailymotion",
+      "videoId": "x4yxhf8",
+      "origin": "Dailymotion pesquisa",
+      "duration": 143,
+      "scope": "unknown"
+    },
+    {
+      "title": "Dijon - Nantes 08/10/2007",
+      "url": "https://www.dailymotion.com/video/x360x3",
+      "platform": "dailymotion",
+      "videoId": "x360x3",
+      "origin": "Dailymotion pesquisa",
+      "duration": 128,
+      "scope": "unknown"
+    },
+    {
+      "title": "Ftor creditlift 08-10-2007",
+      "url": "https://www.dailymotion.com/video/x3pmde",
+      "platform": "dailymotion",
+      "videoId": "x3pmde",
+      "origin": "Dailymotion pesquisa",
+      "duration": 93,
+      "scope": "unknown"
+    },
+    {
+      "title": "Circuit Chenevières 07/10/2007",
+      "url": "https://www.dailymotion.com/video/x36kn5",
+      "platform": "dailymotion",
+      "videoId": "x36kn5",
+      "origin": "Dailymotion pesquisa",
+      "duration": 700,
       "scope": "unknown"
     }
   ],
