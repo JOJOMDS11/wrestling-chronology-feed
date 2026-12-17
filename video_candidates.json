@@ -13484,6 +13484,25 @@
       "possibleEventIds": []
     },
     {
+      "videoId": "17483835706105",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17483835706105",
+      "title": "View",
+      "duration": "2:08",
+      "durationSeconds": 128,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-17T02:59:33Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=21171969788665&type=37&idx=0&scl=4&ls=vs&tkn=zxkFeLor-aeAEVEKq3rLfPUmiR8&fn=external_8",
+      "context": "2:08:57Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelApvWagNh4xJ9yFcl 41 views",
+      "origin": "okru-910420669433",
+      "sourceProfiles": [
+        "okru-910420669433"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
       "videoId": "17490035673638",
       "platform": "okru",
       "url": "https://ok.ru/video/17490035673638",
@@ -17215,6 +17234,25 @@
       "discoveredAt": "2026-12-17T00:54:01Z",
       "thumbnailUrl": "https://iv.okcdn.ru/i?r=BDFSTM1h2o92P_v-s8DgGlgYa0u_YoFkZEz78A230NZswvncDy9Z674gocqGKP8Zcww&fn=external_8",
       "context": "2:25:26Playback will start in 0 secAEW Dynamite - Winter Is Coming 09.12.20260 views",
+      "origin": "okru-wwe-vlog",
+      "sourceProfiles": [
+        "okru-wwe-vlog"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
+      "videoId": "17847229614743",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17847229614743",
+      "title": "View",
+      "duration": "1:37",
+      "durationSeconds": 97,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-17T02:59:33Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/i?r=BDFSTM1h2o92P_v-s8DgGlgYrXIeyLkyZxugrIh9ZlcBL-D7ndJTR9fBUmWpW8O3CC4&fn=external_8",
+      "context": "1:37:51Playback will start in 0 secWWE NXT 08.12.20260 views",
       "origin": "okru-wwe-vlog",
       "sourceProfiles": [
         "okru-wwe-vlog"
