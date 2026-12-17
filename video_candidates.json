@@ -17699,6 +17699,25 @@
       "possibleEventIds": []
     },
     {
+      "videoId": "17855395793559",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17855395793559",
+      "title": "View",
+      "duration": "",
+      "durationSeconds": 0,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-17T13:23:57Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/i?r=BDFSTM1h2o92P_v-s8DgGlgYwjFZghmxFDquIyoQEexK2U3eRnnKr2lG6F95_Dxjfa4&fn=external_8",
+      "context": "50:35Playback will start in 0 secWrestlepalooza Kickoff Dec. 11 20260 views",
+      "origin": "okru-wwe-vlog",
+      "sourceProfiles": [
+        "okru-wwe-vlog"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
       "videoId": "17874591156774",
       "platform": "okru",
       "url": "https://ok.ru/video/17874591156774",
