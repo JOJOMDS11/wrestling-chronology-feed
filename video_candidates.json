@@ -10176,6 +10176,25 @@
       "possibleEventIds": []
     },
     {
+      "videoId": "16827583629902",
+      "platform": "okru",
+      "url": "https://ok.ru/video/16827583629902",
+      "title": "View",
+      "duration": "1:17",
+      "durationSeconds": 77,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-17T05:04:44Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=19616449694286&type=37&idx=1&scl=4&ls=vs&tkn=8lVHpzcoNZ6ZZxknONEBghkQTOg&fn=external_8",
+      "context": "1:17:52Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelWWE.NXT.2026.S20E56.15.Dezember.2026.1080p.NF.MULTi 5 views",
+      "origin": "okru-910148261710",
+      "sourceProfiles": [
+        "okru-910148261710"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
       "videoId": "16827985431151",
       "platform": "okru",
       "url": "https://ok.ru/video/16827985431151",
@@ -13494,6 +13513,25 @@
       "discoveredAt": "2026-12-17T02:59:33Z",
       "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=21171969788665&type=37&idx=0&scl=4&ls=vs&tkn=zxkFeLor-aeAEVEKq3rLfPUmiR8&fn=external_8",
       "context": "2:08:57Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelApvWagNh4xJ9yFcl 41 views",
+      "origin": "okru-910420669433",
+      "sourceProfiles": [
+        "okru-910420669433"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
+      "videoId": "17484168825593",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17484168825593",
+      "title": "View",
+      "duration": "",
+      "durationSeconds": 0,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-17T05:04:44Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=21172432407289&type=37&idx=1&scl=4&ls=vs&tkn=OAecDWGcMoldvSm3DdhrSIsrANM&fn=external_8",
+      "context": "52:41Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelR3sEXvNGS5n9Sw2L 0 views",
       "origin": "okru-910420669433",
       "sourceProfiles": [
         "okru-910420669433"
