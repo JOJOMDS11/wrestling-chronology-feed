@@ -17718,6 +17718,25 @@
       "possibleEventIds": []
     },
     {
+      "videoId": "17857215203991",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17857215203991",
+      "title": "View",
+      "duration": "1:53",
+      "durationSeconds": 113,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-17T15:28:58Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/i?r=BDFSTM1h2o92P_v-s8DgGlgYz_kvxAUsopLKKKJgufpk_uUMSizfoCwKCMkJvsotXfk&fn=external_8",
+      "context": "1:53:52Playback will start in 0 secWWE Smackdown 11.12.20260 views",
+      "origin": "okru-wwe-vlog",
+      "sourceProfiles": [
+        "okru-wwe-vlog"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
       "videoId": "17874591156774",
       "platform": "okru",
       "url": "https://ok.ru/video/17874591156774",
@@ -19000,6 +19019,25 @@
       "possibleEventIds": [],
       "firstSeenAt": "2026-11-28T22:26:01Z",
       "lastSeenAt": "2026-12-05T23:07:10Z"
+    },
+    {
+      "videoId": "18273364347430",
+      "platform": "okru",
+      "url": "https://ok.ru/video/18273364347430",
+      "title": "View",
+      "duration": "1:22",
+      "durationSeconds": 82,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-17T15:28:58Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/i?r=BDFSTM1h2o92P_v-s8DgGlgYPC4E1Dx9HkwJ99A33YAnvP7ruA1R5CVNbKOhEjth6Zs&fn=external_8",
+      "context": "1:22:31Playback will start in 0 secWWE Worlds Collide: Doomsday (Столкновение миров: Судный день)Шоу на Русском.4 views",
+      "origin": "okru-oborona-reper",
+      "sourceProfiles": [
+        "okru-oborona-reper"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
     },
     {
       "videoId": "18285536152160",
