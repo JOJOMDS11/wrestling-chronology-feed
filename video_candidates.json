@@ -13617,6 +13617,44 @@
       "possibleEventIds": []
     },
     {
+      "videoId": "17497681562361",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17497681562361",
+      "title": "View",
+      "duration": "1:14",
+      "durationSeconds": 74,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-18T03:57:51Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=21197401885433&type=37&idx=0&scl=4&ls=vs&tkn=JHaaXAw9vMfcbfXeLTiQB6BVpoA&fn=external_8",
+      "context": "1:14:26Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelaZkV9QOQtQUVGb1d 41 views",
+      "origin": "okru-910420669433",
+      "sourceProfiles": [
+        "okru-910420669433"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
+      "videoId": "17497844026105",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17497844026105",
+      "title": "View",
+      "duration": "1:34",
+      "durationSeconds": 94,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-18T03:57:51Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=21197684411129&type=37&idx=1&scl=4&ls=vs&tkn=LmUUnaE3UK2D62h5VrNgz-wHdLA&fn=external_8",
+      "context": "1:34:16Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelQqffvVA2YfHOZcjb 16 views",
+      "origin": "okru-910420669433",
+      "sourceProfiles": [
+        "okru-910420669433"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
       "videoId": "17506365213222",
       "platform": "okru",
       "url": "https://ok.ru/video/17506365213222",
