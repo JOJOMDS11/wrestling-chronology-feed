@@ -936,7 +936,68 @@
       "publishedAt": "2026-12-17T14:48:37Z",
       "thumbnailUrl": "https://archive.org/services/img/aew-dynamite-collision-special-on-my-aew-16-12-26",
       "possibleEventIds": [
-        "auto:aew:2026-12-16:dynamite"
+        "auto:aew:2026-12-16:dynamite",
+        "official:aew:2026-12-16:dynamite"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "a2054da763fe7a3a891536b6a2cac5f10",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew-dynamite-collision-special-on-my-aew-16-12-26/AEW%20Dynamite%20%26%20Collision%20Special%20on%20MyAEW%2016-12-26.ia.mp4",
+      "duration": "3:37:57",
+      "detail": "https://archive.org/details/aew-dynamite-collision-special-on-my-aew-16-12-26",
+      "title": "AEW Dynamite & Collision Special on MyAEW 16-12-26",
+      "filename": "AEW Dynamite & Collision Special on MyAEW 16-12-26.ia.mp4",
+      "publishedAt": "2026-12-17T14:48:37Z",
+      "thumbnailUrl": "https://archive.org/services/img/aew-dynamite-collision-special-on-my-aew-16-12-26",
+      "possibleEventIds": [
+        "auto:aew:2026-12-16:dynamite",
+        "official:aew:2026-12-16:dynamite"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "a2834e713fdf96b13d27b056d8abc2e80",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew.-collision.-2026.12.16.-tbs.-1080p.-web.-hfr.-avchd-sc-sdh/AEW.Collision.2026.12.16.MAX.720p.WEBRip.HFR.h264-HEEL.mp4",
+      "duration": "1:17:23",
+      "detail": "https://archive.org/details/aew.-collision.-2026.12.16.-tbs.-1080p.-web.-hfr.-avchd-sc-sdh",
+      "title": "AEW. Collision. 2026.12.16. TBS. 1080p. WEB. HFR. AVCHD SC SDH",
+      "filename": "AEW.Collision.2026.12.16.MAX.720p.WEBRip.HFR.h264-HEEL.mp4",
+      "publishedAt": "2026-12-18T03:14:53Z",
+      "thumbnailUrl": "https://archive.org/services/img/aew.-collision.-2026.12.16.-tbs.-1080p.-web.-hfr.-avchd-sc-sdh",
+      "possibleEventIds": [
+        "auto:aew:2026-12-16:dynamite",
+        "official:aew:2026-12-16:collision"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "a216f3d4e7322dafee40cc02066dec4c1",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew.-collision.-2026.12.16.-tbs.-1080p.-web.-hfr.-avchd-sc-sdh/AEW.Collision.2026.12.16.TBS.1080p.WEB.HFR.AVCHD-SC-SDH.mp4",
+      "duration": "1:16:08",
+      "detail": "https://archive.org/details/aew.-collision.-2026.12.16.-tbs.-1080p.-web.-hfr.-avchd-sc-sdh",
+      "title": "AEW. Collision. 2026.12.16. TBS. 1080p. WEB. HFR. AVCHD SC SDH",
+      "filename": "AEW.Collision.2026.12.16.TBS.1080p.WEB.HFR.AVCHD-SC-SDH.mp4",
+      "publishedAt": "2026-12-18T03:14:53Z",
+      "thumbnailUrl": "https://archive.org/services/img/aew.-collision.-2026.12.16.-tbs.-1080p.-web.-hfr.-avchd-sc-sdh",
+      "possibleEventIds": [
+        "auto:aew:2026-12-16:dynamite",
+        "official:aew:2026-12-16:collision"
       ],
       "confidence": "candidatura por título e data; reprodução e direitos não verificados",
       "review": "pendente",
