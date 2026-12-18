@@ -18250,6 +18250,25 @@
       "possibleEventIds": []
     },
     {
+      "videoId": "17871922858647",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17871922858647",
+      "title": "View",
+      "duration": "1:51",
+      "durationSeconds": 111,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-18T18:30:02Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/i?r=BDFSTM1h2o92P_v-s8DgGlgY1OzpgruU13rpPxN-w4Hz4ZvGaDaQimxHCX90vvFzTaA&fn=external_8",
+      "context": "1:51:00Playback will start in 0 secAEW Collision 12.12.20260 views",
+      "origin": "okru-wwe-vlog",
+      "sourceProfiles": [
+        "okru-wwe-vlog"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
       "videoId": "17874591156774",
       "platform": "okru",
       "url": "https://ok.ru/video/17874591156774",
