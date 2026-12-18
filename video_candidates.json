@@ -18269,6 +18269,25 @@
       "possibleEventIds": []
     },
     {
+      "videoId": "17872632941207",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17872632941207",
+      "title": "View",
+      "duration": "1:02",
+      "durationSeconds": 62,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-18T20:35:02Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/i?r=BDFSTM1h2o92P_v-s8DgGlgY_oVJQ6VroN2cCh-9Uy3BOy8rMyUKWPC0Bk2IWvfwQyU&fn=external_8",
+      "context": "1:02:00Playback will start in 0 secLucha Libre AAA 12.12.20260 views",
+      "origin": "okru-wwe-vlog",
+      "sourceProfiles": [
+        "okru-wwe-vlog"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
       "videoId": "17874591156774",
       "platform": "okru",
       "url": "https://ok.ru/video/17874591156774",
