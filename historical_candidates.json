@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-18T05:34:28.386421+00:00",
-  "cursor": 23,
+  "generatedAt": "2026-12-18T12:58:09.599327+00:00",
+  "cursor": 24,
   "done": [
     "njpw|1989",
     "njpw|1990",
@@ -24,14 +24,15 @@
     "njpw|2008",
     "njpw|2009",
     "njpw|2011",
-    "njpw|2012"
+    "njpw|2012",
+    "njpw|2013"
   ],
   "progress": {
-    "processed": 23,
+    "processed": 24,
     "total": 104,
     "lastGroup": [
       "njpw",
-      "2012"
+      "2013"
     ]
   },
   "warnings": [],
@@ -658,12 +659,61 @@
       "title": "Fantastica Mania",
       "company": "njpw",
       "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2013-11-09|power struggle",
+      "date": "2013-11-09",
+      "title": "Power Struggle",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2013-10-14|king of pro wrestling",
+      "date": "2013-10-14",
+      "title": "King of Pro-Wrestling",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2013-09-29|destruction",
+      "date": "2013-09-29",
+      "title": "Destruction",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2013-06-22|dominion 6 22",
+      "date": "2013-06-22",
+      "title": "Dominion 6.22",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2013-05-03|wrestling dontaku",
+      "date": "2013-05-03",
+      "title": "Wrestling Dontaku",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2013-04-07|invasion attack",
+      "date": "2013-04-07",
+      "title": "Invasion Attack",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2013-02-10|the new beginning",
+      "date": "2013-02-10",
+      "title": "The New Beginning",
+      "company": "njpw",
+      "candidates": []
     }
   ],
   "references": [],
   "dailyPages": {
     "njpw_fan": 7,
-    "SenorLARIATO": 6,
+    "SenorLARIATO": 1,
     "lapida_ph": 6,
     "braunnnie": 6
   },
@@ -4909,6 +4959,240 @@
         "origin": "Dailymotion SenorLARIATO",
         "duration": 801,
         "scope": "match"
+      },
+      {
+        "title": "01. Yoshinobu Kanemaru vs Harlem Bravado - (NOAH 01/22/12)",
+        "url": "https://www.dailymotion.com/video/xo40vl",
+        "platform": "dailymotion",
+        "videoId": "xo40vl",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 456,
+        "scope": "match"
+      },
+      {
+        "title": "07. Shiozaki & Taniguchi vs Kobashi & Morishima - (NOAH 01/15/12)",
+        "url": "https://www.dailymotion.com/video/xnvpde",
+        "platform": "dailymotion",
+        "videoId": "xnvpde",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1866,
+        "scope": "match"
+      },
+      {
+        "title": "06. Takashi Sugiura vs Mohammed Yone - (NOAH 01/15/12)",
+        "url": "https://www.dailymotion.com/video/xnvp34",
+        "platform": "dailymotion",
+        "videoId": "xnvp34",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 913,
+        "scope": "match"
+      },
+      {
+        "title": "05. Akiyama & Saito vs Sasaki & Sano - (NOAH 01/15/12)",
+        "url": "https://www.dailymotion.com/video/xnvoxl",
+        "platform": "dailymotion",
+        "videoId": "xnvoxl",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1128,
+        "scope": "match"
+      },
+      {
+        "title": "04. Suzuki & Aoki vs Nakajima & Kajiwara - (NOAH 01/15/12)",
+        "url": "https://www.dailymotion.com/video/xnvor3",
+        "platform": "dailymotion",
+        "videoId": "xnvor3",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1304,
+        "scope": "match"
+      },
+      {
+        "title": "03. Yoshinobu Kanemaru vs Lancelot Bravado - (NOAH 01/15/12)",
+        "url": "https://www.dailymotion.com/video/xnvoiz",
+        "platform": "dailymotion",
+        "videoId": "xnvoiz",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 398,
+        "scope": "match"
+      },
+      {
+        "title": "02. Taiji Ishimori vs Genba Hirayanagi - (NOAH 01/15/12)",
+        "url": "https://www.dailymotion.com/video/xnvog0",
+        "platform": "dailymotion",
+        "videoId": "xnvog0",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 440,
+        "scope": "match"
+      },
+      {
+        "title": "01. Marufuji & Marvin vs Kondo & Yamato - (NOAH 01/15/12)",
+        "url": "https://www.dailymotion.com/video/xnvod9",
+        "platform": "dailymotion",
+        "videoId": "xnvod9",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1210,
+        "scope": "match"
+      },
+      {
+        "title": "07. TENNOZAN - FINAL - (Osaka 12/18/11)",
+        "url": "https://www.dailymotion.com/video/xnv2s7",
+        "platform": "dailymotion",
+        "videoId": "xnv2s7",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1907,
+        "scope": "unknown"
+      },
+      {
+        "title": "06. Marufuji, Kamen & Ebessan vs Tigers Mask, Matsuyama & Takoyakida - (Osaka 12/18/11)",
+        "url": "https://www.dailymotion.com/video/xnv2ia",
+        "platform": "dailymotion",
+        "videoId": "xnv2ia",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 921,
+        "scope": "match"
+      },
+      {
+        "title": "05. Billy Ken, Tsubasa & Ultimate Spider vs Zeus, Bodyguard & Mihara - (Osaka 12/18/11)",
+        "url": "https://www.dailymotion.com/video/xnv2d5",
+        "platform": "dailymotion",
+        "videoId": "xnv2d5",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 866,
+        "scope": "match"
+      },
+      {
+        "title": "04. Masamune, Orochi & HAYATA vs Buffalo, Kotoge, Setoguchi & Ranmaru - (Osaka 12/18/11)",
+        "url": "https://www.dailymotion.com/video/xnv28i",
+        "platform": "dailymotion",
+        "videoId": "xnv28i",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 881,
+        "scope": "match"
+      },
+      {
+        "title": "03. Daisuke Harada vs Hideyoshi - SEMI-FINAL - (Osaka 12/18/11)",
+        "url": "https://www.dailymotion.com/video/xnv21w",
+        "platform": "dailymotion",
+        "videoId": "xnv21w",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1672,
+        "scope": "match"
+      },
+      {
+        "title": "02. Jigsaw vs Kuuga - SEMI-FINAL - (Osaka 12/18/11)",
+        "url": "https://www.dailymotion.com/video/xnv1ts",
+        "platform": "dailymotion",
+        "videoId": "xnv1ts",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 930,
+        "scope": "match"
+      },
+      {
+        "title": "02. Takao Inoue vs DASH Chisako - (Oz 12/18/11)",
+        "url": "https://www.dailymotion.com/video/xnv0qy",
+        "platform": "dailymotion",
+        "videoId": "xnv0qy",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 581,
+        "scope": "match"
+      },
+      {
+        "title": "01. Nao Komatsu vs Sendai Sachiko - (Oz 12/18/11)",
+        "url": "https://www.dailymotion.com/video/xnv0n4",
+        "platform": "dailymotion",
+        "videoId": "xnv0n4",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 845,
+        "scope": "match"
+      },
+      {
+        "title": "Go Shiozaki (c) vs KENTA - (NOAH 11/27/11)",
+        "url": "https://www.dailymotion.com/video/xntt1e",
+        "platform": "dailymotion",
+        "videoId": "xntt1e",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 2691,
+        "scope": "match"
+      },
+      {
+        "title": "Jun Akiyama (c) vs Taiyo Kea - (NOAH 11/27/11)",
+        "url": "https://www.dailymotion.com/video/xntszp",
+        "platform": "dailymotion",
+        "videoId": "xntszp",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 2071,
+        "scope": "match"
+      },
+      {
+        "title": "Katsuhiko Nakajima vs Ricky Marvin - (NOAH 11/27/11)",
+        "url": "https://www.dailymotion.com/video/xntsw1",
+        "platform": "dailymotion",
+        "videoId": "xntsw1",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1795,
+        "scope": "match"
+      },
+      {
+        "title": "Takeshi Morishima vs KENTA - (NOAH 11/20/11)",
+        "url": "https://www.dailymotion.com/video/xnt68f",
+        "platform": "dailymotion",
+        "videoId": "xnt68f",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1869,
+        "scope": "match"
+      },
+      {
+        "title": "Takeshi Morishima vs Jun Akiyama - (NOAH 11/19/11)",
+        "url": "https://www.dailymotion.com/video/xnt5qo",
+        "platform": "dailymotion",
+        "videoId": "xnt5qo",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 806,
+        "scope": "match"
+      },
+      {
+        "title": "Jun Akiyama vs Yoshihiro Takayama - (NOAH 11/05/11)",
+        "url": "https://www.dailymotion.com/video/xnsw51",
+        "platform": "dailymotion",
+        "videoId": "xnsw51",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1268,
+        "scope": "match"
+      },
+      {
+        "title": "Go Shiozaki vs Kotaro Suzuki - (NOAH 11/05/11)",
+        "url": "https://www.dailymotion.com/video/xnsvtq",
+        "platform": "dailymotion",
+        "videoId": "xnsvtq",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1205,
+        "scope": "match"
+      },
+      {
+        "title": "Kensuke Sasaki vs Shuhei Taniguchi - (NOAH 11/05/11)",
+        "url": "https://www.dailymotion.com/video/xnsv6v",
+        "platform": "dailymotion",
+        "videoId": "xnsv6v",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 917,
+        "scope": "match"
+      },
+      {
+        "title": "Go Shiozaki vs Jun Akiyama - (NOAH 11/03/11)",
+        "url": "https://www.dailymotion.com/video/xnsso9",
+        "platform": "dailymotion",
+        "videoId": "xnsso9",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 2539,
+        "scope": "match"
+      },
+      {
+        "title": "KENTA vs Shuhei Taniguchi - (NOAH 11/03/11)",
+        "url": "https://www.dailymotion.com/video/xnss3t",
+        "platform": "dailymotion",
+        "videoId": "xnss3t",
+        "origin": "Dailymotion SenorLARIATO",
+        "duration": 1157,
+        "scope": "match"
       }
     ],
     "lapida_ph": [
@@ -8561,7 +8845,7 @@
       }
     ]
   },
-  "profileCursor": 22,
+  "profileCursor": 23,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -20846,6 +21130,886 @@
           "scope": "unknown"
         }
       ]
+    },
+    "NJPW Power Struggle 2013-11-09": {
+      "at": 1797598685.298224,
+      "items": [
+        {
+          "title": "NJPW Road to Power Struggle 2013 Day 1_2",
+          "url": "https://www.dailymotion.com/video/x16hgbl",
+          "platform": "dailymotion",
+          "videoId": "x16hgbl",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3599,
+          "scope": "unknown"
+        },
+        {
+          "title": "Kazuchika Okada vs Karl Anderson (NJPW Power Struggle 2013)",
+          "url": "https://www.dailymotion.com/video/xb9q4vi",
+          "platform": "dailymotion",
+          "videoId": "xb9q4vi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2567,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Tomohiro Ishii (NJPW Power Struggle 2013)",
+          "url": "https://www.dailymotion.com/video/xb9q80q",
+          "platform": "dailymotion",
+          "videoId": "xb9q80q",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1308,
+          "scope": "match"
+        },
+        {
+          "title": "NJPW Power Struggle 2026 Predictions",
+          "url": "https://www.dailymotion.com/video/xbt154i",
+          "platform": "dailymotion",
+          "videoId": "xbt154i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 228,
+          "scope": "unknown"
+        },
+        {
+          "title": "AJ Styles vs YOSHITATSU: NJPW Power Struggle (11/8/2014)",
+          "url": "https://www.dailymotion.com/video/x9kbwnu",
+          "platform": "dailymotion",
+          "videoId": "x9kbwnu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1496,
+          "scope": "match"
+        },
+        {
+          "title": "Prince Devitt & Bad Luck Fale vs Kota Ibushi & Togi Makabe: NJPW Power Struggle (11/9/2013)",
+          "url": "https://www.dailymotion.com/video/x9hyxww",
+          "platform": "dailymotion",
+          "videoId": "x9hyxww",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1095,
+          "scope": "match"
+        },
+        {
+          "title": "Kenny Omega vs Beretta (NJPW Power Struggle 2017)",
+          "url": "https://www.dailymotion.com/video/xbaduwm",
+          "platform": "dailymotion",
+          "videoId": "xbaduwm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2177,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs SANADA (NJPW Power Struggle 2016)",
+          "url": "https://www.dailymotion.com/video/xbac0oa",
+          "platform": "dailymotion",
+          "videoId": "xbac0oa",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1690,
+          "scope": "match"
+        },
+        {
+          "title": "NJPW Power Struggle 2026 full show today 2part",
+          "url": "https://www.dailymotion.com/video/xbt7j1m",
+          "platform": "dailymotion",
+          "videoId": "xbt7j1m",
+          "origin": "Dailymotion pesquisa",
+          "duration": 6832,
+          "scope": "show"
+        },
+        {
+          "title": "Tomohiro Ishii vs KENTA (NJPW Power Struggle 2019)",
+          "url": "https://www.dailymotion.com/video/xbadx4y",
+          "platform": "dailymotion",
+          "videoId": "xbadx4y",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1834,
+          "scope": "match"
+        },
+        {
+          "title": "NJPW Power Struggle 2026 full show today 1part",
+          "url": "https://www.dailymotion.com/video/xbt731e",
+          "platform": "dailymotion",
+          "videoId": "xbt731e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 7159,
+          "scope": "show"
+        },
+        {
+          "title": "Will Ospreay vs BUSHI (NJPW Power Struggle 2019)",
+          "url": "https://www.dailymotion.com/video/xbadzla",
+          "platform": "dailymotion",
+          "videoId": "xbadzla",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2048,
+          "scope": "match"
+        },
+        {
+          "title": "Masato Tanaka vs Hirooki Goto (NJPW Power Struggle 2011)",
+          "url": "https://www.dailymotion.com/video/xb9pqz6",
+          "platform": "dailymotion",
+          "videoId": "xb9pqz6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 740,
+          "scope": "match"
+        },
+        {
+          "title": "Tomohiro Ishii vs Tomoaki Honma (NJPW Power Struggle 2015)",
+          "url": "https://www.dailymotion.com/video/xbabsaq",
+          "platform": "dailymotion",
+          "videoId": "xbabsaq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1617,
+          "scope": "match"
+        },
+        {
+          "title": "Shinsuke Nakamura vs Karl Anderson (NJPW Power Struggle 2015)",
+          "url": "https://www.dailymotion.com/video/xbabm6m",
+          "platform": "dailymotion",
+          "videoId": "xbabm6m",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2767,
+          "scope": "match"
+        },
+        {
+          "title": "Tomohiro Ishii vs Yuji Nagata (NJPW Power Struggle 2011)",
+          "url": "https://www.dailymotion.com/video/xb9pvmm",
+          "platform": "dailymotion",
+          "videoId": "xb9pvmm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 776,
+          "scope": "match"
+        },
+        {
+          "title": "NJPW Road to Power Struggle Night 9 Part 5",
+          "url": "https://www.dailymotion.com/video/x16xn1x",
+          "platform": "dailymotion",
+          "videoId": "x16xn1x",
+          "origin": "Dailymotion pesquisa",
+          "duration": 32,
+          "scope": "unknown"
+        },
+        {
+          "title": "Tomohiro Ishii vs Minoru Suzuki (NJPW Power Struggle 2018)",
+          "url": "https://www.dailymotion.com/video/xbadvx6",
+          "platform": "dailymotion",
+          "videoId": "xbadvx6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1551,
+          "scope": "match"
+        },
+        {
+          "title": "Prince Devitt vs Taka Michinoku (NJPW Power Struggle 2011)",
+          "url": "https://www.dailymotion.com/video/xb9pttm",
+          "platform": "dailymotion",
+          "videoId": "xb9pttm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1025,
+          "scope": "match"
+        }
+      ]
+    },
+    "NJPW King of Pro-Wrestling 2013-10-14": {
+      "at": 1797598685.298224,
+      "items": [
+        {
+          "title": "NJPW KING OF PRO WRESTLING PART 1",
+          "url": "https://www.dailymotion.com/video/x4x0b4t",
+          "platform": "dailymotion",
+          "videoId": "x4x0b4t",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1584,
+          "scope": "unknown"
+        },
+        {
+          "title": "Shinsuke Nakamura vs Naomichi Marufuji (NJPW King Of Pro-Wrestling 2013)",
+          "url": "https://www.dailymotion.com/video/xb8j9oa",
+          "platform": "dailymotion",
+          "videoId": "xb8j9oa",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1536,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Hiroshi Tanahashi (NJPW King Of Pro-Wrestling 2013)",
+          "url": "https://www.dailymotion.com/video/xb8j9oi",
+          "platform": "dailymotion",
+          "videoId": "xb8j9oi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3530,
+          "scope": "match"
+        },
+        {
+          "title": "Tomohiro Ishii vs Katsuyori Shibata (NJPW King Of Pro-Wrestling 2013)",
+          "url": "https://www.dailymotion.com/video/xb8j9oe",
+          "platform": "dailymotion",
+          "videoId": "xb8j9oe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1107,
+          "scope": "match"
+        },
+        {
+          "title": "Sareee vs Syuri (NJPW King Of Pro-Wrestling 2025)",
+          "url": "https://www.dailymotion.com/video/xb9pdzq",
+          "platform": "dailymotion",
+          "videoId": "xb9pdzq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1572,
+          "scope": "match"
+        },
+        {
+          "title": "AJ Styles vs Kazuchika Okada: NJPW King of Pro-Wrestling (10/12/2015)",
+          "url": "https://www.dailymotion.com/video/x9jdshq",
+          "platform": "dailymotion",
+          "videoId": "x9jdshq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3012,
+          "scope": "match"
+        },
+        {
+          "title": "Chaos Vs Suzuki Gun NJPW King Of Pro-Wrestling 2018",
+          "url": "https://www.dailymotion.com/video/x6vhyw2",
+          "platform": "dailymotion",
+          "videoId": "x6vhyw2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1164,
+          "scope": "match"
+        },
+        {
+          "title": "AJ Styles vs Hiroshi Tanahashi: NJPW King of Pro-Wrestling (10/13/2014)",
+          "url": "https://www.dailymotion.com/video/x9kcay0",
+          "platform": "dailymotion",
+          "videoId": "x9kcay0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4340,
+          "scope": "match"
+        },
+        {
+          "title": "KUSHIDA vs Will Ospreay (NJPW King Of Pro-Wrestling 2017)",
+          "url": "https://www.dailymotion.com/video/xb9327i",
+          "platform": "dailymotion",
+          "videoId": "xb9327i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1494,
+          "scope": "match"
+        },
+        {
+          "title": "Will Ospreay vs El Phantasmo (New Japan Pro Wrestling NJPW King Of Pro-Wrestling 2019)",
+          "url": "https://www.dailymotion.com/video/xb94742",
+          "platform": "dailymotion",
+          "videoId": "xb94742",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2200,
+          "scope": "match"
+        },
+        {
+          "title": "Hirooki Goto vs Kenny Omega (NJPW King Of Pro-Wrestling 2016)",
+          "url": "https://www.dailymotion.com/video/xb92oly",
+          "platform": "dailymotion",
+          "videoId": "xb92oly",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1931,
+          "scope": "match"
+        },
+        {
+          "title": "Hirooki Goto vs David Finlay (NJPW King Of Pro-Wrestling 2024)",
+          "url": "https://www.dailymotion.com/video/xb94jey",
+          "platform": "dailymotion",
+          "videoId": "xb94jey",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2058,
+          "scope": "match"
+        },
+        {
+          "title": "EVIL vs. Zack Sabre Jr. NJPW King Of Pro-Wrestling 2018",
+          "url": "https://www.dailymotion.com/video/x6vi6jo",
+          "platform": "dailymotion",
+          "videoId": "x6vi6jo",
+          "origin": "Dailymotion pesquisa",
+          "duration": 807,
+          "scope": "match"
+        },
+        {
+          "title": "Yota Tsuji vs Gabe Kidd (NJPW King Of Pro-Wrestling 2025)",
+          "url": "https://www.dailymotion.com/video/xb9g34e",
+          "platform": "dailymotion",
+          "videoId": "xb9g34e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2481,
+          "scope": "match"
+        },
+        {
+          "title": "Tomohiro Ishii vs Tetsuya Naito (NJPW King Of Pro-Wrestling 2017)",
+          "url": "https://www.dailymotion.com/video/xb9327m",
+          "platform": "dailymotion",
+          "videoId": "xb9327m",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2214,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs. Naomichi Marufuji (NJPW King Of Pro-Wrestling 2016)",
+          "url": "https://www.dailymotion.com/video/xav7lrq",
+          "platform": "dailymotion",
+          "videoId": "xav7lrq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2560,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs AJ Styles (NJPW King Of Pro-Wrestling 2014)",
+          "url": "https://www.dailymotion.com/video/xb8jqfe",
+          "platform": "dailymotion",
+          "videoId": "xb8jqfe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4340,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs AJ Styles (NJPW King Of Pro-Wrestling 2015)",
+          "url": "https://www.dailymotion.com/video/xb8kqc2",
+          "platform": "dailymotion",
+          "videoId": "xb8kqc2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3012,
+          "scope": "match"
+        }
+      ]
+    },
+    "NJPW Destruction 2013-09-29": {
+      "at": 1797598685.298224,
+      "items": [
+        {
+          "title": "Prince Devitt vs Hiroshi Tanahashi: NJPW Destruction (9/29/2013)",
+          "url": "https://www.dailymotion.com/video/x9hyxws",
+          "platform": "dailymotion",
+          "videoId": "x9hyxws",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1193,
+          "scope": "match"
+        },
+        {
+          "title": "Prince Devitt vs. Hiroshi Tanahashi – NJPW Destruction (9/29/2013)",
+          "url": "https://www.dailymotion.com/video/x9w5c8c",
+          "platform": "dailymotion",
+          "videoId": "x9w5c8c",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1193,
+          "scope": "match"
+        },
+        {
+          "title": "Tetsuya Naito vs Masato Tanaka (NJPW Destruction 2013)",
+          "url": "https://www.dailymotion.com/video/xbobn32",
+          "platform": "dailymotion",
+          "videoId": "xbobn32",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1641,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Satoshi Kojima (NJPW Destruction 2013)",
+          "url": "https://www.dailymotion.com/video/xboblsu",
+          "platform": "dailymotion",
+          "videoId": "xboblsu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2805,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Prince Devitt (NJPW Destruction 2013)",
+          "url": "https://www.dailymotion.com/video/xbobnui",
+          "platform": "dailymotion",
+          "videoId": "xbobnui",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1193,
+          "scope": "match"
+        },
+        {
+          "title": "Concert 2013-09-29",
+          "url": "https://www.dailymotion.com/video/x19h9b2",
+          "platform": "dailymotion",
+          "videoId": "x19h9b2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1311,
+          "scope": "unknown"
+        },
+        {
+          "title": "SHBA   29 09 2013",
+          "url": "https://www.dailymotion.com/video/x32jh9d",
+          "platform": "dailymotion",
+          "videoId": "x32jh9d",
+          "origin": "Dailymotion pesquisa",
+          "duration": 70,
+          "scope": "unknown"
+        },
+        {
+          "title": "NJPW Destruction Review | The Truepenny Show Podcast",
+          "url": "https://www.dailymotion.com/video/x6lswqa",
+          "platform": "dailymotion",
+          "videoId": "x6lswqa",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4587,
+          "scope": "unknown"
+        },
+        {
+          "title": "2013-09-29 VAFCP - Pleslin",
+          "url": "https://www.dailymotion.com/video/x15cacc",
+          "platform": "dailymotion",
+          "videoId": "x15cacc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 158,
+          "scope": "unknown"
+        },
+        {
+          "title": "Shinsuke Nakamura vs Hiroshi Tanahashi (NJPW Destruction 2009)",
+          "url": "https://www.dailymotion.com/video/xbobtrm",
+          "platform": "dailymotion",
+          "videoId": "xbobtrm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2110,
+          "scope": "match"
+        },
+        {
+          "title": "Togi Makabe vs Satoshi Kojima (NJPW Destruction 2010)",
+          "url": "https://www.dailymotion.com/video/xbobsjy",
+          "platform": "dailymotion",
+          "videoId": "xbobsjy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1796,
+          "scope": "match"
+        },
+        {
+          "title": "Dave Meltzer on 'NJPW Destruction in Kobe 2014'",
+          "url": "https://www.dailymotion.com/video/x26ejj2",
+          "platform": "dailymotion",
+          "videoId": "x26ejj2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 954,
+          "scope": "unknown"
+        },
+        {
+          "title": "Hiroyoshi Tenzan vs Takashi Iizuka (NJPW Destruction 2008)",
+          "url": "https://www.dailymotion.com/video/xbobzgi",
+          "platform": "dailymotion",
+          "videoId": "xbobzgi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1790,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Tetsuya Naito (NJPW Destruction 2011)",
+          "url": "https://www.dailymotion.com/video/xbobqgq",
+          "platform": "dailymotion",
+          "videoId": "xbobqgq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3320,
+          "scope": "match"
+        },
+        {
+          "title": "Keiji Muto vs Shinsuke Nakamura (NJPW Destruction 2008)",
+          "url": "https://www.dailymotion.com/video/xbobxzy",
+          "platform": "dailymotion",
+          "videoId": "xbobxzy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1514,
+          "scope": "match"
+        },
+        {
+          "title": "NJPW Survivor Theme 2013",
+          "url": "https://www.dailymotion.com/video/x1738mi",
+          "platform": "dailymotion",
+          "videoId": "x1738mi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 204,
+          "scope": "unknown"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Hirooki Goto (NJPW Destruction 2007)",
+          "url": "https://www.dailymotion.com/video/xboc052",
+          "platform": "dailymotion",
+          "videoId": "xboc052",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2639,
+          "scope": "match"
+        },
+        {
+          "title": "Adam Cole entrance at NJPW Destruction in Hiroshima",
+          "url": "https://www.dailymotion.com/video/x4vhf1s",
+          "platform": "dailymotion",
+          "videoId": "x4vhf1s",
+          "origin": "Dailymotion pesquisa",
+          "duration": 78,
+          "scope": "unknown"
+        },
+        {
+          "title": "L'EQUIPE DU DIMANCHE 29/09/2013",
+          "url": "https://www.dailymotion.com/video/x15cydv",
+          "platform": "dailymotion",
+          "videoId": "x15cydv",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3002,
+          "scope": "unknown"
+        },
+        {
+          "title": "Γεγονότα 20:30 29-09-2013",
+          "url": "https://www.dailymotion.com/video/x15dk24",
+          "platform": "dailymotion",
+          "videoId": "x15dk24",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4726,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "NJPW Dominion 6.22 2013-06-22": {
+      "at": 1797598685.298224,
+      "items": [
+        {
+          "title": "Hiroshi Tanahashi vs Prince Devitt (NJPW Dominion 6.22)",
+          "url": "https://www.dailymotion.com/video/xbsho5i",
+          "platform": "dailymotion",
+          "videoId": "xbsho5i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1356,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Togi Makabe (NJPW Dominion 6.22)",
+          "url": "https://www.dailymotion.com/video/xbshny6",
+          "platform": "dailymotion",
+          "videoId": "xbshny6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2493,
+          "scope": "match"
+        },
+        {
+          "title": "Hirooki Goto vs Katsuyori Shibata (NJPW Dominion 6.22)",
+          "url": "https://www.dailymotion.com/video/xbshoba",
+          "platform": "dailymotion",
+          "videoId": "xbshoba",
+          "origin": "Dailymotion pesquisa",
+          "duration": 901,
+          "scope": "match"
+        },
+        {
+          "title": "Shinsuke Nakamura, Tomohiro Ishii vs Minoru Suzuki, Shelton Benjamin (NJPW Dominion 6.22)",
+          "url": "https://www.dailymotion.com/video/xbshoq2",
+          "platform": "dailymotion",
+          "videoId": "xbshoq2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1130,
+          "scope": "match"
+        },
+        {
+          "title": "Prince Devitt vs. Hiroshi Tanahashi – NJPW Dominion (6/22/2013)",
+          "url": "https://www.dailymotion.com/video/x9w196g",
+          "platform": "dailymotion",
+          "videoId": "x9w196g",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1356,
+          "scope": "match"
+        },
+        {
+          "title": "Prince Devitt vs Hiroshi Tanahashi: NJPW Dominion (6/22/2013)",
+          "url": "https://www.dailymotion.com/video/x9iacqm",
+          "platform": "dailymotion",
+          "videoId": "x9iacqm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1356,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Hiroshi Tanahashi (NJPW Dominion 6.16)",
+          "url": "https://www.dailymotion.com/video/xbshngi",
+          "platform": "dailymotion",
+          "videoId": "xbshngi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3512,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Hirooki Goto (NJPW Dominion 6.18)",
+          "url": "https://www.dailymotion.com/video/xbs8z5q",
+          "platform": "dailymotion",
+          "videoId": "xbs8z5q",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3295,
+          "scope": "match"
+        },
+        {
+          "title": "Manabu Nakanishi vs Hiroshi Tanahashi (NJPW Dominion 6.20)",
+          "url": "https://www.dailymotion.com/video/xbs8sca",
+          "platform": "dailymotion",
+          "videoId": "xbs8sca",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2703,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada Vs Chris Jericho - NJPW dominion 2019",
+          "url": "https://www.dailymotion.com/video/x7an454",
+          "platform": "dailymotion",
+          "videoId": "x7an454",
+          "origin": "Dailymotion pesquisa",
+          "duration": 100,
+          "scope": "match"
+        },
+        {
+          "title": "Prince Devitt vs Naomichi Marufuji (NJPW Dominion 6.19)",
+          "url": "https://www.dailymotion.com/video/xbs8yjq",
+          "platform": "dailymotion",
+          "videoId": "xbs8yjq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1416,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Toru Yano (NJPW Dominion 6.19)",
+          "url": "https://www.dailymotion.com/video/xbs8yci",
+          "platform": "dailymotion",
+          "videoId": "xbs8yci",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1325,
+          "scope": "match"
+        },
+        {
+          "title": "Jon Moxley(Dean Ambrose) Vs Shota Umino - NJPW Dominion 2019",
+          "url": "https://www.dailymotion.com/video/x7amt5y",
+          "platform": "dailymotion",
+          "videoId": "x7amt5y",
+          "origin": "Dailymotion pesquisa",
+          "duration": 100,
+          "scope": "match"
+        },
+        {
+          "title": "Dragon Lee vs. Will Ospreay:  NJPW Dominion (6/9/2019)",
+          "url": "https://www.dailymotion.com/video/x9lykqe",
+          "platform": "dailymotion",
+          "videoId": "x9lykqe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1689,
+          "scope": "match"
+        },
+        {
+          "title": "NJPW Dominion 6.9 in Osaka-jo Hall | movie | 2019 | Official Featurette",
+          "url": "https://www.dailymotion.com/video/x8i2cts",
+          "platform": "dailymotion",
+          "videoId": "x8i2cts",
+          "origin": "Dailymotion pesquisa",
+          "duration": 116,
+          "scope": "unknown"
+        },
+        {
+          "title": "Alex Shelley, KUSHIDA vs Nick Jackson, Matt Jackson (NJPW Dominion 6.21)",
+          "url": "https://www.dailymotion.com/video/xbshpfe",
+          "platform": "dailymotion",
+          "videoId": "xbshpfe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1573,
+          "scope": "match"
+        },
+        {
+          "title": "SANADA vs Yota Tsuji (NJPW Dominion 6.4 In Osaka-Jo Hall)",
+          "url": "https://www.dailymotion.com/video/xbsy0yu",
+          "platform": "dailymotion",
+          "videoId": "xbsy0yu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2982,
+          "scope": "match"
+        },
+        {
+          "title": "AP 90 - 22-06-2013",
+          "url": "https://www.dailymotion.com/video/x115bax",
+          "platform": "dailymotion",
+          "videoId": "x115bax",
+          "origin": "Dailymotion pesquisa",
+          "duration": 92,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "NJPW Wrestling Dontaku 2013-05-03": {
+      "at": 1797598685.298224,
+      "items": [
+        {
+          "title": "Hiroshi Tanahashi vs. Karl Anderson – NJPW Wrestling Dontaku (5/3/2013)",
+          "url": "https://www.dailymotion.com/video/x9w196e",
+          "platform": "dailymotion",
+          "videoId": "x9w196e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1132,
+          "scope": "match"
+        },
+        {
+          "title": "Takashi Iizuka vs Yuji Nagata (NJPW Wrestling Dontaku 2009)",
+          "url": "https://www.dailymotion.com/video/xbyumkm",
+          "platform": "dailymotion",
+          "videoId": "xbyumkm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1643,
+          "scope": "match"
+        },
+        {
+          "title": "Will Ospreay vs Shingo Takagi (NJPW Wrestling Dontaku 2021)",
+          "url": "https://www.dailymotion.com/video/xbs8o7a",
+          "platform": "dailymotion",
+          "videoId": "xbs8o7a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4337,
+          "scope": "match"
+        },
+        {
+          "title": "Tomohiro Ishii vs Tetsuya Naito (NJPW Wrestling Dontaku 2016)",
+          "url": "https://www.dailymotion.com/video/xbru41y",
+          "platform": "dailymotion",
+          "videoId": "xbru41y",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3601,
+          "scope": "match"
+        },
+        {
+          "title": "Tomohiro Ishii vs Tomoaki Honma (NJPW Wrestling Dontaku 2014)",
+          "url": "https://www.dailymotion.com/video/xbru3ka",
+          "platform": "dailymotion",
+          "videoId": "xbru3ka",
+          "origin": "Dailymotion pesquisa",
+          "duration": 982,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Hirooki Goto (NJPW Wrestling Dontaku 2009)",
+          "url": "https://www.dailymotion.com/video/xbyuloa",
+          "platform": "dailymotion",
+          "videoId": "xbyuloa",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2553,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Tetsuya Naito (NJPW Wrestling Dontaku 2022)",
+          "url": "https://www.dailymotion.com/video/xbs8ov2",
+          "platform": "dailymotion",
+          "videoId": "xbs8ov2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4306,
+          "scope": "match"
+        },
+        {
+          "title": "Tomohiro Ishii vs Kenny Omega (NJPW Wrestling Dontaku 2017)",
+          "url": "https://www.dailymotion.com/video/xbru4r6",
+          "platform": "dailymotion",
+          "videoId": "xbru4r6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1877,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Tomohiro Ishii (NJPW Wrestling Dontaku 2022)",
+          "url": "https://www.dailymotion.com/video/xbs8pdy",
+          "platform": "dailymotion",
+          "videoId": "xbs8pdy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2205,
+          "scope": "match"
+        },
+        {
+          "title": "Tomohiro Ishii vs EVIL (NJPW Wrestling Dontaku 2019 - Tag 2)",
+          "url": "https://www.dailymotion.com/video/xbs8nd6",
+          "platform": "dailymotion",
+          "videoId": "xbs8nd6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1951,
+          "scope": "match"
+        },
+        {
+          "title": "Will Ospreay vs KUSHIDA (NJPW Wrestling Dontaku 2018 - Tag 2)",
+          "url": "https://www.dailymotion.com/video/xbs8mn2",
+          "platform": "dailymotion",
+          "videoId": "xbs8mn2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2169,
+          "scope": "match"
+        },
+        {
+          "title": "Bullet Club Attack: NJPW Wrestling Dontaku 2022 (5/1/2022)",
+          "url": "https://www.dailymotion.com/video/x9xe5ne",
+          "platform": "dailymotion",
+          "videoId": "x9xe5ne",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1524,
+          "scope": "unknown"
+        },
+        {
+          "title": "Hirooki Goto vs Callum Newman (NJPW Wrestling Dontaku 2025 - Tag 2)",
+          "url": "https://www.dailymotion.com/video/xbs8qpy",
+          "platform": "dailymotion",
+          "videoId": "xbs8qpy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3180,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Hirooki Goto (NJPW 40th Anniversary ~ Wrestling Dontaku 2012)",
+          "url": "https://www.dailymotion.com/video/xbru2o6",
+          "platform": "dailymotion",
+          "videoId": "xbru2o6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2870,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Hiroshi Tanahashi (NJPW Wrestling Dontaku 2018 - Tag 2)",
+          "url": "https://www.dailymotion.com/video/xbru53y",
+          "platform": "dailymotion",
+          "videoId": "xbru53y",
+          "origin": "Dailymotion pesquisa",
+          "duration": 5049,
+          "scope": "match"
+        },
+        {
+          "title": "Will Ospreay vs. Shingo Takagi: NJPW Wrestling Dontaku (5/4/2021)",
+          "url": "https://www.dailymotion.com/video/x9kqer2",
+          "platform": "dailymotion",
+          "videoId": "x9kqer2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4337,
+          "scope": "match"
+        },
+        {
+          "title": "Shingo Takagi vs Gabe Kidd (NJPW Wrestling Dontaku 2024 - Tag 2)",
+          "url": "https://www.dailymotion.com/video/xbs8pqu",
+          "platform": "dailymotion",
+          "videoId": "xbs8pqu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1995,
+          "scope": "match"
+        },
+        {
+          "title": "Dragon Lee vs Taiji Ishimori (NJPW Wrestling Dontaku 2019 - Tag 1)",
+          "url": "https://www.dailymotion.com/video/xbs8nrm",
+          "platform": "dailymotion",
+          "videoId": "xbs8nrm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2970,
+          "scope": "match"
+        },
+        {
+          "title": "Kenny Omega vs. Tomohiro Ishii: NJPW Wrestling Dontaku (5/3/2017)",
+          "url": "https://www.dailymotion.com/video/x9l3e2o",
+          "platform": "dailymotion",
+          "videoId": "x9l3e2o",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1877,
+          "scope": "match"
+        },
+        {
+          "title": "AJ Styles vs. Kazuchika Okada: NJPW Wrestling Dontaku (5/3/2014)",
+          "url": "https://www.dailymotion.com/video/x9knbj2",
+          "platform": "dailymotion",
+          "videoId": "x9knbj2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2468,
+          "scope": "match"
+        }
+      ]
     }
   },
   "dailySearchCursor": {
@@ -20869,7 +22033,8 @@
     "njpw|2008": 5,
     "njpw|2009": 5,
     "njpw|2011": 0,
-    "njpw|2012": 5
+    "njpw|2012": 5,
+    "njpw|2013": 5
   },
   "individualCandidates": [
     {
@@ -25631,6 +26796,240 @@
       "videoId": "xo410i",
       "origin": "Dailymotion SenorLARIATO",
       "duration": 801,
+      "scope": "match"
+    },
+    {
+      "title": "01. Yoshinobu Kanemaru vs Harlem Bravado - (NOAH 01/22/12)",
+      "url": "https://www.dailymotion.com/video/xo40vl",
+      "platform": "dailymotion",
+      "videoId": "xo40vl",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 456,
+      "scope": "match"
+    },
+    {
+      "title": "07. Shiozaki & Taniguchi vs Kobashi & Morishima - (NOAH 01/15/12)",
+      "url": "https://www.dailymotion.com/video/xnvpde",
+      "platform": "dailymotion",
+      "videoId": "xnvpde",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1866,
+      "scope": "match"
+    },
+    {
+      "title": "06. Takashi Sugiura vs Mohammed Yone - (NOAH 01/15/12)",
+      "url": "https://www.dailymotion.com/video/xnvp34",
+      "platform": "dailymotion",
+      "videoId": "xnvp34",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 913,
+      "scope": "match"
+    },
+    {
+      "title": "05. Akiyama & Saito vs Sasaki & Sano - (NOAH 01/15/12)",
+      "url": "https://www.dailymotion.com/video/xnvoxl",
+      "platform": "dailymotion",
+      "videoId": "xnvoxl",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1128,
+      "scope": "match"
+    },
+    {
+      "title": "04. Suzuki & Aoki vs Nakajima & Kajiwara - (NOAH 01/15/12)",
+      "url": "https://www.dailymotion.com/video/xnvor3",
+      "platform": "dailymotion",
+      "videoId": "xnvor3",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1304,
+      "scope": "match"
+    },
+    {
+      "title": "03. Yoshinobu Kanemaru vs Lancelot Bravado - (NOAH 01/15/12)",
+      "url": "https://www.dailymotion.com/video/xnvoiz",
+      "platform": "dailymotion",
+      "videoId": "xnvoiz",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 398,
+      "scope": "match"
+    },
+    {
+      "title": "02. Taiji Ishimori vs Genba Hirayanagi - (NOAH 01/15/12)",
+      "url": "https://www.dailymotion.com/video/xnvog0",
+      "platform": "dailymotion",
+      "videoId": "xnvog0",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 440,
+      "scope": "match"
+    },
+    {
+      "title": "01. Marufuji & Marvin vs Kondo & Yamato - (NOAH 01/15/12)",
+      "url": "https://www.dailymotion.com/video/xnvod9",
+      "platform": "dailymotion",
+      "videoId": "xnvod9",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1210,
+      "scope": "match"
+    },
+    {
+      "title": "07. TENNOZAN - FINAL - (Osaka 12/18/11)",
+      "url": "https://www.dailymotion.com/video/xnv2s7",
+      "platform": "dailymotion",
+      "videoId": "xnv2s7",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1907,
+      "scope": "unknown"
+    },
+    {
+      "title": "06. Marufuji, Kamen & Ebessan vs Tigers Mask, Matsuyama & Takoyakida - (Osaka 12/18/11)",
+      "url": "https://www.dailymotion.com/video/xnv2ia",
+      "platform": "dailymotion",
+      "videoId": "xnv2ia",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 921,
+      "scope": "match"
+    },
+    {
+      "title": "05. Billy Ken, Tsubasa & Ultimate Spider vs Zeus, Bodyguard & Mihara - (Osaka 12/18/11)",
+      "url": "https://www.dailymotion.com/video/xnv2d5",
+      "platform": "dailymotion",
+      "videoId": "xnv2d5",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 866,
+      "scope": "match"
+    },
+    {
+      "title": "04. Masamune, Orochi & HAYATA vs Buffalo, Kotoge, Setoguchi & Ranmaru - (Osaka 12/18/11)",
+      "url": "https://www.dailymotion.com/video/xnv28i",
+      "platform": "dailymotion",
+      "videoId": "xnv28i",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 881,
+      "scope": "match"
+    },
+    {
+      "title": "03. Daisuke Harada vs Hideyoshi - SEMI-FINAL - (Osaka 12/18/11)",
+      "url": "https://www.dailymotion.com/video/xnv21w",
+      "platform": "dailymotion",
+      "videoId": "xnv21w",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1672,
+      "scope": "match"
+    },
+    {
+      "title": "02. Jigsaw vs Kuuga - SEMI-FINAL - (Osaka 12/18/11)",
+      "url": "https://www.dailymotion.com/video/xnv1ts",
+      "platform": "dailymotion",
+      "videoId": "xnv1ts",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 930,
+      "scope": "match"
+    },
+    {
+      "title": "02. Takao Inoue vs DASH Chisako - (Oz 12/18/11)",
+      "url": "https://www.dailymotion.com/video/xnv0qy",
+      "platform": "dailymotion",
+      "videoId": "xnv0qy",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 581,
+      "scope": "match"
+    },
+    {
+      "title": "01. Nao Komatsu vs Sendai Sachiko - (Oz 12/18/11)",
+      "url": "https://www.dailymotion.com/video/xnv0n4",
+      "platform": "dailymotion",
+      "videoId": "xnv0n4",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 845,
+      "scope": "match"
+    },
+    {
+      "title": "Go Shiozaki (c) vs KENTA - (NOAH 11/27/11)",
+      "url": "https://www.dailymotion.com/video/xntt1e",
+      "platform": "dailymotion",
+      "videoId": "xntt1e",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 2691,
+      "scope": "match"
+    },
+    {
+      "title": "Jun Akiyama (c) vs Taiyo Kea - (NOAH 11/27/11)",
+      "url": "https://www.dailymotion.com/video/xntszp",
+      "platform": "dailymotion",
+      "videoId": "xntszp",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 2071,
+      "scope": "match"
+    },
+    {
+      "title": "Katsuhiko Nakajima vs Ricky Marvin - (NOAH 11/27/11)",
+      "url": "https://www.dailymotion.com/video/xntsw1",
+      "platform": "dailymotion",
+      "videoId": "xntsw1",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1795,
+      "scope": "match"
+    },
+    {
+      "title": "Takeshi Morishima vs KENTA - (NOAH 11/20/11)",
+      "url": "https://www.dailymotion.com/video/xnt68f",
+      "platform": "dailymotion",
+      "videoId": "xnt68f",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1869,
+      "scope": "match"
+    },
+    {
+      "title": "Takeshi Morishima vs Jun Akiyama - (NOAH 11/19/11)",
+      "url": "https://www.dailymotion.com/video/xnt5qo",
+      "platform": "dailymotion",
+      "videoId": "xnt5qo",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 806,
+      "scope": "match"
+    },
+    {
+      "title": "Jun Akiyama vs Yoshihiro Takayama - (NOAH 11/05/11)",
+      "url": "https://www.dailymotion.com/video/xnsw51",
+      "platform": "dailymotion",
+      "videoId": "xnsw51",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1268,
+      "scope": "match"
+    },
+    {
+      "title": "Go Shiozaki vs Kotaro Suzuki - (NOAH 11/05/11)",
+      "url": "https://www.dailymotion.com/video/xnsvtq",
+      "platform": "dailymotion",
+      "videoId": "xnsvtq",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1205,
+      "scope": "match"
+    },
+    {
+      "title": "Kensuke Sasaki vs Shuhei Taniguchi - (NOAH 11/05/11)",
+      "url": "https://www.dailymotion.com/video/xnsv6v",
+      "platform": "dailymotion",
+      "videoId": "xnsv6v",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 917,
+      "scope": "match"
+    },
+    {
+      "title": "Go Shiozaki vs Jun Akiyama - (NOAH 11/03/11)",
+      "url": "https://www.dailymotion.com/video/xnsso9",
+      "platform": "dailymotion",
+      "videoId": "xnsso9",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 2539,
+      "scope": "match"
+    },
+    {
+      "title": "KENTA vs Shuhei Taniguchi - (NOAH 11/03/11)",
+      "url": "https://www.dailymotion.com/video/xnss3t",
+      "platform": "dailymotion",
+      "videoId": "xnss3t",
+      "origin": "Dailymotion SenorLARIATO",
+      "duration": 1157,
       "scope": "match"
     },
     {
@@ -37574,6 +38973,312 @@
       "videoId": "x89obs7",
       "origin": "Dailymotion pesquisa",
       "duration": 501,
+      "scope": "unknown"
+    },
+    {
+      "title": "Hiroshi Tanahashi vs Tomohiro Ishii (NJPW Power Struggle 2013)",
+      "url": "https://www.dailymotion.com/video/xb9q80q",
+      "platform": "dailymotion",
+      "videoId": "xb9q80q",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1308,
+      "scope": "match"
+    },
+    {
+      "title": "NJPW Road to Power Struggle Night 9 Part 5",
+      "url": "https://www.dailymotion.com/video/x16xn1x",
+      "platform": "dailymotion",
+      "videoId": "x16xn1x",
+      "origin": "Dailymotion pesquisa",
+      "duration": 32,
+      "scope": "unknown"
+    },
+    {
+      "title": "NJPW KING OF PRO WRESTLING PART 1",
+      "url": "https://www.dailymotion.com/video/x4x0b4t",
+      "platform": "dailymotion",
+      "videoId": "x4x0b4t",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1584,
+      "scope": "unknown"
+    },
+    {
+      "title": "Shinsuke Nakamura vs Naomichi Marufuji (NJPW King Of Pro-Wrestling 2013)",
+      "url": "https://www.dailymotion.com/video/xb8j9oa",
+      "platform": "dailymotion",
+      "videoId": "xb8j9oa",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1536,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada vs Hiroshi Tanahashi (NJPW King Of Pro-Wrestling 2013)",
+      "url": "https://www.dailymotion.com/video/xb8j9oi",
+      "platform": "dailymotion",
+      "videoId": "xb8j9oi",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3530,
+      "scope": "match"
+    },
+    {
+      "title": "Tomohiro Ishii vs Katsuyori Shibata (NJPW King Of Pro-Wrestling 2013)",
+      "url": "https://www.dailymotion.com/video/xb8j9oe",
+      "platform": "dailymotion",
+      "videoId": "xb8j9oe",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1107,
+      "scope": "match"
+    },
+    {
+      "title": "Sareee vs Syuri (NJPW King Of Pro-Wrestling 2025)",
+      "url": "https://www.dailymotion.com/video/xb9pdzq",
+      "platform": "dailymotion",
+      "videoId": "xb9pdzq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1572,
+      "scope": "match"
+    },
+    {
+      "title": "AJ Styles vs Kazuchika Okada: NJPW King of Pro-Wrestling (10/12/2015)",
+      "url": "https://www.dailymotion.com/video/x9jdshq",
+      "platform": "dailymotion",
+      "videoId": "x9jdshq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3012,
+      "scope": "match"
+    },
+    {
+      "title": "Chaos Vs Suzuki Gun NJPW King Of Pro-Wrestling 2018",
+      "url": "https://www.dailymotion.com/video/x6vhyw2",
+      "platform": "dailymotion",
+      "videoId": "x6vhyw2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1164,
+      "scope": "match"
+    },
+    {
+      "title": "AJ Styles vs Hiroshi Tanahashi: NJPW King of Pro-Wrestling (10/13/2014)",
+      "url": "https://www.dailymotion.com/video/x9kcay0",
+      "platform": "dailymotion",
+      "videoId": "x9kcay0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 4340,
+      "scope": "match"
+    },
+    {
+      "title": "KUSHIDA vs Will Ospreay (NJPW King Of Pro-Wrestling 2017)",
+      "url": "https://www.dailymotion.com/video/xb9327i",
+      "platform": "dailymotion",
+      "videoId": "xb9327i",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1494,
+      "scope": "match"
+    },
+    {
+      "title": "Will Ospreay vs El Phantasmo (New Japan Pro Wrestling NJPW King Of Pro-Wrestling 2019)",
+      "url": "https://www.dailymotion.com/video/xb94742",
+      "platform": "dailymotion",
+      "videoId": "xb94742",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2200,
+      "scope": "match"
+    },
+    {
+      "title": "Hirooki Goto vs Kenny Omega (NJPW King Of Pro-Wrestling 2016)",
+      "url": "https://www.dailymotion.com/video/xb92oly",
+      "platform": "dailymotion",
+      "videoId": "xb92oly",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1931,
+      "scope": "match"
+    },
+    {
+      "title": "Hirooki Goto vs David Finlay (NJPW King Of Pro-Wrestling 2024)",
+      "url": "https://www.dailymotion.com/video/xb94jey",
+      "platform": "dailymotion",
+      "videoId": "xb94jey",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2058,
+      "scope": "match"
+    },
+    {
+      "title": "EVIL vs. Zack Sabre Jr. NJPW King Of Pro-Wrestling 2018",
+      "url": "https://www.dailymotion.com/video/x6vi6jo",
+      "platform": "dailymotion",
+      "videoId": "x6vi6jo",
+      "origin": "Dailymotion pesquisa",
+      "duration": 807,
+      "scope": "match"
+    },
+    {
+      "title": "Yota Tsuji vs Gabe Kidd (NJPW King Of Pro-Wrestling 2025)",
+      "url": "https://www.dailymotion.com/video/xb9g34e",
+      "platform": "dailymotion",
+      "videoId": "xb9g34e",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2481,
+      "scope": "match"
+    },
+    {
+      "title": "Tomohiro Ishii vs Tetsuya Naito (NJPW King Of Pro-Wrestling 2017)",
+      "url": "https://www.dailymotion.com/video/xb9327m",
+      "platform": "dailymotion",
+      "videoId": "xb9327m",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2214,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada vs. Naomichi Marufuji (NJPW King Of Pro-Wrestling 2016)",
+      "url": "https://www.dailymotion.com/video/xav7lrq",
+      "platform": "dailymotion",
+      "videoId": "xav7lrq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2560,
+      "scope": "match"
+    },
+    {
+      "title": "Hiroshi Tanahashi vs AJ Styles (NJPW King Of Pro-Wrestling 2014)",
+      "url": "https://www.dailymotion.com/video/xb8jqfe",
+      "platform": "dailymotion",
+      "videoId": "xb8jqfe",
+      "origin": "Dailymotion pesquisa",
+      "duration": 4340,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada vs AJ Styles (NJPW King Of Pro-Wrestling 2015)",
+      "url": "https://www.dailymotion.com/video/xb8kqc2",
+      "platform": "dailymotion",
+      "videoId": "xb8kqc2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3012,
+      "scope": "match"
+    },
+    {
+      "title": "Prince Devitt vs Hiroshi Tanahashi: NJPW Destruction (9/29/2013)",
+      "url": "https://www.dailymotion.com/video/x9hyxws",
+      "platform": "dailymotion",
+      "videoId": "x9hyxws",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1193,
+      "scope": "match"
+    },
+    {
+      "title": "Prince Devitt vs. Hiroshi Tanahashi – NJPW Destruction (9/29/2013)",
+      "url": "https://www.dailymotion.com/video/x9w5c8c",
+      "platform": "dailymotion",
+      "videoId": "x9w5c8c",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1193,
+      "scope": "match"
+    },
+    {
+      "title": "Concert 2013-09-29",
+      "url": "https://www.dailymotion.com/video/x19h9b2",
+      "platform": "dailymotion",
+      "videoId": "x19h9b2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1311,
+      "scope": "unknown"
+    },
+    {
+      "title": "SHBA   29 09 2013",
+      "url": "https://www.dailymotion.com/video/x32jh9d",
+      "platform": "dailymotion",
+      "videoId": "x32jh9d",
+      "origin": "Dailymotion pesquisa",
+      "duration": 70,
+      "scope": "unknown"
+    },
+    {
+      "title": "2013-09-29 VAFCP - Pleslin",
+      "url": "https://www.dailymotion.com/video/x15cacc",
+      "platform": "dailymotion",
+      "videoId": "x15cacc",
+      "origin": "Dailymotion pesquisa",
+      "duration": 158,
+      "scope": "unknown"
+    },
+    {
+      "title": "NJPW Survivor Theme 2013",
+      "url": "https://www.dailymotion.com/video/x1738mi",
+      "platform": "dailymotion",
+      "videoId": "x1738mi",
+      "origin": "Dailymotion pesquisa",
+      "duration": 204,
+      "scope": "unknown"
+    },
+    {
+      "title": "L'EQUIPE DU DIMANCHE 29/09/2013",
+      "url": "https://www.dailymotion.com/video/x15cydv",
+      "platform": "dailymotion",
+      "videoId": "x15cydv",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3002,
+      "scope": "unknown"
+    },
+    {
+      "title": "Γεγονότα 20:30 29-09-2013",
+      "url": "https://www.dailymotion.com/video/x15dk24",
+      "platform": "dailymotion",
+      "videoId": "x15dk24",
+      "origin": "Dailymotion pesquisa",
+      "duration": 4726,
+      "scope": "unknown"
+    },
+    {
+      "title": "Hirooki Goto vs Katsuyori Shibata (NJPW Dominion 6.22)",
+      "url": "https://www.dailymotion.com/video/xbshoba",
+      "platform": "dailymotion",
+      "videoId": "xbshoba",
+      "origin": "Dailymotion pesquisa",
+      "duration": 901,
+      "scope": "match"
+    },
+    {
+      "title": "Prince Devitt vs. Hiroshi Tanahashi – NJPW Dominion (6/22/2013)",
+      "url": "https://www.dailymotion.com/video/x9w196g",
+      "platform": "dailymotion",
+      "videoId": "x9w196g",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1356,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada vs Hiroshi Tanahashi (NJPW Dominion 6.16)",
+      "url": "https://www.dailymotion.com/video/xbshngi",
+      "platform": "dailymotion",
+      "videoId": "xbshngi",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3512,
+      "scope": "match"
+    },
+    {
+      "title": "Hiroshi Tanahashi vs Toru Yano (NJPW Dominion 6.19)",
+      "url": "https://www.dailymotion.com/video/xbs8yci",
+      "platform": "dailymotion",
+      "videoId": "xbs8yci",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1325,
+      "scope": "match"
+    },
+    {
+      "title": "Dragon Lee vs. Will Ospreay:  NJPW Dominion (6/9/2019)",
+      "url": "https://www.dailymotion.com/video/x9lykqe",
+      "platform": "dailymotion",
+      "videoId": "x9lykqe",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1689,
+      "scope": "match"
+    },
+    {
+      "title": "AP 90 - 22-06-2013",
+      "url": "https://www.dailymotion.com/video/x115bax",
+      "platform": "dailymotion",
+      "videoId": "x115bax",
+      "origin": "Dailymotion pesquisa",
+      "duration": 92,
       "scope": "unknown"
     }
   ],
