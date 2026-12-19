@@ -1201,6 +1201,18 @@
       "sources": []
     },
     {
+      "id": "auto:wwe:2026-12-18:smackdown",
+      "company": "wwe",
+      "date": "2026-12-18",
+      "year": 2026,
+      "title": "Friday Night SmackDown",
+      "show": "SmackDown",
+      "official_url": "https://www.wwe.com/shows/smackdown/2026-12-18",
+      "provisional": false,
+      "sources": [],
+      "status": "awaiting_video"
+    },
+    {
       "id": "official:aew:2026-12-19:worlds-end-2026",
       "company": "aew",
       "date": "2026-12-19",
