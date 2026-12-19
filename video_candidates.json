@@ -13725,6 +13725,25 @@
       "lastSeenAt": "2026-12-05T23:07:10Z"
     },
     {
+      "videoId": "17513341258489",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17513341258489",
+      "title": "View",
+      "duration": "1:41",
+      "durationSeconds": 101,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-19T04:54:39Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=21225378614009&type=37&idx=2&scl=4&ls=vs&tkn=DQjPOWXy-cWsok9wFDMryqIgcDU&fn=external_8",
+      "context": "1:41:25Playback will start in 0 sec We will not recommend content of this kind to you anymore.Cancel6QAFLzGaqIEdqiB3 188 views",
+      "origin": "okru-910420669433",
+      "sourceProfiles": [
+        "okru-910420669433"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
       "videoId": "17513689189015",
       "platform": "okru",
       "url": "https://ok.ru/video/17513689189015",
