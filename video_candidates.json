@@ -11321,6 +11321,25 @@
       "lastSeenAt": "2026-12-05T23:07:10Z"
     },
     {
+      "videoId": "17106147871343",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17106147871343",
+      "title": "View",
+      "duration": "3:53",
+      "durationSeconds": 233,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-19T09:04:17Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=19640500357710&type=37&idx=3&scl=4&ls=vs&tkn=a7OAXA00A3L2QVBoy1slxpt-dEQ&fn=external_8",
+      "context": "3:53:00Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelDynamite.and.Collision.2026.12.16. 0 views",
+      "origin": "okru-579391530351",
+      "sourceProfiles": [
+        "okru-579391530351"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
       "videoId": "17107742755577",
       "platform": "okru",
       "url": "https://ok.ru/video/17107742755577",
@@ -13941,6 +13960,25 @@
       "possibleEventIds": [],
       "firstSeenAt": "2026-12-05T20:55:59Z",
       "lastSeenAt": "2026-12-05T23:07:10Z"
+    },
+    {
+      "videoId": "17517460458233",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17517460458233",
+      "title": "View",
+      "duration": "2:34",
+      "durationSeconds": 154,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-19T09:04:17Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=21232145402617&type=37&idx=0&scl=4&ls=vs&tkn=z_aIlWDSRHd84t1ADumm58BBl54&fn=external_8",
+      "context": "2:34:39Playback will start in 0 sec We will not recommend content of this kind to you anymore.Cancel2ibur4keSZTnJELN 13 views",
+      "origin": "okru-910420669433",
+      "sourceProfiles": [
+        "okru-910420669433"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
     },
     {
       "videoId": "17523889408663",
