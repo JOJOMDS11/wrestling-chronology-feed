@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T15:47:49Z",
+  "generatedAt": "2026-12-19T08:40:10.457637Z",
   "events": [
     {
       "id": "aew:2025-10-22:dynamite",
@@ -3359,6 +3359,18 @@
       "year": 2027,
       "title": "Friday Night SmackDown",
       "show": "SmackDown",
+      "status": "awaiting_video",
+      "provisional": true,
+      "sources": [],
+      "description": "Previsão semanal automática para data futura; não confirma que a emissora realizará o show nesta data. Confirme a programação oficial antes de vincular vídeo."
+    },
+    {
+      "id": "auto:aew:2027-01-02:collision",
+      "company": "aew",
+      "date": "2027-01-02",
+      "year": 2027,
+      "title": "AEW Collision",
+      "show": "Collision",
       "status": "awaiting_video",
       "provisional": true,
       "sources": [],
