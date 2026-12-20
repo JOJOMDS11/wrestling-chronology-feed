@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T15:00:36Z",
+  "generatedAt": "2026-12-20T15:16:25Z",
   "events": [
     {
       "id": "aew:2025-10-22:dynamite",
@@ -3200,6 +3200,17 @@
       "venue": "Target Center",
       "official_url": "https://www.allelitewrestling.com/events",
       "provisional": false,
+      "status": "awaiting_video",
+      "sources": []
+    },
+    {
+      "id": "official:aew:2026-12-19:worlds-end",
+      "company": "aew",
+      "date": "2026-12-19",
+      "year": 2026,
+      "title": "worlds end",
+      "show": "PPV",
+      "official_url": "https://www.allelitewrestling.com/news/aew-worlds-end-results-december-19-2026",
       "status": "awaiting_video",
       "sources": []
     },
