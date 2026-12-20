@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-19T21:28:12.565834+00:00",
-  "cursor": 29,
+  "generatedAt": "2026-12-20T05:15:23.128238+00:00",
+  "cursor": 30,
   "done": [
     "njpw|1989",
     "njpw|1990",
@@ -30,14 +30,15 @@
     "njpw|2015",
     "njpw|2016",
     "njpw|2017",
-    "njpw|2018"
+    "njpw|2018",
+    "njpw|2019"
   ],
   "progress": {
-    "processed": 29,
+    "processed": 30,
     "total": 104,
     "lastGroup": [
       "njpw",
-      "2018"
+      "2019"
     ]
   },
   "warnings": [],
@@ -1329,6 +1330,195 @@
       "title": "Wrestle Kingdom 12",
       "company": "njpw",
       "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2019-11-03|power struggle",
+      "date": "2019-11-03",
+      "title": "Power Struggle",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2019-10-14|king of pro wrestling",
+      "date": "2019-10-14",
+      "title": "King of Pro-Wrestling",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2019-09-22|destruction in kobe",
+      "date": "2019-09-22",
+      "title": "Destruction in Kobe",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2019-09-16|destruction in kagoshima",
+      "date": "2019-09-16",
+      "title": "Destruction in Kagoshima",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2019-09-15|destruction in beppu",
+      "date": "2019-09-15",
+      "title": "Destruction in Beppu",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2019-08-31|royal quest",
+      "date": "2019-08-31",
+      "title": "Royal Quest",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2019-08-08|summer supercard",
+      "date": "2019-08-08",
+      "title": "Summer Supercard",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2019-06-30|unsw roundhouse",
+      "date": "2019-06-30",
+      "title": "UNSW Roundhouse",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2019-06-29|southern showdown",
+      "date": "2019-06-29",
+      "title": "Southern Showdown",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2019-06-09|dominion 6 9 in osaka jo hall",
+      "date": "2019-06-09",
+      "title": "Dominion 6.9 in Osaka-jo Hall",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2019-05-12|odeum expo center",
+      "date": "2019-05-12",
+      "title": "Odeum Expo Center",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2019-05-11|deltaplex arena",
+      "date": "2019-05-11",
+      "title": "DeltaPlex Arena",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2019-05-09|ted reeve arena",
+      "date": "2019-05-09",
+      "title": "Ted Reeve Arena",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2019-05-08|war of the worlds",
+      "date": "2019-05-08",
+      "title": "War of the Worlds",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2019-05-04|kazuchika okada c vs sanada for the iwgp heavyweight championship",
+      "date": "2019-05-04",
+      "title": "Kazuchika Okada (c) vs. Sanada for the IWGP Heavyweight Championship",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2019-05-03|wrestling dontaku",
+      "date": "2019-05-03",
+      "title": "Wrestling Dontaku",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2019-04-29|wrestling hinokuni",
+      "date": "2019-04-29",
+      "title": "Wrestling Hinokuni",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2019-04-06|g1 supercard",
+      "date": "2019-04-06",
+      "title": "G1 Supercard",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2019-02-23|the briscoe brothers jay briscoe and mark briscoe c vs finjuice juice robinson and david finlay for the roh world tag team championship",
+      "date": "2019-02-23",
+      "title": "The Briscoe Brothers ( Jay Briscoe and Mark Briscoe ) (c) vs. FinJuice ( Juice Robinson and David Finlay ) for the ROH World Tag Team Championship",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2019-02-22|honor rising japan",
+      "date": "2019-02-22",
+      "title": "Honor Rising: Japan",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2019-02-11|the new beginning in osaka",
+      "date": "2019-02-11",
+      "title": "The New Beginning in Osaka",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2019-02-03|tetsuya naito c vs taichi for the iwgp intercontinental championship",
+      "date": "2019-02-03",
+      "title": "Tetsuya Naito (c) vs. Taichi for the IWGP Intercontinental Championship",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2019-02-02|the new beginning in sapporo",
+      "date": "2019-02-02",
+      "title": "The New Beginning in Sapporo",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2019-02-02|war memorial auditorium",
+      "date": "2019-02-02",
+      "title": "War Memorial Auditorium",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2019-02-01|grady cole center",
+      "date": "2019-02-01",
+      "title": "Grady Cole Center",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2019-01-30|the new beginning usa",
+      "date": "2019-01-30",
+      "title": "The New Beginning USA",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2019-01-05|new year dash",
+      "date": "2019-01-05",
+      "title": "New Year Dash!!",
+      "company": "njpw",
+      "candidates": []
     }
   ],
   "references": [],
@@ -1336,7 +1526,7 @@
     "njpw_fan": 8,
     "SenorLARIATO": 2,
     "lapida_ph": 8,
-    "braunnnie": 7
+    "braunnnie": 8
   },
   "dailyCache": {
     "njpw_fan": [
@@ -11236,10 +11426,343 @@
         "origin": "Dailymotion braunnnie",
         "duration": 1649,
         "scope": "match"
+      },
+      {
+        "title": "El Generico & Kenny Omega vs The Young Bucks (PWG Failure To Communicate)",
+        "url": "https://www.dailymotion.com/video/xbvhd5u",
+        "platform": "dailymotion",
+        "videoId": "xbvhd5u",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1868,
+        "scope": "match"
+      },
+      {
+        "title": "Kevin Steen vs Adam Cole (PWG Mystery Vortex)",
+        "url": "https://www.dailymotion.com/video/xbvhdgm",
+        "platform": "dailymotion",
+        "videoId": "xbvhdgm",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1386,
+        "scope": "match"
+      },
+      {
+        "title": "Davey Richards vs Michael Elgin (PWG Battle Of Los Angeles 2012 - Tag 1)",
+        "url": "https://www.dailymotion.com/video/xbvhcfa",
+        "platform": "dailymotion",
+        "videoId": "xbvhcfa",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1549,
+        "scope": "match"
+      },
+      {
+        "title": "The Super Smash Brothers (Player Uno & Stupefied)  vs The Young Bucks vs Future Shock (Adam Cole & Kyle O'Reilly) (PWG Threemendous III)",
+        "url": "https://www.dailymotion.com/video/xbvhc1a",
+        "platform": "dailymotion",
+        "videoId": "xbvhc1a",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1577,
+        "scope": "match"
+      },
+      {
+        "title": "El Generico vs Ricochet (PWG Death To All But Metal)",
+        "url": "https://www.dailymotion.com/video/xbvhbkm",
+        "platform": "dailymotion",
+        "videoId": "xbvhbkm",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1497,
+        "scope": "match"
+      },
+      {
+        "title": "El Generico, Masato Yoshino & PAC vs Akira Tozawa & Appetite For Destruction (Kevin Steen & Super Dragon) (PWG Kurt Russellreunion 3)",
+        "url": "https://www.dailymotion.com/video/xbvhayu",
+        "platform": "dailymotion",
+        "videoId": "xbvhayu",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1740,
+        "scope": "match"
+      },
+      {
+        "title": "The Young Bucks vs Future Shock (Adam Cole & Kyle O'Reilly) (PWG Steen Wolf)",
+        "url": "https://www.dailymotion.com/video/xbvh9pm",
+        "platform": "dailymotion",
+        "videoId": "xbvh9pm",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1439,
+        "scope": "match"
+      },
+      {
+        "title": "The Young Bucks vs Appetite For Destruction (Kevin Steen & Super Dragon) (PWG FEAR)",
+        "url": "https://www.dailymotion.com/video/xbvha22",
+        "platform": "dailymotion",
+        "videoId": "xbvha22",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1619,
+        "scope": "match"
+      },
+      {
+        "title": "Kevin Steen vs El Generico (PWG Steen Wolf)",
+        "url": "https://www.dailymotion.com/video/xbvh9j2",
+        "platform": "dailymotion",
+        "videoId": "xbvh9j2",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1991,
+        "scope": "match"
+      },
+      {
+        "title": "Claudio Castagnoli vs El Generico (PWG Battle Of Los Angeles 2011)",
+        "url": "https://www.dailymotion.com/video/xbvh8ru",
+        "platform": "dailymotion",
+        "videoId": "xbvh8ru",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1011,
+        "scope": "match"
+      },
+      {
+        "title": "El Generico & Ricochet vs The Nightmare Violence Connection (Akira Tozawa & Kevin Steen) (PWG All Star Weekend 8 - Tag 1)",
+        "url": "https://www.dailymotion.com/video/xbvh7ue",
+        "platform": "dailymotion",
+        "videoId": "xbvh7ue",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1742,
+        "scope": "match"
+      },
+      {
+        "title": "Kevin Steen vs El Generico (PWG Battle Of Los Angeles 2011",
+        "url": "https://www.dailymotion.com/video/xbvh8iq",
+        "platform": "dailymotion",
+        "videoId": "xbvh8iq",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1142,
+        "scope": "match"
+      },
+      {
+        "title": "Chris Hero vs Akira Tozawa (PWG All Star Weekend 8 - Tag 2)",
+        "url": "https://www.dailymotion.com/video/xbvh7l2",
+        "platform": "dailymotion",
+        "videoId": "xbvh7l2",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1445,
+        "scope": "match"
+      },
+      {
+        "title": "El Generico & Ricochet vs The Young Bucks (PWG Card Subject To Change III)",
+        "url": "https://www.dailymotion.com/video/xbvh63e",
+        "platform": "dailymotion",
+        "videoId": "xbvh63e",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1593,
+        "scope": "match"
+      },
+      {
+        "title": "Claudio Castagnoli vs El Generico (PWG Kurt Russellreunion 2 The Reunioning)",
+        "url": "https://www.dailymotion.com/video/xbv5gh6",
+        "platform": "dailymotion",
+        "videoId": "xbv5gh6",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1685,
+        "scope": "match"
+      },
+      {
+        "title": "Davey Richards vs Chris Hero (PWG Seven)",
+        "url": "https://www.dailymotion.com/video/xbv5ewy",
+        "platform": "dailymotion",
+        "videoId": "xbv5ewy",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1720,
+        "scope": "match"
+      },
+      {
+        "title": "Peligro Abejas (El Generico & Paul London) vs The Young Bucks vs The Cutler Brothers (Brandon Cutler & Dustin Cutler) (PWG Seven)",
+        "url": "https://www.dailymotion.com/video/xbv5dzq",
+        "platform": "dailymotion",
+        "videoId": "xbv5dzq",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1358,
+        "scope": "match"
+      },
+      {
+        "title": "Kevin Steen vs Akira Tozawa (PWG Cyanide A Loving Tribute To Poison)",
+        "url": "https://www.dailymotion.com/video/xbux5pe",
+        "platform": "dailymotion",
+        "videoId": "xbux5pe",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1311,
+        "scope": "match"
+      },
+      {
+        "title": "Peligro Abejas (El Generico & Paul London) vs The Kings Of Wrestling (Chris Hero & Claudio Castagnoli) (PWG Cyanide A Loving Tribute To Poison)",
+        "url": "https://www.dailymotion.com/video/xbux5em",
+        "platform": "dailymotion",
+        "videoId": "xbux5em",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2331,
+        "scope": "match"
+      },
+      {
+        "title": "El Generico vs Ricochet (PWG The Curse Of Guerrilla Island)",
+        "url": "https://www.dailymotion.com/video/xbux4w2",
+        "platform": "dailymotion",
+        "videoId": "xbux4w2",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1266,
+        "scope": "match"
+      },
+      {
+        "title": "Roderick Strong vs Kenny Omega (PWG Battle Of Los Angeles 2009 - Tag 2)",
+        "url": "https://www.dailymotion.com/video/xbux3u2",
+        "platform": "dailymotion",
+        "videoId": "xbux3u2",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1899,
+        "scope": "match"
+      },
+      {
+        "title": "The Young Bucks vs El Generico & Kevin Steen (PWG Battle Of Los Angeles 2009 - Tag 2)",
+        "url": "https://www.dailymotion.com/video/xbux40a",
+        "platform": "dailymotion",
+        "videoId": "xbux40a",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1634,
+        "scope": "match"
+      },
+      {
+        "title": "Brian Kendrick & The Young Bucks vs CIMA & The Motor City Machine Guns (PWG Guerre Sans Frontières)",
+        "url": "https://www.dailymotion.com/video/xbux2xi",
+        "platform": "dailymotion",
+        "videoId": "xbux2xi",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1651,
+        "scope": "match"
+      },
+      {
+        "title": "El Generico vs Shingo Takagi (PWG Guerre Sans Frontières)",
+        "url": "https://www.dailymotion.com/video/xbux362",
+        "platform": "dailymotion",
+        "videoId": "xbux362",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1468,
+        "scope": "match"
+      },
+      {
+        "title": "Chris Hero vs Bryan Danielson (PWG Guerre Sans Frontières)",
+        "url": "https://www.dailymotion.com/video/xbumh6u",
+        "platform": "dailymotion",
+        "videoId": "xbumh6u",
+        "origin": "Dailymotion braunnnie",
+        "duration": 3783,
+        "scope": "match"
+      },
+      {
+        "title": "The Young Bucks vs The Motor City Machine Guns (PWG Ninety-Nine)",
+        "url": "https://www.dailymotion.com/video/xbumghu",
+        "platform": "dailymotion",
+        "videoId": "xbumghu",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1355,
+        "scope": "match"
+      },
+      {
+        "title": "Shinjiro Otani vs Kendo Kashin (NJPW Super Grade Tag League VII - Tag 17)",
+        "url": "https://www.dailymotion.com/video/xbume2e",
+        "platform": "dailymotion",
+        "videoId": "xbume2e",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1014,
+        "scope": "match"
+      },
+      {
+        "title": "El Samurai vs. Koji Kanemoto (NJPW Best Of The Super Junior IV - Tag 17)",
+        "url": "https://www.dailymotion.com/video/xbumcza",
+        "platform": "dailymotion",
+        "videoId": "xbumcza",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1520,
+        "scope": "match"
+      },
+      {
+        "title": "Nobuhiko Takada vs Shinya Hashimoto (NJPW Battle Formation In Tokyo Dome)",
+        "url": "https://www.dailymotion.com/video/xbum9ji",
+        "platform": "dailymotion",
+        "videoId": "xbum9ji",
+        "origin": "Dailymotion braunnnie",
+        "duration": 949,
+        "scope": "match"
+      },
+      {
+        "title": "Kazushi Sakuraba vs Shinjiro Otani (NJPW Skydiving J)",
+        "url": "https://www.dailymotion.com/video/xbum71q",
+        "platform": "dailymotion",
+        "videoId": "xbum71q",
+        "origin": "Dailymotion braunnnie",
+        "duration": 562,
+        "scope": "match"
+      },
+      {
+        "title": "El Samurai vs Dean Malenko (NJPW Fighting Spirit 1996 - Tag 3)",
+        "url": "https://www.dailymotion.com/video/xbum5cm",
+        "platform": "dailymotion",
+        "videoId": "xbum5cm",
+        "origin": "Dailymotion braunnnie",
+        "duration": 931,
+        "scope": "match"
+      },
+      {
+        "title": "Great Muta vs Jinsei Shinzaki (NJPW Battle Formation In Tokyo Dome)",
+        "url": "https://www.dailymotion.com/video/xbum436",
+        "platform": "dailymotion",
+        "videoId": "xbum436",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1371,
+        "scope": "match"
+      },
+      {
+        "title": "Genichiro Tenryu vs Tatsumi Fujinami (NJPW Battle Formation In Tokyo Dome)",
+        "url": "https://www.dailymotion.com/video/xbum3ai",
+        "platform": "dailymotion",
+        "videoId": "xbum3ai",
+        "origin": "Dailymotion braunnnie",
+        "duration": 620,
+        "scope": "match"
+      },
+      {
+        "title": "Yuto-Ice, OSKAR vs Shota Umino, Yuya Uemura (NJPW The New Beginning In Osaka 2026)",
+        "url": "https://www.dailymotion.com/video/xbum2fe",
+        "platform": "dailymotion",
+        "videoId": "xbum2fe",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1902,
+        "scope": "match"
+      },
+      {
+        "title": "Boltin Oleg vs Konosuke Takeshita (NJPW The New Beginning In Osaka 2025)",
+        "url": "https://www.dailymotion.com/video/xbum0r6",
+        "platform": "dailymotion",
+        "videoId": "xbum0r6",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1241,
+        "scope": "match"
+      },
+      {
+        "title": "Zack Sabre Jr. vs Bryan Danielson (NJPW The New Beginning In Osaka 2024)",
+        "url": "https://www.dailymotion.com/video/xbu8loe",
+        "platform": "dailymotion",
+        "videoId": "xbu8loe",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2552,
+        "scope": "match"
+      },
+      {
+        "title": "Yota Tsuji vs Gabe Kidd (NJPW The New Beginning In Osaka 2025)",
+        "url": "https://www.dailymotion.com/video/xbu8o2e",
+        "platform": "dailymotion",
+        "videoId": "xbu8o2e",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2384,
+        "scope": "match"
       }
     ]
   },
-  "profileCursor": 28,
+  "profileCursor": 29,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -28804,6 +29327,904 @@
           "scope": "match"
         }
       ]
+    },
+    "NJPW Power Struggle 2019-11-03": {
+      "at": 1797743719.084877,
+      "items": [
+        {
+          "title": "Will Ospreay vs BUSHI (NJPW Power Struggle 2019)",
+          "url": "https://www.dailymotion.com/video/xbadzla",
+          "platform": "dailymotion",
+          "videoId": "xbadzla",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2048,
+          "scope": "match"
+        },
+        {
+          "title": "Tomohiro Ishii vs KENTA (NJPW Power Struggle 2019)",
+          "url": "https://www.dailymotion.com/video/xbadx4y",
+          "platform": "dailymotion",
+          "videoId": "xbadx4y",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1834,
+          "scope": "match"
+        },
+        {
+          "title": "NJPW Power Struggle 2026 Predictions",
+          "url": "https://www.dailymotion.com/video/xbt154i",
+          "platform": "dailymotion",
+          "videoId": "xbt154i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 228,
+          "scope": "unknown"
+        },
+        {
+          "title": "AJ Styles vs YOSHITATSU: NJPW Power Struggle (11/8/2014)",
+          "url": "https://www.dailymotion.com/video/x9kbwnu",
+          "platform": "dailymotion",
+          "videoId": "x9kbwnu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1496,
+          "scope": "match"
+        },
+        {
+          "title": "NJPW Road to Power Struggle 2013 Day 1_2",
+          "url": "https://www.dailymotion.com/video/x16hgbl",
+          "platform": "dailymotion",
+          "videoId": "x16hgbl",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3599,
+          "scope": "unknown"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs SANADA (NJPW Power Struggle 2016)",
+          "url": "https://www.dailymotion.com/video/xbac0oa",
+          "platform": "dailymotion",
+          "videoId": "xbac0oa",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1690,
+          "scope": "match"
+        },
+        {
+          "title": "NJPW Power Struggle 2026 full show today 1part",
+          "url": "https://www.dailymotion.com/video/xbt731e",
+          "platform": "dailymotion",
+          "videoId": "xbt731e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 7159,
+          "scope": "show"
+        },
+        {
+          "title": "NJPW Power Struggle 2026 full show today 2part",
+          "url": "https://www.dailymotion.com/video/xbt7j1m",
+          "platform": "dailymotion",
+          "videoId": "xbt7j1m",
+          "origin": "Dailymotion pesquisa",
+          "duration": 6832,
+          "scope": "show"
+        },
+        {
+          "title": "Kenny Omega vs Beretta (NJPW Power Struggle 2017)",
+          "url": "https://www.dailymotion.com/video/xbaduwm",
+          "platform": "dailymotion",
+          "videoId": "xbaduwm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2177,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Karl Anderson (NJPW Power Struggle 2013)",
+          "url": "https://www.dailymotion.com/video/xb9q4vi",
+          "platform": "dailymotion",
+          "videoId": "xb9q4vi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2567,
+          "scope": "match"
+        },
+        {
+          "title": "Tomohiro Ishii vs Tomoaki Honma (NJPW Power Struggle 2015)",
+          "url": "https://www.dailymotion.com/video/xbabsaq",
+          "platform": "dailymotion",
+          "videoId": "xbabsaq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1617,
+          "scope": "match"
+        },
+        {
+          "title": "Shinsuke Nakamura vs Karl Anderson (NJPW Power Struggle 2015)",
+          "url": "https://www.dailymotion.com/video/xbabm6m",
+          "platform": "dailymotion",
+          "videoId": "xbabm6m",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2767,
+          "scope": "match"
+        },
+        {
+          "title": "Tomohiro Ishii vs Yuji Nagata (NJPW Power Struggle 2011)",
+          "url": "https://www.dailymotion.com/video/xb9pvmm",
+          "platform": "dailymotion",
+          "videoId": "xb9pvmm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 776,
+          "scope": "match"
+        },
+        {
+          "title": "Tomohiro Ishii vs Minoru Suzuki (NJPW Power Struggle 2018)",
+          "url": "https://www.dailymotion.com/video/xbadvx6",
+          "platform": "dailymotion",
+          "videoId": "xbadvx6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1551,
+          "scope": "match"
+        },
+        {
+          "title": "Prince Devitt vs Taka Michinoku (NJPW Power Struggle 2011)",
+          "url": "https://www.dailymotion.com/video/xb9pttm",
+          "platform": "dailymotion",
+          "videoId": "xb9pttm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1025,
+          "scope": "match"
+        },
+        {
+          "title": "Shinsuke Nakamura vs Katsuyori Shibata (NJPW Power Struggle 2014)",
+          "url": "https://www.dailymotion.com/video/xb9qgtq",
+          "platform": "dailymotion",
+          "videoId": "xb9qgtq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2455,
+          "scope": "match"
+        },
+        {
+          "title": "Tomohiro Ishii vs Hirooki Goto (NJPW Power Struggle 2014)",
+          "url": "https://www.dailymotion.com/video/xba6cyi",
+          "platform": "dailymotion",
+          "videoId": "xba6cyi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1436,
+          "scope": "match"
+        },
+        {
+          "title": "Hiromu Takahashi vs Taiji Ishimori (NJPW Power Struggle 2023)",
+          "url": "https://www.dailymotion.com/video/xbae3sm",
+          "platform": "dailymotion",
+          "videoId": "xbae3sm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2184,
+          "scope": "match"
+        },
+        {
+          "title": "Shota Umino vs Will Ospreay (NJPW Power Struggle 2023)",
+          "url": "https://www.dailymotion.com/video/xbae0x6",
+          "platform": "dailymotion",
+          "videoId": "xbae0x6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4190,
+          "scope": "match"
+        }
+      ]
+    },
+    "NJPW King of Pro-Wrestling 2019-10-14": {
+      "at": 1797743719.084877,
+      "items": [
+        {
+          "title": "NJPW KING OF PRO WRESTLING PART 1",
+          "url": "https://www.dailymotion.com/video/x4x0b4t",
+          "platform": "dailymotion",
+          "videoId": "x4x0b4t",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1584,
+          "scope": "unknown"
+        },
+        {
+          "title": "Will Ospreay vs El Phantasmo (New Japan Pro Wrestling NJPW King Of Pro-Wrestling 2019)",
+          "url": "https://www.dailymotion.com/video/xb94742",
+          "platform": "dailymotion",
+          "videoId": "xb94742",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2200,
+          "scope": "match"
+        },
+        {
+          "title": "Jushin Thunder Liger vs Minoru Suzuki (NJPW King Of Pro-Wrestling 2019)",
+          "url": "https://www.dailymotion.com/video/xb9473y",
+          "platform": "dailymotion",
+          "videoId": "xb9473y",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1683,
+          "scope": "match"
+        },
+        {
+          "title": "Sareee vs Syuri (NJPW King Of Pro-Wrestling 2025)",
+          "url": "https://www.dailymotion.com/video/xb9pdzq",
+          "platform": "dailymotion",
+          "videoId": "xb9pdzq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1572,
+          "scope": "match"
+        },
+        {
+          "title": "AJ Styles vs Kazuchika Okada: NJPW King of Pro-Wrestling (10/12/2015)",
+          "url": "https://www.dailymotion.com/video/x9jdshq",
+          "platform": "dailymotion",
+          "videoId": "x9jdshq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3012,
+          "scope": "match"
+        },
+        {
+          "title": "Chaos Vs Suzuki Gun NJPW King Of Pro-Wrestling 2018",
+          "url": "https://www.dailymotion.com/video/x6vhyw2",
+          "platform": "dailymotion",
+          "videoId": "x6vhyw2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1164,
+          "scope": "match"
+        },
+        {
+          "title": "AJ Styles vs Hiroshi Tanahashi: NJPW King of Pro-Wrestling (10/13/2014)",
+          "url": "https://www.dailymotion.com/video/x9kcay0",
+          "platform": "dailymotion",
+          "videoId": "x9kcay0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4340,
+          "scope": "match"
+        },
+        {
+          "title": "KUSHIDA vs Will Ospreay (NJPW King Of Pro-Wrestling 2017)",
+          "url": "https://www.dailymotion.com/video/xb9327i",
+          "platform": "dailymotion",
+          "videoId": "xb9327i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1494,
+          "scope": "match"
+        },
+        {
+          "title": "Hirooki Goto vs Kenny Omega (NJPW King Of Pro-Wrestling 2016)",
+          "url": "https://www.dailymotion.com/video/xb92oly",
+          "platform": "dailymotion",
+          "videoId": "xb92oly",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1931,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Hiroshi Tanahashi (NJPW King Of Pro-Wrestling 2013)",
+          "url": "https://www.dailymotion.com/video/xb8j9oi",
+          "platform": "dailymotion",
+          "videoId": "xb8j9oi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3530,
+          "scope": "match"
+        },
+        {
+          "title": "Tomohiro Ishii vs Katsuyori Shibata (NJPW King Of Pro-Wrestling 2013)",
+          "url": "https://www.dailymotion.com/video/xb8j9oe",
+          "platform": "dailymotion",
+          "videoId": "xb8j9oe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1107,
+          "scope": "match"
+        },
+        {
+          "title": "Tomohiro Ishii vs Tetsuya Naito (NJPW King Of Pro-Wrestling 2017)",
+          "url": "https://www.dailymotion.com/video/xb9327m",
+          "platform": "dailymotion",
+          "videoId": "xb9327m",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2214,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs. Naomichi Marufuji (NJPW King Of Pro-Wrestling 2016)",
+          "url": "https://www.dailymotion.com/video/xav7lrq",
+          "platform": "dailymotion",
+          "videoId": "xav7lrq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2560,
+          "scope": "match"
+        },
+        {
+          "title": "Katsuyori Shibata vs Kyle O'Reilly (NJPW King Of Pro-Wrestling 2016)",
+          "url": "https://www.dailymotion.com/video/xb92olu",
+          "platform": "dailymotion",
+          "videoId": "xb92olu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1693,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs AJ Styles (NJPW King Of Pro-Wrestling 2015)",
+          "url": "https://www.dailymotion.com/video/xb8kqc2",
+          "platform": "dailymotion",
+          "videoId": "xb8kqc2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3012,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Tetsuya Naito (NJPW King Of Pro-Wrestling 2014)",
+          "url": "https://www.dailymotion.com/video/xb8k4m6",
+          "platform": "dailymotion",
+          "videoId": "xb8k4m6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1515,
+          "scope": "match"
+        },
+        {
+          "title": "Togi Makabe vs Tomohiro Ishii (NJPW King Of Pro-Wrestling 2015)",
+          "url": "https://www.dailymotion.com/video/xb8kqby",
+          "platform": "dailymotion",
+          "videoId": "xb8kqby",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1406,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Jay White (NJPW King Of Pro-Wrestling 2018)",
+          "url": "https://www.dailymotion.com/video/xb93ia6",
+          "platform": "dailymotion",
+          "videoId": "xb93ia6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2245,
+          "scope": "match"
+        }
+      ]
+    },
+    "NJPW Destruction in Kobe 2019-09-22": {
+      "at": 1797743719.084877,
+      "items": [
+        {
+          "title": "Hirooki Goto vs Shingo Takagi (NJPW Destruction In Kobe 2019)",
+          "url": "https://www.dailymotion.com/video/xbncplq",
+          "platform": "dailymotion",
+          "videoId": "xbncplq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1861,
+          "scope": "match"
+        },
+        {
+          "title": "Tetsuya Naito vs Jay White (NJPW Destruction In Kobe 2019)",
+          "url": "https://www.dailymotion.com/video/xbncnvy",
+          "platform": "dailymotion",
+          "videoId": "xbncnvy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3359,
+          "scope": "match"
+        },
+        {
+          "title": "Dave Meltzer on 'NJPW Destruction in Kobe 2014'",
+          "url": "https://www.dailymotion.com/video/x26ejj2",
+          "platform": "dailymotion",
+          "videoId": "x26ejj2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 954,
+          "scope": "unknown"
+        },
+        {
+          "title": "KUSHIDA vs Ryusuke Taguchi (NJPW Destruction In Kobe 2014)",
+          "url": "https://www.dailymotion.com/video/xbnt7am",
+          "platform": "dailymotion",
+          "videoId": "xbnt7am",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1568,
+          "scope": "match"
+        },
+        {
+          "title": "Shingo Takagi vs HENARE (NJPW Destruction In Kobe 2024)",
+          "url": "https://www.dailymotion.com/video/xbnc5m6",
+          "platform": "dailymotion",
+          "videoId": "xbnc5m6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1828,
+          "scope": "match"
+        },
+        {
+          "title": "Yota Tsuji vs David Finlay (NJPW Destruction In Kobe 2025)",
+          "url": "https://www.dailymotion.com/video/xbncezy",
+          "platform": "dailymotion",
+          "videoId": "xbncezy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1460,
+          "scope": "match"
+        },
+        {
+          "title": "Hirooki Goto vs Shinsuke Nakamura (NJPW Destruction In Kobe 2015)",
+          "url": "https://www.dailymotion.com/video/xbnt38i",
+          "platform": "dailymotion",
+          "videoId": "xbnt38i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2370,
+          "scope": "match"
+        },
+        {
+          "title": "Kenny Omega vs Juice Robinson (NJPW Destruction In Kobe 2017)",
+          "url": "https://www.dailymotion.com/video/xbncx7q",
+          "platform": "dailymotion",
+          "videoId": "xbncx7q",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3540,
+          "scope": "match"
+        },
+        {
+          "title": "Michael Elgin vs Tetsuya Naito (NJPW Destruction In Kobe 2016)",
+          "url": "https://www.dailymotion.com/video/xbnsw1u",
+          "platform": "dailymotion",
+          "videoId": "xbnsw1u",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3624,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Katsuyori Shibata (NJPW Destruction In Kobe 2014)",
+          "url": "https://www.dailymotion.com/video/xbobkm2",
+          "platform": "dailymotion",
+          "videoId": "xbobkm2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1591,
+          "scope": "match"
+        },
+        {
+          "title": "Yota Tsuji vs Will Ospreay (NJPW Destruction In Kobe 2023)",
+          "url": "https://www.dailymotion.com/video/xbnbzva",
+          "platform": "dailymotion",
+          "videoId": "xbnbzva",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3514,
+          "scope": "match"
+        },
+        {
+          "title": "Shingo Takagi vs Gabe Kidd (NJPW Destruction In Kobe 2025)",
+          "url": "https://www.dailymotion.com/video/xbncczm",
+          "platform": "dailymotion",
+          "videoId": "xbncczm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2095,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Kazuchika Okada (NJPW Destruction In Kobe 2018)",
+          "url": "https://www.dailymotion.com/video/xbncupm",
+          "platform": "dailymotion",
+          "videoId": "xbncupm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3765,
+          "scope": "match"
+        },
+        {
+          "title": "Tetsuya Naito vs Jeff Cobb (NJPW Destruction In Kobe 2023)",
+          "url": "https://www.dailymotion.com/video/xbnc0uu",
+          "platform": "dailymotion",
+          "videoId": "xbnc0uu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1495,
+          "scope": "match"
+        },
+        {
+          "title": "YOSHI-HASHI vs David Finlay (NJPW Destruction In Kobe 2024)",
+          "url": "https://www.dailymotion.com/video/xbnc3py",
+          "platform": "dailymotion",
+          "videoId": "xbnc3py",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1989,
+          "scope": "match"
+        },
+        {
+          "title": "Tomohiro Ishii, Taichi vs Yuto-Ice, OSKAR (NJPW Destruction In Kobe 2025)",
+          "url": "https://www.dailymotion.com/video/xbncfwm",
+          "platform": "dailymotion",
+          "videoId": "xbncfwm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1646,
+          "scope": "match"
+        },
+        {
+          "title": "KONOSUKE TAKESHITA vs. Shun Skywalker - NJPW WORLD TV Championship Match: NJPW DESTRUCTION in KOBE (9/27/2026)",
+          "url": "https://www.dailymotion.com/video/xbdqrji",
+          "platform": "dailymotion",
+          "videoId": "xbdqrji",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1243,
+          "scope": "match"
+        },
+        {
+          "title": "Shingo Takagi vs. Claudio Castagnoli - Special Singles Match: NJPW DESTRUCTION in KOBE (9/27/2026)",
+          "url": "https://www.dailymotion.com/video/xbdqrju",
+          "platform": "dailymotion",
+          "videoId": "xbdqrju",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1335,
+          "scope": "match"
+        },
+        {
+          "title": "Jeff Cobb vs. Callum Newman - Special Singles Match: NJPW DESTRUCTION in KOBE (9/27/2026)",
+          "url": "https://www.dailymotion.com/video/xbdqrja",
+          "platform": "dailymotion",
+          "videoId": "xbdqrja",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1248,
+          "scope": "match"
+        },
+        {
+          "title": "David Finlay vs. Yota Tsuji - Special Single Match: NJPW Destruction In Kobe 2025 (9/28/2025)",
+          "url": "https://www.dailymotion.com/video/x9rbug4",
+          "platform": "dailymotion",
+          "videoId": "x9rbug4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1455,
+          "scope": "match"
+        }
+      ]
+    },
+    "NJPW Destruction in Kagoshima 2019-09-16": {
+      "at": 1797743719.084877,
+      "items": [
+        {
+          "title": "Hirooki Goto vs Shingo Takagi (NJPW Destruction In Kobe 2019)",
+          "url": "https://www.dailymotion.com/video/xbncplq",
+          "platform": "dailymotion",
+          "videoId": "xbncplq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1861,
+          "scope": "match"
+        },
+        {
+          "title": "Tetsuya Naito vs Jay White (NJPW Destruction In Kobe 2019)",
+          "url": "https://www.dailymotion.com/video/xbncnvy",
+          "platform": "dailymotion",
+          "videoId": "xbncnvy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3359,
+          "scope": "match"
+        },
+        {
+          "title": "Dave Meltzer on 'NJPW Destruction in Kobe 2014'",
+          "url": "https://www.dailymotion.com/video/x26ejj2",
+          "platform": "dailymotion",
+          "videoId": "x26ejj2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 954,
+          "scope": "unknown"
+        },
+        {
+          "title": "Adam Cole entrance at NJPW Destruction in Hiroshima",
+          "url": "https://www.dailymotion.com/video/x4vhf1s",
+          "platform": "dailymotion",
+          "videoId": "x4vhf1s",
+          "origin": "Dailymotion pesquisa",
+          "duration": 78,
+          "scope": "unknown"
+        },
+        {
+          "title": "KUSHIDA vs Ryusuke Taguchi (NJPW Destruction In Kobe 2014)",
+          "url": "https://www.dailymotion.com/video/xbnt7am",
+          "platform": "dailymotion",
+          "videoId": "xbnt7am",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1568,
+          "scope": "match"
+        },
+        {
+          "title": "Shingo Takagi vs HENARE (NJPW Destruction In Kobe 2024)",
+          "url": "https://www.dailymotion.com/video/xbnc5m6",
+          "platform": "dailymotion",
+          "videoId": "xbnc5m6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1828,
+          "scope": "match"
+        },
+        {
+          "title": "Kenny Omega vs Juice Robinson (NJPW Destruction In Kobe 2017)",
+          "url": "https://www.dailymotion.com/video/xbncx7q",
+          "platform": "dailymotion",
+          "videoId": "xbncx7q",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3540,
+          "scope": "match"
+        },
+        {
+          "title": "Hirooki Goto vs Shinsuke Nakamura (NJPW Destruction In Kobe 2015)",
+          "url": "https://www.dailymotion.com/video/xbnt38i",
+          "platform": "dailymotion",
+          "videoId": "xbnt38i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2370,
+          "scope": "match"
+        },
+        {
+          "title": "Yota Tsuji vs Will Ospreay (NJPW Destruction In Kobe 2023)",
+          "url": "https://www.dailymotion.com/video/xbnbzva",
+          "platform": "dailymotion",
+          "videoId": "xbnbzva",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3514,
+          "scope": "match"
+        },
+        {
+          "title": "YOSHI-HASHI vs David Finlay (NJPW Destruction In Kobe 2024)",
+          "url": "https://www.dailymotion.com/video/xbnc3py",
+          "platform": "dailymotion",
+          "videoId": "xbnc3py",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1989,
+          "scope": "match"
+        },
+        {
+          "title": "Yota Tsuji vs David Finlay (NJPW Destruction In Kobe 2025)",
+          "url": "https://www.dailymotion.com/video/xbncezy",
+          "platform": "dailymotion",
+          "videoId": "xbncezy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1460,
+          "scope": "match"
+        },
+        {
+          "title": "Michael Elgin vs Tetsuya Naito (NJPW Destruction In Kobe 2016)",
+          "url": "https://www.dailymotion.com/video/xbnsw1u",
+          "platform": "dailymotion",
+          "videoId": "xbnsw1u",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3624,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Katsuyori Shibata (NJPW Destruction In Kobe 2014)",
+          "url": "https://www.dailymotion.com/video/xbobkm2",
+          "platform": "dailymotion",
+          "videoId": "xbobkm2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1591,
+          "scope": "match"
+        },
+        {
+          "title": "Shingo Takagi vs Gabe Kidd (NJPW Destruction In Kobe 2025)",
+          "url": "https://www.dailymotion.com/video/xbncczm",
+          "platform": "dailymotion",
+          "videoId": "xbncczm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2095,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Kazuchika Okada (NJPW Destruction In Kobe 2018)",
+          "url": "https://www.dailymotion.com/video/xbncupm",
+          "platform": "dailymotion",
+          "videoId": "xbncupm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3765,
+          "scope": "match"
+        },
+        {
+          "title": "Tetsuya Naito vs Jeff Cobb (NJPW Destruction In Kobe 2023)",
+          "url": "https://www.dailymotion.com/video/xbnc0uu",
+          "platform": "dailymotion",
+          "videoId": "xbnc0uu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1495,
+          "scope": "match"
+        },
+        {
+          "title": "NJPW Destruction Review | The Truepenny Show Podcast",
+          "url": "https://www.dailymotion.com/video/x6lswqa",
+          "platform": "dailymotion",
+          "videoId": "x6lswqa",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4587,
+          "scope": "unknown"
+        },
+        {
+          "title": "Kagoshima แบบนี้ก็มีเหรอ!",
+          "url": "https://www.dailymotion.com/video/x4z4i9d",
+          "platform": "dailymotion",
+          "videoId": "x4z4i9d",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1138,
+          "scope": "unknown"
+        },
+        {
+          "title": "Shinsuke Nakamura vs Hiroshi Tanahashi (NJPW Destruction 2009)",
+          "url": "https://www.dailymotion.com/video/xbobtrm",
+          "platform": "dailymotion",
+          "videoId": "xbobtrm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2110,
+          "scope": "match"
+        },
+        {
+          "title": "KONOSUKE TAKESHITA vs. Shun Skywalker - NJPW WORLD TV Championship Match: NJPW DESTRUCTION in KOBE (9/27/2026)",
+          "url": "https://www.dailymotion.com/video/xbdqrji",
+          "platform": "dailymotion",
+          "videoId": "xbdqrji",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1243,
+          "scope": "match"
+        }
+      ]
+    },
+    "NJPW Destruction in Beppu 2019-09-15": {
+      "at": 1797743719.084877,
+      "items": [
+        {
+          "title": "Hirooki Goto vs Shingo Takagi (NJPW Destruction In Kobe 2019)",
+          "url": "https://www.dailymotion.com/video/xbncplq",
+          "platform": "dailymotion",
+          "videoId": "xbncplq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1861,
+          "scope": "match"
+        },
+        {
+          "title": "Tetsuya Naito vs Jay White (NJPW Destruction In Kobe 2019)",
+          "url": "https://www.dailymotion.com/video/xbncnvy",
+          "platform": "dailymotion",
+          "videoId": "xbncnvy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3359,
+          "scope": "match"
+        },
+        {
+          "title": "EVIL, SANADA, and BUSHI vs. Zack Sabre Jr.,Yoshinobu Kanemaru and El Desperado NJPW DESTRUCTION in BEPPU 2018",
+          "url": "https://www.dailymotion.com/video/x6txwgr",
+          "platform": "dailymotion",
+          "videoId": "x6txwgr",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1015,
+          "scope": "match"
+        },
+        {
+          "title": "Adam Cole entrance at NJPW Destruction in Hiroshima",
+          "url": "https://www.dailymotion.com/video/x4vhf1s",
+          "platform": "dailymotion",
+          "videoId": "x4vhf1s",
+          "origin": "Dailymotion pesquisa",
+          "duration": 78,
+          "scope": "unknown"
+        },
+        {
+          "title": "Dave Meltzer on 'NJPW Destruction in Kobe 2014'",
+          "url": "https://www.dailymotion.com/video/x26ejj2",
+          "platform": "dailymotion",
+          "videoId": "x26ejj2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 954,
+          "scope": "unknown"
+        },
+        {
+          "title": "KUSHIDA vs Ryusuke Taguchi (NJPW Destruction In Kobe 2014)",
+          "url": "https://www.dailymotion.com/video/xbnt7am",
+          "platform": "dailymotion",
+          "videoId": "xbnt7am",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1568,
+          "scope": "match"
+        },
+        {
+          "title": "Shingo Takagi vs HENARE (NJPW Destruction In Kobe 2024)",
+          "url": "https://www.dailymotion.com/video/xbnc5m6",
+          "platform": "dailymotion",
+          "videoId": "xbnc5m6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1828,
+          "scope": "match"
+        },
+        {
+          "title": "Yota Tsuji vs David Finlay (NJPW Destruction In Kobe 2025)",
+          "url": "https://www.dailymotion.com/video/xbncezy",
+          "platform": "dailymotion",
+          "videoId": "xbncezy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1460,
+          "scope": "match"
+        },
+        {
+          "title": "Kenny Omega vs Juice Robinson (NJPW Destruction In Kobe 2017)",
+          "url": "https://www.dailymotion.com/video/xbncx7q",
+          "platform": "dailymotion",
+          "videoId": "xbncx7q",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3540,
+          "scope": "match"
+        },
+        {
+          "title": "Hirooki Goto vs Shinsuke Nakamura (NJPW Destruction In Kobe 2015)",
+          "url": "https://www.dailymotion.com/video/xbnt38i",
+          "platform": "dailymotion",
+          "videoId": "xbnt38i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2370,
+          "scope": "match"
+        },
+        {
+          "title": "Yota Tsuji vs Will Ospreay (NJPW Destruction In Kobe 2023)",
+          "url": "https://www.dailymotion.com/video/xbnbzva",
+          "platform": "dailymotion",
+          "videoId": "xbnbzva",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3514,
+          "scope": "match"
+        },
+        {
+          "title": "Tetsuya Naito vs Jeff Cobb (NJPW Destruction In Kobe 2023)",
+          "url": "https://www.dailymotion.com/video/xbnc0uu",
+          "platform": "dailymotion",
+          "videoId": "xbnc0uu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1495,
+          "scope": "match"
+        },
+        {
+          "title": "Michael Elgin vs Tetsuya Naito (NJPW Destruction In Kobe 2016)",
+          "url": "https://www.dailymotion.com/video/xbnsw1u",
+          "platform": "dailymotion",
+          "videoId": "xbnsw1u",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3624,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Katsuyori Shibata (NJPW Destruction In Kobe 2014)",
+          "url": "https://www.dailymotion.com/video/xbobkm2",
+          "platform": "dailymotion",
+          "videoId": "xbobkm2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1591,
+          "scope": "match"
+        },
+        {
+          "title": "Shingo Takagi vs Gabe Kidd (NJPW Destruction In Kobe 2025)",
+          "url": "https://www.dailymotion.com/video/xbncczm",
+          "platform": "dailymotion",
+          "videoId": "xbncczm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2095,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Kazuchika Okada (NJPW Destruction In Kobe 2018)",
+          "url": "https://www.dailymotion.com/video/xbncupm",
+          "platform": "dailymotion",
+          "videoId": "xbncupm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3765,
+          "scope": "match"
+        },
+        {
+          "title": "YOSHI-HASHI vs David Finlay (NJPW Destruction In Kobe 2024)",
+          "url": "https://www.dailymotion.com/video/xbnc3py",
+          "platform": "dailymotion",
+          "videoId": "xbnc3py",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1989,
+          "scope": "match"
+        },
+        {
+          "title": "NJPW Destruction Review | The Truepenny Show Podcast",
+          "url": "https://www.dailymotion.com/video/x6lswqa",
+          "platform": "dailymotion",
+          "videoId": "x6lswqa",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4587,
+          "scope": "unknown"
+        },
+        {
+          "title": "Yuzu performing \"Parisienne Walkways\" in Beppu",
+          "url": "https://www.dailymotion.com/video/x71ut7k",
+          "platform": "dailymotion",
+          "videoId": "x71ut7k",
+          "origin": "Dailymotion pesquisa",
+          "duration": 83,
+          "scope": "unknown"
+        },
+        {
+          "title": "Noboribetsu Rambo Match: NJPW Road To Destruction 2025 Day 4 (9/15/2025)",
+          "url": "https://www.dailymotion.com/video/x9qkt2e",
+          "platform": "dailymotion",
+          "videoId": "x9qkt2e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2056,
+          "scope": "unknown"
+        }
+      ]
     }
   },
   "dailySearchCursor": {
@@ -28833,360 +30254,10 @@
     "njpw|2015": 5,
     "njpw|2016": 5,
     "njpw|2017": 5,
-    "njpw|2018": 5
+    "njpw|2018": 5,
+    "njpw|2019": 5
   },
   "individualCandidates": [
-    {
-      "title": "Starlight Kid, AZM, Miyu Amasaki, Mei Seira, & Ema Maishima vs. Itsuki Aoki, Akira Tetsu, Hazuki, Koguma, & Fuwa-chan - 10-Woman Tag Team Match: STARDOM in KORAKUEN 2026 Oct. (10/11/2026)",
-      "url": "https://www.dailymotion.com/video/xbmb6u6",
-      "platform": "dailymotion",
-      "videoId": "xbmb6u6",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1626,
-      "scope": "match"
-    },
-    {
-      "title": "Yuna Mizumori vs. Natsupoi - High Speed Title Match: STARDOM in KORAKUEN 2026 Oct. (10/11/2026)",
-      "url": "https://www.dailymotion.com/video/xbmb5hm",
-      "platform": "dailymotion",
-      "videoId": "xbmb5hm",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 2422,
-      "scope": "match"
-    },
-    {
-      "title": "El Desperado, Taichi & Yuya Uemura vs. Yoshinobu Kanemaru, Yujiro Takahashi & SANADA - Six Man Tag Team Match: NJPW KING OF PRO-WRESTLING 2026 (10/12/2026)",
-      "url": "https://www.dailymotion.com/video/xbmay4e",
-      "platform": "dailymotion",
-      "videoId": "xbmay4e",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 955,
-      "scope": "match"
-    },
-    {
-      "title": "Tatsuya Matsumoto & Hirooki Goto vs. Daiki Nagai & Shingo Takagi - Tag Team Match: NJPW KING OF PRO-WRESTLING 2026 (10/12/2026)",
-      "url": "https://www.dailymotion.com/video/xbmay4a",
-      "platform": "dailymotion",
-      "videoId": "xbmay4a",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1058,
-      "scope": "match"
-    },
-    {
-      "title": "Aaron Wolf vs. Kosei Fujita - NEVER Openweight Championship Match: NJPW KING OF PRO-WRESTLING 2026 (10/12/2026)",
-      "url": "https://www.dailymotion.com/video/xbmas5y",
-      "platform": "dailymotion",
-      "videoId": "xbmas5y",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1453,
-      "scope": "match"
-    },
-    {
-      "title": "Jeff Cobb, OSKAR & Yuto-Ice vs. Great-O-Khan, HENARE & Will Ospreay - NEVER Openweight 6-Man Tag Team Championship Match: NJPW KING OF PRO-WRESTLING 2026 (10/12/2026)",
-      "url": "https://www.dailymotion.com/video/xbmas5m",
-      "platform": "dailymotion",
-      "videoId": "xbmas5m",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 2137,
-      "scope": "match"
-    },
-    {
-      "title": "Boltin Oleg & Hechicero vs. Hartley Jackson & Zack Sabre Jr. - Tag Team Match: NJPW KING OF PRO-WRESTLING 2026 (10/12/2026)",
-      "url": "https://www.dailymotion.com/video/xbmas5u",
-      "platform": "dailymotion",
-      "videoId": "xbmas5u",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 762,
-      "scope": "match"
-    },
-    {
-      "title": "Toru Yano & KONOSUKE TAKESHITA vs. Shun Skywalker & Ren Narita - Tag Team Match: NJPW KING OF PRO-WRESTLING 2026 (10/12/2026)",
-      "url": "https://www.dailymotion.com/video/xbmas5q",
-      "platform": "dailymotion",
-      "videoId": "xbmas5q",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 594,
-      "scope": "match"
-    },
-    {
-      "title": "Shota Umino vs. Gabe Kidd - IWGP Global Heavyweight Championship Match: NJPW KING OF PRO-WRESTLING 2026 (10/12/2026)",
-      "url": "https://www.dailymotion.com/video/xbmak7u",
-      "platform": "dailymotion",
-      "videoId": "xbmak7u",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2332,
-      "scope": "match"
-    },
-    {
-      "title": "Kenny challenged IWGP Champion Tsuji in a video promo, then unexpectedly showed up and attacked him!: NJPW KING OF PRO-WRESTLING 2026 (10/12/2026)",
-      "url": "https://www.dailymotion.com/video/xbmak7y",
-      "platform": "dailymotion",
-      "videoId": "xbmak7y",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1334,
-      "scope": "unknown"
-    },
-    {
-      "title": "Yota Tsuji vs. Ryohei Oiwa - IWGP World Heavyweight Championship Match: NJPW KING OF PRO-WRESTLING 2026 (10/12/2026)",
-      "url": "https://www.dailymotion.com/video/xbmak86",
-      "platform": "dailymotion",
-      "videoId": "xbmak86",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2833,
-      "scope": "match"
-    },
-    {
-      "title": "YOH vs. Robbie Eagles - IWGP Junior Heavyweight Championship Match: NJPW KING OF PRO-WRESTLING 2026 (10/12/2026)",
-      "url": "https://www.dailymotion.com/video/xbmak82",
-      "platform": "dailymotion",
-      "videoId": "xbmak82",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1332,
-      "scope": "match"
-    },
-    {
-      "title": "Taisei Nakahara vs. Yushin Hatazawa - Singles Match: NJPW Road to KING OF PRO-WRESTLING 2026 (10/7/2026)",
-      "url": "https://www.dailymotion.com/video/xbk3ki2",
-      "platform": "dailymotion",
-      "videoId": "xbk3ki2",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 566,
-      "scope": "match"
-    },
-    {
-      "title": "Masatora Yasuda, El Desperado, Taichi & Yuya Uemura vs. SHO, DOUKI, Yujiro Takahashi & SANADA - Eight Man Tag Team Match: NJPW Road to KING OF PRO-WRESTLING 2026 (10/7/2026)",
-      "url": "https://www.dailymotion.com/video/xbjnfce",
-      "platform": "dailymotion",
-      "videoId": "xbjnfce",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1052,
-      "scope": "match"
-    },
-    {
-      "title": "Master Wato, Boltin Oleg, Toru Yano & Shota Umino vs. Dick Togo, Yoshinobu Kanemaru, Shun Skywalker & Ren Narita - Eight Man Tag Team Match: NJPW Road to KING OF PRO-WRESTLING 2026 (10/7/2026)",
-      "url": "https://www.dailymotion.com/video/xbjneze",
-      "platform": "dailymotion",
-      "videoId": "xbjneze",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1022,
-      "scope": "match"
-    },
-    {
-      "title": "Shingo Takagi, OSKAR, Yuto-Ice & Jeff Cobb vs. Zane Jay, Great-O-Khan, HENARE & Callum Newman - Eight Man Tag Team Match: NJPW Road to KING OF PRO-WRESTLING 2026 (10/7/2026)",
-      "url": "https://www.dailymotion.com/video/xbjnepm",
-      "platform": "dailymotion",
-      "videoId": "xbjnepm",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1241,
-      "scope": "match"
-    },
-    {
-      "title": "Tatsuya Matsumoto, Hechicero & Aaron Wolf vs. Hartley Jackson, Robbie Eagles & Kosei Fujita - Six Man Tag Team Match: NJPW Road to KING OF PRO-WRESTLING 2026 (10/7/2026)",
-      "url": "https://www.dailymotion.com/video/xbjnea6",
-      "platform": "dailymotion",
-      "videoId": "xbjnea6",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1336,
-      "scope": "match"
-    },
-    {
-      "title": "Ares & Yota Tsuji vs. Zack Sabre Jr. & Ryohei Oiwa - Tag Team Match: NJPW Road to KING OF PRO-WRESTLING 2026 (10/7/2026)",
-      "url": "https://www.dailymotion.com/video/xbjne0m",
-      "platform": "dailymotion",
-      "videoId": "xbjne0m",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1246,
-      "scope": "match"
-    },
-    {
-      "title": "YOH vs. Robbie X - IWGP Junior Heavyweight Championship Match: NJPW Road to KING OF PRO-WRESTLING 2026 (10/7/2026)",
-      "url": "https://www.dailymotion.com/video/xbjnd4m",
-      "platform": "dailymotion",
-      "videoId": "xbjnd4m",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 2647,
-      "scope": "match"
-    },
-    {
-      "title": "Taisei Nakahara, El Desperado, Taichi, Boltin Oleg & Yuya Uemura vs. Yoshinobu Kanemaru, SHO, DOUKI, Yujiro Takahashi & SANADA - Ten Man Tag Team Match: NJPW Road to KING OF PRO-WRESTLING 2026 (10/6/2026)",
-      "url": "https://www.dailymotion.com/video/xbjmz1y",
-      "platform": "dailymotion",
-      "videoId": "xbjmz1y",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1212,
-      "scope": "match"
-    },
-    {
-      "title": "Masatora Yasuda, Hechicero & Aaron Wolf vs. Robbie Eagles, Zack Sabre Jr. & Kosei Fujita - Six Man Tag Team Match: NJPW Road to KING OF PRO-WRESTLING 2026 (10/6/2026)",
-      "url": "https://www.dailymotion.com/video/xbjmz1u",
-      "platform": "dailymotion",
-      "videoId": "xbjmz1u",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1275,
-      "scope": "match"
-    },
-    {
-      "title": "Daiki Nagai & Jeff Cobb vs. Zane Jay & Callum Newman - Tag Team Match: NJPW Road to KING OF PRO-WRESTLING 2026 (10/6/2026)",
-      "url": "https://www.dailymotion.com/video/xbjmz1q",
-      "platform": "dailymotion",
-      "videoId": "xbjmz1q",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 736,
-      "scope": "match"
-    },
-    {
-      "title": "Master Wato, Toru Yano & Shota Umino vs. Dick Togo, Shun Skywalker & Ren Narita - Six Man Tag Team Match: NJPW Road to KING OF PRO-WRESTLING 2026 (10/6/2026)",
-      "url": "https://www.dailymotion.com/video/xbjmz1m",
-      "platform": "dailymotion",
-      "videoId": "xbjmz1m",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1018,
-      "scope": "match"
-    },
-    {
-      "title": "Tatsuya Matsumoto & YOH vs. Taiji Ishimori & Robbie X - Tag Team Match: NJPW Road to KING OF PRO-WRESTLING 2026 (10/6/2026)",
-      "url": "https://www.dailymotion.com/video/xbjmz1i",
-      "platform": "dailymotion",
-      "videoId": "xbjmz1i",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 688,
-      "scope": "match"
-    },
-    {
-      "title": "Post-match comments: OSKAR & Yuto-Ice vs. Great-O-Khan & HENARE - IWGP Tag Team Championship Match: NJPW Road to KING OF PRO-WRESTLING 2026 (October 6, 2026)",
-      "url": "https://www.dailymotion.com/video/xbjl12a",
-      "platform": "dailymotion",
-      "videoId": "xbjl12a",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 545,
-      "scope": "match"
-    },
-    {
-      "title": "OSKAR & Yuto-Ice vs. Great-O-Khan & HENARE - IWGP Tag Team Championship Match: NJPW Road to KING OF PRO-WRESTLING 2026 (10/6/2026)",
-      "url": "https://www.dailymotion.com/video/xbjl126",
-      "platform": "dailymotion",
-      "videoId": "xbjl126",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 3210,
-      "scope": "match"
-    },
-    {
-      "title": "Shingo Takagi & Yota Tsuji vs. Hartley Jackson & Ryohei Oiwa - Tag Team Match: NJPW Road to KING OF PRO-WRESTLING 2026 (10/6/2026)",
-      "url": "https://www.dailymotion.com/video/xbjkuyq",
-      "platform": "dailymotion",
-      "videoId": "xbjkuyq",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1245,
-      "scope": "match"
-    },
-    {
-      "title": "Kenoh, Muhammed Yone, Hi69 & Hiroto Tsuruya vs. Masa Kitamiya, Takashi Sugiura, Alpha Wolf & Kai Fujimura - 8-Man Tag Team Match: NOAH N-1 VICTORY 2026 (10/4/2026)",
-      "url": "https://www.dailymotion.com/video/xbifg3u",
-      "platform": "dailymotion",
-      "videoId": "xbifg3u",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 983,
-      "scope": "match"
-    },
-    {
-      "title": "Yoshiki Inamura & Cheng vs. Kazuyuki Fujita & Titus Alexander - Tag Team Match: NOAH N-1 VICTORY 2026 (10/4/2026)",
-      "url": "https://www.dailymotion.com/video/xbifg3y",
-      "platform": "dailymotion",
-      "videoId": "xbifg3y",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 938,
-      "scope": "match"
-    },
-    {
-      "title": "Tetsuya Naito & RYUSEI vs. Koga & Daiki Odashima - Tag Team Match: NOAH N-1 VICTORY 2026 (10/4/2026)",
-      "url": "https://www.dailymotion.com/video/xbifbzy",
-      "platform": "dailymotion",
-      "videoId": "xbifbzy",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1082,
-      "scope": "match"
-    },
-    {
-      "title": "Manabu Soya, Yuki Iino & Shuji Kondo vs. KENTA, Shane Haste & Tetsuya Endo - 6-Man Tag Team Match: NOAH N-1 VICTORY 2026 (10/4/2026)",
-      "url": "https://www.dailymotion.com/video/xbifbzu",
-      "platform": "dailymotion",
-      "videoId": "xbifbzu",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1047,
-      "scope": "match"
-    },
-    {
-      "title": "Naomichi Marufuji & HAYATA vs. BUSHI & M・P・I - Tag Team Match: NOAH N-1 VICTORY 2026 (10/4/2026)",
-      "url": "https://www.dailymotion.com/video/xbifc02",
-      "platform": "dailymotion",
-      "videoId": "xbifc02",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 986,
-      "scope": "match"
-    },
-    {
-      "title": "Kaito Kiyomiya vs. OZAWA - NOAH N-1 VICTORY 2026 Final Match: NOAH N-1 VICTORY 2026 (10/4/2026)",
-      "url": "https://www.dailymotion.com/video/xbifajm",
-      "platform": "dailymotion",
-      "videoId": "xbifajm",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 2869,
-      "scope": "match"
-    },
-    {
-      "title": "Dragon Bane & Alejandro (c) vs. YO-HEY & Jun Masaoka - GHC Junior Heavyweight Tag Team Championship Match: NOAH N-1 VICTORY 2026 (10/4/2026)",
-      "url": "https://www.dailymotion.com/video/xbifajq",
-      "platform": "dailymotion",
-      "videoId": "xbifajq",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1566,
-      "scope": "match"
-    },
-    {
-      "title": "Kaito Kiyomiya vs. Cheng - NOAH N-1 VICTORY 2026 A Block Tournament Match: NOAH N-1 VICTORY 2026 (9/27/2026)",
-      "url": "https://www.dailymotion.com/video/xbhl4x6",
-      "platform": "dailymotion",
-      "videoId": "xbhl4x6",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1926,
-      "scope": "match"
-    },
-    {
-      "title": "Kenoh vs. Masa Kitamiya - NOAH N-1 VICTORY 2026 B Block Tournament Match: NOAH N-1 VICTORY 2026 (9/27/2026)",
-      "url": "https://www.dailymotion.com/video/xbhl4xi",
-      "platform": "dailymotion",
-      "videoId": "xbhl4xi",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1525,
-      "scope": "match"
-    },
-    {
-      "title": "Shane Haste vs. Alpha Wolf - NOAH N-1 VICTORY 2026 A Block Tournament Match: NOAH N-1 VICTORY 2026 (9/27/2026)",
-      "url": "https://www.dailymotion.com/video/xbhl4xa",
-      "platform": "dailymotion",
-      "videoId": "xbhl4xa",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1298,
-      "scope": "match"
-    },
-    {
-      "title": "Tetsuya Endo vs. OZAWA - NOAH N-1 VICTORY 2026 B Block Tournament Match: NOAH N-1 VICTORY 2026 (9/27/2026)",
-      "url": "https://www.dailymotion.com/video/xbhl4xe",
-      "platform": "dailymotion",
-      "videoId": "xbhl4xe",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 610,
-      "scope": "match"
-    },
-    {
-      "title": "Toru Yano, Místico, El Desperado, Boltin Oleg & Shota Umino vs. Dick Togo, SHO, DOUKI, SANADA & Ren Narita - Ten Man Tag Team Match: NJPW DESTRUCTION in KOBE (9/27/2026)",
-      "url": "https://www.dailymotion.com/video/xbdqrj6",
-      "platform": "dailymotion",
-      "videoId": "xbdqrj6",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1396,
-      "scope": "match"
-    },
     {
       "title": "Master Wato, Ryusuke Taguchi & YOH vs. Gedo, Taiji Ishimori & Robbie X - Six Man Tag Team Match: NJPW DESTRUCTION in KOBE (9/27/2026)",
       "url": "https://www.dailymotion.com/video/xbdqrjq",
@@ -36937,12 +38008,336 @@
       "scope": "match"
     },
     {
+      "title": "El Generico & Kenny Omega vs The Young Bucks (PWG Failure To Communicate)",
+      "url": "https://www.dailymotion.com/video/xbvhd5u",
+      "platform": "dailymotion",
+      "videoId": "xbvhd5u",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1868,
+      "scope": "match"
+    },
+    {
+      "title": "Kevin Steen vs Adam Cole (PWG Mystery Vortex)",
+      "url": "https://www.dailymotion.com/video/xbvhdgm",
+      "platform": "dailymotion",
+      "videoId": "xbvhdgm",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1386,
+      "scope": "match"
+    },
+    {
+      "title": "Davey Richards vs Michael Elgin (PWG Battle Of Los Angeles 2012 - Tag 1)",
+      "url": "https://www.dailymotion.com/video/xbvhcfa",
+      "platform": "dailymotion",
+      "videoId": "xbvhcfa",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1549,
+      "scope": "match"
+    },
+    {
+      "title": "The Super Smash Brothers (Player Uno & Stupefied)  vs The Young Bucks vs Future Shock (Adam Cole & Kyle O'Reilly) (PWG Threemendous III)",
+      "url": "https://www.dailymotion.com/video/xbvhc1a",
+      "platform": "dailymotion",
+      "videoId": "xbvhc1a",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1577,
+      "scope": "match"
+    },
+    {
+      "title": "El Generico vs Ricochet (PWG Death To All But Metal)",
+      "url": "https://www.dailymotion.com/video/xbvhbkm",
+      "platform": "dailymotion",
+      "videoId": "xbvhbkm",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1497,
+      "scope": "match"
+    },
+    {
+      "title": "El Generico, Masato Yoshino & PAC vs Akira Tozawa & Appetite For Destruction (Kevin Steen & Super Dragon) (PWG Kurt Russellreunion 3)",
+      "url": "https://www.dailymotion.com/video/xbvhayu",
+      "platform": "dailymotion",
+      "videoId": "xbvhayu",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1740,
+      "scope": "match"
+    },
+    {
+      "title": "The Young Bucks vs Future Shock (Adam Cole & Kyle O'Reilly) (PWG Steen Wolf)",
+      "url": "https://www.dailymotion.com/video/xbvh9pm",
+      "platform": "dailymotion",
+      "videoId": "xbvh9pm",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1439,
+      "scope": "match"
+    },
+    {
+      "title": "The Young Bucks vs Appetite For Destruction (Kevin Steen & Super Dragon) (PWG FEAR)",
+      "url": "https://www.dailymotion.com/video/xbvha22",
+      "platform": "dailymotion",
+      "videoId": "xbvha22",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1619,
+      "scope": "match"
+    },
+    {
+      "title": "Kevin Steen vs El Generico (PWG Steen Wolf)",
+      "url": "https://www.dailymotion.com/video/xbvh9j2",
+      "platform": "dailymotion",
+      "videoId": "xbvh9j2",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1991,
+      "scope": "match"
+    },
+    {
+      "title": "Claudio Castagnoli vs El Generico (PWG Battle Of Los Angeles 2011)",
+      "url": "https://www.dailymotion.com/video/xbvh8ru",
+      "platform": "dailymotion",
+      "videoId": "xbvh8ru",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1011,
+      "scope": "match"
+    },
+    {
+      "title": "El Generico & Ricochet vs The Nightmare Violence Connection (Akira Tozawa & Kevin Steen) (PWG All Star Weekend 8 - Tag 1)",
+      "url": "https://www.dailymotion.com/video/xbvh7ue",
+      "platform": "dailymotion",
+      "videoId": "xbvh7ue",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1742,
+      "scope": "match"
+    },
+    {
+      "title": "Kevin Steen vs El Generico (PWG Battle Of Los Angeles 2011",
+      "url": "https://www.dailymotion.com/video/xbvh8iq",
+      "platform": "dailymotion",
+      "videoId": "xbvh8iq",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1142,
+      "scope": "match"
+    },
+    {
+      "title": "Chris Hero vs Akira Tozawa (PWG All Star Weekend 8 - Tag 2)",
+      "url": "https://www.dailymotion.com/video/xbvh7l2",
+      "platform": "dailymotion",
+      "videoId": "xbvh7l2",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1445,
+      "scope": "match"
+    },
+    {
+      "title": "El Generico & Ricochet vs The Young Bucks (PWG Card Subject To Change III)",
+      "url": "https://www.dailymotion.com/video/xbvh63e",
+      "platform": "dailymotion",
+      "videoId": "xbvh63e",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1593,
+      "scope": "match"
+    },
+    {
+      "title": "Claudio Castagnoli vs El Generico (PWG Kurt Russellreunion 2 The Reunioning)",
+      "url": "https://www.dailymotion.com/video/xbv5gh6",
+      "platform": "dailymotion",
+      "videoId": "xbv5gh6",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1685,
+      "scope": "match"
+    },
+    {
+      "title": "Davey Richards vs Chris Hero (PWG Seven)",
+      "url": "https://www.dailymotion.com/video/xbv5ewy",
+      "platform": "dailymotion",
+      "videoId": "xbv5ewy",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1720,
+      "scope": "match"
+    },
+    {
+      "title": "Peligro Abejas (El Generico & Paul London) vs The Young Bucks vs The Cutler Brothers (Brandon Cutler & Dustin Cutler) (PWG Seven)",
+      "url": "https://www.dailymotion.com/video/xbv5dzq",
+      "platform": "dailymotion",
+      "videoId": "xbv5dzq",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1358,
+      "scope": "match"
+    },
+    {
+      "title": "Kevin Steen vs Akira Tozawa (PWG Cyanide A Loving Tribute To Poison)",
+      "url": "https://www.dailymotion.com/video/xbux5pe",
+      "platform": "dailymotion",
+      "videoId": "xbux5pe",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1311,
+      "scope": "match"
+    },
+    {
+      "title": "Peligro Abejas (El Generico & Paul London) vs The Kings Of Wrestling (Chris Hero & Claudio Castagnoli) (PWG Cyanide A Loving Tribute To Poison)",
+      "url": "https://www.dailymotion.com/video/xbux5em",
+      "platform": "dailymotion",
+      "videoId": "xbux5em",
+      "origin": "Dailymotion braunnnie",
+      "duration": 2331,
+      "scope": "match"
+    },
+    {
+      "title": "El Generico vs Ricochet (PWG The Curse Of Guerrilla Island)",
+      "url": "https://www.dailymotion.com/video/xbux4w2",
+      "platform": "dailymotion",
+      "videoId": "xbux4w2",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1266,
+      "scope": "match"
+    },
+    {
+      "title": "Roderick Strong vs Kenny Omega (PWG Battle Of Los Angeles 2009 - Tag 2)",
+      "url": "https://www.dailymotion.com/video/xbux3u2",
+      "platform": "dailymotion",
+      "videoId": "xbux3u2",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1899,
+      "scope": "match"
+    },
+    {
+      "title": "The Young Bucks vs El Generico & Kevin Steen (PWG Battle Of Los Angeles 2009 - Tag 2)",
+      "url": "https://www.dailymotion.com/video/xbux40a",
+      "platform": "dailymotion",
+      "videoId": "xbux40a",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1634,
+      "scope": "match"
+    },
+    {
+      "title": "Brian Kendrick & The Young Bucks vs CIMA & The Motor City Machine Guns (PWG Guerre Sans Frontières)",
+      "url": "https://www.dailymotion.com/video/xbux2xi",
+      "platform": "dailymotion",
+      "videoId": "xbux2xi",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1651,
+      "scope": "match"
+    },
+    {
+      "title": "El Generico vs Shingo Takagi (PWG Guerre Sans Frontières)",
+      "url": "https://www.dailymotion.com/video/xbux362",
+      "platform": "dailymotion",
+      "videoId": "xbux362",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1468,
+      "scope": "match"
+    },
+    {
+      "title": "Chris Hero vs Bryan Danielson (PWG Guerre Sans Frontières)",
+      "url": "https://www.dailymotion.com/video/xbumh6u",
+      "platform": "dailymotion",
+      "videoId": "xbumh6u",
+      "origin": "Dailymotion braunnnie",
+      "duration": 3783,
+      "scope": "match"
+    },
+    {
+      "title": "The Young Bucks vs The Motor City Machine Guns (PWG Ninety-Nine)",
+      "url": "https://www.dailymotion.com/video/xbumghu",
+      "platform": "dailymotion",
+      "videoId": "xbumghu",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1355,
+      "scope": "match"
+    },
+    {
+      "title": "Shinjiro Otani vs Kendo Kashin (NJPW Super Grade Tag League VII - Tag 17)",
+      "url": "https://www.dailymotion.com/video/xbume2e",
+      "platform": "dailymotion",
+      "videoId": "xbume2e",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1014,
+      "scope": "match"
+    },
+    {
+      "title": "El Samurai vs. Koji Kanemoto (NJPW Best Of The Super Junior IV - Tag 17)",
+      "url": "https://www.dailymotion.com/video/xbumcza",
+      "platform": "dailymotion",
+      "videoId": "xbumcza",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1520,
+      "scope": "match"
+    },
+    {
+      "title": "Nobuhiko Takada vs Shinya Hashimoto (NJPW Battle Formation In Tokyo Dome)",
+      "url": "https://www.dailymotion.com/video/xbum9ji",
+      "platform": "dailymotion",
+      "videoId": "xbum9ji",
+      "origin": "Dailymotion pesquisa",
+      "duration": 949,
+      "scope": "match"
+    },
+    {
+      "title": "Kazushi Sakuraba vs Shinjiro Otani (NJPW Skydiving J)",
+      "url": "https://www.dailymotion.com/video/xbum71q",
+      "platform": "dailymotion",
+      "videoId": "xbum71q",
+      "origin": "Dailymotion braunnnie",
+      "duration": 562,
+      "scope": "match"
+    },
+    {
+      "title": "El Samurai vs Dean Malenko (NJPW Fighting Spirit 1996 - Tag 3)",
+      "url": "https://www.dailymotion.com/video/xbum5cm",
+      "platform": "dailymotion",
+      "videoId": "xbum5cm",
+      "origin": "Dailymotion braunnnie",
+      "duration": 931,
+      "scope": "match"
+    },
+    {
+      "title": "Great Muta vs Jinsei Shinzaki (NJPW Battle Formation In Tokyo Dome)",
+      "url": "https://www.dailymotion.com/video/xbum436",
+      "platform": "dailymotion",
+      "videoId": "xbum436",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1371,
+      "scope": "match"
+    },
+    {
       "title": "Genichiro Tenryu vs Tatsumi Fujinami (NJPW Battle Formation In Tokyo Dome)",
       "url": "https://www.dailymotion.com/video/xbum3ai",
       "platform": "dailymotion",
       "videoId": "xbum3ai",
       "origin": "Dailymotion pesquisa",
       "duration": 620,
+      "scope": "match"
+    },
+    {
+      "title": "Yuto-Ice, OSKAR vs Shota Umino, Yuya Uemura (NJPW The New Beginning In Osaka 2026)",
+      "url": "https://www.dailymotion.com/video/xbum2fe",
+      "platform": "dailymotion",
+      "videoId": "xbum2fe",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1902,
+      "scope": "match"
+    },
+    {
+      "title": "Boltin Oleg vs Konosuke Takeshita (NJPW The New Beginning In Osaka 2025)",
+      "url": "https://www.dailymotion.com/video/xbum0r6",
+      "platform": "dailymotion",
+      "videoId": "xbum0r6",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1241,
+      "scope": "match"
+    },
+    {
+      "title": "Zack Sabre Jr. vs Bryan Danielson (NJPW The New Beginning In Osaka 2024)",
+      "url": "https://www.dailymotion.com/video/xbu8loe",
+      "platform": "dailymotion",
+      "videoId": "xbu8loe",
+      "origin": "Dailymotion braunnnie",
+      "duration": 2552,
+      "scope": "match"
+    },
+    {
+      "title": "Yota Tsuji vs Gabe Kidd (NJPW The New Beginning In Osaka 2025)",
+      "url": "https://www.dailymotion.com/video/xbu8o2e",
+      "platform": "dailymotion",
+      "videoId": "xbu8o2e",
+      "origin": "Dailymotion braunnnie",
+      "duration": 2384,
       "scope": "match"
     },
     {
@@ -36961,24 +38356,6 @@
       "videoId": "xbl6iva",
       "origin": "Dailymotion pesquisa",
       "duration": 1497,
-      "scope": "match"
-    },
-    {
-      "title": "Great Muta vs Jinsei Shinzaki (NJPW Battle Formation In Tokyo Dome)",
-      "url": "https://www.dailymotion.com/video/xbum436",
-      "platform": "dailymotion",
-      "videoId": "xbum436",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1371,
-      "scope": "match"
-    },
-    {
-      "title": "Nobuhiko Takada vs Shinya Hashimoto (NJPW Battle Formation In Tokyo Dome)",
-      "url": "https://www.dailymotion.com/video/xbum9ji",
-      "platform": "dailymotion",
-      "videoId": "xbum9ji",
-      "origin": "Dailymotion pesquisa",
-      "duration": 949,
       "scope": "match"
     },
     {
@@ -46834,6 +48211,51 @@
       "videoId": "x71ut7k",
       "origin": "Dailymotion pesquisa",
       "duration": 83,
+      "scope": "unknown"
+    },
+    {
+      "title": "Hiromu Takahashi vs Taiji Ishimori (NJPW Power Struggle 2023)",
+      "url": "https://www.dailymotion.com/video/xbae3sm",
+      "platform": "dailymotion",
+      "videoId": "xbae3sm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2184,
+      "scope": "match"
+    },
+    {
+      "title": "Shota Umino vs Will Ospreay (NJPW Power Struggle 2023)",
+      "url": "https://www.dailymotion.com/video/xbae0x6",
+      "platform": "dailymotion",
+      "videoId": "xbae0x6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 4190,
+      "scope": "match"
+    },
+    {
+      "title": "Jushin Thunder Liger vs Minoru Suzuki (NJPW King Of Pro-Wrestling 2019)",
+      "url": "https://www.dailymotion.com/video/xb9473y",
+      "platform": "dailymotion",
+      "videoId": "xb9473y",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1683,
+      "scope": "match"
+    },
+    {
+      "title": "Kagoshima แบบนี้ก็มีเหรอ!",
+      "url": "https://www.dailymotion.com/video/x4z4i9d",
+      "platform": "dailymotion",
+      "videoId": "x4z4i9d",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1138,
+      "scope": "unknown"
+    },
+    {
+      "title": "Noboribetsu Rambo Match: NJPW Road To Destruction 2025 Day 4 (9/15/2025)",
+      "url": "https://www.dailymotion.com/video/x9qkt2e",
+      "platform": "dailymotion",
+      "videoId": "x9qkt2e",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2056,
       "scope": "unknown"
     }
   ],
