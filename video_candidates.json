@@ -14318,6 +14318,25 @@
       "lastSeenAt": "2026-12-05T23:07:10Z"
     },
     {
+      "videoId": "17529334008569",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17529334008569",
+      "title": "View",
+      "duration": "1:34",
+      "durationSeconds": 94,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-20T01:43:07Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=21254648564473&type=37&idx=2&scl=4&ls=vs&tkn=j9OeCRyTdBvJpkRr9qZHSje8IaQ&fn=external_8",
+      "context": "1:34:39Playback will start in 0 sec We will not recommend content of this kind to you anymore.Cancel8TK8hNtR6pzWBXV6 14 views",
+      "origin": "okru-910420669433",
+      "sourceProfiles": [
+        "okru-910420669433"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
       "videoId": "17529607817879",
       "platform": "okru",
       "url": "https://ok.ru/video/17529607817879",
@@ -19020,6 +19039,25 @@
       "discoveredAt": "2026-12-19T23:38:02Z",
       "thumbnailUrl": "https://iv.okcdn.ru/i?r=BDFSTM1h2o92P_v-s8DgGlgY5NGrYzm_s8lL6WKngi8vWYN2sdi0IQMULMWpXGstFtI&fn=external_8",
       "context": "12:40Playback will start in 0 secRey Mysterio vs. Randy Orton - WWE World Cup Quarterfinal: Crown Jewel 20180 views",
+      "origin": "okru-wwe-vlog",
+      "sourceProfiles": [
+        "okru-wwe-vlog"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
+      "videoId": "17889010780823",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17889010780823",
+      "title": "View",
+      "duration": "2:17",
+      "durationSeconds": 137,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-20T01:43:07Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/i?r=BDFSTM1h2o92P_v-s8DgGlgYzeEWuJZKDwEwlub-lAFawymDV4i2ew2at7QMAjqL8Yw&fn=external_8",
+      "context": "2:17:40Playback will start in 0 secWCW’s best tag team matches of the 80s - Road Warriors, Steiners, Andersons and MORE!2 views",
       "origin": "okru-wwe-vlog",
       "sourceProfiles": [
         "okru-wwe-vlog"
