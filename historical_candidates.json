@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-20T12:33:46.217611+00:00",
-  "cursor": 31,
+  "generatedAt": "2026-12-20T19:23:54.073359+00:00",
+  "cursor": 32,
   "done": [
     "njpw|1989",
     "njpw|1990",
@@ -32,14 +32,15 @@
     "njpw|2017",
     "njpw|2018",
     "njpw|2019",
-    "njpw|2020"
+    "njpw|2020",
+    "njpw|2022"
   ],
   "progress": {
-    "processed": 31,
+    "processed": 32,
     "total": 104,
     "lastGroup": [
       "njpw",
-      "2020"
+      "2022"
     ]
   },
   "warnings": [],
@@ -1590,12 +1591,40 @@
       "title": "New Year Dash!!",
       "company": "njpw",
       "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2022-11-20|historic x over",
+      "date": "2022-11-20",
+      "title": "Historic X-Over",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2022-10-10|declaration of power",
+      "date": "2022-10-10",
+      "title": "Declaration of Power",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2022-09-25|burning spirit",
+      "date": "2022-09-25",
+      "title": "Burning Spirit",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2022-08-21|fighting spirit unleashed",
+      "date": "2022-08-21",
+      "title": "Fighting Spirit Unleashed",
+      "company": "njpw",
+      "candidates": []
     }
   ],
   "references": [],
   "dailyPages": {
     "njpw_fan": 9,
-    "SenorLARIATO": 2,
+    "SenorLARIATO": 3,
     "lapida_ph": 8,
     "braunnnie": 8
   },
@@ -12283,7 +12312,7 @@
       }
     ]
   },
-  "profileCursor": 30,
+  "profileCursor": 31,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -31644,6 +31673,674 @@
           "scope": "match"
         }
       ]
+    },
+    "NJPW Historic X-Over 2022-11-20": {
+      "at": 1797794630.297572,
+      "items": [
+        {
+          "title": "Stardom Rambo: Historic X-over (11/20/2022)",
+          "url": "https://www.dailymotion.com/video/x9enz2i",
+          "platform": "dailymotion",
+          "videoId": "x9enz2i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1651,
+          "scope": "unknown"
+        },
+        {
+          "title": "KAIRI vs Mayu Iwatani - IWGP WOMEN'S CHAMPIONSHIP: Historic X-over (11/20/2022)",
+          "url": "https://www.dailymotion.com/video/x9el634",
+          "platform": "dailymotion",
+          "videoId": "x9el634",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3077,
+          "scope": "match"
+        },
+        {
+          "title": "Syuri & Tom Lawlor vs Giulia & Zack Sabre Jr.: Historic X-over (11/20/2022)",
+          "url": "https://www.dailymotion.com/video/x9eny6i",
+          "platform": "dailymotion",
+          "videoId": "x9eny6i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1249,
+          "scope": "match"
+        },
+        {
+          "title": "Saya Kamitani, Lady C & AZM vs Himeka, Thekla & Mai Sakurai: Historic X-over (11/20/2022)",
+          "url": "https://www.dailymotion.com/video/x9enyzo",
+          "platform": "dailymotion",
+          "videoId": "x9enyzo",
+          "origin": "Dailymotion pesquisa",
+          "duration": 982,
+          "scope": "match"
+        },
+        {
+          "title": "Will Ospreay vs Shota Umino - IWGP UNITED STATES HEAVYWEIGHT CHAMPIONSHIP: Historic X-over (11/20/2022)",
+          "url": "https://www.dailymotion.com/video/x9el5fg",
+          "platform": "dailymotion",
+          "videoId": "x9el5fg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2464,
+          "scope": "match"
+        },
+        {
+          "title": "Great Muta & Kazuchika Okada & Toru Yano vs Great-O-Khan & Jeff Cobb & Aaron Henare - GREAT MUTA'S FINAL NJPW MATCH: Historic X-over (11/20/2022)",
+          "url": "https://www.dailymotion.com/video/x9el6gm",
+          "platform": "dailymotion",
+          "videoId": "x9el6gm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1496,
+          "scope": "match"
+        },
+        {
+          "title": "Utami Hayashishita & Hiroshi Tanahashi vs Maika & Hirooki Goto - TAG TEAM MATCH: Historic X-over (11/20/2022)",
+          "url": "https://www.dailymotion.com/video/x9em9wk",
+          "platform": "dailymotion",
+          "videoId": "x9em9wk",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1231,
+          "scope": "match"
+        },
+        {
+          "title": "Lio Rush, YOH, YOSHI-HASHI and Tomohiro Ishii  vs EVIL, Yujiro Takahashi, Dick Togo and SHO: Historic X-over (11/20/2022)",
+          "url": "https://www.dailymotion.com/video/x9enz1c",
+          "platform": "dailymotion",
+          "videoId": "x9enz1c",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1248,
+          "scope": "match"
+        },
+        {
+          "title": "Natsupoi, Tam Nakano, Yoshinobu Kanemaru and Taichi vs Momo Watanabe. Starlight Kid. El Desperado and DOUKI: Historic X-over (11/20/2022)",
+          "url": "https://www.dailymotion.com/video/x9em9wm",
+          "platform": "dailymotion",
+          "videoId": "x9em9wm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1760,
+          "scope": "match"
+        },
+        {
+          "title": "Oskar Leube, Kosei Fujita, Ryohei Oiwa and Yuto Nakashima vs Gabe Kidd, Alex Coughlin, Clark Connors and Kevin Knight: Historic X-over (11/20/2022)",
+          "url": "https://www.dailymotion.com/video/x9eoyl4",
+          "platform": "dailymotion",
+          "videoId": "x9eoyl4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1014,
+          "scope": "match"
+        },
+        {
+          "title": "BUSHI, Hiromu Takahashi, SANADA, Shingo Takagi and Tetsuya Naito vs Gideon Grey, Francesco Akira, Kyle Fletcher, Mark Davis and TJP: Historic X-over (11/20/2022)",
+          "url": "https://www.dailymotion.com/video/x9el6m4",
+          "platform": "dailymotion",
+          "videoId": "x9el6m4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1472,
+          "scope": "match"
+        },
+        {
+          "title": "Mameshiba X NJPW 1",
+          "url": "https://www.dailymotion.com/video/x254m0y",
+          "platform": "dailymotion",
+          "videoId": "x254m0y",
+          "origin": "Dailymotion pesquisa",
+          "duration": 29,
+          "scope": "unknown"
+        },
+        {
+          "title": "Taichi and Natsupoi vs Clark Connors and Thekla: Historic X-over Ⅱ (11/17/2024)",
+          "url": "https://www.dailymotion.com/video/x9egjai",
+          "platform": "dailymotion",
+          "videoId": "x9egjai",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2116,
+          "scope": "match"
+        },
+        {
+          "title": "Mayu Iwatani vs Momo Watanabe - IWGP Women’s Championship: Historic X-over Ⅱ (11/17/2024)",
+          "url": "https://www.dailymotion.com/video/x9egj3m",
+          "platform": "dailymotion",
+          "videoId": "x9egj3m",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2543,
+          "scope": "match"
+        },
+        {
+          "title": "Mameshiba X NJPW 2",
+          "url": "https://www.dailymotion.com/video/x254m5k",
+          "platform": "dailymotion",
+          "videoId": "x254m5k",
+          "origin": "Dailymotion pesquisa",
+          "duration": 30,
+          "scope": "unknown"
+        },
+        {
+          "title": "Robbie X vs. Dragon Kid - Special Singles Match: NJPW Bound for Unbound (11/20/2026)",
+          "url": "https://www.dailymotion.com/video/xbygeqm",
+          "platform": "dailymotion",
+          "videoId": "xbygeqm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1076,
+          "scope": "match"
+        },
+        {
+          "title": "HANAKO and Aya Sakura vs Ranna Yagami and Sayaka Kurara: Historic X-over Ⅱ (11/17/2024)",
+          "url": "https://www.dailymotion.com/video/x9ehygc",
+          "platform": "dailymotion",
+          "videoId": "x9ehygc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 935,
+          "scope": "match"
+        },
+        {
+          "title": "Tam Nakano and Saori Anou vs Tomoka Inaba and Syuri: Historic X-over Ⅱ (11/17/2024)",
+          "url": "https://www.dailymotion.com/video/x9ehyga",
+          "platform": "dailymotion",
+          "videoId": "x9ehyga",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1853,
+          "scope": "match"
+        },
+        {
+          "title": "Zack Sabre Jr. vs. Mystery Opponent AEW x NJPW Forbidden Door 2022",
+          "url": "https://www.dailymotion.com/video/x8gccj9",
+          "platform": "dailymotion",
+          "videoId": "x8gccj9",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1474,
+          "scope": "match"
+        }
+      ]
+    },
+    "NJPW Declaration of Power 2022-10-10": {
+      "at": 1797794630.297572,
+      "items": [
+        {
+          "title": "HTC 10 - Power of 10",
+          "url": "https://www.dailymotion.com/video/x49v4xf",
+          "platform": "dailymotion",
+          "videoId": "x49v4xf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 50,
+          "scope": "unknown"
+        },
+        {
+          "title": "Ben 10 - Power of 10",
+          "url": "https://www.dailymotion.com/video/x4jttc2",
+          "platform": "dailymotion",
+          "videoId": "x4jttc2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 244,
+          "scope": "unknown"
+        },
+        {
+          "title": "Top 10 Declarations Of War In Anime",
+          "url": "https://www.dailymotion.com/video/x818716",
+          "platform": "dailymotion",
+          "videoId": "x818716",
+          "origin": "Dailymotion pesquisa",
+          "duration": 675,
+          "scope": "unknown"
+        },
+        {
+          "title": "THE WRESTLING ENTHUSIAST 10: NJPW WRESTLEKINGDOM 10 2016",
+          "url": "https://www.dailymotion.com/video/x3qtjxv",
+          "platform": "dailymotion",
+          "videoId": "x3qtjxv",
+          "origin": "Dailymotion pesquisa",
+          "duration": 882,
+          "scope": "unknown"
+        },
+        {
+          "title": "Déclaration du 29-10-2007",
+          "url": "https://www.dailymotion.com/video/xc7msd",
+          "platform": "dailymotion",
+          "videoId": "xc7msd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 273,
+          "scope": "unknown"
+        },
+        {
+          "title": "Old Shames - Energycore of Power #10",
+          "url": "https://www.dailymotion.com/video/x6ikj95",
+          "platform": "dailymotion",
+          "videoId": "x6ikj95",
+          "origin": "Dailymotion pesquisa",
+          "duration": 644,
+          "scope": "unknown"
+        },
+        {
+          "title": "10 AEW And NJPW Dream Crossover Matches",
+          "url": "https://www.dailymotion.com/video/x8ff3fc",
+          "platform": "dailymotion",
+          "videoId": "x8ff3fc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 581,
+          "scope": "unknown"
+        },
+        {
+          "title": "NJPW Wrestle Kingdom 10 Bande-annonce (EN)",
+          "url": "https://www.dailymotion.com/video/xaa260w",
+          "platform": "dailymotion",
+          "videoId": "xaa260w",
+          "origin": "Dailymotion pesquisa",
+          "duration": 221,
+          "scope": "unknown"
+        },
+        {
+          "title": "A-10 power",
+          "url": "https://www.dailymotion.com/video/x1vkqv",
+          "platform": "dailymotion",
+          "videoId": "x1vkqv",
+          "origin": "Dailymotion pesquisa",
+          "duration": 421,
+          "scope": "unknown"
+        },
+        {
+          "title": "Power - S2E9/10",
+          "url": "https://www.dailymotion.com/video/x88r5d0",
+          "platform": "dailymotion",
+          "videoId": "x88r5d0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 45,
+          "scope": "unknown"
+        },
+        {
+          "title": "10 Power Demons",
+          "url": "https://www.dailymotion.com/video/x8ayvah",
+          "platform": "dailymotion",
+          "videoId": "x8ayvah",
+          "origin": "Dailymotion pesquisa",
+          "duration": 386,
+          "scope": "unknown"
+        },
+        {
+          "title": "10% Power VS 100% Power 💀😂🔥",
+          "url": "https://www.dailymotion.com/video/xayed0y",
+          "platform": "dailymotion",
+          "videoId": "xayed0y",
+          "origin": "Dailymotion pesquisa",
+          "duration": 33,
+          "scope": "match"
+        },
+        {
+          "title": "Top 10 Over The Top Declarations of Love in Movies",
+          "url": "https://www.dailymotion.com/video/x8iauar",
+          "platform": "dailymotion",
+          "videoId": "x8iauar",
+          "origin": "Dailymotion pesquisa",
+          "duration": 702,
+          "scope": "unknown"
+        },
+        {
+          "title": "Creflo Dollar - The Power Of Belief 10",
+          "url": "https://www.dailymotion.com/video/xvggnq",
+          "platform": "dailymotion",
+          "videoId": "xvggnq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 227,
+          "scope": "unknown"
+        },
+        {
+          "title": "Top 10 Power Ballads of All Time",
+          "url": "https://www.dailymotion.com/video/x3dp5li",
+          "platform": "dailymotion",
+          "videoId": "x3dp5li",
+          "origin": "Dailymotion pesquisa",
+          "duration": 799,
+          "scope": "unknown"
+        },
+        {
+          "title": "Top 10 Power Ballads of All Time",
+          "url": "https://www.dailymotion.com/video/x3od3ct",
+          "platform": "dailymotion",
+          "videoId": "x3od3ct",
+          "origin": "Dailymotion pesquisa",
+          "duration": 799,
+          "scope": "unknown"
+        },
+        {
+          "title": "Top 10 Power Ballads of All Time",
+          "url": "https://www.dailymotion.com/video/x3trnac",
+          "platform": "dailymotion",
+          "videoId": "x3trnac",
+          "origin": "Dailymotion pesquisa",
+          "duration": 799,
+          "scope": "unknown"
+        },
+        {
+          "title": "Ben 10 - Ben 10 Power Splash - Ben 10 Game",
+          "url": "https://www.dailymotion.com/video/x211rg4",
+          "platform": "dailymotion",
+          "videoId": "x211rg4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 180,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "NJPW Burning Spirit 2022-09-25": {
+      "at": 1797794630.297572,
+      "items": [
+        {
+          "title": "Fighting Spirit Wrestling  - Tanahashi vs Muto (NJPW)",
+          "url": "https://www.dailymotion.com/video/x19ebkw",
+          "platform": "dailymotion",
+          "videoId": "x19ebkw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2628,
+          "scope": "match"
+        },
+        {
+          "title": "Gransazers - 05 - The Burning Police Spirit (Spirit of Policemen)",
+          "url": "https://www.dailymotion.com/video/x7rbiv2",
+          "platform": "dailymotion",
+          "videoId": "x7rbiv2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1432,
+          "scope": "unknown"
+        },
+        {
+          "title": "NJPW Strong’s The New Beginning USA (2022) results | NJPW Magazine | Wrestling Tamil",
+          "url": "https://www.dailymotion.com/video/x8fblwz",
+          "platform": "dailymotion",
+          "videoId": "x8fblwz",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1026,
+          "scope": "unknown"
+        },
+        {
+          "title": "Bullet Club Attack: NJPW Wrestling Dontaku 2022 (5/1/2022)",
+          "url": "https://www.dailymotion.com/video/x9xe5ne",
+          "platform": "dailymotion",
+          "videoId": "x9xe5ne",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1524,
+          "scope": "unknown"
+        },
+        {
+          "title": "El Samurai vs Dean Malenko (NJPW Fighting Spirit 1996 - Tag 3)",
+          "url": "https://www.dailymotion.com/video/xbum5cm",
+          "platform": "dailymotion",
+          "videoId": "xbum5cm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 931,
+          "scope": "match"
+        },
+        {
+          "title": "Shinya Hashimoto vs Genichiro Tenryu (NJPW Fighting Spirit 1994 - Tag 15)",
+          "url": "https://www.dailymotion.com/video/xbdyp56",
+          "platform": "dailymotion",
+          "videoId": "xbdyp56",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1153,
+          "scope": "match"
+        },
+        {
+          "title": "Akitoshi Saito vs Michiyoshi Ohara (NJPW Fighting Spirit 1992 - Tag 7)",
+          "url": "https://www.dailymotion.com/video/xbdyfye",
+          "platform": "dailymotion",
+          "videoId": "xbdyfye",
+          "origin": "Dailymotion pesquisa",
+          "duration": 620,
+          "scope": "match"
+        },
+        {
+          "title": "Shinya Hashimoto vs Kazuo Yamazaki (NJPW Fighting Spirit 1997 - Tag 16)",
+          "url": "https://www.dailymotion.com/video/xbeoq4a",
+          "platform": "dailymotion",
+          "videoId": "xbeoq4a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1332,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroyoshi Tenzan vs Genichiro Tenryu (NJPW Fighting Spirit 2004 - Tag 14)",
+          "url": "https://www.dailymotion.com/video/xbeoyom",
+          "platform": "dailymotion",
+          "videoId": "xbeoyom",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1237,
+          "scope": "match"
+        },
+        {
+          "title": "Koji Kanemoto vs Taka Michinoku (NJPW Fighting Spirit 1997 - Tag 11)",
+          "url": "https://www.dailymotion.com/video/xbeopx2",
+          "platform": "dailymotion",
+          "videoId": "xbeopx2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 949,
+          "scope": "match"
+        },
+        {
+          "title": "النشرة الرياضية 25-09-2022",
+          "url": "https://www.dailymotion.com/video/x8dyz9m",
+          "platform": "dailymotion",
+          "videoId": "x8dyz9m",
+          "origin": "Dailymotion pesquisa",
+          "duration": 241,
+          "scope": "unknown"
+        },
+        {
+          "title": "النشرة الجوية 25-09-2022",
+          "url": "https://www.dailymotion.com/video/x8dyz9i",
+          "platform": "dailymotion",
+          "videoId": "x8dyz9i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 172,
+          "scope": "unknown"
+        },
+        {
+          "title": "Kensuke Sasaki vs Shinjiro Otani (NJPW Fighting Spirit 2001 - Tag 12)",
+          "url": "https://www.dailymotion.com/video/xbeoxbm",
+          "platform": "dailymotion",
+          "videoId": "xbeoxbm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1170,
+          "scope": "match"
+        },
+        {
+          "title": "Yuji Nagata vs Osamu Nishimura (NJPW Fighting Spirit 2003 - Tag 3)",
+          "url": "https://www.dailymotion.com/video/xbeoxy6",
+          "platform": "dailymotion",
+          "videoId": "xbeoxy6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1616,
+          "scope": "match"
+        },
+        {
+          "title": "1993.01.04d-NJPW-BATTLE OF BURNING STARS-Hiroshi Hase VS Sting (WCW)",
+          "url": "https://www.dailymotion.com/video/x8oggt6",
+          "platform": "dailymotion",
+          "videoId": "x8oggt6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1235,
+          "scope": "match"
+        },
+        {
+          "title": "Soirée one Spirit Seq 09",
+          "url": "https://www.dailymotion.com/video/x4wa0m",
+          "platform": "dailymotion",
+          "videoId": "x4wa0m",
+          "origin": "Dailymotion pesquisa",
+          "duration": 138,
+          "scope": "unknown"
+        },
+        {
+          "title": "«Saving Christmas Spirit/2022 HD»",
+          "url": "https://www.dailymotion.com/video/xaj60rq",
+          "platform": "dailymotion",
+          "videoId": "xaj60rq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 5227,
+          "scope": "unknown"
+        },
+        {
+          "title": "Default Title",
+          "url": "https://www.dailymotion.com/video/x88sn36",
+          "platform": "dailymotion",
+          "videoId": "x88sn36",
+          "origin": "Dailymotion pesquisa",
+          "duration": 92,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "NJPW Fighting Spirit Unleashed 2022-08-21": {
+      "at": 1797794630.297572,
+      "items": [
+        {
+          "title": "2023.10.28 NJPW Fighting Spirit Unleashed - Stephanie Vaquer & Zeuxis vs Johnnie Robbie & Lluvia",
+          "url": "https://www.dailymotion.com/video/xbyclpq",
+          "platform": "dailymotion",
+          "videoId": "xbyclpq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 789,
+          "scope": "match"
+        },
+        {
+          "title": "2023.10.28 NJPW Fighting Spirit Unleashed - Stephanie Vaquer & Zeuxis vs Johnnie Robbie & Lluvia",
+          "url": "https://www.dailymotion.com/video/xa3izxe",
+          "platform": "dailymotion",
+          "videoId": "xa3izxe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 789,
+          "scope": "match"
+        },
+        {
+          "title": "Derrick Jackson vs Marklin Bailey (21-08-2022) Full Fight",
+          "url": "https://www.dailymotion.com/video/x8d8de2",
+          "platform": "dailymotion",
+          "videoId": "x8d8de2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 760,
+          "scope": "match"
+        },
+        {
+          "title": "Dorian Mark Khan Jr. vs David Allen Morgan (21-08-2022) Full Fight",
+          "url": "https://www.dailymotion.com/video/x8d8de3",
+          "platform": "dailymotion",
+          "videoId": "x8d8de3",
+          "origin": "Dailymotion pesquisa",
+          "duration": 234,
+          "scope": "match"
+        },
+        {
+          "title": "Michael Dutchover vs Antonio Moran 05-08-2022 Full Fight",
+          "url": "https://www.dailymotion.com/video/x8fc2b5",
+          "platform": "dailymotion",
+          "videoId": "x8fc2b5",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2596,
+          "scope": "match"
+        },
+        {
+          "title": "The Golden Wug EP08",
+          "url": "https://www.dailymotion.com/video/x92o4kk",
+          "platform": "dailymotion",
+          "videoId": "x92o4kk",
+          "origin": "Dailymotion pesquisa",
+          "duration": 656,
+          "scope": "unknown"
+        },
+        {
+          "title": "Cody Rhodes Wins New Japan Title! BIG ROH Star To WWE! | WrestleTalk News Oct. 2018",
+          "url": "https://www.dailymotion.com/video/x6uk8ek",
+          "platform": "dailymotion",
+          "videoId": "x6uk8ek",
+          "origin": "Dailymotion pesquisa",
+          "duration": 283,
+          "scope": "unknown"
+        },
+        {
+          "title": "Silat vs kungfu",
+          "url": "https://www.dailymotion.com/video/x87dsy5",
+          "platform": "dailymotion",
+          "videoId": "x87dsy5",
+          "origin": "Dailymotion pesquisa",
+          "duration": 92,
+          "scope": "match"
+        },
+        {
+          "title": "Dorian Mark Khan Jr vs David Allen Morgan 21-08-2022",
+          "url": "https://www.dailymotion.com/video/x8d8oko",
+          "platform": "dailymotion",
+          "videoId": "x8d8oko",
+          "origin": "Dailymotion pesquisa",
+          "duration": 234,
+          "scope": "match"
+        },
+        {
+          "title": "Pokemon Season 1 Soundtrack OST [Full] - YouTube 720p",
+          "url": "https://www.dailymotion.com/video/x3qttp9",
+          "platform": "dailymotion",
+          "videoId": "x3qttp9",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2961,
+          "scope": "unknown"
+        },
+        {
+          "title": "AEW Star SUSPENDED! Ronda Rousey DONE With WWE Singles Run? | WrestleTalk",
+          "url": "https://www.dailymotion.com/video/x8g9kna",
+          "platform": "dailymotion",
+          "videoId": "x8g9kna",
+          "origin": "Dailymotion pesquisa",
+          "duration": 646,
+          "scope": "unknown"
+        },
+        {
+          "title": "Exposing the Elijah Spirit Myth- From Jonestown to the NAR",
+          "url": "https://www.dailymotion.com/video/x9usr9u",
+          "platform": "dailymotion",
+          "videoId": "x9usr9u",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3424,
+          "scope": "unknown"
+        },
+        {
+          "title": "Joker - les premières réactions !",
+          "url": "https://www.dailymotion.com/video/x7mfeyi",
+          "platform": "dailymotion",
+          "videoId": "x7mfeyi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 316,
+          "scope": "unknown"
+        },
+        {
+          "title": "INSANE UNDERWEAR SHOOT + MALE MODEL WORKOUT!",
+          "url": "https://www.dailymotion.com/video/x899ki6",
+          "platform": "dailymotion",
+          "videoId": "x899ki6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 403,
+          "scope": "unknown"
+        },
+        {
+          "title": "6-PACK vs SUIT_ Kissing Strangers!! (Social Experiment)",
+          "url": "https://www.dailymotion.com/video/x899hsj",
+          "platform": "dailymotion",
+          "videoId": "x899hsj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 516,
+          "scope": "match"
+        },
+        {
+          "title": "when  wild animals get crazy!! because of annoying human visitors , you will not believe what happened",
+          "url": "https://www.dailymotion.com/video/x89xjbv",
+          "platform": "dailymotion",
+          "videoId": "x89xjbv",
+          "origin": "Dailymotion pesquisa",
+          "duration": 634,
+          "scope": "unknown"
+        },
+        {
+          "title": "Ostrich Vs Cheetah Vs Monkey, who could win in this weird battle , no not the one you think it is",
+          "url": "https://www.dailymotion.com/video/x89yc9l",
+          "platform": "dailymotion",
+          "videoId": "x89yc9l",
+          "origin": "Dailymotion pesquisa",
+          "duration": 623,
+          "scope": "match"
+        }
+      ]
     }
   },
   "dailySearchCursor": {
@@ -31675,468 +32372,10 @@
     "njpw|2017": 5,
     "njpw|2018": 5,
     "njpw|2019": 5,
-    "njpw|2020": 5
+    "njpw|2020": 5,
+    "njpw|2022": 0
   },
   "individualCandidates": [
-    {
-      "title": "Suwama & Omori vs Akiyama & Shiozaki - (AJPW 07/28/13)",
-      "url": "https://www.dailymotion.com/video/x13juay",
-      "platform": "dailymotion",
-      "videoId": "x13juay",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 2981,
-      "scope": "match"
-    },
-    {
-      "title": "Andre, Buyten & Bey vs Kimura, Teranishi & Sugiyama - (IWE 05/02/72)",
-      "url": "https://www.dailymotion.com/video/x13dqxm",
-      "platform": "dailymotion",
-      "videoId": "x13dqxm",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1735,
-      "scope": "match"
-    },
-    {
-      "title": "Animal Hamaguchi vs Mighty Inoue - (IWE 09/26/73)",
-      "url": "https://www.dailymotion.com/video/x13867p",
-      "platform": "dailymotion",
-      "videoId": "x13867p",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 954,
-      "scope": "match"
-    },
-    {
-      "title": "Katsuyori Shibata vs Katsuhiko Nakajima - (BML 04/19/06)",
-      "url": "https://www.dailymotion.com/video/x136mak",
-      "platform": "dailymotion",
-      "videoId": "x136mak",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 841,
-      "scope": "match"
-    },
-    {
-      "title": "Fuyuki & Chono vs Kimura & Koshinaka - (WAR 03/26/95)",
-      "url": "https://www.dailymotion.com/video/x1331r2",
-      "platform": "dailymotion",
-      "videoId": "x1331r2",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1795,
-      "scope": "match"
-    },
-    {
-      "title": "Stan Hansen vs Toshiaki Kawada - (AJPW 03/24/94)",
-      "url": "https://www.dailymotion.com/video/x12tery",
-      "platform": "dailymotion",
-      "videoId": "x12tery",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1250,
-      "scope": "match"
-    },
-    {
-      "title": "Jumbo Tsuruta (c) vs Harley Race - (AJPW 08/01/82)",
-      "url": "https://www.dailymotion.com/video/x12hwvm",
-      "platform": "dailymotion",
-      "videoId": "x12hwvm",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1153,
-      "scope": "match"
-    },
-    {
-      "title": "Miracle Violence Connection vs Misawa & Kawada - (07/10/90)",
-      "url": "https://www.dailymotion.com/video/x10xm28",
-      "platform": "dailymotion",
-      "videoId": "x10xm28",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1206,
-      "scope": "match"
-    },
-    {
-      "title": "05. KAI vs Masayuki Kono - (AJPW 06/02/13)",
-      "url": "https://www.dailymotion.com/video/x10wrsm",
-      "platform": "dailymotion",
-      "videoId": "x10wrsm",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 865,
-      "scope": "match"
-    },
-    {
-      "title": "Shinsuke Nakamura (c) vs La Sombra - (CMLL 05/31/13)",
-      "url": "https://www.dailymotion.com/video/x10qxnq",
-      "platform": "dailymotion",
-      "videoId": "x10qxnq",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1483,
-      "scope": "match"
-    },
-    {
-      "title": "04. Ayumi Kurihara vs Aja Kong - (OZ 05/12/13)",
-      "url": "https://www.dailymotion.com/video/x10qcuc",
-      "platform": "dailymotion",
-      "videoId": "x10qcuc",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1560,
-      "scope": "match"
-    },
-    {
-      "title": "03. Yumi Ohka vs Sonoko Kato - (OZ 05/12/13)",
-      "url": "https://www.dailymotion.com/video/x10qck0",
-      "platform": "dailymotion",
-      "videoId": "x10qck0",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1300,
-      "scope": "match"
-    },
-    {
-      "title": "02. Meiko Satomura vs Carlos Amano - (OZ 04/24/13)",
-      "url": "https://www.dailymotion.com/video/x10qbco",
-      "platform": "dailymotion",
-      "videoId": "x10qbco",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 160,
-      "scope": "match"
-    },
-    {
-      "title": "01. Kansai & Toyota vs Hamada & Ohka - (OZ 04/24/13)",
-      "url": "https://www.dailymotion.com/video/x10qb8m",
-      "platform": "dailymotion",
-      "videoId": "x10qb8m",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 212,
-      "scope": "match"
-    },
-    {
-      "title": "Kobashi, Misawa & Akiyama vs Hansen, Taue & Omori - (AJPW 01/31/00)",
-      "url": "https://www.dailymotion.com/video/x10o7mf",
-      "platform": "dailymotion",
-      "videoId": "x10o7mf",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1538,
-      "scope": "match"
-    },
-    {
-      "title": "Ikeda & Ishikawa vs Mashimo & Hashi - (Futen 01/30/11)",
-      "url": "https://www.dailymotion.com/video/xzvh54",
-      "platform": "dailymotion",
-      "videoId": "xzvh54",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1719,
-      "scope": "match"
-    },
-    {
-      "title": "07. Champion Carnival 2013 - FINAL - (AJPW 04/29/13)",
-      "url": "https://www.dailymotion.com/video/xzpfai",
-      "platform": "dailymotion",
-      "videoId": "xzpfai",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1775,
-      "scope": "unknown"
-    },
-    {
-      "title": "02. Go Shiozaki vs KAI - (AJPW 04/29/13)",
-      "url": "https://www.dailymotion.com/video/xzpelw",
-      "platform": "dailymotion",
-      "videoId": "xzpelw",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1373,
-      "scope": "match"
-    },
-    {
-      "title": "Super Tiger vs Yoshiaki Fujiwara - (UWF 12/05/84)",
-      "url": "https://www.dailymotion.com/video/xzny2l",
-      "platform": "dailymotion",
-      "videoId": "xzny2l",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1678,
-      "scope": "match"
-    },
-    {
-      "title": "08. Jun Akiyama vs Masakatsu Funaki - (AJPW 04/27/13)",
-      "url": "https://www.dailymotion.com/video/xzmc4h",
-      "platform": "dailymotion",
-      "videoId": "xzmc4h",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 840,
-      "scope": "match"
-    },
-    {
-      "title": "07. Suwama vs Takao Omori - (AJPW 04/27/13)",
-      "url": "https://www.dailymotion.com/video/xzmbzu",
-      "platform": "dailymotion",
-      "videoId": "xzmbzu",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1111,
-      "scope": "match"
-    },
-    {
-      "title": "06. Go Shiozaki vs Ryota Hama - (AJPW 04/27/13)",
-      "url": "https://www.dailymotion.com/video/xzmbv6",
-      "platform": "dailymotion",
-      "videoId": "xzmbv6",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 932,
-      "scope": "match"
-    },
-    {
-      "title": "05. KAI vs Joe Doering - (AJPW 04/27/13)",
-      "url": "https://www.dailymotion.com/video/xzmbuk",
-      "platform": "dailymotion",
-      "videoId": "xzmbuk",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 511,
-      "scope": "match"
-    },
-    {
-      "title": "04. Seiya Sanada vs Masayuki Kono - (AJPW 04/27/13)",
-      "url": "https://www.dailymotion.com/video/xzmbqw",
-      "platform": "dailymotion",
-      "videoId": "xzmbqw",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 838,
-      "scope": "match"
-    },
-    {
-      "title": "03. Akebono vs KENSO - (AJPW 04/27/13)",
-      "url": "https://www.dailymotion.com/video/xzmbos",
-      "platform": "dailymotion",
-      "videoId": "xzmbos",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1069,
-      "scope": "match"
-    },
-    {
-      "title": "02. Kanemoto, Minoru & Fuke vs Kanemaru, Suzuki & Aoki - (AJPW 04/27/13)",
-      "url": "https://www.dailymotion.com/video/xzmblq",
-      "platform": "dailymotion",
-      "videoId": "xzmblq",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 979,
-      "scope": "match"
-    },
-    {
-      "title": "01. Hayashi, Kondo & Yamato vs HUB, SUSHI & Nakanoue - (AJPW 04/27/13)",
-      "url": "https://www.dailymotion.com/video/xzmbjq",
-      "platform": "dailymotion",
-      "videoId": "xzmbjq",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1053,
-      "scope": "match"
-    },
-    {
-      "title": "08. Yoshinobu Kanemaru (c) vs SUSHI - (AJPW 04/26/13)",
-      "url": "https://www.dailymotion.com/video/xzibrq",
-      "platform": "dailymotion",
-      "videoId": "xzibrq",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1385,
-      "scope": "match"
-    },
-    {
-      "title": "07. Jun Akiyama vs Joe Doering - (AJPW 04/26/13)",
-      "url": "https://www.dailymotion.com/video/xzibpe",
-      "platform": "dailymotion",
-      "videoId": "xzibpe",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 654,
-      "scope": "match"
-    },
-    {
-      "title": "05. Stack of Arms vs Last Revolution - (AJPW 04/26/13)",
-      "url": "https://www.dailymotion.com/video/xzib8m",
-      "platform": "dailymotion",
-      "videoId": "xzib8m",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 518,
-      "scope": "match"
-    },
-    {
-      "title": "04. KENSO vs KAI - (AJPW 04/26/13)",
-      "url": "https://www.dailymotion.com/video/xziaej",
-      "platform": "dailymotion",
-      "videoId": "xziaej",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1317,
-      "scope": "match"
-    },
-    {
-      "title": "03. Masayuki Kono vs Ryota Hama - (AJPW 04/26/13)",
-      "url": "https://www.dailymotion.com/video/xziacj",
-      "platform": "dailymotion",
-      "videoId": "xziacj",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 711,
-      "scope": "match"
-    },
-    {
-      "title": "02. Akebono & Yamato vs Omori & HUB - (AJPW 04/26/13)",
-      "url": "https://www.dailymotion.com/video/xzia73",
-      "platform": "dailymotion",
-      "videoId": "xzia73",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 920,
-      "scope": "match"
-    },
-    {
-      "title": "01. Kanemoto & Nakanoue vs Suzuki & Aoki - (AJPW 04/26/13)",
-      "url": "https://www.dailymotion.com/video/xzia56",
-      "platform": "dailymotion",
-      "videoId": "xzia56",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 826,
-      "scope": "match"
-    },
-    {
-      "title": "07. Kanemoto & Minoru (c) vs Suzuki & Aoki - (AJPW 04/25/13)",
-      "url": "https://www.dailymotion.com/video/xzgub3",
-      "platform": "dailymotion",
-      "videoId": "xzgub3",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1902,
-      "scope": "match"
-    },
-    {
-      "title": "06. Jun Akiyama vs Akebono - (AJPW 04/25/13)",
-      "url": "https://www.dailymotion.com/video/xzgu6x",
-      "platform": "dailymotion",
-      "videoId": "xzgu6x",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 578,
-      "scope": "match"
-    },
-    {
-      "title": "05. Seiya Sanada vs Suwama - (AJPW 04/25/13)",
-      "url": "https://www.dailymotion.com/video/xzgtsy",
-      "platform": "dailymotion",
-      "videoId": "xzgtsy",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1243,
-      "scope": "match"
-    },
-    {
-      "title": "04. Go Shiozaki vs Takao Omori - (AJPW 04/25/13)",
-      "url": "https://www.dailymotion.com/video/xzgtdl",
-      "platform": "dailymotion",
-      "videoId": "xzgtdl",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1478,
-      "scope": "match"
-    },
-    {
-      "title": "03. Joe Doering vs KENSO - (AJPW 04/25/13)",
-      "url": "https://www.dailymotion.com/video/xzgt8u",
-      "platform": "dailymotion",
-      "videoId": "xzgt8u",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 987,
-      "scope": "match"
-    },
-    {
-      "title": "02. KAI, Hayashi, Kondo & Hama vs Funaki, Kono, SUSHI & Nakanoue - (AJPW 04/25/13)",
-      "url": "https://www.dailymotion.com/video/xzgt6b",
-      "platform": "dailymotion",
-      "videoId": "xzgt6b",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 878,
-      "scope": "match"
-    },
-    {
-      "title": "01. Hiroshi Yamato vs Yoshinobu Kanemaru - (AJPW 04/25/13)",
-      "url": "https://www.dailymotion.com/video/xzgt5r",
-      "platform": "dailymotion",
-      "videoId": "xzgt5r",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 719,
-      "scope": "match"
-    },
-    {
-      "title": "07. Suwama vs Ryota Hama - (AJPW 04/24/13)",
-      "url": "https://www.dailymotion.com/video/xzgmh1",
-      "platform": "dailymotion",
-      "videoId": "xzgmh1",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1169,
-      "scope": "match"
-    },
-    {
-      "title": "06. Akebono vs Joe Doering - (AJPW 04/24/13)",
-      "url": "https://www.dailymotion.com/video/xzgmfa",
-      "platform": "dailymotion",
-      "videoId": "xzgmfa",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 534,
-      "scope": "match"
-    },
-    {
-      "title": "05. Sanada & SUSHI vs Akiyama & Kanemaru - (AJPW 04/24/13)",
-      "url": "https://www.dailymotion.com/video/xzglxl",
-      "platform": "dailymotion",
-      "videoId": "xzglxl",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1060,
-      "scope": "match"
-    },
-    {
-      "title": "04. KAI, Kanemoto & Minoru vs Shiozaki, Suzui & Aoki - (AJPW 04/24/13)",
-      "url": "https://www.dailymotion.com/video/xzglm9",
-      "platform": "dailymotion",
-      "videoId": "xzglm9",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1247,
-      "scope": "match"
-    },
-    {
-      "title": "03. Masakatsu Funaki vs KENSO - (AJPW 04/24/13)",
-      "url": "https://www.dailymotion.com/video/xzglcr",
-      "platform": "dailymotion",
-      "videoId": "xzglcr",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1122,
-      "scope": "match"
-    },
-    {
-      "title": "02. Masayuki Kono vs Takao Omori - (AJPW 04/24/13)",
-      "url": "https://www.dailymotion.com/video/xzglac",
-      "platform": "dailymotion",
-      "videoId": "xzglac",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1096,
-      "scope": "match"
-    },
-    {
-      "title": "01. Hayashi & Kondo vs Yamato & Nakanoue - (AJPW 04/24/13)",
-      "url": "https://www.dailymotion.com/video/xzgl88",
-      "platform": "dailymotion",
-      "videoId": "xzgl88",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 869,
-      "scope": "match"
-    },
-    {
-      "title": "07. Jun Akiyama vs KAI - (AJPW 04/21/13)",
-      "url": "https://www.dailymotion.com/video/xzfig3",
-      "platform": "dailymotion",
-      "videoId": "xzfig3",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1262,
-      "scope": "match"
-    },
-    {
-      "title": "06. Masakatsu Funaki vs Akebono - (AJPW 04/21/13/)",
-      "url": "https://www.dailymotion.com/video/xzfiey",
-      "platform": "dailymotion",
-      "videoId": "xzfiey",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 601,
-      "scope": "match"
-    },
-    {
-      "title": "01. Shuji Kondo vs Yasufumi Nakanoue - (AJPW 04/21/13)",
-      "url": "https://www.dailymotion.com/video/xzfhbp",
-      "platform": "dailymotion",
-      "videoId": "xzfhbp",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 587,
-      "scope": "match"
-    },
     {
       "title": "07. Suwama vs Masayuki Kono - (AJPW 04/20/13)",
       "url": "https://www.dailymotion.com/video/xzeo6l",
@@ -39000,7 +39239,7 @@
       "url": "https://www.dailymotion.com/video/xbum5cm",
       "platform": "dailymotion",
       "videoId": "xbum5cm",
-      "origin": "Dailymotion braunnnie",
+      "origin": "Dailymotion pesquisa",
       "duration": 931,
       "scope": "match"
     },
@@ -49677,6 +49916,465 @@
       "origin": "Dailymotion pesquisa",
       "duration": 1799,
       "scope": "match"
+    },
+    {
+      "title": "Stardom Rambo: Historic X-over (11/20/2022)",
+      "url": "https://www.dailymotion.com/video/x9enz2i",
+      "platform": "dailymotion",
+      "videoId": "x9enz2i",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1651,
+      "scope": "unknown"
+    },
+    {
+      "title": "KAIRI vs Mayu Iwatani - IWGP WOMEN'S CHAMPIONSHIP: Historic X-over (11/20/2022)",
+      "url": "https://www.dailymotion.com/video/x9el634",
+      "platform": "dailymotion",
+      "videoId": "x9el634",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3077,
+      "scope": "match"
+    },
+    {
+      "title": "Syuri & Tom Lawlor vs Giulia & Zack Sabre Jr.: Historic X-over (11/20/2022)",
+      "url": "https://www.dailymotion.com/video/x9eny6i",
+      "platform": "dailymotion",
+      "videoId": "x9eny6i",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1249,
+      "scope": "match"
+    },
+    {
+      "title": "Saya Kamitani, Lady C & AZM vs Himeka, Thekla & Mai Sakurai: Historic X-over (11/20/2022)",
+      "url": "https://www.dailymotion.com/video/x9enyzo",
+      "platform": "dailymotion",
+      "videoId": "x9enyzo",
+      "origin": "Dailymotion pesquisa",
+      "duration": 982,
+      "scope": "match"
+    },
+    {
+      "title": "Will Ospreay vs Shota Umino - IWGP UNITED STATES HEAVYWEIGHT CHAMPIONSHIP: Historic X-over (11/20/2022)",
+      "url": "https://www.dailymotion.com/video/x9el5fg",
+      "platform": "dailymotion",
+      "videoId": "x9el5fg",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2464,
+      "scope": "match"
+    },
+    {
+      "title": "Great Muta & Kazuchika Okada & Toru Yano vs Great-O-Khan & Jeff Cobb & Aaron Henare - GREAT MUTA'S FINAL NJPW MATCH: Historic X-over (11/20/2022)",
+      "url": "https://www.dailymotion.com/video/x9el6gm",
+      "platform": "dailymotion",
+      "videoId": "x9el6gm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1496,
+      "scope": "match"
+    },
+    {
+      "title": "Utami Hayashishita & Hiroshi Tanahashi vs Maika & Hirooki Goto - TAG TEAM MATCH: Historic X-over (11/20/2022)",
+      "url": "https://www.dailymotion.com/video/x9em9wk",
+      "platform": "dailymotion",
+      "videoId": "x9em9wk",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1231,
+      "scope": "match"
+    },
+    {
+      "title": "Lio Rush, YOH, YOSHI-HASHI and Tomohiro Ishii  vs EVIL, Yujiro Takahashi, Dick Togo and SHO: Historic X-over (11/20/2022)",
+      "url": "https://www.dailymotion.com/video/x9enz1c",
+      "platform": "dailymotion",
+      "videoId": "x9enz1c",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1248,
+      "scope": "match"
+    },
+    {
+      "title": "Natsupoi, Tam Nakano, Yoshinobu Kanemaru and Taichi vs Momo Watanabe. Starlight Kid. El Desperado and DOUKI: Historic X-over (11/20/2022)",
+      "url": "https://www.dailymotion.com/video/x9em9wm",
+      "platform": "dailymotion",
+      "videoId": "x9em9wm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1760,
+      "scope": "match"
+    },
+    {
+      "title": "Oskar Leube, Kosei Fujita, Ryohei Oiwa and Yuto Nakashima vs Gabe Kidd, Alex Coughlin, Clark Connors and Kevin Knight: Historic X-over (11/20/2022)",
+      "url": "https://www.dailymotion.com/video/x9eoyl4",
+      "platform": "dailymotion",
+      "videoId": "x9eoyl4",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1014,
+      "scope": "match"
+    },
+    {
+      "title": "BUSHI, Hiromu Takahashi, SANADA, Shingo Takagi and Tetsuya Naito vs Gideon Grey, Francesco Akira, Kyle Fletcher, Mark Davis and TJP: Historic X-over (11/20/2022)",
+      "url": "https://www.dailymotion.com/video/x9el6m4",
+      "platform": "dailymotion",
+      "videoId": "x9el6m4",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1472,
+      "scope": "match"
+    },
+    {
+      "title": "Mameshiba X NJPW 1",
+      "url": "https://www.dailymotion.com/video/x254m0y",
+      "platform": "dailymotion",
+      "videoId": "x254m0y",
+      "origin": "Dailymotion pesquisa",
+      "duration": 29,
+      "scope": "unknown"
+    },
+    {
+      "title": "Taichi and Natsupoi vs Clark Connors and Thekla: Historic X-over Ⅱ (11/17/2024)",
+      "url": "https://www.dailymotion.com/video/x9egjai",
+      "platform": "dailymotion",
+      "videoId": "x9egjai",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2116,
+      "scope": "match"
+    },
+    {
+      "title": "Mayu Iwatani vs Momo Watanabe - IWGP Women’s Championship: Historic X-over Ⅱ (11/17/2024)",
+      "url": "https://www.dailymotion.com/video/x9egj3m",
+      "platform": "dailymotion",
+      "videoId": "x9egj3m",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2543,
+      "scope": "match"
+    },
+    {
+      "title": "Mameshiba X NJPW 2",
+      "url": "https://www.dailymotion.com/video/x254m5k",
+      "platform": "dailymotion",
+      "videoId": "x254m5k",
+      "origin": "Dailymotion pesquisa",
+      "duration": 30,
+      "scope": "unknown"
+    },
+    {
+      "title": "HANAKO and Aya Sakura vs Ranna Yagami and Sayaka Kurara: Historic X-over Ⅱ (11/17/2024)",
+      "url": "https://www.dailymotion.com/video/x9ehygc",
+      "platform": "dailymotion",
+      "videoId": "x9ehygc",
+      "origin": "Dailymotion pesquisa",
+      "duration": 935,
+      "scope": "match"
+    },
+    {
+      "title": "Tam Nakano and Saori Anou vs Tomoka Inaba and Syuri: Historic X-over Ⅱ (11/17/2024)",
+      "url": "https://www.dailymotion.com/video/x9ehyga",
+      "platform": "dailymotion",
+      "videoId": "x9ehyga",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1853,
+      "scope": "match"
+    },
+    {
+      "title": "Zack Sabre Jr. vs. Mystery Opponent AEW x NJPW Forbidden Door 2022",
+      "url": "https://www.dailymotion.com/video/x8gccj9",
+      "platform": "dailymotion",
+      "videoId": "x8gccj9",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1474,
+      "scope": "match"
+    },
+    {
+      "title": "HTC 10 - Power of 10",
+      "url": "https://www.dailymotion.com/video/x49v4xf",
+      "platform": "dailymotion",
+      "videoId": "x49v4xf",
+      "origin": "Dailymotion pesquisa",
+      "duration": 50,
+      "scope": "unknown"
+    },
+    {
+      "title": "Ben 10 - Power of 10",
+      "url": "https://www.dailymotion.com/video/x4jttc2",
+      "platform": "dailymotion",
+      "videoId": "x4jttc2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 244,
+      "scope": "unknown"
+    },
+    {
+      "title": "Top 10 Declarations Of War In Anime",
+      "url": "https://www.dailymotion.com/video/x818716",
+      "platform": "dailymotion",
+      "videoId": "x818716",
+      "origin": "Dailymotion pesquisa",
+      "duration": 675,
+      "scope": "unknown"
+    },
+    {
+      "title": "Déclaration du 29-10-2007",
+      "url": "https://www.dailymotion.com/video/xc7msd",
+      "platform": "dailymotion",
+      "videoId": "xc7msd",
+      "origin": "Dailymotion pesquisa",
+      "duration": 273,
+      "scope": "unknown"
+    },
+    {
+      "title": "Old Shames - Energycore of Power #10",
+      "url": "https://www.dailymotion.com/video/x6ikj95",
+      "platform": "dailymotion",
+      "videoId": "x6ikj95",
+      "origin": "Dailymotion pesquisa",
+      "duration": 644,
+      "scope": "unknown"
+    },
+    {
+      "title": "A-10 power",
+      "url": "https://www.dailymotion.com/video/x1vkqv",
+      "platform": "dailymotion",
+      "videoId": "x1vkqv",
+      "origin": "Dailymotion pesquisa",
+      "duration": 421,
+      "scope": "unknown"
+    },
+    {
+      "title": "Power - S2E9/10",
+      "url": "https://www.dailymotion.com/video/x88r5d0",
+      "platform": "dailymotion",
+      "videoId": "x88r5d0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 45,
+      "scope": "unknown"
+    },
+    {
+      "title": "10 Power Demons",
+      "url": "https://www.dailymotion.com/video/x8ayvah",
+      "platform": "dailymotion",
+      "videoId": "x8ayvah",
+      "origin": "Dailymotion pesquisa",
+      "duration": 386,
+      "scope": "unknown"
+    },
+    {
+      "title": "10% Power VS 100% Power 💀😂🔥",
+      "url": "https://www.dailymotion.com/video/xayed0y",
+      "platform": "dailymotion",
+      "videoId": "xayed0y",
+      "origin": "Dailymotion pesquisa",
+      "duration": 33,
+      "scope": "match"
+    },
+    {
+      "title": "Top 10 Over The Top Declarations of Love in Movies",
+      "url": "https://www.dailymotion.com/video/x8iauar",
+      "platform": "dailymotion",
+      "videoId": "x8iauar",
+      "origin": "Dailymotion pesquisa",
+      "duration": 702,
+      "scope": "unknown"
+    },
+    {
+      "title": "Creflo Dollar - The Power Of Belief 10",
+      "url": "https://www.dailymotion.com/video/xvggnq",
+      "platform": "dailymotion",
+      "videoId": "xvggnq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 227,
+      "scope": "unknown"
+    },
+    {
+      "title": "Top 10 Power Ballads of All Time",
+      "url": "https://www.dailymotion.com/video/x3dp5li",
+      "platform": "dailymotion",
+      "videoId": "x3dp5li",
+      "origin": "Dailymotion pesquisa",
+      "duration": 799,
+      "scope": "unknown"
+    },
+    {
+      "title": "Top 10 Power Ballads of All Time",
+      "url": "https://www.dailymotion.com/video/x3od3ct",
+      "platform": "dailymotion",
+      "videoId": "x3od3ct",
+      "origin": "Dailymotion pesquisa",
+      "duration": 799,
+      "scope": "unknown"
+    },
+    {
+      "title": "Top 10 Power Ballads of All Time",
+      "url": "https://www.dailymotion.com/video/x3trnac",
+      "platform": "dailymotion",
+      "videoId": "x3trnac",
+      "origin": "Dailymotion pesquisa",
+      "duration": 799,
+      "scope": "unknown"
+    },
+    {
+      "title": "Ben 10 - Ben 10 Power Splash - Ben 10 Game",
+      "url": "https://www.dailymotion.com/video/x211rg4",
+      "platform": "dailymotion",
+      "videoId": "x211rg4",
+      "origin": "Dailymotion pesquisa",
+      "duration": 180,
+      "scope": "unknown"
+    },
+    {
+      "title": "Fighting Spirit Wrestling  - Tanahashi vs Muto (NJPW)",
+      "url": "https://www.dailymotion.com/video/x19ebkw",
+      "platform": "dailymotion",
+      "videoId": "x19ebkw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2628,
+      "scope": "match"
+    },
+    {
+      "title": "Gransazers - 05 - The Burning Police Spirit (Spirit of Policemen)",
+      "url": "https://www.dailymotion.com/video/x7rbiv2",
+      "platform": "dailymotion",
+      "videoId": "x7rbiv2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1432,
+      "scope": "unknown"
+    },
+    {
+      "title": "Akitoshi Saito vs Michiyoshi Ohara (NJPW Fighting Spirit 1992 - Tag 7)",
+      "url": "https://www.dailymotion.com/video/xbdyfye",
+      "platform": "dailymotion",
+      "videoId": "xbdyfye",
+      "origin": "Dailymotion pesquisa",
+      "duration": 620,
+      "scope": "match"
+    },
+    {
+      "title": "Hiroyoshi Tenzan vs Genichiro Tenryu (NJPW Fighting Spirit 2004 - Tag 14)",
+      "url": "https://www.dailymotion.com/video/xbeoyom",
+      "platform": "dailymotion",
+      "videoId": "xbeoyom",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1237,
+      "scope": "match"
+    },
+    {
+      "title": "النشرة الرياضية 25-09-2022",
+      "url": "https://www.dailymotion.com/video/x8dyz9m",
+      "platform": "dailymotion",
+      "videoId": "x8dyz9m",
+      "origin": "Dailymotion pesquisa",
+      "duration": 241,
+      "scope": "unknown"
+    },
+    {
+      "title": "النشرة الجوية 25-09-2022",
+      "url": "https://www.dailymotion.com/video/x8dyz9i",
+      "platform": "dailymotion",
+      "videoId": "x8dyz9i",
+      "origin": "Dailymotion pesquisa",
+      "duration": 172,
+      "scope": "unknown"
+    },
+    {
+      "title": "Yuji Nagata vs Osamu Nishimura (NJPW Fighting Spirit 2003 - Tag 3)",
+      "url": "https://www.dailymotion.com/video/xbeoxy6",
+      "platform": "dailymotion",
+      "videoId": "xbeoxy6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1616,
+      "scope": "match"
+    },
+    {
+      "title": "Soirée one Spirit Seq 09",
+      "url": "https://www.dailymotion.com/video/x4wa0m",
+      "platform": "dailymotion",
+      "videoId": "x4wa0m",
+      "origin": "Dailymotion pesquisa",
+      "duration": 138,
+      "scope": "unknown"
+    },
+    {
+      "title": "«Saving Christmas Spirit/2022 HD»",
+      "url": "https://www.dailymotion.com/video/xaj60rq",
+      "platform": "dailymotion",
+      "videoId": "xaj60rq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 5227,
+      "scope": "unknown"
+    },
+    {
+      "title": "Default Title",
+      "url": "https://www.dailymotion.com/video/x88sn36",
+      "platform": "dailymotion",
+      "videoId": "x88sn36",
+      "origin": "Dailymotion pesquisa",
+      "duration": 92,
+      "scope": "unknown"
+    },
+    {
+      "title": "Derrick Jackson vs Marklin Bailey (21-08-2022) Full Fight",
+      "url": "https://www.dailymotion.com/video/x8d8de2",
+      "platform": "dailymotion",
+      "videoId": "x8d8de2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 760,
+      "scope": "match"
+    },
+    {
+      "title": "Dorian Mark Khan Jr. vs David Allen Morgan (21-08-2022) Full Fight",
+      "url": "https://www.dailymotion.com/video/x8d8de3",
+      "platform": "dailymotion",
+      "videoId": "x8d8de3",
+      "origin": "Dailymotion pesquisa",
+      "duration": 234,
+      "scope": "match"
+    },
+    {
+      "title": "Michael Dutchover vs Antonio Moran 05-08-2022 Full Fight",
+      "url": "https://www.dailymotion.com/video/x8fc2b5",
+      "platform": "dailymotion",
+      "videoId": "x8fc2b5",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2596,
+      "scope": "match"
+    },
+    {
+      "title": "The Golden Wug EP08",
+      "url": "https://www.dailymotion.com/video/x92o4kk",
+      "platform": "dailymotion",
+      "videoId": "x92o4kk",
+      "origin": "Dailymotion pesquisa",
+      "duration": 656,
+      "scope": "unknown"
+    },
+    {
+      "title": "Dorian Mark Khan Jr vs David Allen Morgan 21-08-2022",
+      "url": "https://www.dailymotion.com/video/x8d8oko",
+      "platform": "dailymotion",
+      "videoId": "x8d8oko",
+      "origin": "Dailymotion pesquisa",
+      "duration": 234,
+      "scope": "match"
+    },
+    {
+      "title": "AEW Star SUSPENDED! Ronda Rousey DONE With WWE Singles Run? | WrestleTalk",
+      "url": "https://www.dailymotion.com/video/x8g9kna",
+      "platform": "dailymotion",
+      "videoId": "x8g9kna",
+      "origin": "Dailymotion pesquisa",
+      "duration": 646,
+      "scope": "unknown"
+    },
+    {
+      "title": "Exposing the Elijah Spirit Myth- From Jonestown to the NAR",
+      "url": "https://www.dailymotion.com/video/x9usr9u",
+      "platform": "dailymotion",
+      "videoId": "x9usr9u",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3424,
+      "scope": "unknown"
+    },
+    {
+      "title": "Joker - les premières réactions !",
+      "url": "https://www.dailymotion.com/video/x7mfeyi",
+      "platform": "dailymotion",
+      "videoId": "x7mfeyi",
+      "origin": "Dailymotion pesquisa",
+      "duration": 316,
+      "scope": "unknown"
     }
   ],
   "enabled": true
