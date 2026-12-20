@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-20T05:15:23.128238+00:00",
-  "cursor": 30,
+  "generatedAt": "2026-12-20T12:33:46.217611+00:00",
+  "cursor": 31,
   "done": [
     "njpw|1989",
     "njpw|1990",
@@ -31,14 +31,15 @@
     "njpw|2016",
     "njpw|2017",
     "njpw|2018",
-    "njpw|2019"
+    "njpw|2019",
+    "njpw|2020"
   ],
   "progress": {
-    "processed": 30,
+    "processed": 31,
     "total": 104,
     "lastGroup": [
       "njpw",
-      "2019"
+      "2020"
     ]
   },
   "warnings": [],
@@ -1519,11 +1520,81 @@
       "title": "New Year Dash!!",
       "company": "njpw",
       "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2020-07-12|dominion in osaka jo hall",
+      "date": "2020-07-12",
+      "title": "Dominion in Osaka-jo Hall",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2020-02-09|the new beginning in osaka",
+      "date": "2020-02-09",
+      "title": "The New Beginning in Osaka",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2020-02-02|kazuchika okada vs taichi",
+      "date": "2020-02-02",
+      "title": "Kazuchika Okada vs. Taichi",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2020-02-01|coca cola roxy",
+      "date": "2020-02-01",
+      "title": "Coca-Cola Roxy",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2020-02-01|the new beginning in sapporo",
+      "date": "2020-02-01",
+      "title": "The New Beginning in Sapporo",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2020-01-30|charles f dodge city center",
+      "date": "2020-01-30",
+      "title": "Charles F. Dodge City Center",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2020-01-27|durham armory",
+      "date": "2020-01-27",
+      "title": "Durham Armory",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2020-01-26|war memorial auditorium",
+      "date": "2020-01-26",
+      "title": "War Memorial Auditorium",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2020-01-24|the new beginning usa",
+      "date": "2020-01-24",
+      "title": "The New Beginning USA",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2020-01-06|new year dash",
+      "date": "2020-01-06",
+      "title": "New Year Dash!!",
+      "company": "njpw",
+      "candidates": []
     }
   ],
   "references": [],
   "dailyPages": {
-    "njpw_fan": 8,
+    "njpw_fan": 9,
     "SenorLARIATO": 2,
     "lapida_ph": 8,
     "braunnnie": 8
@@ -3967,6 +4038,456 @@
         "videoId": "xbb8dgm",
         "origin": "Dailymotion njpw_fan",
         "duration": 815,
+        "scope": "match"
+      },
+      {
+        "title": "Taichi, Yuya Uemura & Aaron Wolf vs. Hartley Jackson, Ryohei Oiwa & Kosei Fujita - Six Man Tag Team Match: NJPW BATTLE LINE HOKKAIDO ～Road to DESTRUCTION～ (9/21/2026)",
+        "url": "https://www.dailymotion.com/video/xbb8dgu",
+        "platform": "dailymotion",
+        "videoId": "xbb8dgu",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1197,
+        "scope": "match"
+      },
+      {
+        "title": "Gedo, Jeff Cobb, OSKAR & Yuto-Ice vs. Jake Lee, Callum Newman, Great-O-Khan & HENARE - Eight Man Tag Team Match: NJPW BATTLE LINE HOKKAIDO ～Road to DESTRUCTION～ (9/21/2026)",
+        "url": "https://www.dailymotion.com/video/xbb87zm",
+        "platform": "dailymotion",
+        "videoId": "xbb87zm",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1524,
+        "scope": "match"
+      },
+      {
+        "title": "Tatsuya Matsumoto & Boltin Oleg vs. Drilla Moloney & Shingo Takagi - Tag Team Match: NJPW BATTLE LINE HOKKAIDO ～Road to DESTRUCTION～ (9/21/2026)",
+        "url": "https://www.dailymotion.com/video/xbb87zq",
+        "platform": "dailymotion",
+        "videoId": "xbb87zq",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1094,
+        "scope": "match"
+      },
+      {
+        "title": "Masatora Yasuda, Shota Umino, Místico & El Desperado vs. Dick Togo, Shun Skywalker, SHO & DOUKI - Eight Man Tag Team Match: NJPW BATTLE LINE HOKKAIDO ～Road to DESTRUCTION～ (9/21/2026)",
+        "url": "https://www.dailymotion.com/video/xbb87zi",
+        "platform": "dailymotion",
+        "videoId": "xbb87zi",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1417,
+        "scope": "match"
+      },
+      {
+        "title": "Master Wato, YOSHI-HASHI, YOH & Hirooki Goto vs. Daiki Nagai, Robbie X, Taiji Ishimori & Yota Tsuji - Eight Man Tag Team Match: NJPW BATTLE LINE HOKKAIDO ～Road to DESTRUCTION～ (9/21/2026)",
+        "url": "https://www.dailymotion.com/video/xbb87ze",
+        "platform": "dailymotion",
+        "videoId": "xbb87ze",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1969,
+        "scope": "match"
+      },
+      {
+        "title": "Taisei Nakahara vs. Yushin Hatazawa - Singles Match: NJPW BATTLE LINE HOKKAIDO ～Road to DESTRUCTION～ (9/19/2026)",
+        "url": "https://www.dailymotion.com/video/xbadany",
+        "platform": "dailymotion",
+        "videoId": "xbadany",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 585,
+        "scope": "match"
+      },
+      {
+        "title": "Shota Umino vs. Shun Skywalker - 14-Man Muroran Rumble Match: NJPW BATTLE LINE HOKKAIDO ～Road to DESTRUCTION～ (9/19/2026)",
+        "url": "https://www.dailymotion.com/video/xbadanu",
+        "platform": "dailymotion",
+        "videoId": "xbadanu",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1784,
+        "scope": "match"
+      },
+      {
+        "title": "Gedo & Jeff Cobb vs. Zane Jay & Callum Newman - Tag Team Match: NJPW BATTLE LINE HOKKAIDO ～Road to DESTRUCTION～ (9/19/2026)",
+        "url": "https://www.dailymotion.com/video/xbadao6",
+        "platform": "dailymotion",
+        "videoId": "xbadao6",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 850,
+        "scope": "match"
+      },
+      {
+        "title": "Taichi, Yuya Uemura & Aaron Wolf vs. Hartley Jackson, Ryohei Oiwa & Kosei Fujita - Six Man Tag Team Match: NJPW BATTLE LINE HOKKAIDO ～Road to DESTRUCTION～ (9/19/2026)",
+        "url": "https://www.dailymotion.com/video/xbadanq",
+        "platform": "dailymotion",
+        "videoId": "xbadanq",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1444,
+        "scope": "match"
+      },
+      {
+        "title": "Tatsuya Matsumoto, Ryusuke Taguchi, YOH, YOSHI-HASHI & Hirooki Goto vs. Daiki Nagai, Robbie X, Taiji Ishimori, Shingo Takagi & Yota Tsuji - Ten Man Tag Team Match: NJPW BATTLE LINE HOKKAIDO ～Road to DESTRUCTION～ (9/19/2026)",
+        "url": "https://www.dailymotion.com/video/xbadanm",
+        "platform": "dailymotion",
+        "videoId": "xbadanm",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1484,
+        "scope": "match"
+      },
+      {
+        "title": "Togi Makabe & Toru Yano vs. OSKAR & Yuto-Ice - IWGP Tag Team Championship Number One Contenders Match: NJPW BATTLE LINE HOKKAIDO ～Road to DESTRUCTION～ (9/19/2026)",
+        "url": "https://www.dailymotion.com/video/xbadao2",
+        "platform": "dailymotion",
+        "videoId": "xbadao2",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 3083,
+        "scope": "match"
+      },
+      {
+        "title": "Thekla, Julia Hart, & Skye Blue vs. Aya Sakura, Natsupoi, & Yuna Mizumori - Artist of STARDOM Title Match: STARDOM TO THE WORLD 2026 (9/12/2026)",
+        "url": "https://www.dailymotion.com/video/xb9efmi",
+        "platform": "dailymotion",
+        "videoId": "xb9efmi",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1504,
+        "scope": "match"
+      },
+      {
+        "title": "Anne Kanaya vs. Bea Priestley - Special Singles Match: STARDOM TO THE WORLD 2026 (9/12/2026)",
+        "url": "https://www.dailymotion.com/video/xb9eohy",
+        "platform": "dailymotion",
+        "videoId": "xb9eohy",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 749,
+        "scope": "match"
+      },
+      {
+        "title": "Ranna Yagami vs. Akira Tetsu - Future of STARDOM Title Match: STARDOM TO THE WORLD 2026 (9/12/2026)",
+        "url": "https://www.dailymotion.com/video/xb9efma",
+        "platform": "dailymotion",
+        "videoId": "xb9efma",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1191,
+        "scope": "match"
+      },
+      {
+        "title": "Hanan vs. Ami Sohrei - Wonder of STARDOM Title Match: STARDOM TO THE WORLD 2026 (9/12/2026)",
+        "url": "https://www.dailymotion.com/video/xb9efme",
+        "platform": "dailymotion",
+        "videoId": "xb9efme",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1838,
+        "scope": "match"
+      },
+      {
+        "title": "Rina Yamashita, Itsuki Aoki, & Saori Anou vs. HANAKO, Waka Tsukiyama, & Utami Hayashishita vs. Konami, Ruaka, & Fukigen Death★ - 3-Way Trios Match: STARDOM TO THE WORLD 2026 (9/12/2026)",
+        "url": "https://www.dailymotion.com/video/xb9eoie",
+        "platform": "dailymotion",
+        "videoId": "xb9eoie",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 980,
+        "scope": "match"
+      },
+      {
+        "title": "Syuri & Hina vs. Rina & Azusa Inaba - Tag Team Match: STARDOM TO THE WORLD 2026 (9/12/2026)",
+        "url": "https://www.dailymotion.com/video/xb9eoia",
+        "platform": "dailymotion",
+        "videoId": "xb9eoia",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 852,
+        "scope": "match"
+      },
+      {
+        "title": "Maki Itoh, Kian Furusawa, & Rian vs. Hazuki, Koguma, & Fuwa-chan - 6-Woman Tag Team Match: STARDOM TO THE WORLD 2026 (9/12/2026)",
+        "url": "https://www.dailymotion.com/video/xb9eoi6",
+        "platform": "dailymotion",
+        "videoId": "xb9eoi6",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1147,
+        "scope": "match"
+      },
+      {
+        "title": "Suzu Suzuki vs. Natsuko Tora - World of STARDOM Title No DQ Match: STARDOM TO THE WORLD 2026 (9/12/2026)",
+        "url": "https://www.dailymotion.com/video/xb9efm2",
+        "platform": "dailymotion",
+        "videoId": "xb9efm2",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 2701,
+        "scope": "match"
+      },
+      {
+        "title": "AZM & Miyu Amasaki vs. Momo Watanabe & Saya Kamitani - Goddess of STARDOM Title Match: STARDOM TO THE WORLD 2026 (9/12/2026)",
+        "url": "https://www.dailymotion.com/video/xb9efm6",
+        "platform": "dailymotion",
+        "videoId": "xb9efm6",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1850,
+        "scope": "match"
+      },
+      {
+        "title": "Taisei Nakahara vs. Yushin Hatazawa - Singles Match: NJPW Road to DESTRUCTION (9/13/2026)",
+        "url": "https://www.dailymotion.com/video/xb7ca0e",
+        "platform": "dailymotion",
+        "videoId": "xb7ca0e",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 585,
+        "scope": "match"
+      },
+      {
+        "title": "Jado, Boltin Oleg & Yuya Uemura vs. Jakob Austin Young, Great-O-Khan & HENARE - Six Man Tag Team Match: NJPW Road to DESTRUCTION (9/13/2026)",
+        "url": "https://www.dailymotion.com/video/xb7ca0a",
+        "platform": "dailymotion",
+        "videoId": "xb7ca0a",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1148,
+        "scope": "match"
+      },
+      {
+        "title": "Tatsuya Matsumoto, Masatora Yasuda, Shota Umino & El Desperado vs. Dick Togo, Shun Skywalker, SHO & DOUKI - Eight Man Tag Team Match: NJPW Road to DESTRUCTION (9/13/2026)",
+        "url": "https://www.dailymotion.com/video/xb7ca06",
+        "platform": "dailymotion",
+        "videoId": "xb7ca06",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1083,
+        "scope": "match"
+      },
+      {
+        "title": "Gedo, Robbie X & Jeff Cobb vs. Zane Jay, Jake Lee & Callum Newman - Six Man Tag Team Match: NJPW Road to DESTRUCTION (9/13/2026)",
+        "url": "https://www.dailymotion.com/video/xb7ca02",
+        "platform": "dailymotion",
+        "videoId": "xb7ca02",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1247,
+        "scope": "match"
+      },
+      {
+        "title": "Master Wato, Toru Yano & Togi Makabe vs. Daiki Nagai, OSKAR & Yuto-Ice - Six Man Tag Team Match: NJPW Road to DESTRUCTION (9/13/2026)",
+        "url": "https://www.dailymotion.com/video/xb7c9zy",
+        "platform": "dailymotion",
+        "videoId": "xb7c9zy",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 733,
+        "scope": "match"
+      },
+      {
+        "title": "Ryusuke Taguchi, Taichi & Aaron Wolf vs. Hartley Jackson, Ryohei Oiwa & Kosei Fujita - Six Man Tag Team Match: NJPW Road to DESTRUCTION (9/13/2026)",
+        "url": "https://www.dailymotion.com/video/xb7c9zu",
+        "platform": "dailymotion",
+        "videoId": "xb7c9zu",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 943,
+        "scope": "match"
+      },
+      {
+        "title": "YOSHI-HASHI, YOH & Hirooki Goto vs. Shingo Takagi, Taiji Ishimori & Yota Tsuji - Special Six Man Tag Team Match: NJPW Road to DESTRUCTION (9/13/2026)",
+        "url": "https://www.dailymotion.com/video/xb7cb5a",
+        "platform": "dailymotion",
+        "videoId": "xb7cb5a",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1864,
+        "scope": "match"
+      },
+      {
+        "title": "Masatora Yasuda, Master Wato, Boltin Oleg & Yuya Uemura vs. Jakob Austin Young, Jake Lee, Great-O-Khan & HENARE - Eight Man Tag Team Match: NJPW Road to DESTRUCTION (9/10/2026)",
+        "url": "https://www.dailymotion.com/video/xb6naoi",
+        "platform": "dailymotion",
+        "videoId": "xb6naoi",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1197,
+        "scope": "match"
+      },
+      {
+        "title": "Gedo & Jeff Cobb vs. Zane Jay & Callum Newman - Tag Team Match: NJPW Road to DESTRUCTION (9/10/2026)",
+        "url": "https://www.dailymotion.com/video/xb6naoe",
+        "platform": "dailymotion",
+        "videoId": "xb6naoe",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 966,
+        "scope": "match"
+      },
+      {
+        "title": "Jado, Toru Yano & Togi Makabe vs. Daiki Nagai, OSKAR & Yuto-Ice - Six Man Tag Team Match: NJPW Road to DESTRUCTION (9/10/2026)",
+        "url": "https://www.dailymotion.com/video/xb6naom",
+        "platform": "dailymotion",
+        "videoId": "xb6naom",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 844,
+        "scope": "match"
+      },
+      {
+        "title": "Tatsuya Matsumoto & YOH vs. Robbie X & Taiji Ishimori - Tag Team Match: NJPW Road to DESTRUCTION (9/10/2026)",
+        "url": "https://www.dailymotion.com/video/xb6naoa",
+        "platform": "dailymotion",
+        "videoId": "xb6naoa",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 842,
+        "scope": "match"
+      },
+      {
+        "title": "Ryusuke Taguchi, Shota Umino & El Desperado vs. Shun Skywalker, SHO & DOUKI - Six Man Tag Team Match: NJPW Road to DESTRUCTION (9/10/2026)",
+        "url": "https://www.dailymotion.com/video/xb6n85i",
+        "platform": "dailymotion",
+        "videoId": "xb6n85i",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1046,
+        "scope": "match"
+      },
+      {
+        "title": "YOSHI-HASHI & Hirooki Goto vs. Shingo Takagi & Yota Tsuji - Special Tag Team Match: NJPW Road to DESTRUCTION (9/10/2026)",
+        "url": "https://www.dailymotion.com/video/xb6n85a",
+        "platform": "dailymotion",
+        "videoId": "xb6n85a",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1520,
+        "scope": "match"
+      },
+      {
+        "title": "Taichi & Aaron Wolf vs. Kosei Fujita & Ryohei Oiwa - Special Tag Team Match: NJPW Road to DESTRUCTION (9/10/2026)",
+        "url": "https://www.dailymotion.com/video/xb6n85m",
+        "platform": "dailymotion",
+        "videoId": "xb6n85m",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 2428,
+        "scope": "match"
+      },
+      {
+        "title": "Masatora Yasuda, Master Wato, Boltin Oleg & Yuya Uemura vs. Jakob Austin Young, Jake Lee, Great-O-Khan & HENARE - Eight Man Tag Team Match: NJPW Road to DESTRUCTION (9/9/2026)",
+        "url": "https://www.dailymotion.com/video/xb6b3v2",
+        "platform": "dailymotion",
+        "videoId": "xb6b3v2",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1199,
+        "scope": "match"
+      },
+      {
+        "title": "Jado, Toru Yano & Togi Makabe vs. Daiki Nagai, OSKAR & Yuto-Ice - Six Man Tag Team Match: NJPW Road to DESTRUCTION (9/9/2026)",
+        "url": "https://www.dailymotion.com/video/xb6b3um",
+        "platform": "dailymotion",
+        "videoId": "xb6b3um",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 987,
+        "scope": "match"
+      },
+      {
+        "title": "Gedo & Jeff Cobb vs. Zane Jay & Callum Newman - Tag Team Match: NJPW Road to DESTRUCTION (9/9/2026)",
+        "url": "https://www.dailymotion.com/video/xb6b3ui",
+        "platform": "dailymotion",
+        "videoId": "xb6b3ui",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1035,
+        "scope": "match"
+      },
+      {
+        "title": "Taichi & Aaron Wolf vs. Kosei Fujita & Ryohei Oiwa - Special Tag Team Match: NJPW Road to DESTRUCTION (9/9/2026)",
+        "url": "https://www.dailymotion.com/video/xb6b2aa",
+        "platform": "dailymotion",
+        "videoId": "xb6b2aa",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1663,
+        "scope": "match"
+      },
+      {
+        "title": "YOSHI-HASHI & Hirooki Goto vs. Shingo Takagi & Yota Tsuji - Special Tag Team Match: NJPW Road to DESTRUCTION (9/9/2026)",
+        "url": "https://www.dailymotion.com/video/xb6b2a2",
+        "platform": "dailymotion",
+        "videoId": "xb6b2a2",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1172,
+        "scope": "match"
+      },
+      {
+        "title": "Ryusuke Taguchi, Shota Umino & El Desperado vs. Shun Skywalker, SHO & DOUKI - Six Man Tag Team Match: NJPW Road to DESTRUCTION (9/9/2026)",
+        "url": "https://www.dailymotion.com/video/xb6b2a6",
+        "platform": "dailymotion",
+        "videoId": "xb6b2a6",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1259,
+        "scope": "match"
+      },
+      {
+        "title": "Tatsuya Matsumoto & YOH vs. Robbie X & Taiji Ishimori - Tag Team Match: NJPW Road to DESTRUCTION (9/9/2026)",
+        "url": "https://www.dailymotion.com/video/xb6b29y",
+        "platform": "dailymotion",
+        "videoId": "xb6b29y",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1037,
+        "scope": "match"
+      },
+      {
+        "title": "Yuna Mizumori vs. Koguma - High Speed Title Match: STARDOM in KORAKUEN 2026 Sep. (9/5/2026)",
+        "url": "https://www.dailymotion.com/video/xb5froe",
+        "platform": "dailymotion",
+        "videoId": "xb5froe",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1591,
+        "scope": "match"
+      },
+      {
+        "title": "Hanan & Ranna Yagami vs. Ami Sohrei & Akira Tetsu - Tag Team Match: STARDOM in KORAKUEN 2026 Sep. (9/5/2026)",
+        "url": "https://www.dailymotion.com/video/xb5froi",
+        "platform": "dailymotion",
+        "videoId": "xb5froi",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1347,
+        "scope": "match"
+      },
+      {
+        "title": "Saori Anou, Hazuki, & Fuwa-chan vs. Lady C, HANAKO, & Waka Tsukiyama - 6-Woman Tag Team Match: STARDOM in KORAKUEN 2026 Sep. (9/5/2026)",
+        "url": "https://www.dailymotion.com/video/xb5fgru",
+        "platform": "dailymotion",
+        "videoId": "xb5fgru",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1518,
+        "scope": "match"
+      },
+      {
+        "title": "Syuri & Sayaka Koryu vs. Rina Yamashita & Itsuki Aoki - Tag Team Match: STARDOM in KORAKUEN 2026 Sep. (9/5/2026)",
+        "url": "https://www.dailymotion.com/video/xb5fgs2",
+        "platform": "dailymotion",
+        "videoId": "xb5fgs2",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 955,
+        "scope": "match"
+      },
+      {
+        "title": "Aya Sakura vs. Hina vs. Fukigen Death★ - 3-Way Match: STARDOM in KORAKUEN 2026 Sep. (9/5/2026)",
+        "url": "https://www.dailymotion.com/video/xb5fo1y",
+        "platform": "dailymotion",
+        "videoId": "xb5fo1y",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 709,
+        "scope": "match"
+      },
+      {
+        "title": "Maki Itoh, Kian Furusawa, & Rian vs. Saya Iida, Mato Hamabe, & Utami Hayashishita - 6-Woman Tag Team Match: STARDOM in KORAKUEN 2026 Sep. (9/5/2026)",
+        "url": "https://www.dailymotion.com/video/xb5fo22",
+        "platform": "dailymotion",
+        "videoId": "xb5fo22",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1313,
+        "scope": "match"
+      },
+      {
+        "title": "Rina & Ruaka vs. Natsupoi & Anne Kanaya - Tag Team Match: STARDOM in KORAKUEN 2026 Sep. (9/5/2026)",
+        "url": "https://www.dailymotion.com/video/xb5fo1u",
+        "platform": "dailymotion",
+        "videoId": "xb5fo1u",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 874,
+        "scope": "match"
+      },
+      {
+        "title": "Suzu Suzuki, Miyu Amasaki, & Starlight Kid vs. Natsuko Tora, Saya Kamitani, & Azusa Inaba - 6-Woman Tag Team Match: STARDOM in KORAKUEN 2026 Sep. (9/5/2026)",
+        "url": "https://www.dailymotion.com/video/xb5fgrq",
+        "platform": "dailymotion",
+        "videoId": "xb5fgrq",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1694,
+        "scope": "match"
+      },
+      {
+        "title": "Masatora Yasuda vs. Taisei Nakahara - Singles Match: NJPW Road to DESTRUCTION (9/5/2026)",
+        "url": "https://www.dailymotion.com/video/xb4zkgm",
+        "platform": "dailymotion",
+        "videoId": "xb4zkgm",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 796,
         "scope": "match"
       }
     ],
@@ -11762,7 +12283,7 @@
       }
     ]
   },
-  "profileCursor": 29,
+  "profileCursor": 30,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -30225,6 +30746,904 @@
           "scope": "unknown"
         }
       ]
+    },
+    "NJPW Dominion in Osaka-jo Hall 2020-07-12": {
+      "at": 1797770022.043474,
+      "items": [
+        {
+          "title": "NJPW Dominion 6.9 in Osaka-jo Hall | movie | 2019 | Official Featurette",
+          "url": "https://www.dailymotion.com/video/x8i2cts",
+          "platform": "dailymotion",
+          "videoId": "x8i2cts",
+          "origin": "Dailymotion pesquisa",
+          "duration": 116,
+          "scope": "unknown"
+        },
+        {
+          "title": "SANADA vs Yota Tsuji (NJPW Dominion 6.4 In Osaka-Jo Hall)",
+          "url": "https://www.dailymotion.com/video/xbsy0yu",
+          "platform": "dailymotion",
+          "videoId": "xbsy0yu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2982,
+          "scope": "match"
+        },
+        {
+          "title": "Tomohiro Ishii vs Taichi (NJPW Dominion 6.9 In Osaka-Jo Hall)",
+          "url": "https://www.dailymotion.com/video/xbspyye",
+          "platform": "dailymotion",
+          "videoId": "xbspyye",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1659,
+          "scope": "match"
+        },
+        {
+          "title": "Kenny Omega vs KUSHIDA (NJPW Dominion 7.5 In Osaka-Jo Hall)",
+          "url": "https://www.dailymotion.com/video/xbshr7e",
+          "platform": "dailymotion",
+          "videoId": "xbshr7e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2096,
+          "scope": "match"
+        },
+        {
+          "title": "KUSHIDA vs Will Ospreay (NJPW Dominion 6.19 In Osaka-Jo Hall)",
+          "url": "https://www.dailymotion.com/video/xbspsri",
+          "platform": "dailymotion",
+          "videoId": "xbspsri",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1365,
+          "scope": "match"
+        },
+        {
+          "title": "SANADA vs Will Ospreay (NJPW Dominion 6.12 In Osaka-Jo Hall)",
+          "url": "https://www.dailymotion.com/video/xbsxzs6",
+          "platform": "dailymotion",
+          "videoId": "xbsxzs6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1228,
+          "scope": "match"
+        },
+        {
+          "title": "Hiromu Takahashi vs KUSHIDA (NJPW Dominion 6.11 In Osaka-Jo Hall)",
+          "url": "https://www.dailymotion.com/video/xbspuwa",
+          "platform": "dailymotion",
+          "videoId": "xbspuwa",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1808,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Kenny Omega (NJPW Dominion 6.9 In Osaka-Jo Hall)",
+          "url": "https://www.dailymotion.com/video/xbspvvm",
+          "platform": "dailymotion",
+          "videoId": "xbspvvm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 6183,
+          "scope": "match"
+        },
+        {
+          "title": "Togi Makabe vs Tomohiro Ishii (NJPW Dominion 7.5 In Osaka-Jo Hall)",
+          "url": "https://www.dailymotion.com/video/xbshqvi",
+          "platform": "dailymotion",
+          "videoId": "xbshqvi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1583,
+          "scope": "match"
+        },
+        {
+          "title": "Dragon Lee vs Will Ospreay (NJPW Dominion 6.9 In Osaka-Jo Hall)",
+          "url": "https://www.dailymotion.com/video/xbspyjm",
+          "platform": "dailymotion",
+          "videoId": "xbspyjm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1689,
+          "scope": "match"
+        },
+        {
+          "title": "Tetsuya Naito vs Kazuchika Okada (NJPW Dominion 6.19 In Osaka-Jo Hall)",
+          "url": "https://www.dailymotion.com/video/xbspr7m",
+          "platform": "dailymotion",
+          "videoId": "xbspr7m",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3681,
+          "scope": "match"
+        },
+        {
+          "title": "Hirooki Goto vs Shingo Takagi (NJPW Dominion 6.15 In Osaka-Jo Hall)",
+          "url": "https://www.dailymotion.com/video/xbsy982",
+          "platform": "dailymotion",
+          "videoId": "xbsy982",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3368,
+          "scope": "match"
+        },
+        {
+          "title": "Will Ospreay vs Hiromu Takahashi (NJPW Dominion 6.9 In Osaka-Jo Hall)",
+          "url": "https://www.dailymotion.com/video/xbspx8i",
+          "platform": "dailymotion",
+          "videoId": "xbspx8i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1743,
+          "scope": "match"
+        },
+        {
+          "title": "Yota Tsuji vs Gabe Kidd (NJPW Dominion 6.15 In Osaka-Jo Hall)",
+          "url": "https://www.dailymotion.com/video/xbsy9zm",
+          "platform": "dailymotion",
+          "videoId": "xbsy9zm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2311,
+          "scope": "match"
+        },
+        {
+          "title": "Tetsuya Naito vs Hiroshi Tanahashi (NJPW Dominion 6.11 In Osaka-Jo Hall)",
+          "url": "https://www.dailymotion.com/video/xbspule",
+          "platform": "dailymotion",
+          "videoId": "xbspule",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2409,
+          "scope": "match"
+        },
+        {
+          "title": "Hirooki Goto vs Shinsuke Nakamura (NJPW Dominion 7.5 In Osaka-Jo Hall)",
+          "url": "https://www.dailymotion.com/video/xbshqkq",
+          "platform": "dailymotion",
+          "videoId": "xbshqkq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2131,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Kenny Omega (NJPW Dominion 6.11 In Osaka-Jo Hall)",
+          "url": "https://www.dailymotion.com/video/xbsptyi",
+          "platform": "dailymotion",
+          "videoId": "xbsptyi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 5745,
+          "scope": "match"
+        },
+        {
+          "title": "Kenny Omega vs Michael Elgin (NJPW Dominion 6.19 In Osaka-Jo Hall)",
+          "url": "https://www.dailymotion.com/video/xbsprzu",
+          "platform": "dailymotion",
+          "videoId": "xbsprzu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2769,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Shingo Takagi (NJPW Dominion 6.6 In Osaka-Jo Hall)",
+          "url": "https://www.dailymotion.com/video/xbspzhu",
+          "platform": "dailymotion",
+          "videoId": "xbspzhu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4106,
+          "scope": "match"
+        },
+        {
+          "title": "Kota Ibushi vs Tetsuya Naito (NJPW Dominion 6.9 In Osaka-Jo Hall)",
+          "url": "https://www.dailymotion.com/video/xbspxvm",
+          "platform": "dailymotion",
+          "videoId": "xbspxvm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2158,
+          "scope": "match"
+        }
+      ]
+    },
+    "NJPW The New Beginning in Osaka 2020-02-09": {
+      "at": 1797770022.043474,
+      "items": [
+        {
+          "title": "Hiromu Takahashi vs Ryu Lee (NJPW The New Beginning In Osaka 2020)",
+          "url": "https://www.dailymotion.com/video/xbu84sa",
+          "platform": "dailymotion",
+          "videoId": "xbu84sa",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2160,
+          "scope": "match"
+        },
+        {
+          "title": "Jon Moxley vs Minoru Suzuki (NJPW The New Beginning In Osaka 2020)",
+          "url": "https://www.dailymotion.com/video/xbtw6a2",
+          "platform": "dailymotion",
+          "videoId": "xbtw6a2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1864,
+          "scope": "match"
+        },
+        {
+          "title": "Ryu Lee vs. Hiromu Takahashi: NJPW The New Beginning In Osaka (2/9/2020)",
+          "url": "https://www.dailymotion.com/video/x9lykqm",
+          "platform": "dailymotion",
+          "videoId": "x9lykqm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2160,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs SANADA (NJPW The New Beginning In Osaka 2018)",
+          "url": "https://www.dailymotion.com/video/xbtvzdu",
+          "platform": "dailymotion",
+          "videoId": "xbtvzdu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3588,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Hirooki Goto (NJPW The New Beginning In Osaka 2014)",
+          "url": "https://www.dailymotion.com/video/xbtat5q",
+          "platform": "dailymotion",
+          "videoId": "xbtat5q",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2436,
+          "scope": "match"
+        },
+        {
+          "title": "Boltin Oleg vs Konosuke Takeshita (NJPW The New Beginning In Osaka 2025)",
+          "url": "https://www.dailymotion.com/video/xbum0r6",
+          "platform": "dailymotion",
+          "videoId": "xbum0r6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1241,
+          "scope": "match"
+        },
+        {
+          "title": "Hiromu Takahashi vs Dragon Lee (NJPW The New Beginning In Osaka 2017)",
+          "url": "https://www.dailymotion.com/video/xbtb10q",
+          "platform": "dailymotion",
+          "videoId": "xbtb10q",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1885,
+          "scope": "match"
+        },
+        {
+          "title": "Will Ospreay vs Hiromu Takahashi (NJPW The New Beginning In Osaka 2018)",
+          "url": "https://www.dailymotion.com/video/xbtw2s2",
+          "platform": "dailymotion",
+          "videoId": "xbtw2s2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1812,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs. Shingo Takagi (NJPW The New Beginning In Osaka 2023)",
+          "url": "https://www.dailymotion.com/video/xbu8cji",
+          "platform": "dailymotion",
+          "videoId": "xbu8cji",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3912,
+          "scope": "match"
+        },
+        {
+          "title": "Kota Ibushi vs El Desperado (NJPW The New Beginning In Osaka 2014)",
+          "url": "https://www.dailymotion.com/video/xbtaudu",
+          "platform": "dailymotion",
+          "videoId": "xbtaudu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1178,
+          "scope": "match"
+        },
+        {
+          "title": "Tomoaki Honma vs Kota Ibushi (NJPW The New Beginning In Osaka 2015)",
+          "url": "https://www.dailymotion.com/video/xbtawia",
+          "platform": "dailymotion",
+          "videoId": "xbtawia",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1063,
+          "scope": "match"
+        },
+        {
+          "title": "Katsuyori Shibata vs Tomohiro Ishii (NJPW The New Beginning In Osaka 2016)",
+          "url": "https://www.dailymotion.com/video/xbtayda",
+          "platform": "dailymotion",
+          "videoId": "xbtayda",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1656,
+          "scope": "match"
+        },
+        {
+          "title": "Tetsuya Naito vs Michael Elgin (NJPW The New Beginning In Osaka 2017)",
+          "url": "https://www.dailymotion.com/video/xbtb0he",
+          "platform": "dailymotion",
+          "videoId": "xbtb0he",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3871,
+          "scope": "match"
+        },
+        {
+          "title": "Katsuyori Shibata vs Will Ospreay (NJPW The New Beginning In Osaka 2017)",
+          "url": "https://www.dailymotion.com/video/xbtb1ia",
+          "platform": "dailymotion",
+          "videoId": "xbtb1ia",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1209,
+          "scope": "match"
+        },
+        {
+          "title": "Yota Tsuji vs Gabe Kidd (NJPW The New Beginning In Osaka 2025)",
+          "url": "https://www.dailymotion.com/video/xbu8o2e",
+          "platform": "dailymotion",
+          "videoId": "xbu8o2e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2384,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs AJ Styles (NJPW The New Beginning In Osaka 2015)",
+          "url": "https://www.dailymotion.com/video/xbtavzu",
+          "platform": "dailymotion",
+          "videoId": "xbtavzu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3643,
+          "scope": "match"
+        },
+        {
+          "title": "Tetsuya Naito vs Tomohiro Ishii (NJPW The New Beginning In Osaka 2014)",
+          "url": "https://www.dailymotion.com/video/xbtau3u",
+          "platform": "dailymotion",
+          "videoId": "xbtau3u",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1550,
+          "scope": "match"
+        },
+        {
+          "title": "Hirooki Goto vs Zack Sabre Jr. (NJPW The New Beginning In Osaka 2025)",
+          "url": "https://www.dailymotion.com/video/xbu8nfe",
+          "platform": "dailymotion",
+          "videoId": "xbu8nfe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3207,
+          "scope": "match"
+        },
+        {
+          "title": "Full Movie  NJPW The New Beginning in Osaka  (2014)  Streaming Online Part I",
+          "url": "https://www.dailymotion.com/video/x2rp1sw",
+          "platform": "dailymotion",
+          "videoId": "x2rp1sw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1200,
+          "scope": "unknown"
+        },
+        {
+          "title": "Zack Sabre Jr. vs Bryan Danielson (NJPW The New Beginning In Osaka 2024)",
+          "url": "https://www.dailymotion.com/video/xbu8loe",
+          "platform": "dailymotion",
+          "videoId": "xbu8loe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2552,
+          "scope": "match"
+        }
+      ]
+    },
+    "NJPW Kazuchika Okada vs. Taichi 2020-02-02": {
+      "at": 1797770022.043474,
+      "items": [
+        {
+          "title": "Kazuchika Okada vs Taichi (NJPW G1 Climax 2021 - Tag 12)",
+          "url": "https://www.dailymotion.com/video/xbgiw76",
+          "platform": "dailymotion",
+          "videoId": "xbgiw76",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2689,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs. Taichi (NJPW G1 Climax 33 - Tag 5)",
+          "url": "https://www.dailymotion.com/video/xb2svby",
+          "platform": "dailymotion",
+          "videoId": "xb2svby",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1460,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Tomohiro Ishii (NJPW G1 Climax 2020 - Tag 15)",
+          "url": "https://www.dailymotion.com/video/xbfdjgy",
+          "platform": "dailymotion",
+          "videoId": "xbfdjgy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2784,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Will Ospreay (NJPW G1 Climax 2020 - Tag 17)",
+          "url": "https://www.dailymotion.com/video/xbf4qze",
+          "platform": "dailymotion",
+          "videoId": "xbf4qze",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1475,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Kota Ibushi (NJPW G1 Climax 2020 - Tag 1)",
+          "url": "https://www.dailymotion.com/video/xbg5ab2",
+          "platform": "dailymotion",
+          "videoId": "xbg5ab2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2390,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada Vs Chris Jericho - NJPW dominion 2019",
+          "url": "https://www.dailymotion.com/video/x7an454",
+          "platform": "dailymotion",
+          "videoId": "x7an454",
+          "origin": "Dailymotion pesquisa",
+          "duration": 100,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Minoru Suzuki (NJPW Royal Quest)",
+          "url": "https://www.dailymotion.com/video/xbb6kme",
+          "platform": "dailymotion",
+          "videoId": "xbb6kme",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3593,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Satoshi Kojima (NJPW Destruction 2013)",
+          "url": "https://www.dailymotion.com/video/xboblsu",
+          "platform": "dailymotion",
+          "videoId": "xboblsu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2805,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Togi Makabe (NJPW Dominion 6.22)",
+          "url": "https://www.dailymotion.com/video/xbshny6",
+          "platform": "dailymotion",
+          "videoId": "xbshny6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2493,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Hiroshi Tanahashi (NJPW Dominion 6.16)",
+          "url": "https://www.dailymotion.com/video/xbshngi",
+          "platform": "dailymotion",
+          "videoId": "xbshngi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3512,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Tetsuya Naito (NJPW Wrestling Dontaku 2022)",
+          "url": "https://www.dailymotion.com/video/xbs8ov2",
+          "platform": "dailymotion",
+          "videoId": "xbs8ov2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4306,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Tetsuya Naito (NJPW 40th Anniversary Show)",
+          "url": "https://www.dailymotion.com/video/xb7erx2",
+          "platform": "dailymotion",
+          "videoId": "xb7erx2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2436,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Hiromu Takahashi (NJPW New Japan Cup 2020 - Tag 8)",
+          "url": "https://www.dailymotion.com/video/xbjk6aa",
+          "platform": "dailymotion",
+          "videoId": "xbjk6aa",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2838,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Karl Anderson (NJPW Power Struggle 2013)",
+          "url": "https://www.dailymotion.com/video/xb9q4vi",
+          "platform": "dailymotion",
+          "videoId": "xb9q4vi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2567,
+          "scope": "match"
+        },
+        {
+          "title": "[NJPW] Hiroshi Tanahashi vs. Kazuchika Okada (2/12/2012)",
+          "url": "https://www.dailymotion.com/video/xa77f4s",
+          "platform": "dailymotion",
+          "videoId": "xa77f4s",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1936,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Kazuchika Okada (NJPW Invasion Attack 2013)",
+          "url": "https://www.dailymotion.com/video/xbam70y",
+          "platform": "dailymotion",
+          "videoId": "xbam70y",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3115,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Tetsuya Naito (NJPW Invasion Attack 2016)",
+          "url": "https://www.dailymotion.com/video/xbb069y",
+          "platform": "dailymotion",
+          "videoId": "xbb069y",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4033,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Tiger Mask W (NJPW 45th Anniversary Show)",
+          "url": "https://www.dailymotion.com/video/xb7ey5e",
+          "platform": "dailymotion",
+          "videoId": "xb7ey5e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3447,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs JONAH (NJPW G1 Climax 32 - Tag 13)",
+          "url": "https://www.dailymotion.com/video/xbhnogu",
+          "platform": "dailymotion",
+          "videoId": "xbhnogu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2175,
+          "scope": "match"
+        }
+      ]
+    },
+    "NJPW Coca-Cola Roxy 2020-02-01": {
+      "at": 1797770022.043474,
+      "items": [
+        {
+          "title": "Coca-Cola - Christmas Advert 2020",
+          "url": "https://www.dailymotion.com/video/x7xf46m",
+          "platform": "dailymotion",
+          "videoId": "x7xf46m",
+          "origin": "Dailymotion pesquisa",
+          "duration": 150,
+          "scope": "unknown"
+        },
+        {
+          "title": "Coca-Cola Christmas Commercial 2020",
+          "url": "https://www.dailymotion.com/video/x7xsiht",
+          "platform": "dailymotion",
+          "videoId": "x7xsiht",
+          "origin": "Dailymotion pesquisa",
+          "duration": 150,
+          "scope": "unknown"
+        },
+        {
+          "title": "Taika Waititi - Coca Cola Christmas Commercial 2020",
+          "url": "https://www.dailymotion.com/video/x7xfpxe",
+          "platform": "dailymotion",
+          "videoId": "x7xfpxe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 150,
+          "scope": "unknown"
+        },
+        {
+          "title": "Ronaldo disapproves Coca-Cola drinking on Euro 2020 podium",
+          "url": "https://www.dailymotion.com/video/x81zvqy",
+          "platform": "dailymotion",
+          "videoId": "x81zvqy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 113,
+          "scope": "unknown"
+        },
+        {
+          "title": "Coca Cola to invest: 5 billion in India by 2020",
+          "url": "https://www.dailymotion.com/video/xrssxq",
+          "platform": "dailymotion",
+          "videoId": "xrssxq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 136,
+          "scope": "unknown"
+        },
+        {
+          "title": "Dheeme Dheeme Tony Kakkar Coca Cola Tu ¦¦ New Hindi Songs 2020",
+          "url": "https://www.dailymotion.com/video/x7qubpr",
+          "platform": "dailymotion",
+          "videoId": "x7qubpr",
+          "origin": "Dailymotion pesquisa",
+          "duration": 218,
+          "scope": "unknown"
+        },
+        {
+          "title": "To Invest $5 Billion In India By 2020, Says Coca-Cola",
+          "url": "https://www.dailymotion.com/video/x88ax0p",
+          "platform": "dailymotion",
+          "videoId": "x88ax0p",
+          "origin": "Dailymotion pesquisa",
+          "duration": 133,
+          "scope": "unknown"
+        },
+        {
+          "title": "Coca-Cola Energy Super Bowl Commercial 2020 with Jonah Hill & Martin Scorsese",
+          "url": "https://www.dailymotion.com/video/x7rekj0",
+          "platform": "dailymotion",
+          "videoId": "x7rekj0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 60,
+          "scope": "unknown"
+        },
+        {
+          "title": "Euro 2020 , Paul Pogba et Cristiano Ronaldo sen prennent à Heineken et Coca-Cola",
+          "url": "https://www.dailymotion.com/video/x821sht",
+          "platform": "dailymotion",
+          "videoId": "x821sht",
+          "origin": "Dailymotion pesquisa",
+          "duration": 94,
+          "scope": "unknown"
+        },
+        {
+          "title": "IPL 2020 : Amazon, Coca Cola, Jio And Byju In Race For Title Sponsorship || Oneindia Telugu",
+          "url": "https://www.dailymotion.com/video/x7vfz2d",
+          "platform": "dailymotion",
+          "videoId": "x7vfz2d",
+          "origin": "Dailymotion pesquisa",
+          "duration": 156,
+          "scope": "unknown"
+        },
+        {
+          "title": "Cristiano Ronaldo met de côté les bouteilles de Coca-Cola en conférence de presse [POR - HUN EURO 2020]",
+          "url": "https://www.dailymotion.com/video/x81zu8r",
+          "platform": "dailymotion",
+          "videoId": "x81zu8r",
+          "origin": "Dailymotion pesquisa",
+          "duration": 19,
+          "scope": "unknown"
+        },
+        {
+          "title": "No fans, no problem: Some Coca-Cola 600 fans turn out anyway, and other top stories from May 27, 2020.",
+          "url": "https://www.dailymotion.com/video/x7u54v6",
+          "platform": "dailymotion",
+          "videoId": "x7u54v6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 41,
+          "scope": "unknown"
+        },
+        {
+          "title": "Çelikkol Pamukkale",
+          "url": "https://www.dailymotion.com/video/xhlrj6",
+          "platform": "dailymotion",
+          "videoId": "xhlrj6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 168,
+          "scope": "unknown"
+        },
+        {
+          "title": "SMART IMPACT - SMART IMPACT, 3e partie du 28 août 2020",
+          "url": "https://www.dailymotion.com/video/x7xq3lm",
+          "platform": "dailymotion",
+          "videoId": "x7xq3lm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 636,
+          "scope": "unknown"
+        },
+        {
+          "title": "Coca-Cola Open Happiness \"Avatar\"",
+          "url": "https://www.dailymotion.com/video/x84pqe",
+          "platform": "dailymotion",
+          "videoId": "x84pqe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 60,
+          "scope": "unknown"
+        },
+        {
+          "title": "20 Amazing Science Experiments and Optical Illusions! Compilation 2019",
+          "url": "https://www.dailymotion.com/video/x6z6p5w",
+          "platform": "dailymotion",
+          "videoId": "x6z6p5w",
+          "origin": "Dailymotion pesquisa",
+          "duration": 612,
+          "scope": "unknown"
+        },
+        {
+          "title": "SMART IMPACT - L'invité de SMART IMPACT : Arnaud Rolland (Directeur RSE, Coca-Cola)",
+          "url": "https://www.dailymotion.com/video/x7wxryt",
+          "platform": "dailymotion",
+          "videoId": "x7wxryt",
+          "origin": "Dailymotion pesquisa",
+          "duration": 641,
+          "scope": "unknown"
+        },
+        {
+          "title": "SMART IMPACT - SMART IMPACT, 4e partie du 28 août 2020",
+          "url": "https://www.dailymotion.com/video/x7xkdv9",
+          "platform": "dailymotion",
+          "videoId": "x7xkdv9",
+          "origin": "Dailymotion pesquisa",
+          "duration": 367,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "NJPW The New Beginning in Sapporo 2020-02-01": {
+      "at": 1797770022.043474,
+      "items": [
+        {
+          "title": "Tomohiro Ishii vs EVIL (NJPW The New Beginning In Sapporo 2020 - Tag 1)",
+          "url": "https://www.dailymotion.com/video/xbu88y6",
+          "platform": "dailymotion",
+          "videoId": "xbu88y6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1823,
+          "scope": "match"
+        },
+        {
+          "title": "Hirooki Goto vs Shingo Takagi (NJPW The New Beginning In Sapporo 2020 - Tag 1)",
+          "url": "https://www.dailymotion.com/video/xbu877a",
+          "platform": "dailymotion",
+          "videoId": "xbu877a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2583,
+          "scope": "match"
+        },
+        {
+          "title": "Will Ospreay vs Zack Sabre Jr. (NJPW The New Beginning In Sapporo 2020 - Tag 2)",
+          "url": "https://www.dailymotion.com/video/xbu85rq",
+          "platform": "dailymotion",
+          "videoId": "xbu85rq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2199,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs Minoru Suzuki (NJPW The New Beginning In Sapporo 2017)",
+          "url": "https://www.dailymotion.com/video/xbtvgj2",
+          "platform": "dailymotion",
+          "videoId": "xbtvgj2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4275,
+          "scope": "match"
+        },
+        {
+          "title": "Will Ospreay vs Taichi (NJPW The New Beginning In Sapporo 2023 - Tag 1)",
+          "url": "https://www.dailymotion.com/video/xbu8f4i",
+          "platform": "dailymotion",
+          "videoId": "xbu8f4i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2015,
+          "scope": "match"
+        },
+        {
+          "title": "Kenny Omega vs Jay White (NJPW The New Beginning In Sapporo 2018 - Tag 2)",
+          "url": "https://www.dailymotion.com/video/xbtvr0q",
+          "platform": "dailymotion",
+          "videoId": "xbtvr0q",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3237,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Minoru Suzuki (NJPW The New Beginning In Sapporo 2018 - Tag 1)",
+          "url": "https://www.dailymotion.com/video/xbtvw56",
+          "platform": "dailymotion",
+          "videoId": "xbtvw56",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3555,
+          "scope": "match"
+        },
+        {
+          "title": "Kenny Omega vs. Jay White: NJPW The New Beginning in Sapporo (1/28/2018)",
+          "url": "https://www.dailymotion.com/video/x9lakcy",
+          "platform": "dailymotion",
+          "videoId": "x9lakcy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3237,
+          "scope": "match"
+        },
+        {
+          "title": "Tomohiro Ishii vs. Zack Sabre Jr. (NJPW The New Beginning In Sapporo 2023 - Tag 2)",
+          "url": "https://www.dailymotion.com/video/xbu8du6",
+          "platform": "dailymotion",
+          "videoId": "xbu8du6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1532,
+          "scope": "match"
+        },
+        {
+          "title": "Young Bucks vs Roppongi 3K (SHO & YOH) (NJPW The New Beginning In Sapporo 2018 - Tag 2)",
+          "url": "https://www.dailymotion.com/video/xbtw3sm",
+          "platform": "dailymotion",
+          "videoId": "xbtw3sm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1870,
+          "scope": "match"
+        },
+        {
+          "title": "Hiromu Takahashi vs Ryu Lee (NJPW The New Beginning In Osaka 2020)",
+          "url": "https://www.dailymotion.com/video/xbu84sa",
+          "platform": "dailymotion",
+          "videoId": "xbu84sa",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2160,
+          "scope": "match"
+        },
+        {
+          "title": "Jon Moxley vs Minoru Suzuki (NJPW The New Beginning In Osaka 2020)",
+          "url": "https://www.dailymotion.com/video/xbtw6a2",
+          "platform": "dailymotion",
+          "videoId": "xbtw6a2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1864,
+          "scope": "match"
+        },
+        {
+          "title": "Ryu Lee vs. Hiromu Takahashi: NJPW The New Beginning In Osaka (2/9/2020)",
+          "url": "https://www.dailymotion.com/video/x9lykqm",
+          "platform": "dailymotion",
+          "videoId": "x9lykqm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2160,
+          "scope": "match"
+        },
+        {
+          "title": "Matt Riddle vs Hiroshi Tanahashi - NJPW WORLD TV CHAMPIONSHIP MATCH: THE NEW BEGINNING in SAPPORO Night 1 (2/23/2024)",
+          "url": "https://www.dailymotion.com/video/x9gmol0",
+          "platform": "dailymotion",
+          "videoId": "x9gmol0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1042,
+          "scope": "match"
+        },
+        {
+          "title": "Catch 22 (Francesco Akira & TJP) vs Just 4 Guys (DOUKI & Yoshinobu Kanemaru) (NJPW The New Beginning In Sapporo 2023 - Tag 1)",
+          "url": "https://www.dailymotion.com/video/xbu8g52",
+          "platform": "dailymotion",
+          "videoId": "xbu8g52",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1757,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs SANADA (NJPW The New Beginning In Osaka 2018)",
+          "url": "https://www.dailymotion.com/video/xbtvzdu",
+          "platform": "dailymotion",
+          "videoId": "xbtvzdu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3588,
+          "scope": "match"
+        },
+        {
+          "title": "NJPW Strong’s The New Beginning USA (2022) results | NJPW Magazine | Wrestling Tamil",
+          "url": "https://www.dailymotion.com/video/x8fblwz",
+          "platform": "dailymotion",
+          "videoId": "x8fblwz",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1026,
+          "scope": "unknown"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs Kenny Omega (NJPW The New Beginning In Niigata)",
+          "url": "https://www.dailymotion.com/video/xbtaxui",
+          "platform": "dailymotion",
+          "videoId": "xbtaxui",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2996,
+          "scope": "match"
+        },
+        {
+          "title": "Tomoaki Honma vs Tomohiro Ishii (NJPW The New Beginning In Sendai)",
+          "url": "https://www.dailymotion.com/video/xbtawu6",
+          "platform": "dailymotion",
+          "videoId": "xbtawu6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1799,
+          "scope": "match"
+        },
+        {
+          "title": "Hiroshi Tanahashi vs AJ Styles (NJPW The New Beginning In Osaka 2015)",
+          "url": "https://www.dailymotion.com/video/xbtavzu",
+          "platform": "dailymotion",
+          "videoId": "xbtavzu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3643,
+          "scope": "match"
+        }
+      ]
     }
   },
   "dailySearchCursor": {
@@ -30255,711 +31674,10 @@
     "njpw|2016": 5,
     "njpw|2017": 5,
     "njpw|2018": 5,
-    "njpw|2019": 5
+    "njpw|2019": 5,
+    "njpw|2020": 5
   },
   "individualCandidates": [
-    {
-      "title": "Master Wato, Ryusuke Taguchi & YOH vs. Gedo, Taiji Ishimori & Robbie X - Six Man Tag Team Match: NJPW DESTRUCTION in KOBE (9/27/2026)",
-      "url": "https://www.dailymotion.com/video/xbdqrjq",
-      "platform": "dailymotion",
-      "videoId": "xbdqrjq",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 688,
-      "scope": "match"
-    },
-    {
-      "title": "Taichi & Aaron Wolf vs. Zack Sabre Jr. & Ryohei Oiwa - Special Tag Team Match: NJPW DESTRUCTION in KOBE (9/27/2026)",
-      "url": "https://www.dailymotion.com/video/xbdqrjm",
-      "platform": "dailymotion",
-      "videoId": "xbdqrjm",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1157,
-      "scope": "match"
-    },
-    {
-      "title": "Daiki Nagai, OSKAR & Yuto-Ice vs. Zane Jay, Great-O-Khan & HENARE - Six Man Tag Team Match: NJPW DESTRUCTION in KOBE (9/27/2026)",
-      "url": "https://www.dailymotion.com/video/xbdqrje",
-      "platform": "dailymotion",
-      "videoId": "xbdqrje",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1336,
-      "scope": "match"
-    },
-    {
-      "title": "Jeff Cobb vs. Callum Newman - Special Singles Match: NJPW DESTRUCTION in KOBE (9/27/2026)",
-      "url": "https://www.dailymotion.com/video/xbdqrja",
-      "platform": "dailymotion",
-      "videoId": "xbdqrja",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1248,
-      "scope": "match"
-    },
-    {
-      "title": "KONOSUKE TAKESHITA vs. Shun Skywalker - NJPW WORLD TV Championship Match: NJPW DESTRUCTION in KOBE (9/27/2026)",
-      "url": "https://www.dailymotion.com/video/xbdqrji",
-      "platform": "dailymotion",
-      "videoId": "xbdqrji",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1243,
-      "scope": "match"
-    },
-    {
-      "title": "Shingo Takagi vs. Claudio Castagnoli - Special Singles Match: NJPW DESTRUCTION in KOBE (9/27/2026)",
-      "url": "https://www.dailymotion.com/video/xbdqrju",
-      "platform": "dailymotion",
-      "videoId": "xbdqrju",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1335,
-      "scope": "match"
-    },
-    {
-      "title": "Hirooki Goto vs. Yota Tsuji - IWGP World Heavyweight Championship Match: NJPW DESTRUCTION in KOBE (9/27/2026)",
-      "url": "https://www.dailymotion.com/video/xbdqqui",
-      "platform": "dailymotion",
-      "videoId": "xbdqqui",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 2934,
-      "scope": "match"
-    },
-    {
-      "title": "Drilla Moloney vs. Gabe Kidd - IWGP Global Heavyweight Championship Match: NJPW DESTRUCTION in KOBE (9/27/2026)",
-      "url": "https://www.dailymotion.com/video/xbdqque",
-      "platform": "dailymotion",
-      "videoId": "xbdqque",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2135,
-      "scope": "match"
-    },
-    {
-      "title": "Dragon Bane, Daiki Odashima & Hayato Koyanagi vs. Tadasuke, YO-HEY & Jun Masaoka - 6-Man Tag Team Match: NOAH N-1 VICTORY 2026 (9/23/2026)",
-      "url": "https://www.dailymotion.com/video/xbd90wy",
-      "platform": "dailymotion",
-      "videoId": "xbd90wy",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 651,
-      "scope": "match"
-    },
-    {
-      "title": "Kaito Kiyomiya, Kazuyuki Fujita, Hiroto Tsuruya & Hiroya Namiki vs. Yoshiki Inamura, Yuki Iino, Cheng & Atsushi Kotoge - 8-Man Tag Team Match: NOAH N-1 VICTORY 2026 (9/23/2026)",
-      "url": "https://www.dailymotion.com/video/xbd90wu",
-      "platform": "dailymotion",
-      "videoId": "xbd90wu",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 632,
-      "scope": "match"
-    },
-    {
-      "title": "Tetsuya Naito, BUSHI & RYUSEI vs. Naomichi Marufuji, Shane Haste & HAYATA - 6-Man Tag Team Match: NOAH N-1 VICTORY 2026 (9/23/2026)",
-      "url": "https://www.dailymotion.com/video/xbd90o2",
-      "platform": "dailymotion",
-      "videoId": "xbd90o2",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 879,
-      "scope": "match"
-    },
-    {
-      "title": "Tetsuya Endo vs. Titus Alexander - NOAH N-1 VICTORY 2026 B Block Tournament Match: NOAH N-1 VICTORY 2026 (9/23/2026)",
-      "url": "https://www.dailymotion.com/video/xbd90ie",
-      "platform": "dailymotion",
-      "videoId": "xbd90ie",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 722,
-      "scope": "match"
-    },
-    {
-      "title": "KENTA vs. Masa Kitamiya - NOAH N-1 VICTORY 2026 B Block Tournament Match: NOAH N-1 VICTORY 2026 (9/23/2026)",
-      "url": "https://www.dailymotion.com/video/xbd905i",
-      "platform": "dailymotion",
-      "videoId": "xbd905i",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1116,
-      "scope": "match"
-    },
-    {
-      "title": "Manabu Soya vs. Koga - NOAH N-1 VICTORY 2026 B Block Tournament Match: NOAH N-1 VICTORY 2026 (9/23/2026)",
-      "url": "https://www.dailymotion.com/video/xbd90du",
-      "platform": "dailymotion",
-      "videoId": "xbd90du",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 846,
-      "scope": "match"
-    },
-    {
-      "title": "Kai Fujimura (c) vs. Alejandro - GHC Junior Heavyweight Championship Match: NOAH N-1 VICTORY 2026 (9/23/2026)",
-      "url": "https://www.dailymotion.com/video/xbd8xrq",
-      "platform": "dailymotion",
-      "videoId": "xbd8xrq",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1603,
-      "scope": "match"
-    },
-    {
-      "title": "Kenoh vs. OZAWA - NOAH N-1 VICTORY 2026 B Block Tournament Match: NOAH N-1 VICTORY 2026 (9/23/2026)",
-      "url": "https://www.dailymotion.com/video/xbd8xru",
-      "platform": "dailymotion",
-      "videoId": "xbd8xru",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 2116,
-      "scope": "match"
-    },
-    {
-      "title": "Tatsuya Matsumoto & Togi Makabe vs. Jakob Austin Young & Jake Lee - Tag Team Match: NJPW BATTLE LINE HOKKAIDO ～Road to DESTRUCTION～ (9/23/2026)",
-      "url": "https://www.dailymotion.com/video/xbcxqt6",
-      "platform": "dailymotion",
-      "videoId": "xbcxqt6",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 924,
-      "scope": "match"
-    },
-    {
-      "title": "Masatora Yasuda & Shota Umino vs. Dick Togo & Shun Skywalker - Tag Team Match: NJPW BATTLE LINE HOKKAIDO ～Road to DESTRUCTION～ (9/23/2026)",
-      "url": "https://www.dailymotion.com/video/xbcaeqm",
-      "platform": "dailymotion",
-      "videoId": "xbcaeqm",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 936,
-      "scope": "match"
-    },
-    {
-      "title": "Daiki Nagai, Jeff Cobb, OSKAR & Yuto-Ice vs. Zane Jay, Callum Newman, Great-O-Khan & HENARE - Eight Man Tag Team Match: NJPW BATTLE LINE HOKKAIDO ～Road to DESTRUCTION～ (9/23/2026)",
-      "url": "https://www.dailymotion.com/video/xbcac8i",
-      "platform": "dailymotion",
-      "videoId": "xbcac8i",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1376,
-      "scope": "match"
-    },
-    {
-      "title": "YOSHI-HASHI & Boltin Oleg vs. Drilla Moloney & Shingo Takagi - Tag Team Match: NJPW BATTLE LINE HOKKAIDO ～Road to DESTRUCTION～ (9/23/2026)",
-      "url": "https://www.dailymotion.com/video/xbcac8m",
-      "platform": "dailymotion",
-      "videoId": "xbcac8m",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1072,
-      "scope": "match"
-    },
-    {
-      "title": "YOH vs. Taiji Ishimori - IWGP Junior Heavyweight Championship Match: NJPW BATTLE LINE HOKKAIDO ～Road to DESTRUCTION～ (9/23/2026)",
-      "url": "https://www.dailymotion.com/video/xbc2w7i",
-      "platform": "dailymotion",
-      "videoId": "xbc2w7i",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 2383,
-      "scope": "match"
-    },
-    {
-      "title": "Taisei Nakahara, Yuya Uemura & Aaron Wolf vs. Hartley Jackson, Ryohei Oiwa & Kosei Fujita - Six Man Tag Team Match: NJPW BATTLE LINE HOKKAIDO ～Road to DESTRUCTION～ (9/23/2026)",
-      "url": "https://www.dailymotion.com/video/xbc2w7a",
-      "platform": "dailymotion",
-      "videoId": "xbc2w7a",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1164,
-      "scope": "match"
-    },
-    {
-      "title": "Master Wato & Hirooki Goto vs. Robbie X & Yota Tsuji - Tag Team Match: NJPW BATTLE LINE HOKKAIDO ～Road to DESTRUCTION～ (9/23/2026)",
-      "url": "https://www.dailymotion.com/video/xbc2w76",
-      "platform": "dailymotion",
-      "videoId": "xbc2w76",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1234,
-      "scope": "match"
-    },
-    {
-      "title": "Místico & El Desperado vs. SHO & DOUKI - IWGP Junior Heavyweight Tag Team Championship Match: NJPW BATTLE LINE HOKKAIDO ～Road to DESTRUCTION～ (9/23/2026)",
-      "url": "https://www.dailymotion.com/video/xbc2w7e",
-      "platform": "dailymotion",
-      "videoId": "xbc2w7e",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1946,
-      "scope": "match"
-    },
-    {
-      "title": "Daiki Nagai, Jeff Cobb, OSKAR & Yuto-Ice vs. Zane Jay, Callum Newman, Great-O-Khan & HENARE - Eight Man Tag Team Match: NJPW BATTLE LINE HOKKAIDO ～Road to DESTRUCTION～ (9/22/2026)",
-      "url": "https://www.dailymotion.com/video/xbbyh1e",
-      "platform": "dailymotion",
-      "videoId": "xbbyh1e",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1471,
-      "scope": "match"
-    },
-    {
-      "title": "Masatora Yasuda & Yuya Uemura vs. Drilla Moloney & Shingo Takagi - Tag Team Match: NJPW BATTLE LINE HOKKAIDO ～Road to DESTRUCTION～ (9/22/2026)",
-      "url": "https://www.dailymotion.com/video/xbbyh12",
-      "platform": "dailymotion",
-      "videoId": "xbbyh12",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1077,
-      "scope": "match"
-    },
-    {
-      "title": "Taisei Nakahara vs. Yushin Hatazawa - Singles Match: NJPW BATTLE LINE HOKKAIDO ～Road to DESTRUCTION～ (9/22/2026)",
-      "url": "https://www.dailymotion.com/video/xbbyh0y",
-      "platform": "dailymotion",
-      "videoId": "xbbyh0y",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 669,
-      "scope": "match"
-    },
-    {
-      "title": "Toru Yano, Togi Makabe & Aaron Wolf vs. Hartley Jackson, Ryohei Oiwa & Kosei Fujita - Six Man Tag Team Match: NJPW BATTLE LINE HOKKAIDO ～Road to DESTRUCTION～ (9/22/2026)",
-      "url": "https://www.dailymotion.com/video/xbbyh1q",
-      "platform": "dailymotion",
-      "videoId": "xbbyh1q",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1041,
-      "scope": "match"
-    },
-    {
-      "title": "Master Wato & Boltin Oleg vs. Jakob Austin Young & Jake Lee - Tag Team Match: NJPW BATTLE LINE HOKKAIDO ～Road to DESTRUCTION～ (9/22/2026)",
-      "url": "https://www.dailymotion.com/video/xbbyh1m",
-      "platform": "dailymotion",
-      "videoId": "xbbyh1m",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 834,
-      "scope": "match"
-    },
-    {
-      "title": "Shota Umino, Místico & El Desperado vs. Shun Skywalker, SHO & DOUKI - Six Man Tag Team Match: NJPW BATTLE LINE HOKKAIDO ～Road to DESTRUCTION～ (9/22/2026)",
-      "url": "https://www.dailymotion.com/video/xbbyh16",
-      "platform": "dailymotion",
-      "videoId": "xbbyh16",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1358,
-      "scope": "match"
-    },
-    {
-      "title": "Tatsuya Matsumoto, YOSHI-HASHI, YOH & Hirooki Goto vs. Gedo, Robbie X, Taiji Ishimori & Yota Tsuji - Eight Man Tag Team Match: NJPW BATTLE LINE HOKKAIDO ～Road to DESTRUCTION～ (9/22/2026)",
-      "url": "https://www.dailymotion.com/video/xbbyh1a",
-      "platform": "dailymotion",
-      "videoId": "xbbyh1a",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 1837,
-      "scope": "match"
-    },
-    {
-      "title": "Taisei Nakahara vs. Yushin Hatazawa - Singles Match: NJPW BATTLE LINE HOKKAIDO ～Road to DESTRUCTION～ (9/21/2026)",
-      "url": "https://www.dailymotion.com/video/xbb8dgq",
-      "platform": "dailymotion",
-      "videoId": "xbb8dgq",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 810,
-      "scope": "match"
-    },
-    {
-      "title": "Toru Yano & Togi Makabe vs. Zane Jay & Jakob Austin Young - Tag Team Match: NJPW BATTLE LINE HOKKAIDO ～Road to DESTRUCTION～ (9/21/2026)",
-      "url": "https://www.dailymotion.com/video/xbb8dgm",
-      "platform": "dailymotion",
-      "videoId": "xbb8dgm",
-      "origin": "Dailymotion njpw_fan",
-      "duration": 815,
-      "scope": "match"
-    },
-    {
-      "title": "1987.04.25 - Owen Hart vs Marty Jones - World of Sport",
-      "url": "https://www.dailymotion.com/video/x538sb7",
-      "platform": "dailymotion",
-      "videoId": "x538sb7",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1415,
-      "scope": "match"
-    },
-    {
-      "title": "Jumbo Tsuruta vs Rusher Kimura - (AJPW, 1976/03/28)",
-      "url": "https://www.dailymotion.com/video/x40fohl",
-      "platform": "dailymotion",
-      "videoId": "x40fohl",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 2247,
-      "scope": "match"
-    },
-    {
-      "title": "Masanobu Fuchi (c) vs Tsuyoshi Kikuchi - (AJPW, 1993/02/28)",
-      "url": "https://www.dailymotion.com/video/x3urqka",
-      "platform": "dailymotion",
-      "videoId": "x3urqka",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 700,
-      "scope": "match"
-    },
-    {
-      "title": "Dory Funk Jr. vs Horst Hoffman - (AJPW 1975/12/15)",
-      "url": "https://www.dailymotion.com/video/x3piw3g",
-      "platform": "dailymotion",
-      "videoId": "x3piw3g",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1307,
-      "scope": "match"
-    },
-    {
-      "title": "NWA - The Danger Zone (1987)",
-      "url": "https://www.dailymotion.com/video/x3k4rzx",
-      "platform": "dailymotion",
-      "videoId": "x3k4rzx",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 3594,
-      "scope": "unknown"
-    },
-    {
-      "title": "RESLO - 1987/06/13",
-      "url": "https://www.dailymotion.com/video/x3et4p2",
-      "platform": "dailymotion",
-      "videoId": "x3et4p2",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1646,
-      "scope": "unknown"
-    },
-    {
-      "title": "Katsumi Usuda (c) vs Tomoaki Honma - (BJW 1998/09/23)",
-      "url": "https://www.dailymotion.com/video/x3djq2e",
-      "platform": "dailymotion",
-      "videoId": "x3djq2e",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 959,
-      "scope": "match"
-    },
-    {
-      "title": "Akira Taue vs Yuji Nagata - (NOAH 2003/06/06)",
-      "url": "https://www.dailymotion.com/video/x310o8x",
-      "platform": "dailymotion",
-      "videoId": "x310o8x",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1146,
-      "scope": "match"
-    },
-    {
-      "title": "Piper & Billy Jack vs Flair & Oliver - (Portland 1983/05/14)",
-      "url": "https://www.dailymotion.com/video/x3006sz",
-      "platform": "dailymotion",
-      "videoId": "x3006sz",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1124,
-      "scope": "match"
-    },
-    {
-      "title": "Roddy Piper (c) vs Buddy Rose - 2/3 Falls - (Portland 1980/09/13)",
-      "url": "https://www.dailymotion.com/video/x2zx64u",
-      "platform": "dailymotion",
-      "videoId": "x2zx64u",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1340,
-      "scope": "match"
-    },
-    {
-      "title": "Piper & Popovich vs Rose & Oliver - 2/3 Falls - (Portland 1980/09/06)",
-      "url": "https://www.dailymotion.com/video/x2zx50d",
-      "platform": "dailymotion",
-      "videoId": "x2zx50d",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 2314,
-      "scope": "match"
-    },
-    {
-      "title": "Roddy Piper vs Luke Williams - Hair Match - (Portland 1980/03/01)",
-      "url": "https://www.dailymotion.com/video/x2zx2q3",
-      "platform": "dailymotion",
-      "videoId": "x2zx2q3",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1346,
-      "scope": "match"
-    },
-    {
-      "title": "Manami Toyota vs The AJW Roster - (AJW 1995/12/25)",
-      "url": "https://www.dailymotion.com/video/x2zt35h",
-      "platform": "dailymotion",
-      "videoId": "x2zt35h",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1994,
-      "scope": "match"
-    },
-    {
-      "title": "Takashi Sugiura (c) vs Minoru Suzuki - (NOAH 2011/05/08)",
-      "url": "https://www.dailymotion.com/video/x2yftlg",
-      "platform": "dailymotion",
-      "videoId": "x2yftlg",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 844,
-      "scope": "match"
-    },
-    {
-      "title": "NJPW - 1972.06.03 - First Ever Show",
-      "url": "https://www.dailymotion.com/video/x2xaca2",
-      "platform": "dailymotion",
-      "videoId": "x2xaca2",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 3052,
-      "scope": "unknown"
-    },
-    {
-      "title": "Ric Flair (c) vs Jumbo Tsuruta - (AJPW 1983/06/08)",
-      "url": "https://www.dailymotion.com/video/x2nmd6j",
-      "platform": "dailymotion",
-      "videoId": "x2nmd6j",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 3598,
-      "scope": "match"
-    },
-    {
-      "title": "Dynamite Kid (c) vs Tony Scarlo - (World of Sport 1977/10/13)",
-      "url": "https://www.dailymotion.com/video/x2lnmrh",
-      "platform": "dailymotion",
-      "videoId": "x2lnmrh",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 783,
-      "scope": "match"
-    },
-    {
-      "title": "8. Tenryu & Ultimo vs Jado & Gedo - (WAR 1995/12/08)",
-      "url": "https://www.dailymotion.com/video/x2i7jju",
-      "platform": "dailymotion",
-      "videoId": "x2i7jju",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 825,
-      "scope": "match"
-    },
-    {
-      "title": "5. Jado & Gedo vs Hirai & Araya - (WAR 1995/12/08)",
-      "url": "https://www.dailymotion.com/video/x2i7j0l",
-      "platform": "dailymotion",
-      "videoId": "x2i7j0l",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 582,
-      "scope": "match"
-    },
-    {
-      "title": "6. Tenryu & Ultimo vs Shinja & Typhoon - (WAR 1995/12/08)",
-      "url": "https://www.dailymotion.com/video/x2i7j5u",
-      "platform": "dailymotion",
-      "videoId": "x2i7j5u",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 578,
-      "scope": "match"
-    },
-    {
-      "title": "4. Tenryu & Ultimo vs Fuyuki & Kandori - (WAR 1995/12/08)",
-      "url": "https://www.dailymotion.com/video/x2i7iue",
-      "platform": "dailymotion",
-      "videoId": "x2i7iue",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 981,
-      "scope": "match"
-    },
-    {
-      "title": "3. Shinja & Typhoon vs El Gigante & Kitao - (WAR 1995/12/08)",
-      "url": "https://www.dailymotion.com/video/x2i7ir4",
-      "platform": "dailymotion",
-      "videoId": "x2i7ir4",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 386,
-      "scope": "match"
-    },
-    {
-      "title": "2. Jado & Gedo vs Kitahara & Mochizuki - (WAR 1995/12/08)",
-      "url": "https://www.dailymotion.com/video/x2i7icb",
-      "platform": "dailymotion",
-      "videoId": "x2i7icb",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 713,
-      "scope": "match"
-    },
-    {
-      "title": "1. Hirai & Araya vs Arashi & Daitoko - (WAR 1995/12/08)",
-      "url": "https://www.dailymotion.com/video/x2i7i8r",
-      "platform": "dailymotion",
-      "videoId": "x2i7i8r",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 357,
-      "scope": "match"
-    },
-    {
-      "title": "Volk Han vs Masayuki Naruse - (RINGS 1993/10/23)",
-      "url": "https://www.dailymotion.com/video/x24tz11",
-      "platform": "dailymotion",
-      "videoId": "x24tz11",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 518,
-      "scope": "match"
-    },
-    {
-      "title": "Mid-South Wrestling - 1984/01/26",
-      "url": "https://www.dailymotion.com/video/x24porm",
-      "platform": "dailymotion",
-      "videoId": "x24porm",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 2662,
-      "scope": "unknown"
-    },
-    {
-      "title": "Mid-South Wrestling - 1984/01/19",
-      "url": "https://www.dailymotion.com/video/x24jg98",
-      "platform": "dailymotion",
-      "videoId": "x24jg98",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 2665,
-      "scope": "unknown"
-    },
-    {
-      "title": "Mid-South Wrestling - 1984/01/12",
-      "url": "https://www.dailymotion.com/video/x24gxy7",
-      "platform": "dailymotion",
-      "videoId": "x24gxy7",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 2733,
-      "scope": "unknown"
-    },
-    {
-      "title": "Southeastern Championship Wrestling - 1980/03/22",
-      "url": "https://www.dailymotion.com/video/x24gxd7",
-      "platform": "dailymotion",
-      "videoId": "x24gxd7",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 3411,
-      "scope": "unknown"
-    },
-    {
-      "title": "KENTA & Marufuji vs Kuuga & Takeru - (IWA Japan 2000/12/26)",
-      "url": "https://www.dailymotion.com/video/x22xy07",
-      "platform": "dailymotion",
-      "videoId": "x22xy07",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 967,
-      "scope": "match"
-    },
-    {
-      "title": "06. Kana (c) vs Hanako Nakamori - (JWP 10/14/13)",
-      "url": "https://www.dailymotion.com/video/x18xl6o",
-      "platform": "dailymotion",
-      "videoId": "x18xl6o",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1493,
-      "scope": "match"
-    },
-    {
-      "title": "05. Tsubasa Kuragaki vs Kayoko Haruyama - (JWP 10/14/13)",
-      "url": "https://www.dailymotion.com/video/x18xl24",
-      "platform": "dailymotion",
-      "videoId": "x18xl24",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1062,
-      "scope": "match"
-    },
-    {
-      "title": "04. Bolshoi & Inoue vs Kagetsu & Katsu - (JWP 10/14/13)",
-      "url": "https://www.dailymotion.com/video/x18xky5",
-      "platform": "dailymotion",
-      "videoId": "x18xky5",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 709,
-      "scope": "match"
-    },
-    {
-      "title": "03. Leon vs GAMI - (JWP 10/14/13)",
-      "url": "https://www.dailymotion.com/video/x18xkha",
-      "platform": "dailymotion",
-      "videoId": "x18xkha",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1046,
-      "scope": "match"
-    },
-    {
-      "title": "02. KAZUKI, Hagane & Abe vs Miu, Tsukushi & Fujigasaki - (JWP 10/14/13)",
-      "url": "https://www.dailymotion.com/video/x18xj7s",
-      "platform": "dailymotion",
-      "videoId": "x18xj7s",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 577,
-      "scope": "match"
-    },
-    {
-      "title": "01. Arisa Nakajima vs Command Bolshoi - (JWP 10/14/13)",
-      "url": "https://www.dailymotion.com/video/x18xj64",
-      "platform": "dailymotion",
-      "videoId": "x18xj64",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 343,
-      "scope": "match"
-    },
-    {
-      "title": "04. Tsukasa Fujimoto (c) vs Hamuko Hoshi - (Ice Ribbon 12/01/13)",
-      "url": "https://www.dailymotion.com/video/x18x45b",
-      "platform": "dailymotion",
-      "videoId": "x18x45b",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1520,
-      "scope": "match"
-    },
-    {
-      "title": "03. Shida & Shirai vs Narumiya & Sera - (Ice Ribbon 12/01/13)",
-      "url": "https://www.dailymotion.com/video/x18x417",
-      "platform": "dailymotion",
-      "videoId": "x18x417",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 922,
-      "scope": "match"
-    },
-    {
-      "title": "02. Tsukushi vs 235 - (Ice Ribbon 12/01/13)",
-      "url": "https://www.dailymotion.com/video/x18x3z4",
-      "platform": "dailymotion",
-      "videoId": "x18x3z4",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 321,
-      "scope": "match"
-    },
-    {
-      "title": "01. Kurumi & Kyuri vs Kobayashi & Matsumoto - (Ice Ribbon 12/01/13)",
-      "url": "https://www.dailymotion.com/video/x18x3sj",
-      "platform": "dailymotion",
-      "videoId": "x18x3sj",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 527,
-      "scope": "match"
-    },
-    {
-      "title": "Super Tiger vs Yoshiaki Fujiwara - (UWF 09/07/84)",
-      "url": "https://www.dailymotion.com/video/x15gnge",
-      "platform": "dailymotion",
-      "videoId": "x15gnge",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1445,
-      "scope": "match"
-    },
-    {
-      "title": "The Can-Am Express (c) vs Kobashi & Kikuchi - (AJPW 05/25/92)",
-      "url": "https://www.dailymotion.com/video/x14srq4",
-      "platform": "dailymotion",
-      "videoId": "x14srq4",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1808,
-      "scope": "match"
-    },
-    {
-      "title": "05. Kong & Shida (c) vs Matsumoto & Nakagawa - (OZ 08/11/13)",
-      "url": "https://www.dailymotion.com/video/x14ddgs",
-      "platform": "dailymotion",
-      "videoId": "x14ddgs",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1834,
-      "scope": "match"
-    },
-    {
-      "title": "Honda & Izumida (c) vs Shinzaki & Hayabusa - (AJPW 01/16/99)",
-      "url": "https://www.dailymotion.com/video/x13zfv5",
-      "platform": "dailymotion",
-      "videoId": "x13zfv5",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1709,
-      "scope": "match"
-    },
-    {
-      "title": "Genichiro Tenryu (c) vs Jumbo Tsuruta - (AJPW 10/11/89)",
-      "url": "https://www.dailymotion.com/video/x13tsy0",
-      "platform": "dailymotion",
-      "videoId": "x13tsy0",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 2011,
-      "scope": "match"
-    },
     {
       "title": "Suwama & Omori vs Akiyama & Shiozaki - (AJPW 07/28/13)",
       "url": "https://www.dailymotion.com/video/x13juay",
@@ -38318,7 +39036,7 @@
       "url": "https://www.dailymotion.com/video/xbum0r6",
       "platform": "dailymotion",
       "videoId": "xbum0r6",
-      "origin": "Dailymotion braunnnie",
+      "origin": "Dailymotion pesquisa",
       "duration": 1241,
       "scope": "match"
     },
@@ -38327,7 +39045,7 @@
       "url": "https://www.dailymotion.com/video/xbu8loe",
       "platform": "dailymotion",
       "videoId": "xbu8loe",
-      "origin": "Dailymotion braunnnie",
+      "origin": "Dailymotion pesquisa",
       "duration": 2552,
       "scope": "match"
     },
@@ -38336,7 +39054,7 @@
       "url": "https://www.dailymotion.com/video/xbu8o2e",
       "platform": "dailymotion",
       "videoId": "xbu8o2e",
-      "origin": "Dailymotion braunnnie",
+      "origin": "Dailymotion pesquisa",
       "duration": 2384,
       "scope": "match"
     },
@@ -48257,6 +48975,708 @@
       "origin": "Dailymotion pesquisa",
       "duration": 2056,
       "scope": "unknown"
+    },
+    {
+      "title": "Tomohiro Ishii vs Taichi (NJPW Dominion 6.9 In Osaka-Jo Hall)",
+      "url": "https://www.dailymotion.com/video/xbspyye",
+      "platform": "dailymotion",
+      "videoId": "xbspyye",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1659,
+      "scope": "match"
+    },
+    {
+      "title": "KUSHIDA vs Will Ospreay (NJPW Dominion 6.19 In Osaka-Jo Hall)",
+      "url": "https://www.dailymotion.com/video/xbspsri",
+      "platform": "dailymotion",
+      "videoId": "xbspsri",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1365,
+      "scope": "match"
+    },
+    {
+      "title": "SANADA vs Will Ospreay (NJPW Dominion 6.12 In Osaka-Jo Hall)",
+      "url": "https://www.dailymotion.com/video/xbsxzs6",
+      "platform": "dailymotion",
+      "videoId": "xbsxzs6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1228,
+      "scope": "match"
+    },
+    {
+      "title": "Hiromu Takahashi vs KUSHIDA (NJPW Dominion 6.11 In Osaka-Jo Hall)",
+      "url": "https://www.dailymotion.com/video/xbspuwa",
+      "platform": "dailymotion",
+      "videoId": "xbspuwa",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1808,
+      "scope": "match"
+    },
+    {
+      "title": "Dragon Lee vs Will Ospreay (NJPW Dominion 6.9 In Osaka-Jo Hall)",
+      "url": "https://www.dailymotion.com/video/xbspyjm",
+      "platform": "dailymotion",
+      "videoId": "xbspyjm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1689,
+      "scope": "match"
+    },
+    {
+      "title": "Tetsuya Naito vs Kazuchika Okada (NJPW Dominion 6.19 In Osaka-Jo Hall)",
+      "url": "https://www.dailymotion.com/video/xbspr7m",
+      "platform": "dailymotion",
+      "videoId": "xbspr7m",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3681,
+      "scope": "match"
+    },
+    {
+      "title": "Hirooki Goto vs Shingo Takagi (NJPW Dominion 6.15 In Osaka-Jo Hall)",
+      "url": "https://www.dailymotion.com/video/xbsy982",
+      "platform": "dailymotion",
+      "videoId": "xbsy982",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3368,
+      "scope": "match"
+    },
+    {
+      "title": "Will Ospreay vs Hiromu Takahashi (NJPW Dominion 6.9 In Osaka-Jo Hall)",
+      "url": "https://www.dailymotion.com/video/xbspx8i",
+      "platform": "dailymotion",
+      "videoId": "xbspx8i",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1743,
+      "scope": "match"
+    },
+    {
+      "title": "Yota Tsuji vs Gabe Kidd (NJPW Dominion 6.15 In Osaka-Jo Hall)",
+      "url": "https://www.dailymotion.com/video/xbsy9zm",
+      "platform": "dailymotion",
+      "videoId": "xbsy9zm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2311,
+      "scope": "match"
+    },
+    {
+      "title": "Tetsuya Naito vs Hiroshi Tanahashi (NJPW Dominion 6.11 In Osaka-Jo Hall)",
+      "url": "https://www.dailymotion.com/video/xbspule",
+      "platform": "dailymotion",
+      "videoId": "xbspule",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2409,
+      "scope": "match"
+    },
+    {
+      "title": "Hirooki Goto vs Shinsuke Nakamura (NJPW Dominion 7.5 In Osaka-Jo Hall)",
+      "url": "https://www.dailymotion.com/video/xbshqkq",
+      "platform": "dailymotion",
+      "videoId": "xbshqkq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2131,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada vs Kenny Omega (NJPW Dominion 6.11 In Osaka-Jo Hall)",
+      "url": "https://www.dailymotion.com/video/xbsptyi",
+      "platform": "dailymotion",
+      "videoId": "xbsptyi",
+      "origin": "Dailymotion pesquisa",
+      "duration": 5745,
+      "scope": "match"
+    },
+    {
+      "title": "Kenny Omega vs Michael Elgin (NJPW Dominion 6.19 In Osaka-Jo Hall)",
+      "url": "https://www.dailymotion.com/video/xbsprzu",
+      "platform": "dailymotion",
+      "videoId": "xbsprzu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2769,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada vs Shingo Takagi (NJPW Dominion 6.6 In Osaka-Jo Hall)",
+      "url": "https://www.dailymotion.com/video/xbspzhu",
+      "platform": "dailymotion",
+      "videoId": "xbspzhu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 4106,
+      "scope": "match"
+    },
+    {
+      "title": "Kota Ibushi vs Tetsuya Naito (NJPW Dominion 6.9 In Osaka-Jo Hall)",
+      "url": "https://www.dailymotion.com/video/xbspxvm",
+      "platform": "dailymotion",
+      "videoId": "xbspxvm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2158,
+      "scope": "match"
+    },
+    {
+      "title": "Hiromu Takahashi vs Ryu Lee (NJPW The New Beginning In Osaka 2020)",
+      "url": "https://www.dailymotion.com/video/xbu84sa",
+      "platform": "dailymotion",
+      "videoId": "xbu84sa",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2160,
+      "scope": "match"
+    },
+    {
+      "title": "Jon Moxley vs Minoru Suzuki (NJPW The New Beginning In Osaka 2020)",
+      "url": "https://www.dailymotion.com/video/xbtw6a2",
+      "platform": "dailymotion",
+      "videoId": "xbtw6a2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1864,
+      "scope": "match"
+    },
+    {
+      "title": "Ryu Lee vs. Hiromu Takahashi: NJPW The New Beginning In Osaka (2/9/2020)",
+      "url": "https://www.dailymotion.com/video/x9lykqm",
+      "platform": "dailymotion",
+      "videoId": "x9lykqm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2160,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada vs SANADA (NJPW The New Beginning In Osaka 2018)",
+      "url": "https://www.dailymotion.com/video/xbtvzdu",
+      "platform": "dailymotion",
+      "videoId": "xbtvzdu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3588,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada vs Hirooki Goto (NJPW The New Beginning In Osaka 2014)",
+      "url": "https://www.dailymotion.com/video/xbtat5q",
+      "platform": "dailymotion",
+      "videoId": "xbtat5q",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2436,
+      "scope": "match"
+    },
+    {
+      "title": "Hiromu Takahashi vs Dragon Lee (NJPW The New Beginning In Osaka 2017)",
+      "url": "https://www.dailymotion.com/video/xbtb10q",
+      "platform": "dailymotion",
+      "videoId": "xbtb10q",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1885,
+      "scope": "match"
+    },
+    {
+      "title": "Will Ospreay vs Hiromu Takahashi (NJPW The New Beginning In Osaka 2018)",
+      "url": "https://www.dailymotion.com/video/xbtw2s2",
+      "platform": "dailymotion",
+      "videoId": "xbtw2s2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1812,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada vs. Shingo Takagi (NJPW The New Beginning In Osaka 2023)",
+      "url": "https://www.dailymotion.com/video/xbu8cji",
+      "platform": "dailymotion",
+      "videoId": "xbu8cji",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3912,
+      "scope": "match"
+    },
+    {
+      "title": "Kota Ibushi vs El Desperado (NJPW The New Beginning In Osaka 2014)",
+      "url": "https://www.dailymotion.com/video/xbtaudu",
+      "platform": "dailymotion",
+      "videoId": "xbtaudu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1178,
+      "scope": "match"
+    },
+    {
+      "title": "Tomoaki Honma vs Kota Ibushi (NJPW The New Beginning In Osaka 2015)",
+      "url": "https://www.dailymotion.com/video/xbtawia",
+      "platform": "dailymotion",
+      "videoId": "xbtawia",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1063,
+      "scope": "match"
+    },
+    {
+      "title": "Katsuyori Shibata vs Tomohiro Ishii (NJPW The New Beginning In Osaka 2016)",
+      "url": "https://www.dailymotion.com/video/xbtayda",
+      "platform": "dailymotion",
+      "videoId": "xbtayda",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1656,
+      "scope": "match"
+    },
+    {
+      "title": "Tetsuya Naito vs Michael Elgin (NJPW The New Beginning In Osaka 2017)",
+      "url": "https://www.dailymotion.com/video/xbtb0he",
+      "platform": "dailymotion",
+      "videoId": "xbtb0he",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3871,
+      "scope": "match"
+    },
+    {
+      "title": "Katsuyori Shibata vs Will Ospreay (NJPW The New Beginning In Osaka 2017)",
+      "url": "https://www.dailymotion.com/video/xbtb1ia",
+      "platform": "dailymotion",
+      "videoId": "xbtb1ia",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1209,
+      "scope": "match"
+    },
+    {
+      "title": "Hiroshi Tanahashi vs AJ Styles (NJPW The New Beginning In Osaka 2015)",
+      "url": "https://www.dailymotion.com/video/xbtavzu",
+      "platform": "dailymotion",
+      "videoId": "xbtavzu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3643,
+      "scope": "match"
+    },
+    {
+      "title": "Tetsuya Naito vs Tomohiro Ishii (NJPW The New Beginning In Osaka 2014)",
+      "url": "https://www.dailymotion.com/video/xbtau3u",
+      "platform": "dailymotion",
+      "videoId": "xbtau3u",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1550,
+      "scope": "match"
+    },
+    {
+      "title": "Hirooki Goto vs Zack Sabre Jr. (NJPW The New Beginning In Osaka 2025)",
+      "url": "https://www.dailymotion.com/video/xbu8nfe",
+      "platform": "dailymotion",
+      "videoId": "xbu8nfe",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3207,
+      "scope": "match"
+    },
+    {
+      "title": "Full Movie  NJPW The New Beginning in Osaka  (2014)  Streaming Online Part I",
+      "url": "https://www.dailymotion.com/video/x2rp1sw",
+      "platform": "dailymotion",
+      "videoId": "x2rp1sw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1200,
+      "scope": "unknown"
+    },
+    {
+      "title": "Kazuchika Okada vs Taichi (NJPW G1 Climax 2021 - Tag 12)",
+      "url": "https://www.dailymotion.com/video/xbgiw76",
+      "platform": "dailymotion",
+      "videoId": "xbgiw76",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2689,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada vs. Taichi (NJPW G1 Climax 33 - Tag 5)",
+      "url": "https://www.dailymotion.com/video/xb2svby",
+      "platform": "dailymotion",
+      "videoId": "xb2svby",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1460,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada vs Tomohiro Ishii (NJPW G1 Climax 2020 - Tag 15)",
+      "url": "https://www.dailymotion.com/video/xbfdjgy",
+      "platform": "dailymotion",
+      "videoId": "xbfdjgy",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2784,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada vs Will Ospreay (NJPW G1 Climax 2020 - Tag 17)",
+      "url": "https://www.dailymotion.com/video/xbf4qze",
+      "platform": "dailymotion",
+      "videoId": "xbf4qze",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1475,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada vs Kota Ibushi (NJPW G1 Climax 2020 - Tag 1)",
+      "url": "https://www.dailymotion.com/video/xbg5ab2",
+      "platform": "dailymotion",
+      "videoId": "xbg5ab2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2390,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada vs Minoru Suzuki (NJPW Royal Quest)",
+      "url": "https://www.dailymotion.com/video/xbb6kme",
+      "platform": "dailymotion",
+      "videoId": "xbb6kme",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3593,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada vs Tetsuya Naito (NJPW 40th Anniversary Show)",
+      "url": "https://www.dailymotion.com/video/xb7erx2",
+      "platform": "dailymotion",
+      "videoId": "xb7erx2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2436,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada vs Hiromu Takahashi (NJPW New Japan Cup 2020 - Tag 8)",
+      "url": "https://www.dailymotion.com/video/xbjk6aa",
+      "platform": "dailymotion",
+      "videoId": "xbjk6aa",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2838,
+      "scope": "match"
+    },
+    {
+      "title": "[NJPW] Hiroshi Tanahashi vs. Kazuchika Okada (2/12/2012)",
+      "url": "https://www.dailymotion.com/video/xa77f4s",
+      "platform": "dailymotion",
+      "videoId": "xa77f4s",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1936,
+      "scope": "match"
+    },
+    {
+      "title": "Hiroshi Tanahashi vs Kazuchika Okada (NJPW Invasion Attack 2013)",
+      "url": "https://www.dailymotion.com/video/xbam70y",
+      "platform": "dailymotion",
+      "videoId": "xbam70y",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3115,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada vs Tetsuya Naito (NJPW Invasion Attack 2016)",
+      "url": "https://www.dailymotion.com/video/xbb069y",
+      "platform": "dailymotion",
+      "videoId": "xbb069y",
+      "origin": "Dailymotion pesquisa",
+      "duration": 4033,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada vs Tiger Mask W (NJPW 45th Anniversary Show)",
+      "url": "https://www.dailymotion.com/video/xb7ey5e",
+      "platform": "dailymotion",
+      "videoId": "xb7ey5e",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3447,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada vs JONAH (NJPW G1 Climax 32 - Tag 13)",
+      "url": "https://www.dailymotion.com/video/xbhnogu",
+      "platform": "dailymotion",
+      "videoId": "xbhnogu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2175,
+      "scope": "match"
+    },
+    {
+      "title": "Coca-Cola - Christmas Advert 2020",
+      "url": "https://www.dailymotion.com/video/x7xf46m",
+      "platform": "dailymotion",
+      "videoId": "x7xf46m",
+      "origin": "Dailymotion pesquisa",
+      "duration": 150,
+      "scope": "unknown"
+    },
+    {
+      "title": "Coca-Cola Christmas Commercial 2020",
+      "url": "https://www.dailymotion.com/video/x7xsiht",
+      "platform": "dailymotion",
+      "videoId": "x7xsiht",
+      "origin": "Dailymotion pesquisa",
+      "duration": 150,
+      "scope": "unknown"
+    },
+    {
+      "title": "Taika Waititi - Coca Cola Christmas Commercial 2020",
+      "url": "https://www.dailymotion.com/video/x7xfpxe",
+      "platform": "dailymotion",
+      "videoId": "x7xfpxe",
+      "origin": "Dailymotion pesquisa",
+      "duration": 150,
+      "scope": "unknown"
+    },
+    {
+      "title": "Ronaldo disapproves Coca-Cola drinking on Euro 2020 podium",
+      "url": "https://www.dailymotion.com/video/x81zvqy",
+      "platform": "dailymotion",
+      "videoId": "x81zvqy",
+      "origin": "Dailymotion pesquisa",
+      "duration": 113,
+      "scope": "unknown"
+    },
+    {
+      "title": "Coca Cola to invest: 5 billion in India by 2020",
+      "url": "https://www.dailymotion.com/video/xrssxq",
+      "platform": "dailymotion",
+      "videoId": "xrssxq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 136,
+      "scope": "unknown"
+    },
+    {
+      "title": "Dheeme Dheeme Tony Kakkar Coca Cola Tu ¦¦ New Hindi Songs 2020",
+      "url": "https://www.dailymotion.com/video/x7qubpr",
+      "platform": "dailymotion",
+      "videoId": "x7qubpr",
+      "origin": "Dailymotion pesquisa",
+      "duration": 218,
+      "scope": "unknown"
+    },
+    {
+      "title": "To Invest $5 Billion In India By 2020, Says Coca-Cola",
+      "url": "https://www.dailymotion.com/video/x88ax0p",
+      "platform": "dailymotion",
+      "videoId": "x88ax0p",
+      "origin": "Dailymotion pesquisa",
+      "duration": 133,
+      "scope": "unknown"
+    },
+    {
+      "title": "Coca-Cola Energy Super Bowl Commercial 2020 with Jonah Hill & Martin Scorsese",
+      "url": "https://www.dailymotion.com/video/x7rekj0",
+      "platform": "dailymotion",
+      "videoId": "x7rekj0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 60,
+      "scope": "unknown"
+    },
+    {
+      "title": "Euro 2020 , Paul Pogba et Cristiano Ronaldo sen prennent à Heineken et Coca-Cola",
+      "url": "https://www.dailymotion.com/video/x821sht",
+      "platform": "dailymotion",
+      "videoId": "x821sht",
+      "origin": "Dailymotion pesquisa",
+      "duration": 94,
+      "scope": "unknown"
+    },
+    {
+      "title": "IPL 2020 : Amazon, Coca Cola, Jio And Byju In Race For Title Sponsorship || Oneindia Telugu",
+      "url": "https://www.dailymotion.com/video/x7vfz2d",
+      "platform": "dailymotion",
+      "videoId": "x7vfz2d",
+      "origin": "Dailymotion pesquisa",
+      "duration": 156,
+      "scope": "unknown"
+    },
+    {
+      "title": "Cristiano Ronaldo met de côté les bouteilles de Coca-Cola en conférence de presse [POR - HUN EURO 2020]",
+      "url": "https://www.dailymotion.com/video/x81zu8r",
+      "platform": "dailymotion",
+      "videoId": "x81zu8r",
+      "origin": "Dailymotion pesquisa",
+      "duration": 19,
+      "scope": "unknown"
+    },
+    {
+      "title": "No fans, no problem: Some Coca-Cola 600 fans turn out anyway, and other top stories from May 27, 2020.",
+      "url": "https://www.dailymotion.com/video/x7u54v6",
+      "platform": "dailymotion",
+      "videoId": "x7u54v6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 41,
+      "scope": "unknown"
+    },
+    {
+      "title": "Çelikkol Pamukkale",
+      "url": "https://www.dailymotion.com/video/xhlrj6",
+      "platform": "dailymotion",
+      "videoId": "xhlrj6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 168,
+      "scope": "unknown"
+    },
+    {
+      "title": "SMART IMPACT - SMART IMPACT, 3e partie du 28 août 2020",
+      "url": "https://www.dailymotion.com/video/x7xq3lm",
+      "platform": "dailymotion",
+      "videoId": "x7xq3lm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 636,
+      "scope": "unknown"
+    },
+    {
+      "title": "Coca-Cola Open Happiness \"Avatar\"",
+      "url": "https://www.dailymotion.com/video/x84pqe",
+      "platform": "dailymotion",
+      "videoId": "x84pqe",
+      "origin": "Dailymotion pesquisa",
+      "duration": 60,
+      "scope": "unknown"
+    },
+    {
+      "title": "20 Amazing Science Experiments and Optical Illusions! Compilation 2019",
+      "url": "https://www.dailymotion.com/video/x6z6p5w",
+      "platform": "dailymotion",
+      "videoId": "x6z6p5w",
+      "origin": "Dailymotion pesquisa",
+      "duration": 612,
+      "scope": "unknown"
+    },
+    {
+      "title": "SMART IMPACT - L'invité de SMART IMPACT : Arnaud Rolland (Directeur RSE, Coca-Cola)",
+      "url": "https://www.dailymotion.com/video/x7wxryt",
+      "platform": "dailymotion",
+      "videoId": "x7wxryt",
+      "origin": "Dailymotion pesquisa",
+      "duration": 641,
+      "scope": "unknown"
+    },
+    {
+      "title": "SMART IMPACT - SMART IMPACT, 4e partie du 28 août 2020",
+      "url": "https://www.dailymotion.com/video/x7xkdv9",
+      "platform": "dailymotion",
+      "videoId": "x7xkdv9",
+      "origin": "Dailymotion pesquisa",
+      "duration": 367,
+      "scope": "unknown"
+    },
+    {
+      "title": "Tomohiro Ishii vs EVIL (NJPW The New Beginning In Sapporo 2020 - Tag 1)",
+      "url": "https://www.dailymotion.com/video/xbu88y6",
+      "platform": "dailymotion",
+      "videoId": "xbu88y6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1823,
+      "scope": "match"
+    },
+    {
+      "title": "Hirooki Goto vs Shingo Takagi (NJPW The New Beginning In Sapporo 2020 - Tag 1)",
+      "url": "https://www.dailymotion.com/video/xbu877a",
+      "platform": "dailymotion",
+      "videoId": "xbu877a",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2583,
+      "scope": "match"
+    },
+    {
+      "title": "Will Ospreay vs Zack Sabre Jr. (NJPW The New Beginning In Sapporo 2020 - Tag 2)",
+      "url": "https://www.dailymotion.com/video/xbu85rq",
+      "platform": "dailymotion",
+      "videoId": "xbu85rq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2199,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada vs Minoru Suzuki (NJPW The New Beginning In Sapporo 2017)",
+      "url": "https://www.dailymotion.com/video/xbtvgj2",
+      "platform": "dailymotion",
+      "videoId": "xbtvgj2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 4275,
+      "scope": "match"
+    },
+    {
+      "title": "Will Ospreay vs Taichi (NJPW The New Beginning In Sapporo 2023 - Tag 1)",
+      "url": "https://www.dailymotion.com/video/xbu8f4i",
+      "platform": "dailymotion",
+      "videoId": "xbu8f4i",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2015,
+      "scope": "match"
+    },
+    {
+      "title": "Kenny Omega vs Jay White (NJPW The New Beginning In Sapporo 2018 - Tag 2)",
+      "url": "https://www.dailymotion.com/video/xbtvr0q",
+      "platform": "dailymotion",
+      "videoId": "xbtvr0q",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3237,
+      "scope": "match"
+    },
+    {
+      "title": "Hiroshi Tanahashi vs Minoru Suzuki (NJPW The New Beginning In Sapporo 2018 - Tag 1)",
+      "url": "https://www.dailymotion.com/video/xbtvw56",
+      "platform": "dailymotion",
+      "videoId": "xbtvw56",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3555,
+      "scope": "match"
+    },
+    {
+      "title": "Kenny Omega vs. Jay White: NJPW The New Beginning in Sapporo (1/28/2018)",
+      "url": "https://www.dailymotion.com/video/x9lakcy",
+      "platform": "dailymotion",
+      "videoId": "x9lakcy",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3237,
+      "scope": "match"
+    },
+    {
+      "title": "Tomohiro Ishii vs. Zack Sabre Jr. (NJPW The New Beginning In Sapporo 2023 - Tag 2)",
+      "url": "https://www.dailymotion.com/video/xbu8du6",
+      "platform": "dailymotion",
+      "videoId": "xbu8du6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1532,
+      "scope": "match"
+    },
+    {
+      "title": "Young Bucks vs Roppongi 3K (SHO & YOH) (NJPW The New Beginning In Sapporo 2018 - Tag 2)",
+      "url": "https://www.dailymotion.com/video/xbtw3sm",
+      "platform": "dailymotion",
+      "videoId": "xbtw3sm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1870,
+      "scope": "match"
+    },
+    {
+      "title": "Matt Riddle vs Hiroshi Tanahashi - NJPW WORLD TV CHAMPIONSHIP MATCH: THE NEW BEGINNING in SAPPORO Night 1 (2/23/2024)",
+      "url": "https://www.dailymotion.com/video/x9gmol0",
+      "platform": "dailymotion",
+      "videoId": "x9gmol0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1042,
+      "scope": "match"
+    },
+    {
+      "title": "Catch 22 (Francesco Akira & TJP) vs Just 4 Guys (DOUKI & Yoshinobu Kanemaru) (NJPW The New Beginning In Sapporo 2023 - Tag 1)",
+      "url": "https://www.dailymotion.com/video/xbu8g52",
+      "platform": "dailymotion",
+      "videoId": "xbu8g52",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1757,
+      "scope": "match"
+    },
+    {
+      "title": "NJPW Strong’s The New Beginning USA (2022) results | NJPW Magazine | Wrestling Tamil",
+      "url": "https://www.dailymotion.com/video/x8fblwz",
+      "platform": "dailymotion",
+      "videoId": "x8fblwz",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1026,
+      "scope": "unknown"
+    },
+    {
+      "title": "Hiroshi Tanahashi vs Kenny Omega (NJPW The New Beginning In Niigata)",
+      "url": "https://www.dailymotion.com/video/xbtaxui",
+      "platform": "dailymotion",
+      "videoId": "xbtaxui",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2996,
+      "scope": "match"
+    },
+    {
+      "title": "Tomoaki Honma vs Tomohiro Ishii (NJPW The New Beginning In Sendai)",
+      "url": "https://www.dailymotion.com/video/xbtawu6",
+      "platform": "dailymotion",
+      "videoId": "xbtawu6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1799,
+      "scope": "match"
     }
   ],
   "enabled": true
