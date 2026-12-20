@@ -2377,7 +2377,7 @@
       "updatedAt": "2026-12-13T17:38:58Z"
     },
     "official:aew:2026-12-19:worlds-end-2026": {
-      "revision": 1,
+      "revision": 2,
       "removed": [],
       "added": [
         {
@@ -2387,13 +2387,21 @@
           "label": "Adição manual · okru",
           "part": 0,
           "partTotal": 0
+        },
+        {
+          "type": "bilibili",
+          "videoId": "4802028051896832",
+          "url": "https://www.bilibili.tv/en/video/4802028051896832",
+          "label": "Adição manual · bilibili",
+          "part": 0,
+          "partTotal": 0
         }
       ],
       "sourceThumbnails": {},
       "sourceParts": {},
       "sourceEmbeds": {},
       "thumbnailUrl": "https://d1fcaprh3kb5t7.cloudfront.net/wp-content/uploads/2026/12/18193821/938418197_1761569305685947_9192783598709963485_n.png.jpeg",
-      "updatedAt": "2026-12-20T12:12:50Z"
+      "updatedAt": "2026-12-20T12:19:27Z"
     }
   },
   "manualEvents": {
