@@ -15723,6 +15723,25 @@
       "videoKind": "unknown"
     },
     {
+      "videoId": "17557181303545",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17557181303545",
+      "title": "View",
+      "duration": "2:33",
+      "durationSeconds": 153,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-21T17:15:57Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=21303659727609&type=37&idx=0&scl=4&tkn=dKwZ7SS1ifYmV3DsVAk9K0Zw-Ts&fn=external_8",
+      "context": "2:33:31Playback will start in 0 sec We will not recommend content of this kind to you anymore.CanceleS3GeQNDkjybkBQn 5 views",
+      "origin": "okru-910420669433",
+      "sourceProfiles": [
+        "okru-910420669433"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
       "videoId": "17557294549655",
       "platform": "okru",
       "url": "https://ok.ru/video/17557294549655",
@@ -20812,6 +20831,25 @@
       "context": "2:44:38Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelNJPW.World.Tag.League.2026.11.28_720p 61 views",
       "durationSeconds": 164,
       "videoKind": "unknown"
+    },
+    {
+      "videoId": "18334774725158",
+      "platform": "okru",
+      "url": "https://ok.ru/video/18334774725158",
+      "title": "View",
+      "duration": "",
+      "durationSeconds": 0,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-21T17:15:57Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/i?r=BDFSTM1h2o92P_v-s8DgGlgY5U_Ku2xecMm4MBwVU8BjdxWCgqyIkhUKqWrlbOrigng&fn=external_8",
+      "context": "23:09Playback will start in 0 secWWE:AAA.Чемпионский бой ЛЕСОРУБОВ.19 декабря 2026.Шоу на Русском.1 view",
+      "origin": "okru-oborona-reper",
+      "sourceProfiles": [
+        "okru-oborona-reper"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
     },
     {
       "videoId": "18339568487008",
