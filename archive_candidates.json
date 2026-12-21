@@ -1076,6 +1076,74 @@
       "sourceProfiles": [
         "Internet Archive · ROH Wrestling"
       ]
+    },
+    {
+      "videoId": "a1d615cd11503384f0691fe9231bfa4b3",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew-worlds-end-2026-19-12-26/AEW%20Worlds%20End%202026%2019-12-26.ia.mp4",
+      "detail": "https://archive.org/details/aew-worlds-end-2026-19-12-26",
+      "title": "AEW Worlds End 2026 19-12-26",
+      "filename": "AEW Worlds End 2026 19-12-26.ia.mp4",
+      "thumbnailUrl": "https://archive.org/services/img/aew-worlds-end-2026-19-12-26",
+      "possibleEventIds": [
+        "official:aew:2026-12-19:worlds-end"
+      ],
+      "confidence": "Metadados: nome e data semelhantes; reprodução e direitos NÃO verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive - PPV pendente"
+      ]
+    },
+    {
+      "videoId": "a29908dab75b58707e45f5241ed9e3006",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew-worlds-end-2026-19-12-26/AEW%20Worlds%20End%202026%2019-12-26.mp4",
+      "detail": "https://archive.org/details/aew-worlds-end-2026-19-12-26",
+      "title": "AEW Worlds End 2026 19-12-26",
+      "filename": "AEW Worlds End 2026 19-12-26.mp4",
+      "thumbnailUrl": "https://archive.org/services/img/aew-worlds-end-2026-19-12-26",
+      "possibleEventIds": [
+        "official:aew:2026-12-19:worlds-end"
+      ],
+      "confidence": "Metadados: nome e data semelhantes; reprodução e direitos NÃO verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive - PPV pendente"
+      ]
+    },
+    {
+      "videoId": "af3d92519fbbea9d4d7196b22085d829c",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew.-worlds.-end.-2026.720p.-myaew/AEW.Worlds.End.2026.720p.MYAEW.ia.mp4",
+      "detail": "https://archive.org/details/aew.-worlds.-end.-2026.720p.-myaew",
+      "title": "AEW. Worlds. End. 2026.720p. MYAEW",
+      "filename": "AEW.Worlds.End.2026.720p.MYAEW.ia.mp4",
+      "thumbnailUrl": "https://archive.org/services/img/aew.-worlds.-end.-2026.720p.-myaew",
+      "possibleEventIds": [
+        "official:aew:2026-12-19:worlds-end"
+      ],
+      "confidence": "Metadados: nome e ano semelhantes; reprodução e direitos NÃO verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive - PPV pendente"
+      ]
+    },
+    {
+      "videoId": "ac1f0769a0a43948b7d9c89b6108fabeb",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew.-worlds.-end.-2026.720p.-myaew/AEW.Worlds.End.2026.720p.MYAEW.mp4",
+      "detail": "https://archive.org/details/aew.-worlds.-end.-2026.720p.-myaew",
+      "title": "AEW. Worlds. End. 2026.720p. MYAEW",
+      "filename": "AEW.Worlds.End.2026.720p.MYAEW.mp4",
+      "thumbnailUrl": "https://archive.org/services/img/aew.-worlds.-end.-2026.720p.-myaew",
+      "possibleEventIds": [
+        "official:aew:2026-12-19:worlds-end"
+      ],
+      "confidence": "Metadados: nome e ano semelhantes; reprodução e direitos NÃO verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive - PPV pendente"
+      ]
     }
   ]
 }
