@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-21T21:09:11.499742+00:00",
-  "cursor": 35,
+  "generatedAt": "2026-12-22T02:43:16.895900+00:00",
+  "cursor": 36,
   "done": [
     "njpw|1989",
     "njpw|1990",
@@ -36,14 +36,15 @@
     "njpw|2022",
     "njpw|2023",
     "njpw|2024",
-    "njpw|2025"
+    "njpw|2025",
+    "njpw|2026"
   ],
   "progress": {
-    "processed": 35,
+    "processed": 36,
     "total": 104,
     "lastGroup": [
       "njpw",
-      "2025"
+      "2026"
     ]
   },
   "warnings": [],
@@ -2056,12 +2057,40 @@
       "title": "The New Beginning in Osaka",
       "company": "njpw",
       "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2026-11-15|lucha kingdom",
+      "date": "2026-11-15",
+      "title": "Lucha Kingdom",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2026-06-08|njpw vs ddt part 2",
+      "date": "2026-06-08",
+      "title": "NJPW vs. DDT Part 2",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2026-04-17|death vegas invitational",
+      "date": "2026-04-17",
+      "title": "Death Vegas Invitational",
+      "company": "njpw",
+      "candidates": []
+    },
+    {
+      "targetId": "ref|njpw|2026-04-12|fantastica mania usa",
+      "date": "2026-04-12",
+      "title": "Fantastica Mania USA",
+      "company": "njpw",
+      "candidates": []
     }
   ],
   "references": [],
   "dailyPages": {
     "njpw_fan": 10,
-    "SenorLARIATO": 3,
+    "SenorLARIATO": 4,
     "lapida_ph": 9,
     "braunnnie": 9
   },
@@ -13847,7 +13876,7 @@
       }
     ]
   },
-  "profileCursor": 34,
+  "profileCursor": 35,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -36119,6 +36148,728 @@
           "scope": "match"
         }
       ]
+    },
+    "NJPW Lucha Kingdom 2026-11-15": {
+      "at": 1797907393.46345,
+      "items": [
+        {
+          "title": "NJPW Lucha Kingdom 2026 Match Card Predictions",
+          "url": "https://www.dailymotion.com/video/xbssv42",
+          "platform": "dailymotion",
+          "videoId": "xbssv42",
+          "origin": "Dailymotion pesquisa",
+          "duration": 113,
+          "scope": "unknown"
+        },
+        {
+          "title": "Soberano Jr. vs. Shota Umino - CMLL vs. NJPW Singles Match: NJPW & CMLL LUCHA KINGDOM (11/16/2026)",
+          "url": "https://www.dailymotion.com/video/xbxr3fq",
+          "platform": "dailymotion",
+          "videoId": "xbxr3fq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1043,
+          "scope": "match"
+        },
+        {
+          "title": "Bárbaro Cavernario vs. KONOSUKE TAKESHITA - CMLL vs. NJPW Singles Match: NJPW & CMLL LUCHA KINGDOM (11/16/2026)",
+          "url": "https://www.dailymotion.com/video/xbxr3fy",
+          "platform": "dailymotion",
+          "videoId": "xbxr3fy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1079,
+          "scope": "match"
+        },
+        {
+          "title": "Syuri vs. Kira - IWGP Women's Championship Match: NJPW & CMLL LUCHA KINGDOM (11/16/2026)",
+          "url": "https://www.dailymotion.com/video/xbxr6g2",
+          "platform": "dailymotion",
+          "videoId": "xbxr6g2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1056,
+          "scope": "match"
+        },
+        {
+          "title": "Guerrero Maya Jr. & Xelhua vs. SHO & DOUKI - Tag Team Match: NJPW & CMLL LUCHA KINGDOM (11/16/2026)",
+          "url": "https://www.dailymotion.com/video/xbxr6g6",
+          "platform": "dailymotion",
+          "videoId": "xbxr6g6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 951,
+          "scope": "match"
+        },
+        {
+          "title": "Hechicero vs. Zack Sabre Jr. - CMLL World Heavyweight Championship Match: NJPW & CMLL LUCHA KINGDOM (11/16/2026)",
+          "url": "https://www.dailymotion.com/video/xbxr3g2",
+          "platform": "dailymotion",
+          "videoId": "xbxr3g2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1576,
+          "scope": "match"
+        },
+        {
+          "title": "Último Guerrero & Místico vs. Hirooki Goto & Yota Tsuji - CMLL vs. NJPW Relevos Increíbles Tag Team Match: NJPW & CMLL LUCHA KINGDOM (11/16/2026)",
+          "url": "https://www.dailymotion.com/video/xbxr3fm",
+          "platform": "dailymotion",
+          "videoId": "xbxr3fm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1619,
+          "scope": "match"
+        },
+        {
+          "title": "Rey Pegasus, Capitán Suicida & Brillante Jr. vs. OKUMURA, Master Wato & YOH - Six Man Tag Team Match: NJPW & CMLL LUCHA KINGDOM (11/16/2026)",
+          "url": "https://www.dailymotion.com/video/xbxr6fu",
+          "platform": "dailymotion",
+          "videoId": "xbxr6fu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1122,
+          "scope": "match"
+        },
+        {
+          "title": "KUSHIDA vs Hiromu Takahashi (NJPW Wrestle Kingdom 11 In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbl6iva",
+          "platform": "dailymotion",
+          "videoId": "xbl6iva",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1497,
+          "scope": "match"
+        },
+        {
+          "title": "Shoma Kato, Yutani, Black Tiger & KUSHIDA vs. Furia Roja, Barboza, Difunto & Sandokan Jr. - Eight Man Tag Team Match: NJPW & CMLL LUCHA KINGDOM (11/16/2026)",
+          "url": "https://www.dailymotion.com/video/xbxr6fy",
+          "platform": "dailymotion",
+          "videoId": "xbxr6fy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1492,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs. Kenny Omega (NJPW Wrestle Kingdom 11 In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbl6gke",
+          "platform": "dailymotion",
+          "videoId": "xbl6gke",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4293,
+          "scope": "match"
+        },
+        {
+          "title": "Kazuchika Okada vs. Kenny Omega: NJPW Wrestle Kingdom 11 (2017/1/4)",
+          "url": "https://www.dailymotion.com/video/xarmhke",
+          "platform": "dailymotion",
+          "videoId": "xarmhke",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3988,
+          "scope": "match"
+        },
+        {
+          "title": "Tetsuya Naito vs Hiroshi Tanahashi (NJPW Wrestle Kingdom 11 In Tokyo Dome)",
+          "url": "https://www.dailymotion.com/video/xbl6hsi",
+          "platform": "dailymotion",
+          "videoId": "xbl6hsi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2563,
+          "scope": "match"
+        },
+        {
+          "title": "NJPW Wrestle Kingdom 12 Bande-annonce (EN)",
+          "url": "https://www.dailymotion.com/video/xaa260o",
+          "platform": "dailymotion",
+          "videoId": "xaa260o",
+          "origin": "Dailymotion pesquisa",
+          "duration": 360,
+          "scope": "unknown"
+        },
+        {
+          "title": "NJPW Wrestle Kingdom 10 Bande-annonce (EN)",
+          "url": "https://www.dailymotion.com/video/xaa260w",
+          "platform": "dailymotion",
+          "videoId": "xaa260w",
+          "origin": "Dailymotion pesquisa",
+          "duration": 221,
+          "scope": "unknown"
+        },
+        {
+          "title": "Kazuchika Okada vs Will Ospreay (NJPW Wrestle Kingdom 15 In Tokyo Dome - Tag 1)",
+          "url": "https://www.dailymotion.com/video/xbm5ihm",
+          "platform": "dailymotion",
+          "videoId": "xbm5ihm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2935,
+          "scope": "match"
+        },
+        {
+          "title": "Niebla Roja & Ángel de Oro vs. Taiji Ishimori & Titán vs. Francesco Akira & Templario - STRONG Openweight Tag Team Championship Three Way Match: NJPW & CMLL LUCHA KINGDOM (11/16/2026)",
+          "url": "https://www.dailymotion.com/video/xbxr3fu",
+          "platform": "dailymotion",
+          "videoId": "xbxr3fu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 925,
+          "scope": "match"
+        },
+        {
+          "title": "Shingo Takagi vs Jeff Cobb (NJPW Wrestle Kingdom 15 In Tokyo Dome - Tag 2)",
+          "url": "https://www.dailymotion.com/video/xbm5glq",
+          "platform": "dailymotion",
+          "videoId": "xbm5glq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1824,
+          "scope": "match"
+        }
+      ]
+    },
+    "NJPW NJPW vs. DDT Part 2 2026-06-08": {
+      "at": 1797907393.46345,
+      "items": [
+        {
+          "title": "NJPW vs DDT Team Yano vs. Team Sasadango Part2 (6/8/2026)",
+          "url": "https://www.dailymotion.com/video/xae0xnu",
+          "platform": "dailymotion",
+          "videoId": "xae0xnu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1117,
+          "scope": "match"
+        },
+        {
+          "title": "Tiger Mask vs Magnus: NJPW Presents CMLL Fantastica Mania 2026 FINAL (2/27/2026)#njpw #cmll #njcmll",
+          "url": "https://www.dailymotion.com/video/xa0x86g",
+          "platform": "dailymotion",
+          "videoId": "xa0x86g",
+          "origin": "Dailymotion pesquisa",
+          "duration": 824,
+          "scope": "match"
+        },
+        {
+          "title": "Pre-show: NJPW vs DDT - Toru Yano vs Super Sasadango Machine (6/9/2025)",
+          "url": "https://www.dailymotion.com/video/x9l2djm",
+          "platform": "dailymotion",
+          "videoId": "x9l2djm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1868,
+          "scope": "match"
+        },
+        {
+          "title": "Riki Chōshū VS The Great Muta, NJPW, 1992, Part 2.",
+          "url": "https://www.dailymotion.com/video/x6d65u",
+          "platform": "dailymotion",
+          "videoId": "x6d65u",
+          "origin": "Dailymotion pesquisa",
+          "duration": 504,
+          "scope": "match"
+        },
+        {
+          "title": "Mameshiba X NJPW 2",
+          "url": "https://www.dailymotion.com/video/x254m5k",
+          "platform": "dailymotion",
+          "videoId": "x254m5k",
+          "origin": "Dailymotion pesquisa",
+          "duration": 30,
+          "scope": "unknown"
+        },
+        {
+          "title": "Jushin Liger vs Giant Bernard NJPW 8-12-06",
+          "url": "https://www.dailymotion.com/video/x491ca",
+          "platform": "dailymotion",
+          "videoId": "x491ca",
+          "origin": "Dailymotion pesquisa",
+          "duration": 818,
+          "scope": "match"
+        },
+        {
+          "title": "NJPW 1982 08 05 Dynamite Kid vs. Tiger Mask",
+          "url": "https://www.dailymotion.com/video/x9ic0n6",
+          "platform": "dailymotion",
+          "videoId": "x9ic0n6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1029,
+          "scope": "match"
+        },
+        {
+          "title": "WCW vs NJPW Final Match",
+          "url": "https://www.dailymotion.com/video/xdfu3a",
+          "platform": "dailymotion",
+          "videoId": "xdfu3a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 702,
+          "scope": "match"
+        },
+        {
+          "title": "Bárbaro Cavernario vs. KONOSUKE TAKESHITA - CMLL vs. NJPW Singles Match: NJPW & CMLL LUCHA KINGDOM (11/16/2026)",
+          "url": "https://www.dailymotion.com/video/xbxr3fy",
+          "platform": "dailymotion",
+          "videoId": "xbxr3fy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1079,
+          "scope": "match"
+        },
+        {
+          "title": "Konosuke Takeshita (C) vs. Chase Owens - NJPW World TV Championship: NJPW Wrestling Dontaku 2026 Day 2 (5/4/2026)",
+          "url": "https://www.dailymotion.com/video/xa88304",
+          "platform": "dailymotion",
+          "videoId": "xa88304",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1166,
+          "scope": "match"
+        },
+        {
+          "title": "Soberano Jr. vs. Shota Umino - CMLL vs. NJPW Singles Match: NJPW & CMLL LUCHA KINGDOM (11/16/2026)",
+          "url": "https://www.dailymotion.com/video/xbxr3fq",
+          "platform": "dailymotion",
+          "videoId": "xbxr3fq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1043,
+          "scope": "match"
+        },
+        {
+          "title": "Giulia vs Yuu | NJPW STRONG Women's Championship MatchGiulia vs Yuu NJPW STRONG Women's Championship",
+          "url": "https://www.dailymotion.com/video/x8nf775",
+          "platform": "dailymotion",
+          "videoId": "x8nf775",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1136,
+          "scope": "match"
+        },
+        {
+          "title": "Hirooki Goto vs. Danshoku Dino - Special Singles Match: NJPW vs DDT Team Yano vs. Team Sasadango Part2 (6/8/2026)",
+          "url": "https://www.dailymotion.com/video/xae0zf6",
+          "platform": "dailymotion",
+          "videoId": "xae0zf6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 758,
+          "scope": "match"
+        },
+        {
+          "title": "1993.01.04j-NJPW-SPECIAL SINGLE MATCH-Ron Simmons (WCW) VS (NJPW) Tony Halme",
+          "url": "https://www.dailymotion.com/video/x8oggt7",
+          "platform": "dailymotion",
+          "videoId": "x8oggt7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 618,
+          "scope": "match"
+        },
+        {
+          "title": "Hirooki Goto vs. Danshoku Dino - Special Singles Match: NJPW vs DDT Team Yano vs. Team Sasadango Part2 (6/8/2026)",
+          "url": "https://www.dailymotion.com/video/xae2dbi",
+          "platform": "dailymotion",
+          "videoId": "xae2dbi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 758,
+          "scope": "match"
+        },
+        {
+          "title": "Shoma Kato vs Averno - Shoma Kato Sendoff Series: NJPW Presents CMLL Fantastica Mania 2026 FINAL (2/27/2026)#njpw #cmll #njcmll",
+          "url": "https://www.dailymotion.com/video/xa0x86e",
+          "platform": "dailymotion",
+          "videoId": "xa0x86e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1054,
+          "scope": "match"
+        },
+        {
+          "title": "Yutaka Yoshie vs. Shinya Makabe (NJPW)",
+          "url": "https://www.dailymotion.com/video/x36y9bg",
+          "platform": "dailymotion",
+          "videoId": "x36y9bg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 708,
+          "scope": "match"
+        },
+        {
+          "title": "Hinata Kasai vs. Tatsuya Matsumoto - Special Singles Match: NJPW vs DDT Team Yano vs. Team Sasadango Part2 (6/8/2026)",
+          "url": "https://www.dailymotion.com/video/xae0xo6",
+          "platform": "dailymotion",
+          "videoId": "xae0xo6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 815,
+          "scope": "match"
+        },
+        {
+          "title": "El Phantasmo (c) vs. Konosuke Takeshita - NJPW World Television Title Match: NJPW THE NEW BEGINNING USA (2/27/2026)",
+          "url": "https://www.dailymotion.com/video/xa0wir4",
+          "platform": "dailymotion",
+          "videoId": "xa0wir4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1669,
+          "scope": "match"
+        },
+        {
+          "title": "Jay White vs. Eddie Kingston - Loser Leaves NJPW: NJPW Battle of the Valley (2/17/2023)",
+          "url": "https://www.dailymotion.com/video/x9l5rqu",
+          "platform": "dailymotion",
+          "videoId": "x9l5rqu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1850,
+          "scope": "match"
+        }
+      ]
+    },
+    "NJPW Death Vegas Invitational 2026-04-17": {
+      "at": 1797907393.46345,
+      "items": [
+        {
+          "title": "Zack Sabre Jr. vs X: NJPW Death Vegas Invitational 2026 (4/16/2026)",
+          "url": "https://www.dailymotion.com/video/xa5pvr2",
+          "platform": "dailymotion",
+          "videoId": "xa5pvr2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1318,
+          "scope": "match"
+        },
+        {
+          "title": "Gedo & Daisuke Sasaki vs Gringo Loco & Joey Janela - House Rules Hardcore: NJPW Death Vegas Invitational 2026 (4/16/2026)",
+          "url": "https://www.dailymotion.com/video/xa5pvr8",
+          "platform": "dailymotion",
+          "videoId": "xa5pvr8",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1991,
+          "scope": "match"
+        },
+        {
+          "title": "Jimmy Lloyd vs ISHIN vs Effy - Cute? Sexy? Hardcore 3 Way: NJPW Death Vegas Invitational 2026 (4/16/2026)",
+          "url": "https://www.dailymotion.com/video/xa5pvr0",
+          "platform": "dailymotion",
+          "videoId": "xa5pvr0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 793,
+          "scope": "match"
+        },
+        {
+          "title": "Dragon Kid & Starlight Kid vs El Phantasmo & X - High Stakes Heartbreak Jackpot: NJPW Death Vegas Invitational 2026 (4/16/2026)",
+          "url": "https://www.dailymotion.com/video/xa5pvr6",
+          "platform": "dailymotion",
+          "videoId": "xa5pvr6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1217,
+          "scope": "match"
+        },
+        {
+          "title": "Hideki Okatani vs Yukio Naya - DDT EXTREME Championship Match | Hardcore Table Clash Match: NJPW Death Vegas Invitational 2026 (4/16/2026)",
+          "url": "https://www.dailymotion.com/video/xa5q5k4",
+          "platform": "dailymotion",
+          "videoId": "xa5q5k4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1198,
+          "scope": "match"
+        },
+        {
+          "title": "MAO & KANON & VIENTO MALIGNO with KIMIHIRO & Yuya Aoki vs Shunma Katsumata & Junta Miyawaki & To-y & Yuki Ishida: NJPW Death Vegas Invitational 2026 (4/16/2026)",
+          "url": "https://www.dailymotion.com/video/xa5q5k0",
+          "platform": "dailymotion",
+          "videoId": "xa5q5k0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1030,
+          "scope": "match"
+        },
+        {
+          "title": "Nick gage & Matt Tremont vs El Desperado & Jun Kasai vs Masashi Takeda & Rina Yamashita - Love & Pieces 3 Way Deathmatch: NJPW Death Vegas Invitational 2026 (4/16/2026)",
+          "url": "https://www.dailymotion.com/video/xa5pvra",
+          "platform": "dailymotion",
+          "videoId": "xa5pvra",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1920,
+          "scope": "match"
+        },
+        {
+          "title": "Takeshi Masada & Yuya Koroku & Daichi Satoh vs Chris Brookes & HARASHIMA & Hinata Kasai - KO-D 6-man Tag Team Championship Match: NJPW Death Vegas Invitational 2026 (4/16/2026)",
+          "url": "https://www.dailymotion.com/video/xa5q5k2",
+          "platform": "dailymotion",
+          "videoId": "xa5q5k2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1386,
+          "scope": "match"
+        },
+        {
+          "title": "US-brokered 10-day ceasefire between Israel and Lebanon goes into effect",
+          "url": "https://www.dailymotion.com/video/xa5poqq",
+          "platform": "dailymotion",
+          "videoId": "xa5poqq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 127,
+          "scope": "unknown"
+        },
+        {
+          "title": "L’ex-garde du corps de Tupac révèle les coulisses de sa rivalité avant son meurtre",
+          "url": "https://www.dailymotion.com/video/xazd6ze",
+          "platform": "dailymotion",
+          "videoId": "xazd6ze",
+          "origin": "Dailymotion pesquisa",
+          "duration": 6486,
+          "scope": "unknown"
+        },
+        {
+          "title": "UNBECOMING EVERSTILL - We Were Never Meant To Last... | 2026 | Full Album |",
+          "url": "https://www.dailymotion.com/video/xahzvmq",
+          "platform": "dailymotion",
+          "videoId": "xahzvmq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2515,
+          "scope": "unknown"
+        },
+        {
+          "title": "SPIDERS - God Of Ultra Violence | 2026 | Full Album |",
+          "url": "https://www.dailymotion.com/video/xarlbfa",
+          "platform": "dailymotion",
+          "videoId": "xarlbfa",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1668,
+          "scope": "unknown"
+        },
+        {
+          "title": "CUT ACROSS THREE LANES AND TOTALED MY CAR - JAN 28, 2026",
+          "url": "https://www.dailymotion.com/video/x9yrep6",
+          "platform": "dailymotion",
+          "videoId": "x9yrep6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 682,
+          "scope": "unknown"
+        },
+        {
+          "title": "The body after death holds no value for its owner",
+          "url": "https://www.dailymotion.com/video/xa0m2cw",
+          "platform": "dailymotion",
+          "videoId": "xa0m2cw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 515,
+          "scope": "unknown"
+        },
+        {
+          "title": "Is The Economist's 2027 Cover a Prophecy? Symbols, Numbers and the End Times",
+          "url": "https://www.dailymotion.com/video/xc1byee",
+          "platform": "dailymotion",
+          "videoId": "xc1byee",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3418,
+          "scope": "unknown"
+        },
+        {
+          "title": "NAVARKOTAH - Silence In Eternal Thirst | 2026 | Full EP |",
+          "url": "https://www.dailymotion.com/video/xakymae",
+          "platform": "dailymotion",
+          "videoId": "xakymae",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1556,
+          "scope": "unknown"
+        },
+        {
+          "title": "Neue Spiele im November - Video-Vorschau für PC und Konsolen",
+          "url": "https://www.dailymotion.com/video/xbspaze",
+          "platform": "dailymotion",
+          "videoId": "xbspaze",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2600,
+          "scope": "unknown"
+        },
+        {
+          "title": "MELETHOR - Tales From The Apennines | 2026 | Full EP |",
+          "url": "https://www.dailymotion.com/video/x9xir98",
+          "platform": "dailymotion",
+          "videoId": "x9xir98",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1452,
+          "scope": "unknown"
+        },
+        {
+          "title": "TEARS OF THE DECEASED - Nullified Spirit | 2026 | Full Album |",
+          "url": "https://www.dailymotion.com/video/xai0aqi",
+          "platform": "dailymotion",
+          "videoId": "xai0aqi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2309,
+          "scope": "unknown"
+        },
+        {
+          "title": "Best Local SEO Affiliate Programs Compared | GoHighLevel, BrightLocal & Synup",
+          "url": "https://www.dailymotion.com/video/xbz5w5e",
+          "platform": "dailymotion",
+          "videoId": "xbz5w5e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1205,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "NJPW Fantastica Mania USA 2026-04-12": {
+      "at": 1797907393.46345,
+      "items": [
+        {
+          "title": "CMLL NJPW FANTÁSTICA MANÍA MEXICO 2025",
+          "url": "https://www.dailymotion.com/video/x9o3wmi",
+          "platform": "dailymotion",
+          "videoId": "x9o3wmi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 6889,
+          "scope": "unknown"
+        },
+        {
+          "title": "NJPW CMLL Fantastica Mania 2016 Virus vs Dragon Lee",
+          "url": "https://www.dailymotion.com/video/x51d0ji",
+          "platform": "dailymotion",
+          "videoId": "x51d0ji",
+          "origin": "Dailymotion pesquisa",
+          "duration": 409,
+          "scope": "match"
+        },
+        {
+          "title": "Tiger Mask vs Magnus: NJPW Presents CMLL Fantastica Mania 2026 FINAL (2/27/2026)#njpw #cmll #njcmll",
+          "url": "https://www.dailymotion.com/video/xa0x86g",
+          "platform": "dailymotion",
+          "videoId": "xa0x86g",
+          "origin": "Dailymotion pesquisa",
+          "duration": 824,
+          "scope": "match"
+        },
+        {
+          "title": "Ultimo Guerrero vs. Templario: NJPW Presents CMLL Fantastica Mania 2026 FINAL (2/27/2026)",
+          "url": "https://www.dailymotion.com/video/xa0uysm",
+          "platform": "dailymotion",
+          "videoId": "xa0uysm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1169,
+          "scope": "match"
+        },
+        {
+          "title": "Soberano Jr. vs. Templario: NJPW Presents CMLL Fantastica Mania 2026 Day 1 (2/18/2026)",
+          "url": "https://www.dailymotion.com/video/xa0c82s",
+          "platform": "dailymotion",
+          "videoId": "xa0c82s",
+          "origin": "Dailymotion pesquisa",
+          "duration": 985,
+          "scope": "match"
+        },
+        {
+          "title": "Mascara Dorada vs Hechicero: NJPW Presents CMLL Fantastica Mania 2026 Day 6 (2/26/2026)",
+          "url": "https://www.dailymotion.com/video/xa0sr8i",
+          "platform": "dailymotion",
+          "videoId": "xa0sr8i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1996,
+          "scope": "match"
+        },
+        {
+          "title": "Hechicero vs. Zane Jay: NJPW Presents CMLL Fantastica Mania 2026 Day 1 (2/18/2026)",
+          "url": "https://www.dailymotion.com/video/xa0bmqs",
+          "platform": "dailymotion",
+          "videoId": "xa0bmqs",
+          "origin": "Dailymotion pesquisa",
+          "duration": 882,
+          "scope": "match"
+        },
+        {
+          "title": "Averno & Magnus vs. Stigma & Tiger Mask - Fantastica Mania 2026 Tag Team Tournament First Round Match: NJPW Presents CMLL Fantastica Mania 2026 Day 1 (2/18/2026)",
+          "url": "https://www.dailymotion.com/video/xa0bmqu",
+          "platform": "dailymotion",
+          "videoId": "xa0bmqu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1023,
+          "scope": "match"
+        },
+        {
+          "title": "Dragon Lee vs Kamaitachi (NJPW Presents CMLL Fantastica Mania 2016 - Tag 6)",
+          "url": "https://www.dailymotion.com/video/xbzjjem",
+          "platform": "dailymotion",
+          "videoId": "xbzjjem",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1553,
+          "scope": "match"
+        },
+        {
+          "title": "Atlantis & Atlantis Jr. vs. CozyMAX (OKUMURA & Satoshi Kojima) - Fantastica Mania 2026 Tag Team Tournament First Round Match: NJPW Presents CMLL Fantastica Mania 2026 Day 1 (2/18/2026)",
+          "url": "https://www.dailymotion.com/video/xa0bmqq",
+          "platform": "dailymotion",
+          "videoId": "xa0bmqq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 757,
+          "scope": "match"
+        },
+        {
+          "title": "Averno & Magnus vs. El Sky Team (Mascara Dorada & Mistico) - Fantastica Mania 2026 Tag Team Tournament Final Match: NJPW Presents CMLL Fantastica Mania 2026 Day 5 (2/24/2026)",
+          "url": "https://www.dailymotion.com/video/xa0o3i0",
+          "platform": "dailymotion",
+          "videoId": "xa0o3i0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2356,
+          "scope": "match"
+        },
+        {
+          "title": "Shoma Kato vs Averno - Shoma Kato Sendoff Series: NJPW Presents CMLL Fantastica Mania 2026 FINAL (2/27/2026)#njpw #cmll #njcmll",
+          "url": "https://www.dailymotion.com/video/xa0x86e",
+          "platform": "dailymotion",
+          "videoId": "xa0x86e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1054,
+          "scope": "match"
+        },
+        {
+          "title": "SHO & Ultimo Guerrero vs. El Sky Team (Mascara Dorada & Mistico) - Fantastica Mania 2026 Tag Team Tournament First Round Match: NJPW Presents CMLL Fantastica Mania 2026 Day 1 (2/18/2026)",
+          "url": "https://www.dailymotion.com/video/xa0c82u",
+          "platform": "dailymotion",
+          "videoId": "xa0c82u",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2206,
+          "scope": "match"
+        },
+        {
+          "title": "Shoma Kato vs Titan - Shoma Kato Sendoff Series: NJPW Presents CMLL Fantastica Mania 2026 Day 6 (2/26/2026)",
+          "url": "https://www.dailymotion.com/video/xa0sr8c",
+          "platform": "dailymotion",
+          "videoId": "xa0sr8c",
+          "origin": "Dailymotion pesquisa",
+          "duration": 596,
+          "scope": "match"
+        },
+        {
+          "title": "Hijo de Stuka Jr. & Shoma Kato vs. Los Viajeros Del Espacio (Futuro & Valiente Jr.) - Fantastica Mania 2026 Tag Team Tournament First Round Match: NJPW Presents CMLL Fantastica Mania 2026 Day 1 (2/18/2026)",
+          "url": "https://www.dailymotion.com/video/xa0bmqw",
+          "platform": "dailymotion",
+          "videoId": "xa0bmqw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1367,
+          "scope": "match"
+        },
+        {
+          "title": "Atlantis Jr. vs Averno - CMLL World Historic Light Heavyweight Championship: NJPW Presents CMLL Fantastica Mania 2026 Day 6 (2/26/2026)",
+          "url": "https://www.dailymotion.com/video/xa0sr8g",
+          "platform": "dailymotion",
+          "videoId": "xa0sr8g",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1530,
+          "scope": "match"
+        },
+        {
+          "title": "Averno & Magnus vs Atlantis & Atlantis Jr. - Fantasticamania Tag Tournament Semifinal: NJPW Presents CMLL Fantastica Mania 2026 Day 3 (2/22/2026)",
+          "url": "https://www.dailymotion.com/video/xa0jm1m",
+          "platform": "dailymotion",
+          "videoId": "xa0jm1m",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1149,
+          "scope": "match"
+        },
+        {
+          "title": "Atlantis, Atlantis Jr. & Templario vs. Hechicero, Soberano Jr. & Ultimo Guerrero: NJPW Presents CMLL Fantastica Mania 2026 Day 5 (2/24/2026)",
+          "url": "https://www.dailymotion.com/video/xa0o3i8",
+          "platform": "dailymotion",
+          "videoId": "xa0o3i8",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1416,
+          "scope": "match"
+        },
+        {
+          "title": "Mistico (c) vs. Soberano Jr. - CMLL World Light Heavyweight Title Match: NJPW Presents CMLL Fantastica Mania 2026 FINAL (2/27/2026)",
+          "url": "https://www.dailymotion.com/video/xa0uyhw",
+          "platform": "dailymotion",
+          "videoId": "xa0uyhw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2888,
+          "scope": "match"
+        },
+        {
+          "title": "Templario vs Soberano Jr. vs Hechicero - Relampago Three Way Match: NJPW Presents CMLL Fantastica Mania 2026 Day 3 (2/22/2026)",
+          "url": "https://www.dailymotion.com/video/xa0jm90",
+          "platform": "dailymotion",
+          "videoId": "xa0jm90",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1069,
+          "scope": "match"
+        }
+      ]
     }
   },
   "dailySearchCursor": {
@@ -36154,297 +36905,10 @@
     "njpw|2022": 0,
     "njpw|2023": 5,
     "njpw|2024": 5,
-    "njpw|2025": 0
+    "njpw|2025": 0,
+    "njpw|2026": 0
   },
   "individualCandidates": [
-    {
-      "title": "Go Shiozaki vs Jun Akiyama - (NOAH 11/03/11)",
-      "url": "https://www.dailymotion.com/video/xnsso9",
-      "platform": "dailymotion",
-      "videoId": "xnsso9",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 2539,
-      "scope": "match"
-    },
-    {
-      "title": "KENTA vs Shuhei Taniguchi - (NOAH 11/03/11)",
-      "url": "https://www.dailymotion.com/video/xnss3t",
-      "platform": "dailymotion",
-      "videoId": "xnss3t",
-      "origin": "Dailymotion SenorLARIATO",
-      "duration": 1157,
-      "scope": "match"
-    },
-    {
-      "title": "Momo Watanabe & Saya Kamitani vs. Suzu Suzuki & Rina Yamashita [16th Goddesses Of Stardom Final] (2026.11.29)",
-      "url": "https://www.dailymotion.com/video/xc0ypea",
-      "platform": "dailymotion",
-      "videoId": "xc0ypea",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 2037,
-      "scope": "match"
-    },
-    {
-      "title": "Suzu Suzuki vs. Tsukushi [ICExInfinity Title] (Ice Ribbon リボンの騎士たち 2020.09.20)",
-      "url": "https://www.dailymotion.com/video/xbyyady",
-      "platform": "dailymotion",
-      "videoId": "xbyyady",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1007,
-      "scope": "match"
-    },
-    {
-      "title": "Maika vs Rina [5STAR GP 2026 RED STARS-A] (STARDOM 2026.08.08)",
-      "url": "https://www.dailymotion.com/video/xbyb7me",
-      "platform": "dailymotion",
-      "videoId": "xbyb7me",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1093,
-      "scope": "match"
-    },
-    {
-      "title": "Natsupoi & Saori Anou vs. Sareee & Miku Kanae [RED GODDESSES] (Goddesses Of Stardom 2025.11.28)",
-      "url": "https://www.dailymotion.com/video/xbyarye",
-      "platform": "dailymotion",
-      "videoId": "xbyarye",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1328,
-      "scope": "match"
-    },
-    {
-      "title": "Masato Yoshino & Naruki Doi vs. Ryo Saito & Susumu Yokosuka [Open The Twin Gate Title] (DRAGONGATE 2007.11.25)",
-      "url": "https://www.dailymotion.com/video/xby8wu2",
-      "platform": "dailymotion",
-      "videoId": "xby8wu2",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 2477,
-      "scope": "match"
-    },
-    {
-      "title": "Saya Iida & Utami Hayashishita vs. Natsuko Tora & Ruaka [BLUE GODDESSES Block] (Goddesses Of Stardom 2026.11.18)",
-      "url": "https://www.dailymotion.com/video/xbxuj52",
-      "platform": "dailymotion",
-      "videoId": "xbxuj52",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1212,
-      "scope": "match"
-    },
-    {
-      "title": "Suzu Suzuki & Rina Yamashita vs. Konami & Rina [BLUE GODDESSES Block] (Goddesses Of Stardom 2026.11.18)",
-      "url": "https://www.dailymotion.com/video/xbxuj56",
-      "platform": "dailymotion",
-      "videoId": "xbxuj56",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1247,
-      "scope": "match"
-    },
-    {
-      "title": "Maika & HANAKO vs. Starlight Kid & Maki Itoh [RED GODDESSES Block] (Goddesses Of Stardom 2026.11.18)",
-      "url": "https://www.dailymotion.com/video/xbxuj5a",
-      "platform": "dailymotion",
-      "videoId": "xbxuj5a",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1079,
-      "scope": "match"
-    },
-    {
-      "title": "Saori Anou & Fuwa-chan vs. Momo Watanabe & Saya Kamitani [RED GODDESSES Block] (Goddesses Of Stardom 2026.11.18)",
-      "url": "https://www.dailymotion.com/video/xbxuj5e",
-      "platform": "dailymotion",
-      "videoId": "xbxuj5e",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1079,
-      "scope": "match"
-    },
-    {
-      "title": "Hazuki & Koguma vs Konami & Rina [BLUE GODDESSES Block] (Goddesses Of Stardom 2026.11.14)",
-      "url": "https://www.dailymotion.com/video/xbxoauy",
-      "platform": "dailymotion",
-      "videoId": "xbxoauy",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1142,
-      "scope": "match"
-    },
-    {
-      "title": "Mayu Iwatani vs. Syuri [IWGP Women's Title] (STARDOM 2024.01.04)",
-      "url": "https://www.dailymotion.com/video/xbxk1nq",
-      "platform": "dailymotion",
-      "videoId": "xbxk1nq",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1908,
-      "scope": "match"
-    },
-    {
-      "title": "Starlight Kid & Maki Itoh vs. Momo Watanabe & Saya Kamitani [RED GODDESSES Block] (Goddesses Of Stardom 2026.11.11)",
-      "url": "https://www.dailymotion.com/video/xbwqfma",
-      "platform": "dailymotion",
-      "videoId": "xbwqfma",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1403,
-      "scope": "match"
-    },
-    {
-      "title": "Saya Iida & Utami Hayashishita vs. Hazuki & Koguma [BLUE GODDESSES Block] (Goddesses Of Stardom 2026.11.11)",
-      "url": "https://www.dailymotion.com/video/xbwqfm6",
-      "platform": "dailymotion",
-      "videoId": "xbwqfm6",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1168,
-      "scope": "match"
-    },
-    {
-      "title": "Dragon Kid vs. Homare [Open The Brave Gate] (DRAGONGATE 2026.11.05)",
-      "url": "https://www.dailymotion.com/video/xbvmxxm",
-      "platform": "dailymotion",
-      "videoId": "xbvmxxm",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 2299,
-      "scope": "match"
-    },
-    {
-      "title": "Saya Iida & Utami Hayashishita vs. Suzu Suzuki & Rina Yamashita [BLUE GODDESSES Block] (Goddesses Of Stardom 2026.11.03)",
-      "url": "https://www.dailymotion.com/video/xbvmxxq",
-      "platform": "dailymotion",
-      "videoId": "xbvmxxq",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1318,
-      "scope": "match"
-    },
-    {
-      "title": "Hazuki & Koguma vs. Natsuko Tora & Ruaka [BLUE GODDESSES Block] (Goddesses Of Stardom 2026.11.03)",
-      "url": "https://www.dailymotion.com/video/xbvmxxe",
-      "platform": "dailymotion",
-      "videoId": "xbvmxxe",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1308,
-      "scope": "match"
-    },
-    {
-      "title": "Maika & HANAKO vs. Aya Sakura & Sayaka Kurara [RED GODDESSES Block] (Goddesses Of Stardom 2026.11.03)",
-      "url": "https://www.dailymotion.com/video/xbvmxxi",
-      "platform": "dailymotion",
-      "videoId": "xbvmxxi",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 985,
-      "scope": "match"
-    },
-    {
-      "title": "Maika & HANAKO vs. Momo Watanabe & Saya Kamitani [RED GODDESSES Block] (Goddesses Of Stardom 2026.11.01)",
-      "url": "https://www.dailymotion.com/video/xbvmxxu",
-      "platform": "dailymotion",
-      "videoId": "xbvmxxu",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1354,
-      "scope": "match"
-    },
-    {
-      "title": "Suzu Suzuki & Natsuko Tora vs. Starlight Kid & Natsupoi (STARDOM 2026.10.27)",
-      "url": "https://www.dailymotion.com/video/xbscggu",
-      "platform": "dailymotion",
-      "videoId": "xbscggu",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1826,
-      "scope": "match"
-    },
-    {
-      "title": "Ranna Yagami vs. Azusa Inaba [Future Of Stardom Title] (2026.10.27)",
-      "url": "https://www.dailymotion.com/video/xbscggy",
-      "platform": "dailymotion",
-      "videoId": "xbscggy",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1530,
-      "scope": "match"
-    },
-    {
-      "title": "Suzu Suzuki vs. Starlight Kid [World Of Stardom Title] (CRIMSON NIGHTMARE 2026.10.29)",
-      "url": "https://www.dailymotion.com/video/xbs7de6",
-      "platform": "dailymotion",
-      "videoId": "xbs7de6",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 2935,
-      "scope": "match"
-    },
-    {
-      "title": "STARS vs. H.A.T.E. [Elimination Match] (STARDOM CRIMSON NIGHTMARE 2026.10.29)",
-      "url": "https://www.dailymotion.com/video/xbs7dea",
-      "platform": "dailymotion",
-      "videoId": "xbs7dea",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 2314,
-      "scope": "match"
-    },
-    {
-      "title": "Sayaka Kurara & Aya Sakura vs. Rian & Kikyo Furusawa [NEW BLOOD Tag Title] (STARDOM 2026.10.20)",
-      "url": "https://www.dailymotion.com/video/xbqavue",
-      "platform": "dailymotion",
-      "videoId": "xbqavue",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 2547,
-      "scope": "match"
-    },
-    {
-      "title": "Hanan, Maika, Utami Hayashishita vs. Saya Kamitani, Konami, Ruaka (STARDOM 2026.10.20)",
-      "url": "https://www.dailymotion.com/video/xbqavui",
-      "platform": "dailymotion",
-      "videoId": "xbqavui",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1342,
-      "scope": "match"
-    },
-    {
-      "title": "Hanan vs. Hina [World Of Stardom Title] (Path Of Thunder 2026.10.18)",
-      "url": "https://www.dailymotion.com/video/xbpas92",
-      "platform": "dailymotion",
-      "videoId": "xbpas92",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 2254,
-      "scope": "match"
-    },
-    {
-      "title": "Utami Hayashishita vs. Rina (STARDOM Path Of Thunder 2026.10.18)",
-      "url": "https://www.dailymotion.com/video/xbpas9a",
-      "platform": "dailymotion",
-      "videoId": "xbpas9a",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1550,
-      "scope": "match"
-    },
-    {
-      "title": "Natsupoi vs. Mayumi Ozaki (OZ Academy 2026.09.13)",
-      "url": "https://www.dailymotion.com/video/xboq2u6",
-      "platform": "dailymotion",
-      "videoId": "xboq2u6",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1933,
-      "scope": "match"
-    },
-    {
-      "title": "Shoko Nakajima vs. Zara Zakher (TJPW WRESTLE PRINCESS VII / 2026.10.03)",
-      "url": "https://www.dailymotion.com/video/xbhnd52",
-      "platform": "dailymotion",
-      "videoId": "xbhnd52",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1041,
-      "scope": "match"
-    },
-    {
-      "title": "Miu Watanabe & Rika Tatsumi vs. Yuki Aino & Haru Kazashiro [Princess Tag Team Title] (TJPW WRESTLE PRINCESS VII / 2026.10.03)",
-      "url": "https://www.dailymotion.com/video/xbhnd4y",
-      "platform": "dailymotion",
-      "videoId": "xbhnd4y",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1876,
-      "scope": "match"
-    },
-    {
-      "title": "Kzy vs. Yoshiki Kato [Open The Dream Gate Title] (DRAGONGATE 2026.10.02)",
-      "url": "https://www.dailymotion.com/video/xbhmz9i",
-      "platform": "dailymotion",
-      "videoId": "xbhmz9i",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 2063,
-      "scope": "match"
-    },
     {
       "title": "Ryoya Tanaka, Homare, Kazuma Kimura, Tristan Moody vs. Hyo, JACKY KAMEI, Riiita, Mochizuki Jr. (DRAGONGATE 2026.10.02)",
       "url": "https://www.dailymotion.com/video/xbhmz9m",
@@ -54155,6 +54619,294 @@
       "videoId": "x9jvpe8",
       "origin": "Dailymotion pesquisa",
       "duration": 876,
+      "scope": "match"
+    },
+    {
+      "title": "NJPW Lucha Kingdom 2026 Match Card Predictions",
+      "url": "https://www.dailymotion.com/video/xbssv42",
+      "platform": "dailymotion",
+      "videoId": "xbssv42",
+      "origin": "Dailymotion pesquisa",
+      "duration": 113,
+      "scope": "unknown"
+    },
+    {
+      "title": "Kazuchika Okada vs. Kenny Omega: NJPW Wrestle Kingdom 11 (2017/1/4)",
+      "url": "https://www.dailymotion.com/video/xarmhke",
+      "platform": "dailymotion",
+      "videoId": "xarmhke",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3988,
+      "scope": "match"
+    },
+    {
+      "title": "NJPW Wrestle Kingdom 12 Bande-annonce (EN)",
+      "url": "https://www.dailymotion.com/video/xaa260o",
+      "platform": "dailymotion",
+      "videoId": "xaa260o",
+      "origin": "Dailymotion pesquisa",
+      "duration": 360,
+      "scope": "unknown"
+    },
+    {
+      "title": "Kazuchika Okada vs Will Ospreay (NJPW Wrestle Kingdom 15 In Tokyo Dome - Tag 1)",
+      "url": "https://www.dailymotion.com/video/xbm5ihm",
+      "platform": "dailymotion",
+      "videoId": "xbm5ihm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2935,
+      "scope": "match"
+    },
+    {
+      "title": "Shingo Takagi vs Jeff Cobb (NJPW Wrestle Kingdom 15 In Tokyo Dome - Tag 2)",
+      "url": "https://www.dailymotion.com/video/xbm5glq",
+      "platform": "dailymotion",
+      "videoId": "xbm5glq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1824,
+      "scope": "match"
+    },
+    {
+      "title": "Jushin Liger vs Giant Bernard NJPW 8-12-06",
+      "url": "https://www.dailymotion.com/video/x491ca",
+      "platform": "dailymotion",
+      "videoId": "x491ca",
+      "origin": "Dailymotion pesquisa",
+      "duration": 818,
+      "scope": "match"
+    },
+    {
+      "title": "Yutaka Yoshie vs. Shinya Makabe (NJPW)",
+      "url": "https://www.dailymotion.com/video/x36y9bg",
+      "platform": "dailymotion",
+      "videoId": "x36y9bg",
+      "origin": "Dailymotion pesquisa",
+      "duration": 708,
+      "scope": "match"
+    },
+    {
+      "title": "El Phantasmo (c) vs. Konosuke Takeshita - NJPW World Television Title Match: NJPW THE NEW BEGINNING USA (2/27/2026)",
+      "url": "https://www.dailymotion.com/video/xa0wir4",
+      "platform": "dailymotion",
+      "videoId": "xa0wir4",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1669,
+      "scope": "match"
+    },
+    {
+      "title": "Zack Sabre Jr. vs X: NJPW Death Vegas Invitational 2026 (4/16/2026)",
+      "url": "https://www.dailymotion.com/video/xa5pvr2",
+      "platform": "dailymotion",
+      "videoId": "xa5pvr2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1318,
+      "scope": "match"
+    },
+    {
+      "title": "Gedo & Daisuke Sasaki vs Gringo Loco & Joey Janela - House Rules Hardcore: NJPW Death Vegas Invitational 2026 (4/16/2026)",
+      "url": "https://www.dailymotion.com/video/xa5pvr8",
+      "platform": "dailymotion",
+      "videoId": "xa5pvr8",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1991,
+      "scope": "match"
+    },
+    {
+      "title": "Jimmy Lloyd vs ISHIN vs Effy - Cute? Sexy? Hardcore 3 Way: NJPW Death Vegas Invitational 2026 (4/16/2026)",
+      "url": "https://www.dailymotion.com/video/xa5pvr0",
+      "platform": "dailymotion",
+      "videoId": "xa5pvr0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 793,
+      "scope": "match"
+    },
+    {
+      "title": "Dragon Kid & Starlight Kid vs El Phantasmo & X - High Stakes Heartbreak Jackpot: NJPW Death Vegas Invitational 2026 (4/16/2026)",
+      "url": "https://www.dailymotion.com/video/xa5pvr6",
+      "platform": "dailymotion",
+      "videoId": "xa5pvr6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1217,
+      "scope": "match"
+    },
+    {
+      "title": "Hideki Okatani vs Yukio Naya - DDT EXTREME Championship Match | Hardcore Table Clash Match: NJPW Death Vegas Invitational 2026 (4/16/2026)",
+      "url": "https://www.dailymotion.com/video/xa5q5k4",
+      "platform": "dailymotion",
+      "videoId": "xa5q5k4",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1198,
+      "scope": "match"
+    },
+    {
+      "title": "MAO & KANON & VIENTO MALIGNO with KIMIHIRO & Yuya Aoki vs Shunma Katsumata & Junta Miyawaki & To-y & Yuki Ishida: NJPW Death Vegas Invitational 2026 (4/16/2026)",
+      "url": "https://www.dailymotion.com/video/xa5q5k0",
+      "platform": "dailymotion",
+      "videoId": "xa5q5k0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1030,
+      "scope": "match"
+    },
+    {
+      "title": "Nick gage & Matt Tremont vs El Desperado & Jun Kasai vs Masashi Takeda & Rina Yamashita - Love & Pieces 3 Way Deathmatch: NJPW Death Vegas Invitational 2026 (4/16/2026)",
+      "url": "https://www.dailymotion.com/video/xa5pvra",
+      "platform": "dailymotion",
+      "videoId": "xa5pvra",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1920,
+      "scope": "match"
+    },
+    {
+      "title": "Takeshi Masada & Yuya Koroku & Daichi Satoh vs Chris Brookes & HARASHIMA & Hinata Kasai - KO-D 6-man Tag Team Championship Match: NJPW Death Vegas Invitational 2026 (4/16/2026)",
+      "url": "https://www.dailymotion.com/video/xa5q5k2",
+      "platform": "dailymotion",
+      "videoId": "xa5q5k2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1386,
+      "scope": "match"
+    },
+    {
+      "title": "US-brokered 10-day ceasefire between Israel and Lebanon goes into effect",
+      "url": "https://www.dailymotion.com/video/xa5poqq",
+      "platform": "dailymotion",
+      "videoId": "xa5poqq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 127,
+      "scope": "unknown"
+    },
+    {
+      "title": "L’ex-garde du corps de Tupac révèle les coulisses de sa rivalité avant son meurtre",
+      "url": "https://www.dailymotion.com/video/xazd6ze",
+      "platform": "dailymotion",
+      "videoId": "xazd6ze",
+      "origin": "Dailymotion pesquisa",
+      "duration": 6486,
+      "scope": "unknown"
+    },
+    {
+      "title": "UNBECOMING EVERSTILL - We Were Never Meant To Last... | 2026 | Full Album |",
+      "url": "https://www.dailymotion.com/video/xahzvmq",
+      "platform": "dailymotion",
+      "videoId": "xahzvmq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2515,
+      "scope": "unknown"
+    },
+    {
+      "title": "SPIDERS - God Of Ultra Violence | 2026 | Full Album |",
+      "url": "https://www.dailymotion.com/video/xarlbfa",
+      "platform": "dailymotion",
+      "videoId": "xarlbfa",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1668,
+      "scope": "unknown"
+    },
+    {
+      "title": "CUT ACROSS THREE LANES AND TOTALED MY CAR - JAN 28, 2026",
+      "url": "https://www.dailymotion.com/video/x9yrep6",
+      "platform": "dailymotion",
+      "videoId": "x9yrep6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 682,
+      "scope": "unknown"
+    },
+    {
+      "title": "The body after death holds no value for its owner",
+      "url": "https://www.dailymotion.com/video/xa0m2cw",
+      "platform": "dailymotion",
+      "videoId": "xa0m2cw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 515,
+      "scope": "unknown"
+    },
+    {
+      "title": "Is The Economist's 2027 Cover a Prophecy? Symbols, Numbers and the End Times",
+      "url": "https://www.dailymotion.com/video/xc1byee",
+      "platform": "dailymotion",
+      "videoId": "xc1byee",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3418,
+      "scope": "unknown"
+    },
+    {
+      "title": "NAVARKOTAH - Silence In Eternal Thirst | 2026 | Full EP |",
+      "url": "https://www.dailymotion.com/video/xakymae",
+      "platform": "dailymotion",
+      "videoId": "xakymae",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1556,
+      "scope": "unknown"
+    },
+    {
+      "title": "Neue Spiele im November - Video-Vorschau für PC und Konsolen",
+      "url": "https://www.dailymotion.com/video/xbspaze",
+      "platform": "dailymotion",
+      "videoId": "xbspaze",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2600,
+      "scope": "unknown"
+    },
+    {
+      "title": "MELETHOR - Tales From The Apennines | 2026 | Full EP |",
+      "url": "https://www.dailymotion.com/video/x9xir98",
+      "platform": "dailymotion",
+      "videoId": "x9xir98",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1452,
+      "scope": "unknown"
+    },
+    {
+      "title": "TEARS OF THE DECEASED - Nullified Spirit | 2026 | Full Album |",
+      "url": "https://www.dailymotion.com/video/xai0aqi",
+      "platform": "dailymotion",
+      "videoId": "xai0aqi",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2309,
+      "scope": "unknown"
+    },
+    {
+      "title": "Best Local SEO Affiliate Programs Compared | GoHighLevel, BrightLocal & Synup",
+      "url": "https://www.dailymotion.com/video/xbz5w5e",
+      "platform": "dailymotion",
+      "videoId": "xbz5w5e",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1205,
+      "scope": "unknown"
+    },
+    {
+      "title": "Hijo de Stuka Jr. & Shoma Kato vs. Los Viajeros Del Espacio (Futuro & Valiente Jr.) - Fantastica Mania 2026 Tag Team Tournament First Round Match: NJPW Presents CMLL Fantastica Mania 2026 Day 1 (2/18/2026)",
+      "url": "https://www.dailymotion.com/video/xa0bmqw",
+      "platform": "dailymotion",
+      "videoId": "xa0bmqw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1367,
+      "scope": "match"
+    },
+    {
+      "title": "Atlantis Jr. vs Averno - CMLL World Historic Light Heavyweight Championship: NJPW Presents CMLL Fantastica Mania 2026 Day 6 (2/26/2026)",
+      "url": "https://www.dailymotion.com/video/xa0sr8g",
+      "platform": "dailymotion",
+      "videoId": "xa0sr8g",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1530,
+      "scope": "match"
+    },
+    {
+      "title": "Atlantis, Atlantis Jr. & Templario vs. Hechicero, Soberano Jr. & Ultimo Guerrero: NJPW Presents CMLL Fantastica Mania 2026 Day 5 (2/24/2026)",
+      "url": "https://www.dailymotion.com/video/xa0o3i8",
+      "platform": "dailymotion",
+      "videoId": "xa0o3i8",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1416,
+      "scope": "match"
+    },
+    {
+      "title": "Mistico (c) vs. Soberano Jr. - CMLL World Light Heavyweight Title Match: NJPW Presents CMLL Fantastica Mania 2026 FINAL (2/27/2026)",
+      "url": "https://www.dailymotion.com/video/xa0uyhw",
+      "platform": "dailymotion",
+      "videoId": "xa0uyhw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2888,
       "scope": "match"
     }
   ],
