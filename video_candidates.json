@@ -10494,6 +10494,25 @@
       "videoKind": "unknown"
     },
     {
+      "videoId": "16902308694606",
+      "platform": "okru",
+      "url": "https://ok.ru/video/16902308694606",
+      "title": "View",
+      "duration": "2:13",
+      "durationSeconds": 133,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-22T18:12:52Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=19754301262414&type=37&idx=2&scl=4&tkn=MA57WeWQMN57r3bRtc8OBLnQdFU&fn=external_8",
+      "context": "2:13:42Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelWWE.RAW.2026.12.21.1080p.NF.MULTi.H.264 6 views",
+      "origin": "okru-910148261710",
+      "sourceProfiles": [
+        "okru-910148261710"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
       "videoId": "16916107430649",
       "url": "https://ok.ru/video/16916107430649",
       "title": "",
@@ -11814,6 +11833,25 @@
       "possibleEventIds": [],
       "firstSeenAt": "2026-11-28T18:13:29Z",
       "lastSeenAt": "2026-12-05T23:07:10Z"
+    },
+    {
+      "videoId": "17172182469231",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17172182469231",
+      "title": "View",
+      "duration": "",
+      "durationSeconds": 0,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-22T18:12:52Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=19849091156591&type=37&idx=1&scl=4&tkn=eXa1fS5sETCplpLuG3GTjmxttPE&fn=external_8",
+      "context": "56:10Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelПод Прикритие.S06E11.1080p.HDTVRip.x265-P2pRipTeam 1 view",
+      "origin": "okru-579391530351",
+      "sourceProfiles": [
+        "okru-579391530351"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
     },
     {
       "videoId": "17172763970297",
@@ -20464,6 +20502,25 @@
       "discoveredAt": "2026-12-22T16:07:19Z",
       "thumbnailUrl": "https://iv.okcdn.ru/i?r=BDFSTM1h2o92P_v-s8DgGlgYs-GHZ7SJ66m30aTI4-Qo6wr8BR3YW2vgI0CGTqsCUqQ&fn=external_8",
       "context": "11:26Playback will start in 0 secTriple H and Umaga brawl in Sydney Street Fight0 views",
+      "origin": "okru-wwe-vlog",
+      "sourceProfiles": [
+        "okru-wwe-vlog"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
+      "videoId": "17926629296791",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17926629296791",
+      "title": "View",
+      "duration": "",
+      "durationSeconds": 0,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-22T18:12:52Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/i?r=BDFSTM1h2o92P_v-s8DgGlgYtIfgprACtllk1E64m2sLp_hiE7XYcic3I2FXAP5nDro&fn=external_8",
+      "context": "24:05Playback will start in 0 secJDCs FINAL Match vs. Eddie Edwards: TNA Genesis 20260 views",
       "origin": "okru-wwe-vlog",
       "sourceProfiles": [
         "okru-wwe-vlog"
