@@ -20321,6 +20321,25 @@
       "possibleEventIds": []
     },
     {
+      "videoId": "17917580544663",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17917580544663",
+      "title": "View",
+      "duration": "1:29",
+      "durationSeconds": 89,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-22T05:43:59Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/i?r=BDFSTM1h2o92P_v-s8DgGlgYK8Z4xAo44rj_-okHtJWCcoKY2WqLCfkR4pny45QeKQk&fn=external_8",
+      "context": "1:29:52Playback will start in 0 secAEW Worlds End 2026 Buy In0 views",
+      "origin": "okru-wwe-vlog",
+      "sourceProfiles": [
+        "okru-wwe-vlog"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
       "videoId": "17924281862694",
       "platform": "okru",
       "url": "https://ok.ru/video/17924281862694",
