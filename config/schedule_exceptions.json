@@ -1229,6 +1229,18 @@
       "provisional": false,
       "status": "awaiting_video",
       "sources": []
+    },
+    {
+      "id": "auto:wwe:2026-12-21:raw",
+      "company": "wwe",
+      "date": "2026-12-21",
+      "year": 2026,
+      "title": "Monday Night RAW",
+      "show": "RAW",
+      "official_url": "https://www.wwe.com/shows/raw/2026-12-21",
+      "provisional": false,
+      "sources": [],
+      "status": "awaiting_video"
     }
   ],
   "suppressedForecasts": [

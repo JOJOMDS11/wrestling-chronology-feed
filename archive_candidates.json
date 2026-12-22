@@ -1144,6 +1144,44 @@
       "sourceProfiles": [
         "Internet Archive - PPV pendente"
       ]
+    },
+    {
+      "videoId": "a164c136ce36ee010b4a304dddf6596d7",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew.-dynamite.-2026.11.18.-my-aew.-1080p-saveclips.org-6aff-30fcb-809d/AEW.Dynamite.2026.11.18.MyAEW.1080p%20saveclips.org-6aff30fcb809d.mp4",
+      "duration": "2:29:22",
+      "detail": "https://archive.org/details/aew.-dynamite.-2026.11.18.-my-aew.-1080p-saveclips.org-6aff-30fcb-809d",
+      "title": "AEW. Dynamite. 2026.11.18. My AEW. 1080p Saveclips.org 6aff 30fcb 809d",
+      "filename": "AEW.Dynamite.2026.11.18.MyAEW.1080p saveclips.org-6aff30fcb809d.mp4",
+      "publishedAt": "2026-12-22T14:24:15Z",
+      "thumbnailUrl": "https://archive.org/services/img/aew.-dynamite.-2026.11.18.-my-aew.-1080p-saveclips.org-6aff-30fcb-809d",
+      "possibleEventIds": [
+        "official:aew:2026-11-18:dynamite"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "aa1704808112c99d2c54aa553ac8f3b62",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew.-dynamite.-2026.11.18.-my-aew.-1080p-saveclips.org-6aff-30fcb-809d/MNR%20File%20Episode%206th%20December%202026%20720p%20HDTV.mp4",
+      "duration": "2:15:25",
+      "detail": "https://archive.org/details/aew.-dynamite.-2026.11.18.-my-aew.-1080p-saveclips.org-6aff-30fcb-809d",
+      "title": "AEW. Dynamite. 2026.11.18. My AEW. 1080p Saveclips.org 6aff 30fcb 809d",
+      "filename": "MNR File Episode 6th December 2026 720p HDTV.mp4",
+      "publishedAt": "2026-12-22T14:24:15Z",
+      "thumbnailUrl": "https://archive.org/services/img/aew.-dynamite.-2026.11.18.-my-aew.-1080p-saveclips.org-6aff-30fcb-809d",
+      "possibleEventIds": [
+        "official:aew:2026-11-18:dynamite"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
     }
   ]
 }
