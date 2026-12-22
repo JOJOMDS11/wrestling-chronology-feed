@@ -20530,6 +20530,25 @@
       "possibleEventIds": []
     },
     {
+      "videoId": "17928963230359",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17928963230359",
+      "title": "View",
+      "duration": "1:26",
+      "durationSeconds": 86,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-22T20:17:25Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/i?r=BDFSTM1h2o92P_v-s8DgGlgY6liXJUIEKCWOalWINdpEo9O7N6sUGZZuPBs_ZyoIxF8&fn=external_8",
+      "context": "1:26:42Playback will start in 0 secStory of D-Generation X after the Montreal Screwjob (1997-98)0 views",
+      "origin": "okru-wwe-vlog",
+      "sourceProfiles": [
+        "okru-wwe-vlog"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
       "videoId": "17951291410982",
       "platform": "okru",
       "url": "https://ok.ru/video/17951291410982",
