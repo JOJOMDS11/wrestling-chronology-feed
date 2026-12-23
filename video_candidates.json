@@ -11884,6 +11884,25 @@
       "lastSeenAt": "2026-12-05T23:07:10Z"
     },
     {
+      "videoId": "17174347123311",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17174347123311",
+      "title": "View",
+      "duration": "",
+      "durationSeconds": 0,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-23T00:39:00Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=19852799642223&type=37&idx=0&scl=4&tkn=-E1L7KAcW-G6pKZ7L5o0ZCauXH4&fn=external_8",
+      "context": "58:04Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelПод Прикритие.S06E10.1080p.HDTVRip.x265-P2pRipTeam 5 views",
+      "origin": "okru-579391530351",
+      "sourceProfiles": [
+        "okru-579391530351"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
       "videoId": "17179223001849",
       "platform": "okru",
       "url": "https://ok.ru/video/17179223001849",
@@ -20549,6 +20568,82 @@
       "possibleEventIds": []
     },
     {
+      "videoId": "17930441329303",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17930441329303",
+      "title": "View",
+      "duration": "",
+      "durationSeconds": 0,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-23T00:39:00Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/i?r=BDFSTM1h2o92P_v-s8DgGlgYeziC9aqTiwz7NmHYfSFAeqpqVzLZGgdQ4GRsPZkhYMw&fn=external_8",
+      "context": "08:51Playback will start in 0 secKevin Owens vs. Ryback - Intercontinental Title Match: Hell in a Cell 20151 view",
+      "origin": "okru-wwe-vlog",
+      "sourceProfiles": [
+        "okru-wwe-vlog"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
+      "videoId": "17930459744919",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17930459744919",
+      "title": "View",
+      "duration": "",
+      "durationSeconds": 0,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-23T00:39:00Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/i?r=BDFSTM1h2o92P_v-s8DgGlgYvwPlvfJG6HV6YfRCTF5a4REWyb0GSBRynC-6ACNutb0&fn=external_8",
+      "context": "08:30Playback will start in 0 secХайлайты SmackDown [18.12.2026]0 views",
+      "origin": "okru-wwe-vlog",
+      "sourceProfiles": [
+        "okru-wwe-vlog"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
+      "videoId": "17930557852311",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17930557852311",
+      "title": "View",
+      "duration": "",
+      "durationSeconds": 0,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-23T00:39:00Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/i?r=BDFSTM1h2o92P_v-s8DgGlgYFPX2DPGYKOqgKYG3Pjur1Eo09BFMyRF8MNmsVjeo20g&fn=external_8",
+      "context": "40:57Playback will start in 0 secPenta’s 2026 wrap-up: WWE Playlist0 views",
+      "origin": "okru-wwe-vlog",
+      "sourceProfiles": [
+        "okru-wwe-vlog"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
+      "videoId": "17930602678935",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17930602678935",
+      "title": "View",
+      "duration": "",
+      "durationSeconds": 0,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-23T00:39:00Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/i?r=BDFSTM1h2o92P_v-s8DgGlgYHODnz3VhdB_Iv9zrQsJQz3MZMBi3xWH3UMvuYd7_5ug&fn=external_8",
+      "context": "45:53Playback will start in 0 secTNA Xplosion 27.11.20260 views",
+      "origin": "okru-wwe-vlog",
+      "sourceProfiles": [
+        "okru-wwe-vlog"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
       "videoId": "17951291410982",
       "platform": "okru",
       "url": "https://ok.ru/video/17951291410982",
@@ -23937,6 +24032,25 @@
       "discoveredAt": "2026-12-22T14:03:24Z",
       "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=23666280368736&type=37&idx=1&scl=4&tkn=ZGzz21bpd5ikrQwIW3U7M4E6gDs&fn=external_8",
       "context": "2:13:42Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelWWE.RAW.2026.12.21_1080p 51 views",
+      "origin": "custom-ba903e32ed9d8f83",
+      "sourceProfiles": [
+        "custom-ba903e32ed9d8f83"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
+      "videoId": "18695560235616",
+      "platform": "okru",
+      "url": "https://ok.ru/video/18695560235616",
+      "title": "View",
+      "duration": "2:12",
+      "durationSeconds": 132,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-23T00:39:00Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=23679928699488&type=37&idx=3&scl=4&tkn=vOf5AeV58Nytj0_eJjKFJ8Nmxqg&fn=external_8",
+      "context": "2:12:37Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelWWE.RAW.2026.12.21.Ara_1080p 6 views",
       "origin": "custom-ba903e32ed9d8f83",
       "sourceProfiles": [
         "custom-ba903e32ed9d8f83"
