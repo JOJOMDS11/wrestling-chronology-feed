@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-23T01:27:54.573151+00:00",
-  "cursor": 39,
+  "generatedAt": "2026-12-23T10:22:13.847464+00:00",
+  "cursor": 40,
   "done": [
     "njpw|1989",
     "njpw|1990",
@@ -40,14 +40,15 @@
     "njpw|2026",
     "roh|2007",
     "roh|2008",
-    "roh|2009"
+    "roh|2009",
+    "roh|2010"
   ],
   "progress": {
-    "processed": 39,
+    "processed": 40,
     "total": 104,
     "lastGroup": [
       "roh",
-      "2009"
+      "2010"
     ]
   },
   "warnings": [],
@@ -2172,12 +2173,33 @@
       "title": "Caged Collision",
       "company": "roh",
       "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2010-12-18:final-battle",
+      "date": "2010-12-18",
+      "title": "Final Battle",
+      "company": "roh",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2010-09-11:glory-by-honor-ix",
+      "date": "2010-09-11",
+      "title": "Glory By Honor IX",
+      "company": "roh",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2010-04-03:the-big-bang",
+      "date": "2010-04-03",
+      "title": "The Big Bang!",
+      "company": "roh",
+      "candidates": []
     }
   ],
   "references": [],
   "dailyPages": {
     "njpw_fan": 11,
-    "SenorLARIATO": 4,
+    "SenorLARIATO": 5,
     "lapida_ph": 10,
     "braunnnie": 10
   },
@@ -15070,7 +15092,7 @@
       }
     ]
   },
-  "profileCursor": 38,
+  "profileCursor": 39,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -40095,6 +40117,480 @@
           "scope": "unknown"
         }
       ]
+    },
+    "ROH Final Battle 2010-12-18": {
+      "at": 1798021330.974879,
+      "items": [
+        {
+          "title": "ROH Final Battle 2026 Predictions",
+          "url": "https://www.dailymotion.com/video/xc2e6xy",
+          "platform": "dailymotion",
+          "videoId": "xc2e6xy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 368,
+          "scope": "unknown"
+        },
+        {
+          "title": "ROH: Final Battle Bande-annonce (EN)",
+          "url": "https://www.dailymotion.com/video/x8fyviq",
+          "platform": "dailymotion",
+          "videoId": "x8fyviq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 30,
+          "scope": "unknown"
+        },
+        {
+          "title": "ROH Final Battle 2026 Match Card Predictions",
+          "url": "https://www.dailymotion.com/video/xc12vk2",
+          "platform": "dailymotion",
+          "videoId": "xc12vk2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 184,
+          "scope": "unknown"
+        },
+        {
+          "title": "2010 Red Bull Fight With Flight Final Battle",
+          "url": "https://www.dailymotion.com/video/xm4aja",
+          "platform": "dailymotion",
+          "videoId": "xm4aja",
+          "origin": "Dailymotion pesquisa",
+          "duration": 479,
+          "scope": "unknown"
+        },
+        {
+          "title": "ROH Finale Battle - Cody Rhodes vs Jay Lethal",
+          "url": "https://www.dailymotion.com/video/x6z0eot",
+          "platform": "dailymotion",
+          "videoId": "x6z0eot",
+          "origin": "Dailymotion pesquisa",
+          "duration": 262,
+          "scope": "match"
+        },
+        {
+          "title": "LAN BigTeam Battle 2010/2011  FINAL ( KFR vs XTREM )",
+          "url": "https://www.dailymotion.com/video/xj0vep",
+          "platform": "dailymotion",
+          "videoId": "xj0vep",
+          "origin": "Dailymotion pesquisa",
+          "duration": 449,
+          "scope": "match"
+        },
+        {
+          "title": "FINAL BATTLE",
+          "url": "https://www.dailymotion.com/video/x2hncg",
+          "platform": "dailymotion",
+          "videoId": "x2hncg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 301,
+          "scope": "unknown"
+        },
+        {
+          "title": "final battle",
+          "url": "https://www.dailymotion.com/video/xpef3",
+          "platform": "dailymotion",
+          "videoId": "xpef3",
+          "origin": "Dailymotion pesquisa",
+          "duration": 136,
+          "scope": "unknown"
+        },
+        {
+          "title": "Final Battle",
+          "url": "https://www.dailymotion.com/video/x4ib3v",
+          "platform": "dailymotion",
+          "videoId": "x4ib3v",
+          "origin": "Dailymotion pesquisa",
+          "duration": 107,
+          "scope": "unknown"
+        },
+        {
+          "title": "Final battle",
+          "url": "https://www.dailymotion.com/video/x4n9wv",
+          "platform": "dailymotion",
+          "videoId": "x4n9wv",
+          "origin": "Dailymotion pesquisa",
+          "duration": 186,
+          "scope": "unknown"
+        },
+        {
+          "title": "Final Battle",
+          "url": "https://www.dailymotion.com/video/x285j9",
+          "platform": "dailymotion",
+          "videoId": "x285j9",
+          "origin": "Dailymotion pesquisa",
+          "duration": 133,
+          "scope": "unknown"
+        },
+        {
+          "title": "Is This The Craziest Battle Royal in ROH History",
+          "url": "https://www.dailymotion.com/video/x82lit4",
+          "platform": "dailymotion",
+          "videoId": "x82lit4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1428,
+          "scope": "unknown"
+        },
+        {
+          "title": "Winch Battle 2010",
+          "url": "https://www.dailymotion.com/video/xd1wxf",
+          "platform": "dailymotion",
+          "videoId": "xd1wxf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 210,
+          "scope": "unknown"
+        },
+        {
+          "title": "Dirt Battle 2010",
+          "url": "https://www.dailymotion.com/video/xgxp75",
+          "platform": "dailymotion",
+          "videoId": "xgxp75",
+          "origin": "Dailymotion pesquisa",
+          "duration": 29,
+          "scope": "unknown"
+        },
+        {
+          "title": "Day 12: Exclusive Cannes 2010 Videblogisode - Final Day",
+          "url": "https://www.dailymotion.com/video/xrynxv",
+          "platform": "dailymotion",
+          "videoId": "xrynxv",
+          "origin": "Dailymotion pesquisa",
+          "duration": 386,
+          "scope": "unknown"
+        },
+        {
+          "title": "2012 Sebring 12 Hours Epic GT Battle Final Laps",
+          "url": "https://www.dailymotion.com/video/x1dg9ht",
+          "platform": "dailymotion",
+          "videoId": "x1dg9ht",
+          "origin": "Dailymotion pesquisa",
+          "duration": 300,
+          "scope": "unknown"
+        },
+        {
+          "title": "Battle Through The Heaven Season 3 Episode 12 Final",
+          "url": "https://www.dailymotion.com/video/x81bw7k",
+          "platform": "dailymotion",
+          "videoId": "x81bw7k",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1412,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "ROH Glory By Honor IX 2010-09-11": {
+      "at": 1798021330.974879,
+      "items": [
+        {
+          "title": "Tiger Woods PGA Tour 11",
+          "url": "https://www.dailymotion.com/video/xqdk6b",
+          "platform": "dailymotion",
+          "videoId": "xqdk6b",
+          "origin": "Dailymotion pesquisa",
+          "duration": 126,
+          "scope": "unknown"
+        },
+        {
+          "title": "Every Ring Of Honor World Champion RANKED | partsFUNknown",
+          "url": "https://www.dailymotion.com/video/x8of6we",
+          "platform": "dailymotion",
+          "videoId": "x8of6we",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1164,
+          "scope": "unknown"
+        },
+        {
+          "title": "Tiger Woods PGA Tour 11",
+          "url": "https://www.dailymotion.com/video/xqdipn",
+          "platform": "dailymotion",
+          "videoId": "xqdipn",
+          "origin": "Dailymotion pesquisa",
+          "duration": 59,
+          "scope": "unknown"
+        },
+        {
+          "title": "WWE Planning SHOCK MOMENT For HIAC 2018! | WrestleTalk News Sept. 2018",
+          "url": "https://www.dailymotion.com/video/x6tr2uu",
+          "platform": "dailymotion",
+          "videoId": "x6tr2uu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 257,
+          "scope": "unknown"
+        },
+        {
+          "title": "IMPACT WRESTLING BOUND FOR GLORY 2018 PREDICTIONS! | WrestleTalk’s WrestleRamble",
+          "url": "https://www.dailymotion.com/video/x6vk0k5",
+          "platform": "dailymotion",
+          "videoId": "x6vk0k5",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2925,
+          "scope": "unknown"
+        },
+        {
+          "title": "Vidi Writes - Phoenix",
+          "url": "https://www.dailymotion.com/video/x29m4kg",
+          "platform": "dailymotion",
+          "videoId": "x29m4kg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 66,
+          "scope": "unknown"
+        },
+        {
+          "title": "The Cinematic Orchestra Mix ♫ 2022 ♫ By Ender Güney",
+          "url": "https://www.dailymotion.com/video/x94mvks",
+          "platform": "dailymotion",
+          "videoId": "x94mvks",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3636,
+          "scope": "unknown"
+        },
+        {
+          "title": "Granicus – Granicus 1973 (USA, Psychedelic/Hard Rock)",
+          "url": "https://www.dailymotion.com/video/x8g00jg",
+          "platform": "dailymotion",
+          "videoId": "x8g00jg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4392,
+          "scope": "unknown"
+        },
+        {
+          "title": "Kitaro - Introduction",
+          "url": "https://www.dailymotion.com/video/x4m3m01",
+          "platform": "dailymotion",
+          "videoId": "x4m3m01",
+          "origin": "Dailymotion pesquisa",
+          "duration": 70,
+          "scope": "unknown"
+        },
+        {
+          "title": "Daniel Bryan Footage WWE DON’T Want You To See! | WrestleTalk News Sept. 2017",
+          "url": "https://www.dailymotion.com/video/x6lszbm",
+          "platform": "dailymotion",
+          "videoId": "x6lszbm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 220,
+          "scope": "unknown"
+        },
+        {
+          "title": "Bob Gotti - He Is God",
+          "url": "https://www.dailymotion.com/video/x1z8uv7",
+          "platform": "dailymotion",
+          "videoId": "x1z8uv7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 30,
+          "scope": "unknown"
+        },
+        {
+          "title": "Morgan Freeman Net Worth 2023 | Hollywood Actor  Morgan Freeman | Information Hub",
+          "url": "https://www.dailymotion.com/video/x8lr0bv",
+          "platform": "dailymotion",
+          "videoId": "x8lr0bv",
+          "origin": "Dailymotion pesquisa",
+          "duration": 10,
+          "scope": "unknown"
+        },
+        {
+          "title": "Calogero - C'est dit - 2010",
+          "url": "https://www.dailymotion.com/video/xpzs4n",
+          "platform": "dailymotion",
+          "videoId": "xpzs4n",
+          "origin": "Dailymotion pesquisa",
+          "duration": 217,
+          "scope": "unknown"
+        },
+        {
+          "title": "Eddie Murphy quits Oscar gig; Freeman to be honored",
+          "url": "https://www.dailymotion.com/video/xm91b3",
+          "platform": "dailymotion",
+          "videoId": "xm91b3",
+          "origin": "Dailymotion pesquisa",
+          "duration": 119,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "ROH The Big Bang! 2010-04-03": {
+      "at": 1798021330.974879,
+      "items": [
+        {
+          "title": "big bang team juin 2010",
+          "url": "https://www.dailymotion.com/video/xdtas4",
+          "platform": "dailymotion",
+          "videoId": "xdtas4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 124,
+          "scope": "unknown"
+        },
+        {
+          "title": "The Big Bang 2010 Türkçe Dublaj izle",
+          "url": "https://www.dailymotion.com/video/x1zrtlg",
+          "platform": "dailymotion",
+          "videoId": "x1zrtlg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 6,
+          "scope": "unknown"
+        },
+        {
+          "title": "[kif] Big Bang - Big Show 2010 - Making Of",
+          "url": "https://www.dailymotion.com/video/xph2e6",
+          "platform": "dailymotion",
+          "videoId": "xph2e6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 755,
+          "scope": "unknown"
+        },
+        {
+          "title": "the big bang",
+          "url": "https://www.dailymotion.com/video/xb47a",
+          "platform": "dailymotion",
+          "videoId": "xb47a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 42,
+          "scope": "unknown"
+        },
+        {
+          "title": "The Big Bang",
+          "url": "https://www.dailymotion.com/video/x98bfow",
+          "platform": "dailymotion",
+          "videoId": "x98bfow",
+          "origin": "Dailymotion pesquisa",
+          "duration": 12,
+          "scope": "unknown"
+        },
+        {
+          "title": "The Big Bang",
+          "url": "https://www.dailymotion.com/video/x3sdcq",
+          "platform": "dailymotion",
+          "videoId": "x3sdcq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 30,
+          "scope": "unknown"
+        },
+        {
+          "title": "[Performance]Big Bang - BIG BANG",
+          "url": "https://www.dailymotion.com/video/x2jfad",
+          "platform": "dailymotion",
+          "videoId": "x2jfad",
+          "origin": "Dailymotion pesquisa",
+          "duration": 209,
+          "scope": "unknown"
+        },
+        {
+          "title": "Hubert Reeves - 03 - Theorie du Big Bang",
+          "url": "https://www.dailymotion.com/video/x3ypsu",
+          "platform": "dailymotion",
+          "videoId": "x3ypsu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 335,
+          "scope": "unknown"
+        },
+        {
+          "title": "Big Bang- Big Bang is VIP",
+          "url": "https://www.dailymotion.com/video/xcoht",
+          "platform": "dailymotion",
+          "videoId": "xcoht",
+          "origin": "Dailymotion pesquisa",
+          "duration": 44,
+          "scope": "unknown"
+        },
+        {
+          "title": "Opening to Nanny McPhee The Big Bang 2010 DVD Australia",
+          "url": "https://www.dailymotion.com/video/xby0bry",
+          "platform": "dailymotion",
+          "videoId": "xby0bry",
+          "origin": "Dailymotion pesquisa",
+          "duration": 392,
+          "scope": "unknown"
+        },
+        {
+          "title": "The Big Bang Theory",
+          "url": "https://www.dailymotion.com/video/xbgerfq",
+          "platform": "dailymotion",
+          "videoId": "xbgerfq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 82,
+          "scope": "unknown"
+        },
+        {
+          "title": "The Big Bang Theory",
+          "url": "https://www.dailymotion.com/video/xbpx7w6",
+          "platform": "dailymotion",
+          "videoId": "xbpx7w6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 43,
+          "scope": "unknown"
+        },
+        {
+          "title": "The Big Bang Theory",
+          "url": "https://www.dailymotion.com/video/xbmcola",
+          "platform": "dailymotion",
+          "videoId": "xbmcola",
+          "origin": "Dailymotion pesquisa",
+          "duration": 39,
+          "scope": "unknown"
+        },
+        {
+          "title": "The Big Bang Theory",
+          "url": "https://www.dailymotion.com/video/xbrlpou",
+          "platform": "dailymotion",
+          "videoId": "xbrlpou",
+          "origin": "Dailymotion pesquisa",
+          "duration": 123,
+          "scope": "unknown"
+        },
+        {
+          "title": "The Big Bang Theory",
+          "url": "https://www.dailymotion.com/video/xbiig0e",
+          "platform": "dailymotion",
+          "videoId": "xbiig0e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 82,
+          "scope": "unknown"
+        },
+        {
+          "title": "The Big Bang Theory",
+          "url": "https://www.dailymotion.com/video/xbra26a",
+          "platform": "dailymotion",
+          "videoId": "xbra26a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 41,
+          "scope": "unknown"
+        },
+        {
+          "title": "The Big Bang Theory",
+          "url": "https://www.dailymotion.com/video/xbv7zce",
+          "platform": "dailymotion",
+          "videoId": "xbv7zce",
+          "origin": "Dailymotion pesquisa",
+          "duration": 31,
+          "scope": "unknown"
+        },
+        {
+          "title": "Fortnite The Big Bang",
+          "url": "https://www.dailymotion.com/video/x8qbv7e",
+          "platform": "dailymotion",
+          "videoId": "x8qbv7e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 671,
+          "scope": "unknown"
+        },
+        {
+          "title": "The Big Bang Theory",
+          "url": "https://www.dailymotion.com/video/xc770c6",
+          "platform": "dailymotion",
+          "videoId": "xc770c6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 34,
+          "scope": "unknown"
+        },
+        {
+          "title": "The Big Bang Theory",
+          "url": "https://www.dailymotion.com/video/xbmpgra",
+          "platform": "dailymotion",
+          "videoId": "xbmpgra",
+          "origin": "Dailymotion pesquisa",
+          "duration": 46,
+          "scope": "unknown"
+        }
+      ]
     }
   },
   "dailySearchCursor": {
@@ -40134,396 +40630,10 @@
     "njpw|2026": 0,
     "roh|2007": 0,
     "roh|2008": 0,
-    "roh|2009": 0
+    "roh|2009": 0,
+    "roh|2010": 0
   },
   "individualCandidates": [
-    {
-      "title": "Violento Jack vs. Tomoya Hirata [King Of FREEDOM Title] (FREEDOMS Go Beyond The Limit 2026.02.12)",
-      "url": "https://www.dailymotion.com/video/xa0yp0q",
-      "platform": "dailymotion",
-      "videoId": "xa0yp0q",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1874,
-      "scope": "match"
-    },
-    {
-      "title": "MIRAI vs. Toga [International Princess Title] (TJPW 2026.02.14)",
-      "url": "https://www.dailymotion.com/video/xa0naci",
-      "platform": "dailymotion",
-      "videoId": "xa0naci",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1232,
-      "scope": "match"
-    },
-    {
-      "title": "Chihiro Hashimoto vs. Saya Iida (SENDAI GIRLS 2026.01.11)",
-      "url": "https://www.dailymotion.com/video/xa0mmcu",
-      "platform": "dailymotion",
-      "videoId": "xa0mmcu",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1394,
-      "scope": "match"
-    },
-    {
-      "title": "Tae Honma vs. Starlight Kid (2025.08.30)",
-      "url": "https://www.dailymotion.com/video/xa0it7g",
-      "platform": "dailymotion",
-      "videoId": "xa0it7g",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1974,
-      "scope": "match"
-    },
-    {
-      "title": "Makoto vs. Hiroyo Matsumoto [Beyond The Sea Title] (SEAdLINNNG 10th Anniversary)",
-      "url": "https://www.dailymotion.com/video/xa0io0g",
-      "platform": "dailymotion",
-      "videoId": "xa0io0g",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 2481,
-      "scope": "match"
-    },
-    {
-      "title": "VENY, Ryo Mizunami, Sareee, Takumi Iroha vs. Nagisa Nozaki, Miyuki Takase, Amazon, Rina Yamashita (SEAdLINNNG 10th Anniversary)",
-      "url": "https://www.dailymotion.com/video/xa0io0i",
-      "platform": "dailymotion",
-      "videoId": "xa0io0i",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1635,
-      "scope": "match"
-    },
-    {
-      "title": "Saori Anou vs. Saki Kashima (STARDOM 2026.02.20)",
-      "url": "https://www.dailymotion.com/video/xa0ik86",
-      "platform": "dailymotion",
-      "videoId": "xa0ik86",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 680,
-      "scope": "match"
-    },
-    {
-      "title": "NATURAL VIBES vs. LOVE & PEACE (DRAGONGATE 2026.02.05)",
-      "url": "https://www.dailymotion.com/video/xa0hzjs",
-      "platform": "dailymotion",
-      "videoId": "xa0hzjs",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 2508,
-      "scope": "match"
-    },
-    {
-      "title": "Starlight Kid vs. Kikyo Furusawa (STARDOM 2026.02.15)",
-      "url": "https://www.dailymotion.com/video/xa0hyzw",
-      "platform": "dailymotion",
-      "videoId": "xa0hyzw",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1243,
-      "scope": "match"
-    },
-    {
-      "title": "Syuri, Hina, Hanan, Yuria Hime, Saori Anou, Sayaka Kurara vs. Konami, Natsuko Tora, Ruaka, Rina, Azusa Inaba, Fukigen Death (STARDOM 2026.02.13)",
-      "url": "https://www.dailymotion.com/video/x9zyv9o",
-      "platform": "dailymotion",
-      "videoId": "x9zyv9o",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 2144,
-      "scope": "match"
-    },
-    {
-      "title": "Yuna Mizumori vs. Momo Kohgo [High Speed Title] (STARDOM 2026.02.13)",
-      "url": "https://www.dailymotion.com/video/x9zyv9k",
-      "platform": "dailymotion",
-      "videoId": "x9zyv9k",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1531,
-      "scope": "match"
-    },
-    {
-      "title": "Natsupoi vs. Rian (STARDOM 2026.02.13)",
-      "url": "https://www.dailymotion.com/video/x9zyv9m",
-      "platform": "dailymotion",
-      "videoId": "x9zyv9m",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1008,
-      "scope": "match"
-    },
-    {
-      "title": "Chihiro Hashimoto vs. Miyuki Takase (SENDAI GIRLS 2026.02.08)",
-      "url": "https://www.dailymotion.com/video/x9zy5b6",
-      "platform": "dailymotion",
-      "videoId": "x9zy5b6",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1265,
-      "scope": "match"
-    },
-    {
-      "title": "Yurika Oka & Mio Momono vs. DASH Chisako & Hiroyo Matsumoto (SENDAI GIRLS 2026.02.08)",
-      "url": "https://www.dailymotion.com/video/x9zy5b8",
-      "platform": "dailymotion",
-      "videoId": "x9zy5b8",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 2098,
-      "scope": "match"
-    },
-    {
-      "title": "Manami vs. VENY (SENDAI GIRLS 2026.02.08)",
-      "url": "https://www.dailymotion.com/video/x9zy5b4",
-      "platform": "dailymotion",
-      "videoId": "x9zy5b4",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 816,
-      "scope": "match"
-    },
-    {
-      "title": "Syuri vs. Kana (SMASH 4 / 2010.06.25)",
-      "url": "https://www.dailymotion.com/video/x9zii54",
-      "platform": "dailymotion",
-      "videoId": "x9zii54",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1718,
-      "scope": "match"
-    },
-    {
-      "title": "Saya Kamitani vs. Starlight Kid [World Of Stardom Title] (Supreme Fight 2026.02.07)",
-      "url": "https://www.dailymotion.com/video/x9zfwvw",
-      "platform": "dailymotion",
-      "videoId": "x9zfwvw",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 2779,
-      "scope": "match"
-    },
-    {
-      "title": "Konami vs. Ami Sohrei [Wonder Of Stardom Title] (Supreme Fight 2026.02.07)",
-      "url": "https://www.dailymotion.com/video/x9zfwvu",
-      "platform": "dailymotion",
-      "videoId": "x9zfwvu",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1955,
-      "scope": "match"
-    },
-    {
-      "title": "Tam Nakano vs. Natsupoi [Wonder Of Stardom Title] (2021.04.04)",
-      "url": "https://www.dailymotion.com/video/x9zc74y",
-      "platform": "dailymotion",
-      "videoId": "x9zc74y",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1887,
-      "scope": "match"
-    },
-    {
-      "title": "Saya Kamitani vs. Tam Nakano [5STAR GP 2021 BLUE STARS] (STARDOM 2021.08.08)",
-      "url": "https://www.dailymotion.com/video/x9ywnz0",
-      "platform": "dailymotion",
-      "videoId": "x9ywnz0",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1351,
-      "scope": "match"
-    },
-    {
-      "title": "Natsupoi vs. Starlight Kid [5STAR GP 2021 RED STARS] (STARDOM 2021.08.08)",
-      "url": "https://www.dailymotion.com/video/x9ywnyw",
-      "platform": "dailymotion",
-      "videoId": "x9ywnyw",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 846,
-      "scope": "match"
-    },
-    {
-      "title": "Isami Kodaka vs. Ryuji Ito [BJW Deathmatch Heavyweight Title] (2014.05.25)",
-      "url": "https://www.dailymotion.com/video/x9ywhb4",
-      "platform": "dailymotion",
-      "videoId": "x9ywhb4",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1219,
-      "scope": "match"
-    },
-    {
-      "title": "Isami Kodaka & Yuko Miyamoto vs. Kohei Sato & Shuji Ishikawa [BJW Tag Team Title] (2014.05.31)",
-      "url": "https://www.dailymotion.com/video/x9ywfly",
-      "platform": "dailymotion",
-      "videoId": "x9ywfly",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1735,
-      "scope": "match"
-    },
-    {
-      "title": "Mayu Iwatani vs. Komomo Minami [Superfly Title] (MARIGOLD 2026.01.30)",
-      "url": "https://www.dailymotion.com/video/x9ywdyi",
-      "platform": "dailymotion",
-      "videoId": "x9ywdyi",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1461,
-      "scope": "match"
-    },
-    {
-      "title": "Saya Kamitani vs. Starlight Kid [5STAR GP 2022 BLUE STARS] (STARDOM 2022.07.31)",
-      "url": "https://www.dailymotion.com/video/x9yrwi0",
-      "platform": "dailymotion",
-      "videoId": "x9yrwi0",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 662,
-      "scope": "match"
-    },
-    {
-      "title": "Saya Kamitani vs. Starlight Kid [Wonder Of Stardom Title] (STARDOM 2022.07.09)",
-      "url": "https://www.dailymotion.com/video/x9yrwi2",
-      "platform": "dailymotion",
-      "videoId": "x9yrwi2",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 2217,
-      "scope": "match"
-    },
-    {
-      "title": "Starlight Kid vs. Saya Kamitani [Cinderella Tournament 2021 2nd Round] (STARDOM 2021.05.14)",
-      "url": "https://www.dailymotion.com/video/x9yrwhy",
-      "platform": "dailymotion",
-      "videoId": "x9yrwhy",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 763,
-      "scope": "match"
-    },
-    {
-      "title": "Starlight Kid vs. Saya Kamitani [5STAR GP 2020 RED STARS] (STARDOM 2020.09.19)",
-      "url": "https://www.dailymotion.com/video/x9yrwhw",
-      "platform": "dailymotion",
-      "videoId": "x9yrwhw",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 736,
-      "scope": "match"
-    },
-    {
-      "title": "Shingo Takagi vs. Masaaki Mochizuki [Open The Dream Gate Title] (DRAGONGATE GATE OF DESTINY 2015.11.01)",
-      "url": "https://www.dailymotion.com/video/x9yj1x2",
-      "platform": "dailymotion",
-      "videoId": "x9yj1x2",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 2845,
-      "scope": "match"
-    },
-    {
-      "title": "Yuna Mizumori vs. Yuki Mashiro [High Speed Title] (STARDOM 2026.01.25)",
-      "url": "https://www.dailymotion.com/video/x9yizhq",
-      "platform": "dailymotion",
-      "videoId": "x9yizhq",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1413,
-      "scope": "match"
-    },
-    {
-      "title": "Hazuki vs. Olympia [CMLL Japan Women's Title] (STARDOM 2026.01.25)",
-      "url": "https://www.dailymotion.com/video/x9yizhs",
-      "platform": "dailymotion",
-      "videoId": "x9yizhs",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1448,
-      "scope": "match"
-    },
-    {
-      "title": "Victoria Yuzuki vs. Komomo Minami (MARIGOLD 2026.01.24)",
-      "url": "https://www.dailymotion.com/video/x9yga9e",
-      "platform": "dailymotion",
-      "videoId": "x9yga9e",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1185,
-      "scope": "match"
-    },
-    {
-      "title": "Mayu Iwatani vs. Utami Hayashishita [GHC Women's Title] (MARIGOLD 2026.01.24)",
-      "url": "https://www.dailymotion.com/video/x9yg96s",
-      "platform": "dailymotion",
-      "videoId": "x9yg96s",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 3348,
-      "scope": "match"
-    },
-    {
-      "title": "Konami vs. Rina [Wonder Of Stardom Title] (STARDOM 2026.01.21)",
-      "url": "https://www.dailymotion.com/video/x9y9pwe",
-      "platform": "dailymotion",
-      "videoId": "x9y9pwe",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 2363,
-      "scope": "match"
-    },
-    {
-      "title": "Yuzuki Aikawa, Natsupoi, Starlight Kid vs. Yuria Hime, Aya Sakura,  Sayaka Kurara (STARDOM 2026.01.21)",
-      "url": "https://www.dailymotion.com/video/x9y9pwc",
-      "platform": "dailymotion",
-      "videoId": "x9y9pwc",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1573,
-      "scope": "match"
-    },
-    {
-      "title": "Saya Kamitani vs. Starlight Kid [5STAR BLUE STARS Quarter Final] (STARDOM 2024.08.28)",
-      "url": "https://www.dailymotion.com/video/x9y4lwa",
-      "platform": "dailymotion",
-      "videoId": "x9y4lwa",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1106,
-      "scope": "match"
-    },
-    {
-      "title": "Kzy vs. BIGBOSS Shimizu (DRAGONGATE 2026.01.18)",
-      "url": "https://www.dailymotion.com/video/x9y1v9o",
-      "platform": "dailymotion",
-      "videoId": "x9y1v9o",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 2561,
-      "scope": "match"
-    },
-    {
-      "title": "Hyo, Ben-K, JACKY KAMEI, Riiita, Mochizuki Jr vs YAMATO, Dragon Kid, BxB Hulk, Susumu Yokosuka, KAGETORA (DRAGONGATE 2026.01.18)",
-      "url": "https://www.dailymotion.com/video/x9y1v9q",
-      "platform": "dailymotion",
-      "videoId": "x9y1v9q",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1046,
-      "scope": "match"
-    },
-    {
-      "title": "U-T vs. BIGBOSS Shimizu (DRAGONGATE 2026.01.10)",
-      "url": "https://www.dailymotion.com/video/x9y1uyy",
-      "platform": "dailymotion",
-      "videoId": "x9y1uyy",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1888,
-      "scope": "match"
-    },
-    {
-      "title": "AMAKUSA vs. Daiki Odashima [GHC Jr Heavyweight Title] (NOAH LEGACY RISE 2026.01.11)",
-      "url": "https://www.dailymotion.com/video/x9y1uyw",
-      "platform": "dailymotion",
-      "videoId": "x9y1uyw",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1325,
-      "scope": "match"
-    },
-    {
-      "title": "Kairi Hojo vs. Takumi Iroha [World Of Stardom Championship] (STARDOM 2015.07.04)",
-      "url": "https://www.dailymotion.com/video/x9y1rig",
-      "platform": "dailymotion",
-      "videoId": "x9y1rig",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1452,
-      "scope": "match"
-    },
-    {
-      "title": "Mina Shirakawa vs. Natsupoi [Wonder Of Stardom Title] (STARDOM 2023.05.04)",
-      "url": "https://www.dailymotion.com/video/x9y1ga4",
-      "platform": "dailymotion",
-      "videoId": "x9y1ga4",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 2648,
-      "scope": "match"
-    },
-    {
-      "title": "Momo Watanabe vs. Natsumi Maki (STARDOM 2016.07.10)",
-      "url": "https://www.dailymotion.com/video/x9xxovi",
-      "platform": "dailymotion",
-      "videoId": "x9xxovi",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 848,
-      "scope": "match"
-    },
     {
       "title": "Jungle Kyona vs. Natsumi Maki (STARDOM 2016.06.26)",
       "url": "https://www.dailymotion.com/video/x9xxnnu",
@@ -58135,6 +58245,393 @@
       "videoId": "x8pyprb",
       "origin": "Dailymotion pesquisa",
       "duration": 353,
+      "scope": "unknown"
+    },
+    {
+      "title": "2010 Red Bull Fight With Flight Final Battle",
+      "url": "https://www.dailymotion.com/video/xm4aja",
+      "platform": "dailymotion",
+      "videoId": "xm4aja",
+      "origin": "Dailymotion pesquisa",
+      "duration": 479,
+      "scope": "unknown"
+    },
+    {
+      "title": "LAN BigTeam Battle 2010/2011  FINAL ( KFR vs XTREM )",
+      "url": "https://www.dailymotion.com/video/xj0vep",
+      "platform": "dailymotion",
+      "videoId": "xj0vep",
+      "origin": "Dailymotion pesquisa",
+      "duration": 449,
+      "scope": "match"
+    },
+    {
+      "title": "FINAL BATTLE",
+      "url": "https://www.dailymotion.com/video/x2hncg",
+      "platform": "dailymotion",
+      "videoId": "x2hncg",
+      "origin": "Dailymotion pesquisa",
+      "duration": 301,
+      "scope": "unknown"
+    },
+    {
+      "title": "Is This The Craziest Battle Royal in ROH History",
+      "url": "https://www.dailymotion.com/video/x82lit4",
+      "platform": "dailymotion",
+      "videoId": "x82lit4",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1428,
+      "scope": "unknown"
+    },
+    {
+      "title": "Winch Battle 2010",
+      "url": "https://www.dailymotion.com/video/xd1wxf",
+      "platform": "dailymotion",
+      "videoId": "xd1wxf",
+      "origin": "Dailymotion pesquisa",
+      "duration": 210,
+      "scope": "unknown"
+    },
+    {
+      "title": "Dirt Battle 2010",
+      "url": "https://www.dailymotion.com/video/xgxp75",
+      "platform": "dailymotion",
+      "videoId": "xgxp75",
+      "origin": "Dailymotion pesquisa",
+      "duration": 29,
+      "scope": "unknown"
+    },
+    {
+      "title": "Day 12: Exclusive Cannes 2010 Videblogisode - Final Day",
+      "url": "https://www.dailymotion.com/video/xrynxv",
+      "platform": "dailymotion",
+      "videoId": "xrynxv",
+      "origin": "Dailymotion pesquisa",
+      "duration": 386,
+      "scope": "unknown"
+    },
+    {
+      "title": "2012 Sebring 12 Hours Epic GT Battle Final Laps",
+      "url": "https://www.dailymotion.com/video/x1dg9ht",
+      "platform": "dailymotion",
+      "videoId": "x1dg9ht",
+      "origin": "Dailymotion pesquisa",
+      "duration": 300,
+      "scope": "unknown"
+    },
+    {
+      "title": "Battle Through The Heaven Season 3 Episode 12 Final",
+      "url": "https://www.dailymotion.com/video/x81bw7k",
+      "platform": "dailymotion",
+      "videoId": "x81bw7k",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1412,
+      "scope": "unknown"
+    },
+    {
+      "title": "Tiger Woods PGA Tour 11",
+      "url": "https://www.dailymotion.com/video/xqdk6b",
+      "platform": "dailymotion",
+      "videoId": "xqdk6b",
+      "origin": "Dailymotion pesquisa",
+      "duration": 126,
+      "scope": "unknown"
+    },
+    {
+      "title": "Every Ring Of Honor World Champion RANKED | partsFUNknown",
+      "url": "https://www.dailymotion.com/video/x8of6we",
+      "platform": "dailymotion",
+      "videoId": "x8of6we",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1164,
+      "scope": "unknown"
+    },
+    {
+      "title": "Tiger Woods PGA Tour 11",
+      "url": "https://www.dailymotion.com/video/xqdipn",
+      "platform": "dailymotion",
+      "videoId": "xqdipn",
+      "origin": "Dailymotion pesquisa",
+      "duration": 59,
+      "scope": "unknown"
+    },
+    {
+      "title": "WWE Planning SHOCK MOMENT For HIAC 2018! | WrestleTalk News Sept. 2018",
+      "url": "https://www.dailymotion.com/video/x6tr2uu",
+      "platform": "dailymotion",
+      "videoId": "x6tr2uu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 257,
+      "scope": "unknown"
+    },
+    {
+      "title": "IMPACT WRESTLING BOUND FOR GLORY 2018 PREDICTIONS! | WrestleTalk’s WrestleRamble",
+      "url": "https://www.dailymotion.com/video/x6vk0k5",
+      "platform": "dailymotion",
+      "videoId": "x6vk0k5",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2925,
+      "scope": "unknown"
+    },
+    {
+      "title": "Vidi Writes - Phoenix",
+      "url": "https://www.dailymotion.com/video/x29m4kg",
+      "platform": "dailymotion",
+      "videoId": "x29m4kg",
+      "origin": "Dailymotion pesquisa",
+      "duration": 66,
+      "scope": "unknown"
+    },
+    {
+      "title": "The Cinematic Orchestra Mix ♫ 2022 ♫ By Ender Güney",
+      "url": "https://www.dailymotion.com/video/x94mvks",
+      "platform": "dailymotion",
+      "videoId": "x94mvks",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3636,
+      "scope": "unknown"
+    },
+    {
+      "title": "Granicus – Granicus 1973 (USA, Psychedelic/Hard Rock)",
+      "url": "https://www.dailymotion.com/video/x8g00jg",
+      "platform": "dailymotion",
+      "videoId": "x8g00jg",
+      "origin": "Dailymotion pesquisa",
+      "duration": 4392,
+      "scope": "unknown"
+    },
+    {
+      "title": "Kitaro - Introduction",
+      "url": "https://www.dailymotion.com/video/x4m3m01",
+      "platform": "dailymotion",
+      "videoId": "x4m3m01",
+      "origin": "Dailymotion pesquisa",
+      "duration": 70,
+      "scope": "unknown"
+    },
+    {
+      "title": "Daniel Bryan Footage WWE DON’T Want You To See! | WrestleTalk News Sept. 2017",
+      "url": "https://www.dailymotion.com/video/x6lszbm",
+      "platform": "dailymotion",
+      "videoId": "x6lszbm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 220,
+      "scope": "unknown"
+    },
+    {
+      "title": "Bob Gotti - He Is God",
+      "url": "https://www.dailymotion.com/video/x1z8uv7",
+      "platform": "dailymotion",
+      "videoId": "x1z8uv7",
+      "origin": "Dailymotion pesquisa",
+      "duration": 30,
+      "scope": "unknown"
+    },
+    {
+      "title": "Morgan Freeman Net Worth 2023 | Hollywood Actor  Morgan Freeman | Information Hub",
+      "url": "https://www.dailymotion.com/video/x8lr0bv",
+      "platform": "dailymotion",
+      "videoId": "x8lr0bv",
+      "origin": "Dailymotion pesquisa",
+      "duration": 10,
+      "scope": "unknown"
+    },
+    {
+      "title": "Calogero - C'est dit - 2010",
+      "url": "https://www.dailymotion.com/video/xpzs4n",
+      "platform": "dailymotion",
+      "videoId": "xpzs4n",
+      "origin": "Dailymotion pesquisa",
+      "duration": 217,
+      "scope": "unknown"
+    },
+    {
+      "title": "Eddie Murphy quits Oscar gig; Freeman to be honored",
+      "url": "https://www.dailymotion.com/video/xm91b3",
+      "platform": "dailymotion",
+      "videoId": "xm91b3",
+      "origin": "Dailymotion pesquisa",
+      "duration": 119,
+      "scope": "unknown"
+    },
+    {
+      "title": "big bang team juin 2010",
+      "url": "https://www.dailymotion.com/video/xdtas4",
+      "platform": "dailymotion",
+      "videoId": "xdtas4",
+      "origin": "Dailymotion pesquisa",
+      "duration": 124,
+      "scope": "unknown"
+    },
+    {
+      "title": "The Big Bang 2010 Türkçe Dublaj izle",
+      "url": "https://www.dailymotion.com/video/x1zrtlg",
+      "platform": "dailymotion",
+      "videoId": "x1zrtlg",
+      "origin": "Dailymotion pesquisa",
+      "duration": 6,
+      "scope": "unknown"
+    },
+    {
+      "title": "[kif] Big Bang - Big Show 2010 - Making Of",
+      "url": "https://www.dailymotion.com/video/xph2e6",
+      "platform": "dailymotion",
+      "videoId": "xph2e6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 755,
+      "scope": "unknown"
+    },
+    {
+      "title": "the big bang",
+      "url": "https://www.dailymotion.com/video/xb47a",
+      "platform": "dailymotion",
+      "videoId": "xb47a",
+      "origin": "Dailymotion pesquisa",
+      "duration": 42,
+      "scope": "unknown"
+    },
+    {
+      "title": "The Big Bang",
+      "url": "https://www.dailymotion.com/video/x98bfow",
+      "platform": "dailymotion",
+      "videoId": "x98bfow",
+      "origin": "Dailymotion pesquisa",
+      "duration": 12,
+      "scope": "unknown"
+    },
+    {
+      "title": "The Big Bang",
+      "url": "https://www.dailymotion.com/video/x3sdcq",
+      "platform": "dailymotion",
+      "videoId": "x3sdcq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 30,
+      "scope": "unknown"
+    },
+    {
+      "title": "[Performance]Big Bang - BIG BANG",
+      "url": "https://www.dailymotion.com/video/x2jfad",
+      "platform": "dailymotion",
+      "videoId": "x2jfad",
+      "origin": "Dailymotion pesquisa",
+      "duration": 209,
+      "scope": "unknown"
+    },
+    {
+      "title": "Hubert Reeves - 03 - Theorie du Big Bang",
+      "url": "https://www.dailymotion.com/video/x3ypsu",
+      "platform": "dailymotion",
+      "videoId": "x3ypsu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 335,
+      "scope": "unknown"
+    },
+    {
+      "title": "Big Bang- Big Bang is VIP",
+      "url": "https://www.dailymotion.com/video/xcoht",
+      "platform": "dailymotion",
+      "videoId": "xcoht",
+      "origin": "Dailymotion pesquisa",
+      "duration": 44,
+      "scope": "unknown"
+    },
+    {
+      "title": "Opening to Nanny McPhee The Big Bang 2010 DVD Australia",
+      "url": "https://www.dailymotion.com/video/xby0bry",
+      "platform": "dailymotion",
+      "videoId": "xby0bry",
+      "origin": "Dailymotion pesquisa",
+      "duration": 392,
+      "scope": "unknown"
+    },
+    {
+      "title": "The Big Bang Theory",
+      "url": "https://www.dailymotion.com/video/xbgerfq",
+      "platform": "dailymotion",
+      "videoId": "xbgerfq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 82,
+      "scope": "unknown"
+    },
+    {
+      "title": "The Big Bang Theory",
+      "url": "https://www.dailymotion.com/video/xbpx7w6",
+      "platform": "dailymotion",
+      "videoId": "xbpx7w6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 43,
+      "scope": "unknown"
+    },
+    {
+      "title": "The Big Bang Theory",
+      "url": "https://www.dailymotion.com/video/xbmcola",
+      "platform": "dailymotion",
+      "videoId": "xbmcola",
+      "origin": "Dailymotion pesquisa",
+      "duration": 39,
+      "scope": "unknown"
+    },
+    {
+      "title": "The Big Bang Theory",
+      "url": "https://www.dailymotion.com/video/xbrlpou",
+      "platform": "dailymotion",
+      "videoId": "xbrlpou",
+      "origin": "Dailymotion pesquisa",
+      "duration": 123,
+      "scope": "unknown"
+    },
+    {
+      "title": "The Big Bang Theory",
+      "url": "https://www.dailymotion.com/video/xbiig0e",
+      "platform": "dailymotion",
+      "videoId": "xbiig0e",
+      "origin": "Dailymotion pesquisa",
+      "duration": 82,
+      "scope": "unknown"
+    },
+    {
+      "title": "The Big Bang Theory",
+      "url": "https://www.dailymotion.com/video/xbra26a",
+      "platform": "dailymotion",
+      "videoId": "xbra26a",
+      "origin": "Dailymotion pesquisa",
+      "duration": 41,
+      "scope": "unknown"
+    },
+    {
+      "title": "The Big Bang Theory",
+      "url": "https://www.dailymotion.com/video/xbv7zce",
+      "platform": "dailymotion",
+      "videoId": "xbv7zce",
+      "origin": "Dailymotion pesquisa",
+      "duration": 31,
+      "scope": "unknown"
+    },
+    {
+      "title": "Fortnite The Big Bang",
+      "url": "https://www.dailymotion.com/video/x8qbv7e",
+      "platform": "dailymotion",
+      "videoId": "x8qbv7e",
+      "origin": "Dailymotion pesquisa",
+      "duration": 671,
+      "scope": "unknown"
+    },
+    {
+      "title": "The Big Bang Theory",
+      "url": "https://www.dailymotion.com/video/xc770c6",
+      "platform": "dailymotion",
+      "videoId": "xc770c6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 34,
+      "scope": "unknown"
+    },
+    {
+      "title": "The Big Bang Theory",
+      "url": "https://www.dailymotion.com/video/xbmpgra",
+      "platform": "dailymotion",
+      "videoId": "xbmpgra",
+      "origin": "Dailymotion pesquisa",
+      "duration": 46,
       "scope": "unknown"
     }
   ],
