@@ -1,36 +1,36 @@
 {
   "schemaVersion": 2,
-  "checkedAt": "2026-12-23T04:49:02Z",
+  "checkedAt": "2026-12-23T06:54:26Z",
   "profiles": [
     {
       "id": "okru-910420669433",
       "label": "OK.ru — perfil 910420669433",
       "url": "https://ok.ru/profile/910420669433/video",
       "state": "lista_lida",
-      "found": 60,
+      "found": 48,
       "videoCount": null,
       "latestPublication": null,
-      "checkedAt": "2026-12-23T04:49:02Z"
+      "checkedAt": "2026-12-23T06:54:26Z"
     },
     {
       "id": "okru-910148261710",
       "label": "OK.ru · perfil 910148261710 · RAW, SmackDown e NXT",
       "url": "https://ok.ru/profile/910148261710/video",
       "state": "lista_lida",
-      "found": 65,
+      "found": 60,
       "videoCount": null,
       "latestPublication": null,
-      "checkedAt": "2026-12-23T04:49:02Z"
+      "checkedAt": "2026-12-23T06:54:26Z"
     },
     {
       "id": "okru-579391530351",
       "label": "OK.ru — perfil 579391530351",
       "url": "https://ok.ru/profile/579391530351/video",
       "state": "lista_lida",
-      "found": 60,
+      "found": 65,
       "videoCount": null,
       "latestPublication": null,
-      "checkedAt": "2026-12-23T04:49:02Z"
+      "checkedAt": "2026-12-23T06:54:26Z"
     },
     {
       "id": "bilibili-2027368045",
@@ -40,7 +40,7 @@
       "found": 0,
       "videoCount": null,
       "latestPublication": null,
-      "checkedAt": "2026-12-23T04:49:02Z"
+      "checkedAt": "2026-12-23T06:54:26Z"
     },
     {
       "id": "Internet Archive · ROH Wrestling",
@@ -50,17 +50,17 @@
       "found": 0,
       "videoCount": null,
       "latestPublication": null,
-      "checkedAt": "2026-12-23T04:49:02Z"
+      "checkedAt": "2026-12-23T06:54:26Z"
     },
     {
       "id": "custom-ba903e32ed9d8f83",
       "label": "arabe",
       "url": "https://ok.ru/profile/910622468192/video",
       "state": "lista_lida",
-      "found": 60,
+      "found": 65,
       "videoCount": null,
       "latestPublication": null,
-      "checkedAt": "2026-12-23T04:49:02Z"
+      "checkedAt": "2026-12-23T06:54:26Z"
     },
     {
       "id": "custom-184a9d51b2846724",
@@ -70,7 +70,7 @@
       "found": 0,
       "videoCount": null,
       "latestPublication": null,
-      "checkedAt": "2026-12-23T04:49:02Z"
+      "checkedAt": "2026-12-23T06:54:26Z"
     },
     {
       "id": "custom-9d15c9de57a13dc6",
@@ -80,7 +80,7 @@
       "found": 0,
       "videoCount": null,
       "latestPublication": null,
-      "checkedAt": "2026-12-23T04:49:02Z"
+      "checkedAt": "2026-12-23T06:54:26Z"
     },
     {
       "id": "custom-b78d5a39b3c16fa0",
@@ -90,7 +90,7 @@
       "found": 0,
       "videoCount": null,
       "latestPublication": null,
-      "checkedAt": "2026-12-23T04:49:02Z"
+      "checkedAt": "2026-12-23T06:54:26Z"
     },
     {
       "id": "youku-japan-pw",
@@ -100,7 +100,7 @@
       "found": 0,
       "videoCount": null,
       "latestPublication": null,
-      "checkedAt": "2026-12-23T04:49:02Z"
+      "checkedAt": "2026-12-23T06:54:26Z"
     },
     {
       "id": "youku-diconambrose",
@@ -110,7 +110,7 @@
       "found": 0,
       "videoCount": null,
       "latestPublication": null,
-      "checkedAt": "2026-12-23T04:49:02Z"
+      "checkedAt": "2026-12-23T06:54:26Z"
     },
     {
       "id": "okru-wwe-vlog",
@@ -120,7 +120,7 @@
       "found": 65,
       "videoCount": null,
       "latestPublication": null,
-      "checkedAt": "2026-12-23T04:49:02Z"
+      "checkedAt": "2026-12-23T06:54:26Z"
     },
     {
       "id": "okru-wrestling-live",
@@ -130,7 +130,7 @@
       "found": 65,
       "videoCount": null,
       "latestPublication": null,
-      "checkedAt": "2026-12-23T04:49:02Z"
+      "checkedAt": "2026-12-23T06:54:26Z"
     },
     {
       "id": "okru-oborona-reper",
@@ -140,7 +140,7 @@
       "found": 65,
       "videoCount": null,
       "latestPublication": null,
-      "checkedAt": "2026-12-23T04:49:02Z"
+      "checkedAt": "2026-12-23T06:54:26Z"
     }
   ],
   "links": {
@@ -316,13 +316,13 @@
       "status": "pagina_respondeu",
       "consecutiveMissing": 0,
       "httpStatus": 200,
-      "checkedAt": "2026-12-22T14:03:24Z"
+      "checkedAt": "2026-12-23T06:54:26Z"
     },
     "17022650223353": {
       "status": "pagina_respondeu",
       "consecutiveMissing": 0,
       "httpStatus": 200,
-      "checkedAt": "2026-12-22T14:03:24Z"
+      "checkedAt": "2026-12-23T06:54:26Z"
     },
     "16827985431151": {
       "status": "pagina_respondeu",
@@ -376,7 +376,7 @@
       "status": "pagina_respondeu",
       "consecutiveMissing": 0,
       "httpStatus": 200,
-      "checkedAt": "2026-12-22T14:03:24Z"
+      "checkedAt": "2026-12-23T06:54:26Z"
     },
     "16612766124622": {
       "status": "pagina_respondeu",
@@ -412,7 +412,7 @@
       "status": "pagina_respondeu",
       "consecutiveMissing": 0,
       "httpStatus": 200,
-      "checkedAt": "2026-12-22T14:03:24Z"
+      "checkedAt": "2026-12-23T06:54:26Z"
     },
     "18259290491488": {
       "status": "pagina_respondeu",
@@ -454,13 +454,13 @@
       "status": "pagina_respondeu",
       "consecutiveMissing": 0,
       "httpStatus": 200,
-      "checkedAt": "2026-12-22T14:03:24Z"
+      "checkedAt": "2026-12-23T06:54:26Z"
     },
     "18430354262624": {
       "status": "pagina_respondeu",
       "consecutiveMissing": 0,
       "httpStatus": 200,
-      "checkedAt": "2026-12-22T14:03:24Z"
+      "checkedAt": "2026-12-23T06:54:26Z"
     },
     "14883036072559": {
       "status": "pagina_respondeu",
@@ -526,61 +526,61 @@
       "status": "pagina_respondeu",
       "consecutiveMissing": 0,
       "httpStatus": 200,
-      "checkedAt": "2026-12-22T16:07:19Z"
+      "checkedAt": "2026-12-23T06:54:26Z"
     },
     "15410336500335": {
       "status": "pagina_respondeu",
       "consecutiveMissing": 0,
       "httpStatus": 200,
-      "checkedAt": "2026-12-22T16:07:19Z"
+      "checkedAt": "2026-12-23T06:54:26Z"
     },
     "15410337221231": {
       "status": "pagina_respondeu",
       "consecutiveMissing": 0,
       "httpStatus": 200,
-      "checkedAt": "2026-12-22T16:07:19Z"
+      "checkedAt": "2026-12-23T06:54:26Z"
     },
     "15476128287343": {
       "status": "pagina_respondeu",
       "consecutiveMissing": 0,
       "httpStatus": 200,
-      "checkedAt": "2026-12-22T16:07:19Z"
+      "checkedAt": "2026-12-23T06:54:26Z"
     },
     "15476129139311": {
       "status": "pagina_respondeu",
       "consecutiveMissing": 0,
       "httpStatus": 200,
-      "checkedAt": "2026-12-22T16:07:19Z"
+      "checkedAt": "2026-12-23T06:54:26Z"
     },
     "15552167021167": {
       "status": "pagina_respondeu",
       "consecutiveMissing": 0,
       "httpStatus": 200,
-      "checkedAt": "2026-12-22T16:07:19Z"
+      "checkedAt": "2026-12-23T06:54:26Z"
     },
     "15565291981423": {
       "status": "pagina_respondeu",
       "consecutiveMissing": 0,
       "httpStatus": 200,
-      "checkedAt": "2026-12-22T16:07:19Z"
+      "checkedAt": "2026-12-23T06:54:26Z"
     },
     "15639412542063": {
       "status": "pagina_respondeu",
       "consecutiveMissing": 0,
       "httpStatus": 200,
-      "checkedAt": "2026-12-22T16:07:19Z"
+      "checkedAt": "2026-12-23T06:54:26Z"
     },
     "15705324259951": {
       "status": "pagina_respondeu",
       "consecutiveMissing": 0,
       "httpStatus": 200,
-      "checkedAt": "2026-12-22T16:07:19Z"
+      "checkedAt": "2026-12-23T06:54:26Z"
     },
     "15767551216239": {
       "status": "pagina_respondeu",
       "consecutiveMissing": 0,
       "httpStatus": 200,
-      "checkedAt": "2026-12-22T16:07:19Z"
+      "checkedAt": "2026-12-23T06:54:26Z"
     },
     "15899622574703": {
       "status": "pagina_respondeu",
@@ -762,7 +762,7 @@
     "profilesReadable": 7,
     "candidatesPendingReview": 1470,
     "linksUnavailable": 0,
-    "newCandidates": 4
+    "newCandidates": 0
   },
   "note": "A coleta encontra metadados; tipo de vídeo é apenas candidato. Nenhuma luta é vinculada a evento automaticamente."
 }
