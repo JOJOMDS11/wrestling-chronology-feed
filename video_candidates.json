@@ -10581,6 +10581,25 @@
       "sourceProfiles": []
     },
     {
+      "videoId": "16928002869838",
+      "platform": "okru",
+      "url": "https://ok.ru/video/16928002869838",
+      "title": "View",
+      "duration": "2:31",
+      "durationSeconds": 151,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-24T05:44:37Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=19801884002894&type=37&idx=0&scl=4&tkn=q0s9oVbWscDX1nc7kZ_gx9RDvRM&fn=external_8",
+      "context": "2:31:52Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelAEW.Dynamite.2026.12.23.MyAEW.1080p 23 views",
+      "origin": "okru-910148261710",
+      "sourceProfiles": [
+        "okru-910148261710"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
       "videoId": "16931601844847",
       "platform": "okru",
       "url": "https://ok.ru/video/16931601844847",
