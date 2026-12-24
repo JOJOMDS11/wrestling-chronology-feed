@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-24T10:36:53.197686+00:00",
-  "cursor": 43,
+  "generatedAt": "2026-12-24T18:54:00.784859+00:00",
+  "cursor": 44,
   "done": [
     "njpw|1989",
     "njpw|1990",
@@ -44,14 +44,15 @@
     "roh|2010",
     "roh|2011",
     "roh|2012",
-    "roh|2013"
+    "roh|2013",
+    "roh|2014"
   ],
   "progress": {
-    "processed": 43,
+    "processed": 44,
     "total": 104,
     "lastGroup": [
       "roh",
-      "2013"
+      "2014"
     ]
   },
   "warnings": [],
@@ -2330,12 +2331,47 @@
       "title": "ROH 11th Anniversary Show",
       "company": "roh",
       "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2014-12-07:final-battle",
+      "date": "2014-12-07",
+      "title": "Final Battle",
+      "company": "roh",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2014-09-06:all-star-extravaganza-vi",
+      "date": "2014-09-06",
+      "title": "All Star Extravaganza VI",
+      "company": "roh",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2014-06-22:best-in-the-world",
+      "date": "2014-06-22",
+      "title": "Best in the World",
+      "company": "roh",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2014-05-17:war-of-the-worlds",
+      "date": "2014-05-17",
+      "title": "War of the Worlds",
+      "company": "roh",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2014-05-10:global-wars",
+      "date": "2014-05-10",
+      "title": "Global Wars",
+      "company": "roh",
+      "candidates": []
     }
   ],
   "references": [],
   "dailyPages": {
     "njpw_fan": 12,
-    "SenorLARIATO": 5,
+    "SenorLARIATO": 6,
     "lapida_ph": 11,
     "braunnnie": 11
   },
@@ -16578,7 +16614,7 @@
       }
     ]
   },
-  "profileCursor": 42,
+  "profileCursor": 43,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -44392,6 +44428,832 @@
           "scope": "unknown"
         }
       ]
+    },
+    "ROH Final Battle 2014-12-07": {
+      "at": 1798138436.310607,
+      "items": [
+        {
+          "title": "ROH Final Battle 2026 Predictions",
+          "url": "https://www.dailymotion.com/video/xc2e6xy",
+          "platform": "dailymotion",
+          "videoId": "xc2e6xy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 368,
+          "scope": "unknown"
+        },
+        {
+          "title": "ROH: Final Battle Bande-annonce (EN)",
+          "url": "https://www.dailymotion.com/video/x8fyviq",
+          "platform": "dailymotion",
+          "videoId": "x8fyviq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 30,
+          "scope": "unknown"
+        },
+        {
+          "title": "ROH Final Battle 2026 Match Card Predictions",
+          "url": "https://www.dailymotion.com/video/xc12vk2",
+          "platform": "dailymotion",
+          "videoId": "xc12vk2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 184,
+          "scope": "unknown"
+        },
+        {
+          "title": "ipod battle 14/12/07",
+          "url": "https://www.dailymotion.com/video/x3s1gk",
+          "platform": "dailymotion",
+          "videoId": "x3s1gk",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        },
+        {
+          "title": "ipod battle 14/12/07",
+          "url": "https://www.dailymotion.com/video/x3rkzf",
+          "platform": "dailymotion",
+          "videoId": "x3rkzf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 68,
+          "scope": "unknown"
+        },
+        {
+          "title": "ipod battle 14/12/07",
+          "url": "https://www.dailymotion.com/video/x3rmnv",
+          "platform": "dailymotion",
+          "videoId": "x3rmnv",
+          "origin": "Dailymotion pesquisa",
+          "duration": 41,
+          "scope": "unknown"
+        },
+        {
+          "title": "ROH VideoWire 9-20-07",
+          "url": "https://www.dailymotion.com/video/x31fln",
+          "platform": "dailymotion",
+          "videoId": "x31fln",
+          "origin": "Dailymotion pesquisa",
+          "duration": 581,
+          "scope": "unknown"
+        },
+        {
+          "title": "Battle J 1 vs Battle J 2 Final Battle d'Auch 07/06/08",
+          "url": "https://www.dailymotion.com/video/x5qwbx",
+          "platform": "dailymotion",
+          "videoId": "x5qwbx",
+          "origin": "Dailymotion pesquisa",
+          "duration": 397,
+          "scope": "match"
+        },
+        {
+          "title": "CMLL VS ROH 17/07/25",
+          "url": "https://www.dailymotion.com/video/x9n7iwq",
+          "platform": "dailymotion",
+          "videoId": "x9n7iwq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2673,
+          "scope": "match"
+        },
+        {
+          "title": "ROH Video Wire 11-19-07",
+          "url": "https://www.dailymotion.com/video/x3j93f",
+          "platform": "dailymotion",
+          "videoId": "x3j93f",
+          "origin": "Dailymotion pesquisa",
+          "duration": 595,
+          "scope": "unknown"
+        },
+        {
+          "title": "ROH Video Wire 8/31/07",
+          "url": "https://www.dailymotion.com/video/x2vks4",
+          "platform": "dailymotion",
+          "videoId": "x2vks4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 583,
+          "scope": "unknown"
+        },
+        {
+          "title": "Raw 10 12 07 Battle Royal-part2",
+          "url": "https://www.dailymotion.com/video/x3qe1q",
+          "platform": "dailymotion",
+          "videoId": "x3qe1q",
+          "origin": "Dailymotion pesquisa",
+          "duration": 553,
+          "scope": "unknown"
+        },
+        {
+          "title": "Mc solaar Final live bataclan 07-12-07",
+          "url": "https://www.dailymotion.com/video/x3pbl9",
+          "platform": "dailymotion",
+          "videoId": "x3pbl9",
+          "origin": "Dailymotion pesquisa",
+          "duration": 63,
+          "scope": "unknown"
+        },
+        {
+          "title": "ROH Finale Battle - Cody Rhodes vs Jay Lethal",
+          "url": "https://www.dailymotion.com/video/x6z0eot",
+          "platform": "dailymotion",
+          "videoId": "x6z0eot",
+          "origin": "Dailymotion pesquisa",
+          "duration": 262,
+          "scope": "match"
+        },
+        {
+          "title": "FINAL BATTLE",
+          "url": "https://www.dailymotion.com/video/x2hncg",
+          "platform": "dailymotion",
+          "videoId": "x2hncg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 301,
+          "scope": "unknown"
+        },
+        {
+          "title": "Final Battle",
+          "url": "https://www.dailymotion.com/video/x285j9",
+          "platform": "dailymotion",
+          "videoId": "x285j9",
+          "origin": "Dailymotion pesquisa",
+          "duration": 133,
+          "scope": "unknown"
+        },
+        {
+          "title": "Final battle",
+          "url": "https://www.dailymotion.com/video/x4n9wv",
+          "platform": "dailymotion",
+          "videoId": "x4n9wv",
+          "origin": "Dailymotion pesquisa",
+          "duration": 186,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "ROH All Star Extravaganza VI 2014-09-06": {
+      "at": 1798138436.310607,
+      "items": [
+        {
+          "title": "ROH: All Star Extravaganza V | movie | 2013 | Official Featurette",
+          "url": "https://www.dailymotion.com/video/x8i2dx3",
+          "platform": "dailymotion",
+          "videoId": "x8i2dx3",
+          "origin": "Dailymotion pesquisa",
+          "duration": 151,
+          "scope": "unknown"
+        },
+        {
+          "title": "NXT Star Arrested! ROH Team To NXT? - WTTV News",
+          "url": "https://www.dailymotion.com/video/x6lss7b",
+          "platform": "dailymotion",
+          "videoId": "x6lss7b",
+          "origin": "Dailymotion pesquisa",
+          "duration": 148,
+          "scope": "unknown"
+        },
+        {
+          "title": "Star Trek VI - Terre inconnue",
+          "url": "https://www.dailymotion.com/video/x88ukyb",
+          "platform": "dailymotion",
+          "videoId": "x88ukyb",
+          "origin": "Dailymotion pesquisa",
+          "duration": 32,
+          "scope": "unknown"
+        },
+        {
+          "title": "Pluton Svea - Vi Står Troget Kvar",
+          "url": "https://www.dailymotion.com/video/xawjw22",
+          "platform": "dailymotion",
+          "videoId": "xawjw22",
+          "origin": "Dailymotion pesquisa",
+          "duration": 232,
+          "scope": "unknown"
+        },
+        {
+          "title": "Kofi Kingston INJURED?! ROH Star Debuts In WWE! | WrestleTalk News Sept. 2017",
+          "url": "https://www.dailymotion.com/video/x6lszax",
+          "platform": "dailymotion",
+          "videoId": "x6lszax",
+          "origin": "Dailymotion pesquisa",
+          "duration": 237,
+          "scope": "unknown"
+        },
+        {
+          "title": "Star Wars, GTA VI, WWII en meer!",
+          "url": "https://www.dailymotion.com/video/x7u73wb",
+          "platform": "dailymotion",
+          "videoId": "x7u73wb",
+          "origin": "Dailymotion pesquisa",
+          "duration": 194,
+          "scope": "unknown"
+        },
+        {
+          "title": "Star Wars Rebels Lair Episodio VI Canon y Star Wars Legends",
+          "url": "https://www.dailymotion.com/video/x3wy6jw",
+          "platform": "dailymotion",
+          "videoId": "x3wy6jw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 286,
+          "scope": "unknown"
+        },
+        {
+          "title": "Xizt vs Na`Vi @ SLTV Star Series V",
+          "url": "https://www.dailymotion.com/video/x2ahn4a",
+          "platform": "dailymotion",
+          "videoId": "x2ahn4a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 55,
+          "scope": "match"
+        },
+        {
+          "title": "Star Wars - Blu-ray-Video zu Episode VI",
+          "url": "https://www.dailymotion.com/video/x8beyob",
+          "platform": "dailymotion",
+          "videoId": "x8beyob",
+          "origin": "Dailymotion pesquisa",
+          "duration": 139,
+          "scope": "unknown"
+        },
+        {
+          "title": "Star Wars Episode VI : Le retour du Jedi",
+          "url": "https://www.dailymotion.com/video/xa9zs2y",
+          "platform": "dailymotion",
+          "videoId": "xa9zs2y",
+          "origin": "Dailymotion pesquisa",
+          "duration": 88,
+          "scope": "unknown"
+        },
+        {
+          "title": "Star Wars Episode VI (Deleted Scenes) - Jerjerrod's Conflict",
+          "url": "https://www.dailymotion.com/video/xsbqax",
+          "platform": "dailymotion",
+          "videoId": "xsbqax",
+          "origin": "Dailymotion pesquisa",
+          "duration": 584,
+          "scope": "unknown"
+        },
+        {
+          "title": "Star Trek VI : Terre inconnue Bande-annonce VO",
+          "url": "https://www.dailymotion.com/video/x8a3ayg",
+          "platform": "dailymotion",
+          "videoId": "x8a3ayg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 136,
+          "scope": "unknown"
+        },
+        {
+          "title": "Star Wars Episode VI : le retour du Jedi",
+          "url": "https://www.dailymotion.com/video/x86rnoo",
+          "platform": "dailymotion",
+          "videoId": "x86rnoo",
+          "origin": "Dailymotion pesquisa",
+          "duration": 67,
+          "scope": "unknown"
+        },
+        {
+          "title": "Star Wars Music Pick Episode VI Victory Celebration",
+          "url": "https://www.dailymotion.com/video/x4bw2xz",
+          "platform": "dailymotion",
+          "videoId": "x4bw2xz",
+          "origin": "Dailymotion pesquisa",
+          "duration": 145,
+          "scope": "unknown"
+        },
+        {
+          "title": "Star Trek VI: The Undiscovered Country Free Movie",
+          "url": "https://www.dailymotion.com/video/x6jcok1",
+          "platform": "dailymotion",
+          "videoId": "x6jcok1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 61,
+          "scope": "unknown"
+        },
+        {
+          "title": "Star Wars Episode VI : le retour du Jedi",
+          "url": "https://www.dailymotion.com/video/x86v5vc",
+          "platform": "dailymotion",
+          "videoId": "x86v5vc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 35,
+          "scope": "unknown"
+        },
+        {
+          "title": "Star Wars : Episode VI - Le Retour du Jedi",
+          "url": "https://www.dailymotion.com/video/x3lwzem",
+          "platform": "dailymotion",
+          "videoId": "x3lwzem",
+          "origin": "Dailymotion pesquisa",
+          "duration": 115,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "ROH Best in the World 2014-06-22": {
+      "at": 1798138436.310607,
+      "items": [
+        {
+          "title": "mass marriages in mianwali 22-06-2014",
+          "url": "https://www.dailymotion.com/video/x200b16",
+          "platform": "dailymotion",
+          "videoId": "x200b16",
+          "origin": "Dailymotion pesquisa",
+          "duration": 146,
+          "scope": "unknown"
+        },
+        {
+          "title": "BEST OF ROH",
+          "url": "https://www.dailymotion.com/video/x2rhnoe",
+          "platform": "dailymotion",
+          "videoId": "x2rhnoe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 638,
+          "scope": "unknown"
+        },
+        {
+          "title": "The Daily Question 22/06/2014",
+          "url": "https://www.dailymotion.com/video/x2oagvn",
+          "platform": "dailymotion",
+          "videoId": "x2oagvn",
+          "origin": "Dailymotion pesquisa",
+          "duration": 40,
+          "scope": "unknown"
+        },
+        {
+          "title": "Тренд 22-06-2014",
+          "url": "https://www.dailymotion.com/video/x200zju",
+          "platform": "dailymotion",
+          "videoId": "x200zju",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2606,
+          "scope": "unknown"
+        },
+        {
+          "title": "Bloggers - 22/06/2014",
+          "url": "https://www.dailymotion.com/video/x2oahdg",
+          "platform": "dailymotion",
+          "videoId": "x2oahdg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 960,
+          "scope": "unknown"
+        },
+        {
+          "title": "22/06/2014 على هذه الأرض - 22/06/2014 على هذه الأرض",
+          "url": "https://www.dailymotion.com/video/x200zeq",
+          "platform": "dailymotion",
+          "videoId": "x200zeq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 557,
+          "scope": "unknown"
+        },
+        {
+          "title": "Claudio Castagnoli vs Metalik | ROH World Championship | ROH 04_13_23",
+          "url": "https://www.dailymotion.com/video/x8keycu",
+          "platform": "dailymotion",
+          "videoId": "x8keycu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 916,
+          "scope": "match"
+        },
+        {
+          "title": "The World This Week - 06/08/2014",
+          "url": "https://www.dailymotion.com/video/x2oahdj",
+          "platform": "dailymotion",
+          "videoId": "x2oahdj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 960,
+          "scope": "unknown"
+        },
+        {
+          "title": "the world this week - 06/01/2014",
+          "url": "https://www.dailymotion.com/video/x2oahfa",
+          "platform": "dailymotion",
+          "videoId": "x2oahfa",
+          "origin": "Dailymotion pesquisa",
+          "duration": 960,
+          "scope": "unknown"
+        },
+        {
+          "title": "THE WORLD THIS WEEK - 06/04/2014",
+          "url": "https://www.dailymotion.com/video/x2oai2t",
+          "platform": "dailymotion",
+          "videoId": "x2oai2t",
+          "origin": "Dailymotion pesquisa",
+          "duration": 960,
+          "scope": "unknown"
+        },
+        {
+          "title": "برنامج أماسي 22-06-2014",
+          "url": "https://www.dailymotion.com/video/x6twsjd",
+          "platform": "dailymotion",
+          "videoId": "x6twsjd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2804,
+          "scope": "unknown"
+        },
+        {
+          "title": "Điểm báo - 22/06/2014",
+          "url": "https://www.dailymotion.com/video/x3bmyvt",
+          "platform": "dailymotion",
+          "videoId": "x3bmyvt",
+          "origin": "Dailymotion pesquisa",
+          "duration": 283,
+          "scope": "unknown"
+        },
+        {
+          "title": "fights 03 - 22/06/2014",
+          "url": "https://www.dailymotion.com/video/x200xd0",
+          "platform": "dailymotion",
+          "videoId": "x200xd0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 350,
+          "scope": "unknown"
+        },
+        {
+          "title": "AP 90 - 22-06-2014",
+          "url": "https://www.dailymotion.com/video/x2008pb",
+          "platform": "dailymotion",
+          "videoId": "x2008pb",
+          "origin": "Dailymotion pesquisa",
+          "duration": 92,
+          "scope": "unknown"
+        },
+        {
+          "title": "pss 22/06/2014 HDTV",
+          "url": "https://www.dailymotion.com/video/x6ddhuh",
+          "platform": "dailymotion",
+          "videoId": "x6ddhuh",
+          "origin": "Dailymotion pesquisa",
+          "duration": 663,
+          "scope": "unknown"
+        },
+        {
+          "title": "A.P 90 - 22-06-2014",
+          "url": "https://www.dailymotion.com/video/x200z2w",
+          "platform": "dailymotion",
+          "videoId": "x200z2w",
+          "origin": "Dailymotion pesquisa",
+          "duration": 92,
+          "scope": "unknown"
+        },
+        {
+          "title": "fights 01 - 22/06/2014",
+          "url": "https://www.dailymotion.com/video/x200vvf",
+          "platform": "dailymotion",
+          "videoId": "x200vvf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1060,
+          "scope": "unknown"
+        },
+        {
+          "title": "De Zurda 22/06/2014",
+          "url": "https://www.dailymotion.com/video/x201k9c",
+          "platform": "dailymotion",
+          "videoId": "x201k9c",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3827,
+          "scope": "unknown"
+        },
+        {
+          "title": "fights 02 - 22/06/2014",
+          "url": "https://www.dailymotion.com/video/x200wux",
+          "platform": "dailymotion",
+          "videoId": "x200wux",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1136,
+          "scope": "unknown"
+        },
+        {
+          "title": "THE TUBE - BEST-OF 03/06/2014",
+          "url": "https://www.dailymotion.com/video/x2oajht",
+          "platform": "dailymotion",
+          "videoId": "x2oajht",
+          "origin": "Dailymotion pesquisa",
+          "duration": 960,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "ROH War of the Worlds 2014-05-17": {
+      "at": 1798138436.310607,
+      "items": [
+        {
+          "title": "Roderick Strong vs KUSHIDA (ROH-NJPW War Of The Worlds 2015 - Tag 1)",
+          "url": "https://www.dailymotion.com/video/xbzjgvi",
+          "platform": "dailymotion",
+          "videoId": "xbzjgvi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1198,
+          "scope": "match"
+        },
+        {
+          "title": "Will Ospreay vs Jay White (ROH/NJPW War Of The Worlds 2017 - Tag 3)",
+          "url": "https://www.dailymotion.com/video/xbzjlkm",
+          "platform": "dailymotion",
+          "videoId": "xbzjlkm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1120,
+          "scope": "match"
+        },
+        {
+          "title": "Bullet Club entrance at War Of The Worlds 2014",
+          "url": "https://www.dailymotion.com/video/x2jfq8o",
+          "platform": "dailymotion",
+          "videoId": "x2jfq8o",
+          "origin": "Dailymotion pesquisa",
+          "duration": 172,
+          "scope": "unknown"
+        },
+        {
+          "title": "Speedy Cannes of the 17/05/2014",
+          "url": "https://www.dailymotion.com/video/x1vgf4t",
+          "platform": "dailymotion",
+          "videoId": "x1vgf4t",
+          "origin": "Dailymotion pesquisa",
+          "duration": 60,
+          "scope": "unknown"
+        },
+        {
+          "title": "AJ Styles vs. Michael Elgin vs. Kazuchika Okada: War of The Worlds (5/17/2014)",
+          "url": "https://www.dailymotion.com/video/x9kpbo6",
+          "platform": "dailymotion",
+          "videoId": "x9kpbo6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1183,
+          "scope": "match"
+        },
+        {
+          "title": "Kevin Steen vs Shinsuke Nakamura - War of the Worlds 2014",
+          "url": "https://www.dailymotion.com/video/x659g37",
+          "platform": "dailymotion",
+          "videoId": "x659g37",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1012,
+          "scope": "match"
+        },
+        {
+          "title": "(17) The Last Days of World War II - Volume 17 [10-16 June]",
+          "url": "https://www.dailymotion.com/video/xzxys8",
+          "platform": "dailymotion",
+          "videoId": "xzxys8",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2477,
+          "scope": "unknown"
+        },
+        {
+          "title": "Bob and Alex Eichen - The 10,401st Day Of World War 17",
+          "url": "https://www.dailymotion.com/video/x28t6um",
+          "platform": "dailymotion",
+          "videoId": "x28t6um",
+          "origin": "Dailymotion pesquisa",
+          "duration": 69,
+          "scope": "unknown"
+        },
+        {
+          "title": "Slideshow of Day 17 of the 2014 FIFA World Cup in Brazil",
+          "url": "https://www.dailymotion.com/video/x20hgdb",
+          "platform": "dailymotion",
+          "videoId": "x20hgdb",
+          "origin": "Dailymotion pesquisa",
+          "duration": 171,
+          "scope": "unknown"
+        },
+        {
+          "title": "Slideshow of Day 17 of the 2014 FIFA World Cup in Brazil",
+          "url": "https://www.dailymotion.com/video/x20hgdf",
+          "platform": "dailymotion",
+          "videoId": "x20hgdf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 171,
+          "scope": "unknown"
+        },
+        {
+          "title": "(5) The Last Days of World War II - Volume 05 [18-24 March]",
+          "url": "https://www.dailymotion.com/video/xzwx9j",
+          "platform": "dailymotion",
+          "videoId": "xzwx9j",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2608,
+          "scope": "unknown"
+        },
+        {
+          "title": "(4) The Last Days of World War II - Volume 04 [11-17 March]",
+          "url": "https://www.dailymotion.com/video/xzwvo0",
+          "platform": "dailymotion",
+          "videoId": "xzwvo0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2501,
+          "scope": "unknown"
+        },
+        {
+          "title": "(18) The Last Days of World War II - Volume 18 [17-23 June]",
+          "url": "https://www.dailymotion.com/video/xzy0k7",
+          "platform": "dailymotion",
+          "videoId": "xzy0k7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2496,
+          "scope": "unknown"
+        },
+        {
+          "title": "The Stream - Leads 05/15/2014: Some in Europe are posting #NeverForgetToVote selfies to express concern over the far-right; Brazilians are worried about sewage-infested waters ahead of the World Cup and 2016 Olympic games;  Fast-food workers kick off",
+          "url": "https://www.dailymotion.com/video/x1vsl5a",
+          "platform": "dailymotion",
+          "videoId": "x1vsl5a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 110,
+          "scope": "unknown"
+        },
+        {
+          "title": "Kiera Hogan vs Toni Storm: The Battle of the Future Stars on AEW Collision",
+          "url": "https://www.dailymotion.com/video/x8oof5o",
+          "platform": "dailymotion",
+          "videoId": "x8oof5o",
+          "origin": "Dailymotion pesquisa",
+          "duration": 183,
+          "scope": "match"
+        }
+      ]
+    },
+    "ROH Global Wars 2014-05-10": {
+      "at": 1798138436.310607,
+      "items": [
+        {
+          "title": "ROH Special 05 10 YT – Episode 2026 (2026)",
+          "url": "https://www.dailymotion.com/video/xbjvgvu",
+          "platform": "dailymotion",
+          "videoId": "xbjvgvu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3599,
+          "scope": "unknown"
+        },
+        {
+          "title": "10/05/2014 مراقبون - 10/05/2014 مراقبون",
+          "url": "https://www.dailymotion.com/video/x1tut0x",
+          "platform": "dailymotion",
+          "videoId": "x1tut0x",
+          "origin": "Dailymotion pesquisa",
+          "duration": 370,
+          "scope": "unknown"
+        },
+        {
+          "title": "10/05/2014 REPORTERS - 10/05/2014 REPORTERS",
+          "url": "https://www.dailymotion.com/video/x1ty1h2",
+          "platform": "dailymotion",
+          "videoId": "x1ty1h2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1021,
+          "scope": "unknown"
+        },
+        {
+          "title": "05/10/2014 LIFESTYLES - 05/10/2014 LIFESTYLES",
+          "url": "https://www.dailymotion.com/video/x1tv09g",
+          "platform": "dailymotion",
+          "videoId": "x1tv09g",
+          "origin": "Dailymotion pesquisa",
+          "duration": 369,
+          "scope": "unknown"
+        },
+        {
+          "title": "10/05/2014 TECH24 - 10/05/2014 TECH24",
+          "url": "https://www.dailymotion.com/video/x1twdx6",
+          "platform": "dailymotion",
+          "videoId": "x1twdx6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 538,
+          "scope": "unknown"
+        },
+        {
+          "title": "05/10/2014 REPORTERS - 05/10/2014 REPORTERS",
+          "url": "https://www.dailymotion.com/video/x1txueq",
+          "platform": "dailymotion",
+          "videoId": "x1txueq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1056,
+          "scope": "unknown"
+        },
+        {
+          "title": "10/05/2014 PROFILS - 10/05/2014 PROFILS",
+          "url": "https://www.dailymotion.com/video/x1tutz2",
+          "platform": "dailymotion",
+          "videoId": "x1tutz2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 360,
+          "scope": "unknown"
+        },
+        {
+          "title": "10 Global Water Wars Facts - WMNews Ep. 56",
+          "url": "https://www.dailymotion.com/video/x3i3gmj",
+          "platform": "dailymotion",
+          "videoId": "x3i3gmj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 552,
+          "scope": "unknown"
+        },
+        {
+          "title": "05/10/2014 BEYOND BUSINESS - 05/10/2014 BEYOND BUSINESS",
+          "url": "https://www.dailymotion.com/video/x1twb9o",
+          "platform": "dailymotion",
+          "videoId": "x1twb9o",
+          "origin": "Dailymotion pesquisa",
+          "duration": 673,
+          "scope": "unknown"
+        },
+        {
+          "title": "05/10/2014 THE OBSERVERS - 05/10/2014 THE OBSERVERS",
+          "url": "https://www.dailymotion.com/video/x1tv8q8",
+          "platform": "dailymotion",
+          "videoId": "x1tv8q8",
+          "origin": "Dailymotion pesquisa",
+          "duration": 321,
+          "scope": "unknown"
+        },
+        {
+          "title": "10/05/2014 LES OBSERVATEURS - 10/05/2014 LES OBSERVATEURS",
+          "url": "https://www.dailymotion.com/video/x1tv8vf",
+          "platform": "dailymotion",
+          "videoId": "x1tv8vf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 342,
+          "scope": "unknown"
+        },
+        {
+          "title": "FOCUS - 10/05/2014",
+          "url": "https://www.dailymotion.com/video/x2oadup",
+          "platform": "dailymotion",
+          "videoId": "x2oadup",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1020,
+          "scope": "unknown"
+        },
+        {
+          "title": "Bloggers - 10/05/2014",
+          "url": "https://www.dailymotion.com/video/x2oahqo",
+          "platform": "dailymotion",
+          "videoId": "x2oahqo",
+          "origin": "Dailymotion pesquisa",
+          "duration": 960,
+          "scope": "unknown"
+        },
+        {
+          "title": "Concert 2014 10 05",
+          "url": "https://www.dailymotion.com/video/x27x1i2",
+          "platform": "dailymotion",
+          "videoId": "x27x1i2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1300,
+          "scope": "unknown"
+        },
+        {
+          "title": "Tania Young 01-10-2014~05-10-2014",
+          "url": "https://www.dailymotion.com/video/x3nwu7k",
+          "platform": "dailymotion",
+          "videoId": "x3nwu7k",
+          "origin": "Dailymotion pesquisa",
+          "duration": 633,
+          "scope": "unknown"
+        },
+        {
+          "title": "笑动2014 2014-10-05",
+          "url": "https://www.dailymotion.com/video/x27bsbe",
+          "platform": "dailymotion",
+          "videoId": "x27bsbe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3504,
+          "scope": "unknown"
+        },
+        {
+          "title": "生活2014 2014-10-05",
+          "url": "https://www.dailymotion.com/video/x27bsae",
+          "platform": "dailymotion",
+          "videoId": "x27bsae",
+          "origin": "Dailymotion pesquisa",
+          "duration": 367,
+          "scope": "unknown"
+        },
+        {
+          "title": "SPORT - 05/10/2014",
+          "url": "https://www.dailymotion.com/video/x2oaelw",
+          "platform": "dailymotion",
+          "videoId": "x2oaelw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 960,
+          "scope": "unknown"
+        },
+        {
+          "title": "05/10/2014 على هذه الأرض - 05/10/2014 على هذه الأرض",
+          "url": "https://www.dailymotion.com/video/x27bcdf",
+          "platform": "dailymotion",
+          "videoId": "x27bcdf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 593,
+          "scope": "unknown"
+        },
+        {
+          "title": "生活2014 2014-10-05",
+          "url": "https://www.dailymotion.com/video/x27c0sl",
+          "platform": "dailymotion",
+          "videoId": "x27c0sl",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4833,
+          "scope": "unknown"
+        }
+      ]
     }
   },
   "dailySearchCursor": {
@@ -44435,693 +45297,10 @@
     "roh|2010": 0,
     "roh|2011": 0,
     "roh|2012": 5,
-    "roh|2013": 0
+    "roh|2013": 0,
+    "roh|2014": 0
   },
   "individualCandidates": [
-    {
-      "title": "Kensuke Sasaki vs Yoshihiro Takayama (NJPW G1 Climax 2004 - Tag 2)",
-      "url": "https://www.dailymotion.com/video/xbyue9u",
-      "platform": "dailymotion",
-      "videoId": "xbyue9u",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1012,
-      "scope": "match"
-    },
-    {
-      "title": "Yuji Nagata vs Yoshihiro Takayama (NJPW Toukon Memorial Day 30th Anniversary)",
-      "url": "https://www.dailymotion.com/video/xbyud6m",
-      "platform": "dailymotion",
-      "videoId": "xbyud6m",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1042,
-      "scope": "match"
-    },
-    {
-      "title": "Kensuke Sasaki vs Toshiaki Kawada (NJPW Wrestling World 2001)",
-      "url": "https://www.dailymotion.com/video/xbyucae",
-      "platform": "dailymotion",
-      "videoId": "xbyucae",
-      "origin": "Dailymotion pesquisa",
-      "duration": 867,
-      "scope": "match"
-    },
-    {
-      "title": "Jun Kasai vs Ryuji Yamakawa (BJW Harder Than Hardcore Series 2002 - Tag 2)",
-      "url": "https://www.dailymotion.com/video/xbyncjm",
-      "platform": "dailymotion",
-      "videoId": "xbyncjm",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1373,
-      "scope": "match"
-    },
-    {
-      "title": "Kensuke Sasaki vs Toshiaki Kawada (JPW Do Judge!!)",
-      "url": "https://www.dailymotion.com/video/xbyn966",
-      "platform": "dailymotion",
-      "videoId": "xbyn966",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1377,
-      "scope": "match"
-    },
-    {
-      "title": "Genichiro Tenryu vs Kensuke Sasaki (NJPW Wrestling World 2000)",
-      "url": "https://www.dailymotion.com/video/xbyn6ua",
-      "platform": "dailymotion",
-      "videoId": "xbyn6ua",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1143,
-      "scope": "match"
-    },
-    {
-      "title": "Atsushi Onita vs Riki Choshu (NJPW Riki Choshu Revival)",
-      "url": "https://www.dailymotion.com/video/xbyn89a",
-      "platform": "dailymotion",
-      "videoId": "xbyn89a",
-      "origin": "Dailymotion pesquisa",
-      "duration": 719,
-      "scope": "match"
-    },
-    {
-      "title": "Keiji Muto vs Genichiro Tenryu (NJPW Battle Final 1999 - Tag 17)",
-      "url": "https://www.dailymotion.com/video/xbyaw3i",
-      "platform": "dailymotion",
-      "videoId": "xbyaw3i",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1660,
-      "scope": "match"
-    },
-    {
-      "title": "Keiji Muto vs Genichiro Tenryu (NJPW Strong Energy 1999 - Tag 14)",
-      "url": "https://www.dailymotion.com/video/xbyaupy",
-      "platform": "dailymotion",
-      "videoId": "xbyaupy",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1662,
-      "scope": "match"
-    },
-    {
-      "title": "Atsushi Onita vs Masahiro Chono (NJPW Strong Style Symphony - New Japan Spirit 1999)",
-      "url": "https://www.dailymotion.com/video/xbyat4u",
-      "platform": "dailymotion",
-      "videoId": "xbyat4u",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1406,
-      "scope": "match"
-    },
-    {
-      "title": "Atsushi Onita vs Kensuke Sasaki (NJPW Wrestling World In Tokyo Dome 1999)",
-      "url": "https://www.dailymotion.com/video/xbyaqwu",
-      "platform": "dailymotion",
-      "videoId": "xbyaqwu",
-      "origin": "Dailymotion pesquisa",
-      "duration": 677,
-      "scope": "match"
-    },
-    {
-      "title": "Shinya Hashimoto vs Genichiro Tenryu (NJPW G1 Climax 1998 - Tag 2)",
-      "url": "https://www.dailymotion.com/video/xbyapc6",
-      "platform": "dailymotion",
-      "videoId": "xbyapc6",
-      "origin": "Dailymotion braunnnie",
-      "duration": 886,
-      "scope": "match"
-    },
-    {
-      "title": "Shinjiro Otani vs Ultimo Dragon (NJPW Final Power Hall In Tokyo Dome)",
-      "url": "https://www.dailymotion.com/video/xbyao0e",
-      "platform": "dailymotion",
-      "videoId": "xbyao0e",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1132,
-      "scope": "match"
-    },
-    {
-      "title": "Jun Kasai & Mitsuhiro Matsunaga vs Zandig & Nick Gage (BJW BJ Summer Jumbo Series 2000 - Tag 6)",
-      "url": "https://www.dailymotion.com/video/xbya4gi",
-      "platform": "dailymotion",
-      "videoId": "xbya4gi",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1805,
-      "scope": "match"
-    },
-    {
-      "title": "Jeff Cobb vs Bandido (PWG Two Hundred)",
-      "url": "https://www.dailymotion.com/video/xbya2vu",
-      "platform": "dailymotion",
-      "videoId": "xbya2vu",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1448,
-      "scope": "match"
-    },
-    {
-      "title": "Jonathan Gresham vs David Starr (PWG Two Hundred)",
-      "url": "https://www.dailymotion.com/video/xbya366",
-      "platform": "dailymotion",
-      "videoId": "xbya366",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1336,
-      "scope": "match"
-    },
-    {
-      "title": "Rey Fenix vs Bandido (PWG Smokey And The Bandido)",
-      "url": "https://www.dailymotion.com/video/xbya1tq",
-      "platform": "dailymotion",
-      "videoId": "xbya1tq",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1501,
-      "scope": "match"
-    },
-    {
-      "title": "Ilja Dragunov & Shingo Takagi vs Ringkampf (Timothy Thatcher & WALTER) (PWG Battle Of Los Angeles 2018 - Night 1)",
-      "url": "https://www.dailymotion.com/video/xbya0da",
-      "platform": "dailymotion",
-      "videoId": "xbya0da",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1560,
-      "scope": "match"
-    },
-    {
-      "title": "Shingo Takagi vs Ilja Dragunov (PWG Battle Of Los Angeles 2018 - Night 2)",
-      "url": "https://www.dailymotion.com/video/xby9zf6",
-      "platform": "dailymotion",
-      "videoId": "xby9zf6",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1069,
-      "scope": "match"
-    },
-    {
-      "title": "Timothy Thatcher vs WALTER (PWG Battle Of Los Angeles 2018 - Night 2)",
-      "url": "https://www.dailymotion.com/video/xby9z0m",
-      "platform": "dailymotion",
-      "videoId": "xby9z0m",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1188,
-      "scope": "match"
-    },
-    {
-      "title": "CIMA, Dezmond Xavier & Zachary Wentz vs Bandido, Flamita & Rey Horus (PWG Battle Of Los Angeles 2018 - Night 2)",
-      "url": "https://www.dailymotion.com/video/xby9yje",
-      "platform": "dailymotion",
-      "videoId": "xby9yje",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1091,
-      "scope": "match"
-    },
-    {
-      "title": "Shingo Takagi vs WALTER (PWG Battle Of Los Angeles 2018 - Night 3)",
-      "url": "https://www.dailymotion.com/video/xby0czq",
-      "platform": "dailymotion",
-      "videoId": "xby0czq",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1141,
-      "scope": "match"
-    },
-    {
-      "title": "The Rascalz (Dezmond Xavier & Zachary Wentz) vs The Lucha Brothers (PWG Battle Of Los Angeles 2018 - Night 3)",
-      "url": "https://www.dailymotion.com/video/xby0ddq",
-      "platform": "dailymotion",
-      "videoId": "xby0ddq",
-      "origin": "Dailymotion braunnnie",
-      "duration": 852,
-      "scope": "match"
-    },
-    {
-      "title": "Shingo Takagi vs Jeff Cobb vs. Bandido (PWG Battle Of Los Angeles 2018 - Night 3)",
-      "url": "https://www.dailymotion.com/video/xby0cju",
-      "platform": "dailymotion",
-      "videoId": "xby0cju",
-      "origin": "Dailymotion braunnnie",
-      "duration": 2088,
-      "scope": "match"
-    },
-    {
-      "title": "WALTER vs Brody King (PWG Threemendous V)",
-      "url": "https://www.dailymotion.com/video/xby0an6",
-      "platform": "dailymotion",
-      "videoId": "xby0an6",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1340,
-      "scope": "match"
-    },
-    {
-      "title": "The Rascalz (Dezmond Xavier & Zachary Wentz) vs The Young Bucks (PWG Threemendous V)",
-      "url": "https://www.dailymotion.com/video/xby0b9u",
-      "platform": "dailymotion",
-      "videoId": "xby0b9u",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1423,
-      "scope": "match"
-    },
-    {
-      "title": "Keith Lee vs Jonah Rock vs WALTER (PWG All Star Weekend 14 - Night 2)",
-      "url": "https://www.dailymotion.com/video/xby09ce",
-      "platform": "dailymotion",
-      "videoId": "xby09ce",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1368,
-      "scope": "match"
-    },
-    {
-      "title": "Adam Brooks vs Will Ospreay (PWG Time Is A Flat Circle)",
-      "url": "https://www.dailymotion.com/video/xby08e2",
-      "platform": "dailymotion",
-      "videoId": "xby08e2",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1570,
-      "scope": "match"
-    },
-    {
-      "title": "Zack Sabre Jr. vs Matt Riddle (PWG Time Is A Flat Circle)",
-      "url": "https://www.dailymotion.com/video/xby07te",
-      "platform": "dailymotion",
-      "videoId": "xby07te",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1146,
-      "scope": "match"
-    },
-    {
-      "title": "Chuck Taylor vs Ricochet (PWG All Star Weekend 13 - Night 2)",
-      "url": "https://www.dailymotion.com/video/xby05aa",
-      "platform": "dailymotion",
-      "videoId": "xby05aa",
-      "origin": "Dailymotion braunnnie",
-      "duration": 2389,
-      "scope": "match"
-    },
-    {
-      "title": "Keith Lee vs Matthew Riddle (PWG Neon Knights)",
-      "url": "https://www.dailymotion.com/video/xby0712",
-      "platform": "dailymotion",
-      "videoId": "xby0712",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1219,
-      "scope": "match"
-    },
-    {
-      "title": "Jonah Rock vs Keith Lee (PWG All Star Weekend 13 - Night 1)",
-      "url": "https://www.dailymotion.com/video/xby05vm",
-      "platform": "dailymotion",
-      "videoId": "xby05vm",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1213,
-      "scope": "match"
-    },
-    {
-      "title": "Zack Sabre Jr. vs WALTER (PWG All Star Weekend 13 - Night 2)",
-      "url": "https://www.dailymotion.com/video/xby05na",
-      "platform": "dailymotion",
-      "videoId": "xby05na",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1333,
-      "scope": "match"
-    },
-    {
-      "title": "Donovan Dijak & Keith Lee vs Chosen Bros (Jeff Cobb & Matthew Riddle) (PWG Battle Of Los Angeles 2017 - Night 1)",
-      "url": "https://www.dailymotion.com/video/xby045e",
-      "platform": "dailymotion",
-      "videoId": "xby045e",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1284,
-      "scope": "match"
-    },
-    {
-      "title": "Flamita, Penta El Zero M & Rey Fenix vs The Elite (Kenny Omega, Matt Jackson & Nick Jackson) (PWG Battle Of Los Angeles 2017 - Night 2)",
-      "url": "https://www.dailymotion.com/video/xby03sm",
-      "platform": "dailymotion",
-      "videoId": "xby03sm",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1823,
-      "scope": "match"
-    },
-    {
-      "title": "Keith Lee vs Donovan Dijak (PWG Battle Of Los Angeles 2017 - Night 3)",
-      "url": "https://www.dailymotion.com/video/xbxgccy",
-      "platform": "dailymotion",
-      "videoId": "xbxgccy",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1438,
-      "scope": "match"
-    },
-    {
-      "title": "Ricochet vs Jeff Cobb vs Keith Lee (PWG Battle Of Los Angeles 2017 - Night 3)",
-      "url": "https://www.dailymotion.com/video/xbxgbk6",
-      "platform": "dailymotion",
-      "videoId": "xbxgbk6",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1887,
-      "scope": "match"
-    },
-    {
-      "title": "Zack Sabre Jr. vs Chuck Taylor (PWG Pushin Forward Back)",
-      "url": "https://www.dailymotion.com/video/xbxg9yy",
-      "platform": "dailymotion",
-      "videoId": "xbxg9yy",
-      "origin": "Dailymotion braunnnie",
-      "duration": 2074,
-      "scope": "match"
-    },
-    {
-      "title": "The Young Bucks vs Matt Sydal & Ricochet vs Penta el 0M & Rey Fenix (PWG Nice Boys (Don't Play Rock N' Roll))",
-      "url": "https://www.dailymotion.com/video/xbxg8ly",
-      "platform": "dailymotion",
-      "videoId": "xbxg8ly",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1472,
-      "scope": "match"
-    },
-    {
-      "title": "Jeff Cobb & Matthew Riddle vs The Young Bucks (PWG Mystery Vortex IV)",
-      "url": "https://www.dailymotion.com/video/xbxg7mq",
-      "platform": "dailymotion",
-      "videoId": "xbxg7mq",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1318,
-      "scope": "match"
-    },
-    {
-      "title": "Fenix vs Will Ospreay (PWG Battle Of Los Angeles 2016 - Tag 1)",
-      "url": "https://www.dailymotion.com/video/xbxg5xq",
-      "platform": "dailymotion",
-      "videoId": "xbxg5xq",
-      "origin": "Dailymotion braunnnie",
-      "duration": 733,
-      "scope": "match"
-    },
-    {
-      "title": "Tommy End vs Zack Sabre Jr. (PWG Battle Of Los Angeles 2016 - Tag 1)",
-      "url": "https://www.dailymotion.com/video/xbxg4w6",
-      "platform": "dailymotion",
-      "videoId": "xbxg4w6",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1132,
-      "scope": "match"
-    },
-    {
-      "title": "Chris Hero & Tommy End vs Fenix & Pentagon Jr. (PWG Battle Of Los Angeles 2016 - Tag 2)",
-      "url": "https://www.dailymotion.com/video/xbxg4d6",
-      "platform": "dailymotion",
-      "videoId": "xbxg4d6",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1326,
-      "scope": "match"
-    },
-    {
-      "title": "Brian Kendrick, Matthew Riddle, Pete Dunne, Sami Callihan & Tommaso Ciampa vs Cedric Alexander, Chuck Taylor, Jeff Cobb, Jushin Thunder Liger & Tommy End (PWG Battle Of Los Angeles 2016 - Tag 3)",
-      "url": "https://www.dailymotion.com/video/xbxg38a",
-      "platform": "dailymotion",
-      "videoId": "xbxg38a",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1271,
-      "scope": "match"
-    },
-    {
-      "title": "The Young Bucks vs Fenix & Pentagon Jr. (PWG Battle Of Los Angeles 2016 - Tag 3)",
-      "url": "https://www.dailymotion.com/video/xbxg3lm",
-      "platform": "dailymotion",
-      "videoId": "xbxg3lm",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1289,
-      "scope": "match"
-    },
-    {
-      "title": "Zack Sabre Jr. vs Kyle O'Reilly & Zack Sabre Jr. vs Roderick Strong (PWG THIRTEEN)",
-      "url": "https://www.dailymotion.com/video/xbxg22a",
-      "platform": "dailymotion",
-      "videoId": "xbxg22a",
-      "origin": "Dailymotion braunnnie",
-      "duration": 2327,
-      "scope": "match"
-    },
-    {
-      "title": "Roderick Strong vs Zack Sabre Jr. (PWG All Star Weekend 12 - Tag 2)",
-      "url": "https://www.dailymotion.com/video/xbxg01e",
-      "platform": "dailymotion",
-      "videoId": "xbxg01e",
-      "origin": "Dailymotion braunnnie",
-      "duration": 2518,
-      "scope": "match"
-    },
-    {
-      "title": "The Young Bucks vs Matt Sydal & Ricochet (PWG All Star Weekend 12 - Tag 1)",
-      "url": "https://www.dailymotion.com/video/xbxg0gq",
-      "platform": "dailymotion",
-      "videoId": "xbxg0gq",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1612,
-      "scope": "match"
-    },
-    {
-      "title": "Kenny Omega vs Will Ospreay (PWG All Star Weekend 11 - Tag 2)",
-      "url": "https://www.dailymotion.com/video/xbxfxuu",
-      "platform": "dailymotion",
-      "videoId": "xbxfxuu",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1161,
-      "scope": "match"
-    },
-    {
-      "title": "Chris Hero, Mike Bailey & The World's Cutest Tag Team (Candice LeRae & Joey Ryan) vs Mount Rushmore 2.0 (Adam Cole, Matt Jackson, Nick Jackson & Roderick Strong) (PWG All Star Weekend 11 - Tag 2)",
-      "url": "https://www.dailymotion.com/video/xbwx70e",
-      "platform": "dailymotion",
-      "videoId": "xbwx70e",
-      "origin": "Dailymotion braunnnie",
-      "duration": 2408,
-      "scope": "match"
-    },
-    {
-      "title": "Matt Sydal vs Fenix (PWG Battle Of Los Angeles 2015 - Tag 1)",
-      "url": "https://www.dailymotion.com/video/xbwx4ji",
-      "platform": "dailymotion",
-      "videoId": "xbwx4ji",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1192,
-      "scope": "match"
-    },
-    {
-      "title": "Drago & Pentagon Jr. vs Aero Star & Fenix (PWG Battle Of Los Angeles 2015 - Tag 2)",
-      "url": "https://www.dailymotion.com/video/xbwx46a",
-      "platform": "dailymotion",
-      "videoId": "xbwx46a",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1108,
-      "scope": "match"
-    },
-    {
-      "title": "Ricochet vs Zack Sabre Jr. (PWG Battle Of Los Angeles 2015 - Tag 2)",
-      "url": "https://www.dailymotion.com/video/xbwx3sa",
-      "platform": "dailymotion",
-      "videoId": "xbwx3sa",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1497,
-      "scope": "match"
-    },
-    {
-      "title": "Andrew Everett, Biff Busick & Trevor Lee vs Mount Rushmore 2.0 (Matt Jackson, Nick Jackson & Super Dragon) (PWG Battle Of Los Angeles 2015 - Tag 2)",
-      "url": "https://www.dailymotion.com/video/xbwx3he",
-      "platform": "dailymotion",
-      "videoId": "xbwx3he",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1584,
-      "scope": "match"
-    },
-    {
-      "title": "Angelico, Fenix & The Inner City Machine Guns (Rich Swann & Ricochet) vs Mount Rushmore 2.0 (Matt Jackson, Nick Jackson, Roderick Strong & Super Dragon) (PWG Battle Of Los Angeles 2015 - Tag 3)",
-      "url": "https://www.dailymotion.com/video/xbwx302",
-      "platform": "dailymotion",
-      "videoId": "xbwx302",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1385,
-      "scope": "match"
-    },
-    {
-      "title": "Chris Hero vs Zack Sabre Jr. vs Mike Bailey (PWG Battle Of Los Angeles 2015 - Tag 3)",
-      "url": "https://www.dailymotion.com/video/xbwx2f6",
-      "platform": "dailymotion",
-      "videoId": "xbwx2f6",
-      "origin": "Dailymotion braunnnie",
-      "duration": 2624,
-      "scope": "match"
-    },
-    {
-      "title": "Chris Hero vs Mike Bailey (PWG Threemendous IV)",
-      "url": "https://www.dailymotion.com/video/xbwx1ey",
-      "platform": "dailymotion",
-      "videoId": "xbwx1ey",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1438,
-      "scope": "match"
-    },
-    {
-      "title": "Akira Tozawa vs Ricochet (PWG Threemendous IV)",
-      "url": "https://www.dailymotion.com/video/xbwx13a",
-      "platform": "dailymotion",
-      "videoId": "xbwx13a",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1175,
-      "scope": "match"
-    },
-    {
-      "title": "The Young Bucks vs Angelico & Jack Evans (PWG Threemendous IV)",
-      "url": "https://www.dailymotion.com/video/xbwx0jq",
-      "platform": "dailymotion",
-      "videoId": "xbwx0jq",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1347,
-      "scope": "match"
-    },
-    {
-      "title": "Roderick Strong vs Mike Bailey (PWG Mystery Vortex III: Rock And Shock The Nation)",
-      "url": "https://www.dailymotion.com/video/xbwwzhe",
-      "platform": "dailymotion",
-      "videoId": "xbwwzhe",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1411,
-      "scope": "match"
-    },
-    {
-      "title": "Chris Hero vs Zack Sabre Jr. (PWG Mystery Vortex III: Rock And Shock The Nation)",
-      "url": "https://www.dailymotion.com/video/xbwwz6a",
-      "platform": "dailymotion",
-      "videoId": "xbwwz6a",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1557,
-      "scope": "match"
-    },
-    {
-      "title": "Andrew Everett & Trevor Lee vs The Young Bucks (PWG Mystery Vortex III: Rock And Shock The Nation)",
-      "url": "https://www.dailymotion.com/video/xbwwymy",
-      "platform": "dailymotion",
-      "videoId": "xbwwymy",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1735,
-      "scope": "match"
-    },
-    {
-      "title": "Chris Hero vs Tommy End (PWG Don't Sweat The Technique)",
-      "url": "https://www.dailymotion.com/video/xbwwxcq",
-      "platform": "dailymotion",
-      "videoId": "xbwwxcq",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1359,
-      "scope": "match"
-    },
-    {
-      "title": "Roderick Strong vs Zack Sabre Jr. (PWG Don't Sweat The Technique)",
-      "url": "https://www.dailymotion.com/video/xbwjx36",
-      "platform": "dailymotion",
-      "videoId": "xbwjx36",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1644,
-      "scope": "match"
-    },
-    {
-      "title": "Ricochet vs Andrew Everett (PWG Don't Sweat The Technique)",
-      "url": "https://www.dailymotion.com/video/xbwjxp2",
-      "platform": "dailymotion",
-      "videoId": "xbwjxp2",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1057,
-      "scope": "match"
-    },
-    {
-      "title": "Biff Busick vs Mike Bailey (PWG From Out Of Nowhere)",
-      "url": "https://www.dailymotion.com/video/xbwbv22",
-      "platform": "dailymotion",
-      "videoId": "xbwbv22",
-      "origin": "Dailymotion braunnnie",
-      "duration": 821,
-      "scope": "match"
-    },
-    {
-      "title": "Matt Sydal vs Ricochet (PWG From Out Of Nowhere)",
-      "url": "https://www.dailymotion.com/video/xbwbv26",
-      "platform": "dailymotion",
-      "videoId": "xbwbv26",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1060,
-      "scope": "match"
-    },
-    {
-      "title": "Roderick Strong vs Trevor Lee (PWG From Out Of Nowhere)",
-      "url": "https://www.dailymotion.com/video/xbwbv1y",
-      "platform": "dailymotion",
-      "videoId": "xbwbv1y",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1708,
-      "scope": "match"
-    },
-    {
-      "title": "Time Splitters (Alex Shelley & KUSHIDA) vs Apollo 55 (Prince Devitt & Ryusuke Taguchi)",
-      "url": "https://www.dailymotion.com/video/xbwbosa",
-      "platform": "dailymotion",
-      "videoId": "xbwbosa",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1060,
-      "scope": "match"
-    },
-    {
-      "title": "Kyle O'Reilly vs Ricochet (PWG Black Cole Sun)",
-      "url": "https://www.dailymotion.com/video/xbwbc6y",
-      "platform": "dailymotion",
-      "videoId": "xbwbc6y",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1555,
-      "scope": "match"
-    },
-    {
-      "title": "Kyle O'Reilly vs Roderick Strong (PWG Black Cole Sun)",
-      "url": "https://www.dailymotion.com/video/xbwbc6u",
-      "platform": "dailymotion",
-      "videoId": "xbwbc6u",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1545,
-      "scope": "match"
-    },
-    {
-      "title": "The Young Bucks vs The African American Wolves (ACH & AR Fox) (PWG Untitled II)",
-      "url": "https://www.dailymotion.com/video/xbwat12",
-      "platform": "dailymotion",
-      "videoId": "xbwat12",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1114,
-      "scope": "match"
-    },
-    {
-      "title": "Kyle O'Reilly vs Roderick Strong (PWG Untitled II)",
-      "url": "https://www.dailymotion.com/video/xbwas2u",
-      "platform": "dailymotion",
-      "videoId": "xbwas2u",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1489,
-      "scope": "match"
-    },
-    {
-      "title": "Men Of Low Moral Fiber (Chuck Taylor & Kenny Omega) & Zack Sabre Jr. vs Mount Rushmore (Adam Cole, Matt Jackson & Nick Jackson) (PWG Battle Of Los Angeles 2014 - Tag 1)",
-      "url": "https://www.dailymotion.com/video/xbwaoae",
-      "platform": "dailymotion",
-      "videoId": "xbwaoae",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1683,
-      "scope": "match"
-    },
-    {
-      "title": "Zack Sabre Jr. vs Adam Cole (PWG Battle Of Los Angeles 2014 - Tag 2)",
-      "url": "https://www.dailymotion.com/video/xbwalz2",
-      "platform": "dailymotion",
-      "videoId": "xbwalz2",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1206,
-      "scope": "match"
-    },
-    {
-      "title": "Kyle O'Reilly vs Zack Sabre Jr. (PWG Battle Of Los Angeles 2014 - Tag 3)",
-      "url": "https://www.dailymotion.com/video/xbwalhi",
-      "platform": "dailymotion",
-      "videoId": "xbwalhi",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1238,
-      "scope": "match"
-    },
     {
       "title": "Roderick Strong vs Ricochet vs Johnny Gargano (PWG Battle Of Los Angeles 2014 - Tag 3)",
       "url": "https://www.dailymotion.com/video/xbvykh6",
@@ -62436,6 +62615,690 @@
       "videoId": "x7vc8d",
       "origin": "Dailymotion pesquisa",
       "duration": 773,
+      "scope": "unknown"
+    },
+    {
+      "title": "ipod battle 14/12/07",
+      "url": "https://www.dailymotion.com/video/x3s1gk",
+      "platform": "dailymotion",
+      "videoId": "x3s1gk",
+      "origin": "Dailymotion pesquisa",
+      "duration": 36,
+      "scope": "unknown"
+    },
+    {
+      "title": "ipod battle 14/12/07",
+      "url": "https://www.dailymotion.com/video/x3rkzf",
+      "platform": "dailymotion",
+      "videoId": "x3rkzf",
+      "origin": "Dailymotion pesquisa",
+      "duration": 68,
+      "scope": "unknown"
+    },
+    {
+      "title": "ipod battle 14/12/07",
+      "url": "https://www.dailymotion.com/video/x3rmnv",
+      "platform": "dailymotion",
+      "videoId": "x3rmnv",
+      "origin": "Dailymotion pesquisa",
+      "duration": 41,
+      "scope": "unknown"
+    },
+    {
+      "title": "ROH VideoWire 9-20-07",
+      "url": "https://www.dailymotion.com/video/x31fln",
+      "platform": "dailymotion",
+      "videoId": "x31fln",
+      "origin": "Dailymotion pesquisa",
+      "duration": 581,
+      "scope": "unknown"
+    },
+    {
+      "title": "Battle J 1 vs Battle J 2 Final Battle d'Auch 07/06/08",
+      "url": "https://www.dailymotion.com/video/x5qwbx",
+      "platform": "dailymotion",
+      "videoId": "x5qwbx",
+      "origin": "Dailymotion pesquisa",
+      "duration": 397,
+      "scope": "match"
+    },
+    {
+      "title": "CMLL VS ROH 17/07/25",
+      "url": "https://www.dailymotion.com/video/x9n7iwq",
+      "platform": "dailymotion",
+      "videoId": "x9n7iwq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2673,
+      "scope": "match"
+    },
+    {
+      "title": "ROH Video Wire 8/31/07",
+      "url": "https://www.dailymotion.com/video/x2vks4",
+      "platform": "dailymotion",
+      "videoId": "x2vks4",
+      "origin": "Dailymotion pesquisa",
+      "duration": 583,
+      "scope": "unknown"
+    },
+    {
+      "title": "Raw 10 12 07 Battle Royal-part2",
+      "url": "https://www.dailymotion.com/video/x3qe1q",
+      "platform": "dailymotion",
+      "videoId": "x3qe1q",
+      "origin": "Dailymotion pesquisa",
+      "duration": 553,
+      "scope": "unknown"
+    },
+    {
+      "title": "Mc solaar Final live bataclan 07-12-07",
+      "url": "https://www.dailymotion.com/video/x3pbl9",
+      "platform": "dailymotion",
+      "videoId": "x3pbl9",
+      "origin": "Dailymotion pesquisa",
+      "duration": 63,
+      "scope": "unknown"
+    },
+    {
+      "title": "ROH: All Star Extravaganza V | movie | 2013 | Official Featurette",
+      "url": "https://www.dailymotion.com/video/x8i2dx3",
+      "platform": "dailymotion",
+      "videoId": "x8i2dx3",
+      "origin": "Dailymotion pesquisa",
+      "duration": 151,
+      "scope": "unknown"
+    },
+    {
+      "title": "NXT Star Arrested! ROH Team To NXT? - WTTV News",
+      "url": "https://www.dailymotion.com/video/x6lss7b",
+      "platform": "dailymotion",
+      "videoId": "x6lss7b",
+      "origin": "Dailymotion pesquisa",
+      "duration": 148,
+      "scope": "unknown"
+    },
+    {
+      "title": "Star Trek VI - Terre inconnue",
+      "url": "https://www.dailymotion.com/video/x88ukyb",
+      "platform": "dailymotion",
+      "videoId": "x88ukyb",
+      "origin": "Dailymotion pesquisa",
+      "duration": 32,
+      "scope": "unknown"
+    },
+    {
+      "title": "Pluton Svea - Vi Står Troget Kvar",
+      "url": "https://www.dailymotion.com/video/xawjw22",
+      "platform": "dailymotion",
+      "videoId": "xawjw22",
+      "origin": "Dailymotion pesquisa",
+      "duration": 232,
+      "scope": "unknown"
+    },
+    {
+      "title": "Kofi Kingston INJURED?! ROH Star Debuts In WWE! | WrestleTalk News Sept. 2017",
+      "url": "https://www.dailymotion.com/video/x6lszax",
+      "platform": "dailymotion",
+      "videoId": "x6lszax",
+      "origin": "Dailymotion pesquisa",
+      "duration": 237,
+      "scope": "unknown"
+    },
+    {
+      "title": "Star Wars, GTA VI, WWII en meer!",
+      "url": "https://www.dailymotion.com/video/x7u73wb",
+      "platform": "dailymotion",
+      "videoId": "x7u73wb",
+      "origin": "Dailymotion pesquisa",
+      "duration": 194,
+      "scope": "unknown"
+    },
+    {
+      "title": "Star Wars Rebels Lair Episodio VI Canon y Star Wars Legends",
+      "url": "https://www.dailymotion.com/video/x3wy6jw",
+      "platform": "dailymotion",
+      "videoId": "x3wy6jw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 286,
+      "scope": "unknown"
+    },
+    {
+      "title": "Xizt vs Na`Vi @ SLTV Star Series V",
+      "url": "https://www.dailymotion.com/video/x2ahn4a",
+      "platform": "dailymotion",
+      "videoId": "x2ahn4a",
+      "origin": "Dailymotion pesquisa",
+      "duration": 55,
+      "scope": "match"
+    },
+    {
+      "title": "Star Wars - Blu-ray-Video zu Episode VI",
+      "url": "https://www.dailymotion.com/video/x8beyob",
+      "platform": "dailymotion",
+      "videoId": "x8beyob",
+      "origin": "Dailymotion pesquisa",
+      "duration": 139,
+      "scope": "unknown"
+    },
+    {
+      "title": "Star Wars Episode VI : Le retour du Jedi",
+      "url": "https://www.dailymotion.com/video/xa9zs2y",
+      "platform": "dailymotion",
+      "videoId": "xa9zs2y",
+      "origin": "Dailymotion pesquisa",
+      "duration": 88,
+      "scope": "unknown"
+    },
+    {
+      "title": "Star Wars Episode VI (Deleted Scenes) - Jerjerrod's Conflict",
+      "url": "https://www.dailymotion.com/video/xsbqax",
+      "platform": "dailymotion",
+      "videoId": "xsbqax",
+      "origin": "Dailymotion pesquisa",
+      "duration": 584,
+      "scope": "unknown"
+    },
+    {
+      "title": "Star Trek VI : Terre inconnue Bande-annonce VO",
+      "url": "https://www.dailymotion.com/video/x8a3ayg",
+      "platform": "dailymotion",
+      "videoId": "x8a3ayg",
+      "origin": "Dailymotion pesquisa",
+      "duration": 136,
+      "scope": "unknown"
+    },
+    {
+      "title": "Star Wars Episode VI : le retour du Jedi",
+      "url": "https://www.dailymotion.com/video/x86rnoo",
+      "platform": "dailymotion",
+      "videoId": "x86rnoo",
+      "origin": "Dailymotion pesquisa",
+      "duration": 67,
+      "scope": "unknown"
+    },
+    {
+      "title": "Star Wars Music Pick Episode VI Victory Celebration",
+      "url": "https://www.dailymotion.com/video/x4bw2xz",
+      "platform": "dailymotion",
+      "videoId": "x4bw2xz",
+      "origin": "Dailymotion pesquisa",
+      "duration": 145,
+      "scope": "unknown"
+    },
+    {
+      "title": "Star Trek VI: The Undiscovered Country Free Movie",
+      "url": "https://www.dailymotion.com/video/x6jcok1",
+      "platform": "dailymotion",
+      "videoId": "x6jcok1",
+      "origin": "Dailymotion pesquisa",
+      "duration": 61,
+      "scope": "unknown"
+    },
+    {
+      "title": "Star Wars Episode VI : le retour du Jedi",
+      "url": "https://www.dailymotion.com/video/x86v5vc",
+      "platform": "dailymotion",
+      "videoId": "x86v5vc",
+      "origin": "Dailymotion pesquisa",
+      "duration": 35,
+      "scope": "unknown"
+    },
+    {
+      "title": "Star Wars : Episode VI - Le Retour du Jedi",
+      "url": "https://www.dailymotion.com/video/x3lwzem",
+      "platform": "dailymotion",
+      "videoId": "x3lwzem",
+      "origin": "Dailymotion pesquisa",
+      "duration": 115,
+      "scope": "unknown"
+    },
+    {
+      "title": "mass marriages in mianwali 22-06-2014",
+      "url": "https://www.dailymotion.com/video/x200b16",
+      "platform": "dailymotion",
+      "videoId": "x200b16",
+      "origin": "Dailymotion pesquisa",
+      "duration": 146,
+      "scope": "unknown"
+    },
+    {
+      "title": "The Daily Question 22/06/2014",
+      "url": "https://www.dailymotion.com/video/x2oagvn",
+      "platform": "dailymotion",
+      "videoId": "x2oagvn",
+      "origin": "Dailymotion pesquisa",
+      "duration": 40,
+      "scope": "unknown"
+    },
+    {
+      "title": "Тренд 22-06-2014",
+      "url": "https://www.dailymotion.com/video/x200zju",
+      "platform": "dailymotion",
+      "videoId": "x200zju",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2606,
+      "scope": "unknown"
+    },
+    {
+      "title": "Bloggers - 22/06/2014",
+      "url": "https://www.dailymotion.com/video/x2oahdg",
+      "platform": "dailymotion",
+      "videoId": "x2oahdg",
+      "origin": "Dailymotion pesquisa",
+      "duration": 960,
+      "scope": "unknown"
+    },
+    {
+      "title": "22/06/2014 على هذه الأرض - 22/06/2014 على هذه الأرض",
+      "url": "https://www.dailymotion.com/video/x200zeq",
+      "platform": "dailymotion",
+      "videoId": "x200zeq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 557,
+      "scope": "unknown"
+    },
+    {
+      "title": "The World This Week - 06/08/2014",
+      "url": "https://www.dailymotion.com/video/x2oahdj",
+      "platform": "dailymotion",
+      "videoId": "x2oahdj",
+      "origin": "Dailymotion pesquisa",
+      "duration": 960,
+      "scope": "unknown"
+    },
+    {
+      "title": "the world this week - 06/01/2014",
+      "url": "https://www.dailymotion.com/video/x2oahfa",
+      "platform": "dailymotion",
+      "videoId": "x2oahfa",
+      "origin": "Dailymotion pesquisa",
+      "duration": 960,
+      "scope": "unknown"
+    },
+    {
+      "title": "THE WORLD THIS WEEK - 06/04/2014",
+      "url": "https://www.dailymotion.com/video/x2oai2t",
+      "platform": "dailymotion",
+      "videoId": "x2oai2t",
+      "origin": "Dailymotion pesquisa",
+      "duration": 960,
+      "scope": "unknown"
+    },
+    {
+      "title": "برنامج أماسي 22-06-2014",
+      "url": "https://www.dailymotion.com/video/x6twsjd",
+      "platform": "dailymotion",
+      "videoId": "x6twsjd",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2804,
+      "scope": "unknown"
+    },
+    {
+      "title": "Điểm báo - 22/06/2014",
+      "url": "https://www.dailymotion.com/video/x3bmyvt",
+      "platform": "dailymotion",
+      "videoId": "x3bmyvt",
+      "origin": "Dailymotion pesquisa",
+      "duration": 283,
+      "scope": "unknown"
+    },
+    {
+      "title": "fights 03 - 22/06/2014",
+      "url": "https://www.dailymotion.com/video/x200xd0",
+      "platform": "dailymotion",
+      "videoId": "x200xd0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 350,
+      "scope": "unknown"
+    },
+    {
+      "title": "AP 90 - 22-06-2014",
+      "url": "https://www.dailymotion.com/video/x2008pb",
+      "platform": "dailymotion",
+      "videoId": "x2008pb",
+      "origin": "Dailymotion pesquisa",
+      "duration": 92,
+      "scope": "unknown"
+    },
+    {
+      "title": "pss 22/06/2014 HDTV",
+      "url": "https://www.dailymotion.com/video/x6ddhuh",
+      "platform": "dailymotion",
+      "videoId": "x6ddhuh",
+      "origin": "Dailymotion pesquisa",
+      "duration": 663,
+      "scope": "unknown"
+    },
+    {
+      "title": "A.P 90 - 22-06-2014",
+      "url": "https://www.dailymotion.com/video/x200z2w",
+      "platform": "dailymotion",
+      "videoId": "x200z2w",
+      "origin": "Dailymotion pesquisa",
+      "duration": 92,
+      "scope": "unknown"
+    },
+    {
+      "title": "fights 01 - 22/06/2014",
+      "url": "https://www.dailymotion.com/video/x200vvf",
+      "platform": "dailymotion",
+      "videoId": "x200vvf",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1060,
+      "scope": "unknown"
+    },
+    {
+      "title": "De Zurda 22/06/2014",
+      "url": "https://www.dailymotion.com/video/x201k9c",
+      "platform": "dailymotion",
+      "videoId": "x201k9c",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3827,
+      "scope": "unknown"
+    },
+    {
+      "title": "fights 02 - 22/06/2014",
+      "url": "https://www.dailymotion.com/video/x200wux",
+      "platform": "dailymotion",
+      "videoId": "x200wux",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1136,
+      "scope": "unknown"
+    },
+    {
+      "title": "THE TUBE - BEST-OF 03/06/2014",
+      "url": "https://www.dailymotion.com/video/x2oajht",
+      "platform": "dailymotion",
+      "videoId": "x2oajht",
+      "origin": "Dailymotion pesquisa",
+      "duration": 960,
+      "scope": "unknown"
+    },
+    {
+      "title": "Bullet Club entrance at War Of The Worlds 2014",
+      "url": "https://www.dailymotion.com/video/x2jfq8o",
+      "platform": "dailymotion",
+      "videoId": "x2jfq8o",
+      "origin": "Dailymotion pesquisa",
+      "duration": 172,
+      "scope": "unknown"
+    },
+    {
+      "title": "Speedy Cannes of the 17/05/2014",
+      "url": "https://www.dailymotion.com/video/x1vgf4t",
+      "platform": "dailymotion",
+      "videoId": "x1vgf4t",
+      "origin": "Dailymotion pesquisa",
+      "duration": 60,
+      "scope": "unknown"
+    },
+    {
+      "title": "AJ Styles vs. Michael Elgin vs. Kazuchika Okada: War of The Worlds (5/17/2014)",
+      "url": "https://www.dailymotion.com/video/x9kpbo6",
+      "platform": "dailymotion",
+      "videoId": "x9kpbo6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1183,
+      "scope": "match"
+    },
+    {
+      "title": "Kevin Steen vs Shinsuke Nakamura - War of the Worlds 2014",
+      "url": "https://www.dailymotion.com/video/x659g37",
+      "platform": "dailymotion",
+      "videoId": "x659g37",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1012,
+      "scope": "match"
+    },
+    {
+      "title": "(17) The Last Days of World War II - Volume 17 [10-16 June]",
+      "url": "https://www.dailymotion.com/video/xzxys8",
+      "platform": "dailymotion",
+      "videoId": "xzxys8",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2477,
+      "scope": "unknown"
+    },
+    {
+      "title": "Bob and Alex Eichen - The 10,401st Day Of World War 17",
+      "url": "https://www.dailymotion.com/video/x28t6um",
+      "platform": "dailymotion",
+      "videoId": "x28t6um",
+      "origin": "Dailymotion pesquisa",
+      "duration": 69,
+      "scope": "unknown"
+    },
+    {
+      "title": "Slideshow of Day 17 of the 2014 FIFA World Cup in Brazil",
+      "url": "https://www.dailymotion.com/video/x20hgdb",
+      "platform": "dailymotion",
+      "videoId": "x20hgdb",
+      "origin": "Dailymotion pesquisa",
+      "duration": 171,
+      "scope": "unknown"
+    },
+    {
+      "title": "Slideshow of Day 17 of the 2014 FIFA World Cup in Brazil",
+      "url": "https://www.dailymotion.com/video/x20hgdf",
+      "platform": "dailymotion",
+      "videoId": "x20hgdf",
+      "origin": "Dailymotion pesquisa",
+      "duration": 171,
+      "scope": "unknown"
+    },
+    {
+      "title": "(5) The Last Days of World War II - Volume 05 [18-24 March]",
+      "url": "https://www.dailymotion.com/video/xzwx9j",
+      "platform": "dailymotion",
+      "videoId": "xzwx9j",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2608,
+      "scope": "unknown"
+    },
+    {
+      "title": "(4) The Last Days of World War II - Volume 04 [11-17 March]",
+      "url": "https://www.dailymotion.com/video/xzwvo0",
+      "platform": "dailymotion",
+      "videoId": "xzwvo0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2501,
+      "scope": "unknown"
+    },
+    {
+      "title": "(18) The Last Days of World War II - Volume 18 [17-23 June]",
+      "url": "https://www.dailymotion.com/video/xzy0k7",
+      "platform": "dailymotion",
+      "videoId": "xzy0k7",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2496,
+      "scope": "unknown"
+    },
+    {
+      "title": "The Stream - Leads 05/15/2014: Some in Europe are posting #NeverForgetToVote selfies to express concern over the far-right; Brazilians are worried about sewage-infested waters ahead of the World Cup and 2016 Olympic games;  Fast-food workers kick off",
+      "url": "https://www.dailymotion.com/video/x1vsl5a",
+      "platform": "dailymotion",
+      "videoId": "x1vsl5a",
+      "origin": "Dailymotion pesquisa",
+      "duration": 110,
+      "scope": "unknown"
+    },
+    {
+      "title": "Kiera Hogan vs Toni Storm: The Battle of the Future Stars on AEW Collision",
+      "url": "https://www.dailymotion.com/video/x8oof5o",
+      "platform": "dailymotion",
+      "videoId": "x8oof5o",
+      "origin": "Dailymotion pesquisa",
+      "duration": 183,
+      "scope": "match"
+    },
+    {
+      "title": "ROH Special 05 10 YT – Episode 2026 (2026)",
+      "url": "https://www.dailymotion.com/video/xbjvgvu",
+      "platform": "dailymotion",
+      "videoId": "xbjvgvu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3599,
+      "scope": "unknown"
+    },
+    {
+      "title": "10/05/2014 مراقبون - 10/05/2014 مراقبون",
+      "url": "https://www.dailymotion.com/video/x1tut0x",
+      "platform": "dailymotion",
+      "videoId": "x1tut0x",
+      "origin": "Dailymotion pesquisa",
+      "duration": 370,
+      "scope": "unknown"
+    },
+    {
+      "title": "10/05/2014 REPORTERS - 10/05/2014 REPORTERS",
+      "url": "https://www.dailymotion.com/video/x1ty1h2",
+      "platform": "dailymotion",
+      "videoId": "x1ty1h2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1021,
+      "scope": "unknown"
+    },
+    {
+      "title": "05/10/2014 LIFESTYLES - 05/10/2014 LIFESTYLES",
+      "url": "https://www.dailymotion.com/video/x1tv09g",
+      "platform": "dailymotion",
+      "videoId": "x1tv09g",
+      "origin": "Dailymotion pesquisa",
+      "duration": 369,
+      "scope": "unknown"
+    },
+    {
+      "title": "10/05/2014 TECH24 - 10/05/2014 TECH24",
+      "url": "https://www.dailymotion.com/video/x1twdx6",
+      "platform": "dailymotion",
+      "videoId": "x1twdx6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 538,
+      "scope": "unknown"
+    },
+    {
+      "title": "05/10/2014 REPORTERS - 05/10/2014 REPORTERS",
+      "url": "https://www.dailymotion.com/video/x1txueq",
+      "platform": "dailymotion",
+      "videoId": "x1txueq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1056,
+      "scope": "unknown"
+    },
+    {
+      "title": "10/05/2014 PROFILS - 10/05/2014 PROFILS",
+      "url": "https://www.dailymotion.com/video/x1tutz2",
+      "platform": "dailymotion",
+      "videoId": "x1tutz2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 360,
+      "scope": "unknown"
+    },
+    {
+      "title": "05/10/2014 BEYOND BUSINESS - 05/10/2014 BEYOND BUSINESS",
+      "url": "https://www.dailymotion.com/video/x1twb9o",
+      "platform": "dailymotion",
+      "videoId": "x1twb9o",
+      "origin": "Dailymotion pesquisa",
+      "duration": 673,
+      "scope": "unknown"
+    },
+    {
+      "title": "05/10/2014 THE OBSERVERS - 05/10/2014 THE OBSERVERS",
+      "url": "https://www.dailymotion.com/video/x1tv8q8",
+      "platform": "dailymotion",
+      "videoId": "x1tv8q8",
+      "origin": "Dailymotion pesquisa",
+      "duration": 321,
+      "scope": "unknown"
+    },
+    {
+      "title": "10/05/2014 LES OBSERVATEURS - 10/05/2014 LES OBSERVATEURS",
+      "url": "https://www.dailymotion.com/video/x1tv8vf",
+      "platform": "dailymotion",
+      "videoId": "x1tv8vf",
+      "origin": "Dailymotion pesquisa",
+      "duration": 342,
+      "scope": "unknown"
+    },
+    {
+      "title": "FOCUS - 10/05/2014",
+      "url": "https://www.dailymotion.com/video/x2oadup",
+      "platform": "dailymotion",
+      "videoId": "x2oadup",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1020,
+      "scope": "unknown"
+    },
+    {
+      "title": "Bloggers - 10/05/2014",
+      "url": "https://www.dailymotion.com/video/x2oahqo",
+      "platform": "dailymotion",
+      "videoId": "x2oahqo",
+      "origin": "Dailymotion pesquisa",
+      "duration": 960,
+      "scope": "unknown"
+    },
+    {
+      "title": "Concert 2014 10 05",
+      "url": "https://www.dailymotion.com/video/x27x1i2",
+      "platform": "dailymotion",
+      "videoId": "x27x1i2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1300,
+      "scope": "unknown"
+    },
+    {
+      "title": "Tania Young 01-10-2014~05-10-2014",
+      "url": "https://www.dailymotion.com/video/x3nwu7k",
+      "platform": "dailymotion",
+      "videoId": "x3nwu7k",
+      "origin": "Dailymotion pesquisa",
+      "duration": 633,
+      "scope": "unknown"
+    },
+    {
+      "title": "笑动2014 2014-10-05",
+      "url": "https://www.dailymotion.com/video/x27bsbe",
+      "platform": "dailymotion",
+      "videoId": "x27bsbe",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3504,
+      "scope": "unknown"
+    },
+    {
+      "title": "生活2014 2014-10-05",
+      "url": "https://www.dailymotion.com/video/x27bsae",
+      "platform": "dailymotion",
+      "videoId": "x27bsae",
+      "origin": "Dailymotion pesquisa",
+      "duration": 367,
+      "scope": "unknown"
+    },
+    {
+      "title": "SPORT - 05/10/2014",
+      "url": "https://www.dailymotion.com/video/x2oaelw",
+      "platform": "dailymotion",
+      "videoId": "x2oaelw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 960,
+      "scope": "unknown"
+    },
+    {
+      "title": "05/10/2014 على هذه الأرض - 05/10/2014 على هذه الأرض",
+      "url": "https://www.dailymotion.com/video/x27bcdf",
+      "platform": "dailymotion",
+      "videoId": "x27bcdf",
+      "origin": "Dailymotion pesquisa",
+      "duration": 593,
+      "scope": "unknown"
+    },
+    {
+      "title": "生活2014 2014-10-05",
+      "url": "https://www.dailymotion.com/video/x27c0sl",
+      "platform": "dailymotion",
+      "videoId": "x27c0sl",
+      "origin": "Dailymotion pesquisa",
+      "duration": 4833,
       "scope": "unknown"
     }
   ],
