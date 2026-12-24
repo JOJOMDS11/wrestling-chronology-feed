@@ -22031,6 +22031,25 @@
       "possibleEventIds": []
     },
     {
+      "videoId": "17954834090647",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17954834090647",
+      "title": "View",
+      "duration": "2:31",
+      "durationSeconds": 151,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-24T16:07:38Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/i?r=BDFSTM1h2o92P_v-s8DgGlgYl3sNnLDj6i7hFH7fHV45qmusU4vWkGvRfpjzdljf_lE&fn=external_8",
+      "context": "2:31:52Playback will start in 0 secAEW Dynamite - Holiday Bash 23.12.20260 views",
+      "origin": "okru-wwe-vlog",
+      "sourceProfiles": [
+        "okru-wwe-vlog"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
       "videoId": "17957068933670",
       "platform": "okru",
       "url": "https://ok.ru/video/17957068933670",
