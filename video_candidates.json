@@ -16006,6 +16006,25 @@
       "possibleEventIds": []
     },
     {
+      "videoId": "17590333278969",
+      "platform": "okru",
+      "url": "https://ok.ru/video/17590333278969",
+      "title": "View",
+      "duration": "2:18",
+      "durationSeconds": 138,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-24T03:39:23Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=21365777894137&type=37&idx=0&ct=-30&od=1&tkn=GEgt7sLLSUI09u4JHigYBubzJ5g&fn=external_8",
+      "context": "2:18:32Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelZVXahgYCmBlLO2m2 0 views",
+      "origin": "okru-910420669433",
+      "sourceProfiles": [
+        "okru-910420669433"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
       "videoId": "17607414385190",
       "platform": "okru",
       "url": "https://ok.ru/video/17607414385190",
@@ -25571,6 +25590,25 @@
       "discoveredAt": "2026-12-23T21:25:05Z",
       "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=23709414132320&type=37&idx=1&scl=4&tkn=dd7XJPXsHiqHuuqrHw2NvB2le1s&fn=external_8",
       "context": "2:14:35Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelCMLL.Martes.Populares.2026.12.22_720p 0 views",
+      "origin": "custom-ba903e32ed9d8f83",
+      "sourceProfiles": [
+        "custom-ba903e32ed9d8f83"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
+      "videoId": "18711745530464",
+      "platform": "okru",
+      "url": "https://ok.ru/video/18711745530464",
+      "title": "View",
+      "duration": "",
+      "durationSeconds": 0,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-24T03:39:23Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=23710910843488&type=37&idx=2&scl=4&tkn=Dtgp6T7_9AqKrj44BGVxi7U0QN8&fn=external_8",
+      "context": "44:33Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelNWA.Powerrr.2026.12.19_720p 7 views",
       "origin": "custom-ba903e32ed9d8f83",
       "sourceProfiles": [
         "custom-ba903e32ed9d8f83"
