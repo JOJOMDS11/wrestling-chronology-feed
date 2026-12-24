@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-23T19:06:04.455162+00:00",
-  "cursor": 41,
+  "generatedAt": "2026-12-24T01:32:27.251562+00:00",
+  "cursor": 42,
   "done": [
     "njpw|1989",
     "njpw|1990",
@@ -42,14 +42,15 @@
     "roh|2008",
     "roh|2009",
     "roh|2010",
-    "roh|2011"
+    "roh|2011",
+    "roh|2012"
   ],
   "progress": {
-    "processed": 41,
+    "processed": 42,
     "total": 104,
     "lastGroup": [
       "roh",
-      "2011"
+      "2012"
     ]
   },
   "warnings": [],
@@ -2230,6 +2231,69 @@
       "title": "ROH 9th Anniversary Show",
       "company": "roh",
       "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2012-12-16:final-battle-doomsday",
+      "date": "2012-12-16",
+      "title": "Final Battle: Doomsday",
+      "company": "roh",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2012-10-13:glory-by-honor-xi-the-unbreakable-hope",
+      "date": "2012-10-13",
+      "title": "Glory By Honor XI: The Unbreakable Hope",
+      "company": "roh",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2012-09-15:death-before-dishonor-x-state-of-emergency",
+      "date": "2012-09-15",
+      "title": "Death Before Dishonor X: State of Emergency",
+      "company": "roh",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2012-08-11:boiling-point",
+      "date": "2012-08-11",
+      "title": "Boiling Point",
+      "company": "roh",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2012-06-24:best-in-the-world-hostage-crisis",
+      "date": "2012-06-24",
+      "title": "Best in the World: Hostage Crisis",
+      "company": "roh",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2012-05-12:border-wars",
+      "date": "2012-05-12",
+      "title": "Border Wars",
+      "company": "roh",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2012-03-31:davey-richards-c-vs-michael-elgin-for-the-roh-world-championship",
+      "date": "2012-03-31",
+      "title": "Davey Richards (c) vs. Michael Elgin for the ROH World Championship",
+      "company": "roh",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2012-03-30:showdown-in-the-sun",
+      "date": "2012-03-30",
+      "title": "Showdown in the Sun",
+      "company": "roh",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2012-03-04:roh-10th-anniversary-show-young-wolves-rising",
+      "date": "2012-03-04",
+      "title": "ROH 10th Anniversary Show: Young Wolves Rising",
+      "company": "roh",
+      "candidates": []
     }
   ],
   "references": [],
@@ -2237,7 +2301,7 @@
     "njpw_fan": 11,
     "SenorLARIATO": 5,
     "lapida_ph": 11,
-    "braunnnie": 10
+    "braunnnie": 11
   },
   "dailyCache": {
     "njpw_fan": [
@@ -15575,10 +15639,460 @@
         "origin": "Dailymotion braunnnie",
         "duration": 1037,
         "scope": "match"
+      },
+      {
+        "title": "Kenny Omega vs KUSHIDA (NJPW Dominion 7.5 In Osaka-Jo Hall)",
+        "url": "https://www.dailymotion.com/video/xbshr7e",
+        "platform": "dailymotion",
+        "videoId": "xbshr7e",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2096,
+        "scope": "match"
+      },
+      {
+        "title": "Togi Makabe vs Tomohiro Ishii (NJPW Dominion 7.5 In Osaka-Jo Hall)",
+        "url": "https://www.dailymotion.com/video/xbshqvi",
+        "platform": "dailymotion",
+        "videoId": "xbshqvi",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1583,
+        "scope": "match"
+      },
+      {
+        "title": "Hirooki Goto vs Shinsuke Nakamura (NJPW Dominion 7.5 In Osaka-Jo Hall)",
+        "url": "https://www.dailymotion.com/video/xbshqkq",
+        "platform": "dailymotion",
+        "videoId": "xbshqkq",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2131,
+        "scope": "match"
+      },
+      {
+        "title": "AJ Styles vs Kazuchika Okada (NJPW Dominion 7.5 In Osaka-Jo Hall)",
+        "url": "https://www.dailymotion.com/video/xbshq3y",
+        "platform": "dailymotion",
+        "videoId": "xbshq3y",
+        "origin": "Dailymotion braunnnie",
+        "duration": 3614,
+        "scope": "match"
+      },
+      {
+        "title": "Alex Shelley, KUSHIDA vs Nick Jackson, Matt Jackson (NJPW Dominion 6.21)",
+        "url": "https://www.dailymotion.com/video/xbshpfe",
+        "platform": "dailymotion",
+        "videoId": "xbshpfe",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1573,
+        "scope": "match"
+      },
+      {
+        "title": "Tomoaki Honma, Yuji Nagata vs Katsuyori Shibata, Hirooki Goto (NJPW Dominion 6.21)",
+        "url": "https://www.dailymotion.com/video/xbshpaq",
+        "platform": "dailymotion",
+        "videoId": "xbshpaq",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1035,
+        "scope": "match"
+      },
+      {
+        "title": "Kota Ibushi vs Ricochet (NJPW Dominion 6.21)",
+        "url": "https://www.dailymotion.com/video/xbshp3y",
+        "platform": "dailymotion",
+        "videoId": "xbshp3y",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1239,
+        "scope": "match"
+      },
+      {
+        "title": "Shinsuke Nakamura, Tomohiro Ishii vs Minoru Suzuki, Shelton Benjamin (NJPW Dominion 6.22)",
+        "url": "https://www.dailymotion.com/video/xbshoq2",
+        "platform": "dailymotion",
+        "videoId": "xbshoq2",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1130,
+        "scope": "match"
+      },
+      {
+        "title": "Hirooki Goto vs Katsuyori Shibata (NJPW Dominion 6.22)",
+        "url": "https://www.dailymotion.com/video/xbshoba",
+        "platform": "dailymotion",
+        "videoId": "xbshoba",
+        "origin": "Dailymotion braunnnie",
+        "duration": 901,
+        "scope": "match"
+      },
+      {
+        "title": "Hiroshi Tanahashi vs Prince Devitt (NJPW Dominion 6.22)",
+        "url": "https://www.dailymotion.com/video/xbsho5i",
+        "platform": "dailymotion",
+        "videoId": "xbsho5i",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1356,
+        "scope": "match"
+      },
+      {
+        "title": "Kazuchika Okada vs Togi Makabe (NJPW Dominion 6.22)",
+        "url": "https://www.dailymotion.com/video/xbshny6",
+        "platform": "dailymotion",
+        "videoId": "xbshny6",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2493,
+        "scope": "match"
+      },
+      {
+        "title": "Kazuchika Okada vs Hiroshi Tanahashi (NJPW Dominion 6.16)",
+        "url": "https://www.dailymotion.com/video/xbshngi",
+        "platform": "dailymotion",
+        "videoId": "xbshngi",
+        "origin": "Dailymotion braunnnie",
+        "duration": 3512,
+        "scope": "match"
+      },
+      {
+        "title": "Prince Devitt vs Kota Ibushi (NJPW Dominion 6.18)",
+        "url": "https://www.dailymotion.com/video/xbshn4e",
+        "platform": "dailymotion",
+        "videoId": "xbshn4e",
+        "origin": "Dailymotion braunnnie",
+        "duration": 917,
+        "scope": "match"
+      },
+      {
+        "title": "Hiroshi Tanahashi vs Hirooki Goto (NJPW Dominion 6.18)",
+        "url": "https://www.dailymotion.com/video/xbs8z5q",
+        "platform": "dailymotion",
+        "videoId": "xbs8z5q",
+        "origin": "Dailymotion braunnnie",
+        "duration": 3295,
+        "scope": "match"
+      },
+      {
+        "title": "Prince Devitt vs Naomichi Marufuji (NJPW Dominion 6.19)",
+        "url": "https://www.dailymotion.com/video/xbs8yjq",
+        "platform": "dailymotion",
+        "videoId": "xbs8yjq",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1416,
+        "scope": "match"
+      },
+      {
+        "title": "Togi Makabe vs Go Shiozaki (NJPW Dominion 6.19)",
+        "url": "https://www.dailymotion.com/video/xbs8xuu",
+        "platform": "dailymotion",
+        "videoId": "xbs8xuu",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1870,
+        "scope": "match"
+      },
+      {
+        "title": "Hiroshi Tanahashi vs Toru Yano (NJPW Dominion 6.19)",
+        "url": "https://www.dailymotion.com/video/xbs8yci",
+        "platform": "dailymotion",
+        "videoId": "xbs8yci",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1325,
+        "scope": "match"
+      },
+      {
+        "title": "Manabu Nakanishi vs Hiroshi Tanahashi (NJPW Dominion 6.20)",
+        "url": "https://www.dailymotion.com/video/xbs8sca",
+        "platform": "dailymotion",
+        "videoId": "xbs8sca",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2703,
+        "scope": "match"
+      },
+      {
+        "title": "David Finlay, Gabe Kidd, Drilla Moloney, Clark Connors, Taiji Ishimori vs EVIL, Ren Narita, SANADA, SHO, Yoshinobu Kanemaru (NJPW Wrestling Dontaku 2025 - Tag 1)",
+        "url": "https://www.dailymotion.com/video/xbs8r7m",
+        "platform": "dailymotion",
+        "videoId": "xbs8r7m",
+        "origin": "Dailymotion braunnnie",
+        "duration": 3903,
+        "scope": "match"
+      },
+      {
+        "title": "Hirooki Goto vs Callum Newman (NJPW Wrestling Dontaku 2025 - Tag 2)",
+        "url": "https://www.dailymotion.com/video/xbs8qpy",
+        "platform": "dailymotion",
+        "videoId": "xbs8qpy",
+        "origin": "Dailymotion braunnnie",
+        "duration": 3180,
+        "scope": "match"
+      },
+      {
+        "title": "Shingo Takagi vs Gabe Kidd (NJPW Wrestling Dontaku 2024 - Tag 2)",
+        "url": "https://www.dailymotion.com/video/xbs8pqu",
+        "platform": "dailymotion",
+        "videoId": "xbs8pqu",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1995,
+        "scope": "match"
+      },
+      {
+        "title": "Will Ospreay vs Shingo Takagi (NJPW Wrestling Dontaku 2021)",
+        "url": "https://www.dailymotion.com/video/xbs8o7a",
+        "platform": "dailymotion",
+        "videoId": "xbs8o7a",
+        "origin": "Dailymotion braunnnie",
+        "duration": 4337,
+        "scope": "match"
+      },
+      {
+        "title": "Kazuchika Okada vs Tetsuya Naito (NJPW Wrestling Dontaku 2022)",
+        "url": "https://www.dailymotion.com/video/xbs8ov2",
+        "platform": "dailymotion",
+        "videoId": "xbs8ov2",
+        "origin": "Dailymotion braunnnie",
+        "duration": 4306,
+        "scope": "match"
+      },
+      {
+        "title": "Hiroshi Tanahashi vs Tomohiro Ishii (NJPW Wrestling Dontaku 2022)",
+        "url": "https://www.dailymotion.com/video/xbs8pdy",
+        "platform": "dailymotion",
+        "videoId": "xbs8pdy",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2205,
+        "scope": "match"
+      },
+      {
+        "title": "Dragon Lee vs Taiji Ishimori (NJPW Wrestling Dontaku 2019 - Tag 1)",
+        "url": "https://www.dailymotion.com/video/xbs8nrm",
+        "platform": "dailymotion",
+        "videoId": "xbs8nrm",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2970,
+        "scope": "match"
+      },
+      {
+        "title": "Tomohiro Ishii vs EVIL (NJPW Wrestling Dontaku 2019 - Tag 2)",
+        "url": "https://www.dailymotion.com/video/xbs8nd6",
+        "platform": "dailymotion",
+        "videoId": "xbs8nd6",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1951,
+        "scope": "match"
+      },
+      {
+        "title": "Will Ospreay vs KUSHIDA (NJPW Wrestling Dontaku 2018 - Tag 2)",
+        "url": "https://www.dailymotion.com/video/xbs8mn2",
+        "platform": "dailymotion",
+        "videoId": "xbs8mn2",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2169,
+        "scope": "match"
+      },
+      {
+        "title": "Kazuchika Okada vs Hiroshi Tanahashi (NJPW Wrestling Dontaku 2018 - Tag 2)",
+        "url": "https://www.dailymotion.com/video/xbru53y",
+        "platform": "dailymotion",
+        "videoId": "xbru53y",
+        "origin": "Dailymotion braunnnie",
+        "duration": 5049,
+        "scope": "match"
+      },
+      {
+        "title": "Tomohiro Ishii vs Kenny Omega (NJPW Wrestling Dontaku 2017)",
+        "url": "https://www.dailymotion.com/video/xbru4r6",
+        "platform": "dailymotion",
+        "videoId": "xbru4r6",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1877,
+        "scope": "match"
+      },
+      {
+        "title": "Tomohiro Ishii vs Tetsuya Naito (NJPW Wrestling Dontaku 2016)",
+        "url": "https://www.dailymotion.com/video/xbru41y",
+        "platform": "dailymotion",
+        "videoId": "xbru41y",
+        "origin": "Dailymotion braunnnie",
+        "duration": 3601,
+        "scope": "match"
+      },
+      {
+        "title": "Tomohiro Ishii vs Tomoaki Honma (NJPW Wrestling Dontaku 2014)",
+        "url": "https://www.dailymotion.com/video/xbru3ka",
+        "platform": "dailymotion",
+        "videoId": "xbru3ka",
+        "origin": "Dailymotion braunnnie",
+        "duration": 982,
+        "scope": "match"
+      },
+      {
+        "title": "Kazuchika Okada vs Hirooki Goto (NJPW 40th Anniversary ~ Wrestling Dontaku 2012)",
+        "url": "https://www.dailymotion.com/video/xbru2o6",
+        "platform": "dailymotion",
+        "videoId": "xbru2o6",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2870,
+        "scope": "match"
+      },
+      {
+        "title": "Naruki Doi vs Kzy (Dragon Gate Truth Gate 2020 - Tag 4)",
+        "url": "https://www.dailymotion.com/video/xbru16u",
+        "platform": "dailymotion",
+        "videoId": "xbru16u",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2832,
+        "scope": "match"
+      },
+      {
+        "title": "Naruki Doi vs Eita (Dragon Gate Memorial Gate 2020)",
+        "url": "https://www.dailymotion.com/video/xbru0qy",
+        "platform": "dailymotion",
+        "videoId": "xbru0qy",
+        "origin": "Dailymotion braunnnie",
+        "duration": 3453,
+        "scope": "match"
+      },
+      {
+        "title": "Kzy vs Kota Minoura (DG King Of Gate 2021 - Tag 13)",
+        "url": "https://www.dailymotion.com/video/xbrtzya",
+        "platform": "dailymotion",
+        "videoId": "xbrtzya",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1871,
+        "scope": "match"
+      },
+      {
+        "title": "Ryoya Tanaka vs Homare (DG Kobe Pro-Wrestling Festival 2026)",
+        "url": "https://www.dailymotion.com/video/xbrtzmu",
+        "platform": "dailymotion",
+        "videoId": "xbrtzmu",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1862,
+        "scope": "match"
+      },
+      {
+        "title": "Madoka Kikuta vs Kzy (DG Kobe Pro-Wrestling Festival 2026)",
+        "url": "https://www.dailymotion.com/video/xbrtz7q",
+        "platform": "dailymotion",
+        "videoId": "xbrtz7q",
+        "origin": "Dailymotion braunnnie",
+        "duration": 3597,
+        "scope": "match"
+      },
+      {
+        "title": "Z-Brats (Homare, ISHIN & Yoshiki Kato) vs Bendito, Flamita & Luis Mante vs Love And Peace (JACKY KAMEI, Mochizuki Jr. & Riiita) (DG Kobe Pro-Wrestling Festival 2025)",
+        "url": "https://www.dailymotion.com/video/xbrtykq",
+        "platform": "dailymotion",
+        "videoId": "xbrtykq",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1868,
+        "scope": "match"
+      },
+      {
+        "title": "YAMATO vs Shun Skywalker (DG Kobe Pro-Wrestling Festival 2025)",
+        "url": "https://www.dailymotion.com/video/xbrtxy6",
+        "platform": "dailymotion",
+        "videoId": "xbrtxy6",
+        "origin": "Dailymotion braunnnie",
+        "duration": 3194,
+        "scope": "match"
+      },
+      {
+        "title": "Dragon Kid vs Ultimo Dragon vs Diamante vs Shun Skywalker vs Strong Machine J (DG Kobe Pro-Wrestling Festival 2023)",
+        "url": "https://www.dailymotion.com/video/xbrtwye",
+        "platform": "dailymotion",
+        "videoId": "xbrtwye",
+        "origin": "Dailymotion braunnnie",
+        "duration": 3967,
+        "scope": "match"
+      },
+      {
+        "title": "Not Hug (Dragon Kid & Naruki Doi) vs Natural Vibes (Flamita & Kzy) vs Z-Brats (Jason Lee & Shun Skywalker) vs Big Hug (Jacky Kamei & Luis Mante) (DG Kobe Pro-Wrestling Festival 2024)",
+        "url": "https://www.dailymotion.com/video/xbrtxfq",
+        "platform": "dailymotion",
+        "videoId": "xbrtxfq",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2219,
+        "scope": "match"
+      },
+      {
+        "title": "Shun Skywalker vs Kzy (DG Kobe Pro-Wrestling Festival 2021 - Tag 1)",
+        "url": "https://www.dailymotion.com/video/xbrlx26",
+        "platform": "dailymotion",
+        "videoId": "xbrlx26",
+        "origin": "Dailymotion braunnnie",
+        "duration": 3054,
+        "scope": "match"
+      },
+      {
+        "title": "DoiYoshi (Masato Yoshino & Naruki Doi) vs R.E.D. (BxB Hulk & Eita) (DG Kobe Pro-Wrestling Festival 2021 - Tag 2 Speed Star Final)",
+        "url": "https://www.dailymotion.com/video/xbrlwae",
+        "platform": "dailymotion",
+        "videoId": "xbrlwae",
+        "origin": "Dailymotion braunnnie",
+        "duration": 5737,
+        "scope": "match"
+      },
+      {
+        "title": "Shun Skywalker vs YAMATO (DG Kobe Pro-Wrestling Festival 2021 - Tag 2 Speed Star Final)",
+        "url": "https://www.dailymotion.com/video/xbrlwsu",
+        "platform": "dailymotion",
+        "videoId": "xbrlwsu",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2121,
+        "scope": "match"
+      },
+      {
+        "title": "Yuki Yoshioka vs Kota Minoura (Dragon Gate Kobe Pro Wrestling Festival 2022)",
+        "url": "https://www.dailymotion.com/video/xbrluy2",
+        "platform": "dailymotion",
+        "videoId": "xbrluy2",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1153,
+        "scope": "match"
+      },
+      {
+        "title": "PAC vs Ben-K (Dragon Gate Kobe Pro-Wrestling Festival 2019)",
+        "url": "https://www.dailymotion.com/video/xbrlu1q",
+        "platform": "dailymotion",
+        "videoId": "xbrlu1q",
+        "origin": "Dailymotion braunnnie",
+        "duration": 3225,
+        "scope": "match"
+      },
+      {
+        "title": "Tribe Vanguard (KAI & YAMATO) vs Kaito Ishida & Naruki Doi vs R.E.D. (Big R Shimizu & Eita) (Dragon Gate Kobe Pro-Wrestling Festival 2019)",
+        "url": "https://www.dailymotion.com/video/xbrluhi",
+        "platform": "dailymotion",
+        "videoId": "xbrluhi",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2361,
+        "scope": "match"
+      },
+      {
+        "title": "Kzy vs Shun Skywalker (Dragon Gate Kobe Pro-Wrestling Festival 2019)",
+        "url": "https://www.dailymotion.com/video/xbrlur6",
+        "platform": "dailymotion",
+        "videoId": "xbrlur6",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1059,
+        "scope": "match"
+      },
+      {
+        "title": "Big Ben (Ben-K & Big R Shimizu) vs Tribe Vanguard (BxB Hulk & YAMATO) (Dragon Gate Kobe Pro-Wrestling Festival 2018)",
+        "url": "https://www.dailymotion.com/video/xbrltmi",
+        "platform": "dailymotion",
+        "videoId": "xbrltmi",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2038,
+        "scope": "match"
+      },
+      {
+        "title": "Over Generation (CIMA & Dragon Kid) vs DoiYoshi (Masato Yoshino & Naruki Doi) (Dragon Gate Kobe Pro-Wrestling Festival 2017)",
+        "url": "https://www.dailymotion.com/video/xbrltam",
+        "platform": "dailymotion",
+        "videoId": "xbrltam",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1580,
+        "scope": "match"
       }
     ]
   },
-  "profileCursor": 40,
+  "profileCursor": 41,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -41749,6 +42263,868 @@
           "scope": "unknown"
         }
       ]
+    },
+    "ROH Final Battle: Doomsday 2012-12-16": {
+      "at": 1798075942.57726,
+      "items": [
+        {
+          "title": "ROH Final Battle 2026 Predictions",
+          "url": "https://www.dailymotion.com/video/xc2e6xy",
+          "platform": "dailymotion",
+          "videoId": "xc2e6xy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 368,
+          "scope": "unknown"
+        },
+        {
+          "title": "ROH: Final Battle Bande-annonce (EN)",
+          "url": "https://www.dailymotion.com/video/x8fyviq",
+          "platform": "dailymotion",
+          "videoId": "x8fyviq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 30,
+          "scope": "unknown"
+        },
+        {
+          "title": "ROH Final Battle 2026 Match Card Predictions",
+          "url": "https://www.dailymotion.com/video/xc12vk2",
+          "platform": "dailymotion",
+          "videoId": "xc12vk2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 184,
+          "scope": "unknown"
+        },
+        {
+          "title": "Avengers Doomsday Sentry Final Battle LEAKED",
+          "url": "https://www.dailymotion.com/video/xbjy77m",
+          "platform": "dailymotion",
+          "videoId": "xbjy77m",
+          "origin": "Dailymotion pesquisa",
+          "duration": 685,
+          "scope": "unknown"
+        },
+        {
+          "title": "2012 Sebring 12 Hours Epic GT Battle Final Laps",
+          "url": "https://www.dailymotion.com/video/x1dg9ht",
+          "platform": "dailymotion",
+          "videoId": "x1dg9ht",
+          "origin": "Dailymotion pesquisa",
+          "duration": 300,
+          "scope": "unknown"
+        },
+        {
+          "title": "Final WOA Metal Battle Spain 2012 - Absentia",
+          "url": "https://www.dailymotion.com/video/xqokob",
+          "platform": "dailymotion",
+          "videoId": "xqokob",
+          "origin": "Dailymotion pesquisa",
+          "duration": 579,
+          "scope": "unknown"
+        },
+        {
+          "title": "White Tiger (2012) - Info, Ambush, & Final Battle Scenes",
+          "url": "https://www.dailymotion.com/video/x50jbly",
+          "platform": "dailymotion",
+          "videoId": "x50jbly",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2187,
+          "scope": "unknown"
+        },
+        {
+          "title": "Peter Parker’s Emotional Death Scene | Avengers: Doomsday (2026) Final Battle | Marvel Tribute",
+          "url": "https://www.dailymotion.com/video/x9sv74o",
+          "platform": "dailymotion",
+          "videoId": "x9sv74o",
+          "origin": "Dailymotion pesquisa",
+          "duration": 86,
+          "scope": "unknown"
+        },
+        {
+          "title": "Beatbox Battle World Championship (2012 - Final) Skiller VS Alem",
+          "url": "https://www.dailymotion.com/video/x1713v9",
+          "platform": "dailymotion",
+          "videoId": "x1713v9",
+          "origin": "Dailymotion pesquisa",
+          "duration": 499,
+          "scope": "match"
+        },
+        {
+          "title": "2012 European Rowing Championships - Men’s Four (M4-)",
+          "url": "https://www.dailymotion.com/video/x83savq",
+          "platform": "dailymotion",
+          "videoId": "x83savq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 442,
+          "scope": "unknown"
+        },
+        {
+          "title": "[GUNSHIP BATTLE] Episode 12 Final Mission - A Heros Way",
+          "url": "https://www.dailymotion.com/video/x6i4y5h",
+          "platform": "dailymotion",
+          "videoId": "x6i4y5h",
+          "origin": "Dailymotion pesquisa",
+          "duration": 685,
+          "scope": "unknown"
+        },
+        {
+          "title": "Battle Through The Heaven Season 3 Episode 12 Final",
+          "url": "https://www.dailymotion.com/video/x81bw7k",
+          "platform": "dailymotion",
+          "videoId": "x81bw7k",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1412,
+          "scope": "unknown"
+        },
+        {
+          "title": "Final battle théâtre",
+          "url": "https://www.dailymotion.com/video/x5bn3a",
+          "platform": "dailymotion",
+          "videoId": "x5bn3a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 31,
+          "scope": "unknown"
+        },
+        {
+          "title": "Breakdance Final BATTLE 2012 USA vs Jinjo Crew KOREA _ R16 bboy",
+          "url": "https://www.dailymotion.com/video/x122t10",
+          "platform": "dailymotion",
+          "videoId": "x122t10",
+          "origin": "Dailymotion pesquisa",
+          "duration": 796,
+          "scope": "match"
+        },
+        {
+          "title": "The battle begins for a place in Euro 2012's final",
+          "url": "https://www.dailymotion.com/video/xrqq04",
+          "platform": "dailymotion",
+          "videoId": "xrqq04",
+          "origin": "Dailymotion pesquisa",
+          "duration": 110,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "ROH Glory By Honor XI: The Unbreakable Hope 2012-10-13": {
+      "at": 1798075942.57726,
+      "items": [
+        {
+          "title": "Shagun Khera - Men of Honor...",
+          "url": "https://www.dailymotion.com/video/x29lqr4",
+          "platform": "dailymotion",
+          "videoId": "x29lqr4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 97,
+          "scope": "unknown"
+        },
+        {
+          "title": "N. Korean leader Kim Jong-un to receive guard of honor from S. Korea's armed forces",
+          "url": "https://www.dailymotion.com/video/x6ifgfc",
+          "platform": "dailymotion",
+          "videoId": "x6ifgfc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 135,
+          "scope": "unknown"
+        },
+        {
+          "title": "John Greenleaf Whittier - Ichabod",
+          "url": "https://www.dailymotion.com/video/x29j4sq",
+          "platform": "dailymotion",
+          "videoId": "x29j4sq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 102,
+          "scope": "unknown"
+        },
+        {
+          "title": "The Florida Panthers Hope To Make the Playoffs",
+          "url": "https://www.dailymotion.com/video/x6ln2dr",
+          "platform": "dailymotion",
+          "videoId": "x6ln2dr",
+          "origin": "Dailymotion pesquisa",
+          "duration": 624,
+          "scope": "unknown"
+        },
+        {
+          "title": "N. Korea celebrates 70th anniversary of regime's foundation",
+          "url": "https://www.dailymotion.com/video/x6tbuzo",
+          "platform": "dailymotion",
+          "videoId": "x6tbuzo",
+          "origin": "Dailymotion pesquisa",
+          "duration": 176,
+          "scope": "unknown"
+        },
+        {
+          "title": "10 LAZY BEAUTY HACKS THAT WORK  TRIED AND TESTED",
+          "url": "https://www.dailymotion.com/video/x6hblzm",
+          "platform": "dailymotion",
+          "videoId": "x6hblzm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 516,
+          "scope": "unknown"
+        },
+        {
+          "title": "6-PACK vs SUIT_ Kissing Strangers!! (Social Experiment)",
+          "url": "https://www.dailymotion.com/video/x899hsj",
+          "platform": "dailymotion",
+          "videoId": "x899hsj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 516,
+          "scope": "match"
+        },
+        {
+          "title": "INSANE UNDERWEAR SHOOT + MALE MODEL WORKOUT!",
+          "url": "https://www.dailymotion.com/video/x899ki6",
+          "platform": "dailymotion",
+          "videoId": "x899ki6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 403,
+          "scope": "unknown"
+        },
+        {
+          "title": "MODEL VS BODYBUILDER! Who gets the Ladies _Boys_!",
+          "url": "https://www.dailymotion.com/video/x899ew8",
+          "platform": "dailymotion",
+          "videoId": "x899ew8",
+          "origin": "Dailymotion pesquisa",
+          "duration": 562,
+          "scope": "match"
+        },
+        {
+          "title": "SNEAKING into Berlin Fashion Week wearing HIGH HEELS!!",
+          "url": "https://www.dailymotion.com/video/x899ifg",
+          "platform": "dailymotion",
+          "videoId": "x899ifg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 521,
+          "scope": "unknown"
+        },
+        {
+          "title": "Hitchhiking in my Underwear!! (SOCIAL EXPERIMENT)",
+          "url": "https://www.dailymotion.com/video/x899fh8",
+          "platform": "dailymotion",
+          "videoId": "x899fh8",
+          "origin": "Dailymotion pesquisa",
+          "duration": 528,
+          "scope": "unknown"
+        },
+        {
+          "title": "FACE vs BODY! Asking Strangers to Rate me!  What do Girls REALLY want_! (SOCIAL EXPERIMENT)",
+          "url": "https://www.dailymotion.com/video/x899j5a",
+          "platform": "dailymotion",
+          "videoId": "x899j5a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 565,
+          "scope": "match"
+        },
+        {
+          "title": "KISSING STRANGERS",
+          "url": "https://www.dailymotion.com/video/x894y3j",
+          "platform": "dailymotion",
+          "videoId": "x894y3j",
+          "origin": "Dailymotion pesquisa",
+          "duration": 457,
+          "scope": "unknown"
+        },
+        {
+          "title": "What Straight Guys do for Money...",
+          "url": "https://www.dailymotion.com/video/x894vl2",
+          "platform": "dailymotion",
+          "videoId": "x894vl2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 519,
+          "scope": "unknown"
+        },
+        {
+          "title": "Sorta Straight...",
+          "url": "https://www.dailymotion.com/video/x892325",
+          "platform": "dailymotion",
+          "videoId": "x892325",
+          "origin": "Dailymotion pesquisa",
+          "duration": 528,
+          "scope": "unknown"
+        },
+        {
+          "title": "Picking up Gay Men in West Hollywood… (Social Experiment)",
+          "url": "https://www.dailymotion.com/video/x8966lf",
+          "platform": "dailymotion",
+          "videoId": "x8966lf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 414,
+          "scope": "unknown"
+        },
+        {
+          "title": "2022 remake dishonored death of outsider gameplay",
+          "url": "https://www.dailymotion.com/video/x89th2u",
+          "platform": "dailymotion",
+          "videoId": "x89th2u",
+          "origin": "Dailymotion pesquisa",
+          "duration": 5,
+          "scope": "unknown"
+        },
+        {
+          "title": "Top 10 Hottest Female Celebrities In The World",
+          "url": "https://www.dailymotion.com/video/x891eey",
+          "platform": "dailymotion",
+          "videoId": "x891eey",
+          "origin": "Dailymotion pesquisa",
+          "duration": 298,
+          "scope": "unknown"
+        },
+        {
+          "title": "Mario Adrion: Katy Perry Challenges Shirtless Model To A WALK-OFF! All Hell Breaks Loose!",
+          "url": "https://www.dailymotion.com/video/x8922mj",
+          "platform": "dailymotion",
+          "videoId": "x8922mj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 249,
+          "scope": "unknown"
+        },
+        {
+          "title": "What DRUNK MEN do for $1... (Social Experiment)",
+          "url": "https://www.dailymotion.com/video/x8969lk",
+          "platform": "dailymotion",
+          "videoId": "x8969lk",
+          "origin": "Dailymotion pesquisa",
+          "duration": 515,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "ROH Death Before Dishonor X: State of Emergency 2012-09-15": {
+      "at": 1798075942.57726,
+      "items": [
+        {
+          "title": "Duterte: No state of emergency after deadly Sulu clash",
+          "url": "https://www.dailymotion.com/video/x5y3rzx",
+          "platform": "dailymotion",
+          "videoId": "x5y3rzx",
+          "origin": "Dailymotion pesquisa",
+          "duration": 48,
+          "scope": "unknown"
+        },
+        {
+          "title": "Over 20,000 flee wildfires as British Columbia declares state of emergency",
+          "url": "https://www.dailymotion.com/video/xaw8deq",
+          "platform": "dailymotion",
+          "videoId": "xaw8deq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 43,
+          "scope": "unknown"
+        },
+        {
+          "title": "Over 20,000 flee wildfires as British Columbia declares state of emergency",
+          "url": "https://www.dailymotion.com/video/xaw8cp2",
+          "platform": "dailymotion",
+          "videoId": "xaw8cp2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 43,
+          "scope": "unknown"
+        },
+        {
+          "title": "Malacañang releases guidelines on the implementation of State of National Emergency",
+          "url": "https://www.dailymotion.com/video/x524l3a",
+          "platform": "dailymotion",
+          "videoId": "x524l3a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 145,
+          "scope": "unknown"
+        },
+        {
+          "title": "Violence erupts in Baltimore over death of Freddie Gray",
+          "url": "https://www.dailymotion.com/video/x2o8bx4",
+          "platform": "dailymotion",
+          "videoId": "x2o8bx4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 69,
+          "scope": "unknown"
+        },
+        {
+          "title": "Hurricane Ida wreaks havoc in Northeast US; ED grills actor Rakul Preet Singh in drugs case; more",
+          "url": "https://www.dailymotion.com/video/x83xf7x",
+          "platform": "dailymotion",
+          "videoId": "x83xf7x",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1847,
+          "scope": "unknown"
+        },
+        {
+          "title": "Police mingle with protesters in MO",
+          "url": "https://www.dailymotion.com/video/x23vx4o",
+          "platform": "dailymotion",
+          "videoId": "x23vx4o",
+          "origin": "Dailymotion pesquisa",
+          "duration": 47,
+          "scope": "unknown"
+        },
+        {
+          "title": "Rajasthan Government Seals Borders For A Week As Coronavirus Cases Continue To Rise In The State",
+          "url": "https://www.dailymotion.com/video/x7x8t97",
+          "platform": "dailymotion",
+          "videoId": "x7x8t97",
+          "origin": "Dailymotion pesquisa",
+          "duration": 117,
+          "scope": "unknown"
+        },
+        {
+          "title": "WHO declares COVID-19 a pandemic, death toll in Italy surpasses 800",
+          "url": "https://www.dailymotion.com/video/x7snnsy",
+          "platform": "dailymotion",
+          "videoId": "x7snnsy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 106,
+          "scope": "unknown"
+        },
+        {
+          "title": "Willian Onzi's Fatal Crash @ Circuito Vitacir Paludo 2012",
+          "url": "https://www.dailymotion.com/video/x8psfsg",
+          "platform": "dailymotion",
+          "videoId": "x8psfsg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 71,
+          "scope": "unknown"
+        },
+        {
+          "title": "60 Dead in Colombia Mudslide",
+          "url": "https://www.dailymotion.com/video/x2qpsj5",
+          "platform": "dailymotion",
+          "videoId": "x2qpsj5",
+          "origin": "Dailymotion pesquisa",
+          "duration": 81,
+          "scope": "unknown"
+        },
+        {
+          "title": "Headlines | ARYNews | 2000 | 10 September 2018",
+          "url": "https://www.dailymotion.com/video/x6tepjt",
+          "platform": "dailymotion",
+          "videoId": "x6tepjt",
+          "origin": "Dailymotion pesquisa",
+          "duration": 129,
+          "scope": "unknown"
+        },
+        {
+          "title": "Biden Heads to Maui In Wake of Deadly Wildfire",
+          "url": "https://www.dailymotion.com/video/x8ne2hr",
+          "platform": "dailymotion",
+          "videoId": "x8ne2hr",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        },
+        {
+          "title": "Washington mudslide: 14 confirmed dead, as many as 176 may be missing",
+          "url": "https://www.dailymotion.com/video/x2pza0f",
+          "platform": "dailymotion",
+          "videoId": "x2pza0f",
+          "origin": "Dailymotion pesquisa",
+          "duration": 83,
+          "scope": "unknown"
+        },
+        {
+          "title": "One killed in Nigerian tanker explosion",
+          "url": "https://www.dailymotion.com/video/xwoiz3",
+          "platform": "dailymotion",
+          "videoId": "xwoiz3",
+          "origin": "Dailymotion pesquisa",
+          "duration": 65,
+          "scope": "unknown"
+        },
+        {
+          "title": "Chinese premier pledges all-out effort to rescue quake victims",
+          "url": "https://www.dailymotion.com/video/xz6ce0",
+          "platform": "dailymotion",
+          "videoId": "xz6ce0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 72,
+          "scope": "unknown"
+        },
+        {
+          "title": "WHO gets SOS call by USA and Mexico over cosmetic surgery-linked fungal outbreak |Oneindia News",
+          "url": "https://www.dailymotion.com/video/x8laqcg",
+          "platform": "dailymotion",
+          "videoId": "x8laqcg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 181,
+          "scope": "unknown"
+        },
+        {
+          "title": "Colombia's Strongest Earthquake This Century 7.4 Magnitude",
+          "url": "https://www.dailymotion.com/video/xaxiz4u",
+          "platform": "dailymotion",
+          "videoId": "xaxiz4u",
+          "origin": "Dailymotion pesquisa",
+          "duration": 314,
+          "scope": "unknown"
+        },
+        {
+          "title": "What Next After 12 Days? தப்புமா Chennai? #12dayslockdown | Elangovan Explains",
+          "url": "https://www.dailymotion.com/video/x7x0g5j",
+          "platform": "dailymotion",
+          "videoId": "x7x0g5j",
+          "origin": "Dailymotion pesquisa",
+          "duration": 830,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "ROH Boiling Point 2012-08-11": {
+      "at": 1798075942.57726,
+      "items": [
+        {
+          "title": "SCRAT - SURPRISE - ICE AGE 6 - BOILING POINT - THE HERD IS BACK - 11 - ENG - AI",
+          "url": "https://www.dailymotion.com/video/xc17i4a",
+          "platform": "dailymotion",
+          "videoId": "xc17i4a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 167,
+          "scope": "unknown"
+        },
+        {
+          "title": "sdelka-2012-11-08",
+          "url": "https://www.dailymotion.com/video/xuy8cs",
+          "platform": "dailymotion",
+          "videoId": "xuy8cs",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2781,
+          "scope": "unknown"
+        },
+        {
+          "title": "Stream Leads 08/11/2012",
+          "url": "https://www.dailymotion.com/video/xv3a44",
+          "platform": "dailymotion",
+          "videoId": "xv3a44",
+          "origin": "Dailymotion pesquisa",
+          "duration": 108,
+          "scope": "unknown"
+        },
+        {
+          "title": "VIREVOLTE 11/08/2012 14H",
+          "url": "https://www.dailymotion.com/video/xt2r03",
+          "platform": "dailymotion",
+          "videoId": "xt2r03",
+          "origin": "Dailymotion pesquisa",
+          "duration": 28,
+          "scope": "unknown"
+        },
+        {
+          "title": "ESPACE CLUBS : JEU 08/11/2012",
+          "url": "https://www.dailymotion.com/video/xuy98o",
+          "platform": "dailymotion",
+          "videoId": "xuy98o",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1220,
+          "scope": "unknown"
+        },
+        {
+          "title": "ZAPPING TÉLÉ DU 08/11/2012",
+          "url": "https://www.dailymotion.com/video/xuy3og",
+          "platform": "dailymotion",
+          "videoId": "xuy3og",
+          "origin": "Dailymotion pesquisa",
+          "duration": 171,
+          "scope": "unknown"
+        },
+        {
+          "title": "ZAPPING ACTU DU 08/11/2012",
+          "url": "https://www.dailymotion.com/video/xuxzsb",
+          "platform": "dailymotion",
+          "videoId": "xuxzsb",
+          "origin": "Dailymotion pesquisa",
+          "duration": 155,
+          "scope": "unknown"
+        },
+        {
+          "title": "Journal TV du 08/11/2012",
+          "url": "https://www.dailymotion.com/video/xzxh5o",
+          "platform": "dailymotion",
+          "videoId": "xzxh5o",
+          "origin": "Dailymotion pesquisa",
+          "duration": 178,
+          "scope": "unknown"
+        },
+        {
+          "title": "08 11 2012 Quinta Feira COMPLETO",
+          "url": "https://www.dailymotion.com/video/x1dmoli",
+          "platform": "dailymotion",
+          "videoId": "x1dmoli",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2118,
+          "scope": "unknown"
+        },
+        {
+          "title": "JOURNAL : journal du 08/11/2012",
+          "url": "https://www.dailymotion.com/video/x6h9g3e",
+          "platform": "dailymotion",
+          "videoId": "x6h9g3e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 778,
+          "scope": "unknown"
+        },
+        {
+          "title": "TEDS 2012 11 08 Monologue Dance",
+          "url": "https://www.dailymotion.com/video/xuybto",
+          "platform": "dailymotion",
+          "videoId": "xuybto",
+          "origin": "Dailymotion pesquisa",
+          "duration": 692,
+          "scope": "unknown"
+        },
+        {
+          "title": "Você Decide 2012: Sabatinas - Adailton Marques - 11/08/2012",
+          "url": "https://www.dailymotion.com/video/xsrcnp",
+          "platform": "dailymotion",
+          "videoId": "xsrcnp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1085,
+          "scope": "unknown"
+        },
+        {
+          "title": "Point presse de Nathalie Kosciusko-Morizet - 11 avril 2012",
+          "url": "https://www.dailymotion.com/video/xq34o1",
+          "platform": "dailymotion",
+          "videoId": "xq34o1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 470,
+          "scope": "unknown"
+        },
+        {
+          "title": "SC Bastia : Le point presse du 11 septembre 2012",
+          "url": "https://www.dailymotion.com/video/xtgoaw",
+          "platform": "dailymotion",
+          "videoId": "xtgoaw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 754,
+          "scope": "unknown"
+        },
+        {
+          "title": "Point presse avant match - Montpellier / Cesson - 28/11/2012",
+          "url": "https://www.dailymotion.com/video/xvgz2f",
+          "platform": "dailymotion",
+          "videoId": "xvgz2f",
+          "origin": "Dailymotion pesquisa",
+          "duration": 136,
+          "scope": "unknown"
+        },
+        {
+          "title": "Point presse de Nathalie Kosciusko-Morizet - 11 avril 2012",
+          "url": "https://www.dailymotion.com/video/x4yisfq",
+          "platform": "dailymotion",
+          "videoId": "x4yisfq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 470,
+          "scope": "unknown"
+        },
+        {
+          "title": "video 2012 08 30 19 22 11",
+          "url": "https://www.dailymotion.com/video/x4ny4rm",
+          "platform": "dailymotion",
+          "videoId": "x4ny4rm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 28,
+          "scope": "unknown"
+        },
+        {
+          "title": "video 2012 08 11 07 00 51",
+          "url": "https://www.dailymotion.com/video/x36by0g",
+          "platform": "dailymotion",
+          "videoId": "x36by0g",
+          "origin": "Dailymotion pesquisa",
+          "duration": 10,
+          "scope": "unknown"
+        },
+        {
+          "title": "video 2012 08 30 19 22 11",
+          "url": "https://www.dailymotion.com/video/x4iviff",
+          "platform": "dailymotion",
+          "videoId": "x4iviff",
+          "origin": "Dailymotion pesquisa",
+          "duration": 28,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "ROH Best in the World: Hostage Crisis 2012-06-24": {
+      "at": 1798075942.57726,
+      "items": [
+        {
+          "title": "In 60 Seconds: Mali Hostage Crisis: 80 Hostages Freed",
+          "url": "https://www.dailymotion.com/video/x3eqlsc",
+          "platform": "dailymotion",
+          "videoId": "x3eqlsc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 83,
+          "scope": "unknown"
+        },
+        {
+          "title": "Istanbul hostage crisis ends in deadly shootout",
+          "url": "https://www.dailymotion.com/video/x2lb203",
+          "platform": "dailymotion",
+          "videoId": "x2lb203",
+          "origin": "Dailymotion pesquisa",
+          "duration": 40,
+          "scope": "unknown"
+        },
+        {
+          "title": "water crisis in the world",
+          "url": "https://www.dailymotion.com/video/x6ep44f",
+          "platform": "dailymotion",
+          "videoId": "x6ep44f",
+          "origin": "Dailymotion pesquisa",
+          "duration": 81,
+          "scope": "unknown"
+        },
+        {
+          "title": "Manila hostage crisis haunts PNoy in Indonesia",
+          "url": "https://www.dailymotion.com/video/x2s1cz1",
+          "platform": "dailymotion",
+          "videoId": "x2s1cz1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 182,
+          "scope": "unknown"
+        },
+        {
+          "title": "Deadly hostage crisis in Iraq shopping center",
+          "url": "https://www.dailymotion.com/video/x180hgv",
+          "platform": "dailymotion",
+          "videoId": "x180hgv",
+          "origin": "Dailymotion pesquisa",
+          "duration": 72,
+          "scope": "unknown"
+        },
+        {
+          "title": "Philippine hostage crisis lingers",
+          "url": "https://www.dailymotion.com/video/x14oi04",
+          "platform": "dailymotion",
+          "videoId": "x14oi04",
+          "origin": "Dailymotion pesquisa",
+          "duration": 140,
+          "scope": "unknown"
+        },
+        {
+          "title": "Student kills two in Moscow school hostage crisis",
+          "url": "https://www.dailymotion.com/video/x1b20q4",
+          "platform": "dailymotion",
+          "videoId": "x1b20q4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 61,
+          "scope": "unknown"
+        },
+        {
+          "title": "Invisible Iceberg: The 1979 Iran Hostage Crisis",
+          "url": "https://www.dailymotion.com/video/x9b4m3m",
+          "platform": "dailymotion",
+          "videoId": "x9b4m3m",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1201,
+          "scope": "unknown"
+        },
+        {
+          "title": "Summit Hostage Crisis! ⚠️🌍 Cobra Takes Over the World Leaders | G.I. Joe: Retaliation",
+          "url": "https://www.dailymotion.com/video/xbldnbu",
+          "platform": "dailymotion",
+          "videoId": "xbldnbu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 243,
+          "scope": "unknown"
+        },
+        {
+          "title": "Media News Intrests: Hostage Crisis",
+          "url": "https://www.dailymotion.com/video/x4h8gk",
+          "platform": "dailymotion",
+          "videoId": "x4h8gk",
+          "origin": "Dailymotion pesquisa",
+          "duration": 175,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lego SWAT Sniper - Hostage Crisis",
+          "url": "https://www.dailymotion.com/video/x5yzhar",
+          "platform": "dailymotion",
+          "videoId": "x5yzhar",
+          "origin": "Dailymotion pesquisa",
+          "duration": 268,
+          "scope": "unknown"
+        },
+        {
+          "title": "Fears death toll to rise in Algerian hostage crisis",
+          "url": "https://www.dailymotion.com/video/xwxar1",
+          "platform": "dailymotion",
+          "videoId": "xwxar1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 35,
+          "scope": "unknown"
+        },
+        {
+          "title": "TRT World - World in Focus: The Greek Debt Crisis",
+          "url": "https://www.dailymotion.com/video/x56luhm",
+          "platform": "dailymotion",
+          "videoId": "x56luhm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 192,
+          "scope": "unknown"
+        },
+        {
+          "title": "IN THE WORLD PAPERS - 'Obama orders hostage policy review'",
+          "url": "https://www.dailymotion.com/video/x2ahk8a",
+          "platform": "dailymotion",
+          "videoId": "x2ahk8a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 388,
+          "scope": "unknown"
+        },
+        {
+          "title": "Bihar hostage crisis: Negotiation an option?",
+          "url": "https://www.dailymotion.com/video/xeo9c3",
+          "platform": "dailymotion",
+          "videoId": "xeo9c3",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1952,
+          "scope": "unknown"
+        },
+        {
+          "title": "Tourists still try to enjoy in RP after hostage crisis",
+          "url": "https://www.dailymotion.com/video/x7g5uis",
+          "platform": "dailymotion",
+          "videoId": "x7g5uis",
+          "origin": "Dailymotion pesquisa",
+          "duration": 118,
+          "scope": "unknown"
+        },
+        {
+          "title": "IIRC: At least 10 in hostage crisis may be charged",
+          "url": "https://www.dailymotion.com/video/x7g5to7",
+          "platform": "dailymotion",
+          "videoId": "x7g5to7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 206,
+          "scope": "unknown"
+        },
+        {
+          "title": "Hostage crisis in Gurdaspur, MM Khajuria speaks exclusively on NewsX",
+          "url": "https://www.dailymotion.com/video/x73cmfn",
+          "platform": "dailymotion",
+          "videoId": "x73cmfn",
+          "origin": "Dailymotion pesquisa",
+          "duration": 297,
+          "scope": "unknown"
+        },
+        {
+          "title": "Survivors of the Algerian hostage crisis tales of escape",
+          "url": "https://www.dailymotion.com/video/xwy3ry",
+          "platform": "dailymotion",
+          "videoId": "xwy3ry",
+          "origin": "Dailymotion pesquisa",
+          "duration": 94,
+          "scope": "unknown"
+        },
+        {
+          "title": "Terror attack: Hostage crisis at the Lindt cafe, Sydney",
+          "url": "https://www.dailymotion.com/video/x55vo7z",
+          "platform": "dailymotion",
+          "videoId": "x55vo7z",
+          "origin": "Dailymotion pesquisa",
+          "duration": 133,
+          "scope": "unknown"
+        }
+      ]
     }
   },
   "dailySearchCursor": {
@@ -41790,846 +43166,10 @@
     "roh|2008": 0,
     "roh|2009": 0,
     "roh|2010": 0,
-    "roh|2011": 0
+    "roh|2011": 0,
+    "roh|2012": 5
   },
   "individualCandidates": [
-    {
-      "title": "Utami Hayashishita vs. Takumi Iroha [MARIGOLD World & GHC Women's Title] (2025.07.16)",
-      "url": "https://www.dailymotion.com/video/x9qlogy",
-      "platform": "dailymotion",
-      "videoId": "x9qlogy",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 4491,
-      "scope": "match"
-    },
-    {
-      "title": "Luis Mante, Flamita, Bendito vs. KAI, ISHIN, Yoshiki Kato [Open The Triangle Gate Ladder] (DRAGONGATE Storm Gate Day 1 / 2025.09.04)",
-      "url": "https://www.dailymotion.com/video/x9qjl3u",
-      "platform": "dailymotion",
-      "videoId": "x9qjl3u",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 2171,
-      "scope": "match"
-    },
-    {
-      "title": "Ryoya Tanaka vs. JACKY KAMEI [Open The Brave Gate Title] (DRAGONGATE Storm Gate 2025 - Day 1 / 2025.09.04)",
-      "url": "https://www.dailymotion.com/video/x9qjl3w",
-      "platform": "dailymotion",
-      "videoId": "x9qjl3w",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1711,
-      "scope": "match"
-    },
-    {
-      "title": "ISHIN, Yoshiki Kato, Homare vs. Luis Mante, Bendito, Flamita vs. JACKY KAMEI, Riita, Mochizuki Jr [Open The Triangle Gate Title] (DRAGONGATE Kobe Pro-Wrestling Festival 2025.07.13)",
-      "url": "https://www.dailymotion.com/video/x9qfpp6",
-      "platform": "dailymotion",
-      "videoId": "x9qfpp6",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1867,
-      "scope": "match"
-    },
-    {
-      "title": "YAMATO vs. Shun Skywalker [Open The Dream Gate Title] (DRAGONGATE Kobe Pro-Wrestling Festival 2025)",
-      "url": "https://www.dailymotion.com/video/x9qfpp4",
-      "platform": "dailymotion",
-      "videoId": "x9qfpp4",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 2941,
-      "scope": "match"
-    },
-    {
-      "title": "Kota Minoura & Jason Lee vs. Hyo & Ben-K [Open The Twin Gate Title] (DRAGONGATE Kobe Pro-Wrestling Festival 2025.07.13)",
-      "url": "https://www.dailymotion.com/video/x9qfpp0",
-      "platform": "dailymotion",
-      "videoId": "x9qfpp0",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1421,
-      "scope": "match"
-    },
-    {
-      "title": "U-T vs. Ryoya Tanaka [Open The Brave Gate Title] (DRAGONGATE Kobe Pro-Wrestling Festival 2025.07.13)",
-      "url": "https://www.dailymotion.com/video/x9qfpp2",
-      "platform": "dailymotion",
-      "videoId": "x9qfpp2",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1396,
-      "scope": "match"
-    },
-    {
-      "title": "Sareee & Takumi Iroha vs. Saya Kamitani & Natsuko Tora (Sareee-ISM Chapter VIII / 2025.07.14)",
-      "url": "https://www.dailymotion.com/video/x9qfnqs",
-      "platform": "dailymotion",
-      "videoId": "x9qfnqs",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 2940,
-      "scope": "match"
-    },
-    {
-      "title": "Sareee vs. Suzu Suzuki [IWGP Women's Title] (STARDOM TO THE WORLD 2025.09.06)",
-      "url": "https://www.dailymotion.com/video/x9qcon0",
-      "platform": "dailymotion",
-      "videoId": "x9qcon0",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 2060,
-      "scope": "match"
-    },
-    {
-      "title": "Saya Kamitani vs. Bea Priestley [World Of Stardom Title] (STARDOM TO THE WORLD 2025.09.06)",
-      "url": "https://www.dailymotion.com/video/x9qcomw",
-      "platform": "dailymotion",
-      "videoId": "x9qcomw",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 2353,
-      "scope": "match"
-    },
-    {
-      "title": "Starlight Kid vs. Tomoka Inaba [Wonder Of Stardom Title] (STARDOM TO THE WORLD 2025.09.06)",
-      "url": "https://www.dailymotion.com/video/x9qcomy",
-      "platform": "dailymotion",
-      "videoId": "x9qcomy",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 2252,
-      "scope": "match"
-    },
-    {
-      "title": "Naoya Nomura vs. Yuma Aoyagi [AJPW Royal Road Tournament 2025 1st Round] (2025.08.24)",
-      "url": "https://www.dailymotion.com/video/x9q4u4g",
-      "platform": "dailymotion",
-      "videoId": "x9q4u4g",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1228,
-      "scope": "match"
-    },
-    {
-      "title": "Daisuke Sekimoto vs. Naruki Doi [AJPW Royal Road Tournament 2025 1st Round] (2025.08.24)",
-      "url": "https://www.dailymotion.com/video/x9q4u4e",
-      "platform": "dailymotion",
-      "videoId": "x9q4u4e",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 591,
-      "scope": "match"
-    },
-    {
-      "title": "AZM vs. Momo Watanabe [5STAR GP 2025 Final] (STARDOM 2025.08.23)",
-      "url": "https://www.dailymotion.com/video/x9pc8de",
-      "platform": "dailymotion",
-      "videoId": "x9pc8de",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 2196,
-      "scope": "match"
-    },
-    {
-      "title": "Sareee vs. Konami [IWGP Women's Title] (STARDOM 2025.08.23)",
-      "url": "https://www.dailymotion.com/video/x9pc8dc",
-      "platform": "dailymotion",
-      "videoId": "x9pc8dc",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1820,
-      "scope": "match"
-    },
-    {
-      "title": "Hina vs. Ranna Yagami [Future Of Stardom Title] (STARDOM 2025.08.23)",
-      "url": "https://www.dailymotion.com/video/x9pc8da",
-      "platform": "dailymotion",
-      "videoId": "x9pc8da",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1251,
-      "scope": "match"
-    },
-    {
-      "title": "Saori Anou vs. Momo Watanabe [5STAR GP 2025 Semi Final] (STARDOM 2025.08.23)",
-      "url": "https://www.dailymotion.com/video/x9pc8d6",
-      "platform": "dailymotion",
-      "videoId": "x9pc8d6",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1168,
-      "scope": "match"
-    },
-    {
-      "title": "AZM vs. Rina [5STAR GP 2025 Semi Final] (STARDOM 2025.08.23)",
-      "url": "https://www.dailymotion.com/video/x9pc8d8",
-      "platform": "dailymotion",
-      "videoId": "x9pc8d8",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1230,
-      "scope": "match"
-    },
-    {
-      "title": "Aja Kong & Hiroyo Matsumoto vs. Mayumi Ozaki & Saori Anou [Super Plasma Blast Death Match] (ZERO1 Super Fireworks 2020.02.24)",
-      "url": "https://www.dailymotion.com/video/x9pajxe",
-      "platform": "dailymotion",
-      "videoId": "x9pajxe",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 2418,
-      "scope": "match"
-    },
-    {
-      "title": "Hina vs. Sareee [5STAR GP 2025 BLUE STARS-B] (STARDOM 2025.08.03)",
-      "url": "https://www.dailymotion.com/video/x9pach2",
-      "platform": "dailymotion",
-      "videoId": "x9pach2",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1374,
-      "scope": "match"
-    },
-    {
-      "title": "Tomoka Inaba vs. Rina [5STAR GP 2025 RED STARS-B] (STARDOM 2025.08.03)",
-      "url": "https://www.dailymotion.com/video/x9pach6",
-      "platform": "dailymotion",
-      "videoId": "x9pach6",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1196,
-      "scope": "match"
-    },
-    {
-      "title": "Mei Seira vs. Yuna Mizumori [5STAR GP 2025 RED STARS-A] (STARDOM 2025.08.03)",
-      "url": "https://www.dailymotion.com/video/x9pach8",
-      "platform": "dailymotion",
-      "videoId": "x9pach8",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 965,
-      "scope": "match"
-    },
-    {
-      "title": "Suzu Suzuki vs. Momo Watanabe [5STAR GP 2025 BLUE STARS-B] (STARDOM 2025.08.03)",
-      "url": "https://www.dailymotion.com/video/x9pach4",
-      "platform": "dailymotion",
-      "videoId": "x9pach4",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1056,
-      "scope": "match"
-    },
-    {
-      "title": "Saori Anou vs. Ami Sourei [5STAR GP 2025 BLUE STARS-A] (STARDOM 2025.08.03)",
-      "url": "https://www.dailymotion.com/video/x9pach0",
-      "platform": "dailymotion",
-      "videoId": "x9pach0",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1192,
-      "scope": "match"
-    },
-    {
-      "title": "Starlight Kid vs. Sayaka Kurara [5STAR GP 2025 RED STARS-B] (STARDOM 2025.08.03)",
-      "url": "https://www.dailymotion.com/video/x9pacgy",
-      "platform": "dailymotion",
-      "videoId": "x9pacgy",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1011,
-      "scope": "match"
-    },
-    {
-      "title": "Arisa Nakajima vs. Sareee [Beyond The Sea Title] (SEAdLINNNG 8th Anniversary 2023.08.25)",
-      "url": "https://www.dailymotion.com/video/x9p1wso",
-      "platform": "dailymotion",
-      "videoId": "x9p1wso",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 2935,
-      "scope": "match"
-    },
-    {
-      "title": "Starlight Kid vs. AZM [5STAR GP 2025 RED STARS-B] (STARDOM 2025.08.02)",
-      "url": "https://www.dailymotion.com/video/x9p0ru6",
-      "platform": "dailymotion",
-      "videoId": "x9p0ru6",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1537,
-      "scope": "match"
-    },
-    {
-      "title": "Natsuko Tora vs. Rina [5STAR GP 2025 RED STARS-B] (STARDOM 2025.08.02)",
-      "url": "https://www.dailymotion.com/video/x9p0ru4",
-      "platform": "dailymotion",
-      "videoId": "x9p0ru4",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 937,
-      "scope": "match"
-    },
-    {
-      "title": "Mei Seira vs. Hanan [5STAR GP 2025 RED STARS-A] (STARDOM 2025.08.02)",
-      "url": "https://www.dailymotion.com/video/x9oykcw",
-      "platform": "dailymotion",
-      "videoId": "x9oykcw",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1168,
-      "scope": "match"
-    },
-    {
-      "title": "Saya Kamitani vs. Azusa Inaba [5STAR GP 2025 RED STARS-A] (STARDOM 2025.08.02)",
-      "url": "https://www.dailymotion.com/video/x9oykcy",
-      "platform": "dailymotion",
-      "videoId": "x9oykcy",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 779,
-      "scope": "match"
-    },
-    {
-      "title": "Natsupoi vs. Tomoka Inaba [5STAR GP 2025 RED STARS-B] (STARDOM 2025.08.02)",
-      "url": "https://www.dailymotion.com/video/x9oykd0",
-      "platform": "dailymotion",
-      "videoId": "x9oykd0",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 852,
-      "scope": "match"
-    },
-    {
-      "title": "Sareee vs. Ranna Yagami [5STAR GP 2025 BLUE STARS-B] (STARDOM 2025.08.01)",
-      "url": "https://www.dailymotion.com/video/x9oyji4",
-      "platform": "dailymotion",
-      "videoId": "x9oyji4",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 908,
-      "scope": "match"
-    },
-    {
-      "title": "Saya Iida vs. Ami Sourei [5STAR GP 2025 BLUE STARS-A] (STARDOM 2025.08.01)",
-      "url": "https://www.dailymotion.com/video/x9oyji6",
-      "platform": "dailymotion",
-      "videoId": "x9oyji6",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1288,
-      "scope": "match"
-    },
-    {
-      "title": "AZM vs. Tomoka Inaba [5STAR GP 2025 RED STARS-B] (STARDOM 2025.07.30)",
-      "url": "https://www.dailymotion.com/video/x9oyhx4",
-      "platform": "dailymotion",
-      "videoId": "x9oyhx4",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1056,
-      "scope": "match"
-    },
-    {
-      "title": "Sayaka Kurara vs. Rina [5STAR GP 2025 RED STARS-B] (STARDOM 2025.07.30)",
-      "url": "https://www.dailymotion.com/video/x9oyhx6",
-      "platform": "dailymotion",
-      "videoId": "x9oyhx6",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1042,
-      "scope": "match"
-    },
-    {
-      "title": "Natsupoi vs. Natsuko Tora [5STAR GP 2025 RED STARS-B] (STARDOM 2025.07.30)",
-      "url": "https://www.dailymotion.com/video/x9oyhx2",
-      "platform": "dailymotion",
-      "videoId": "x9oyhx2",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1033,
-      "scope": "match"
-    },
-    {
-      "title": "Katsuhiko Nakajima vs. Kento Miyahara [Triple Crown Title] (AJPW MANIAx 2023.12.31)",
-      "url": "https://www.dailymotion.com/video/x9oyhoc",
-      "platform": "dailymotion",
-      "videoId": "x9oyhoc",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 2882,
-      "scope": "match"
-    },
-    {
-      "title": "AKINO vs. Mio Momono [OZ Academy Openweight Title] (The Wizard Of OZ 2024.01.07)",
-      "url": "https://www.dailymotion.com/video/x9oyfv8",
-      "platform": "dailymotion",
-      "videoId": "x9oyfv8",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 2449,
-      "scope": "match"
-    },
-    {
-      "title": "Magnitude Kishiwada vs. Kenichiro Arai [Open The Dream Gate Title] (DRAGONGATE Crown Gate 2005.12.04)",
-      "url": "https://www.dailymotion.com/video/x9orb4a",
-      "platform": "dailymotion",
-      "videoId": "x9orb4a",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1409,
-      "scope": "match"
-    },
-    {
-      "title": "Natsupoi vs. Sayaka Kurara [5STAR GP 2025 RED STARS-B] (STARDOM 2025.07.27)",
-      "url": "https://www.dailymotion.com/video/x9o6cli",
-      "platform": "dailymotion",
-      "videoId": "x9o6cli",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1410,
-      "scope": "match"
-    },
-    {
-      "title": "Sareee vs. Konami [5STAR GP 2025 BLUE STARS-B] (STARDOM 2025.07.27)",
-      "url": "https://www.dailymotion.com/video/x9o6clk",
-      "platform": "dailymotion",
-      "videoId": "x9o6clk",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1211,
-      "scope": "match"
-    },
-    {
-      "title": "Starlight Kid vs. Tomoka Inaba [5STAR GP 2025 RED STARS-B] (STARDOM 2025.07.27)",
-      "url": "https://www.dailymotion.com/video/x9o6cle",
-      "platform": "dailymotion",
-      "videoId": "x9o6cle",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1195,
-      "scope": "match"
-    },
-    {
-      "title": "Saori Anou vs. Saya Iida [5STAR GP 2025 BLUE STARS-A] (STARDOM 2025.07.27)",
-      "url": "https://www.dailymotion.com/video/x9o6clg",
-      "platform": "dailymotion",
-      "videoId": "x9o6clg",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 921,
-      "scope": "match"
-    },
-    {
-      "title": "Hanan & Saya Iida vs. Natsuko Tora & Ruaka [Goddesses Of Stardom Title] (STARDOM 2025.07.24)",
-      "url": "https://www.dailymotion.com/video/x9o64pu",
-      "platform": "dailymotion",
-      "videoId": "x9o64pu",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1875,
-      "scope": "match"
-    },
-    {
-      "title": "AZM vs. Bozilla [Strong Women's Title] (STARDOM 2025.07.24)",
-      "url": "https://www.dailymotion.com/video/x9o64pw",
-      "platform": "dailymotion",
-      "videoId": "x9o64pw",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1526,
-      "scope": "match"
-    },
-    {
-      "title": "Mei Seira vs. Honoka [High Speed Title] (STARDOM 2025.07.24)",
-      "url": "https://www.dailymotion.com/video/x9o64hu",
-      "platform": "dailymotion",
-      "videoId": "x9o64hu",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 847,
-      "scope": "match"
-    },
-    {
-      "title": "Saya Kamitani vs. Natsupoi [World Of Stardom Title] (STARDOM SAPPORO RENDEZVOUS 2025.07.21)",
-      "url": "https://www.dailymotion.com/video/x9nu7d4",
-      "platform": "dailymotion",
-      "videoId": "x9nu7d4",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 2675,
-      "scope": "match"
-    },
-    {
-      "title": "Starlight Kid vs. Saori Anou [Wonder Of Stardom Title] (STARDOM SAPPORO RENDEZVOUS 2025.07.21)",
-      "url": "https://www.dailymotion.com/video/x9nu7d6",
-      "platform": "dailymotion",
-      "videoId": "x9nu7d6",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 2274,
-      "scope": "match"
-    },
-    {
-      "title": "Hina vs. Sayaka Kurara [Future Of Stardom Title] (STARDOM SAPPORO RENDEZVOUS 2025.07.21)",
-      "url": "https://www.dailymotion.com/video/x9nrq1k",
-      "platform": "dailymotion",
-      "videoId": "x9nrq1k",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1519,
-      "scope": "match"
-    },
-    {
-      "title": "AZM & Mei Seira vs. Suzu Suzuki & Bozilla (STARDOM 2025.07.13)",
-      "url": "https://www.dailymotion.com/video/x9nrn6y",
-      "platform": "dailymotion",
-      "videoId": "x9nrn6y",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 1035,
-      "scope": "match"
-    },
-    {
-      "title": "Masato Tanaka & Daisuke Sekimoto vs. Don Fujii & Shingo Takagi (Masaaki Mochizuki's Buyuden Again #3 2011.11.11)",
-      "url": "https://www.dailymotion.com/video/x9nrjle",
-      "platform": "dailymotion",
-      "videoId": "x9nrjle",
-      "origin": "Dailymotion lapida_ph",
-      "duration": 841,
-      "scope": "match"
-    },
-    {
-      "title": "Kairi Hojo vs Meiko Satomura (Stardom X Stardom 2015 - Tag 1)",
-      "url": "https://www.dailymotion.com/video/xc34zry",
-      "platform": "dailymotion",
-      "videoId": "xc34zry",
-      "origin": "Dailymotion braunnnie",
-      "duration": 2421,
-      "scope": "match"
-    },
-    {
-      "title": "Dark Angel vs Io Shirai (Stardom Appeal The Heat)",
-      "url": "https://www.dailymotion.com/video/xc351f2",
-      "platform": "dailymotion",
-      "videoId": "xc351f2",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1436,
-      "scope": "match"
-    },
-    {
-      "title": "Thunder Rock (Io Shirai & Mayu Iwatani) vs Jumonji Sisters (DASH Chisako & Sendai Sachiko) (Stardom 5STAR Grand Prix 2015 - Tag 8)",
-      "url": "https://www.dailymotion.com/video/xc350la",
-      "platform": "dailymotion",
-      "videoId": "xc350la",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1580,
-      "scope": "match"
-    },
-    {
-      "title": "Kairi Hojo vs Takumi Iroha (Stardom Galaxy Stars 2015 - Tag 4)",
-      "url": "https://www.dailymotion.com/video/xc34zae",
-      "platform": "dailymotion",
-      "videoId": "xc34zae",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1456,
-      "scope": "match"
-    },
-    {
-      "title": "Kairi Hojo vs Meiko Satomura (Stardom Galaxy Stars 2015 - Tag 1)",
-      "url": "https://www.dailymotion.com/video/xc34ysu",
-      "platform": "dailymotion",
-      "videoId": "xc34ysu",
-      "origin": "Dailymotion braunnnie",
-      "duration": 2597,
-      "scope": "match"
-    },
-    {
-      "title": "Kairi Hojo vs Mayu Iwatani (Stardom Gold May 2015)",
-      "url": "https://www.dailymotion.com/video/xc34wwi",
-      "platform": "dailymotion",
-      "videoId": "xc34wwi",
-      "origin": "Dailymotion braunnnie",
-      "duration": 2235,
-      "scope": "match"
-    },
-    {
-      "title": "Io Shirai vs Kairi Hojo (Stardom The Highest 2015)",
-      "url": "https://www.dailymotion.com/video/xc34w3q",
-      "platform": "dailymotion",
-      "videoId": "xc34w3q",
-      "origin": "Dailymotion braunnnie",
-      "duration": 3003,
-      "scope": "match"
-    },
-    {
-      "title": "Io Shirai vs Nikki Storm (Stardom Gold May 2015)",
-      "url": "https://www.dailymotion.com/video/xc34wna",
-      "platform": "dailymotion",
-      "videoId": "xc34wna",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1591,
-      "scope": "match"
-    },
-    {
-      "title": "Io Shirai vs Takumi Iroha (Stardom The Highest 2015)",
-      "url": "https://www.dailymotion.com/video/xc34vru",
-      "platform": "dailymotion",
-      "videoId": "xc34vru",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1556,
-      "scope": "match"
-    },
-    {
-      "title": "Io Shirai & Koguma vs Kairi Hojo & Mayu Iwatani (Stardom Grows Up Star 2015 - Tag 1)",
-      "url": "https://www.dailymotion.com/video/xc2ulk2",
-      "platform": "dailymotion",
-      "videoId": "xc2ulk2",
-      "origin": "Dailymotion braunnnie",
-      "duration": 2468,
-      "scope": "match"
-    },
-    {
-      "title": "Justice Pain, Nick Gage & Trent Acid vs Jun Kasai, Ryuji Yamakawa & Shadow WX (BJW BJ Hardcore Series II 2000 - Tag 3)",
-      "url": "https://www.dailymotion.com/video/xc2js7i",
-      "platform": "dailymotion",
-      "videoId": "xc2js7i",
-      "origin": "Dailymotion braunnnie",
-      "duration": 610,
-      "scope": "match"
-    },
-    {
-      "title": "Jun Kasai, Ryuji Yamakawa & The Winger vs Mike Samples, Mustafa & Tower Of Doom (BJW World Extreme Cup 2000 - Tag 17)",
-      "url": "https://www.dailymotion.com/video/xc2jrsy",
-      "platform": "dailymotion",
-      "videoId": "xc2jrsy",
-      "origin": "Dailymotion braunnnie",
-      "duration": 978,
-      "scope": "match"
-    },
-    {
-      "title": "Wifebeater & Zandig vs Jun Kasai & Kamikaze (BJW World Extreme Cup 2000 - Tag 16)",
-      "url": "https://www.dailymotion.com/video/xc2jrjq",
-      "platform": "dailymotion",
-      "videoId": "xc2jrjq",
-      "origin": "Dailymotion braunnnie",
-      "duration": 575,
-      "scope": "match"
-    },
-    {
-      "title": "Wifebeater & Zandig vs Jun Kasai & Shadow WX (BJW World Extreme Cup 2000 - Tag 15)",
-      "url": "https://www.dailymotion.com/video/xc2jrc2",
-      "platform": "dailymotion",
-      "videoId": "xc2jrc2",
-      "origin": "Dailymotion braunnnie",
-      "duration": 489,
-      "scope": "match"
-    },
-    {
-      "title": "Jun Kasai vs Mitsuhiro Matsunaga (BJW World Extreme Cup 2000 - Tag 8)",
-      "url": "https://www.dailymotion.com/video/xc2jqva",
-      "platform": "dailymotion",
-      "videoId": "xc2jqva",
-      "origin": "Dailymotion braunnnie",
-      "duration": 755,
-      "scope": "match"
-    },
-    {
-      "title": "Kairi Hojo & Nanae Takahashi vs Io Shirai & Mayu Iwatani (Stardom Goddesses Of Stardom Tag League 2014 - Tag 4)",
-      "url": "https://www.dailymotion.com/video/xc2djsm",
-      "platform": "dailymotion",
-      "videoId": "xc2djsm",
-      "origin": "Dailymotion braunnnie",
-      "duration": 2167,
-      "scope": "match"
-    },
-    {
-      "title": "Kairi Hojo & Nanae Takahashi vs Risa Sera & Takumi Iroha (Stardom Year-End Climax 2014)",
-      "url": "https://www.dailymotion.com/video/xc2dk56",
-      "platform": "dailymotion",
-      "videoId": "xc2dk56",
-      "origin": "Dailymotion braunnnie",
-      "duration": 2623,
-      "scope": "match"
-    },
-    {
-      "title": "Io Shirai vs Yoshiko (Stardom X Stardom)",
-      "url": "https://www.dailymotion.com/video/xc2divi",
-      "platform": "dailymotion",
-      "videoId": "xc2divi",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1966,
-      "scope": "match"
-    },
-    {
-      "title": "Io Shirai & Yoshiko vs Kairi Hojo & Nanae Takahashi (Stardom Queen Tradition - Tag 1)",
-      "url": "https://www.dailymotion.com/video/xc2djeu",
-      "platform": "dailymotion",
-      "videoId": "xc2djeu",
-      "origin": "Dailymotion braunnnie",
-      "duration": 2212,
-      "scope": "match"
-    },
-    {
-      "title": "Io Shirai vs Natsuki Taiyo (Stardom 3rd Anniversary Show)",
-      "url": "https://www.dailymotion.com/video/xc2dg42",
-      "platform": "dailymotion",
-      "videoId": "xc2dg42",
-      "origin": "Dailymotion braunnnie",
-      "duration": 2236,
-      "scope": "match"
-    },
-    {
-      "title": "Io Shirai vs Meiko Satomura (Stardom Premium Stars 2014)",
-      "url": "https://www.dailymotion.com/video/xc2dhxe",
-      "platform": "dailymotion",
-      "videoId": "xc2dhxe",
-      "origin": "Dailymotion braunnnie",
-      "duration": 2595,
-      "scope": "match"
-    },
-    {
-      "title": "Natsuki Taiyo vs Yoshiko (Stardom The Highest 2014)",
-      "url": "https://www.dailymotion.com/video/xc2dh9y",
-      "platform": "dailymotion",
-      "videoId": "xc2dh9y",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1494,
-      "scope": "match"
-    },
-    {
-      "title": "Act Yasukawa vs Kairi Hojo (Stardom 3rd Anniversary Show)",
-      "url": "https://www.dailymotion.com/video/xc2dgme",
-      "platform": "dailymotion",
-      "videoId": "xc2dgme",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1724,
-      "scope": "match"
-    },
-    {
-      "title": "Jun Kasai vs Mitsuhiro Matsunaga (BJW World Extreme Cup 2000 - Tag 6)",
-      "url": "https://www.dailymotion.com/video/xc22o66",
-      "platform": "dailymotion",
-      "videoId": "xc22o66",
-      "origin": "Dailymotion braunnnie",
-      "duration": 961,
-      "scope": "match"
-    },
-    {
-      "title": "Abdullah The Butcher, Crazy Sheik & Masayoshi Motegi vs Jun Kasai, Kamikaze & MEN's Teioh (BJW World Extreme Cup 2000 - Tag 1)",
-      "url": "https://www.dailymotion.com/video/xc22m8y",
-      "platform": "dailymotion",
-      "videoId": "xc22m8y",
-      "origin": "Dailymotion braunnnie",
-      "duration": 856,
-      "scope": "match"
-    },
-    {
-      "title": "Justice Pain, Nick Gage & Wifebeater vs Jun Kasai, Ryuji Yamakawa & Tomoaki Honma (BJW Pre-World Extreme Cup - Tag 7)",
-      "url": "https://www.dailymotion.com/video/xc22jde",
-      "platform": "dailymotion",
-      "videoId": "xc22jde",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1290,
-      "scope": "match"
-    },
-    {
-      "title": "Arisa Nakajima vs Io Shirai (Stardom Year-End Climax 2013)",
-      "url": "https://www.dailymotion.com/video/xc20lo2",
-      "platform": "dailymotion",
-      "videoId": "xc20lo2",
-      "origin": "Dailymotion braunnnie",
-      "duration": 2214,
-      "scope": "match"
-    },
-    {
-      "title": "Kaori Yoneyama vs Natsuki Taiyo (Stardom Golden Age)",
-      "url": "https://www.dailymotion.com/video/xc20k46",
-      "platform": "dailymotion",
-      "videoId": "xc20k46",
-      "origin": "Dailymotion braunnnie",
-      "duration": 967,
-      "scope": "match"
-    },
-    {
-      "title": "Io Shirai vs Yoshiko (Stardom Golden Age)",
-      "url": "https://www.dailymotion.com/video/xc20j6i",
-      "platform": "dailymotion",
-      "videoId": "xc20j6i",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1197,
-      "scope": "match"
-    },
-    {
-      "title": "Meiko Satomura vs Yuzuki Aikawa (Stardom The Highest 2013)",
-      "url": "https://www.dailymotion.com/video/xc20hky",
-      "platform": "dailymotion",
-      "videoId": "xc20hky",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1005,
-      "scope": "match"
-    },
-    {
-      "title": "Natsuki Taiyo & Yoshiko vs Hiroyo Matsumoto & Yuhi (Stardom Year-End Climax 2012)",
-      "url": "https://www.dailymotion.com/video/xc20gqu",
-      "platform": "dailymotion",
-      "videoId": "xc20gqu",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1283,
-      "scope": "match"
-    },
-    {
-      "title": "Nanae Takahashi vs Yuzuki Aikawa (Stardom Year-End Climax 2012)",
-      "url": "https://www.dailymotion.com/video/xc20frm",
-      "platform": "dailymotion",
-      "videoId": "xc20frm",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1461,
-      "scope": "match"
-    },
-    {
-      "title": "Io Shirai vs Natsuki Taiyo (Stardom Osaka Starlight 2012)",
-      "url": "https://www.dailymotion.com/video/xc20e1y",
-      "platform": "dailymotion",
-      "videoId": "xc20e1y",
-      "origin": "Dailymotion braunnnie",
-      "duration": 939,
-      "scope": "match"
-    },
-    {
-      "title": "Meiko Satomura vs Nanae Takahashi (Stardom The Highest)",
-      "url": "https://www.dailymotion.com/video/xc20bxe",
-      "platform": "dailymotion",
-      "videoId": "xc20bxe",
-      "origin": "Dailymotion braunnnie",
-      "duration": 2736,
-      "scope": "match"
-    },
-    {
-      "title": "YAMATO vs Masaaki Mochizuki (DG Rainbow Gate 2025 - Tag 2)",
-      "url": "https://www.dailymotion.com/video/xc200au",
-      "platform": "dailymotion",
-      "videoId": "xc200au",
-      "origin": "Dailymotion braunnnie",
-      "duration": 3290,
-      "scope": "match"
-    },
-    {
-      "title": "Bendito, Flamita & Luis Mante vs D'courage (Dragon Dia, Ryoya Tanaka & Yuki Yoshioka) vs Love And Peace (Ben-K, JACKY KAMEI & Riiita) (DG Summer Festival 2025 In Kobe)",
-      "url": "https://www.dailymotion.com/video/xc1zycu",
-      "platform": "dailymotion",
-      "videoId": "xc1zycu",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1860,
-      "scope": "match"
-    },
-    {
-      "title": "Genichiro Tenryu vs Toshiaki Kawada (AJPW October Giant Series 2000 - Tag 11 ~ 28th Anniversary)",
-      "url": "https://www.dailymotion.com/video/xc1957e",
-      "platform": "dailymotion",
-      "videoId": "xc1957e",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1736,
-      "scope": "match"
-    },
-    {
-      "title": "Kenta Kobashi vs Yoshihiro Takayama (AJPW Super Power Series 2000 - Tag 6)",
-      "url": "https://www.dailymotion.com/video/xc193s2",
-      "platform": "dailymotion",
-      "videoId": "xc193s2",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1657,
-      "scope": "match"
-    },
-    {
-      "title": "Takao Omori & Yoshihiro Takayama vs Akira Taue & Toshiaki Kawada (AJPW Super Power Series 2000 - Tag 16)",
-      "url": "https://www.dailymotion.com/video/xc192vm",
-      "platform": "dailymotion",
-      "videoId": "xc192vm",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1378,
-      "scope": "match"
-    },
-    {
-      "title": "Mitsuharu Misawa vs Toshiaki Kawada (AJPW Champion Carnival 2000 - Tag 6)",
-      "url": "https://www.dailymotion.com/video/xc1913u",
-      "platform": "dailymotion",
-      "videoId": "xc1913u",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1055,
-      "scope": "match"
-    },
-    {
-      "title": "Kenta Kobashi vs Takao Omori (AJPW Champion Carnival 2000 - Tag 16)",
-      "url": "https://www.dailymotion.com/video/xc190fm",
-      "platform": "dailymotion",
-      "videoId": "xc190fm",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1790,
-      "scope": "match"
-    },
-    {
-      "title": "Jun Akiyama vs Mitsuharu Misawa (AJPW Excite Series 2000 - Tag 11)",
-      "url": "https://www.dailymotion.com/video/xc18yqu",
-      "platform": "dailymotion",
-      "videoId": "xc18yqu",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1672,
-      "scope": "match"
-    },
     {
       "title": "Vader vs Kenta Kobashi (AJPW Excite Series 2000 - Tag 11)",
       "url": "https://www.dailymotion.com/video/xc18y7e",
@@ -44971,6 +45511,456 @@
       "scope": "match"
     },
     {
+      "title": "Kenny Omega vs KUSHIDA (NJPW Dominion 7.5 In Osaka-Jo Hall)",
+      "url": "https://www.dailymotion.com/video/xbshr7e",
+      "platform": "dailymotion",
+      "videoId": "xbshr7e",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2096,
+      "scope": "match"
+    },
+    {
+      "title": "Togi Makabe vs Tomohiro Ishii (NJPW Dominion 7.5 In Osaka-Jo Hall)",
+      "url": "https://www.dailymotion.com/video/xbshqvi",
+      "platform": "dailymotion",
+      "videoId": "xbshqvi",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1583,
+      "scope": "match"
+    },
+    {
+      "title": "Hirooki Goto vs Shinsuke Nakamura (NJPW Dominion 7.5 In Osaka-Jo Hall)",
+      "url": "https://www.dailymotion.com/video/xbshqkq",
+      "platform": "dailymotion",
+      "videoId": "xbshqkq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2131,
+      "scope": "match"
+    },
+    {
+      "title": "AJ Styles vs Kazuchika Okada (NJPW Dominion 7.5 In Osaka-Jo Hall)",
+      "url": "https://www.dailymotion.com/video/xbshq3y",
+      "platform": "dailymotion",
+      "videoId": "xbshq3y",
+      "origin": "Dailymotion braunnnie",
+      "duration": 3614,
+      "scope": "match"
+    },
+    {
+      "title": "Alex Shelley, KUSHIDA vs Nick Jackson, Matt Jackson (NJPW Dominion 6.21)",
+      "url": "https://www.dailymotion.com/video/xbshpfe",
+      "platform": "dailymotion",
+      "videoId": "xbshpfe",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1573,
+      "scope": "match"
+    },
+    {
+      "title": "Tomoaki Honma, Yuji Nagata vs Katsuyori Shibata, Hirooki Goto (NJPW Dominion 6.21)",
+      "url": "https://www.dailymotion.com/video/xbshpaq",
+      "platform": "dailymotion",
+      "videoId": "xbshpaq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1035,
+      "scope": "match"
+    },
+    {
+      "title": "Kota Ibushi vs Ricochet (NJPW Dominion 6.21)",
+      "url": "https://www.dailymotion.com/video/xbshp3y",
+      "platform": "dailymotion",
+      "videoId": "xbshp3y",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1239,
+      "scope": "match"
+    },
+    {
+      "title": "Shinsuke Nakamura, Tomohiro Ishii vs Minoru Suzuki, Shelton Benjamin (NJPW Dominion 6.22)",
+      "url": "https://www.dailymotion.com/video/xbshoq2",
+      "platform": "dailymotion",
+      "videoId": "xbshoq2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1130,
+      "scope": "match"
+    },
+    {
+      "title": "Hirooki Goto vs Katsuyori Shibata (NJPW Dominion 6.22)",
+      "url": "https://www.dailymotion.com/video/xbshoba",
+      "platform": "dailymotion",
+      "videoId": "xbshoba",
+      "origin": "Dailymotion pesquisa",
+      "duration": 901,
+      "scope": "match"
+    },
+    {
+      "title": "Hiroshi Tanahashi vs Prince Devitt (NJPW Dominion 6.22)",
+      "url": "https://www.dailymotion.com/video/xbsho5i",
+      "platform": "dailymotion",
+      "videoId": "xbsho5i",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1356,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada vs Togi Makabe (NJPW Dominion 6.22)",
+      "url": "https://www.dailymotion.com/video/xbshny6",
+      "platform": "dailymotion",
+      "videoId": "xbshny6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2493,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada vs Hiroshi Tanahashi (NJPW Dominion 6.16)",
+      "url": "https://www.dailymotion.com/video/xbshngi",
+      "platform": "dailymotion",
+      "videoId": "xbshngi",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3512,
+      "scope": "match"
+    },
+    {
+      "title": "Prince Devitt vs Kota Ibushi (NJPW Dominion 6.18)",
+      "url": "https://www.dailymotion.com/video/xbshn4e",
+      "platform": "dailymotion",
+      "videoId": "xbshn4e",
+      "origin": "Dailymotion pesquisa",
+      "duration": 917,
+      "scope": "match"
+    },
+    {
+      "title": "Hiroshi Tanahashi vs Hirooki Goto (NJPW Dominion 6.18)",
+      "url": "https://www.dailymotion.com/video/xbs8z5q",
+      "platform": "dailymotion",
+      "videoId": "xbs8z5q",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3295,
+      "scope": "match"
+    },
+    {
+      "title": "Prince Devitt vs Naomichi Marufuji (NJPW Dominion 6.19)",
+      "url": "https://www.dailymotion.com/video/xbs8yjq",
+      "platform": "dailymotion",
+      "videoId": "xbs8yjq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1416,
+      "scope": "match"
+    },
+    {
+      "title": "Togi Makabe vs Go Shiozaki (NJPW Dominion 6.19)",
+      "url": "https://www.dailymotion.com/video/xbs8xuu",
+      "platform": "dailymotion",
+      "videoId": "xbs8xuu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1870,
+      "scope": "match"
+    },
+    {
+      "title": "Hiroshi Tanahashi vs Toru Yano (NJPW Dominion 6.19)",
+      "url": "https://www.dailymotion.com/video/xbs8yci",
+      "platform": "dailymotion",
+      "videoId": "xbs8yci",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1325,
+      "scope": "match"
+    },
+    {
+      "title": "Manabu Nakanishi vs Hiroshi Tanahashi (NJPW Dominion 6.20)",
+      "url": "https://www.dailymotion.com/video/xbs8sca",
+      "platform": "dailymotion",
+      "videoId": "xbs8sca",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2703,
+      "scope": "match"
+    },
+    {
+      "title": "David Finlay, Gabe Kidd, Drilla Moloney, Clark Connors, Taiji Ishimori vs EVIL, Ren Narita, SANADA, SHO, Yoshinobu Kanemaru (NJPW Wrestling Dontaku 2025 - Tag 1)",
+      "url": "https://www.dailymotion.com/video/xbs8r7m",
+      "platform": "dailymotion",
+      "videoId": "xbs8r7m",
+      "origin": "Dailymotion braunnnie",
+      "duration": 3903,
+      "scope": "match"
+    },
+    {
+      "title": "Hirooki Goto vs Callum Newman (NJPW Wrestling Dontaku 2025 - Tag 2)",
+      "url": "https://www.dailymotion.com/video/xbs8qpy",
+      "platform": "dailymotion",
+      "videoId": "xbs8qpy",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3180,
+      "scope": "match"
+    },
+    {
+      "title": "Shingo Takagi vs Gabe Kidd (NJPW Wrestling Dontaku 2024 - Tag 2)",
+      "url": "https://www.dailymotion.com/video/xbs8pqu",
+      "platform": "dailymotion",
+      "videoId": "xbs8pqu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1995,
+      "scope": "match"
+    },
+    {
+      "title": "Will Ospreay vs Shingo Takagi (NJPW Wrestling Dontaku 2021)",
+      "url": "https://www.dailymotion.com/video/xbs8o7a",
+      "platform": "dailymotion",
+      "videoId": "xbs8o7a",
+      "origin": "Dailymotion pesquisa",
+      "duration": 4337,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada vs Tetsuya Naito (NJPW Wrestling Dontaku 2022)",
+      "url": "https://www.dailymotion.com/video/xbs8ov2",
+      "platform": "dailymotion",
+      "videoId": "xbs8ov2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 4306,
+      "scope": "match"
+    },
+    {
+      "title": "Hiroshi Tanahashi vs Tomohiro Ishii (NJPW Wrestling Dontaku 2022)",
+      "url": "https://www.dailymotion.com/video/xbs8pdy",
+      "platform": "dailymotion",
+      "videoId": "xbs8pdy",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2205,
+      "scope": "match"
+    },
+    {
+      "title": "Dragon Lee vs Taiji Ishimori (NJPW Wrestling Dontaku 2019 - Tag 1)",
+      "url": "https://www.dailymotion.com/video/xbs8nrm",
+      "platform": "dailymotion",
+      "videoId": "xbs8nrm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2970,
+      "scope": "match"
+    },
+    {
+      "title": "Tomohiro Ishii vs EVIL (NJPW Wrestling Dontaku 2019 - Tag 2)",
+      "url": "https://www.dailymotion.com/video/xbs8nd6",
+      "platform": "dailymotion",
+      "videoId": "xbs8nd6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1951,
+      "scope": "match"
+    },
+    {
+      "title": "Will Ospreay vs KUSHIDA (NJPW Wrestling Dontaku 2018 - Tag 2)",
+      "url": "https://www.dailymotion.com/video/xbs8mn2",
+      "platform": "dailymotion",
+      "videoId": "xbs8mn2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2169,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada vs Hiroshi Tanahashi (NJPW Wrestling Dontaku 2018 - Tag 2)",
+      "url": "https://www.dailymotion.com/video/xbru53y",
+      "platform": "dailymotion",
+      "videoId": "xbru53y",
+      "origin": "Dailymotion pesquisa",
+      "duration": 5049,
+      "scope": "match"
+    },
+    {
+      "title": "Tomohiro Ishii vs Kenny Omega (NJPW Wrestling Dontaku 2017)",
+      "url": "https://www.dailymotion.com/video/xbru4r6",
+      "platform": "dailymotion",
+      "videoId": "xbru4r6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1877,
+      "scope": "match"
+    },
+    {
+      "title": "Tomohiro Ishii vs Tetsuya Naito (NJPW Wrestling Dontaku 2016)",
+      "url": "https://www.dailymotion.com/video/xbru41y",
+      "platform": "dailymotion",
+      "videoId": "xbru41y",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3601,
+      "scope": "match"
+    },
+    {
+      "title": "Tomohiro Ishii vs Tomoaki Honma (NJPW Wrestling Dontaku 2014)",
+      "url": "https://www.dailymotion.com/video/xbru3ka",
+      "platform": "dailymotion",
+      "videoId": "xbru3ka",
+      "origin": "Dailymotion pesquisa",
+      "duration": 982,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada vs Hirooki Goto (NJPW 40th Anniversary ~ Wrestling Dontaku 2012)",
+      "url": "https://www.dailymotion.com/video/xbru2o6",
+      "platform": "dailymotion",
+      "videoId": "xbru2o6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2870,
+      "scope": "match"
+    },
+    {
+      "title": "Naruki Doi vs Kzy (Dragon Gate Truth Gate 2020 - Tag 4)",
+      "url": "https://www.dailymotion.com/video/xbru16u",
+      "platform": "dailymotion",
+      "videoId": "xbru16u",
+      "origin": "Dailymotion braunnnie",
+      "duration": 2832,
+      "scope": "match"
+    },
+    {
+      "title": "Naruki Doi vs Eita (Dragon Gate Memorial Gate 2020)",
+      "url": "https://www.dailymotion.com/video/xbru0qy",
+      "platform": "dailymotion",
+      "videoId": "xbru0qy",
+      "origin": "Dailymotion braunnnie",
+      "duration": 3453,
+      "scope": "match"
+    },
+    {
+      "title": "Kzy vs Kota Minoura (DG King Of Gate 2021 - Tag 13)",
+      "url": "https://www.dailymotion.com/video/xbrtzya",
+      "platform": "dailymotion",
+      "videoId": "xbrtzya",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1871,
+      "scope": "match"
+    },
+    {
+      "title": "Ryoya Tanaka vs Homare (DG Kobe Pro-Wrestling Festival 2026)",
+      "url": "https://www.dailymotion.com/video/xbrtzmu",
+      "platform": "dailymotion",
+      "videoId": "xbrtzmu",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1862,
+      "scope": "match"
+    },
+    {
+      "title": "Madoka Kikuta vs Kzy (DG Kobe Pro-Wrestling Festival 2026)",
+      "url": "https://www.dailymotion.com/video/xbrtz7q",
+      "platform": "dailymotion",
+      "videoId": "xbrtz7q",
+      "origin": "Dailymotion braunnnie",
+      "duration": 3597,
+      "scope": "match"
+    },
+    {
+      "title": "Z-Brats (Homare, ISHIN & Yoshiki Kato) vs Bendito, Flamita & Luis Mante vs Love And Peace (JACKY KAMEI, Mochizuki Jr. & Riiita) (DG Kobe Pro-Wrestling Festival 2025)",
+      "url": "https://www.dailymotion.com/video/xbrtykq",
+      "platform": "dailymotion",
+      "videoId": "xbrtykq",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1868,
+      "scope": "match"
+    },
+    {
+      "title": "YAMATO vs Shun Skywalker (DG Kobe Pro-Wrestling Festival 2025)",
+      "url": "https://www.dailymotion.com/video/xbrtxy6",
+      "platform": "dailymotion",
+      "videoId": "xbrtxy6",
+      "origin": "Dailymotion braunnnie",
+      "duration": 3194,
+      "scope": "match"
+    },
+    {
+      "title": "Dragon Kid vs Ultimo Dragon vs Diamante vs Shun Skywalker vs Strong Machine J (DG Kobe Pro-Wrestling Festival 2023)",
+      "url": "https://www.dailymotion.com/video/xbrtwye",
+      "platform": "dailymotion",
+      "videoId": "xbrtwye",
+      "origin": "Dailymotion braunnnie",
+      "duration": 3967,
+      "scope": "match"
+    },
+    {
+      "title": "Not Hug (Dragon Kid & Naruki Doi) vs Natural Vibes (Flamita & Kzy) vs Z-Brats (Jason Lee & Shun Skywalker) vs Big Hug (Jacky Kamei & Luis Mante) (DG Kobe Pro-Wrestling Festival 2024)",
+      "url": "https://www.dailymotion.com/video/xbrtxfq",
+      "platform": "dailymotion",
+      "videoId": "xbrtxfq",
+      "origin": "Dailymotion braunnnie",
+      "duration": 2219,
+      "scope": "match"
+    },
+    {
+      "title": "Shun Skywalker vs Kzy (DG Kobe Pro-Wrestling Festival 2021 - Tag 1)",
+      "url": "https://www.dailymotion.com/video/xbrlx26",
+      "platform": "dailymotion",
+      "videoId": "xbrlx26",
+      "origin": "Dailymotion braunnnie",
+      "duration": 3054,
+      "scope": "match"
+    },
+    {
+      "title": "DoiYoshi (Masato Yoshino & Naruki Doi) vs R.E.D. (BxB Hulk & Eita) (DG Kobe Pro-Wrestling Festival 2021 - Tag 2 Speed Star Final)",
+      "url": "https://www.dailymotion.com/video/xbrlwae",
+      "platform": "dailymotion",
+      "videoId": "xbrlwae",
+      "origin": "Dailymotion braunnnie",
+      "duration": 5737,
+      "scope": "match"
+    },
+    {
+      "title": "Shun Skywalker vs YAMATO (DG Kobe Pro-Wrestling Festival 2021 - Tag 2 Speed Star Final)",
+      "url": "https://www.dailymotion.com/video/xbrlwsu",
+      "platform": "dailymotion",
+      "videoId": "xbrlwsu",
+      "origin": "Dailymotion braunnnie",
+      "duration": 2121,
+      "scope": "match"
+    },
+    {
+      "title": "Yuki Yoshioka vs Kota Minoura (Dragon Gate Kobe Pro Wrestling Festival 2022)",
+      "url": "https://www.dailymotion.com/video/xbrluy2",
+      "platform": "dailymotion",
+      "videoId": "xbrluy2",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1153,
+      "scope": "match"
+    },
+    {
+      "title": "PAC vs Ben-K (Dragon Gate Kobe Pro-Wrestling Festival 2019)",
+      "url": "https://www.dailymotion.com/video/xbrlu1q",
+      "platform": "dailymotion",
+      "videoId": "xbrlu1q",
+      "origin": "Dailymotion braunnnie",
+      "duration": 3225,
+      "scope": "match"
+    },
+    {
+      "title": "Tribe Vanguard (KAI & YAMATO) vs Kaito Ishida & Naruki Doi vs R.E.D. (Big R Shimizu & Eita) (Dragon Gate Kobe Pro-Wrestling Festival 2019)",
+      "url": "https://www.dailymotion.com/video/xbrluhi",
+      "platform": "dailymotion",
+      "videoId": "xbrluhi",
+      "origin": "Dailymotion braunnnie",
+      "duration": 2361,
+      "scope": "match"
+    },
+    {
+      "title": "Kzy vs Shun Skywalker (Dragon Gate Kobe Pro-Wrestling Festival 2019)",
+      "url": "https://www.dailymotion.com/video/xbrlur6",
+      "platform": "dailymotion",
+      "videoId": "xbrlur6",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1059,
+      "scope": "match"
+    },
+    {
+      "title": "Big Ben (Ben-K & Big R Shimizu) vs Tribe Vanguard (BxB Hulk & YAMATO) (Dragon Gate Kobe Pro-Wrestling Festival 2018)",
+      "url": "https://www.dailymotion.com/video/xbrltmi",
+      "platform": "dailymotion",
+      "videoId": "xbrltmi",
+      "origin": "Dailymotion braunnnie",
+      "duration": 2038,
+      "scope": "match"
+    },
+    {
+      "title": "Over Generation (CIMA & Dragon Kid) vs DoiYoshi (Masato Yoshino & Naruki Doi) (Dragon Gate Kobe Pro-Wrestling Festival 2017)",
+      "url": "https://www.dailymotion.com/video/xbrltam",
+      "platform": "dailymotion",
+      "videoId": "xbrltam",
+      "origin": "Dailymotion braunnnie",
+      "duration": 1580,
+      "scope": "match"
+    },
+    {
       "title": "Minoru Suzuki vs Yuji Nagata (NJPW Wrestle Kingdom In Tokyo Dome)",
       "url": "https://www.dailymotion.com/video/xbk961m",
       "platform": "dailymotion",
@@ -45295,78 +46285,6 @@
       "scope": "unknown"
     },
     {
-      "title": "Will Ospreay vs Shingo Takagi (NJPW Wrestling Dontaku 2021)",
-      "url": "https://www.dailymotion.com/video/xbs8o7a",
-      "platform": "dailymotion",
-      "videoId": "xbs8o7a",
-      "origin": "Dailymotion pesquisa",
-      "duration": 4337,
-      "scope": "match"
-    },
-    {
-      "title": "Kazuchika Okada vs Tetsuya Naito (NJPW Wrestling Dontaku 2022)",
-      "url": "https://www.dailymotion.com/video/xbs8ov2",
-      "platform": "dailymotion",
-      "videoId": "xbs8ov2",
-      "origin": "Dailymotion pesquisa",
-      "duration": 4306,
-      "scope": "match"
-    },
-    {
-      "title": "Tomohiro Ishii vs Kenny Omega (NJPW Wrestling Dontaku 2017)",
-      "url": "https://www.dailymotion.com/video/xbru4r6",
-      "platform": "dailymotion",
-      "videoId": "xbru4r6",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1877,
-      "scope": "match"
-    },
-    {
-      "title": "Hiroshi Tanahashi vs Tomohiro Ishii (NJPW Wrestling Dontaku 2022)",
-      "url": "https://www.dailymotion.com/video/xbs8pdy",
-      "platform": "dailymotion",
-      "videoId": "xbs8pdy",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2205,
-      "scope": "match"
-    },
-    {
-      "title": "Tomohiro Ishii vs Tetsuya Naito (NJPW Wrestling Dontaku 2016)",
-      "url": "https://www.dailymotion.com/video/xbru41y",
-      "platform": "dailymotion",
-      "videoId": "xbru41y",
-      "origin": "Dailymotion pesquisa",
-      "duration": 3601,
-      "scope": "match"
-    },
-    {
-      "title": "Tomohiro Ishii vs Tomoaki Honma (NJPW Wrestling Dontaku 2014)",
-      "url": "https://www.dailymotion.com/video/xbru3ka",
-      "platform": "dailymotion",
-      "videoId": "xbru3ka",
-      "origin": "Dailymotion pesquisa",
-      "duration": 982,
-      "scope": "match"
-    },
-    {
-      "title": "Tomohiro Ishii vs EVIL (NJPW Wrestling Dontaku 2019 - Tag 2)",
-      "url": "https://www.dailymotion.com/video/xbs8nd6",
-      "platform": "dailymotion",
-      "videoId": "xbs8nd6",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1951,
-      "scope": "match"
-    },
-    {
-      "title": "Will Ospreay vs KUSHIDA (NJPW Wrestling Dontaku 2018 - Tag 2)",
-      "url": "https://www.dailymotion.com/video/xbs8mn2",
-      "platform": "dailymotion",
-      "videoId": "xbs8mn2",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2169,
-      "scope": "match"
-    },
-    {
       "title": "Bullet Club Attack: NJPW Wrestling Dontaku 2022 (5/1/2022)",
       "url": "https://www.dailymotion.com/video/x9xe5ne",
       "platform": "dailymotion",
@@ -45374,24 +46292,6 @@
       "origin": "Dailymotion pesquisa",
       "duration": 1524,
       "scope": "unknown"
-    },
-    {
-      "title": "Hirooki Goto vs Callum Newman (NJPW Wrestling Dontaku 2025 - Tag 2)",
-      "url": "https://www.dailymotion.com/video/xbs8qpy",
-      "platform": "dailymotion",
-      "videoId": "xbs8qpy",
-      "origin": "Dailymotion pesquisa",
-      "duration": 3180,
-      "scope": "match"
-    },
-    {
-      "title": "Kazuchika Okada vs Hiroshi Tanahashi (NJPW Wrestling Dontaku 2018 - Tag 2)",
-      "url": "https://www.dailymotion.com/video/xbru53y",
-      "platform": "dailymotion",
-      "videoId": "xbru53y",
-      "origin": "Dailymotion pesquisa",
-      "duration": 5049,
-      "scope": "match"
     },
     {
       "title": "Hiroshi Tanahashi vs. Karl Anderson – NJPW Wrestling Dontaku (5/3/2013)",
@@ -45409,33 +46309,6 @@
       "videoId": "x9kqer2",
       "origin": "Dailymotion pesquisa",
       "duration": 4337,
-      "scope": "match"
-    },
-    {
-      "title": "Shingo Takagi vs Gabe Kidd (NJPW Wrestling Dontaku 2024 - Tag 2)",
-      "url": "https://www.dailymotion.com/video/xbs8pqu",
-      "platform": "dailymotion",
-      "videoId": "xbs8pqu",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1995,
-      "scope": "match"
-    },
-    {
-      "title": "Kazuchika Okada vs Hirooki Goto (NJPW 40th Anniversary ~ Wrestling Dontaku 2012)",
-      "url": "https://www.dailymotion.com/video/xbru2o6",
-      "platform": "dailymotion",
-      "videoId": "xbru2o6",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2870,
-      "scope": "match"
-    },
-    {
-      "title": "Dragon Lee vs Taiji Ishimori (NJPW Wrestling Dontaku 2019 - Tag 1)",
-      "url": "https://www.dailymotion.com/video/xbs8nrm",
-      "platform": "dailymotion",
-      "videoId": "xbs8nrm",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2970,
       "scope": "match"
     },
     {
@@ -52225,66 +53098,12 @@
       "scope": "unknown"
     },
     {
-      "title": "Manabu Nakanishi vs Hiroshi Tanahashi (NJPW Dominion 6.20)",
-      "url": "https://www.dailymotion.com/video/xbs8sca",
-      "platform": "dailymotion",
-      "videoId": "xbs8sca",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2703,
-      "scope": "match"
-    },
-    {
-      "title": "Kota Ibushi vs Ricochet (NJPW Dominion 6.21)",
-      "url": "https://www.dailymotion.com/video/xbshp3y",
-      "platform": "dailymotion",
-      "videoId": "xbshp3y",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1239,
-      "scope": "match"
-    },
-    {
-      "title": "Hiroshi Tanahashi vs Hirooki Goto (NJPW Dominion 6.18)",
-      "url": "https://www.dailymotion.com/video/xbs8z5q",
-      "platform": "dailymotion",
-      "videoId": "xbs8z5q",
-      "origin": "Dailymotion pesquisa",
-      "duration": 3295,
-      "scope": "match"
-    },
-    {
-      "title": "Kazuchika Okada vs Togi Makabe (NJPW Dominion 6.22)",
-      "url": "https://www.dailymotion.com/video/xbshny6",
-      "platform": "dailymotion",
-      "videoId": "xbshny6",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2493,
-      "scope": "match"
-    },
-    {
       "title": "Kazuchika Okada Vs Chris Jericho - NJPW dominion 2019",
       "url": "https://www.dailymotion.com/video/x7an454",
       "platform": "dailymotion",
       "videoId": "x7an454",
       "origin": "Dailymotion pesquisa",
       "duration": 100,
-      "scope": "match"
-    },
-    {
-      "title": "Prince Devitt vs Naomichi Marufuji (NJPW Dominion 6.19)",
-      "url": "https://www.dailymotion.com/video/xbs8yjq",
-      "platform": "dailymotion",
-      "videoId": "xbs8yjq",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1416,
-      "scope": "match"
-    },
-    {
-      "title": "Hiroshi Tanahashi vs Prince Devitt (NJPW Dominion 6.22)",
-      "url": "https://www.dailymotion.com/video/xbsho5i",
-      "platform": "dailymotion",
-      "videoId": "xbsho5i",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1356,
       "scope": "match"
     },
     {
@@ -52315,24 +53134,6 @@
       "scope": "unknown"
     },
     {
-      "title": "Alex Shelley, KUSHIDA vs Nick Jackson, Matt Jackson (NJPW Dominion 6.21)",
-      "url": "https://www.dailymotion.com/video/xbshpfe",
-      "platform": "dailymotion",
-      "videoId": "xbshpfe",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1573,
-      "scope": "match"
-    },
-    {
-      "title": "Kenny Omega vs KUSHIDA (NJPW Dominion 7.5 In Osaka-Jo Hall)",
-      "url": "https://www.dailymotion.com/video/xbshr7e",
-      "platform": "dailymotion",
-      "videoId": "xbshr7e",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2096,
-      "scope": "match"
-    },
-    {
       "title": "SwitchFoot At Kings Dominion July 2009",
       "url": "https://www.dailymotion.com/video/xb3uw3",
       "platform": "dailymotion",
@@ -52340,33 +53141,6 @@
       "origin": "Dailymotion pesquisa",
       "duration": 172,
       "scope": "unknown"
-    },
-    {
-      "title": "Shinsuke Nakamura, Tomohiro Ishii vs Minoru Suzuki, Shelton Benjamin (NJPW Dominion 6.22)",
-      "url": "https://www.dailymotion.com/video/xbshoq2",
-      "platform": "dailymotion",
-      "videoId": "xbshoq2",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1130,
-      "scope": "match"
-    },
-    {
-      "title": "Tomoaki Honma, Yuji Nagata vs Katsuyori Shibata, Hirooki Goto (NJPW Dominion 6.21)",
-      "url": "https://www.dailymotion.com/video/xbshpaq",
-      "platform": "dailymotion",
-      "videoId": "xbshpaq",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1035,
-      "scope": "match"
-    },
-    {
-      "title": "Togi Makabe vs Tomohiro Ishii (NJPW Dominion 7.5 In Osaka-Jo Hall)",
-      "url": "https://www.dailymotion.com/video/xbshqvi",
-      "platform": "dailymotion",
-      "videoId": "xbshqvi",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1583,
-      "scope": "match"
     },
     {
       "title": "Final4 2011 - Cologne Arena",
@@ -53467,39 +54241,12 @@
       "scope": "unknown"
     },
     {
-      "title": "Hirooki Goto vs Katsuyori Shibata (NJPW Dominion 6.22)",
-      "url": "https://www.dailymotion.com/video/xbshoba",
-      "platform": "dailymotion",
-      "videoId": "xbshoba",
-      "origin": "Dailymotion pesquisa",
-      "duration": 901,
-      "scope": "match"
-    },
-    {
       "title": "Prince Devitt vs. Hiroshi Tanahashi – NJPW Dominion (6/22/2013)",
       "url": "https://www.dailymotion.com/video/x9w196g",
       "platform": "dailymotion",
       "videoId": "x9w196g",
       "origin": "Dailymotion pesquisa",
       "duration": 1356,
-      "scope": "match"
-    },
-    {
-      "title": "Kazuchika Okada vs Hiroshi Tanahashi (NJPW Dominion 6.16)",
-      "url": "https://www.dailymotion.com/video/xbshngi",
-      "platform": "dailymotion",
-      "videoId": "xbshngi",
-      "origin": "Dailymotion pesquisa",
-      "duration": 3512,
-      "scope": "match"
-    },
-    {
-      "title": "Hiroshi Tanahashi vs Toru Yano (NJPW Dominion 6.19)",
-      "url": "https://www.dailymotion.com/video/xbs8yci",
-      "platform": "dailymotion",
-      "videoId": "xbs8yci",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1325,
       "scope": "match"
     },
     {
@@ -53717,24 +54464,6 @@
       "origin": "Dailymotion pesquisa",
       "duration": 76,
       "scope": "unknown"
-    },
-    {
-      "title": "Prince Devitt vs Kota Ibushi (NJPW Dominion 6.18)",
-      "url": "https://www.dailymotion.com/video/xbshn4e",
-      "platform": "dailymotion",
-      "videoId": "xbshn4e",
-      "origin": "Dailymotion pesquisa",
-      "duration": 917,
-      "scope": "match"
-    },
-    {
-      "title": "Togi Makabe vs Go Shiozaki (NJPW Dominion 6.19)",
-      "url": "https://www.dailymotion.com/video/xbs8xuu",
-      "platform": "dailymotion",
-      "videoId": "xbs8xuu",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1870,
-      "scope": "match"
     },
     {
       "title": "Matt Sydal, Ricochet vs Roppongi Vice (Beretta & Rocky Romero) (NJPW Power Struggle 2015)",
@@ -54851,15 +55580,6 @@
       "origin": "Dailymotion pesquisa",
       "duration": 2056,
       "scope": "unknown"
-    },
-    {
-      "title": "Hirooki Goto vs Shinsuke Nakamura (NJPW Dominion 7.5 In Osaka-Jo Hall)",
-      "url": "https://www.dailymotion.com/video/xbshqkq",
-      "platform": "dailymotion",
-      "videoId": "xbshqkq",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2131,
-      "scope": "match"
     },
     {
       "title": "Ryu Lee vs. Hiromu Takahashi: NJPW The New Beginning In Osaka (2/9/2020)",
@@ -59791,6 +60511,663 @@
       "videoId": "x790ira",
       "origin": "Dailymotion pesquisa",
       "duration": 119,
+      "scope": "unknown"
+    },
+    {
+      "title": "Avengers Doomsday Sentry Final Battle LEAKED",
+      "url": "https://www.dailymotion.com/video/xbjy77m",
+      "platform": "dailymotion",
+      "videoId": "xbjy77m",
+      "origin": "Dailymotion pesquisa",
+      "duration": 685,
+      "scope": "unknown"
+    },
+    {
+      "title": "Final WOA Metal Battle Spain 2012 - Absentia",
+      "url": "https://www.dailymotion.com/video/xqokob",
+      "platform": "dailymotion",
+      "videoId": "xqokob",
+      "origin": "Dailymotion pesquisa",
+      "duration": 579,
+      "scope": "unknown"
+    },
+    {
+      "title": "White Tiger (2012) - Info, Ambush, & Final Battle Scenes",
+      "url": "https://www.dailymotion.com/video/x50jbly",
+      "platform": "dailymotion",
+      "videoId": "x50jbly",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2187,
+      "scope": "unknown"
+    },
+    {
+      "title": "Peter Parker’s Emotional Death Scene | Avengers: Doomsday (2026) Final Battle | Marvel Tribute",
+      "url": "https://www.dailymotion.com/video/x9sv74o",
+      "platform": "dailymotion",
+      "videoId": "x9sv74o",
+      "origin": "Dailymotion pesquisa",
+      "duration": 86,
+      "scope": "unknown"
+    },
+    {
+      "title": "Beatbox Battle World Championship (2012 - Final) Skiller VS Alem",
+      "url": "https://www.dailymotion.com/video/x1713v9",
+      "platform": "dailymotion",
+      "videoId": "x1713v9",
+      "origin": "Dailymotion pesquisa",
+      "duration": 499,
+      "scope": "match"
+    },
+    {
+      "title": "2012 European Rowing Championships - Men’s Four (M4-)",
+      "url": "https://www.dailymotion.com/video/x83savq",
+      "platform": "dailymotion",
+      "videoId": "x83savq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 442,
+      "scope": "unknown"
+    },
+    {
+      "title": "[GUNSHIP BATTLE] Episode 12 Final Mission - A Heros Way",
+      "url": "https://www.dailymotion.com/video/x6i4y5h",
+      "platform": "dailymotion",
+      "videoId": "x6i4y5h",
+      "origin": "Dailymotion pesquisa",
+      "duration": 685,
+      "scope": "unknown"
+    },
+    {
+      "title": "Final battle théâtre",
+      "url": "https://www.dailymotion.com/video/x5bn3a",
+      "platform": "dailymotion",
+      "videoId": "x5bn3a",
+      "origin": "Dailymotion pesquisa",
+      "duration": 31,
+      "scope": "unknown"
+    },
+    {
+      "title": "Breakdance Final BATTLE 2012 USA vs Jinjo Crew KOREA _ R16 bboy",
+      "url": "https://www.dailymotion.com/video/x122t10",
+      "platform": "dailymotion",
+      "videoId": "x122t10",
+      "origin": "Dailymotion pesquisa",
+      "duration": 796,
+      "scope": "match"
+    },
+    {
+      "title": "The battle begins for a place in Euro 2012's final",
+      "url": "https://www.dailymotion.com/video/xrqq04",
+      "platform": "dailymotion",
+      "videoId": "xrqq04",
+      "origin": "Dailymotion pesquisa",
+      "duration": 110,
+      "scope": "unknown"
+    },
+    {
+      "title": "Shagun Khera - Men of Honor...",
+      "url": "https://www.dailymotion.com/video/x29lqr4",
+      "platform": "dailymotion",
+      "videoId": "x29lqr4",
+      "origin": "Dailymotion pesquisa",
+      "duration": 97,
+      "scope": "unknown"
+    },
+    {
+      "title": "N. Korean leader Kim Jong-un to receive guard of honor from S. Korea's armed forces",
+      "url": "https://www.dailymotion.com/video/x6ifgfc",
+      "platform": "dailymotion",
+      "videoId": "x6ifgfc",
+      "origin": "Dailymotion pesquisa",
+      "duration": 135,
+      "scope": "unknown"
+    },
+    {
+      "title": "John Greenleaf Whittier - Ichabod",
+      "url": "https://www.dailymotion.com/video/x29j4sq",
+      "platform": "dailymotion",
+      "videoId": "x29j4sq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 102,
+      "scope": "unknown"
+    },
+    {
+      "title": "The Florida Panthers Hope To Make the Playoffs",
+      "url": "https://www.dailymotion.com/video/x6ln2dr",
+      "platform": "dailymotion",
+      "videoId": "x6ln2dr",
+      "origin": "Dailymotion pesquisa",
+      "duration": 624,
+      "scope": "unknown"
+    },
+    {
+      "title": "N. Korea celebrates 70th anniversary of regime's foundation",
+      "url": "https://www.dailymotion.com/video/x6tbuzo",
+      "platform": "dailymotion",
+      "videoId": "x6tbuzo",
+      "origin": "Dailymotion pesquisa",
+      "duration": 176,
+      "scope": "unknown"
+    },
+    {
+      "title": "Duterte: No state of emergency after deadly Sulu clash",
+      "url": "https://www.dailymotion.com/video/x5y3rzx",
+      "platform": "dailymotion",
+      "videoId": "x5y3rzx",
+      "origin": "Dailymotion pesquisa",
+      "duration": 48,
+      "scope": "unknown"
+    },
+    {
+      "title": "Over 20,000 flee wildfires as British Columbia declares state of emergency",
+      "url": "https://www.dailymotion.com/video/xaw8deq",
+      "platform": "dailymotion",
+      "videoId": "xaw8deq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 43,
+      "scope": "unknown"
+    },
+    {
+      "title": "Over 20,000 flee wildfires as British Columbia declares state of emergency",
+      "url": "https://www.dailymotion.com/video/xaw8cp2",
+      "platform": "dailymotion",
+      "videoId": "xaw8cp2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 43,
+      "scope": "unknown"
+    },
+    {
+      "title": "Malacañang releases guidelines on the implementation of State of National Emergency",
+      "url": "https://www.dailymotion.com/video/x524l3a",
+      "platform": "dailymotion",
+      "videoId": "x524l3a",
+      "origin": "Dailymotion pesquisa",
+      "duration": 145,
+      "scope": "unknown"
+    },
+    {
+      "title": "Violence erupts in Baltimore over death of Freddie Gray",
+      "url": "https://www.dailymotion.com/video/x2o8bx4",
+      "platform": "dailymotion",
+      "videoId": "x2o8bx4",
+      "origin": "Dailymotion pesquisa",
+      "duration": 69,
+      "scope": "unknown"
+    },
+    {
+      "title": "Hurricane Ida wreaks havoc in Northeast US; ED grills actor Rakul Preet Singh in drugs case; more",
+      "url": "https://www.dailymotion.com/video/x83xf7x",
+      "platform": "dailymotion",
+      "videoId": "x83xf7x",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1847,
+      "scope": "unknown"
+    },
+    {
+      "title": "Police mingle with protesters in MO",
+      "url": "https://www.dailymotion.com/video/x23vx4o",
+      "platform": "dailymotion",
+      "videoId": "x23vx4o",
+      "origin": "Dailymotion pesquisa",
+      "duration": 47,
+      "scope": "unknown"
+    },
+    {
+      "title": "Rajasthan Government Seals Borders For A Week As Coronavirus Cases Continue To Rise In The State",
+      "url": "https://www.dailymotion.com/video/x7x8t97",
+      "platform": "dailymotion",
+      "videoId": "x7x8t97",
+      "origin": "Dailymotion pesquisa",
+      "duration": 117,
+      "scope": "unknown"
+    },
+    {
+      "title": "WHO declares COVID-19 a pandemic, death toll in Italy surpasses 800",
+      "url": "https://www.dailymotion.com/video/x7snnsy",
+      "platform": "dailymotion",
+      "videoId": "x7snnsy",
+      "origin": "Dailymotion pesquisa",
+      "duration": 106,
+      "scope": "unknown"
+    },
+    {
+      "title": "Willian Onzi's Fatal Crash @ Circuito Vitacir Paludo 2012",
+      "url": "https://www.dailymotion.com/video/x8psfsg",
+      "platform": "dailymotion",
+      "videoId": "x8psfsg",
+      "origin": "Dailymotion pesquisa",
+      "duration": 71,
+      "scope": "unknown"
+    },
+    {
+      "title": "60 Dead in Colombia Mudslide",
+      "url": "https://www.dailymotion.com/video/x2qpsj5",
+      "platform": "dailymotion",
+      "videoId": "x2qpsj5",
+      "origin": "Dailymotion pesquisa",
+      "duration": 81,
+      "scope": "unknown"
+    },
+    {
+      "title": "Headlines | ARYNews | 2000 | 10 September 2018",
+      "url": "https://www.dailymotion.com/video/x6tepjt",
+      "platform": "dailymotion",
+      "videoId": "x6tepjt",
+      "origin": "Dailymotion pesquisa",
+      "duration": 129,
+      "scope": "unknown"
+    },
+    {
+      "title": "Biden Heads to Maui In Wake of Deadly Wildfire",
+      "url": "https://www.dailymotion.com/video/x8ne2hr",
+      "platform": "dailymotion",
+      "videoId": "x8ne2hr",
+      "origin": "Dailymotion pesquisa",
+      "duration": 36,
+      "scope": "unknown"
+    },
+    {
+      "title": "Washington mudslide: 14 confirmed dead, as many as 176 may be missing",
+      "url": "https://www.dailymotion.com/video/x2pza0f",
+      "platform": "dailymotion",
+      "videoId": "x2pza0f",
+      "origin": "Dailymotion pesquisa",
+      "duration": 83,
+      "scope": "unknown"
+    },
+    {
+      "title": "One killed in Nigerian tanker explosion",
+      "url": "https://www.dailymotion.com/video/xwoiz3",
+      "platform": "dailymotion",
+      "videoId": "xwoiz3",
+      "origin": "Dailymotion pesquisa",
+      "duration": 65,
+      "scope": "unknown"
+    },
+    {
+      "title": "Chinese premier pledges all-out effort to rescue quake victims",
+      "url": "https://www.dailymotion.com/video/xz6ce0",
+      "platform": "dailymotion",
+      "videoId": "xz6ce0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 72,
+      "scope": "unknown"
+    },
+    {
+      "title": "WHO gets SOS call by USA and Mexico over cosmetic surgery-linked fungal outbreak |Oneindia News",
+      "url": "https://www.dailymotion.com/video/x8laqcg",
+      "platform": "dailymotion",
+      "videoId": "x8laqcg",
+      "origin": "Dailymotion pesquisa",
+      "duration": 181,
+      "scope": "unknown"
+    },
+    {
+      "title": "Colombia's Strongest Earthquake This Century 7.4 Magnitude",
+      "url": "https://www.dailymotion.com/video/xaxiz4u",
+      "platform": "dailymotion",
+      "videoId": "xaxiz4u",
+      "origin": "Dailymotion pesquisa",
+      "duration": 314,
+      "scope": "unknown"
+    },
+    {
+      "title": "What Next After 12 Days? தப்புமா Chennai? #12dayslockdown | Elangovan Explains",
+      "url": "https://www.dailymotion.com/video/x7x0g5j",
+      "platform": "dailymotion",
+      "videoId": "x7x0g5j",
+      "origin": "Dailymotion pesquisa",
+      "duration": 830,
+      "scope": "unknown"
+    },
+    {
+      "title": "SCRAT - SURPRISE - ICE AGE 6 - BOILING POINT - THE HERD IS BACK - 11 - ENG - AI",
+      "url": "https://www.dailymotion.com/video/xc17i4a",
+      "platform": "dailymotion",
+      "videoId": "xc17i4a",
+      "origin": "Dailymotion pesquisa",
+      "duration": 167,
+      "scope": "unknown"
+    },
+    {
+      "title": "sdelka-2012-11-08",
+      "url": "https://www.dailymotion.com/video/xuy8cs",
+      "platform": "dailymotion",
+      "videoId": "xuy8cs",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2781,
+      "scope": "unknown"
+    },
+    {
+      "title": "Stream Leads 08/11/2012",
+      "url": "https://www.dailymotion.com/video/xv3a44",
+      "platform": "dailymotion",
+      "videoId": "xv3a44",
+      "origin": "Dailymotion pesquisa",
+      "duration": 108,
+      "scope": "unknown"
+    },
+    {
+      "title": "VIREVOLTE 11/08/2012 14H",
+      "url": "https://www.dailymotion.com/video/xt2r03",
+      "platform": "dailymotion",
+      "videoId": "xt2r03",
+      "origin": "Dailymotion pesquisa",
+      "duration": 28,
+      "scope": "unknown"
+    },
+    {
+      "title": "ESPACE CLUBS : JEU 08/11/2012",
+      "url": "https://www.dailymotion.com/video/xuy98o",
+      "platform": "dailymotion",
+      "videoId": "xuy98o",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1220,
+      "scope": "unknown"
+    },
+    {
+      "title": "ZAPPING TÉLÉ DU 08/11/2012",
+      "url": "https://www.dailymotion.com/video/xuy3og",
+      "platform": "dailymotion",
+      "videoId": "xuy3og",
+      "origin": "Dailymotion pesquisa",
+      "duration": 171,
+      "scope": "unknown"
+    },
+    {
+      "title": "ZAPPING ACTU DU 08/11/2012",
+      "url": "https://www.dailymotion.com/video/xuxzsb",
+      "platform": "dailymotion",
+      "videoId": "xuxzsb",
+      "origin": "Dailymotion pesquisa",
+      "duration": 155,
+      "scope": "unknown"
+    },
+    {
+      "title": "Journal TV du 08/11/2012",
+      "url": "https://www.dailymotion.com/video/xzxh5o",
+      "platform": "dailymotion",
+      "videoId": "xzxh5o",
+      "origin": "Dailymotion pesquisa",
+      "duration": 178,
+      "scope": "unknown"
+    },
+    {
+      "title": "08 11 2012 Quinta Feira COMPLETO",
+      "url": "https://www.dailymotion.com/video/x1dmoli",
+      "platform": "dailymotion",
+      "videoId": "x1dmoli",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2118,
+      "scope": "unknown"
+    },
+    {
+      "title": "JOURNAL : journal du 08/11/2012",
+      "url": "https://www.dailymotion.com/video/x6h9g3e",
+      "platform": "dailymotion",
+      "videoId": "x6h9g3e",
+      "origin": "Dailymotion pesquisa",
+      "duration": 778,
+      "scope": "unknown"
+    },
+    {
+      "title": "TEDS 2012 11 08 Monologue Dance",
+      "url": "https://www.dailymotion.com/video/xuybto",
+      "platform": "dailymotion",
+      "videoId": "xuybto",
+      "origin": "Dailymotion pesquisa",
+      "duration": 692,
+      "scope": "unknown"
+    },
+    {
+      "title": "Você Decide 2012: Sabatinas - Adailton Marques - 11/08/2012",
+      "url": "https://www.dailymotion.com/video/xsrcnp",
+      "platform": "dailymotion",
+      "videoId": "xsrcnp",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1085,
+      "scope": "unknown"
+    },
+    {
+      "title": "Point presse de Nathalie Kosciusko-Morizet - 11 avril 2012",
+      "url": "https://www.dailymotion.com/video/xq34o1",
+      "platform": "dailymotion",
+      "videoId": "xq34o1",
+      "origin": "Dailymotion pesquisa",
+      "duration": 470,
+      "scope": "unknown"
+    },
+    {
+      "title": "SC Bastia : Le point presse du 11 septembre 2012",
+      "url": "https://www.dailymotion.com/video/xtgoaw",
+      "platform": "dailymotion",
+      "videoId": "xtgoaw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 754,
+      "scope": "unknown"
+    },
+    {
+      "title": "Point presse avant match - Montpellier / Cesson - 28/11/2012",
+      "url": "https://www.dailymotion.com/video/xvgz2f",
+      "platform": "dailymotion",
+      "videoId": "xvgz2f",
+      "origin": "Dailymotion pesquisa",
+      "duration": 136,
+      "scope": "unknown"
+    },
+    {
+      "title": "Point presse de Nathalie Kosciusko-Morizet - 11 avril 2012",
+      "url": "https://www.dailymotion.com/video/x4yisfq",
+      "platform": "dailymotion",
+      "videoId": "x4yisfq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 470,
+      "scope": "unknown"
+    },
+    {
+      "title": "video 2012 08 30 19 22 11",
+      "url": "https://www.dailymotion.com/video/x4ny4rm",
+      "platform": "dailymotion",
+      "videoId": "x4ny4rm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 28,
+      "scope": "unknown"
+    },
+    {
+      "title": "video 2012 08 11 07 00 51",
+      "url": "https://www.dailymotion.com/video/x36by0g",
+      "platform": "dailymotion",
+      "videoId": "x36by0g",
+      "origin": "Dailymotion pesquisa",
+      "duration": 10,
+      "scope": "unknown"
+    },
+    {
+      "title": "video 2012 08 30 19 22 11",
+      "url": "https://www.dailymotion.com/video/x4iviff",
+      "platform": "dailymotion",
+      "videoId": "x4iviff",
+      "origin": "Dailymotion pesquisa",
+      "duration": 28,
+      "scope": "unknown"
+    },
+    {
+      "title": "In 60 Seconds: Mali Hostage Crisis: 80 Hostages Freed",
+      "url": "https://www.dailymotion.com/video/x3eqlsc",
+      "platform": "dailymotion",
+      "videoId": "x3eqlsc",
+      "origin": "Dailymotion pesquisa",
+      "duration": 83,
+      "scope": "unknown"
+    },
+    {
+      "title": "Istanbul hostage crisis ends in deadly shootout",
+      "url": "https://www.dailymotion.com/video/x2lb203",
+      "platform": "dailymotion",
+      "videoId": "x2lb203",
+      "origin": "Dailymotion pesquisa",
+      "duration": 40,
+      "scope": "unknown"
+    },
+    {
+      "title": "water crisis in the world",
+      "url": "https://www.dailymotion.com/video/x6ep44f",
+      "platform": "dailymotion",
+      "videoId": "x6ep44f",
+      "origin": "Dailymotion pesquisa",
+      "duration": 81,
+      "scope": "unknown"
+    },
+    {
+      "title": "Manila hostage crisis haunts PNoy in Indonesia",
+      "url": "https://www.dailymotion.com/video/x2s1cz1",
+      "platform": "dailymotion",
+      "videoId": "x2s1cz1",
+      "origin": "Dailymotion pesquisa",
+      "duration": 182,
+      "scope": "unknown"
+    },
+    {
+      "title": "Deadly hostage crisis in Iraq shopping center",
+      "url": "https://www.dailymotion.com/video/x180hgv",
+      "platform": "dailymotion",
+      "videoId": "x180hgv",
+      "origin": "Dailymotion pesquisa",
+      "duration": 72,
+      "scope": "unknown"
+    },
+    {
+      "title": "Philippine hostage crisis lingers",
+      "url": "https://www.dailymotion.com/video/x14oi04",
+      "platform": "dailymotion",
+      "videoId": "x14oi04",
+      "origin": "Dailymotion pesquisa",
+      "duration": 140,
+      "scope": "unknown"
+    },
+    {
+      "title": "Student kills two in Moscow school hostage crisis",
+      "url": "https://www.dailymotion.com/video/x1b20q4",
+      "platform": "dailymotion",
+      "videoId": "x1b20q4",
+      "origin": "Dailymotion pesquisa",
+      "duration": 61,
+      "scope": "unknown"
+    },
+    {
+      "title": "Invisible Iceberg: The 1979 Iran Hostage Crisis",
+      "url": "https://www.dailymotion.com/video/x9b4m3m",
+      "platform": "dailymotion",
+      "videoId": "x9b4m3m",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1201,
+      "scope": "unknown"
+    },
+    {
+      "title": "Summit Hostage Crisis! ⚠️🌍 Cobra Takes Over the World Leaders | G.I. Joe: Retaliation",
+      "url": "https://www.dailymotion.com/video/xbldnbu",
+      "platform": "dailymotion",
+      "videoId": "xbldnbu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 243,
+      "scope": "unknown"
+    },
+    {
+      "title": "Media News Intrests: Hostage Crisis",
+      "url": "https://www.dailymotion.com/video/x4h8gk",
+      "platform": "dailymotion",
+      "videoId": "x4h8gk",
+      "origin": "Dailymotion pesquisa",
+      "duration": 175,
+      "scope": "unknown"
+    },
+    {
+      "title": "Lego SWAT Sniper - Hostage Crisis",
+      "url": "https://www.dailymotion.com/video/x5yzhar",
+      "platform": "dailymotion",
+      "videoId": "x5yzhar",
+      "origin": "Dailymotion pesquisa",
+      "duration": 268,
+      "scope": "unknown"
+    },
+    {
+      "title": "Fears death toll to rise in Algerian hostage crisis",
+      "url": "https://www.dailymotion.com/video/xwxar1",
+      "platform": "dailymotion",
+      "videoId": "xwxar1",
+      "origin": "Dailymotion pesquisa",
+      "duration": 35,
+      "scope": "unknown"
+    },
+    {
+      "title": "TRT World - World in Focus: The Greek Debt Crisis",
+      "url": "https://www.dailymotion.com/video/x56luhm",
+      "platform": "dailymotion",
+      "videoId": "x56luhm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 192,
+      "scope": "unknown"
+    },
+    {
+      "title": "IN THE WORLD PAPERS - 'Obama orders hostage policy review'",
+      "url": "https://www.dailymotion.com/video/x2ahk8a",
+      "platform": "dailymotion",
+      "videoId": "x2ahk8a",
+      "origin": "Dailymotion pesquisa",
+      "duration": 388,
+      "scope": "unknown"
+    },
+    {
+      "title": "Bihar hostage crisis: Negotiation an option?",
+      "url": "https://www.dailymotion.com/video/xeo9c3",
+      "platform": "dailymotion",
+      "videoId": "xeo9c3",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1952,
+      "scope": "unknown"
+    },
+    {
+      "title": "Tourists still try to enjoy in RP after hostage crisis",
+      "url": "https://www.dailymotion.com/video/x7g5uis",
+      "platform": "dailymotion",
+      "videoId": "x7g5uis",
+      "origin": "Dailymotion pesquisa",
+      "duration": 118,
+      "scope": "unknown"
+    },
+    {
+      "title": "IIRC: At least 10 in hostage crisis may be charged",
+      "url": "https://www.dailymotion.com/video/x7g5to7",
+      "platform": "dailymotion",
+      "videoId": "x7g5to7",
+      "origin": "Dailymotion pesquisa",
+      "duration": 206,
+      "scope": "unknown"
+    },
+    {
+      "title": "Hostage crisis in Gurdaspur, MM Khajuria speaks exclusively on NewsX",
+      "url": "https://www.dailymotion.com/video/x73cmfn",
+      "platform": "dailymotion",
+      "videoId": "x73cmfn",
+      "origin": "Dailymotion pesquisa",
+      "duration": 297,
+      "scope": "unknown"
+    },
+    {
+      "title": "Survivors of the Algerian hostage crisis tales of escape",
+      "url": "https://www.dailymotion.com/video/xwy3ry",
+      "platform": "dailymotion",
+      "videoId": "xwy3ry",
+      "origin": "Dailymotion pesquisa",
+      "duration": 94,
+      "scope": "unknown"
+    },
+    {
+      "title": "Terror attack: Hostage crisis at the Lindt cafe, Sydney",
+      "url": "https://www.dailymotion.com/video/x55vo7z",
+      "platform": "dailymotion",
+      "videoId": "x55vo7z",
+      "origin": "Dailymotion pesquisa",
+      "duration": 133,
       "scope": "unknown"
     }
   ],
