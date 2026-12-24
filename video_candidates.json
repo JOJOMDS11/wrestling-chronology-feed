@@ -25675,6 +25675,44 @@
       "possibleEventIds": []
     },
     {
+      "videoId": "18719923309152",
+      "platform": "okru",
+      "url": "https://ok.ru/video/18719923309152",
+      "title": "View",
+      "duration": "2:31",
+      "durationSeconds": 151,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-24T14:03:40Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=23727026145888&type=37&idx=1&scl=4&tkn=uuKVBZPxoarFLlnruRIXFAtsCUo&fn=external_8",
+      "context": "2:31:52Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelAEW.Dynamite.2026.12.23_1080p 10 views",
+      "origin": "custom-ba903e32ed9d8f83",
+      "sourceProfiles": [
+        "custom-ba903e32ed9d8f83"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
+      "videoId": "18720299616864",
+      "platform": "okru",
+      "url": "https://ok.ru/video/18720299616864",
+      "title": "View",
+      "duration": "",
+      "durationSeconds": 0,
+      "publishedAt": "",
+      "discoveredAt": "2026-12-24T14:03:40Z",
+      "thumbnailUrl": "https://iv.okcdn.ru/videoPreview?id=23727726856800&type=37&idx=0&scl=4&tkn=gvBBS5KNDxyEkH_HrmWul-FWW_A&fn=external_8",
+      "context": "54:38Playback will start in 0 sec We will not recommend content of this kind to you anymore.CancelWWE.Main.Event.23rd.Dec.2026_720p 2 views",
+      "origin": "custom-ba903e32ed9d8f83",
+      "sourceProfiles": [
+        "custom-ba903e32ed9d8f83"
+      ],
+      "review": "pendente",
+      "videoKind": "unknown",
+      "possibleEventIds": []
+    },
+    {
       "videoId": "2027686563",
       "platform": "okru",
       "url": "https://ok.ru/video/2027686563",
