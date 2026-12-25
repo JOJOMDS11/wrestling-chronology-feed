@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-25T10:45:19.649902+00:00",
-  "cursor": 46,
+  "generatedAt": "2026-12-25T18:48:34.981103+00:00",
+  "cursor": 47,
   "done": [
     "njpw|1989",
     "njpw|1990",
@@ -47,14 +47,15 @@
     "roh|2013",
     "roh|2014",
     "roh|2015",
-    "roh|2016"
+    "roh|2016",
+    "roh|2017"
   ],
   "progress": {
-    "processed": 46,
+    "processed": 47,
     "total": 104,
     "lastGroup": [
       "roh",
-      "2016"
+      "2017"
     ]
   },
   "warnings": [],
@@ -2473,11 +2474,109 @@
       "title": "Honor Rising: Japan",
       "company": "roh",
       "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2017-12-15:final-battle",
+      "date": "2017-12-15",
+      "title": "Final Battle",
+      "company": "roh",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2017-11-11:elite",
+      "date": "2017-11-11",
+      "title": "Elite",
+      "company": "roh",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2017-10-15:odeum-expo-center",
+      "date": "2017-10-15",
+      "title": "Odeum Expo Center",
+      "company": "roh",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2017-10-14:express-live",
+      "date": "2017-10-14",
+      "title": "Express Live",
+      "company": "roh",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2017-10-13:stage-ae",
+      "date": "2017-10-13",
+      "title": "Stage AE",
+      "company": "roh",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2017-10-12:global-wars",
+      "date": "2017-10-12",
+      "title": "Global Wars",
+      "company": "roh",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2017-09-22:death-before-dishonor-xv",
+      "date": "2017-09-22",
+      "title": "Death Before Dishonor XV",
+      "company": "roh",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2017-08-19:war-of-the-worlds-uk-liverpool",
+      "date": "2017-08-19",
+      "title": "War of the Worlds UK: Liverpool",
+      "company": "roh",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2017-06-23:best-in-the-world",
+      "date": "2017-06-23",
+      "title": "Best in the World",
+      "company": "roh",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2017-05-12:war-of-the-worlds",
+      "date": "2017-05-12",
+      "title": "War of the Worlds",
+      "company": "roh",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2017-04-01:supercard-of-honor-xi",
+      "date": "2017-04-01",
+      "title": "Supercard of Honor XI",
+      "company": "roh",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2017-03-10:roh-15th-anniversary-show",
+      "date": "2017-03-10",
+      "title": "ROH 15th Anniversary Show",
+      "company": "roh",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2017-02-27:bullet-club-cody-kenny-omega-matt-jackson-and-nick-jackson-vs-cha",
+      "date": "2017-02-27",
+      "title": "Bullet Club ( Cody , Kenny Omega , Matt Jackson and Nick Jackson ) vs. Chaos ( Jay Briscoe , Kazuchika Okada , Mark Briscoe , and Will Ospreay )",
+      "company": "roh",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2017-02-26:honor-rising-japan",
+      "date": "2017-02-26",
+      "title": "Honor Rising: Japan",
+      "company": "roh",
+      "candidates": []
     }
   ],
   "references": [],
   "dailyPages": {
-    "njpw_fan": 12,
+    "njpw_fan": 13,
     "SenorLARIATO": 6,
     "lapida_ph": 12,
     "braunnnie": 12
@@ -6586,6 +6685,456 @@
         "videoId": "xatr84q",
         "origin": "Dailymotion njpw_fan",
         "duration": 779,
+        "scope": "match"
+      },
+      {
+        "title": "Yuya Uemura vs. Aaron Wolf - G1 Climax 36 B Block Match: NJPW G1 Climax 36 Night 9 (7/31/2026)",
+        "url": "https://www.dailymotion.com/video/xatr7py",
+        "platform": "dailymotion",
+        "videoId": "xatr7py",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 2209,
+        "scope": "match"
+      },
+      {
+        "title": "Gedo, Yuto-Ice & Shingo Takagi vs. Jakob Austin Young, Great-O-Khan & Jake Lee - Six Man Tag Team Match: NJPW G1 Climax 36 Night 9 (7/31/2026)",
+        "url": "https://www.dailymotion.com/video/xatr84e",
+        "platform": "dailymotion",
+        "videoId": "xatr84e",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1116,
+        "scope": "match"
+      },
+      {
+        "title": "Callum Newman vs. Gabe Kidd - G1 Climax 36 B Block Match: NJPW G1 Climax 36 Night 9 (7/31/2026)",
+        "url": "https://www.dailymotion.com/video/xatr7q2",
+        "platform": "dailymotion",
+        "videoId": "xatr7q2",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1350,
+        "scope": "match"
+      },
+      {
+        "title": "Tatsuya Matsumoto & Hirooki Goto vs. Toru Yano & Konosuke Takeshita - Tag Team Match: NJPW G1 Climax 36 Night 9 (7/31/2026)",
+        "url": "https://www.dailymotion.com/video/xatr84m",
+        "platform": "dailymotion",
+        "videoId": "xatr84m",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 579,
+        "scope": "match"
+      },
+      {
+        "title": "Masatora Yasuda & Boltin Oleg vs. Yoshinobu Kanemaru & SANADA - Tag Team Match: NJPW G1 Climax 36 Night 9 (7/31/2026)",
+        "url": "https://www.dailymotion.com/video/xatr84i",
+        "platform": "dailymotion",
+        "videoId": "xatr84i",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 592,
+        "scope": "match"
+      },
+      {
+        "title": "Drilla Moloney vs. OSKAR - G1 Climax 36 B Block Match: NJPW G1 Climax 36 Night 9 (7/31/2026)",
+        "url": "https://www.dailymotion.com/video/xatr7pq",
+        "platform": "dailymotion",
+        "videoId": "xatr7pq",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1110,
+        "scope": "match"
+      },
+      {
+        "title": "Zack Sabre Jr. vs. Ren Narita - G1 Climax 36 B Block Match: NJPW G1 Climax 36 Night 9 (7/31/2026)",
+        "url": "https://www.dailymotion.com/video/xatr7pu",
+        "platform": "dailymotion",
+        "videoId": "xatr7pu",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 444,
+        "scope": "match"
+      },
+      {
+        "title": "Hartley Jackson & Zack Sabre Jr. vs. Dick Togo & Ren Narita - Tag Team Match: NJPW G1 Climax 36 Night 8 (7/29/2026)",
+        "url": "https://www.dailymotion.com/video/xatahyy",
+        "platform": "dailymotion",
+        "videoId": "xatahyy",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 741,
+        "scope": "match"
+      },
+      {
+        "title": "Masatora Yasuda & Yuya Uemura vs. Tatsuya Matsumoto & Aaron Wolf - Tag Team Match: NJPW G1 Climax 36 Night 8 (7/29/2026)",
+        "url": "https://www.dailymotion.com/video/xatahyq",
+        "platform": "dailymotion",
+        "videoId": "xatahyq",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 679,
+        "scope": "match"
+      },
+      {
+        "title": "Taisei Nakahara & Toru Yano vs. Jakob Austin Young & HENARE - Tag Team Match: NJPW G1 Climax 36 Night 8 (7/29/2026)",
+        "url": "https://www.dailymotion.com/video/xatahz2",
+        "platform": "dailymotion",
+        "videoId": "xatahz2",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 683,
+        "scope": "match"
+      },
+      {
+        "title": "Yota Tsuji vs. Yuto-Ice - G1 Climax 36 A Block Match: NJPW G1 Climax 36 Night 8 (7/29/2026)",
+        "url": "https://www.dailymotion.com/video/xatafwm",
+        "platform": "dailymotion",
+        "videoId": "xatafwm",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 2319,
+        "scope": "match"
+      },
+      {
+        "title": "Boltin Oleg vs. Jake Lee - G1 Climax 36 A Block Match: NJPW G1 Climax 36 Night 8 (7/29/2026)",
+        "url": "https://www.dailymotion.com/video/xatahyu",
+        "platform": "dailymotion",
+        "videoId": "xatahyu",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 936,
+        "scope": "match"
+      },
+      {
+        "title": "Ryohei Oiwa vs. SANADA - G1 Climax 36 A Block Match: NJPW G1 Climax 36 Night 8 (7/29/2026)",
+        "url": "https://www.dailymotion.com/video/xatafwq",
+        "platform": "dailymotion",
+        "videoId": "xatafwq",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1054,
+        "scope": "match"
+      },
+      {
+        "title": "Daiki Nagai & Drilla Moloney vs. Gedo & OSKAR - Tag Team Match: NJPW G1 Climax 36 Night 8 (7/29/2026)",
+        "url": "https://www.dailymotion.com/video/xatahym",
+        "platform": "dailymotion",
+        "videoId": "xatahym",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 767,
+        "scope": "match"
+      },
+      {
+        "title": "Konosuke Takeshita vs. Great-O-Khan - G1 Climax 36 A Block Match: NJPW G1 Climax 36 Night 8 (7/29/2026)",
+        "url": "https://www.dailymotion.com/video/xatafwi",
+        "platform": "dailymotion",
+        "videoId": "xatafwi",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1152,
+        "scope": "match"
+      },
+      {
+        "title": "Hirooki Goto vs. Shingo Takagi - G1 Climax 36 A Block Match: NJPW G1 Climax 36 Night 8 (7/29/2026)",
+        "url": "https://www.dailymotion.com/video/xatafwe",
+        "platform": "dailymotion",
+        "videoId": "xatafwe",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1392,
+        "scope": "match"
+      },
+      {
+        "title": "Hartley Jackson & Ryohei Oiwa vs. Yoshinobu Kanemaru & SANADA - Tag Team Match: NJPW G1 Climax 36 Night 7 (7/26/2026)",
+        "url": "https://www.dailymotion.com/video/xaseqwq",
+        "platform": "dailymotion",
+        "videoId": "xaseqwq",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 730,
+        "scope": "match"
+      },
+      {
+        "title": "Toru Yano & Konosuke Takeshita vs. Jakob Austin Young & Great-O-Khan - Tag Team Match: NJPW G1 Climax 36 Night 7 (7/26/2026)",
+        "url": "https://www.dailymotion.com/video/xaseqwy",
+        "platform": "dailymotion",
+        "videoId": "xaseqwy",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 700,
+        "scope": "match"
+      },
+      {
+        "title": "Tatsuya Matsumoto & Hirooki Goto vs. Taiji Ishimori & Shingo Takagi - Tag Team Match: NJPW G1 Climax 36 Night 7 (7/26/2026)",
+        "url": "https://www.dailymotion.com/video/xaseqx2",
+        "platform": "dailymotion",
+        "videoId": "xaseqx2",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 652,
+        "scope": "match"
+      },
+      {
+        "title": "Daiki Nagai & Yota Tsuji vs. Gedo & Yuto-Ice - Tag Team Match: NJPW G1 Climax 36 Night 7 (7/26/2026)",
+        "url": "https://www.dailymotion.com/video/xaseqwu",
+        "platform": "dailymotion",
+        "videoId": "xaseqwu",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 798,
+        "scope": "match"
+      },
+      {
+        "title": "Aaron Wolf vs. OSKAR - G1 Climax 36 B Block Match: NJPW G1 Climax 36 Night 7 (7/26/2026)",
+        "url": "https://www.dailymotion.com/video/xaseq8a",
+        "platform": "dailymotion",
+        "videoId": "xaseq8a",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 994,
+        "scope": "match"
+      },
+      {
+        "title": "HENARE vs. Ren Narita - G1 Climax 36 B Block Match: NJPW G1 Climax 36 Night 7 (7/26/2026)",
+        "url": "https://www.dailymotion.com/video/xaseq7y",
+        "platform": "dailymotion",
+        "videoId": "xaseq7y",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1007,
+        "scope": "match"
+      },
+      {
+        "title": "Drilla Moloney vs. Callum Newman - G1 Climax 36 B Block Match: NJPW G1 Climax 36 Night 7 (7/26/2026)",
+        "url": "https://www.dailymotion.com/video/xaseq82",
+        "platform": "dailymotion",
+        "videoId": "xaseq82",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1251,
+        "scope": "match"
+      },
+      {
+        "title": "Zack Sabre Jr. vs. Gabe Kidd - G1 Climax 36 B Block Match: NJPW G1 Climax 36 Night 7 (7/26/2026)",
+        "url": "https://www.dailymotion.com/video/xaseq86",
+        "platform": "dailymotion",
+        "videoId": "xaseq86",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 2177,
+        "scope": "match"
+      },
+      {
+        "title": "Daiki Nagai & Drilla Moloney vs. Zane Jay & Callum Newman - Tag Team Match: NJPW G1 Climax 36 Night 6 (7/25/2026)",
+        "url": "https://www.dailymotion.com/video/xas5kcm",
+        "platform": "dailymotion",
+        "videoId": "xas5kcm",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 842,
+        "scope": "match"
+      },
+      {
+        "title": "Jakob Austin Young & HENARE vs. Dick Togo & Ren Narita - Tag Team Match: NJPW G1 Climax 36 Night 6 (7/25/2026)",
+        "url": "https://www.dailymotion.com/video/xas5kci",
+        "platform": "dailymotion",
+        "videoId": "xas5kci",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 676,
+        "scope": "match"
+      },
+      {
+        "title": "Tatsuya Matsumoto & Aaron Wolf vs. Gedo & OSKAR - Tag Team Match: NJPW G1 Climax 36 Night 6 (7/25/2026)",
+        "url": "https://www.dailymotion.com/video/xas5kce",
+        "platform": "dailymotion",
+        "videoId": "xas5kce",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 612,
+        "scope": "match"
+      },
+      {
+        "title": "Satoshi Kojima & Yuya Uemura vs. Taisei Nakahara & Toru Yano - Tag Team Match: NJPW G1 Climax 36 Night 6 (7/25/2026)",
+        "url": "https://www.dailymotion.com/video/xas5kcq",
+        "platform": "dailymotion",
+        "videoId": "xas5kcq",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 776,
+        "scope": "match"
+      },
+      {
+        "title": "Jake Lee vs. SANADA - G1 Climax 36 A Block Match: NJPW G1 Climax 36 Night 6 (7/25/2026)",
+        "url": "https://www.dailymotion.com/video/xas5jaq",
+        "platform": "dailymotion",
+        "videoId": "xas5jaq",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1195,
+        "scope": "match"
+      },
+      {
+        "title": "Yota Tsuji vs. Shingo Takagi - G1 Climax 36 A Block Match: NJPW G1 Climax 36 Night 6 (7/25/2026)",
+        "url": "https://www.dailymotion.com/video/xas5jb6",
+        "platform": "dailymotion",
+        "videoId": "xas5jb6",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 2269,
+        "scope": "match"
+      },
+      {
+        "title": "Hirooki Goto vs. Great-O-Khan - G1 Climax 36 A Block Match: NJPW G1 Climax 36 Night 6 (7/25/2026)",
+        "url": "https://www.dailymotion.com/video/xas5jb2",
+        "platform": "dailymotion",
+        "videoId": "xas5jb2",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1134,
+        "scope": "match"
+      },
+      {
+        "title": "Konosuke Takeshita vs. Boltin Oleg - G1 Climax 36 A Block Match: NJPW G1 Climax 36 Night 6 (7/25/2026)",
+        "url": "https://www.dailymotion.com/video/xas5jay",
+        "platform": "dailymotion",
+        "videoId": "xas5jay",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1247,
+        "scope": "match"
+      },
+      {
+        "title": "Yuto-Ice vs. Ryohei Oiwa - G1 Climax 36 A Block Match: NJPW G1 Climax 36 Night 6 (7/25/2026)",
+        "url": "https://www.dailymotion.com/video/xas5jau",
+        "platform": "dailymotion",
+        "videoId": "xas5jau",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1298,
+        "scope": "match"
+      },
+      {
+        "title": "Starlight Kid, Maki Itoh, Utami Hayashishita & Kiyoka Kotatsu vs. Waka Tsukiyama, Rian, Mato Hamabe & Emma Maishima - Eight Woman Tag Team Match (Pre-Show): STARDOM 5★STAR GP 2026 ~Opening Night~ (7/18/2026)",
+        "url": "https://www.dailymotion.com/video/xarmjta",
+        "platform": "dailymotion",
+        "videoId": "xarmjta",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 746,
+        "scope": "match"
+      },
+      {
+        "title": "Kazuchika Okada vs. Kenny Omega: NJPW Wrestle Kingdom 11 (2017/1/4)",
+        "url": "https://www.dailymotion.com/video/xarmhke",
+        "platform": "dailymotion",
+        "videoId": "xarmhke",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 3988,
+        "scope": "match"
+      },
+      {
+        "title": "Suzu Suzuki, Hanan, Saori Anou & Maika vs. Saya Kamitani, Natsuko Tora, Konami & Rina - Eight Woman Tag Team Match: STARDOM 5★STAR GP 2026 ~Opening Night~ (7/18/2026)",
+        "url": "https://www.dailymotion.com/video/xarmfmi",
+        "platform": "dailymotion",
+        "videoId": "xarmfmi",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1021,
+        "scope": "match"
+      },
+      {
+        "title": "Sayaka Kurara vs. Akira Jo - 5★STAR GP 2026 RED STARS-A Block Match: STARDOM 5★STAR GP 2026 ~Opening Night~ (7/18/2026)",
+        "url": "https://www.dailymotion.com/video/xarmfmu",
+        "platform": "dailymotion",
+        "videoId": "xarmfmu",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 573,
+        "scope": "match"
+      },
+      {
+        "title": "Yuna Mizumori vs. Momo Watanabe - 5★STAR GP 2026 BLUE STARS-B Block Match: STARDOM 5★STAR GP 2026 ~Opening Night~ (7/18/2026)",
+        "url": "https://www.dailymotion.com/video/xarmfmy",
+        "platform": "dailymotion",
+        "videoId": "xarmfmy",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 823,
+        "scope": "match"
+      },
+      {
+        "title": "Koguma vs. Kian Furusawa - 5★STAR GP 2026 BLUE STARS-B Block Match: STARDOM 5★STAR GP 2026 ~Opening Night~ (7/18/2026)",
+        "url": "https://www.dailymotion.com/video/xarmfmm",
+        "platform": "dailymotion",
+        "videoId": "xarmfmm",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 677,
+        "scope": "match"
+      },
+      {
+        "title": "Miyu Amasaki vs. Ruaka - 5★STAR GP 2026 BLUE STARS-A Block Match: STARDOM 5★STAR GP 2026 ~Opening Night~ (7/18/2026)",
+        "url": "https://www.dailymotion.com/video/xarmfmq",
+        "platform": "dailymotion",
+        "videoId": "xarmfmq",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 409,
+        "scope": "match"
+      },
+      {
+        "title": "Saya Iida vs. Azusa Inaba - 5★STAR GP 2026 RED STARS-B Block Match: STARDOM 5★STAR GP 2026 ~Opening Night~ (7/20/2026)",
+        "url": "https://www.dailymotion.com/video/xarc92q",
+        "platform": "dailymotion",
+        "videoId": "xarc92q",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 701,
+        "scope": "match"
+      },
+      {
+        "title": "Tatsuya Matsumoto & Hirooki Goto vs. Jakob Austin Young & Great-O-Khan - Tag Team Match: NJPW G1 Climax 36 Night 5 (7/22/2026)",
+        "url": "https://www.dailymotion.com/video/xarc42y",
+        "platform": "dailymotion",
+        "videoId": "xarc42y",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 820,
+        "scope": "match"
+      },
+      {
+        "title": "Zane Jay & Jake Lee vs. Yoshinobu Kanemaru & SANADA - Tag Team Match: NJPW G1 Climax 36 Night 5 (7/22/2026)",
+        "url": "https://www.dailymotion.com/video/xarc436",
+        "platform": "dailymotion",
+        "videoId": "xarc436",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 760,
+        "scope": "match"
+      },
+      {
+        "title": "Toru Yano & Konosuke Takeshita vs. Masatora Yasuda & Boltin Oleg - Tag Team Match: NJPW G1 Climax 36 Night 5 (7/22/2026)",
+        "url": "https://www.dailymotion.com/video/xarc43a",
+        "platform": "dailymotion",
+        "videoId": "xarc43a",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 672,
+        "scope": "match"
+      },
+      {
+        "title": "Gedo & Yuto-Ice vs. Hartley Jackson & Ryohei Oiwa - Tag Team Match: NJPW G1 Climax 36 Night 5 (7/22/2026)",
+        "url": "https://www.dailymotion.com/video/xarc432",
+        "platform": "dailymotion",
+        "videoId": "xarc432",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 799,
+        "scope": "match"
+      },
+      {
+        "title": "Daiki Nagai & Yota Tsuji vs. Taiji Ishimori & Shingo Takagi - Tag Team Match: NJPW G1 Climax 36 Night 5 (7/22/2026)",
+        "url": "https://www.dailymotion.com/video/xarc43e",
+        "platform": "dailymotion",
+        "videoId": "xarc43e",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 913,
+        "scope": "match"
+      },
+      {
+        "title": "Aaron Wolf vs. Gabe Kidd - G1 Climax 36 B Block Match: NJPW G1 Climax 36 Night 5 (7/22/2026)",
+        "url": "https://www.dailymotion.com/video/xarc38i",
+        "platform": "dailymotion",
+        "videoId": "xarc38i",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1020,
+        "scope": "match"
+      },
+      {
+        "title": "OSKAR vs. HENARE - G1 Climax 36 B Block Match: NJPW G1 Climax 36 Night 5 (7/22/2026)",
+        "url": "https://www.dailymotion.com/video/xarc38m",
+        "platform": "dailymotion",
+        "videoId": "xarc38m",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1150,
+        "scope": "match"
+      },
+      {
+        "title": "Mei Seira vs. Rina Yamashita - 5★STAR GP 2026 RED STARS-B Block Match: STARDOM 5★STAR GP 2026 ~Opening Night~ (7/18/2026)",
+        "url": "https://www.dailymotion.com/video/xarc92m",
+        "platform": "dailymotion",
+        "videoId": "xarc92m",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 747,
+        "scope": "match"
+      },
+      {
+        "title": "Yuya Uemura vs. Drilla Moloney - G1 Climax 36 B Block Match: NJPW G1 Climax 36 Night 5 (7/22/2026)",
+        "url": "https://www.dailymotion.com/video/xarc38a",
+        "platform": "dailymotion",
+        "videoId": "xarc38a",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 3218,
         "scope": "match"
       }
     ],
@@ -17504,7 +18053,7 @@
       }
     ]
   },
-  "profileCursor": 45,
+  "profileCursor": 46,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -47706,6 +48255,832 @@
           "scope": "unknown"
         }
       ]
+    },
+    "ROH Final Battle 2017-12-15": {
+      "at": 1798224510.781206,
+      "items": [
+        {
+          "title": "ROH Final Battle 2026 Predictions",
+          "url": "https://www.dailymotion.com/video/xc2e6xy",
+          "platform": "dailymotion",
+          "videoId": "xc2e6xy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 368,
+          "scope": "unknown"
+        },
+        {
+          "title": "ROH: Final Battle Bande-annonce (EN)",
+          "url": "https://www.dailymotion.com/video/x8fyviq",
+          "platform": "dailymotion",
+          "videoId": "x8fyviq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 30,
+          "scope": "unknown"
+        },
+        {
+          "title": "ROH Final Battle 2026 Match Card Predictions",
+          "url": "https://www.dailymotion.com/video/xc12vk2",
+          "platform": "dailymotion",
+          "videoId": "xc12vk2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 184,
+          "scope": "unknown"
+        },
+        {
+          "title": "Final Blackauto Battle 2017",
+          "url": "https://www.dailymotion.com/video/x6abi6q",
+          "platform": "dailymotion",
+          "videoId": "x6abi6q",
+          "origin": "Dailymotion pesquisa",
+          "duration": 131,
+          "scope": "unknown"
+        },
+        {
+          "title": "Final 15 05 2017",
+          "url": "https://www.dailymotion.com/video/x5mp4vw",
+          "platform": "dailymotion",
+          "videoId": "x5mp4vw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3126,
+          "scope": "unknown"
+        },
+        {
+          "title": "Final - 04-12-2017",
+          "url": "https://www.dailymotion.com/video/x6b3bvc",
+          "platform": "dailymotion",
+          "videoId": "x6b3bvc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4858,
+          "scope": "unknown"
+        },
+        {
+          "title": "Final - 25-12-2017",
+          "url": "https://www.dailymotion.com/video/x6c8jv5",
+          "platform": "dailymotion",
+          "videoId": "x6c8jv5",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4762,
+          "scope": "unknown"
+        },
+        {
+          "title": "ROH Finale Battle - Cody Rhodes vs Jay Lethal",
+          "url": "https://www.dailymotion.com/video/x6z0eot",
+          "platform": "dailymotion",
+          "videoId": "x6z0eot",
+          "origin": "Dailymotion pesquisa",
+          "duration": 262,
+          "scope": "match"
+        },
+        {
+          "title": "Final Fantasy 15 - Malboro Battle (PS4/Xbox One)",
+          "url": "https://www.dailymotion.com/video/x30icf3",
+          "platform": "dailymotion",
+          "videoId": "x30icf3",
+          "origin": "Dailymotion pesquisa",
+          "duration": 88,
+          "scope": "unknown"
+        },
+        {
+          "title": "final battle",
+          "url": "https://www.dailymotion.com/video/xpef3",
+          "platform": "dailymotion",
+          "videoId": "xpef3",
+          "origin": "Dailymotion pesquisa",
+          "duration": 136,
+          "scope": "unknown"
+        },
+        {
+          "title": "Final Battle",
+          "url": "https://www.dailymotion.com/video/x4ib3v",
+          "platform": "dailymotion",
+          "videoId": "x4ib3v",
+          "origin": "Dailymotion pesquisa",
+          "duration": 107,
+          "scope": "unknown"
+        },
+        {
+          "title": "Final battle",
+          "url": "https://www.dailymotion.com/video/x4n9wv",
+          "platform": "dailymotion",
+          "videoId": "x4n9wv",
+          "origin": "Dailymotion pesquisa",
+          "duration": 186,
+          "scope": "unknown"
+        },
+        {
+          "title": "Final Battle",
+          "url": "https://www.dailymotion.com/video/x285j9",
+          "platform": "dailymotion",
+          "videoId": "x285j9",
+          "origin": "Dailymotion pesquisa",
+          "duration": 133,
+          "scope": "unknown"
+        },
+        {
+          "title": "FINAL BATTLE",
+          "url": "https://www.dailymotion.com/video/x2hncg",
+          "platform": "dailymotion",
+          "videoId": "x2hncg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 301,
+          "scope": "unknown"
+        },
+        {
+          "title": "Is This The Craziest Battle Royal in ROH History",
+          "url": "https://www.dailymotion.com/video/x82lit4",
+          "platform": "dailymotion",
+          "videoId": "x82lit4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1428,
+          "scope": "unknown"
+        },
+        {
+          "title": "Minecraft Pixelmon Egglock! \"FINAL BATTLES!!\" Ep.15 w/LOGinHDi",
+          "url": "https://www.dailymotion.com/video/x420vwu",
+          "platform": "dailymotion",
+          "videoId": "x420vwu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1347,
+          "scope": "unknown"
+        },
+        {
+          "title": "Battle MC's selection Namur (beatbox) 15-12-2007",
+          "url": "https://www.dailymotion.com/video/x3sx95",
+          "platform": "dailymotion",
+          "videoId": "x3sx95",
+          "origin": "Dailymotion pesquisa",
+          "duration": 630,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "ROH Elite 2017-11-11": {
+      "at": 1798224510.781206,
+      "items": [
+        {
+          "title": "ROH Video Wire 11-19-07",
+          "url": "https://www.dailymotion.com/video/x3j93f",
+          "platform": "dailymotion",
+          "videoId": "x3j93f",
+          "origin": "Dailymotion pesquisa",
+          "duration": 595,
+          "scope": "unknown"
+        },
+        {
+          "title": "NBA Elite 11",
+          "url": "https://www.dailymotion.com/video/xqe8rk",
+          "platform": "dailymotion",
+          "videoId": "xqe8rk",
+          "origin": "Dailymotion pesquisa",
+          "duration": 67,
+          "scope": "unknown"
+        },
+        {
+          "title": "NBA Elite 11",
+          "url": "https://www.dailymotion.com/video/xe1de1",
+          "platform": "dailymotion",
+          "videoId": "xe1de1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 174,
+          "scope": "unknown"
+        },
+        {
+          "title": "jacurri Elite 11",
+          "url": "https://www.dailymotion.com/video/x863jll",
+          "platform": "dailymotion",
+          "videoId": "x863jll",
+          "origin": "Dailymotion pesquisa",
+          "duration": 104,
+          "scope": "unknown"
+        },
+        {
+          "title": "Elite Men - Round 11",
+          "url": "https://www.dailymotion.com/video/xqmfph",
+          "platform": "dailymotion",
+          "videoId": "xqmfph",
+          "origin": "Dailymotion pesquisa",
+          "duration": 41,
+          "scope": "unknown"
+        },
+        {
+          "title": "MEDIOTIEMPO.COM - NBA ELITE 11",
+          "url": "https://www.dailymotion.com/video/xfmmur",
+          "platform": "dailymotion",
+          "videoId": "xfmmur",
+          "origin": "Dailymotion pesquisa",
+          "duration": 143,
+          "scope": "unknown"
+        },
+        {
+          "title": "NBA Elite 11 - Multijugador",
+          "url": "https://www.dailymotion.com/video/x72qasd",
+          "platform": "dailymotion",
+          "videoId": "x72qasd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 67,
+          "scope": "unknown"
+        },
+        {
+          "title": "NBA Elite 11 - Visión",
+          "url": "https://www.dailymotion.com/video/x72qdqk",
+          "platform": "dailymotion",
+          "videoId": "x72qdqk",
+          "origin": "Dailymotion pesquisa",
+          "duration": 144,
+          "scope": "unknown"
+        },
+        {
+          "title": "NBA Elite 11 - Controles",
+          "url": "https://www.dailymotion.com/video/x72qcj6",
+          "platform": "dailymotion",
+          "videoId": "x72qcj6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 174,
+          "scope": "unknown"
+        },
+        {
+          "title": "NBA Elite 11 - Tráiler",
+          "url": "https://www.dailymotion.com/video/x72qaqs",
+          "platform": "dailymotion",
+          "videoId": "x72qaqs",
+          "origin": "Dailymotion pesquisa",
+          "duration": 67,
+          "scope": "unknown"
+        },
+        {
+          "title": "NBA Elite 11 : Démo",
+          "url": "https://www.dailymotion.com/video/x89iygc",
+          "platform": "dailymotion",
+          "videoId": "x89iygc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 67,
+          "scope": "unknown"
+        },
+        {
+          "title": "Vidéo NBA Elite 11",
+          "url": "https://www.dailymotion.com/video/xdobjk",
+          "platform": "dailymotion",
+          "videoId": "xdobjk",
+          "origin": "Dailymotion pesquisa",
+          "duration": 143,
+          "scope": "unknown"
+        },
+        {
+          "title": "Présentation EA MMA, FIFA 11, NBA Elite 11",
+          "url": "https://www.dailymotion.com/video/xexr3v",
+          "platform": "dailymotion",
+          "videoId": "xexr3v",
+          "origin": "Dailymotion pesquisa",
+          "duration": 388,
+          "scope": "unknown"
+        },
+        {
+          "title": "Sport 365 / NBA Elite 11",
+          "url": "https://www.dailymotion.com/video/xenzfd",
+          "platform": "dailymotion",
+          "videoId": "xenzfd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 131,
+          "scope": "unknown"
+        },
+        {
+          "title": "NBA Elite 11 - Controls Scoring",
+          "url": "https://www.dailymotion.com/video/xevibj",
+          "platform": "dailymotion",
+          "videoId": "xevibj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 159,
+          "scope": "unknown"
+        },
+        {
+          "title": "Jackson Arnold Elite 11 Gauntlet",
+          "url": "https://www.dailymotion.com/video/x8cz3em",
+          "platform": "dailymotion",
+          "videoId": "x8cz3em",
+          "origin": "Dailymotion pesquisa",
+          "duration": 140,
+          "scope": "unknown"
+        },
+        {
+          "title": "NBA Elite 11 demo movie",
+          "url": "https://www.dailymotion.com/video/x8aehvw",
+          "platform": "dailymotion",
+          "videoId": "x8aehvw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 63,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "ROH Odeum Expo Center 2017-10-15": {
+      "at": 1798224510.781206,
+      "items": [
+        {
+          "title": "Expo center",
+          "url": "https://www.dailymotion.com/video/x15bvq9",
+          "platform": "dailymotion",
+          "videoId": "x15bvq9",
+          "origin": "Dailymotion pesquisa",
+          "duration": 147,
+          "scope": "unknown"
+        },
+        {
+          "title": "Expo Center Corona Sony",
+          "url": "https://www.dailymotion.com/video/x83ks41",
+          "platform": "dailymotion",
+          "videoId": "x83ks41",
+          "origin": "Dailymotion pesquisa",
+          "duration": 115,
+          "scope": "unknown"
+        },
+        {
+          "title": "Showcasing Pakistan’s Brand – 14 & 15 August at Expo Center Lahore",
+          "url": "https://www.dailymotion.com/video/x9orhrq",
+          "platform": "dailymotion",
+          "videoId": "x9orhrq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 42,
+          "scope": "unknown"
+        },
+        {
+          "title": "Pet Show in Expo Center",
+          "url": "https://www.dailymotion.com/video/x9hpboc",
+          "platform": "dailymotion",
+          "videoId": "x9hpboc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 15,
+          "scope": "unknown"
+        },
+        {
+          "title": "Exhibitions at EXPO Center Lahore",
+          "url": "https://www.dailymotion.com/video/x3qnt7s",
+          "platform": "dailymotion",
+          "videoId": "x3qnt7s",
+          "origin": "Dailymotion pesquisa",
+          "duration": 95,
+          "scope": "unknown"
+        },
+        {
+          "title": "2019 Seoul Cultural Center EXPO",
+          "url": "https://www.dailymotion.com/video/x7lpn5s",
+          "platform": "dailymotion",
+          "videoId": "x7lpn5s",
+          "origin": "Dailymotion pesquisa",
+          "duration": 152,
+          "scope": "unknown"
+        },
+        {
+          "title": "Glitzs - Ziauddin Convocation - Expo Center",
+          "url": "https://www.dailymotion.com/video/x2pwazq",
+          "platform": "dailymotion",
+          "videoId": "x2pwazq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 666,
+          "scope": "unknown"
+        },
+        {
+          "title": "2019 Seoul Cultural Center EXPO",
+          "url": "https://www.dailymotion.com/video/x7lphex",
+          "platform": "dailymotion",
+          "videoId": "x7lphex",
+          "origin": "Dailymotion pesquisa",
+          "duration": 154,
+          "scope": "unknown"
+        },
+        {
+          "title": "Green Build Expo at Expo Center Johar Town starts",
+          "url": "https://www.dailymotion.com/video/x3fveih",
+          "platform": "dailymotion",
+          "videoId": "x3fveih",
+          "origin": "Dailymotion pesquisa",
+          "duration": 90,
+          "scope": "unknown"
+        },
+        {
+          "title": "Expo Center Karachi Me Awam Ka Hujhum | 24 Hour Vaccination | Expo Center Karachi Vaccination",
+          "url": "https://www.dailymotion.com/video/x8bigq0",
+          "platform": "dailymotion",
+          "videoId": "x8bigq0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 254,
+          "scope": "unknown"
+        },
+        {
+          "title": "Mass COVID vaccination center inaugurated in Karachi expo center",
+          "url": "https://www.dailymotion.com/video/x8164bo",
+          "platform": "dailymotion",
+          "videoId": "x8164bo",
+          "origin": "Dailymotion pesquisa",
+          "duration": 34,
+          "scope": "unknown"
+        },
+        {
+          "title": "Electrical department students at Expo Center",
+          "url": "https://www.dailymotion.com/video/x31rsqt",
+          "platform": "dailymotion",
+          "videoId": "x31rsqt",
+          "origin": "Dailymotion pesquisa",
+          "duration": 76,
+          "scope": "unknown"
+        },
+        {
+          "title": "Sheikha Mahra at Sharjah Expo Center",
+          "url": "https://www.dailymotion.com/video/x8jtt4f",
+          "platform": "dailymotion",
+          "videoId": "x8jtt4f",
+          "origin": "Dailymotion pesquisa",
+          "duration": 47,
+          "scope": "unknown"
+        },
+        {
+          "title": "Kids Mella at Karachi Expo Center",
+          "url": "https://www.dailymotion.com/video/x2g5k7p",
+          "platform": "dailymotion",
+          "videoId": "x2g5k7p",
+          "origin": "Dailymotion pesquisa",
+          "duration": 81,
+          "scope": "unknown"
+        },
+        {
+          "title": "Pakistan Fashion Vaganza @ Karachi Expo Center",
+          "url": "https://www.dailymotion.com/video/x15tebo",
+          "platform": "dailymotion",
+          "videoId": "x15tebo",
+          "origin": "Dailymotion pesquisa",
+          "duration": 103,
+          "scope": "unknown"
+        },
+        {
+          "title": "Biggest Funiture Expo Begins In Maidan Expo Center _ Hyderabad _ V6 News",
+          "url": "https://www.dailymotion.com/video/x8br82c",
+          "platform": "dailymotion",
+          "videoId": "x8br82c",
+          "origin": "Dailymotion pesquisa",
+          "duration": 81,
+          "scope": "unknown"
+        },
+        {
+          "title": "Youth Training Conference 2013 @ Karachi  Expo Center",
+          "url": "https://www.dailymotion.com/video/x15p64q",
+          "platform": "dailymotion",
+          "videoId": "x15p64q",
+          "origin": "Dailymotion pesquisa",
+          "duration": 74,
+          "scope": "unknown"
+        },
+        {
+          "title": "Glitzs - Travelling Nature Carnival 2015 - Expo Center",
+          "url": "https://www.dailymotion.com/video/x2mn2um",
+          "platform": "dailymotion",
+          "videoId": "x2mn2um",
+          "origin": "Dailymotion pesquisa",
+          "duration": 547,
+          "scope": "unknown"
+        },
+        {
+          "title": "Glitzs - Masala Family Festival 2015 - Expo Center",
+          "url": "https://www.dailymotion.com/video/x2hpsr3",
+          "platform": "dailymotion",
+          "videoId": "x2hpsr3",
+          "origin": "Dailymotion pesquisa",
+          "duration": 296,
+          "scope": "unknown"
+        },
+        {
+          "title": "10th Interior Pakistan Expo - Watch Pakistani Furniture Exhibition from Expo Center Lahore",
+          "url": "https://www.dailymotion.com/video/x7x65c7",
+          "platform": "dailymotion",
+          "videoId": "x7x65c7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1156,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "ROH Express Live 2017-10-14": {
+      "at": 1798224510.781206,
+      "items": [
+        {
+          "title": "[LIVE] Demokrasi tanpa roh",
+          "url": "https://www.dailymotion.com/video/x83r6vk",
+          "platform": "dailymotion",
+          "videoId": "x83r6vk",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3359,
+          "scope": "unknown"
+        },
+        {
+          "title": "[LIVE] Demokrasi tanpa roh",
+          "url": "https://www.dailymotion.com/video/x83r6ef",
+          "platform": "dailymotion",
+          "videoId": "x83r6ef",
+          "origin": "Dailymotion pesquisa",
+          "duration": 0,
+          "scope": "unknown"
+        },
+        {
+          "title": "[LIVE] Demokrasi tanpa roh",
+          "url": "https://www.dailymotion.com/video/x83r3pk",
+          "platform": "dailymotion",
+          "videoId": "x83r3pk",
+          "origin": "Dailymotion pesquisa",
+          "duration": 0,
+          "scope": "unknown"
+        },
+        {
+          "title": "[LIVE] Demokrasi tanpa roh",
+          "url": "https://www.dailymotion.com/video/x83r3pd",
+          "platform": "dailymotion",
+          "videoId": "x83r3pd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 0,
+          "scope": "unknown"
+        },
+        {
+          "title": "MOR EXPRESS LUN 30 10 2017-",
+          "url": "https://www.dailymotion.com/video/x66tjtf",
+          "platform": "dailymotion",
+          "videoId": "x66tjtf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 699,
+          "scope": "unknown"
+        },
+        {
+          "title": "Mat Roh Sakina(sua) |  (Live)",
+          "url": "https://www.dailymotion.com/video/xxoh7q",
+          "platform": "dailymotion",
+          "videoId": "xxoh7q",
+          "origin": "Dailymotion pesquisa",
+          "duration": 514,
+          "scope": "unknown"
+        },
+        {
+          "title": "Top 10 Wrestling Matches Of February 2017 - WWE, New Japan, ROH... | WrestleTalk",
+          "url": "https://www.dailymotion.com/video/x6lszim",
+          "platform": "dailymotion",
+          "videoId": "x6lszim",
+          "origin": "Dailymotion pesquisa",
+          "duration": 346,
+          "scope": "unknown"
+        },
+        {
+          "title": "Express News Headlines - 06-00 PM - 14 April 2017",
+          "url": "https://www.dailymotion.com/video/x5iav78",
+          "platform": "dailymotion",
+          "videoId": "x5iav78",
+          "origin": "Dailymotion pesquisa",
+          "duration": 465,
+          "scope": "unknown"
+        },
+        {
+          "title": "SPORT EXPRESS  - 14/10/24 - FCG, Brûleurs, Handisport",
+          "url": "https://www.dailymotion.com/video/x97bimy",
+          "platform": "dailymotion",
+          "videoId": "x97bimy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 416,
+          "scope": "unknown"
+        },
+        {
+          "title": "Roh-Mu Yang Hidup (Live) - JPCC Worship",
+          "url": "https://www.dailymotion.com/video/x8ev4fn",
+          "platform": "dailymotion",
+          "videoId": "x8ev4fn",
+          "origin": "Dailymotion pesquisa",
+          "duration": 320,
+          "scope": "unknown"
+        },
+        {
+          "title": "Roh",
+          "url": "https://www.dailymotion.com/video/xa3ov12",
+          "platform": "dailymotion",
+          "videoId": "xa3ov12",
+          "origin": "Dailymotion pesquisa",
+          "duration": 102,
+          "scope": "unknown"
+        },
+        {
+          "title": "Khabardar Aftab Iqbal 14 January 2017 - خبردارآفتاب اقبال - Express News",
+          "url": "https://www.dailymotion.com/video/x58jbvb",
+          "platform": "dailymotion",
+          "videoId": "x58jbvb",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2183,
+          "scope": "unknown"
+        },
+        {
+          "title": "Roh",
+          "url": "https://www.dailymotion.com/video/x6mc55",
+          "platform": "dailymotion",
+          "videoId": "x6mc55",
+          "origin": "Dailymotion pesquisa",
+          "duration": 15,
+          "scope": "unknown"
+        },
+        {
+          "title": "Express TV - LIVE",
+          "url": "https://www.dailymotion.com/video/x4gom8s",
+          "platform": "dailymotion",
+          "videoId": "x4gom8s",
+          "origin": "Dailymotion pesquisa",
+          "duration": 23,
+          "scope": "unknown"
+        },
+        {
+          "title": "Le Morning Express du 10 Avril 2017 LABE TINKISSO",
+          "url": "https://www.dailymotion.com/video/x5i87id",
+          "platform": "dailymotion",
+          "videoId": "x5i87id",
+          "origin": "Dailymotion pesquisa",
+          "duration": 807,
+          "scope": "unknown"
+        },
+        {
+          "title": "MW3 - Live Express",
+          "url": "https://www.dailymotion.com/video/x11kwiw",
+          "platform": "dailymotion",
+          "videoId": "x11kwiw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 330,
+          "scope": "unknown"
+        },
+        {
+          "title": "\"โป๊ปเลโอที่ 14\" ประกอบพิธีมิสซาครั้งแรก เรียกร้องฟื้นฟูศรัทธา | ทันโลก EXPRESS | 10 พ.ค. 68",
+          "url": "https://www.dailymotion.com/video/x9j9a8q",
+          "platform": "dailymotion",
+          "videoId": "x9j9a8q",
+          "origin": "Dailymotion pesquisa",
+          "duration": 255,
+          "scope": "unknown"
+        },
+        {
+          "title": "Alaska Express - 14 janvier",
+          "url": "https://www.dailymotion.com/video/x86ts27",
+          "platform": "dailymotion",
+          "videoId": "x86ts27",
+          "origin": "Dailymotion pesquisa",
+          "duration": 43,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "ROH Stage AE 2017-10-13": {
+      "at": 1798224510.781206,
+      "items": [
+        {
+          "title": "AE 13",
+          "url": "https://www.dailymotion.com/video/xvcf2s",
+          "platform": "dailymotion",
+          "videoId": "xvcf2s",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2906,
+          "scope": "unknown"
+        },
+        {
+          "title": "Summary - Stage 13 - La Vuelta 2017",
+          "url": "https://www.dailymotion.com/video/x5z2yns",
+          "platform": "dailymotion",
+          "videoId": "x5z2yns",
+          "origin": "Dailymotion pesquisa",
+          "duration": 252,
+          "scope": "unknown"
+        },
+        {
+          "title": "Stage 2 avril 2017 13 Postures",
+          "url": "https://www.dailymotion.com/video/x5hg9hx",
+          "platform": "dailymotion",
+          "videoId": "x5hg9hx",
+          "origin": "Dailymotion pesquisa",
+          "duration": 72,
+          "scope": "unknown"
+        },
+        {
+          "title": "Geología / Geology - Etapa 13 / Stage 13 - La Vuelta 2017",
+          "url": "https://www.dailymotion.com/video/x5vq85l",
+          "platform": "dailymotion",
+          "videoId": "x5vq85l",
+          "origin": "Dailymotion pesquisa",
+          "duration": 30,
+          "scope": "unknown"
+        },
+        {
+          "title": "Summary - Stage 10 - La Vuelta 2017",
+          "url": "https://www.dailymotion.com/video/x5ypcu4",
+          "platform": "dailymotion",
+          "videoId": "x5ypcu4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 248,
+          "scope": "unknown"
+        },
+        {
+          "title": "Summary - Stage 13 - Tour de France 2017",
+          "url": "https://www.dailymotion.com/video/x5tjv04",
+          "platform": "dailymotion",
+          "videoId": "x5tjv04",
+          "origin": "Dailymotion pesquisa",
+          "duration": 234,
+          "scope": "unknown"
+        },
+        {
+          "title": "Stage 10 - Dakar Heroes - Dakar 2017",
+          "url": "https://www.dailymotion.com/video/x58abmc",
+          "platform": "dailymotion",
+          "videoId": "x58abmc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 620,
+          "scope": "unknown"
+        },
+        {
+          "title": "STAGE HIVER - 13 au 17 Février 2017",
+          "url": "https://www.dailymotion.com/video/x5co4q1",
+          "platform": "dailymotion",
+          "videoId": "x5co4q1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 356,
+          "scope": "unknown"
+        },
+        {
+          "title": "Giro d'Italia 2017 - The Route - Stage 13",
+          "url": "https://www.dailymotion.com/video/x5k29a7",
+          "platform": "dailymotion",
+          "videoId": "x5k29a7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 62,
+          "scope": "unknown"
+        },
+        {
+          "title": "Magazine - Stage 13 - Tour de France 2017",
+          "url": "https://www.dailymotion.com/video/x5tirdb",
+          "platform": "dailymotion",
+          "videoId": "x5tirdb",
+          "origin": "Dailymotion pesquisa",
+          "duration": 176,
+          "scope": "unknown"
+        },
+        {
+          "title": "Stage 10 - Dakar Stories - Dakar 2017",
+          "url": "https://www.dailymotion.com/video/x589kda",
+          "platform": "dailymotion",
+          "videoId": "x589kda",
+          "origin": "Dailymotion pesquisa",
+          "duration": 303,
+          "scope": "unknown"
+        },
+        {
+          "title": "Presentation - Stage 13 - Tour de France 2017",
+          "url": "https://www.dailymotion.com/video/x5s97px",
+          "platform": "dailymotion",
+          "videoId": "x5s97px",
+          "origin": "Dailymotion pesquisa",
+          "duration": 61,
+          "scope": "unknown"
+        },
+        {
+          "title": "Peloton - Étape 10 / Stage 10 - La Vuelta 2017",
+          "url": "https://www.dailymotion.com/video/x5yocao",
+          "platform": "dailymotion",
+          "videoId": "x5yocao",
+          "origin": "Dailymotion pesquisa",
+          "duration": 35,
+          "scope": "unknown"
+        },
+        {
+          "title": "Départ / Start - Étape 13 / Stage 13 - Tour de France 2017",
+          "url": "https://www.dailymotion.com/video/x5tj5vt",
+          "platform": "dailymotion",
+          "videoId": "x5tj5vt",
+          "origin": "Dailymotion pesquisa",
+          "duration": 20,
+          "scope": "unknown"
+        },
+        {
+          "title": "Arrivée / Finish - Étape 13 / Stage 13 - Tour de France 2017",
+          "url": "https://www.dailymotion.com/video/x5tjlng",
+          "platform": "dailymotion",
+          "videoId": "x5tjlng",
+          "origin": "Dailymotion pesquisa",
+          "duration": 17,
+          "scope": "unknown"
+        },
+        {
+          "title": "Flamme rouge - Étape 13 / Stage 13 - Tour de France 2017",
+          "url": "https://www.dailymotion.com/video/x5tjmbx",
+          "platform": "dailymotion",
+          "videoId": "x5tjmbx",
+          "origin": "Dailymotion pesquisa",
+          "duration": 83,
+          "scope": "unknown"
+        },
+        {
+          "title": "AE DIL EPISODE 13",
+          "url": "https://www.dailymotion.com/video/x9fgkyi",
+          "platform": "dailymotion",
+          "videoId": "x9fgkyi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2252,
+          "scope": "unknown"
+        }
+      ]
     }
   },
   "dailySearchCursor": {
@@ -47752,315 +49127,10 @@
     "roh|2013": 0,
     "roh|2014": 0,
     "roh|2015": 5,
-    "roh|2016": 5
+    "roh|2016": 5,
+    "roh|2017": 5
   },
   "individualCandidates": [
-    {
-      "title": "Akira Tozawa vs Eita (Dragon Gate Kobe Pro-Wrestling Festival 2015)",
-      "url": "https://www.dailymotion.com/video/xbrlrou",
-      "platform": "dailymotion",
-      "videoId": "xbrlrou",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1138,
-      "scope": "match"
-    },
-    {
-      "title": "MAD BLANKEY (Naruki Doi & YAMATO) vs Matt Sydal & Ricochet (Dragon Gate Kobe Pro-Wrestling Festival 2015)",
-      "url": "https://www.dailymotion.com/video/xbrlr32",
-      "platform": "dailymotion",
-      "videoId": "xbrlr32",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1753,
-      "scope": "match"
-    },
-    {
-      "title": "CIMA vs Shingo Takagi (Dragon Gate Kobe Pro-Wrestling Festival 2013)",
-      "url": "https://www.dailymotion.com/video/xbrd0ri",
-      "platform": "dailymotion",
-      "videoId": "xbrd0ri",
-      "origin": "Dailymotion braunnnie",
-      "duration": 4304,
-      "scope": "match"
-    },
-    {
-      "title": "Masato Yoshino vs T-Hawk (Dragon Gate Kobe Pro-Wrestling Festival 2015)",
-      "url": "https://www.dailymotion.com/video/xbrd222",
-      "platform": "dailymotion",
-      "videoId": "xbrd222",
-      "origin": "Dailymotion braunnnie",
-      "duration": 3054,
-      "scope": "match"
-    },
-    {
-      "title": "Monster Express (Akira Tozawa & Shingo Takagi) vs Millenials (Eita & T-Hawk) (Dragon Gate 15th Anniversary Kobe Pro-Wrestling Festival 2014)",
-      "url": "https://www.dailymotion.com/video/xbrd1hu",
-      "platform": "dailymotion",
-      "videoId": "xbrd1hu",
-      "origin": "Dailymotion braunnnie",
-      "duration": 2004,
-      "scope": "match"
-    },
-    {
-      "title": "MAD BLANKEY (Akira Tozawa & BxB Hulk) vs WORLD-1 International (Naruki Doi & Ricochet) (Dragon Gate Kobe Pro-Wrestling Festival 2013)",
-      "url": "https://www.dailymotion.com/video/xbrd126",
-      "platform": "dailymotion",
-      "videoId": "xbrd126",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1794,
-      "scope": "match"
-    },
-    {
-      "title": "JUNCTION THREE (Dragon Kid & PAC) vs Spiked Mohicans (CIMA & Ricochet) (Dragon Gate Kobe Pro-Wrestling Festival 2011)",
-      "url": "https://www.dailymotion.com/video/xbrctdy",
-      "platform": "dailymotion",
-      "videoId": "xbrctdy",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1203,
-      "scope": "match"
-    },
-    {
-      "title": "Masaaki Mochizuki vs BxB Hulk (Dragon Gate Kobe Pro-Wrestling Festival 2011)",
-      "url": "https://www.dailymotion.com/video/xbrcsvq",
-      "platform": "dailymotion",
-      "videoId": "xbrcsvq",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1987,
-      "scope": "match"
-    },
-    {
-      "title": "Dragon Kid vs Ricochet (Dragon Gate Kobe Pro-Wrestling Festival 2012)",
-      "url": "https://www.dailymotion.com/video/xbrcuf6",
-      "platform": "dailymotion",
-      "videoId": "xbrcuf6",
-      "origin": "Dailymotion braunnnie",
-      "duration": 871,
-      "scope": "match"
-    },
-    {
-      "title": "Shingo Takagi vs Akira Tozawa (Dragon Gate Kobe Pro-Wrestling Festival 2011)",
-      "url": "https://www.dailymotion.com/video/xbrctpi",
-      "platform": "dailymotion",
-      "videoId": "xbrctpi",
-      "origin": "Dailymotion braunnnie",
-      "duration": 768,
-      "scope": "match"
-    },
-    {
-      "title": "Shingo Takagi vs BxB Hulk (Dragon Gate Kobe Pro-Wrestling Festival 2010)",
-      "url": "https://www.dailymotion.com/video/xbrcs2q",
-      "platform": "dailymotion",
-      "videoId": "xbrcs2q",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1134,
-      "scope": "match"
-    },
-    {
-      "title": "YAMATO vs Masato Yoshino (Dragon Gate Kobe Pro-Wrestling Festival 2010)",
-      "url": "https://www.dailymotion.com/video/xbrcrw6",
-      "platform": "dailymotion",
-      "videoId": "xbrcrw6",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1349,
-      "scope": "match"
-    },
-    {
-      "title": "WORLD-1 (BxB Hulk, Masato Yoshino & PAC) vs KAMIKAZE (Akira Tozawa, Dragon Kid & Taku Iwasa) (Dragon Gate Kobe Pro-Wrestling Festival 2009)",
-      "url": "https://www.dailymotion.com/video/xbrcre2",
-      "platform": "dailymotion",
-      "videoId": "xbrcre2",
-      "origin": "Dailymotion braunnnie",
-      "duration": 998,
-      "scope": "match"
-    },
-    {
-      "title": "CIMA vs Naruki Doi (Dragon Gate Kobe Pro-Wrestling Festival 2009)",
-      "url": "https://www.dailymotion.com/video/xbrcqgu",
-      "platform": "dailymotion",
-      "videoId": "xbrcqgu",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1568,
-      "scope": "match"
-    },
-    {
-      "title": "Shingo Takagi vs BxB Hulk (Dragon Gate Kobe Pro-Wrestling Festival 2008)",
-      "url": "https://www.dailymotion.com/video/xbrcq36",
-      "platform": "dailymotion",
-      "videoId": "xbrcq36",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1297,
-      "scope": "match"
-    },
-    {
-      "title": "Koji Kanemoto vs Masaaki Mochizuki (Dragon Gate Pro-Wrestling Festival in Kobe 2007)",
-      "url": "https://www.dailymotion.com/video/xbr5aum",
-      "platform": "dailymotion",
-      "videoId": "xbr5aum",
-      "origin": "Dailymotion braunnnie",
-      "duration": 600,
-      "scope": "match"
-    },
-    {
-      "title": "New Hazard (BxB Hulk, Cyber Kong & Shingo Takagi) vs Muscle Outlawz (Magnitude Kishiwada, Masato Yoshino & Naruki Doi) (Dragon Gate Pro-Wrestling Festival in Kobe 2007)",
-      "url": "https://www.dailymotion.com/video/xbr5abe",
-      "platform": "dailymotion",
-      "videoId": "xbr5abe",
-      "origin": "Dailymotion braunnnie",
-      "duration": 950,
-      "scope": "match"
-    },
-    {
-      "title": "D'courage (Dragon Dia & Yuki Yoshioka) vs Love And Peace (JACKY KAMEI & Riiita) (DG The Gate Of Destiny 2025 - Tag 2)",
-      "url": "https://www.dailymotion.com/video/xbr592i",
-      "platform": "dailymotion",
-      "videoId": "xbr592i",
-      "origin": "Dailymotion braunnnie",
-      "duration": 2327,
-      "scope": "match"
-    },
-    {
-      "title": "Not Hug (Dragon Kid & Naruki Doi) vs Natural Vibes (Flamita & Kzy) (DG The Gate Of Destiny 2024)",
-      "url": "https://www.dailymotion.com/video/xbr58r2",
-      "platform": "dailymotion",
-      "videoId": "xbr58r2",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1427,
-      "scope": "match"
-    },
-    {
-      "title": "YAMATO vs Kenoh (DG The Gate Of Destiny 2024)",
-      "url": "https://www.dailymotion.com/video/xbr58hy",
-      "platform": "dailymotion",
-      "videoId": "xbr58hy",
-      "origin": "Dailymotion braunnnie",
-      "duration": 2835,
-      "scope": "match"
-    },
-    {
-      "title": "Madoka Kikuta vs BIG BOSS Shimizu (DG The Gate Of Destiny 2023)",
-      "url": "https://www.dailymotion.com/video/xbr57xa",
-      "platform": "dailymotion",
-      "videoId": "xbr57xa",
-      "origin": "Dailymotion braunnnie",
-      "duration": 2695,
-      "scope": "match"
-    },
-    {
-      "title": "Ben-K vs Masato Yoshino (Dragon Gate The Gate Of Destiny 2019)",
-      "url": "https://www.dailymotion.com/video/xbr5796",
-      "platform": "dailymotion",
-      "videoId": "xbr5796",
-      "origin": "Dailymotion braunnnie",
-      "duration": 2549,
-      "scope": "match"
-    },
-    {
-      "title": "Susumu Yokosuka vs Kaito Ishida (Dragon Gate The Gate Of Destiny 2019)",
-      "url": "https://www.dailymotion.com/video/xbr57ey",
-      "platform": "dailymotion",
-      "videoId": "xbr57ey",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1588,
-      "scope": "match"
-    },
-    {
-      "title": "Masaaki Mochizuki vs Susumu Yokosuka (Dragon Gate The Gate Of Destiny 2017)",
-      "url": "https://www.dailymotion.com/video/xbr55bm",
-      "platform": "dailymotion",
-      "videoId": "xbr55bm",
-      "origin": "Dailymotion braunnnie",
-      "duration": 2846,
-      "scope": "match"
-    },
-    {
-      "title": "Dragon Kid vs Bandido (Dragon Gate The Gate Of Destiny 2018)",
-      "url": "https://www.dailymotion.com/video/xbr56hu",
-      "platform": "dailymotion",
-      "videoId": "xbr56hu",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1354,
-      "scope": "match"
-    },
-    {
-      "title": "Masato Yoshino vs Ben-K (Dragon Gate The Gate Of Destiny 2018)",
-      "url": "https://www.dailymotion.com/video/xbr569e",
-      "platform": "dailymotion",
-      "videoId": "xbr569e",
-      "origin": "Dailymotion braunnnie",
-      "duration": 2890,
-      "scope": "match"
-    },
-    {
-      "title": "Ricochet vs Eita (Dragon Gate The Gate Of Destiny 2017)",
-      "url": "https://www.dailymotion.com/video/xbr55um",
-      "platform": "dailymotion",
-      "videoId": "xbr55um",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1140,
-      "scope": "match"
-    },
-    {
-      "title": "Over Generation (CIMA & Dragon Kid) vs MaxiMuM (Ben-K & Big R Shimizu) (Dragon Gate The Gate Of Destiny 2017)",
-      "url": "https://www.dailymotion.com/video/xbr55l6",
-      "platform": "dailymotion",
-      "videoId": "xbr55l6",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1344,
-      "scope": "match"
-    },
-    {
-      "title": "Jimmyz (Jimmy Kagetora & Jimmy Susumu) vs Over Generation (CIMA & Dragon Kid) (Dragon Gate The Gate Of Destiny 2016)",
-      "url": "https://www.dailymotion.com/video/xbr54pq",
-      "platform": "dailymotion",
-      "videoId": "xbr54pq",
-      "origin": "Dailymotion braunnnie",
-      "duration": 771,
-      "scope": "match"
-    },
-    {
-      "title": "Akira Tozawa, Masato Yoshino & Naruki Doi vs Tribe Vanguard (BxB Hulk & YAMATO) & Shingo Takagi (Dragon Gate The Gate Of Destiny 2016)",
-      "url": "https://www.dailymotion.com/video/xbqxlg2",
-      "platform": "dailymotion",
-      "videoId": "xbqxlg2",
-      "origin": "Dailymotion braunnnie",
-      "duration": 5583,
-      "scope": "match"
-    },
-    {
-      "title": "VerserK (Naruki Doi & YAMATO) vs Monster Express (Masato Yoshino & T-Hawk) (Dragon Gate The Gate Of Destiny 2015)",
-      "url": "https://www.dailymotion.com/video/xbqxkzy",
-      "platform": "dailymotion",
-      "videoId": "xbqxkzy",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1544,
-      "scope": "match"
-    },
-    {
-      "title": "Shingo Takagi vs Masaaki Mochizuki (Dragon Gate The Gate Of Destiny 2015)",
-      "url": "https://www.dailymotion.com/video/xbqxkou",
-      "platform": "dailymotion",
-      "videoId": "xbqxkou",
-      "origin": "Dailymotion braunnnie",
-      "duration": 2991,
-      "scope": "match"
-    },
-    {
-      "title": "Millenials (Eita & T-Hawk) vs Osaka06 (CIMA & Gamma) (Dragon Gate The Gate Of Destiny 2014)",
-      "url": "https://www.dailymotion.com/video/xbqxi8e",
-      "platform": "dailymotion",
-      "videoId": "xbqxi8e",
-      "origin": "Dailymotion braunnnie",
-      "duration": 1696,
-      "scope": "match"
-    },
-    {
-      "title": "BxB Hulk vs Akira Tozawa (Dragon Gate The Gate Of Destiny 2014)",
-      "url": "https://www.dailymotion.com/video/xbqxi0i",
-      "platform": "dailymotion",
-      "videoId": "xbqxi0i",
-      "origin": "Dailymotion braunnnie",
-      "duration": 3760,
-      "scope": "match"
-    },
     {
       "title": "Minoru Suzuki vs Yuji Nagata (NJPW Wrestle Kingdom In Tokyo Dome)",
       "url": "https://www.dailymotion.com/video/xbk961m",
@@ -59546,15 +60616,6 @@
       "scope": "unknown"
     },
     {
-      "title": "Kazuchika Okada vs. Kenny Omega: NJPW Wrestle Kingdom 11 (2017/1/4)",
-      "url": "https://www.dailymotion.com/video/xarmhke",
-      "platform": "dailymotion",
-      "videoId": "xarmhke",
-      "origin": "Dailymotion pesquisa",
-      "duration": 3988,
-      "scope": "match"
-    },
-    {
       "title": "NJPW Wrestle Kingdom 12 Bande-annonce (EN)",
       "url": "https://www.dailymotion.com/video/xaa260o",
       "platform": "dailymotion",
@@ -65753,6 +66814,321 @@
       "videoId": "x51z5d4",
       "origin": "Dailymotion pesquisa",
       "duration": 45,
+      "scope": "unknown"
+    },
+    {
+      "title": "Final Blackauto Battle 2017",
+      "url": "https://www.dailymotion.com/video/x6abi6q",
+      "platform": "dailymotion",
+      "videoId": "x6abi6q",
+      "origin": "Dailymotion pesquisa",
+      "duration": 131,
+      "scope": "unknown"
+    },
+    {
+      "title": "Final 15 05 2017",
+      "url": "https://www.dailymotion.com/video/x5mp4vw",
+      "platform": "dailymotion",
+      "videoId": "x5mp4vw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3126,
+      "scope": "unknown"
+    },
+    {
+      "title": "Final - 04-12-2017",
+      "url": "https://www.dailymotion.com/video/x6b3bvc",
+      "platform": "dailymotion",
+      "videoId": "x6b3bvc",
+      "origin": "Dailymotion pesquisa",
+      "duration": 4858,
+      "scope": "unknown"
+    },
+    {
+      "title": "Final - 25-12-2017",
+      "url": "https://www.dailymotion.com/video/x6c8jv5",
+      "platform": "dailymotion",
+      "videoId": "x6c8jv5",
+      "origin": "Dailymotion pesquisa",
+      "duration": 4762,
+      "scope": "unknown"
+    },
+    {
+      "title": "Final Fantasy 15 - Malboro Battle (PS4/Xbox One)",
+      "url": "https://www.dailymotion.com/video/x30icf3",
+      "platform": "dailymotion",
+      "videoId": "x30icf3",
+      "origin": "Dailymotion pesquisa",
+      "duration": 88,
+      "scope": "unknown"
+    },
+    {
+      "title": "Minecraft Pixelmon Egglock! \"FINAL BATTLES!!\" Ep.15 w/LOGinHDi",
+      "url": "https://www.dailymotion.com/video/x420vwu",
+      "platform": "dailymotion",
+      "videoId": "x420vwu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1347,
+      "scope": "unknown"
+    },
+    {
+      "title": "Battle MC's selection Namur (beatbox) 15-12-2007",
+      "url": "https://www.dailymotion.com/video/x3sx95",
+      "platform": "dailymotion",
+      "videoId": "x3sx95",
+      "origin": "Dailymotion pesquisa",
+      "duration": 630,
+      "scope": "unknown"
+    },
+    {
+      "title": "NBA Elite 11",
+      "url": "https://www.dailymotion.com/video/xqe8rk",
+      "platform": "dailymotion",
+      "videoId": "xqe8rk",
+      "origin": "Dailymotion pesquisa",
+      "duration": 67,
+      "scope": "unknown"
+    },
+    {
+      "title": "NBA Elite 11",
+      "url": "https://www.dailymotion.com/video/xe1de1",
+      "platform": "dailymotion",
+      "videoId": "xe1de1",
+      "origin": "Dailymotion pesquisa",
+      "duration": 174,
+      "scope": "unknown"
+    },
+    {
+      "title": "jacurri Elite 11",
+      "url": "https://www.dailymotion.com/video/x863jll",
+      "platform": "dailymotion",
+      "videoId": "x863jll",
+      "origin": "Dailymotion pesquisa",
+      "duration": 104,
+      "scope": "unknown"
+    },
+    {
+      "title": "Elite Men - Round 11",
+      "url": "https://www.dailymotion.com/video/xqmfph",
+      "platform": "dailymotion",
+      "videoId": "xqmfph",
+      "origin": "Dailymotion pesquisa",
+      "duration": 41,
+      "scope": "unknown"
+    },
+    {
+      "title": "MEDIOTIEMPO.COM - NBA ELITE 11",
+      "url": "https://www.dailymotion.com/video/xfmmur",
+      "platform": "dailymotion",
+      "videoId": "xfmmur",
+      "origin": "Dailymotion pesquisa",
+      "duration": 143,
+      "scope": "unknown"
+    },
+    {
+      "title": "NBA Elite 11 - Multijugador",
+      "url": "https://www.dailymotion.com/video/x72qasd",
+      "platform": "dailymotion",
+      "videoId": "x72qasd",
+      "origin": "Dailymotion pesquisa",
+      "duration": 67,
+      "scope": "unknown"
+    },
+    {
+      "title": "NBA Elite 11 - Visión",
+      "url": "https://www.dailymotion.com/video/x72qdqk",
+      "platform": "dailymotion",
+      "videoId": "x72qdqk",
+      "origin": "Dailymotion pesquisa",
+      "duration": 144,
+      "scope": "unknown"
+    },
+    {
+      "title": "NBA Elite 11 - Controles",
+      "url": "https://www.dailymotion.com/video/x72qcj6",
+      "platform": "dailymotion",
+      "videoId": "x72qcj6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 174,
+      "scope": "unknown"
+    },
+    {
+      "title": "NBA Elite 11 - Tráiler",
+      "url": "https://www.dailymotion.com/video/x72qaqs",
+      "platform": "dailymotion",
+      "videoId": "x72qaqs",
+      "origin": "Dailymotion pesquisa",
+      "duration": 67,
+      "scope": "unknown"
+    },
+    {
+      "title": "NBA Elite 11 : Démo",
+      "url": "https://www.dailymotion.com/video/x89iygc",
+      "platform": "dailymotion",
+      "videoId": "x89iygc",
+      "origin": "Dailymotion pesquisa",
+      "duration": 67,
+      "scope": "unknown"
+    },
+    {
+      "title": "Vidéo NBA Elite 11",
+      "url": "https://www.dailymotion.com/video/xdobjk",
+      "platform": "dailymotion",
+      "videoId": "xdobjk",
+      "origin": "Dailymotion pesquisa",
+      "duration": 143,
+      "scope": "unknown"
+    },
+    {
+      "title": "Présentation EA MMA, FIFA 11, NBA Elite 11",
+      "url": "https://www.dailymotion.com/video/xexr3v",
+      "platform": "dailymotion",
+      "videoId": "xexr3v",
+      "origin": "Dailymotion pesquisa",
+      "duration": 388,
+      "scope": "unknown"
+    },
+    {
+      "title": "Sport 365 / NBA Elite 11",
+      "url": "https://www.dailymotion.com/video/xenzfd",
+      "platform": "dailymotion",
+      "videoId": "xenzfd",
+      "origin": "Dailymotion pesquisa",
+      "duration": 131,
+      "scope": "unknown"
+    },
+    {
+      "title": "NBA Elite 11 - Controls Scoring",
+      "url": "https://www.dailymotion.com/video/xevibj",
+      "platform": "dailymotion",
+      "videoId": "xevibj",
+      "origin": "Dailymotion pesquisa",
+      "duration": 159,
+      "scope": "unknown"
+    },
+    {
+      "title": "Jackson Arnold Elite 11 Gauntlet",
+      "url": "https://www.dailymotion.com/video/x8cz3em",
+      "platform": "dailymotion",
+      "videoId": "x8cz3em",
+      "origin": "Dailymotion pesquisa",
+      "duration": 140,
+      "scope": "unknown"
+    },
+    {
+      "title": "NBA Elite 11 demo movie",
+      "url": "https://www.dailymotion.com/video/x8aehvw",
+      "platform": "dailymotion",
+      "videoId": "x8aehvw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 63,
+      "scope": "unknown"
+    },
+    {
+      "title": "Glitzs - Travelling Nature Carnival 2015 - Expo Center",
+      "url": "https://www.dailymotion.com/video/x2mn2um",
+      "platform": "dailymotion",
+      "videoId": "x2mn2um",
+      "origin": "Dailymotion pesquisa",
+      "duration": 547,
+      "scope": "unknown"
+    },
+    {
+      "title": "Glitzs - Masala Family Festival 2015 - Expo Center",
+      "url": "https://www.dailymotion.com/video/x2hpsr3",
+      "platform": "dailymotion",
+      "videoId": "x2hpsr3",
+      "origin": "Dailymotion pesquisa",
+      "duration": 296,
+      "scope": "unknown"
+    },
+    {
+      "title": "10th Interior Pakistan Expo - Watch Pakistani Furniture Exhibition from Expo Center Lahore",
+      "url": "https://www.dailymotion.com/video/x7x65c7",
+      "platform": "dailymotion",
+      "videoId": "x7x65c7",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1156,
+      "scope": "unknown"
+    },
+    {
+      "title": "[LIVE] Demokrasi tanpa roh",
+      "url": "https://www.dailymotion.com/video/x83r6vk",
+      "platform": "dailymotion",
+      "videoId": "x83r6vk",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3359,
+      "scope": "unknown"
+    },
+    {
+      "title": "[LIVE] Demokrasi tanpa roh",
+      "url": "https://www.dailymotion.com/video/x83r6ef",
+      "platform": "dailymotion",
+      "videoId": "x83r6ef",
+      "origin": "Dailymotion pesquisa",
+      "duration": 0,
+      "scope": "unknown"
+    },
+    {
+      "title": "[LIVE] Demokrasi tanpa roh",
+      "url": "https://www.dailymotion.com/video/x83r3pk",
+      "platform": "dailymotion",
+      "videoId": "x83r3pk",
+      "origin": "Dailymotion pesquisa",
+      "duration": 0,
+      "scope": "unknown"
+    },
+    {
+      "title": "[LIVE] Demokrasi tanpa roh",
+      "url": "https://www.dailymotion.com/video/x83r3pd",
+      "platform": "dailymotion",
+      "videoId": "x83r3pd",
+      "origin": "Dailymotion pesquisa",
+      "duration": 0,
+      "scope": "unknown"
+    },
+    {
+      "title": "Mat Roh Sakina(sua) |  (Live)",
+      "url": "https://www.dailymotion.com/video/xxoh7q",
+      "platform": "dailymotion",
+      "videoId": "xxoh7q",
+      "origin": "Dailymotion pesquisa",
+      "duration": 514,
+      "scope": "unknown"
+    },
+    {
+      "title": "Top 10 Wrestling Matches Of February 2017 - WWE, New Japan, ROH... | WrestleTalk",
+      "url": "https://www.dailymotion.com/video/x6lszim",
+      "platform": "dailymotion",
+      "videoId": "x6lszim",
+      "origin": "Dailymotion pesquisa",
+      "duration": 346,
+      "scope": "unknown"
+    },
+    {
+      "title": "Roh-Mu Yang Hidup (Live) - JPCC Worship",
+      "url": "https://www.dailymotion.com/video/x8ev4fn",
+      "platform": "dailymotion",
+      "videoId": "x8ev4fn",
+      "origin": "Dailymotion pesquisa",
+      "duration": 320,
+      "scope": "unknown"
+    },
+    {
+      "title": "Roh",
+      "url": "https://www.dailymotion.com/video/x6mc55",
+      "platform": "dailymotion",
+      "videoId": "x6mc55",
+      "origin": "Dailymotion pesquisa",
+      "duration": 15,
+      "scope": "unknown"
+    },
+    {
+      "title": "AE DIL EPISODE 13",
+      "url": "https://www.dailymotion.com/video/x9fgkyi",
+      "platform": "dailymotion",
+      "videoId": "x9fgkyi",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2252,
       "scope": "unknown"
     }
   ],
