@@ -1216,6 +1216,46 @@
       "sourceProfiles": [
         "Internet Archive - PPV pendente"
       ]
+    },
+    {
+      "videoId": "a6840b89b1d5c54fd052db7cf0ce31e24",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew-dynamite-holiday-bash-2026-23-12-26/AEW%20Dynamite%20Holiday%20Bash%202026%2023-12-26.ia.mp4",
+      "duration": "2:18:32",
+      "detail": "https://archive.org/details/aew-dynamite-holiday-bash-2026-23-12-26",
+      "title": "AEW Dynamite Holiday Bash 2026 23-12-26",
+      "filename": "AEW Dynamite Holiday Bash 2026 23-12-26.ia.mp4",
+      "publishedAt": "2026-12-24T17:11:27Z",
+      "thumbnailUrl": "https://archive.org/services/img/aew-dynamite-holiday-bash-2026-23-12-26",
+      "possibleEventIds": [
+        "auto:aew:2026-12-23:dynamite",
+        "official:aew:2026-12-23:dynamite"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
+    },
+    {
+      "videoId": "a797e2a363d2b96737d6da3cb6898cf32",
+      "platform": "archive",
+      "url": "https://archive.org/download/aew-dynamite-holiday-bash-2026-23-12-26/AEW%20Dynamite%20Holiday%20Bash%202026%2023-12-26.mp4",
+      "duration": "2:18:32",
+      "detail": "https://archive.org/details/aew-dynamite-holiday-bash-2026-23-12-26",
+      "title": "AEW Dynamite Holiday Bash 2026 23-12-26",
+      "filename": "AEW Dynamite Holiday Bash 2026 23-12-26.mp4",
+      "publishedAt": "2026-12-24T17:11:27Z",
+      "thumbnailUrl": "https://archive.org/services/img/aew-dynamite-holiday-bash-2026-23-12-26",
+      "possibleEventIds": [
+        "auto:aew:2026-12-23:dynamite",
+        "official:aew:2026-12-23:dynamite"
+      ],
+      "confidence": "candidatura por título e data; reprodução e direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive"
+      ]
     }
   ]
 }
