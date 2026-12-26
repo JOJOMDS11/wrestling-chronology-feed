@@ -1256,6 +1256,40 @@
       "sourceProfiles": [
         "Internet Archive"
       ]
+    },
+    {
+      "videoId": "a7e2998b50424d092b7eab2159763f585",
+      "platform": "archive",
+      "url": "https://archive.org/download/roh-on-honor-club-episode-198-24-12-26/ROH%20on%20HonorClub%20Episode%20198%2024-12-26.ia.mp4",
+      "detail": "https://archive.org/details/roh-on-honor-club-episode-198-24-12-26",
+      "title": "ROH on HonorClub Episode 198 24-12-26",
+      "filename": "ROH on HonorClub Episode 198 24-12-26.ia.mp4",
+      "thumbnailUrl": "https://archive.org/services/img/roh-on-honor-club-episode-198-24-12-26",
+      "possibleEventIds": [
+        "auto:roh:2026-12-24:honorclub"
+      ],
+      "confidence": "ROH Wrestling: assunto, título e data; reprodução/direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive · ROH Wrestling"
+      ]
+    },
+    {
+      "videoId": "ad8443c3005bcab139820e1d78aed9ea2",
+      "platform": "archive",
+      "url": "https://archive.org/download/roh-on-honor-club-episode-198-24-12-26/ROH%20on%20HonorClub%20Episode%20198%2024-12-26.mp4",
+      "detail": "https://archive.org/details/roh-on-honor-club-episode-198-24-12-26",
+      "title": "ROH on HonorClub Episode 198 24-12-26",
+      "filename": "ROH on HonorClub Episode 198 24-12-26.mp4",
+      "thumbnailUrl": "https://archive.org/services/img/roh-on-honor-club-episode-198-24-12-26",
+      "possibleEventIds": [
+        "auto:roh:2026-12-24:honorclub"
+      ],
+      "confidence": "ROH Wrestling: assunto, título e data; reprodução/direitos não verificados",
+      "review": "pendente",
+      "sourceProfiles": [
+        "Internet Archive · ROH Wrestling"
+      ]
     }
   ]
 }
