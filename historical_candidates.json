@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-27T05:57:16.168566+00:00",
-  "cursor": 52,
+  "generatedAt": "2026-12-27T13:33:53.672504+00:00",
+  "cursor": 53,
   "done": [
     "njpw|1989",
     "njpw|1990",
@@ -53,14 +53,15 @@
     "roh|2019",
     "roh|2020",
     "roh|2021",
-    "roh|2025"
+    "roh|2025",
+    "roh|2026"
   ],
   "progress": {
-    "processed": 52,
+    "processed": 53,
     "total": 104,
     "lastGroup": [
       "roh",
-      "2025"
+      "2026"
     ]
   },
   "warnings": [],
@@ -3151,13 +3152,34 @@
       "title": "Wrestle Dynasty",
       "company": "roh",
       "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2026-11-26:black-friday-2026",
+      "date": "2026-11-26",
+      "title": "Black Friday 2026",
+      "company": "roh",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2026-11-20:roh-fortnight-to-final-battle",
+      "date": "2026-11-20",
+      "title": "ROH Fortnight to Final Battle",
+      "company": "roh",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:roh:2026-03-27:global-wars-canada",
+      "date": "2026-03-27",
+      "title": "Global Wars Canada",
+      "company": "roh",
+      "candidates": []
     }
   ],
   "references": [],
   "dailyPages": {
     "njpw_fan": 14,
     "SenorLARIATO": 2,
-    "lapida_ph": 13,
+    "lapida_ph": 1,
     "braunnnie": 13
   },
   "dailyCache": {
@@ -16026,6 +16048,330 @@
         "origin": "Dailymotion lapida_ph",
         "duration": 1702,
         "scope": "match"
+      },
+      {
+        "title": "MIRAI vs. Chihiro Hashimoto (STARDOM 12th Anniversary Supreme Fight - 2023.02.04)",
+        "url": "https://www.dailymotion.com/video/x9f4rqa",
+        "platform": "dailymotion",
+        "videoId": "x9f4rqa",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1553,
+        "scope": "match"
+      },
+      {
+        "title": "Himeka vs. Chihiro Hashimoto (STARDOM Triangle Derby I Final - 2023.03.04)",
+        "url": "https://www.dailymotion.com/video/x9f4r3i",
+        "platform": "dailymotion",
+        "videoId": "x9f4r3i",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1069,
+        "scope": "match"
+      },
+      {
+        "title": "Syuri vs. Giulia [World Of Stardom Title] (STARDOM DREAM QUEENDOM 2022.12.29)",
+        "url": "https://www.dailymotion.com/video/x9ez8qy",
+        "platform": "dailymotion",
+        "videoId": "x9ez8qy",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 3353,
+        "scope": "match"
+      },
+      {
+        "title": "Syuri vs. Utami Hayashishita [World Of Stardom Title] (STARDOM Gold Rush 2022.11.19)",
+        "url": "https://www.dailymotion.com/video/x9ez1go",
+        "platform": "dailymotion",
+        "videoId": "x9ez1go",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2865,
+        "scope": "match"
+      },
+      {
+        "title": "Syuri vs. Maika [World Of Stardom Title] (STARDOM Hiroshima Goddess Festival - 2022.11.03)",
+        "url": "https://www.dailymotion.com/video/x9ez1gq",
+        "platform": "dailymotion",
+        "videoId": "x9ez1gq",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2723,
+        "scope": "match"
+      },
+      {
+        "title": "Syuri vs. Nanae Takahashi [World Of Stardom Title] (STARDOM X STARDOM 2022: Nagoya MidSummer Encounter - 2022.08.21)",
+        "url": "https://www.dailymotion.com/video/x9eyzhw",
+        "platform": "dailymotion",
+        "videoId": "x9eyzhw",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2610,
+        "scope": "match"
+      },
+      {
+        "title": "Syuri vs. Risa Sera [World Of Stardom Title] (STARDOM Flashing Champions 2022.05.28)",
+        "url": "https://www.dailymotion.com/video/x9eyydk",
+        "platform": "dailymotion",
+        "videoId": "x9eyydk",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1979,
+        "scope": "match"
+      },
+      {
+        "title": "Syuri vs. Momo Watanabe [World Of Stardom Title] (STARDOM Mid Summer Champions: King Of Mid Summer - 2022.07.09)",
+        "url": "https://www.dailymotion.com/video/x9eyydm",
+        "platform": "dailymotion",
+        "videoId": "x9eyydm",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2257,
+        "scope": "match"
+      },
+      {
+        "title": "Syuri vs. Tam Nakano [World Of Stardom Title] (STARDOM Mid Summer Champions In Nagoya - 2022.07.24)",
+        "url": "https://www.dailymotion.com/video/x9eyydi",
+        "platform": "dailymotion",
+        "videoId": "x9eyydi",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2355,
+        "scope": "match"
+      },
+      {
+        "title": "Saori Anou & Natsupoi vs. Mika Iwata & Manami (STARDOM 2024.07.04)",
+        "url": "https://www.dailymotion.com/video/x9eybza",
+        "platform": "dailymotion",
+        "videoId": "x9eybza",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2110,
+        "scope": "match"
+      },
+      {
+        "title": "Syuri vs. Giulia [World Of Stardom Title] (STARDOM WORLD CLIMAX 2022: The Best - 2022.03.26)",
+        "url": "https://www.dailymotion.com/video/x9euh62",
+        "platform": "dailymotion",
+        "videoId": "x9euh62",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 3060,
+        "scope": "match"
+      },
+      {
+        "title": "El Samurai vs. Koji Kanemoto (BEST OF THE SUPER JR.IV Final 1997.06.05)",
+        "url": "https://www.dailymotion.com/video/x9eho98",
+        "platform": "dailymotion",
+        "videoId": "x9eho98",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1520,
+        "scope": "match"
+      },
+      {
+        "title": "Hanan & Saya Iida vs. Rina & Azusa Inaba [NEW BLOOD Tag Title] (STARDOM  Nighter In Korakuen 2024.07.23)",
+        "url": "https://www.dailymotion.com/video/x9dqva8",
+        "platform": "dailymotion",
+        "videoId": "x9dqva8",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1442,
+        "scope": "match"
+      },
+      {
+        "title": "E neXus V vs. NEO GENESIS [New Year Unit League 2025 Final] (STARDOM 14th Anniversary - 2025.01.23)",
+        "url": "https://www.dailymotion.com/video/x9dqsha",
+        "platform": "dailymotion",
+        "videoId": "x9dqsha",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 3262,
+        "scope": "match"
+      },
+      {
+        "title": "Tam Nakano & Natsupoi vs. Saya Kamitani & Starlight Kid (STARDOM YEAR END X'mas NIGHT 2024.12.24)",
+        "url": "https://www.dailymotion.com/video/x9dqrzk",
+        "platform": "dailymotion",
+        "videoId": "x9dqrzk",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 3043,
+        "scope": "match"
+      },
+      {
+        "title": "Miyu Amasaki vs. Sayaka Kurara [Future Of Stardom Championship] (STARDOM YEAR END X'mas NIGHT 2024.12.24)",
+        "url": "https://www.dailymotion.com/video/x9dqrzm",
+        "platform": "dailymotion",
+        "videoId": "x9dqrzm",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1301,
+        "scope": "match"
+      },
+      {
+        "title": "Mei Seira vs. Momo Kohgo [High Speed Title] (STARDOM YEAR END X'mas NIGHT 2024.12.24)",
+        "url": "https://www.dailymotion.com/video/x9dqrzi",
+        "platform": "dailymotion",
+        "videoId": "x9dqrzi",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1119,
+        "scope": "match"
+      },
+      {
+        "title": "Natsupoi vs. Starlight Kid [Wonder Of Stardom Championship] (STARDOM DREAM QUEENDOM 2024)",
+        "url": "https://www.dailymotion.com/video/x9dqo6o",
+        "platform": "dailymotion",
+        "videoId": "x9dqo6o",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2534,
+        "scope": "match"
+      },
+      {
+        "title": "Ranna Yagami vs. Sayaka Kurara (STARDOM DREAM QUEENDOM 2024 Pre-Show)",
+        "url": "https://www.dailymotion.com/video/x9dqo6m",
+        "platform": "dailymotion",
+        "videoId": "x9dqo6m",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1197,
+        "scope": "match"
+      },
+      {
+        "title": "Saori Anou vs. Mika Iwata (STARDOM DREAM QUEENDOM 2024)",
+        "url": "https://www.dailymotion.com/video/x9dqo6q",
+        "platform": "dailymotion",
+        "videoId": "x9dqo6q",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1304,
+        "scope": "match"
+      },
+      {
+        "title": "Momo Watanabe & Thekla vs. Hanan & Saya Iida [Goddesses of Stardom Championship] (STARDOM DREAM QUEENDOM 2024)",
+        "url": "https://www.dailymotion.com/video/x9dqo6i",
+        "platform": "dailymotion",
+        "videoId": "x9dqo6i",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1814,
+        "scope": "match"
+      },
+      {
+        "title": "Tam Nakano vs. Saya Kamitani [World Of Stardom Championship] (STARDOM DREAM QUEENDOM 2024)",
+        "url": "https://www.dailymotion.com/video/x9dqo6k",
+        "platform": "dailymotion",
+        "videoId": "x9dqo6k",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2570,
+        "scope": "match"
+      },
+      {
+        "title": "Maika vs. Natsuko Tora [No DQ Match] (STARDOM DREAM QUEENDOM 2024.12.29)",
+        "url": "https://www.dailymotion.com/video/x9dqmqq",
+        "platform": "dailymotion",
+        "videoId": "x9dqmqq",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1551,
+        "scope": "match"
+      },
+      {
+        "title": "Saya Kamitani vs. Suzu Suzuki [World Of Stardom Title] (STARDOM Supreme Fight In Korakuen 2025.02.02)",
+        "url": "https://www.dailymotion.com/video/x9dpr10",
+        "platform": "dailymotion",
+        "videoId": "x9dpr10",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2265,
+        "scope": "match"
+      },
+      {
+        "title": "Tam Nakano, Natsupoi, Saori Anou vs. Starlight Kid, AZM, Miyu Amasaki [Artist Of Stardom Title] (STARDOM Supreme Fight 2025.02.02)",
+        "url": "https://www.dailymotion.com/video/x9dpqjs",
+        "platform": "dailymotion",
+        "videoId": "x9dpqjs",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1950,
+        "scope": "match"
+      },
+      {
+        "title": "Starlight Kid vs. AZM (ALL TOGETHER Sapporo 2024)",
+        "url": "https://www.dailymotion.com/video/x9bcyu2",
+        "platform": "dailymotion",
+        "videoId": "x9bcyu2",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1089,
+        "scope": "match"
+      },
+      {
+        "title": "CIMA vs. Susumu Yokosuka [Open The Dream Gate Title] (DRAGONGATE Gate Of Sanctuary 2024.09.17)",
+        "url": "https://www.dailymotion.com/video/x9b2xzg",
+        "platform": "dailymotion",
+        "videoId": "x9b2xzg",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2997,
+        "scope": "match"
+      },
+      {
+        "title": "Kana vs. Kagetsu (Pro Wrestling WAVE 2011.03.20)",
+        "url": "https://www.dailymotion.com/video/x9al1fi",
+        "platform": "dailymotion",
+        "videoId": "x9al1fi",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 584,
+        "scope": "match"
+      },
+      {
+        "title": "Natsupoi & Saori Anou vs. Sareee & Chihiro Hashimoto (STARDOM 2024.03.09)",
+        "url": "https://www.dailymotion.com/video/x9aj01q",
+        "platform": "dailymotion",
+        "videoId": "x9aj01q",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2303,
+        "scope": "match"
+      },
+      {
+        "title": "Wataru Inoue vs. Milano Collection A.T. (Best Of The Super Jr. XIV Final) (2007.06.17)",
+        "url": "https://www.dailymotion.com/video/x9a35ao",
+        "platform": "dailymotion",
+        "videoId": "x9a35ao",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2328,
+        "scope": "match"
+      },
+      {
+        "title": "CIMA vs. Masato Yoshino [Open The Dream Gate Championship] (DRAGONGATE 2013.03.03)",
+        "url": "https://www.dailymotion.com/video/x99ub04",
+        "platform": "dailymotion",
+        "videoId": "x99ub04",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 3755,
+        "scope": "match"
+      },
+      {
+        "title": "Maya Yukihi vs. Giulia [ICE x INFINITY Championship] (Ice Ribbon ~ Osaka Ribbon 2019 II) (2019.05.25)",
+        "url": "https://www.dailymotion.com/video/x99ibru",
+        "platform": "dailymotion",
+        "videoId": "x99ibru",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2243,
+        "scope": "match"
+      },
+      {
+        "title": "Saori Anou vs. Starlight Kid [BLUE STARS-A] (STARDOM 5STAR GP 2024)",
+        "url": "https://www.dailymotion.com/video/x99gelk",
+        "platform": "dailymotion",
+        "videoId": "x99gelk",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1274,
+        "scope": "match"
+      },
+      {
+        "title": "Kairi & Saori Anou vs. Unagi Sayaka & Sareee (AJPW Giant Series 2023.09.08)",
+        "url": "https://www.dailymotion.com/video/x99e260",
+        "platform": "dailymotion",
+        "videoId": "x99e260",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1957,
+        "scope": "match"
+      },
+      {
+        "title": "Tam Nakano vs. Mayu Iwatani (STARDOM 5STAR GP 2023)",
+        "url": "https://www.dailymotion.com/video/x99c26u",
+        "platform": "dailymotion",
+        "videoId": "x99c26u",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1415,
+        "scope": "match"
+      },
+      {
+        "title": "Syuri vs. Natsupoi (STARDOM 5STAR GP 2023)",
+        "url": "https://www.dailymotion.com/video/x99c1mm",
+        "platform": "dailymotion",
+        "videoId": "x99c1mm",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1484,
+        "scope": "match"
       }
     ],
     "braunnnie": [
@@ -19748,7 +20094,7 @@
       }
     ]
   },
-  "profileCursor": 51,
+  "profileCursor": 52,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -54004,6 +54350,507 @@
           "scope": "unknown"
         }
       ]
+    },
+    "ROH Black Friday 2026 2026-11-26": {
+      "at": 1798378431.056285,
+      "items": [
+        {
+          "title": "Black Friday 2026!",
+          "url": "https://www.dailymotion.com/video/xbxe116",
+          "platform": "dailymotion",
+          "videoId": "xbxe116",
+          "origin": "Dailymotion pesquisa",
+          "duration": 82,
+          "scope": "unknown"
+        },
+        {
+          "title": "Black Friday : consommer rend-il heureux ? - 26/11",
+          "url": "https://www.dailymotion.com/video/x85wic4",
+          "platform": "dailymotion",
+          "videoId": "x85wic4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1329,
+          "scope": "unknown"
+        },
+        {
+          "title": "26-11-2015 - BLACK FRIDAY - ZOOM TV JORNAL",
+          "url": "https://www.dailymotion.com/video/x41bon1",
+          "platform": "dailymotion",
+          "videoId": "x41bon1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 105,
+          "scope": "unknown"
+        },
+        {
+          "title": "Black Friday : les pièges à éviter - 26/11",
+          "url": "https://www.dailymotion.com/video/x7ohh62",
+          "platform": "dailymotion",
+          "videoId": "x7ohh62",
+          "origin": "Dailymotion pesquisa",
+          "duration": 93,
+          "scope": "unknown"
+        },
+        {
+          "title": "Innovations dans le Retail: Black Friday... ou \"Bleak\" Friday ? - 26/11",
+          "url": "https://www.dailymotion.com/video/x53xkvh",
+          "platform": "dailymotion",
+          "videoId": "x53xkvh",
+          "origin": "Dailymotion pesquisa",
+          "duration": 559,
+          "scope": "unknown"
+        },
+        {
+          "title": "Oferta de Black Friday 2026",
+          "url": "https://www.dailymotion.com/video/xbq1shq",
+          "platform": "dailymotion",
+          "videoId": "xbq1shq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 75,
+          "scope": "unknown"
+        },
+        {
+          "title": "Black Friday Pet Sale 2026",
+          "url": "https://www.dailymotion.com/video/xbz2h22",
+          "platform": "dailymotion",
+          "videoId": "xbz2h22",
+          "origin": "Dailymotion pesquisa",
+          "duration": 68,
+          "scope": "unknown"
+        },
+        {
+          "title": "Objectif Terre : Les alternatives écolos au Black Friday - 26/11",
+          "url": "https://www.dailymotion.com/video/x7ohfuf",
+          "platform": "dailymotion",
+          "videoId": "x7ohfuf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 147,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lechypre d’affaires : Black Friday, une journée de promo clivante - 26/11",
+          "url": "https://www.dailymotion.com/video/x85wa32",
+          "platform": "dailymotion",
+          "videoId": "x85wa32",
+          "origin": "Dailymotion pesquisa",
+          "duration": 186,
+          "scope": "unknown"
+        },
+        {
+          "title": "Black Friday 2026 Is Replacing Procurement Analysts",
+          "url": "https://www.dailymotion.com/video/xc0gx82",
+          "platform": "dailymotion",
+          "videoId": "xc0gx82",
+          "origin": "Dailymotion pesquisa",
+          "duration": 30,
+          "scope": "unknown"
+        },
+        {
+          "title": "Saiba como evitar prejuízos na Black Friday 2026",
+          "url": "https://www.dailymotion.com/video/xbzkfiq",
+          "platform": "dailymotion",
+          "videoId": "xbzkfiq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 194,
+          "scope": "unknown"
+        },
+        {
+          "title": "Black Friday Ride 11 25 11 P 3",
+          "url": "https://www.dailymotion.com/video/x4hcbq4",
+          "platform": "dailymotion",
+          "videoId": "x4hcbq4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 206,
+          "scope": "unknown"
+        },
+        {
+          "title": "Friday morning forecast 26/11/21",
+          "url": "https://www.dailymotion.com/video/x97b6w2",
+          "platform": "dailymotion",
+          "videoId": "x97b6w2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 316,
+          "scope": "unknown"
+        },
+        {
+          "title": "Friday afternoon forecast 26/11/21",
+          "url": "https://www.dailymotion.com/video/x97b7qg",
+          "platform": "dailymotion",
+          "videoId": "x97b7qg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 320,
+          "scope": "unknown"
+        },
+        {
+          "title": "Black Friday 2026 promete movimentar comércio em BH",
+          "url": "https://www.dailymotion.com/video/xbwm97q",
+          "platform": "dailymotion",
+          "videoId": "xbwm97q",
+          "origin": "Dailymotion pesquisa",
+          "duration": 144,
+          "scope": "unknown"
+        },
+        {
+          "title": "Best Black Friday 2026 deals we’re tracking live",
+          "url": "https://www.dailymotion.com/video/xbzz5ae",
+          "platform": "dailymotion",
+          "videoId": "xbzz5ae",
+          "origin": "Dailymotion pesquisa",
+          "duration": 226,
+          "scope": "unknown"
+        },
+        {
+          "title": "Black Friday Riot Mall Fight Over Black Friday Deals 2014 11-28-2014",
+          "url": "https://www.dailymotion.com/video/x2bag84",
+          "platform": "dailymotion",
+          "videoId": "x2bag84",
+          "origin": "Dailymotion pesquisa",
+          "duration": 107,
+          "scope": "unknown"
+        },
+        {
+          "title": "Les Insiders (2/2): la contestation monte contre le Black Friday - 26/11",
+          "url": "https://www.dailymotion.com/video/x7oi7qh",
+          "platform": "dailymotion",
+          "videoId": "x7oi7qh",
+          "origin": "Dailymotion pesquisa",
+          "duration": 606,
+          "scope": "unknown"
+        },
+        {
+          "title": "FATO BRASIL | Novo ajuste fiscal, Trabuco na Fazenda e Black Friday | 27/11/2026",
+          "url": "https://www.dailymotion.com/video/xc1371y",
+          "platform": "dailymotion",
+          "videoId": "xc1371y",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1793,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "ROH ROH Fortnight to Final Battle 2026-11-20": {
+      "at": 1798378431.056285,
+      "items": [
+        {
+          "title": "ROH Final Battle 2026 Predictions",
+          "url": "https://www.dailymotion.com/video/xc2e6xy",
+          "platform": "dailymotion",
+          "videoId": "xc2e6xy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 368,
+          "scope": "unknown"
+        },
+        {
+          "title": "ROH Final Battle 2026 Match Card Predictions",
+          "url": "https://www.dailymotion.com/video/xc12vk2",
+          "platform": "dailymotion",
+          "videoId": "xc12vk2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 184,
+          "scope": "unknown"
+        },
+        {
+          "title": "ROH: Final Battle Bande-annonce (EN)",
+          "url": "https://www.dailymotion.com/video/x8fyviq",
+          "platform": "dailymotion",
+          "videoId": "x8fyviq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 30,
+          "scope": "unknown"
+        },
+        {
+          "title": "ROH Finale Battle - Cody Rhodes vs Jay Lethal",
+          "url": "https://www.dailymotion.com/video/x6z0eot",
+          "platform": "dailymotion",
+          "videoId": "x6z0eot",
+          "origin": "Dailymotion pesquisa",
+          "duration": 262,
+          "scope": "match"
+        },
+        {
+          "title": "Is This The Craziest Battle Royal in ROH History",
+          "url": "https://www.dailymotion.com/video/x82lit4",
+          "platform": "dailymotion",
+          "videoId": "x82lit4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1428,
+          "scope": "unknown"
+        },
+        {
+          "title": "Samoa Joe Vs Austin Aries",
+          "url": "https://www.dailymotion.com/video/x2lbpe",
+          "platform": "dailymotion",
+          "videoId": "x2lbpe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 257,
+          "scope": "match"
+        },
+        {
+          "title": "TNA, ROH, GFW, Lucha Underground - The Battle For Number 2 Begins! WTTV News Special",
+          "url": "https://www.dailymotion.com/video/x6lshjo",
+          "platform": "dailymotion",
+          "videoId": "x6lshjo",
+          "origin": "Dailymotion pesquisa",
+          "duration": 414,
+          "scope": "unknown"
+        },
+        {
+          "title": "ROH Champ Rush Returns To Defend His Title Since March",
+          "url": "https://www.dailymotion.com/video/x7y6e7a",
+          "platform": "dailymotion",
+          "videoId": "x7y6e7a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 147,
+          "scope": "unknown"
+        },
+        {
+          "title": "Jay Lethal vs Satoshi Kojima - ROH World Title: G1 CLIMAX 26 FINAL (8/14/2016)",
+          "url": "https://www.dailymotion.com/video/x9giu4y",
+          "platform": "dailymotion",
+          "videoId": "x9giu4y",
+          "origin": "Dailymotion pesquisa",
+          "duration": 638,
+          "scope": "match"
+        },
+        {
+          "title": "AEW Star SUSPENDED! Ronda Rousey DONE With WWE Singles Run? | WrestleTalk",
+          "url": "https://www.dailymotion.com/video/x8g9kna",
+          "platform": "dailymotion",
+          "videoId": "x8g9kna",
+          "origin": "Dailymotion pesquisa",
+          "duration": 646,
+          "scope": "unknown"
+        },
+        {
+          "title": "Final Battle 2009 - Tyler Black vs. Austin Aries",
+          "url": "https://www.dailymotion.com/video/x3xath0",
+          "platform": "dailymotion",
+          "videoId": "x3xath0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 295,
+          "scope": "match"
+        },
+        {
+          "title": "Is AEW BUYING ROH?! Ring Of Honor For SALE! SuperCard Of Honor Announced! | WrestleTalk",
+          "url": "https://www.dailymotion.com/video/x88fsho",
+          "platform": "dailymotion",
+          "videoId": "x88fsho",
+          "origin": "Dailymotion pesquisa",
+          "duration": 635,
+          "scope": "unknown"
+        },
+        {
+          "title": "The Rise, Fall, And Rise Again Of Ring Of Honor (Part 2) | partsFUNknown",
+          "url": "https://www.dailymotion.com/video/x8ohjzl",
+          "platform": "dailymotion",
+          "videoId": "x8ohjzl",
+          "origin": "Dailymotion pesquisa",
+          "duration": 742,
+          "scope": "unknown"
+        },
+        {
+          "title": "ROH Pure Rules Championship Clash: Wheeler Yuta vs Katsuyori Shibata | 11/25/23 AEW Rampage",
+          "url": "https://www.dailymotion.com/video/x8pyqwh",
+          "platform": "dailymotion",
+          "videoId": "x8pyqwh",
+          "origin": "Dailymotion pesquisa",
+          "duration": 379,
+          "scope": "match"
+        },
+        {
+          "title": "Paige WWE In-Ring Return Rumour Killer! ROH Stars Leaving For WWE?! | WrestleTalk News Nov. 2018",
+          "url": "https://www.dailymotion.com/video/x6xfzyv",
+          "platform": "dailymotion",
+          "videoId": "x6xfzyv",
+          "origin": "Dailymotion pesquisa",
+          "duration": 767,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "ROH Global Wars Canada 2026-03-27": {
+      "at": 1798378431.056285,
+      "items": [
+        {
+          "title": "US-Canada Trade War BREAKING: Trump THREATEN Canada With 100% Tariffs: Warns ‘China Will EAT You’",
+          "url": "https://www.dailymotion.com/video/x9yfn3w",
+          "platform": "dailymotion",
+          "videoId": "x9yfn3w",
+          "origin": "Dailymotion pesquisa",
+          "duration": 207,
+          "scope": "unknown"
+        },
+        {
+          "title": "Iran ने Hormuz में Canada को दी सज़ा : Trump का साथ देना पड़ा बहुत महंगा , तबाही ही तबाही !",
+          "url": "https://www.dailymotion.com/video/xb5em7q",
+          "platform": "dailymotion",
+          "videoId": "xb5em7q",
+          "origin": "Dailymotion pesquisa",
+          "duration": 366,
+          "scope": "unknown"
+        },
+        {
+          "title": "Carney’s COUNTERATTACK Against Trump’s 100% Tariffs: Announces Trade Plans With India, China",
+          "url": "https://www.dailymotion.com/video/xa7acpa",
+          "platform": "dailymotion",
+          "videoId": "xa7acpa",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2390,
+          "scope": "unknown"
+        },
+        {
+          "title": "Tarique Rahman to return to Dhaka ahead of polls, Bangladeshi journalists face threats, more",
+          "url": "https://www.dailymotion.com/video/x9wcxjq",
+          "platform": "dailymotion",
+          "videoId": "x9wcxjq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1394,
+          "scope": "unknown"
+        },
+        {
+          "title": "Petrol Diesel Price Increase: दिल्ली से पटना तक फिर बढ़े दाम! दुनिया के 4 बड़े देशों में हाहाकार",
+          "url": "https://www.dailymotion.com/video/xaa7v3w",
+          "platform": "dailymotion",
+          "videoId": "xaa7v3w",
+          "origin": "Dailymotion pesquisa",
+          "duration": 537,
+          "scope": "unknown"
+        },
+        {
+          "title": "Aiteraz Hai || Aniqa Nisar || 28th December 2025 - Complete Show",
+          "url": "https://www.dailymotion.com/video/x9wkz96",
+          "platform": "dailymotion",
+          "videoId": "x9wkz96",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2591,
+          "scope": "show"
+        },
+        {
+          "title": "Sawal Yeh Hai || Maria Memon | 28th December 2025 - Complete Show",
+          "url": "https://www.dailymotion.com/video/x9wksie",
+          "platform": "dailymotion",
+          "videoId": "x9wksie",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2250,
+          "scope": "show"
+        },
+        {
+          "title": "Balkan ex-presidents slam Iran war at Global Baku Forum",
+          "url": "https://www.dailymotion.com/video/xa1zoho",
+          "platform": "dailymotion",
+          "videoId": "xa1zoho",
+          "origin": "Dailymotion pesquisa",
+          "duration": 162,
+          "scope": "unknown"
+        },
+        {
+          "title": "IEA: Global economy faces ‘major, major threat’ because of Iran war",
+          "url": "https://www.dailymotion.com/video/xa3064o",
+          "platform": "dailymotion",
+          "videoId": "xa3064o",
+          "origin": "Dailymotion pesquisa",
+          "duration": 70,
+          "scope": "unknown"
+        },
+        {
+          "title": "Global Baku Forum Day Two: Sharply contrasting views on Iran war as hardship spreads",
+          "url": "https://www.dailymotion.com/video/xa1xvlw",
+          "platform": "dailymotion",
+          "videoId": "xa1xvlw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 149,
+          "scope": "unknown"
+        },
+        {
+          "title": "He Praised Canada's Troops. Now the Pentagon Wants Them Out",
+          "url": "https://www.dailymotion.com/video/xc3q0du",
+          "platform": "dailymotion",
+          "videoId": "xc3q0du",
+          "origin": "Dailymotion pesquisa",
+          "duration": 507,
+          "scope": "unknown"
+        },
+        {
+          "title": "War in Iran: Where in Europe have petrol prices spiked?",
+          "url": "https://www.dailymotion.com/video/xa2k2lc",
+          "platform": "dailymotion",
+          "videoId": "xa2k2lc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 89,
+          "scope": "unknown"
+        },
+        {
+          "title": "Global Baku Forum opens with Iran war raging across the border",
+          "url": "https://www.dailymotion.com/video/xa1uz12",
+          "platform": "dailymotion",
+          "videoId": "xa1uz12",
+          "origin": "Dailymotion pesquisa",
+          "duration": 148,
+          "scope": "unknown"
+        },
+        {
+          "title": "Europeans anxious over wars and push for more EU independence, study finds",
+          "url": "https://www.dailymotion.com/video/xa34igo",
+          "platform": "dailymotion",
+          "videoId": "xa34igo",
+          "origin": "Dailymotion pesquisa",
+          "duration": 90,
+          "scope": "unknown"
+        },
+        {
+          "title": "Gas prices nearly double as Europe braces for Iran war energy shocks",
+          "url": "https://www.dailymotion.com/video/xa14oiy",
+          "platform": "dailymotion",
+          "videoId": "xa14oiy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 95,
+          "scope": "unknown"
+        },
+        {
+          "title": "Переговоры с Ираном продолжаются, настаивает Трамп. Тегеран это отрицает",
+          "url": "https://www.dailymotion.com/video/xa3cg9k",
+          "platform": "dailymotion",
+          "videoId": "xa3cg9k",
+          "origin": "Dailymotion pesquisa",
+          "duration": 144,
+          "scope": "unknown"
+        },
+        {
+          "title": "Netanyahu says Iran war goals achieved 'beyond halfway point' as strikes continue across Middle East",
+          "url": "https://www.dailymotion.com/video/xa3r3ew",
+          "platform": "dailymotion",
+          "videoId": "xa3r3ew",
+          "origin": "Dailymotion pesquisa",
+          "duration": 100,
+          "scope": "unknown"
+        },
+        {
+          "title": "Η Αυστρία προχωρά στην απαγόρευση των μέσων κοινωνικής δικτύωσης για παιδιά κάτω των 14 ετών",
+          "url": "https://www.dailymotion.com/video/xa3id72",
+          "platform": "dailymotion",
+          "videoId": "xa3id72",
+          "origin": "Dailymotion pesquisa",
+          "duration": 65,
+          "scope": "unknown"
+        },
+        {
+          "title": "Russia pocketing billions from two weeks of war in Iran, data shows",
+          "url": "https://www.dailymotion.com/video/xa2y1gw",
+          "platform": "dailymotion",
+          "videoId": "xa2y1gw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 90,
+          "scope": "unknown"
+        },
+        {
+          "title": "G7 agrees to secure Strait of Hormuz but only after war in Iran ends",
+          "url": "https://www.dailymotion.com/video/xa3h0ay",
+          "platform": "dailymotion",
+          "videoId": "xa3h0ay",
+          "origin": "Dailymotion pesquisa",
+          "duration": 81,
+          "scope": "unknown"
+        }
+      ]
     }
   },
   "dailySearchCursor": {
@@ -54056,378 +54903,10 @@
     "roh|2019": 5,
     "roh|2020": 0,
     "roh|2021": 0,
-    "roh|2025": 5
+    "roh|2025": 5,
+    "roh|2026": 0
   },
   "individualCandidates": [
-    {
-      "title": "GLAY　『pure soul』DOME TOUR pure soul  1999　HD",
-      "url": "https://www.dailymotion.com/video/x4ihh2l",
-      "platform": "dailymotion",
-      "videoId": "x4ihh2l",
-      "origin": "Dailymotion pesquisa",
-      "duration": 460,
-      "scope": "unknown"
-    },
-    {
-      "title": "08 GP Grande-Bretagne 1999 p6",
-      "url": "https://www.dailymotion.com/video/x6a2zgs",
-      "platform": "dailymotion",
-      "videoId": "x6a2zgs",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1017,
-      "scope": "unknown"
-    },
-    {
-      "title": "Bad Girls 1999-S07-Ep-08",
-      "url": "https://www.dailymotion.com/video/x999d8u",
-      "platform": "dailymotion",
-      "videoId": "x999d8u",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2849,
-      "scope": "unknown"
-    },
-    {
-      "title": "JA2 20H  EMISSION DU 8 AOUT 1999",
-      "url": "https://www.dailymotion.com/video/xfc3in",
-      "platform": "dailymotion",
-      "videoId": "xfc3in",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2134,
-      "scope": "unknown"
-    },
-    {
-      "title": "JA2 20H EMISSION DU 08/11/1999",
-      "url": "https://www.dailymotion.com/video/xfc3ur",
-      "platform": "dailymotion",
-      "videoId": "xfc3ur",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2304,
-      "scope": "unknown"
-    },
-    {
-      "title": "Muse - Showbiz, Bizarre Festival, 08/21/1999",
-      "url": "https://www.dailymotion.com/video/x4x5w56",
-      "platform": "dailymotion",
-      "videoId": "x4x5w56",
-      "origin": "Dailymotion pesquisa",
-      "duration": 344,
-      "scope": "unknown"
-    },
-    {
-      "title": "Tiểu Lý Phi Đao | 1999 | Tập 08 | GIALAC0210",
-      "url": "https://www.dailymotion.com/video/x6o9bda",
-      "platform": "dailymotion",
-      "videoId": "x6o9bda",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2693,
-      "scope": "unknown"
-    },
-    {
-      "title": "[ENG SUB] Street King 08 (The Boss) 1999",
-      "url": "https://www.dailymotion.com/video/x9sdkea",
-      "platform": "dailymotion",
-      "videoId": "x9sdkea",
-      "origin": "Dailymotion pesquisa",
-      "duration": 3334,
-      "scope": "unknown"
-    },
-    {
-      "title": "EVIL vs SANADA (NJPW G1 Climax 2019 - Tag 5)",
-      "url": "https://www.dailymotion.com/video/xayqtom",
-      "platform": "dailymotion",
-      "videoId": "xayqtom",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1518,
-      "scope": "match"
-    },
-    {
-      "title": "JA2 20H : EMISSION DU 25 AOUT 1999",
-      "url": "https://www.dailymotion.com/video/xfc3jw",
-      "platform": "dailymotion",
-      "videoId": "xfc3jw",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2164,
-      "scope": "unknown"
-    },
-    {
-      "title": "JA2 20H  EMISSION DU 8 FEVRIER 1999",
-      "url": "https://www.dailymotion.com/video/xfc2u9",
-      "platform": "dailymotion",
-      "videoId": "xfc2u9",
-      "origin": "Dailymotion pesquisa",
-      "duration": 3731,
-      "scope": "unknown"
-    },
-    {
-      "title": "JA2 20H  EMISSION DU 7 AOUT 1999",
-      "url": "https://www.dailymotion.com/video/xfc3ik",
-      "platform": "dailymotion",
-      "videoId": "xfc3ik",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2167,
-      "scope": "unknown"
-    },
-    {
-      "title": "JA2 20H  EMISSION DU 24 AOUT 1999",
-      "url": "https://www.dailymotion.com/video/xfc3js",
-      "platform": "dailymotion",
-      "videoId": "xfc3js",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2296,
-      "scope": "unknown"
-    },
-    {
-      "title": "JA2 20H  EMISSION DU  02 AOUT 1999",
-      "url": "https://www.dailymotion.com/video/xfc3i6",
-      "platform": "dailymotion",
-      "videoId": "xfc3i6",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2168,
-      "scope": "unknown"
-    },
-    {
-      "title": "JA2 20H  EMISSION DU 23 AOUT 1999",
-      "url": "https://www.dailymotion.com/video/xfc3jq",
-      "platform": "dailymotion",
-      "videoId": "xfc3jq",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2246,
-      "scope": "unknown"
-    },
-    {
-      "title": "JA2 20H  EMISSION DU 31 AOUT 1999",
-      "url": "https://www.dailymotion.com/video/xfc3l0",
-      "platform": "dailymotion",
-      "videoId": "xfc3l0",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2183,
-      "scope": "unknown"
-    },
-    {
-      "title": "JA2 20H :  EMISSION DU 08 MARS 1999",
-      "url": "https://www.dailymotion.com/video/xfc2y0",
-      "platform": "dailymotion",
-      "videoId": "xfc2y0",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2213,
-      "scope": "unknown"
-    },
-    {
-      "title": "JA2 20H  EMISSION DU 17 AOUT 1999",
-      "url": "https://www.dailymotion.com/video/xfc3jc",
-      "platform": "dailymotion",
-      "videoId": "xfc3jc",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2211,
-      "scope": "unknown"
-    },
-    {
-      "title": "JA2 20H  EMISSION DU  01 AOUT 1999",
-      "url": "https://www.dailymotion.com/video/xfc3hx",
-      "platform": "dailymotion",
-      "videoId": "xfc3hx",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2171,
-      "scope": "unknown"
-    },
-    {
-      "title": "JA2 20H  EMISSION DU 5 AOUT 1999",
-      "url": "https://www.dailymotion.com/video/xfc3ii",
-      "platform": "dailymotion",
-      "videoId": "xfc3ii",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2119,
-      "scope": "unknown"
-    },
-    {
-      "title": "Atsushi Onita vs Masahiro Chono",
-      "url": "https://www.dailymotion.com/video/x7zhbah",
-      "platform": "dailymotion",
-      "videoId": "x7zhbah",
-      "origin": "Dailymotion pesquisa",
-      "duration": 412,
-      "scope": "match"
-    },
-    {
-      "title": "non merciful lion attacks a buffalo when it gives birth , the brave mother defends her baby",
-      "url": "https://www.dailymotion.com/video/x89qgdm",
-      "platform": "dailymotion",
-      "videoId": "x89qgdm",
-      "origin": "Dailymotion pesquisa",
-      "duration": 344,
-      "scope": "unknown"
-    },
-    {
-      "title": "the most insane between lion and buffaloes",
-      "url": "https://www.dailymotion.com/video/x89qg73",
-      "platform": "dailymotion",
-      "videoId": "x89qg73",
-      "origin": "Dailymotion pesquisa",
-      "duration": 399,
-      "scope": "unknown"
-    },
-    {
-      "title": "Top 10 Moments Lions are Killed by Their Prey",
-      "url": "https://www.dailymotion.com/video/x89qg3z",
-      "platform": "dailymotion",
-      "videoId": "x89qg3z",
-      "origin": "Dailymotion pesquisa",
-      "duration": 605,
-      "scope": "unknown"
-    },
-    {
-      "title": "15 Drastically Unbelievable Moments Of A Predator Hunting",
-      "url": "https://www.dailymotion.com/video/x89qgdn",
-      "platform": "dailymotion",
-      "videoId": "x89qgdn",
-      "origin": "Dailymotion pesquisa",
-      "duration": 187,
-      "scope": "unknown"
-    },
-    {
-      "title": "most insane fight between lions and giraffe",
-      "url": "https://www.dailymotion.com/video/x89qg7c",
-      "platform": "dailymotion",
-      "videoId": "x89qg7c",
-      "origin": "Dailymotion pesquisa",
-      "duration": 314,
-      "scope": "unknown"
-    },
-    {
-      "title": "Hyena VS wild dogs, the winner met the Leopard",
-      "url": "https://www.dailymotion.com/video/x89xj5t",
-      "platform": "dailymotion",
-      "videoId": "x89xj5t",
-      "origin": "Dailymotion pesquisa",
-      "duration": 639,
-      "scope": "match"
-    },
-    {
-      "title": "how fit and neat this cat is ?! jump from this high building while carrying another cat !",
-      "url": "https://www.dailymotion.com/video/x89qg92",
-      "platform": "dailymotion",
-      "videoId": "x89qg92",
-      "origin": "Dailymotion pesquisa",
-      "duration": 21,
-      "scope": "unknown"
-    },
-    {
-      "title": "Baboons chivalry, when a baboons do a favor to an Impala , and  fight a tiger  to save her life !",
-      "url": "https://www.dailymotion.com/video/x89xjdb",
-      "platform": "dailymotion",
-      "videoId": "x89xjdb",
-      "origin": "Dailymotion pesquisa",
-      "duration": 629,
-      "scope": "unknown"
-    },
-    {
-      "title": "when 2 lions haunt a calf, and they paid an expensive price to their foolish decision! no one mess with their babies!",
-      "url": "https://www.dailymotion.com/video/x89xjc1",
-      "platform": "dailymotion",
-      "videoId": "x89xjc1",
-      "origin": "Dailymotion pesquisa",
-      "duration": 621,
-      "scope": "unknown"
-    },
-    {
-      "title": "$300,000 Influencer Trivia Tournament!",
-      "url": "https://www.dailymotion.com/video/x89w0vc",
-      "platform": "dailymotion",
-      "videoId": "x89w0vc",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1444,
-      "scope": "unknown"
-    },
-    {
-      "title": "the most dangerous scene you would see, this mongoose fought  Leopard, Lion, Snakes to save his life",
-      "url": "https://www.dailymotion.com/video/x89xj61",
-      "platform": "dailymotion",
-      "videoId": "x89xj61",
-      "origin": "Dailymotion pesquisa",
-      "duration": 629,
-      "scope": "unknown"
-    },
-    {
-      "title": "what would a mother elephant do protecting her babies from a lion !? lion remoras",
-      "url": "https://www.dailymotion.com/video/x89qg8z",
-      "platform": "dailymotion",
-      "videoId": "x89qg8z",
-      "origin": "Dailymotion pesquisa",
-      "duration": 245,
-      "scope": "unknown"
-    },
-    {
-      "title": "when Animals messed with the wrong crocodile !",
-      "url": "https://www.dailymotion.com/video/x89qg75",
-      "platform": "dailymotion",
-      "videoId": "x89qg75",
-      "origin": "Dailymotion pesquisa",
-      "duration": 625,
-      "scope": "unknown"
-    },
-    {
-      "title": "15 Lions VS one Buffalo ,drag it to water and cut it into pieces",
-      "url": "https://www.dailymotion.com/video/x89xj52",
-      "platform": "dailymotion",
-      "videoId": "x89xj52",
-      "origin": "Dailymotion pesquisa",
-      "duration": 624,
-      "scope": "match"
-    },
-    {
-      "title": "the prey turned to be a hunter ! is this even possible",
-      "url": "https://www.dailymotion.com/video/x89qgb7",
-      "platform": "dailymotion",
-      "videoId": "x89qgb7",
-      "origin": "Dailymotion pesquisa",
-      "duration": 613,
-      "scope": "unknown"
-    },
-    {
-      "title": "Unbelievable crocodile attack that ever seen",
-      "url": "https://www.dailymotion.com/video/x89qg79",
-      "platform": "dailymotion",
-      "videoId": "x89qg79",
-      "origin": "Dailymotion pesquisa",
-      "duration": 602,
-      "scope": "unknown"
-    },
-    {
-      "title": "very touchy scene, Mother tiger risk with her self to save her babies from a lion attack",
-      "url": "https://www.dailymotion.com/video/x89xjam",
-      "platform": "dailymotion",
-      "videoId": "x89xjam",
-      "origin": "Dailymotion pesquisa",
-      "duration": 629,
-      "scope": "unknown"
-    },
-    {
-      "title": "Hollywood Hogan vs Disciple [1999-04-01]",
-      "url": "https://www.dailymotion.com/video/x805ra2",
-      "platform": "dailymotion",
-      "videoId": "x805ra2",
-      "origin": "Dailymotion pesquisa",
-      "duration": 620,
-      "scope": "match"
-    },
-    {
-      "title": "nWo Locker Room Segment [1999-04-01]",
-      "url": "https://www.dailymotion.com/video/x805ra1",
-      "platform": "dailymotion",
-      "videoId": "x805ra1",
-      "origin": "Dailymotion pesquisa",
-      "duration": 241,
-      "scope": "unknown"
-    },
-    {
-      "title": "Flash Back - World Cup 1999 (04 - 02 - 2015)",
-      "url": "https://www.dailymotion.com/video/x2ge1zq",
-      "platform": "dailymotion",
-      "videoId": "x2ge1zq",
-      "origin": "Dailymotion pesquisa",
-      "duration": 413,
-      "scope": "unknown"
-    },
     {
       "title": "WCW Nitro 01/04/1999 - Miss Elizabeth Backstage",
       "url": "https://www.dailymotion.com/video/x9hipki",
@@ -72057,6 +72536,375 @@
       "videoId": "xaipzee",
       "origin": "Dailymotion pesquisa",
       "duration": 470,
+      "scope": "unknown"
+    },
+    {
+      "title": "Black Friday 2026!",
+      "url": "https://www.dailymotion.com/video/xbxe116",
+      "platform": "dailymotion",
+      "videoId": "xbxe116",
+      "origin": "Dailymotion pesquisa",
+      "duration": 82,
+      "scope": "unknown"
+    },
+    {
+      "title": "Black Friday : consommer rend-il heureux ? - 26/11",
+      "url": "https://www.dailymotion.com/video/x85wic4",
+      "platform": "dailymotion",
+      "videoId": "x85wic4",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1329,
+      "scope": "unknown"
+    },
+    {
+      "title": "26-11-2015 - BLACK FRIDAY - ZOOM TV JORNAL",
+      "url": "https://www.dailymotion.com/video/x41bon1",
+      "platform": "dailymotion",
+      "videoId": "x41bon1",
+      "origin": "Dailymotion pesquisa",
+      "duration": 105,
+      "scope": "unknown"
+    },
+    {
+      "title": "Black Friday : les pièges à éviter - 26/11",
+      "url": "https://www.dailymotion.com/video/x7ohh62",
+      "platform": "dailymotion",
+      "videoId": "x7ohh62",
+      "origin": "Dailymotion pesquisa",
+      "duration": 93,
+      "scope": "unknown"
+    },
+    {
+      "title": "Innovations dans le Retail: Black Friday... ou \"Bleak\" Friday ? - 26/11",
+      "url": "https://www.dailymotion.com/video/x53xkvh",
+      "platform": "dailymotion",
+      "videoId": "x53xkvh",
+      "origin": "Dailymotion pesquisa",
+      "duration": 559,
+      "scope": "unknown"
+    },
+    {
+      "title": "Oferta de Black Friday 2026",
+      "url": "https://www.dailymotion.com/video/xbq1shq",
+      "platform": "dailymotion",
+      "videoId": "xbq1shq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 75,
+      "scope": "unknown"
+    },
+    {
+      "title": "Black Friday Pet Sale 2026",
+      "url": "https://www.dailymotion.com/video/xbz2h22",
+      "platform": "dailymotion",
+      "videoId": "xbz2h22",
+      "origin": "Dailymotion pesquisa",
+      "duration": 68,
+      "scope": "unknown"
+    },
+    {
+      "title": "Objectif Terre : Les alternatives écolos au Black Friday - 26/11",
+      "url": "https://www.dailymotion.com/video/x7ohfuf",
+      "platform": "dailymotion",
+      "videoId": "x7ohfuf",
+      "origin": "Dailymotion pesquisa",
+      "duration": 147,
+      "scope": "unknown"
+    },
+    {
+      "title": "Lechypre d’affaires : Black Friday, une journée de promo clivante - 26/11",
+      "url": "https://www.dailymotion.com/video/x85wa32",
+      "platform": "dailymotion",
+      "videoId": "x85wa32",
+      "origin": "Dailymotion pesquisa",
+      "duration": 186,
+      "scope": "unknown"
+    },
+    {
+      "title": "Black Friday 2026 Is Replacing Procurement Analysts",
+      "url": "https://www.dailymotion.com/video/xc0gx82",
+      "platform": "dailymotion",
+      "videoId": "xc0gx82",
+      "origin": "Dailymotion pesquisa",
+      "duration": 30,
+      "scope": "unknown"
+    },
+    {
+      "title": "Saiba como evitar prejuízos na Black Friday 2026",
+      "url": "https://www.dailymotion.com/video/xbzkfiq",
+      "platform": "dailymotion",
+      "videoId": "xbzkfiq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 194,
+      "scope": "unknown"
+    },
+    {
+      "title": "Black Friday Ride 11 25 11 P 3",
+      "url": "https://www.dailymotion.com/video/x4hcbq4",
+      "platform": "dailymotion",
+      "videoId": "x4hcbq4",
+      "origin": "Dailymotion pesquisa",
+      "duration": 206,
+      "scope": "unknown"
+    },
+    {
+      "title": "Friday morning forecast 26/11/21",
+      "url": "https://www.dailymotion.com/video/x97b6w2",
+      "platform": "dailymotion",
+      "videoId": "x97b6w2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 316,
+      "scope": "unknown"
+    },
+    {
+      "title": "Friday afternoon forecast 26/11/21",
+      "url": "https://www.dailymotion.com/video/x97b7qg",
+      "platform": "dailymotion",
+      "videoId": "x97b7qg",
+      "origin": "Dailymotion pesquisa",
+      "duration": 320,
+      "scope": "unknown"
+    },
+    {
+      "title": "Black Friday 2026 promete movimentar comércio em BH",
+      "url": "https://www.dailymotion.com/video/xbwm97q",
+      "platform": "dailymotion",
+      "videoId": "xbwm97q",
+      "origin": "Dailymotion pesquisa",
+      "duration": 144,
+      "scope": "unknown"
+    },
+    {
+      "title": "Best Black Friday 2026 deals we’re tracking live",
+      "url": "https://www.dailymotion.com/video/xbzz5ae",
+      "platform": "dailymotion",
+      "videoId": "xbzz5ae",
+      "origin": "Dailymotion pesquisa",
+      "duration": 226,
+      "scope": "unknown"
+    },
+    {
+      "title": "Black Friday Riot Mall Fight Over Black Friday Deals 2014 11-28-2014",
+      "url": "https://www.dailymotion.com/video/x2bag84",
+      "platform": "dailymotion",
+      "videoId": "x2bag84",
+      "origin": "Dailymotion pesquisa",
+      "duration": 107,
+      "scope": "unknown"
+    },
+    {
+      "title": "Les Insiders (2/2): la contestation monte contre le Black Friday - 26/11",
+      "url": "https://www.dailymotion.com/video/x7oi7qh",
+      "platform": "dailymotion",
+      "videoId": "x7oi7qh",
+      "origin": "Dailymotion pesquisa",
+      "duration": 606,
+      "scope": "unknown"
+    },
+    {
+      "title": "FATO BRASIL | Novo ajuste fiscal, Trabuco na Fazenda e Black Friday | 27/11/2026",
+      "url": "https://www.dailymotion.com/video/xc1371y",
+      "platform": "dailymotion",
+      "videoId": "xc1371y",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1793,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA, ROH, GFW, Lucha Underground - The Battle For Number 2 Begins! WTTV News Special",
+      "url": "https://www.dailymotion.com/video/x6lshjo",
+      "platform": "dailymotion",
+      "videoId": "x6lshjo",
+      "origin": "Dailymotion pesquisa",
+      "duration": 414,
+      "scope": "unknown"
+    },
+    {
+      "title": "The Rise, Fall, And Rise Again Of Ring Of Honor (Part 2) | partsFUNknown",
+      "url": "https://www.dailymotion.com/video/x8ohjzl",
+      "platform": "dailymotion",
+      "videoId": "x8ohjzl",
+      "origin": "Dailymotion pesquisa",
+      "duration": 742,
+      "scope": "unknown"
+    },
+    {
+      "title": "ROH Pure Rules Championship Clash: Wheeler Yuta vs Katsuyori Shibata | 11/25/23 AEW Rampage",
+      "url": "https://www.dailymotion.com/video/x8pyqwh",
+      "platform": "dailymotion",
+      "videoId": "x8pyqwh",
+      "origin": "Dailymotion pesquisa",
+      "duration": 379,
+      "scope": "match"
+    },
+    {
+      "title": "Paige WWE In-Ring Return Rumour Killer! ROH Stars Leaving For WWE?! | WrestleTalk News Nov. 2018",
+      "url": "https://www.dailymotion.com/video/x6xfzyv",
+      "platform": "dailymotion",
+      "videoId": "x6xfzyv",
+      "origin": "Dailymotion pesquisa",
+      "duration": 767,
+      "scope": "unknown"
+    },
+    {
+      "title": "US-Canada Trade War BREAKING: Trump THREATEN Canada With 100% Tariffs: Warns ‘China Will EAT You’",
+      "url": "https://www.dailymotion.com/video/x9yfn3w",
+      "platform": "dailymotion",
+      "videoId": "x9yfn3w",
+      "origin": "Dailymotion pesquisa",
+      "duration": 207,
+      "scope": "unknown"
+    },
+    {
+      "title": "Iran ने Hormuz में Canada को दी सज़ा : Trump का साथ देना पड़ा बहुत महंगा , तबाही ही तबाही !",
+      "url": "https://www.dailymotion.com/video/xb5em7q",
+      "platform": "dailymotion",
+      "videoId": "xb5em7q",
+      "origin": "Dailymotion pesquisa",
+      "duration": 366,
+      "scope": "unknown"
+    },
+    {
+      "title": "Carney’s COUNTERATTACK Against Trump’s 100% Tariffs: Announces Trade Plans With India, China",
+      "url": "https://www.dailymotion.com/video/xa7acpa",
+      "platform": "dailymotion",
+      "videoId": "xa7acpa",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2390,
+      "scope": "unknown"
+    },
+    {
+      "title": "Tarique Rahman to return to Dhaka ahead of polls, Bangladeshi journalists face threats, more",
+      "url": "https://www.dailymotion.com/video/x9wcxjq",
+      "platform": "dailymotion",
+      "videoId": "x9wcxjq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1394,
+      "scope": "unknown"
+    },
+    {
+      "title": "Petrol Diesel Price Increase: दिल्ली से पटना तक फिर बढ़े दाम! दुनिया के 4 बड़े देशों में हाहाकार",
+      "url": "https://www.dailymotion.com/video/xaa7v3w",
+      "platform": "dailymotion",
+      "videoId": "xaa7v3w",
+      "origin": "Dailymotion pesquisa",
+      "duration": 537,
+      "scope": "unknown"
+    },
+    {
+      "title": "Balkan ex-presidents slam Iran war at Global Baku Forum",
+      "url": "https://www.dailymotion.com/video/xa1zoho",
+      "platform": "dailymotion",
+      "videoId": "xa1zoho",
+      "origin": "Dailymotion pesquisa",
+      "duration": 162,
+      "scope": "unknown"
+    },
+    {
+      "title": "IEA: Global economy faces ‘major, major threat’ because of Iran war",
+      "url": "https://www.dailymotion.com/video/xa3064o",
+      "platform": "dailymotion",
+      "videoId": "xa3064o",
+      "origin": "Dailymotion pesquisa",
+      "duration": 70,
+      "scope": "unknown"
+    },
+    {
+      "title": "Global Baku Forum Day Two: Sharply contrasting views on Iran war as hardship spreads",
+      "url": "https://www.dailymotion.com/video/xa1xvlw",
+      "platform": "dailymotion",
+      "videoId": "xa1xvlw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 149,
+      "scope": "unknown"
+    },
+    {
+      "title": "He Praised Canada's Troops. Now the Pentagon Wants Them Out",
+      "url": "https://www.dailymotion.com/video/xc3q0du",
+      "platform": "dailymotion",
+      "videoId": "xc3q0du",
+      "origin": "Dailymotion pesquisa",
+      "duration": 507,
+      "scope": "unknown"
+    },
+    {
+      "title": "War in Iran: Where in Europe have petrol prices spiked?",
+      "url": "https://www.dailymotion.com/video/xa2k2lc",
+      "platform": "dailymotion",
+      "videoId": "xa2k2lc",
+      "origin": "Dailymotion pesquisa",
+      "duration": 89,
+      "scope": "unknown"
+    },
+    {
+      "title": "Global Baku Forum opens with Iran war raging across the border",
+      "url": "https://www.dailymotion.com/video/xa1uz12",
+      "platform": "dailymotion",
+      "videoId": "xa1uz12",
+      "origin": "Dailymotion pesquisa",
+      "duration": 148,
+      "scope": "unknown"
+    },
+    {
+      "title": "Europeans anxious over wars and push for more EU independence, study finds",
+      "url": "https://www.dailymotion.com/video/xa34igo",
+      "platform": "dailymotion",
+      "videoId": "xa34igo",
+      "origin": "Dailymotion pesquisa",
+      "duration": 90,
+      "scope": "unknown"
+    },
+    {
+      "title": "Gas prices nearly double as Europe braces for Iran war energy shocks",
+      "url": "https://www.dailymotion.com/video/xa14oiy",
+      "platform": "dailymotion",
+      "videoId": "xa14oiy",
+      "origin": "Dailymotion pesquisa",
+      "duration": 95,
+      "scope": "unknown"
+    },
+    {
+      "title": "Переговоры с Ираном продолжаются, настаивает Трамп. Тегеран это отрицает",
+      "url": "https://www.dailymotion.com/video/xa3cg9k",
+      "platform": "dailymotion",
+      "videoId": "xa3cg9k",
+      "origin": "Dailymotion pesquisa",
+      "duration": 144,
+      "scope": "unknown"
+    },
+    {
+      "title": "Netanyahu says Iran war goals achieved 'beyond halfway point' as strikes continue across Middle East",
+      "url": "https://www.dailymotion.com/video/xa3r3ew",
+      "platform": "dailymotion",
+      "videoId": "xa3r3ew",
+      "origin": "Dailymotion pesquisa",
+      "duration": 100,
+      "scope": "unknown"
+    },
+    {
+      "title": "Η Αυστρία προχωρά στην απαγόρευση των μέσων κοινωνικής δικτύωσης για παιδιά κάτω των 14 ετών",
+      "url": "https://www.dailymotion.com/video/xa3id72",
+      "platform": "dailymotion",
+      "videoId": "xa3id72",
+      "origin": "Dailymotion pesquisa",
+      "duration": 65,
+      "scope": "unknown"
+    },
+    {
+      "title": "Russia pocketing billions from two weeks of war in Iran, data shows",
+      "url": "https://www.dailymotion.com/video/xa2y1gw",
+      "platform": "dailymotion",
+      "videoId": "xa2y1gw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 90,
+      "scope": "unknown"
+    },
+    {
+      "title": "G7 agrees to secure Strait of Hormuz but only after war in Iran ends",
+      "url": "https://www.dailymotion.com/video/xa3h0ay",
+      "platform": "dailymotion",
+      "videoId": "xa3h0ay",
+      "origin": "Dailymotion pesquisa",
+      "duration": 81,
       "scope": "unknown"
     }
   ],
