@@ -1,7 +1,8 @@
 {
-  "generatedAt": "2026-12-27T13:33:53.672504+00:00",
-  "cursor": 53,
+  "generatedAt": "2026-12-27T19:51:57.095611+00:00",
+  "cursor": 54,
   "done": [
+    "lucha|2014",
     "njpw|1989",
     "njpw|1990",
     "njpw|1991",
@@ -57,11 +58,11 @@
     "roh|2026"
   ],
   "progress": {
-    "processed": 53,
+    "processed": 54,
     "total": 104,
     "lastGroup": [
-      "roh",
-      "2026"
+      "lucha",
+      "2014"
     ]
   },
   "warnings": [],
@@ -3173,6 +3174,23 @@
       "title": "Global Wars Canada",
       "company": "roh",
       "candidates": []
+    },
+    {
+      "targetId": "lucha:s01e08",
+      "date": "2014-12-17",
+      "title": "S01E08 · A Unique Opportunity",
+      "company": "lucha",
+      "candidates": [
+        {
+          "title": "Lucha Underground Season 1 Episode 8",
+          "url": "https://www.bilibili.tv/en/video/4787922796419584",
+          "platform": "bilibili",
+          "videoId": "4787922796419584",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        }
+      ]
     }
   ],
   "references": [],
@@ -3180,7 +3198,7 @@
     "njpw_fan": 14,
     "SenorLARIATO": 2,
     "lapida_ph": 1,
-    "braunnnie": 13
+    "braunnnie": 14
   },
   "dailyCache": {
     "njpw_fan": [
@@ -20091,10 +20109,460 @@
         "origin": "Dailymotion braunnnie",
         "duration": 1199,
         "scope": "match"
+      },
+      {
+        "title": "YAMATO vs Shingo Takagi vs BxB Hulk vs Naruki Doi vs Cyber Kong (Dragon Gate Dead Or Alive 2017)",
+        "url": "https://www.dailymotion.com/video/xbpwh2m",
+        "platform": "dailymotion",
+        "videoId": "xbpwh2m",
+        "origin": "Dailymotion braunnnie",
+        "duration": 3860,
+        "scope": "match"
+      },
+      {
+        "title": "Over Generation (CIMA & Dragon Kid) vs VerserK (El Lindaman & T-Hawk) (Dragon Gate Dead Or Alive 2017)",
+        "url": "https://www.dailymotion.com/video/xbpwhs6",
+        "platform": "dailymotion",
+        "videoId": "xbpwhs6",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1589,
+        "scope": "match"
+      },
+      {
+        "title": "Shingo Takagi vs Naoki Tanizaki v. Naruki Doi vs YAMATO vs Cyber Kong vs Kotoka (Dragon Gate Dead Or Alive 2016)",
+        "url": "https://www.dailymotion.com/video/xbpw586",
+        "platform": "dailymotion",
+        "videoId": "xbpw586",
+        "origin": "Dailymotion braunnnie",
+        "duration": 4209,
+        "scope": "match"
+      },
+      {
+        "title": "CIMA vs Shingo Takagi vs Ryo Jimmy Saito vs YAMATO vs Kzy vs T-Hawk (Dragon Gate Dead Or Alive 2015)",
+        "url": "https://www.dailymotion.com/video/xbpw386",
+        "platform": "dailymotion",
+        "videoId": "xbpw386",
+        "origin": "Dailymotion braunnnie",
+        "duration": 3885,
+        "scope": "match"
+      },
+      {
+        "title": "Akira Tozawa vs Dragon Kid (Dragon Gate Dead Or Alive 2015)",
+        "url": "https://www.dailymotion.com/video/xbpw3xq",
+        "platform": "dailymotion",
+        "videoId": "xbpw3xq",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1721,
+        "scope": "match"
+      },
+      {
+        "title": "CIMA vs BxB Hulk vs Mr. Kyu Kyu Naoki Tanizaki Toyonaka Dolphin vs Naruki Doi vs Masato Yoshino vs Jimmy Kanda (Dragon Gate Dead Or Alive 2014)",
+        "url": "https://www.dailymotion.com/video/xbpvv6y",
+        "platform": "dailymotion",
+        "videoId": "xbpvv6y",
+        "origin": "Dailymotion braunnnie",
+        "duration": 3906,
+        "scope": "match"
+      },
+      {
+        "title": "Ricochet vs YAMATO (Dragon Gate Dead Or Alive 2014)",
+        "url": "https://www.dailymotion.com/video/xbpw0na",
+        "platform": "dailymotion",
+        "videoId": "xbpw0na",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1665,
+        "scope": "match"
+      },
+      {
+        "title": "Flamita vs Jimmy Susumu (Dragon Gate Dead Or Alive 2014)",
+        "url": "https://www.dailymotion.com/video/xbpvyw6",
+        "platform": "dailymotion",
+        "videoId": "xbpvyw6",
+        "origin": "Dailymotion braunnnie",
+        "duration": 940,
+        "scope": "match"
+      },
+      {
+        "title": "MAD BLANKEY (BxB Hulk & Uhaa Nation) vs Akatsuki (Shingo Takagi & YAMATO) (Dragon Gate Dead Or Alive 2013)",
+        "url": "https://www.dailymotion.com/video/xbpvoxe",
+        "platform": "dailymotion",
+        "videoId": "xbpvoxe",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2056,
+        "scope": "match"
+      },
+      {
+        "title": "Dragon Kid vs Masato Yoshino (Dragon Gate Dead Or Alive 2013)",
+        "url": "https://www.dailymotion.com/video/xbpvoxi",
+        "platform": "dailymotion",
+        "videoId": "xbpvoxi",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1813,
+        "scope": "match"
+      },
+      {
+        "title": "CIMA vs Akira Tozawa (Dragon Gate Dead Or Alive 2013)",
+        "url": "https://www.dailymotion.com/video/xbpvoxm",
+        "platform": "dailymotion",
+        "videoId": "xbpvoxm",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2419,
+        "scope": "match"
+      },
+      {
+        "title": "Masaaki Mochizuki vs YAMATO (Dragon Gate Dead Or Alive 2011)",
+        "url": "https://www.dailymotion.com/video/xbpilfy",
+        "platform": "dailymotion",
+        "videoId": "xbpilfy",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1809,
+        "scope": "match"
+      },
+      {
+        "title": "Ricochet vs Dragon Kid (Dragon Gate Dead Or Alive 2012)",
+        "url": "https://www.dailymotion.com/video/xbpim2u",
+        "platform": "dailymotion",
+        "videoId": "xbpim2u",
+        "origin": "Dailymotion braunnnie",
+        "duration": 974,
+        "scope": "match"
+      },
+      {
+        "title": "KENTA vs Naruki Doi (Dragon Gate Dead Or Alive 2008)",
+        "url": "https://www.dailymotion.com/video/xbpikpu",
+        "platform": "dailymotion",
+        "videoId": "xbpikpu",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1596,
+        "scope": "match"
+      },
+      {
+        "title": "YAMATO vs Shingo Takagi (Dragon Gate Dead Or Alive 2010)",
+        "url": "https://www.dailymotion.com/video/xbpil5a",
+        "platform": "dailymotion",
+        "videoId": "xbpil5a",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1470,
+        "scope": "match"
+      },
+      {
+        "title": "Yuki Yoshioka vs Ben-K (DG The Final Gate 2022)",
+        "url": "https://www.dailymotion.com/video/xbpd6yi",
+        "platform": "dailymotion",
+        "videoId": "xbpd6yi",
+        "origin": "Dailymotion braunnnie",
+        "duration": 3105,
+        "scope": "match"
+      },
+      {
+        "title": "YAMATO vs Dragon Dia (DG Final Gate 2024)",
+        "url": "https://www.dailymotion.com/video/xbpd7i2",
+        "platform": "dailymotion",
+        "videoId": "xbpd7i2",
+        "origin": "Dailymotion braunnnie",
+        "duration": 3300,
+        "scope": "match"
+      },
+      {
+        "title": "YAMATO vs KAI (DG The Final Gate 2021)",
+        "url": "https://www.dailymotion.com/video/xbpd61i",
+        "platform": "dailymotion",
+        "videoId": "xbpd61i",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2717,
+        "scope": "match"
+      },
+      {
+        "title": "R.E.D. (Eita, H.Y.O, HipHop Kikuta, Kaito Ishida & SB KENTo) vs Team Toryumon (Dragon Kid, Genki Horiguchi, Masato Yoshino, Naruki Doi & Susumu Yokosuka) (Dragon Gate Final Gate 2020)",
+        "url": "https://www.dailymotion.com/video/xbpd5ha",
+        "platform": "dailymotion",
+        "videoId": "xbpd5ha",
+        "origin": "Dailymotion braunnnie",
+        "duration": 3071,
+        "scope": "match"
+      },
+      {
+        "title": "Ben-K vs Naruki Doi (Dragon Gate Final Gate 2019)",
+        "url": "https://www.dailymotion.com/video/xbpd4se",
+        "platform": "dailymotion",
+        "videoId": "xbpd4se",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2769,
+        "scope": "match"
+      },
+      {
+        "title": "BxB Hulk vs Shingo Takagi (Dragon Gate Final Gate 2014)",
+        "url": "https://www.dailymotion.com/video/xbpd3he",
+        "platform": "dailymotion",
+        "videoId": "xbpd3he",
+        "origin": "Dailymotion braunnnie",
+        "duration": 4169,
+        "scope": "match"
+      },
+      {
+        "title": "Masato Yoshino vs BxB Hulk (Dragon Gate Final Gate 2013)",
+        "url": "https://www.dailymotion.com/video/xbpd2de",
+        "platform": "dailymotion",
+        "videoId": "xbpd2de",
+        "origin": "Dailymotion braunnnie",
+        "duration": 3105,
+        "scope": "match"
+      },
+      {
+        "title": "MAD BLANKEY (Naruki Doi & YAMATO) vs Monster Express (Akira Tozawa & Shingo Takagi) (Dragon Gate Final Gate 2013)",
+        "url": "https://www.dailymotion.com/video/xbpd2da",
+        "platform": "dailymotion",
+        "videoId": "xbpd2da",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2319,
+        "scope": "match"
+      },
+      {
+        "title": "YAMATO vs Madoka Kikuta (DG Dangerous Gate 2024)",
+        "url": "https://www.dailymotion.com/video/xbpd266",
+        "platform": "dailymotion",
+        "videoId": "xbpd266",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2750,
+        "scope": "match"
+      },
+      {
+        "title": "Yuki Yoshioka vs Eita (DG Dangerous Gate 2022)",
+        "url": "https://www.dailymotion.com/video/xbp1ycq",
+        "platform": "dailymotion",
+        "videoId": "xbp1ycq",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2766,
+        "scope": "match"
+      },
+      {
+        "title": "YAMATO vs Kota Minoura (DG Dangerous Gate 2021)",
+        "url": "https://www.dailymotion.com/video/xbp1wva",
+        "platform": "dailymotion",
+        "videoId": "xbp1wva",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2503,
+        "scope": "match"
+      },
+      {
+        "title": "BxB Hulk vs Masato Yoshino vs YAMATO vs KAI vs Eita vs Big R Shimizu (Dragon Gate Dangerous Gate 2020)",
+        "url": "https://www.dailymotion.com/video/xbp1v0u",
+        "platform": "dailymotion",
+        "videoId": "xbp1v0u",
+        "origin": "Dailymotion braunnnie",
+        "duration": 4066,
+        "scope": "match"
+      },
+      {
+        "title": "R.E.D. (Big R Shimizu & Eita) vs Natural Vibes (Genki Horiguchi & Kzy) (Dragon Gate Dangerous Gate 2019)",
+        "url": "https://www.dailymotion.com/video/xbp1sn6",
+        "platform": "dailymotion",
+        "videoId": "xbp1sn6",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1710,
+        "scope": "match"
+      },
+      {
+        "title": "YAMATO vs Masaaki Mochizuki (Dragon Gate Dangerous Gate 2017)",
+        "url": "https://www.dailymotion.com/video/xbp1oaq",
+        "platform": "dailymotion",
+        "videoId": "xbp1oaq",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2180,
+        "scope": "match"
+      },
+      {
+        "title": "Jimmyz (Genki Horiguchi HAGeeMee, Jimmy K-ness JKS, Jimmy Kanda, Jimmy Susumu & Ryo Jimmy Saito) vs VerserK (El Lindaman, Punch Tominaga, Shingo Takagi, T-Hawk & Takashi Yoshida) (Dragon Gate Dangerous Gate 2017)",
+        "url": "https://www.dailymotion.com/video/xbp1ouq",
+        "platform": "dailymotion",
+        "videoId": "xbp1ouq",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2343,
+        "scope": "match"
+      },
+      {
+        "title": "Masaaki Mochizuki & Shun Skywalker vs Tribe Vanguard (BxB Hulk & YAMATO) (Dragon Gate Dangerous Gate 2018)",
+        "url": "https://www.dailymotion.com/video/xbp1q6i",
+        "platform": "dailymotion",
+        "videoId": "xbp1q6i",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1677,
+        "scope": "match"
+      },
+      {
+        "title": "Jimmyz (Jimmy Kagetora & Jimmy Susumu) vs VerserK (Naruki Doi & Shingo Takagi) (Dragon Gate Dangerous Gate 2016)",
+        "url": "https://www.dailymotion.com/video/xbp1n16",
+        "platform": "dailymotion",
+        "videoId": "xbp1n16",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1604,
+        "scope": "match"
+      },
+      {
+        "title": "BxB Hulk vs Naruki Doi (Dragon Gate Dangerous Gate 2014)",
+        "url": "https://www.dailymotion.com/video/xbp1leq",
+        "platform": "dailymotion",
+        "videoId": "xbp1leq",
+        "origin": "Dailymotion braunnnie",
+        "duration": 3178,
+        "scope": "match"
+      },
+      {
+        "title": "YAMATO vs Akira Tozawa (Dragon Gate Dangerous Gate 2016)",
+        "url": "https://www.dailymotion.com/video/xbp1mji",
+        "platform": "dailymotion",
+        "videoId": "xbp1mji",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1986,
+        "scope": "match"
+      },
+      {
+        "title": "MAD BLANKEY (Cyber Kong, K-ness, Mondai Ryu, Naruki Doi & YAMATO) vs Jimmyz (Genki Horiguchi HAGeeMee, Jimmy Kanda, Jimmy Susumu,Naoki Tanizaki Toyonaka Dolphin & Ryo Jimmy Saito) (Dragon Gate Dangerous Gate 2015)",
+        "url": "https://www.dailymotion.com/video/xbp1lza",
+        "platform": "dailymotion",
+        "videoId": "xbp1lza",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2350,
+        "scope": "match"
+      },
+      {
+        "title": "Akatsuki (Shingo Takagi & YAMATO) vs Team Veteran Returns (Don Fujii & Masaaki Mochizuki) (Dragon Gate Dangerous Gate 2012)",
+        "url": "https://www.dailymotion.com/video/xbp1kpq",
+        "platform": "dailymotion",
+        "videoId": "xbp1kpq",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1072,
+        "scope": "match"
+      },
+      {
+        "title": "Hiroshi Tanahashi vs Hirooki Goto (NJPW Destruction 2007)",
+        "url": "https://www.dailymotion.com/video/xboc052",
+        "platform": "dailymotion",
+        "videoId": "xboc052",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2639,
+        "scope": "match"
+      },
+      {
+        "title": "Hiroyoshi Tenzan vs Takashi Iizuka (NJPW Destruction 2008)",
+        "url": "https://www.dailymotion.com/video/xbobzgi",
+        "platform": "dailymotion",
+        "videoId": "xbobzgi",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1790,
+        "scope": "match"
+      },
+      {
+        "title": "Keiji Muto vs Shinsuke Nakamura (NJPW Destruction 2008)",
+        "url": "https://www.dailymotion.com/video/xbobxzy",
+        "platform": "dailymotion",
+        "videoId": "xbobxzy",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1514,
+        "scope": "match"
+      },
+      {
+        "title": "Shinsuke Nakamura vs Hiroshi Tanahashi (NJPW Destruction 2009)",
+        "url": "https://www.dailymotion.com/video/xbobtrm",
+        "platform": "dailymotion",
+        "videoId": "xbobtrm",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2110,
+        "scope": "match"
+      },
+      {
+        "title": "Hiroshi Tanahashi vs Tetsuya Naito (NJPW Destruction 2011)",
+        "url": "https://www.dailymotion.com/video/xbobqgq",
+        "platform": "dailymotion",
+        "videoId": "xbobqgq",
+        "origin": "Dailymotion braunnnie",
+        "duration": 3320,
+        "scope": "match"
+      },
+      {
+        "title": "Togi Makabe vs Satoshi Kojima (NJPW Destruction 2010)",
+        "url": "https://www.dailymotion.com/video/xbobsjy",
+        "platform": "dailymotion",
+        "videoId": "xbobsjy",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1796,
+        "scope": "match"
+      },
+      {
+        "title": "Hiroshi Tanahashi vs Naomichi Marufuji (NJPW 40th Anniversary Destruction 2012)",
+        "url": "https://www.dailymotion.com/video/xbobp5i",
+        "platform": "dailymotion",
+        "videoId": "xbobp5i",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2846,
+        "scope": "match"
+      },
+      {
+        "title": "Tetsuya Naito vs Masato Tanaka (NJPW Destruction 2013)",
+        "url": "https://www.dailymotion.com/video/xbobn32",
+        "platform": "dailymotion",
+        "videoId": "xbobn32",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1641,
+        "scope": "match"
+      },
+      {
+        "title": "Hiroshi Tanahashi vs Prince Devitt (NJPW Destruction 2013)",
+        "url": "https://www.dailymotion.com/video/xbobnui",
+        "platform": "dailymotion",
+        "videoId": "xbobnui",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1193,
+        "scope": "match"
+      },
+      {
+        "title": "Kazuchika Okada vs Satoshi Kojima (NJPW Destruction 2013)",
+        "url": "https://www.dailymotion.com/video/xboblsu",
+        "platform": "dailymotion",
+        "videoId": "xboblsu",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2805,
+        "scope": "match"
+      },
+      {
+        "title": "Hiroshi Tanahashi vs Katsuyori Shibata (NJPW Destruction In Kobe 2014)",
+        "url": "https://www.dailymotion.com/video/xbobkm2",
+        "platform": "dailymotion",
+        "videoId": "xbobkm2",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1591,
+        "scope": "match"
+      },
+      {
+        "title": "KUSHIDA vs Ryusuke Taguchi (NJPW Destruction In Kobe 2014)",
+        "url": "https://www.dailymotion.com/video/xbnt7am",
+        "platform": "dailymotion",
+        "videoId": "xbnt7am",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1568,
+        "scope": "match"
+      },
+      {
+        "title": "Hirooki Goto vs Shinsuke Nakamura (NJPW Destruction In Kobe 2015)",
+        "url": "https://www.dailymotion.com/video/xbnt38i",
+        "platform": "dailymotion",
+        "videoId": "xbnt38i",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2370,
+        "scope": "match"
+      },
+      {
+        "title": "Michael Elgin vs Tetsuya Naito (NJPW Destruction In Kobe 2016)",
+        "url": "https://www.dailymotion.com/video/xbnsw1u",
+        "platform": "dailymotion",
+        "videoId": "xbnsw1u",
+        "origin": "Dailymotion braunnnie",
+        "duration": 3624,
+        "scope": "match"
       }
     ]
   },
-  "profileCursor": 52,
+  "profileCursor": 53,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -54851,6 +55319,534 @@
           "scope": "unknown"
         }
       ]
+    },
+    "Lucha Underground S01E08 full episode": {
+      "at": 1798401114.136808,
+      "items": [
+        {
+          "title": "Lucha Underground S03E20",
+          "url": "https://www.dailymotion.com/video/x6ciy9i",
+          "platform": "dailymotion",
+          "videoId": "x6ciy9i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2681,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S3",
+          "url": "https://www.dailymotion.com/video/x86skqe",
+          "platform": "dailymotion",
+          "videoId": "x86skqe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 45,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03E21",
+          "url": "https://www.dailymotion.com/video/x6prcc7",
+          "platform": "dailymotion",
+          "videoId": "x6prcc7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2691,
+          "scope": "unknown"
+        },
+        {
+          "title": "Reporte especial: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n19c",
+          "platform": "dailymotion",
+          "videoId": "x85n19c",
+          "origin": "Dailymotion pesquisa",
+          "duration": 277,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground s01e01",
+          "url": "https://www.dailymotion.com/video/x6v54gi",
+          "platform": "dailymotion",
+          "videoId": "x6v54gi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2638,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03 E32",
+          "url": "https://www.dailymotion.com/video/x6cj8ek",
+          "platform": "dailymotion",
+          "videoId": "x6cj8ek",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2693,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground - chaque samedi",
+          "url": "https://www.dailymotion.com/video/x88siio",
+          "platform": "dailymotion",
+          "videoId": "x88siio",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        },
+        {
+          "title": "Honest Review: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x3k81k4",
+          "platform": "dailymotion",
+          "videoId": "x3k81k4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 940,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E019",
+          "url": "https://www.dailymotion.com/video/x6sj8pq",
+          "platform": "dailymotion",
+          "videoId": "x6sj8pq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2702,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S01E12 2015",
+          "url": "https://www.dailymotion.com/video/x6v54uu",
+          "platform": "dailymotion",
+          "videoId": "x6v54uu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2699,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E09 2016",
+          "url": "https://www.dailymotion.com/video/x6si2ho",
+          "platform": "dailymotion",
+          "videoId": "x6si2ho",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2766,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground: Drago y Aerostar",
+          "url": "https://www.dailymotion.com/video/x85ngrp",
+          "platform": "dailymotion",
+          "videoId": "x85ngrp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 67,
+          "scope": "unknown"
+        },
+        {
+          "title": "Texano habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n80p",
+          "platform": "dailymotion",
+          "videoId": "x85n80p",
+          "origin": "Dailymotion pesquisa",
+          "duration": 38,
+          "scope": "unknown"
+        },
+        {
+          "title": "Taya habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85nh8v",
+          "platform": "dailymotion",
+          "videoId": "x85nh8v",
+          "origin": "Dailymotion pesquisa",
+          "duration": 83,
+          "scope": "unknown"
+        },
+        {
+          "title": "Fenix VS Killshot (Lucha Underground)",
+          "url": "https://www.dailymotion.com/video/x2ov0d1",
+          "platform": "dailymotion",
+          "videoId": "x2ov0d1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 178,
+          "scope": "match"
+        },
+        {
+          "title": "\"Las Reinas\" de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n3q7",
+          "platform": "dailymotion",
+          "videoId": "x85n3q7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 187,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E22 2016",
+          "url": "https://www.dailymotion.com/video/x6v5aun",
+          "platform": "dailymotion",
+          "videoId": "x6v5aun",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2683,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E05 2016",
+          "url": "https://www.dailymotion.com/video/x6v5akh",
+          "platform": "dailymotion",
+          "videoId": "x6v5akh",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2802,
+          "scope": "unknown"
+        },
+        {
+          "title": "Catch - Lucha Underground - chaque samedi",
+          "url": "https://www.dailymotion.com/video/x88vhxd",
+          "platform": "dailymotion",
+          "videoId": "x88vhxd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "Lucha Underground 1x8 full episode": {
+      "at": 1798401114.136808,
+      "items": [
+        {
+          "title": "Lucha Underground S03E20",
+          "url": "https://www.dailymotion.com/video/x6ciy9i",
+          "platform": "dailymotion",
+          "videoId": "x6ciy9i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2681,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03E21",
+          "url": "https://www.dailymotion.com/video/x6prcc7",
+          "platform": "dailymotion",
+          "videoId": "x6prcc7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2691,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S3",
+          "url": "https://www.dailymotion.com/video/x86skqe",
+          "platform": "dailymotion",
+          "videoId": "x86skqe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 45,
+          "scope": "unknown"
+        },
+        {
+          "title": "Reporte especial: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n19c",
+          "platform": "dailymotion",
+          "videoId": "x85n19c",
+          "origin": "Dailymotion pesquisa",
+          "duration": 277,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03 E32",
+          "url": "https://www.dailymotion.com/video/x6cj8ek",
+          "platform": "dailymotion",
+          "videoId": "x6cj8ek",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2693,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground s01e01",
+          "url": "https://www.dailymotion.com/video/x6v54gi",
+          "platform": "dailymotion",
+          "videoId": "x6v54gi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2638,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground - chaque samedi",
+          "url": "https://www.dailymotion.com/video/x88siio",
+          "platform": "dailymotion",
+          "videoId": "x88siio",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E019",
+          "url": "https://www.dailymotion.com/video/x6sj8pq",
+          "platform": "dailymotion",
+          "videoId": "x6sj8pq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2702,
+          "scope": "unknown"
+        },
+        {
+          "title": "Honest Review: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x3k81k4",
+          "platform": "dailymotion",
+          "videoId": "x3k81k4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 940,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground: Drago y Aerostar",
+          "url": "https://www.dailymotion.com/video/x85ngrp",
+          "platform": "dailymotion",
+          "videoId": "x85ngrp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 67,
+          "scope": "unknown"
+        },
+        {
+          "title": "Texano habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n80p",
+          "platform": "dailymotion",
+          "videoId": "x85n80p",
+          "origin": "Dailymotion pesquisa",
+          "duration": 38,
+          "scope": "unknown"
+        },
+        {
+          "title": "Taya habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85nh8v",
+          "platform": "dailymotion",
+          "videoId": "x85nh8v",
+          "origin": "Dailymotion pesquisa",
+          "duration": 83,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E09 2016",
+          "url": "https://www.dailymotion.com/video/x6si2ho",
+          "platform": "dailymotion",
+          "videoId": "x6si2ho",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2766,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S01E12 2015",
+          "url": "https://www.dailymotion.com/video/x6v54uu",
+          "platform": "dailymotion",
+          "videoId": "x6v54uu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2699,
+          "scope": "unknown"
+        },
+        {
+          "title": "Fenix VS Killshot (Lucha Underground)",
+          "url": "https://www.dailymotion.com/video/x2ov0d1",
+          "platform": "dailymotion",
+          "videoId": "x2ov0d1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 178,
+          "scope": "match"
+        },
+        {
+          "title": "Watch Lucha Underground S02E05 2016",
+          "url": "https://www.dailymotion.com/video/x6v5akh",
+          "platform": "dailymotion",
+          "videoId": "x6v5akh",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2802,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E22 2016",
+          "url": "https://www.dailymotion.com/video/x6v5aun",
+          "platform": "dailymotion",
+          "videoId": "x6v5aun",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2683,
+          "scope": "unknown"
+        },
+        {
+          "title": "\"Las Reinas\" de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n3q7",
+          "platform": "dailymotion",
+          "videoId": "x85n3q7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 187,
+          "scope": "unknown"
+        },
+        {
+          "title": "Catch - Lucha Underground - chaque samedi",
+          "url": "https://www.dailymotion.com/video/x88vhxd",
+          "platform": "dailymotion",
+          "videoId": "x88vhxd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "Lucha Underground Season 1 Episode 8 complete": {
+      "at": 1798401114.136808,
+      "items": [
+        {
+          "title": "Wrestling Finishers (Season 1) Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x46akxj",
+          "platform": "dailymotion",
+          "videoId": "x46akxj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 306,
+          "scope": "unknown"
+        },
+        {
+          "title": "Moveset Breakdown - Sexy Star (Lucha Underground Season 1)",
+          "url": "https://www.dailymotion.com/video/x46akxk",
+          "platform": "dailymotion",
+          "videoId": "x46akxk",
+          "origin": "Dailymotion pesquisa",
+          "duration": 208,
+          "scope": "unknown"
+        },
+        {
+          "title": "Moveset Breakdown - Johnny Mundo (Lucha Underground Season 1)",
+          "url": "https://www.dailymotion.com/video/x46akxg",
+          "platform": "dailymotion",
+          "videoId": "x46akxg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 275,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03E20",
+          "url": "https://www.dailymotion.com/video/x6ciy9i",
+          "platform": "dailymotion",
+          "videoId": "x6ciy9i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2681,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S3",
+          "url": "https://www.dailymotion.com/video/x86skqe",
+          "platform": "dailymotion",
+          "videoId": "x86skqe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 45,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03E21",
+          "url": "https://www.dailymotion.com/video/x6prcc7",
+          "platform": "dailymotion",
+          "videoId": "x6prcc7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2691,
+          "scope": "unknown"
+        },
+        {
+          "title": "Moveset Breakdown - Son of Havoc & Willie Mack (Lucha Underground Season 1)",
+          "url": "https://www.dailymotion.com/video/x46akxl",
+          "platform": "dailymotion",
+          "videoId": "x46akxl",
+          "origin": "Dailymotion pesquisa",
+          "duration": 375,
+          "scope": "unknown"
+        },
+        {
+          "title": "NY Underground Kingz (Season 1, Episode 8): \"Hell Hath No Fury\"",
+          "url": "https://www.dailymotion.com/video/x54fm3y",
+          "platform": "dailymotion",
+          "videoId": "x54fm3y",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1913,
+          "scope": "unknown"
+        },
+        {
+          "title": "Reporte especial: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n19c",
+          "platform": "dailymotion",
+          "videoId": "x85n19c",
+          "origin": "Dailymotion pesquisa",
+          "duration": 277,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground s01e01",
+          "url": "https://www.dailymotion.com/video/x6v54gi",
+          "platform": "dailymotion",
+          "videoId": "x6v54gi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2638,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03 E32",
+          "url": "https://www.dailymotion.com/video/x6cj8ek",
+          "platform": "dailymotion",
+          "videoId": "x6cj8ek",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2693,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground - chaque samedi",
+          "url": "https://www.dailymotion.com/video/x88siio",
+          "platform": "dailymotion",
+          "videoId": "x88siio",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        },
+        {
+          "title": "Honest Review: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x3k81k4",
+          "platform": "dailymotion",
+          "videoId": "x3k81k4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 940,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E019",
+          "url": "https://www.dailymotion.com/video/x6sj8pq",
+          "platform": "dailymotion",
+          "videoId": "x6sj8pq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2702,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S01E12 2015",
+          "url": "https://www.dailymotion.com/video/x6v54uu",
+          "platform": "dailymotion",
+          "videoId": "x6v54uu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2699,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E09 2016",
+          "url": "https://www.dailymotion.com/video/x6si2ho",
+          "platform": "dailymotion",
+          "videoId": "x6si2ho",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2766,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground: Drago y Aerostar",
+          "url": "https://www.dailymotion.com/video/x85ngrp",
+          "platform": "dailymotion",
+          "videoId": "x85ngrp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 67,
+          "scope": "unknown"
+        },
+        {
+          "title": "Texano habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n80p",
+          "platform": "dailymotion",
+          "videoId": "x85n80p",
+          "origin": "Dailymotion pesquisa",
+          "duration": 38,
+          "scope": "unknown"
+        },
+        {
+          "title": "Taya habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85nh8v",
+          "platform": "dailymotion",
+          "videoId": "x85nh8v",
+          "origin": "Dailymotion pesquisa",
+          "duration": 83,
+          "scope": "unknown"
+        }
+      ]
     }
   },
   "dailySearchCursor": {
@@ -54904,99 +55900,10 @@
     "roh|2020": 0,
     "roh|2021": 0,
     "roh|2025": 5,
-    "roh|2026": 0
+    "roh|2026": 0,
+    "lucha|2014": 0
   },
   "individualCandidates": [
-    {
-      "title": "WCW Nitro 01/04/1999 - Miss Elizabeth Backstage",
-      "url": "https://www.dailymotion.com/video/x9hipki",
-      "platform": "dailymotion",
-      "videoId": "x9hipki",
-      "origin": "Dailymotion pesquisa",
-      "duration": 352,
-      "scope": "unknown"
-    },
-    {
-      "title": "Jon Valera - World Championship 1999.(Weapon-Kama)-01",
-      "url": "https://www.dailymotion.com/video/xbhihi",
-      "platform": "dailymotion",
-      "videoId": "xbhihi",
-      "origin": "Dailymotion pesquisa",
-      "duration": 144,
-      "scope": "unknown"
-    },
-    {
-      "title": "Judgement Day 2000 Opening",
-      "url": "https://www.dailymotion.com/video/x2ea38",
-      "platform": "dailymotion",
-      "videoId": "x2ea38",
-      "origin": "Dailymotion pesquisa",
-      "duration": 106,
-      "scope": "unknown"
-    },
-    {
-      "title": "Chyna -Judgement Day 2000",
-      "url": "https://www.dailymotion.com/video/x7ya03",
-      "platform": "dailymotion",
-      "videoId": "x7ya03",
-      "origin": "Dailymotion pesquisa",
-      "duration": 228,
-      "scope": "unknown"
-    },
-    {
-      "title": "The Rock warns HBK - Judgement Day 2000",
-      "url": "https://www.dailymotion.com/video/x4yxhs9",
-      "platform": "dailymotion",
-      "videoId": "x4yxhs9",
-      "origin": "Dailymotion pesquisa",
-      "duration": 48,
-      "scope": "unknown"
-    },
-    {
-      "title": "The Undertaker returns at judgement day 2000",
-      "url": "https://www.dailymotion.com/video/x4bfwo",
-      "platform": "dailymotion",
-      "videoId": "x4bfwo",
-      "origin": "Dailymotion pesquisa",
-      "duration": 152,
-      "scope": "unknown"
-    },
-    {
-      "title": "David Levitas - The Judgement of Creation (2000)",
-      "url": "https://www.dailymotion.com/video/x1zk793",
-      "platform": "dailymotion",
-      "videoId": "x1zk793",
-      "origin": "Dailymotion pesquisa",
-      "duration": 87,
-      "scope": "unknown"
-    },
-    {
-      "title": "WWF Judgement Day 2000 Matchcard",
-      "url": "https://www.dailymotion.com/video/xvcl22",
-      "platform": "dailymotion",
-      "videoId": "xvcl22",
-      "origin": "Dailymotion pesquisa",
-      "duration": 51,
-      "scope": "unknown"
-    },
-    {
-      "title": "triple h vs the rock judgement day 2000",
-      "url": "https://www.dailymotion.com/video/xzv2g",
-      "platform": "dailymotion",
-      "videoId": "xzv2g",
-      "origin": "Dailymotion pesquisa",
-      "duration": 4172,
-      "scope": "match"
-    },
-    {
-      "title": "WWF Judgement Day 2000- Undertaker returns",
-      "url": "https://www.dailymotion.com/video/x519kv",
-      "platform": "dailymotion",
-      "videoId": "x519kv",
-      "origin": "Dailymotion pesquisa",
-      "duration": 152,
-      "scope": "unknown"
-    },
     {
       "title": "Judgement Day 2000 - Wrap Up Show",
       "url": "https://www.dailymotion.com/video/x36s5jo",
@@ -57824,15 +58731,6 @@
       "scope": "unknown"
     },
     {
-      "title": "Hiroshi Tanahashi vs Hirooki Goto (NJPW Destruction 2007)",
-      "url": "https://www.dailymotion.com/video/xboc052",
-      "platform": "dailymotion",
-      "videoId": "xboc052",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2639,
-      "scope": "match"
-    },
-    {
       "title": "JT du 07-11-2007",
       "url": "https://www.dailymotion.com/video/xzyqgc",
       "platform": "dailymotion",
@@ -58652,15 +59550,6 @@
       "scope": "unknown"
     },
     {
-      "title": "Shinsuke Nakamura vs Hiroshi Tanahashi (NJPW Destruction 2009)",
-      "url": "https://www.dailymotion.com/video/xbobtrm",
-      "platform": "dailymotion",
-      "videoId": "xbobtrm",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2110,
-      "scope": "match"
-    },
-    {
       "title": "2009 09 08 mektubat",
       "url": "https://www.dailymotion.com/video/x8bnkij",
       "platform": "dailymotion",
@@ -58706,15 +59595,6 @@
       "scope": "unknown"
     },
     {
-      "title": "Togi Makabe vs Satoshi Kojima (NJPW Destruction 2010)",
-      "url": "https://www.dailymotion.com/video/xbobsjy",
-      "platform": "dailymotion",
-      "videoId": "xbobsjy",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1796,
-      "scope": "match"
-    },
-    {
       "title": "Lenny & Carsten (11/08/2009)",
       "url": "https://www.dailymotion.com/video/x14859x",
       "platform": "dailymotion",
@@ -58751,60 +59631,6 @@
       "scope": "unknown"
     },
     {
-      "title": "Kazuchika Okada vs Satoshi Kojima (NJPW Destruction 2013)",
-      "url": "https://www.dailymotion.com/video/xboblsu",
-      "platform": "dailymotion",
-      "videoId": "xboblsu",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2805,
-      "scope": "match"
-    },
-    {
-      "title": "Hiroyoshi Tenzan vs Takashi Iizuka (NJPW Destruction 2008)",
-      "url": "https://www.dailymotion.com/video/xbobzgi",
-      "platform": "dailymotion",
-      "videoId": "xbobzgi",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1790,
-      "scope": "match"
-    },
-    {
-      "title": "Keiji Muto vs Shinsuke Nakamura (NJPW Destruction 2008)",
-      "url": "https://www.dailymotion.com/video/xbobxzy",
-      "platform": "dailymotion",
-      "videoId": "xbobxzy",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1514,
-      "scope": "match"
-    },
-    {
-      "title": "Tetsuya Naito vs Masato Tanaka (NJPW Destruction 2013)",
-      "url": "https://www.dailymotion.com/video/xbobn32",
-      "platform": "dailymotion",
-      "videoId": "xbobn32",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1641,
-      "scope": "match"
-    },
-    {
-      "title": "Hiroshi Tanahashi vs Prince Devitt (NJPW Destruction 2013)",
-      "url": "https://www.dailymotion.com/video/xbobnui",
-      "platform": "dailymotion",
-      "videoId": "xbobnui",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1193,
-      "scope": "match"
-    },
-    {
-      "title": "Hiroshi Tanahashi vs Tetsuya Naito (NJPW Destruction 2011)",
-      "url": "https://www.dailymotion.com/video/xbobqgq",
-      "platform": "dailymotion",
-      "videoId": "xbobqgq",
-      "origin": "Dailymotion pesquisa",
-      "duration": 3320,
-      "scope": "match"
-    },
-    {
       "title": "11 septembre 2009, l'hécatombe continue - 11/09",
       "url": "https://www.dailymotion.com/video/x7kwemk",
       "platform": "dailymotion",
@@ -58812,15 +59638,6 @@
       "origin": "Dailymotion pesquisa",
       "duration": 173,
       "scope": "unknown"
-    },
-    {
-      "title": "KUSHIDA vs Ryusuke Taguchi (NJPW Destruction In Kobe 2014)",
-      "url": "https://www.dailymotion.com/video/xbnt7am",
-      "platform": "dailymotion",
-      "videoId": "xbnt7am",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1568,
-      "scope": "match"
     },
     {
       "title": "Dave Sullivan vs Masahiro Chono Pro Nov 25th, 1995",
@@ -60074,15 +60891,6 @@
       "scope": "unknown"
     },
     {
-      "title": "Hiroshi Tanahashi vs Naomichi Marufuji (NJPW 40th Anniversary Destruction 2012)",
-      "url": "https://www.dailymotion.com/video/xbobp5i",
-      "platform": "dailymotion",
-      "videoId": "xbobp5i",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2846,
-      "scope": "match"
-    },
-    {
       "title": "TLMVPSP - 23-09-2012",
       "url": "https://www.dailymotion.com/video/xttid0",
       "platform": "dailymotion",
@@ -60479,39 +61287,12 @@
       "scope": "match"
     },
     {
-      "title": "Hiroshi Tanahashi vs Katsuyori Shibata (NJPW Destruction In Kobe 2014)",
-      "url": "https://www.dailymotion.com/video/xbobkm2",
-      "platform": "dailymotion",
-      "videoId": "xbobkm2",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1591,
-      "scope": "match"
-    },
-    {
-      "title": "Michael Elgin vs Tetsuya Naito (NJPW Destruction In Kobe 2016)",
-      "url": "https://www.dailymotion.com/video/xbnsw1u",
-      "platform": "dailymotion",
-      "videoId": "xbnsw1u",
-      "origin": "Dailymotion pesquisa",
-      "duration": 3624,
-      "scope": "match"
-    },
-    {
       "title": "Tetsuya Naito vs Jay White (NJPW Destruction In Kobe 2019)",
       "url": "https://www.dailymotion.com/video/xbncnvy",
       "platform": "dailymotion",
       "videoId": "xbncnvy",
       "origin": "Dailymotion pesquisa",
       "duration": 3359,
-      "scope": "match"
-    },
-    {
-      "title": "Hirooki Goto vs Shinsuke Nakamura (NJPW Destruction In Kobe 2015)",
-      "url": "https://www.dailymotion.com/video/xbnt38i",
-      "platform": "dailymotion",
-      "videoId": "xbnt38i",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2370,
       "scope": "match"
     },
     {
@@ -72905,6 +73686,222 @@
       "videoId": "xa3h0ay",
       "origin": "Dailymotion pesquisa",
       "duration": 81,
+      "scope": "unknown"
+    },
+    {
+      "title": "Lucha Underground S03E20",
+      "url": "https://www.dailymotion.com/video/x6ciy9i",
+      "platform": "dailymotion",
+      "videoId": "x6ciy9i",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2681,
+      "scope": "unknown"
+    },
+    {
+      "title": "Lucha Underground S3",
+      "url": "https://www.dailymotion.com/video/x86skqe",
+      "platform": "dailymotion",
+      "videoId": "x86skqe",
+      "origin": "Dailymotion pesquisa",
+      "duration": 45,
+      "scope": "unknown"
+    },
+    {
+      "title": "Lucha Underground S03E21",
+      "url": "https://www.dailymotion.com/video/x6prcc7",
+      "platform": "dailymotion",
+      "videoId": "x6prcc7",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2691,
+      "scope": "unknown"
+    },
+    {
+      "title": "Reporte especial: Lucha Underground",
+      "url": "https://www.dailymotion.com/video/x85n19c",
+      "platform": "dailymotion",
+      "videoId": "x85n19c",
+      "origin": "Dailymotion pesquisa",
+      "duration": 277,
+      "scope": "unknown"
+    },
+    {
+      "title": "Watch Lucha Underground s01e01",
+      "url": "https://www.dailymotion.com/video/x6v54gi",
+      "platform": "dailymotion",
+      "videoId": "x6v54gi",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2638,
+      "scope": "unknown"
+    },
+    {
+      "title": "Lucha Underground S03 E32",
+      "url": "https://www.dailymotion.com/video/x6cj8ek",
+      "platform": "dailymotion",
+      "videoId": "x6cj8ek",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2693,
+      "scope": "unknown"
+    },
+    {
+      "title": "Lucha Underground - chaque samedi",
+      "url": "https://www.dailymotion.com/video/x88siio",
+      "platform": "dailymotion",
+      "videoId": "x88siio",
+      "origin": "Dailymotion pesquisa",
+      "duration": 36,
+      "scope": "unknown"
+    },
+    {
+      "title": "Honest Review: Lucha Underground",
+      "url": "https://www.dailymotion.com/video/x3k81k4",
+      "platform": "dailymotion",
+      "videoId": "x3k81k4",
+      "origin": "Dailymotion pesquisa",
+      "duration": 940,
+      "scope": "unknown"
+    },
+    {
+      "title": "Watch Lucha Underground S02E019",
+      "url": "https://www.dailymotion.com/video/x6sj8pq",
+      "platform": "dailymotion",
+      "videoId": "x6sj8pq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2702,
+      "scope": "unknown"
+    },
+    {
+      "title": "Watch Lucha Underground S01E12 2015",
+      "url": "https://www.dailymotion.com/video/x6v54uu",
+      "platform": "dailymotion",
+      "videoId": "x6v54uu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2699,
+      "scope": "unknown"
+    },
+    {
+      "title": "Watch Lucha Underground S02E09 2016",
+      "url": "https://www.dailymotion.com/video/x6si2ho",
+      "platform": "dailymotion",
+      "videoId": "x6si2ho",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2766,
+      "scope": "unknown"
+    },
+    {
+      "title": "Lucha Underground: Drago y Aerostar",
+      "url": "https://www.dailymotion.com/video/x85ngrp",
+      "platform": "dailymotion",
+      "videoId": "x85ngrp",
+      "origin": "Dailymotion pesquisa",
+      "duration": 67,
+      "scope": "unknown"
+    },
+    {
+      "title": "Texano habla de Lucha Underground",
+      "url": "https://www.dailymotion.com/video/x85n80p",
+      "platform": "dailymotion",
+      "videoId": "x85n80p",
+      "origin": "Dailymotion pesquisa",
+      "duration": 38,
+      "scope": "unknown"
+    },
+    {
+      "title": "Taya habla de Lucha Underground",
+      "url": "https://www.dailymotion.com/video/x85nh8v",
+      "platform": "dailymotion",
+      "videoId": "x85nh8v",
+      "origin": "Dailymotion pesquisa",
+      "duration": 83,
+      "scope": "unknown"
+    },
+    {
+      "title": "Fenix VS Killshot (Lucha Underground)",
+      "url": "https://www.dailymotion.com/video/x2ov0d1",
+      "platform": "dailymotion",
+      "videoId": "x2ov0d1",
+      "origin": "Dailymotion pesquisa",
+      "duration": 178,
+      "scope": "match"
+    },
+    {
+      "title": "\"Las Reinas\" de Lucha Underground",
+      "url": "https://www.dailymotion.com/video/x85n3q7",
+      "platform": "dailymotion",
+      "videoId": "x85n3q7",
+      "origin": "Dailymotion pesquisa",
+      "duration": 187,
+      "scope": "unknown"
+    },
+    {
+      "title": "Watch Lucha Underground S02E22 2016",
+      "url": "https://www.dailymotion.com/video/x6v5aun",
+      "platform": "dailymotion",
+      "videoId": "x6v5aun",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2683,
+      "scope": "unknown"
+    },
+    {
+      "title": "Watch Lucha Underground S02E05 2016",
+      "url": "https://www.dailymotion.com/video/x6v5akh",
+      "platform": "dailymotion",
+      "videoId": "x6v5akh",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2802,
+      "scope": "unknown"
+    },
+    {
+      "title": "Catch - Lucha Underground - chaque samedi",
+      "url": "https://www.dailymotion.com/video/x88vhxd",
+      "platform": "dailymotion",
+      "videoId": "x88vhxd",
+      "origin": "Dailymotion pesquisa",
+      "duration": 36,
+      "scope": "unknown"
+    },
+    {
+      "title": "Wrestling Finishers (Season 1) Lucha Underground",
+      "url": "https://www.dailymotion.com/video/x46akxj",
+      "platform": "dailymotion",
+      "videoId": "x46akxj",
+      "origin": "Dailymotion pesquisa",
+      "duration": 306,
+      "scope": "unknown"
+    },
+    {
+      "title": "Moveset Breakdown - Sexy Star (Lucha Underground Season 1)",
+      "url": "https://www.dailymotion.com/video/x46akxk",
+      "platform": "dailymotion",
+      "videoId": "x46akxk",
+      "origin": "Dailymotion pesquisa",
+      "duration": 208,
+      "scope": "unknown"
+    },
+    {
+      "title": "Moveset Breakdown - Johnny Mundo (Lucha Underground Season 1)",
+      "url": "https://www.dailymotion.com/video/x46akxg",
+      "platform": "dailymotion",
+      "videoId": "x46akxg",
+      "origin": "Dailymotion pesquisa",
+      "duration": 275,
+      "scope": "unknown"
+    },
+    {
+      "title": "Moveset Breakdown - Son of Havoc & Willie Mack (Lucha Underground Season 1)",
+      "url": "https://www.dailymotion.com/video/x46akxl",
+      "platform": "dailymotion",
+      "videoId": "x46akxl",
+      "origin": "Dailymotion pesquisa",
+      "duration": 375,
+      "scope": "unknown"
+    },
+    {
+      "title": "NY Underground Kingz (Season 1, Episode 8): \"Hell Hath No Fury\"",
+      "url": "https://www.dailymotion.com/video/x54fm3y",
+      "platform": "dailymotion",
+      "videoId": "x54fm3y",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1913,
       "scope": "unknown"
     }
   ],
