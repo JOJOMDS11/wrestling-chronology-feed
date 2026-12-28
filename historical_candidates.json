@@ -1,10 +1,11 @@
 {
-  "generatedAt": "2026-12-28T11:47:57.480696+00:00",
-  "cursor": 56,
+  "generatedAt": "2026-12-28T22:38:42.609271+00:00",
+  "cursor": 57,
   "done": [
     "lucha|2014",
     "lucha|2015",
     "lucha|2016",
+    "lucha|2017",
     "njpw|1989",
     "njpw|1990",
     "njpw|1991",
@@ -60,11 +61,11 @@
     "roh|2026"
   ],
   "progress": {
-    "processed": 56,
+    "processed": 57,
     "total": 104,
     "lastGroup": [
       "lucha",
-      "2016"
+      "2017"
     ]
   },
   "warnings": [],
@@ -3909,13 +3910,474 @@
       "title": "S02E01 · A Much Darker Place",
       "company": "lucha",
       "candidates": []
+    },
+    {
+      "targetId": "lucha:s03e40",
+      "date": "2017-10-18",
+      "title": "S03E40 · Ultima Lucha Tres Part 4",
+      "company": "lucha",
+      "candidates": [
+        {
+          "title": "Lucha Underground 3x40 - Ultima Lucha Tres Part 4",
+          "url": "https://ok.ru/video/15525713349126",
+          "platform": "okru",
+          "videoId": "15525713349126",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        }
+      ]
+    },
+    {
+      "targetId": "lucha:s03e39",
+      "date": "2017-10-11",
+      "title": "S03E39 · Ultima Lucha Tres Part 3",
+      "company": "lucha",
+      "candidates": [
+        {
+          "title": "Lucha Underground 3x39 - Ultima Lucha Tres Part 3",
+          "url": "https://ok.ru/video/15525713545734",
+          "platform": "okru",
+          "videoId": "15525713545734",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground 3x39 - Ultima Lucha Tres Part 3",
+          "url": "https://ok.ru/video/15525712955910",
+          "platform": "okru",
+          "videoId": "15525712955910",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        }
+      ]
+    },
+    {
+      "targetId": "lucha:s03e38",
+      "date": "2017-10-04",
+      "title": "S03E38 · Ultima Lucha Tres Part 2",
+      "company": "lucha",
+      "candidates": [
+        {
+          "title": "Lucha Underground 3x38 - Ultima Lucha Tres Part 2",
+          "url": "https://ok.ru/video/15525714201094",
+          "platform": "okru",
+          "videoId": "15525714201094",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        }
+      ]
+    },
+    {
+      "targetId": "lucha:s03e37",
+      "date": "2017-09-27",
+      "title": "S03E37 · Ultima Lucha Tres Part 1",
+      "company": "lucha",
+      "candidates": [
+        {
+          "title": "Lucha Underground 3x37 - Ultima Lucha Tres Part 1",
+          "url": "https://ok.ru/video/15525713611270",
+          "platform": "okru",
+          "videoId": "15525713611270",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        }
+      ]
+    },
+    {
+      "targetId": "lucha:s03e36",
+      "date": "2017-09-20",
+      "title": "S03E36 · The Rise Of The Ring Announcer",
+      "company": "lucha",
+      "candidates": [
+        {
+          "title": "Lucha Underground 3x36 - The Rise of the Ring Announcer",
+          "url": "https://ok.ru/video/15525716363782",
+          "platform": "okru",
+          "videoId": "15525716363782",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground 3x36 - The Rise of the Ring Announcer",
+          "url": "https://ok.ru/video/15525713480198",
+          "platform": "okru",
+          "videoId": "15525713480198",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        }
+      ]
+    },
+    {
+      "targetId": "lucha:s03e35",
+      "date": "2017-09-13",
+      "title": "S03E35 · Cien",
+      "company": "lucha",
+      "candidates": [
+        {
+          "title": "Lucha Underground 3x35 - Cien",
+          "url": "https://ok.ru/video/15525715249670",
+          "platform": "okru",
+          "videoId": "15525715249670",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        }
+      ]
+    },
+    {
+      "targetId": "lucha:s03e34",
+      "date": "2017-09-06",
+      "title": "S03E34 · Career Opportunities",
+      "company": "lucha",
+      "candidates": [
+        {
+          "title": "Lucha Underground 3x34 - Career Opportunities",
+          "url": "https://ok.ru/video/15525718002182",
+          "platform": "okru",
+          "videoId": "15525718002182",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        }
+      ]
+    },
+    {
+      "targetId": "lucha:s03e33",
+      "date": "2017-08-30",
+      "title": "S03E33 · Havoc Running Wild",
+      "company": "lucha",
+      "candidates": [
+        {
+          "title": "Lucha Underground 3x33 - Havoc Running Wild",
+          "url": "https://ok.ru/video/15525713676806",
+          "platform": "okru",
+          "videoId": "15525713676806",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        }
+      ]
+    },
+    {
+      "targetId": "lucha:s03e32",
+      "date": "2017-08-23",
+      "title": "S03E32 · The Cueto Cup",
+      "company": "lucha",
+      "candidates": [
+        {
+          "title": "Lucha Underground 3x32 - The Cueto Cup",
+          "url": "https://ok.ru/video/15525715642886",
+          "platform": "okru",
+          "videoId": "15525715642886",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground 3x32 - The Cueto Cup",
+          "url": "https://ok.ru/video/15525714463238",
+          "platform": "okru",
+          "videoId": "15525714463238",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        }
+      ]
+    },
+    {
+      "targetId": "lucha:s03e31",
+      "date": "2017-08-16",
+      "title": "S03E31 · The Cup Runneth Over",
+      "company": "lucha",
+      "candidates": [
+        {
+          "title": "Lucha Underground 3x31 - The Cup Runneth Over",
+          "url": "https://ok.ru/video/15525716756998",
+          "platform": "okru",
+          "videoId": "15525716756998",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground 3x31 - The Cup Runneth Over",
+          "url": "https://ok.ru/video/15525716101638",
+          "platform": "okru",
+          "videoId": "15525716101638",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        }
+      ]
+    },
+    {
+      "targetId": "lucha:s03e30",
+      "date": "2017-08-09",
+      "title": "S03E30 · Bloodlines",
+      "company": "lucha",
+      "candidates": [
+        {
+          "title": "Lucha Underground 3x30 - Bloodlines",
+          "url": "https://ok.ru/video/15525717477894",
+          "platform": "okru",
+          "videoId": "15525717477894",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground 3x30 - Bloodlines",
+          "url": "https://ok.ru/video/15525714594310",
+          "platform": "okru",
+          "videoId": "15525714594310",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        }
+      ]
+    },
+    {
+      "targetId": "lucha:s03e28",
+      "date": "2017-07-26",
+      "title": "S03E28 · Booyaka! Booyaka!",
+      "company": "lucha",
+      "candidates": [
+        {
+          "title": "Lucha Underground 3x28 - Booyaka! Booyaka!",
+          "url": "https://ok.ru/video/15525713873414",
+          "platform": "okru",
+          "videoId": "15525713873414",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        }
+      ]
+    },
+    {
+      "targetId": "lucha:s03e27",
+      "date": "2017-07-19",
+      "title": "S03E27 · Fade To Black",
+      "company": "lucha",
+      "candidates": [
+        {
+          "title": "Lucha Underground 3x27 - Fade to Black",
+          "url": "https://ok.ru/video/15525716691462",
+          "platform": "okru",
+          "videoId": "15525716691462",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        }
+      ]
+    },
+    {
+      "targetId": "lucha:s03e26",
+      "date": "2017-07-12",
+      "title": "S03E26 · A Fenix To A Flame",
+      "company": "lucha",
+      "candidates": [
+        {
+          "title": "Lucha Underground 3x26 - A Fenix to a Flame",
+          "url": "https://ok.ru/video/15525718133254",
+          "platform": "okru",
+          "videoId": "15525718133254",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        }
+      ]
+    },
+    {
+      "targetId": "lucha:s03e24",
+      "date": "2017-06-28",
+      "title": "S03E24 · Macho Madness",
+      "company": "lucha",
+      "candidates": [
+        {
+          "title": "Lucha Underground 3x24 - Macho Madness",
+          "url": "https://ok.ru/video/15525715184134",
+          "platform": "okru",
+          "videoId": "15525715184134",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        }
+      ]
+    },
+    {
+      "targetId": "lucha:s03e23",
+      "date": "2017-06-21",
+      "title": "S03E23 · Family First",
+      "company": "lucha",
+      "candidates": [
+        {
+          "title": "Lucha Underground 3x23 - Family First",
+          "url": "https://ok.ru/video/15525717019142",
+          "platform": "okru",
+          "videoId": "15525717019142",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        }
+      ]
+    },
+    {
+      "targetId": "lucha:s03e22",
+      "date": "2017-06-14",
+      "title": "S03E22 · The Cup Begins",
+      "company": "lucha",
+      "candidates": [
+        {
+          "title": "Lucha Underground 3x22 - The Cup Begins",
+          "url": "https://ok.ru/video/15525717936646",
+          "platform": "okru",
+          "videoId": "15525717936646",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground 3x22 - The Cup Begins",
+          "url": "https://ok.ru/video/15525714332166",
+          "platform": "okru",
+          "videoId": "15525714332166",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        }
+      ]
+    },
+    {
+      "targetId": "lucha:s03e21",
+      "date": "2017-06-07",
+      "title": "S03E21 · Sudden Death",
+      "company": "lucha",
+      "candidates": [
+        {
+          "title": "Lucha Underground 3x21 - Sudden Death",
+          "url": "https://ok.ru/video/15525713938950",
+          "platform": "okru",
+          "videoId": "15525713938950",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground 3x21 - Sudden Death",
+          "url": "https://ok.ru/video/15525712693766",
+          "platform": "okru",
+          "videoId": "15525712693766",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        }
+      ]
+    },
+    {
+      "targetId": "lucha:s03e20",
+      "date": "2017-05-31",
+      "title": "S03E20 · All Night Long... Again",
+      "company": "lucha",
+      "candidates": [
+        {
+          "title": "Lucha Underground 3x20 - All Night Long Again",
+          "url": "https://ok.ru/video/15525717084678",
+          "platform": "okru",
+          "videoId": "15525717084678",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground 3x20 - All Night Long Again",
+          "url": "https://ok.ru/video/15525716822534",
+          "platform": "okru",
+          "videoId": "15525716822534",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        }
+      ]
+    },
+    {
+      "targetId": "lucha:s03e19",
+      "date": "2017-01-11",
+      "title": "S03E19 · Gods Among Men",
+      "company": "lucha",
+      "candidates": [
+        {
+          "title": "Lucha Underground 3x19 - Gods Among Men",
+          "url": "https://ok.ru/video/15525715905030",
+          "platform": "okru",
+          "videoId": "15525715905030",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground 3x19 - Gods Among Men",
+          "url": "https://ok.ru/video/15525715053062",
+          "platform": "okru",
+          "videoId": "15525715053062",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        }
+      ]
+    },
+    {
+      "targetId": "lucha:s03e18",
+      "date": "2017-01-04",
+      "title": "S03E18 · Evil Rising",
+      "company": "lucha",
+      "candidates": [
+        {
+          "title": "Lucha Underground 3x18 - Evil Rising",
+          "url": "https://ok.ru/video/15525714266630",
+          "platform": "okru",
+          "videoId": "15525714266630",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground 3x18 - Evil Rising",
+          "url": "https://ok.ru/video/15525714135558",
+          "platform": "okru",
+          "videoId": "15525714135558",
+          "origin": "metadata",
+          "duration": null,
+          "scope": "unknown"
+        }
+      ]
+    },
+    {
+      "targetId": "lucha:s03e29",
+      "date": "2017-08-02",
+      "title": "S03E29 · The Hunger Inside",
+      "company": "lucha",
+      "candidates": []
+    },
+    {
+      "targetId": "lucha:s03e25",
+      "date": "2017-07-05",
+      "title": "S03E25 · Left For Dead",
+      "company": "lucha",
+      "candidates": []
     }
   ],
   "references": [],
   "dailyPages": {
     "njpw_fan": 15,
     "SenorLARIATO": 3,
-    "lapida_ph": 1,
+    "lapida_ph": 2,
     "braunnnie": 14
   },
   "dailyCache": {
@@ -17558,6 +18020,33 @@
         "origin": "Dailymotion lapida_ph",
         "duration": 1484,
         "scope": "match"
+      },
+      {
+        "title": "Suzu Suzuki vs. Maika [World Of Stardom Title] (STARDOM 2026.12.10)",
+        "url": "https://www.dailymotion.com/video/xc681ey",
+        "platform": "dailymotion",
+        "videoId": "xc681ey",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 2452,
+        "scope": "match"
+      },
+      {
+        "title": "Yuna Mizumori & Waka Tsukiyama [High Speed Title] (STARDOM 2026.12.10)",
+        "url": "https://www.dailymotion.com/video/xc681eu",
+        "platform": "dailymotion",
+        "videoId": "xc681eu",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1204,
+        "scope": "unknown"
+      },
+      {
+        "title": "Aya Sakura & Sayaka Kurara vs. Natsupoi & Saori Anou (STARDOM 2026.12.10)",
+        "url": "https://www.dailymotion.com/video/xc681eq",
+        "platform": "dailymotion",
+        "videoId": "xc681eq",
+        "origin": "Dailymotion lapida_ph",
+        "duration": 1656,
+        "scope": "match"
       }
     ],
     "braunnnie": [
@@ -21730,7 +22219,7 @@
       }
     ]
   },
-  "profileCursor": 55,
+  "profileCursor": 56,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -62241,6 +62730,2601 @@
           "scope": "unknown"
         }
       ]
+    },
+    "Lucha Underground S03E40 full episode": {
+      "at": 1798497511.851586,
+      "items": [
+        {
+          "title": "Lucha Underground S03E20",
+          "url": "https://www.dailymotion.com/video/x6ciy9i",
+          "platform": "dailymotion",
+          "videoId": "x6ciy9i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2681,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S3",
+          "url": "https://www.dailymotion.com/video/x86skqe",
+          "platform": "dailymotion",
+          "videoId": "x86skqe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 45,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03E21",
+          "url": "https://www.dailymotion.com/video/x6prcc7",
+          "platform": "dailymotion",
+          "videoId": "x6prcc7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2691,
+          "scope": "unknown"
+        },
+        {
+          "title": "Reporte especial: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n19c",
+          "platform": "dailymotion",
+          "videoId": "x85n19c",
+          "origin": "Dailymotion pesquisa",
+          "duration": 277,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground - chaque samedi",
+          "url": "https://www.dailymotion.com/video/x88siio",
+          "platform": "dailymotion",
+          "videoId": "x88siio",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03 E32",
+          "url": "https://www.dailymotion.com/video/x6cj8ek",
+          "platform": "dailymotion",
+          "videoId": "x6cj8ek",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2693,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E019",
+          "url": "https://www.dailymotion.com/video/x6sj8pq",
+          "platform": "dailymotion",
+          "videoId": "x6sj8pq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2702,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground s01e01",
+          "url": "https://www.dailymotion.com/video/x6v54gi",
+          "platform": "dailymotion",
+          "videoId": "x6v54gi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2638,
+          "scope": "unknown"
+        },
+        {
+          "title": "Honest Review: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x3k81k4",
+          "platform": "dailymotion",
+          "videoId": "x3k81k4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 940,
+          "scope": "unknown"
+        },
+        {
+          "title": "Fenix VS Killshot (Lucha Underground)",
+          "url": "https://www.dailymotion.com/video/x2ov0d1",
+          "platform": "dailymotion",
+          "videoId": "x2ov0d1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 178,
+          "scope": "match"
+        },
+        {
+          "title": "Watch Lucha Underground S01E12 2015",
+          "url": "https://www.dailymotion.com/video/x6v54uu",
+          "platform": "dailymotion",
+          "videoId": "x6v54uu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2699,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E09 2016",
+          "url": "https://www.dailymotion.com/video/x6si2ho",
+          "platform": "dailymotion",
+          "videoId": "x6si2ho",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2766,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground: Drago y Aerostar",
+          "url": "https://www.dailymotion.com/video/x85ngrp",
+          "platform": "dailymotion",
+          "videoId": "x85ngrp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 67,
+          "scope": "unknown"
+        },
+        {
+          "title": "Texano habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n80p",
+          "platform": "dailymotion",
+          "videoId": "x85n80p",
+          "origin": "Dailymotion pesquisa",
+          "duration": 38,
+          "scope": "unknown"
+        },
+        {
+          "title": "Taya habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85nh8v",
+          "platform": "dailymotion",
+          "videoId": "x85nh8v",
+          "origin": "Dailymotion pesquisa",
+          "duration": 83,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E05 2016",
+          "url": "https://www.dailymotion.com/video/x6v5akh",
+          "platform": "dailymotion",
+          "videoId": "x6v5akh",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2802,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E22 2016",
+          "url": "https://www.dailymotion.com/video/x6v5aun",
+          "platform": "dailymotion",
+          "videoId": "x6v5aun",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2683,
+          "scope": "unknown"
+        },
+        {
+          "title": "\"Las Reinas\" de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n3q7",
+          "platform": "dailymotion",
+          "videoId": "x85n3q7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 187,
+          "scope": "unknown"
+        },
+        {
+          "title": "Catch - Lucha Underground - chaque samedi",
+          "url": "https://www.dailymotion.com/video/x88vhxd",
+          "platform": "dailymotion",
+          "videoId": "x88vhxd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "Lucha Underground 3x40 full episode": {
+      "at": 1798497511.851586,
+      "items": [
+        {
+          "title": "Lucha Underground S03E20",
+          "url": "https://www.dailymotion.com/video/x6ciy9i",
+          "platform": "dailymotion",
+          "videoId": "x6ciy9i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2681,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03E21",
+          "url": "https://www.dailymotion.com/video/x6prcc7",
+          "platform": "dailymotion",
+          "videoId": "x6prcc7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2691,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S3",
+          "url": "https://www.dailymotion.com/video/x86skqe",
+          "platform": "dailymotion",
+          "videoId": "x86skqe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 45,
+          "scope": "unknown"
+        },
+        {
+          "title": "Reporte especial: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n19c",
+          "platform": "dailymotion",
+          "videoId": "x85n19c",
+          "origin": "Dailymotion pesquisa",
+          "duration": 277,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground - chaque samedi",
+          "url": "https://www.dailymotion.com/video/x88siio",
+          "platform": "dailymotion",
+          "videoId": "x88siio",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground s01e01",
+          "url": "https://www.dailymotion.com/video/x6v54gi",
+          "platform": "dailymotion",
+          "videoId": "x6v54gi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2638,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03 E32",
+          "url": "https://www.dailymotion.com/video/x6cj8ek",
+          "platform": "dailymotion",
+          "videoId": "x6cj8ek",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2693,
+          "scope": "unknown"
+        },
+        {
+          "title": "Honest Review: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x3k81k4",
+          "platform": "dailymotion",
+          "videoId": "x3k81k4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 940,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E019",
+          "url": "https://www.dailymotion.com/video/x6sj8pq",
+          "platform": "dailymotion",
+          "videoId": "x6sj8pq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2702,
+          "scope": "unknown"
+        },
+        {
+          "title": "Fenix VS Killshot (Lucha Underground)",
+          "url": "https://www.dailymotion.com/video/x2ov0d1",
+          "platform": "dailymotion",
+          "videoId": "x2ov0d1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 178,
+          "scope": "match"
+        },
+        {
+          "title": "Lucha Underground: Drago y Aerostar",
+          "url": "https://www.dailymotion.com/video/x85ngrp",
+          "platform": "dailymotion",
+          "videoId": "x85ngrp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 67,
+          "scope": "unknown"
+        },
+        {
+          "title": "Texano habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n80p",
+          "platform": "dailymotion",
+          "videoId": "x85n80p",
+          "origin": "Dailymotion pesquisa",
+          "duration": 38,
+          "scope": "unknown"
+        },
+        {
+          "title": "Taya habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85nh8v",
+          "platform": "dailymotion",
+          "videoId": "x85nh8v",
+          "origin": "Dailymotion pesquisa",
+          "duration": 83,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E09 2016",
+          "url": "https://www.dailymotion.com/video/x6si2ho",
+          "platform": "dailymotion",
+          "videoId": "x6si2ho",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2766,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S01E12 2015",
+          "url": "https://www.dailymotion.com/video/x6v54uu",
+          "platform": "dailymotion",
+          "videoId": "x6v54uu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2699,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E05 2016",
+          "url": "https://www.dailymotion.com/video/x6v5akh",
+          "platform": "dailymotion",
+          "videoId": "x6v5akh",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2802,
+          "scope": "unknown"
+        },
+        {
+          "title": "\"Las Reinas\" de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n3q7",
+          "platform": "dailymotion",
+          "videoId": "x85n3q7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 187,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E22 2016",
+          "url": "https://www.dailymotion.com/video/x6v5aun",
+          "platform": "dailymotion",
+          "videoId": "x6v5aun",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2683,
+          "scope": "unknown"
+        },
+        {
+          "title": "Catch - Lucha Underground - chaque samedi",
+          "url": "https://www.dailymotion.com/video/x88vhxd",
+          "platform": "dailymotion",
+          "videoId": "x88vhxd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "Lucha Underground Season 3 Episode 40 complete": {
+      "at": 1798497511.851586,
+      "items": [
+        {
+          "title": "Wrestling Finishers (Season 1) Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x46akxj",
+          "platform": "dailymotion",
+          "videoId": "x46akxj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 306,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03E20",
+          "url": "https://www.dailymotion.com/video/x6ciy9i",
+          "platform": "dailymotion",
+          "videoId": "x6ciy9i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2681,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S3",
+          "url": "https://www.dailymotion.com/video/x86skqe",
+          "platform": "dailymotion",
+          "videoId": "x86skqe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 45,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03E21",
+          "url": "https://www.dailymotion.com/video/x6prcc7",
+          "platform": "dailymotion",
+          "videoId": "x6prcc7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2691,
+          "scope": "unknown"
+        },
+        {
+          "title": "Moveset Breakdown - Johnny Mundo (Lucha Underground Season 1)",
+          "url": "https://www.dailymotion.com/video/x46akxg",
+          "platform": "dailymotion",
+          "videoId": "x46akxg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 275,
+          "scope": "unknown"
+        },
+        {
+          "title": "Moveset Breakdown - Sexy Star (Lucha Underground Season 1)",
+          "url": "https://www.dailymotion.com/video/x46akxk",
+          "platform": "dailymotion",
+          "videoId": "x46akxk",
+          "origin": "Dailymotion pesquisa",
+          "duration": 208,
+          "scope": "unknown"
+        },
+        {
+          "title": "Reporte especial: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n19c",
+          "platform": "dailymotion",
+          "videoId": "x85n19c",
+          "origin": "Dailymotion pesquisa",
+          "duration": 277,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground - chaque samedi",
+          "url": "https://www.dailymotion.com/video/x88siio",
+          "platform": "dailymotion",
+          "videoId": "x88siio",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03 E32",
+          "url": "https://www.dailymotion.com/video/x6cj8ek",
+          "platform": "dailymotion",
+          "videoId": "x6cj8ek",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2693,
+          "scope": "unknown"
+        },
+        {
+          "title": "Honest Review: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x3k81k4",
+          "platform": "dailymotion",
+          "videoId": "x3k81k4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 940,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E019",
+          "url": "https://www.dailymotion.com/video/x6sj8pq",
+          "platform": "dailymotion",
+          "videoId": "x6sj8pq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2702,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground s01e01",
+          "url": "https://www.dailymotion.com/video/x6v54gi",
+          "platform": "dailymotion",
+          "videoId": "x6v54gi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2638,
+          "scope": "unknown"
+        },
+        {
+          "title": "SO Season 3 Episode 40",
+          "url": "https://www.dailymotion.com/video/x4jbvwg",
+          "platform": "dailymotion",
+          "videoId": "x4jbvwg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2332,
+          "scope": "unknown"
+        },
+        {
+          "title": "Fenix VS Killshot (Lucha Underground)",
+          "url": "https://www.dailymotion.com/video/x2ov0d1",
+          "platform": "dailymotion",
+          "videoId": "x2ov0d1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 178,
+          "scope": "match"
+        },
+        {
+          "title": "Watch Lucha Underground S01E12 2015",
+          "url": "https://www.dailymotion.com/video/x6v54uu",
+          "platform": "dailymotion",
+          "videoId": "x6v54uu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2699,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E09 2016",
+          "url": "https://www.dailymotion.com/video/x6si2ho",
+          "platform": "dailymotion",
+          "videoId": "x6si2ho",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2766,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground: Drago y Aerostar",
+          "url": "https://www.dailymotion.com/video/x85ngrp",
+          "platform": "dailymotion",
+          "videoId": "x85ngrp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 67,
+          "scope": "unknown"
+        },
+        {
+          "title": "Texano habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n80p",
+          "platform": "dailymotion",
+          "videoId": "x85n80p",
+          "origin": "Dailymotion pesquisa",
+          "duration": 38,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "Lucha Underground S03E39 full episode": {
+      "at": 1798497511.851586,
+      "items": [
+        {
+          "title": "Lucha Underground S03E20",
+          "url": "https://www.dailymotion.com/video/x6ciy9i",
+          "platform": "dailymotion",
+          "videoId": "x6ciy9i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2681,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03E21",
+          "url": "https://www.dailymotion.com/video/x6prcc7",
+          "platform": "dailymotion",
+          "videoId": "x6prcc7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2691,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S3",
+          "url": "https://www.dailymotion.com/video/x86skqe",
+          "platform": "dailymotion",
+          "videoId": "x86skqe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 45,
+          "scope": "unknown"
+        },
+        {
+          "title": "Reporte especial: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n19c",
+          "platform": "dailymotion",
+          "videoId": "x85n19c",
+          "origin": "Dailymotion pesquisa",
+          "duration": 277,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03 E32",
+          "url": "https://www.dailymotion.com/video/x6cj8ek",
+          "platform": "dailymotion",
+          "videoId": "x6cj8ek",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2693,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground s01e01",
+          "url": "https://www.dailymotion.com/video/x6v54gi",
+          "platform": "dailymotion",
+          "videoId": "x6v54gi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2638,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground - chaque samedi",
+          "url": "https://www.dailymotion.com/video/x88siio",
+          "platform": "dailymotion",
+          "videoId": "x88siio",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        },
+        {
+          "title": "Honest Review: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x3k81k4",
+          "platform": "dailymotion",
+          "videoId": "x3k81k4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 940,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E019",
+          "url": "https://www.dailymotion.com/video/x6sj8pq",
+          "platform": "dailymotion",
+          "videoId": "x6sj8pq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2702,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground: Drago y Aerostar",
+          "url": "https://www.dailymotion.com/video/x85ngrp",
+          "platform": "dailymotion",
+          "videoId": "x85ngrp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 67,
+          "scope": "unknown"
+        },
+        {
+          "title": "Texano habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n80p",
+          "platform": "dailymotion",
+          "videoId": "x85n80p",
+          "origin": "Dailymotion pesquisa",
+          "duration": 38,
+          "scope": "unknown"
+        },
+        {
+          "title": "Taya habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85nh8v",
+          "platform": "dailymotion",
+          "videoId": "x85nh8v",
+          "origin": "Dailymotion pesquisa",
+          "duration": 83,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E09 2016",
+          "url": "https://www.dailymotion.com/video/x6si2ho",
+          "platform": "dailymotion",
+          "videoId": "x6si2ho",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2766,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S01E12 2015",
+          "url": "https://www.dailymotion.com/video/x6v54uu",
+          "platform": "dailymotion",
+          "videoId": "x6v54uu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2699,
+          "scope": "unknown"
+        },
+        {
+          "title": "\"Las Reinas\" de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n3q7",
+          "platform": "dailymotion",
+          "videoId": "x85n3q7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 187,
+          "scope": "unknown"
+        },
+        {
+          "title": "Fenix VS Killshot (Lucha Underground)",
+          "url": "https://www.dailymotion.com/video/x2ov0d1",
+          "platform": "dailymotion",
+          "videoId": "x2ov0d1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 178,
+          "scope": "match"
+        },
+        {
+          "title": "Watch Lucha Underground S02E22 2016",
+          "url": "https://www.dailymotion.com/video/x6v5aun",
+          "platform": "dailymotion",
+          "videoId": "x6v5aun",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2683,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E05 2016",
+          "url": "https://www.dailymotion.com/video/x6v5akh",
+          "platform": "dailymotion",
+          "videoId": "x6v5akh",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2802,
+          "scope": "unknown"
+        },
+        {
+          "title": "Catch - Lucha Underground - chaque samedi",
+          "url": "https://www.dailymotion.com/video/x88vhxd",
+          "platform": "dailymotion",
+          "videoId": "x88vhxd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "Lucha Underground 3x39 full episode": {
+      "at": 1798497511.851586,
+      "items": [
+        {
+          "title": "Lucha Underground S03E20",
+          "url": "https://www.dailymotion.com/video/x6ciy9i",
+          "platform": "dailymotion",
+          "videoId": "x6ciy9i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2681,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03E21",
+          "url": "https://www.dailymotion.com/video/x6prcc7",
+          "platform": "dailymotion",
+          "videoId": "x6prcc7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2691,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S3",
+          "url": "https://www.dailymotion.com/video/x86skqe",
+          "platform": "dailymotion",
+          "videoId": "x86skqe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 45,
+          "scope": "unknown"
+        },
+        {
+          "title": "Reporte especial: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n19c",
+          "platform": "dailymotion",
+          "videoId": "x85n19c",
+          "origin": "Dailymotion pesquisa",
+          "duration": 277,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground - chaque samedi",
+          "url": "https://www.dailymotion.com/video/x88siio",
+          "platform": "dailymotion",
+          "videoId": "x88siio",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03 E32",
+          "url": "https://www.dailymotion.com/video/x6cj8ek",
+          "platform": "dailymotion",
+          "videoId": "x6cj8ek",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2693,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E019",
+          "url": "https://www.dailymotion.com/video/x6sj8pq",
+          "platform": "dailymotion",
+          "videoId": "x6sj8pq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2702,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground s01e01",
+          "url": "https://www.dailymotion.com/video/x6v54gi",
+          "platform": "dailymotion",
+          "videoId": "x6v54gi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2638,
+          "scope": "unknown"
+        },
+        {
+          "title": "Honest Review: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x3k81k4",
+          "platform": "dailymotion",
+          "videoId": "x3k81k4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 940,
+          "scope": "unknown"
+        },
+        {
+          "title": "Fenix VS Killshot (Lucha Underground)",
+          "url": "https://www.dailymotion.com/video/x2ov0d1",
+          "platform": "dailymotion",
+          "videoId": "x2ov0d1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 178,
+          "scope": "match"
+        },
+        {
+          "title": "Lucha Underground: Drago y Aerostar",
+          "url": "https://www.dailymotion.com/video/x85ngrp",
+          "platform": "dailymotion",
+          "videoId": "x85ngrp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 67,
+          "scope": "unknown"
+        },
+        {
+          "title": "Texano habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n80p",
+          "platform": "dailymotion",
+          "videoId": "x85n80p",
+          "origin": "Dailymotion pesquisa",
+          "duration": 38,
+          "scope": "unknown"
+        },
+        {
+          "title": "Taya habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85nh8v",
+          "platform": "dailymotion",
+          "videoId": "x85nh8v",
+          "origin": "Dailymotion pesquisa",
+          "duration": 83,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E09 2016",
+          "url": "https://www.dailymotion.com/video/x6si2ho",
+          "platform": "dailymotion",
+          "videoId": "x6si2ho",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2766,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S01E12 2015",
+          "url": "https://www.dailymotion.com/video/x6v54uu",
+          "platform": "dailymotion",
+          "videoId": "x6v54uu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2699,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E05 2016",
+          "url": "https://www.dailymotion.com/video/x6v5akh",
+          "platform": "dailymotion",
+          "videoId": "x6v5akh",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2802,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E22 2016",
+          "url": "https://www.dailymotion.com/video/x6v5aun",
+          "platform": "dailymotion",
+          "videoId": "x6v5aun",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2683,
+          "scope": "unknown"
+        },
+        {
+          "title": "\"Las Reinas\" de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n3q7",
+          "platform": "dailymotion",
+          "videoId": "x85n3q7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 187,
+          "scope": "unknown"
+        },
+        {
+          "title": "Catch - Lucha Underground - chaque samedi",
+          "url": "https://www.dailymotion.com/video/x88vhxd",
+          "platform": "dailymotion",
+          "videoId": "x88vhxd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "Lucha Underground Season 3 Episode 39 complete": {
+      "at": 1798497511.851586,
+      "items": [
+        {
+          "title": "Wrestling Finishers (Season 1) Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x46akxj",
+          "platform": "dailymotion",
+          "videoId": "x46akxj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 306,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03E20",
+          "url": "https://www.dailymotion.com/video/x6ciy9i",
+          "platform": "dailymotion",
+          "videoId": "x6ciy9i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2681,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03E21",
+          "url": "https://www.dailymotion.com/video/x6prcc7",
+          "platform": "dailymotion",
+          "videoId": "x6prcc7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2691,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S3",
+          "url": "https://www.dailymotion.com/video/x86skqe",
+          "platform": "dailymotion",
+          "videoId": "x86skqe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 45,
+          "scope": "unknown"
+        },
+        {
+          "title": "Moveset Breakdown - Sexy Star (Lucha Underground Season 1)",
+          "url": "https://www.dailymotion.com/video/x46akxk",
+          "platform": "dailymotion",
+          "videoId": "x46akxk",
+          "origin": "Dailymotion pesquisa",
+          "duration": 208,
+          "scope": "unknown"
+        },
+        {
+          "title": "Moveset Breakdown - Johnny Mundo (Lucha Underground Season 1)",
+          "url": "https://www.dailymotion.com/video/x46akxg",
+          "platform": "dailymotion",
+          "videoId": "x46akxg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 275,
+          "scope": "unknown"
+        },
+        {
+          "title": "Reporte especial: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n19c",
+          "platform": "dailymotion",
+          "videoId": "x85n19c",
+          "origin": "Dailymotion pesquisa",
+          "duration": 277,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03 E32",
+          "url": "https://www.dailymotion.com/video/x6cj8ek",
+          "platform": "dailymotion",
+          "videoId": "x6cj8ek",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2693,
+          "scope": "unknown"
+        },
+        {
+          "title": "Zoom Season 3 Episode 39",
+          "url": "https://www.dailymotion.com/video/x3k4ufg",
+          "platform": "dailymotion",
+          "videoId": "x3k4ufg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1720,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground - chaque samedi",
+          "url": "https://www.dailymotion.com/video/x88siio",
+          "platform": "dailymotion",
+          "videoId": "x88siio",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        },
+        {
+          "title": "Honest Review: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x3k81k4",
+          "platform": "dailymotion",
+          "videoId": "x3k81k4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 940,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E019",
+          "url": "https://www.dailymotion.com/video/x6sj8pq",
+          "platform": "dailymotion",
+          "videoId": "x6sj8pq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2702,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground s01e01",
+          "url": "https://www.dailymotion.com/video/x6v54gi",
+          "platform": "dailymotion",
+          "videoId": "x6v54gi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2638,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground: Drago y Aerostar",
+          "url": "https://www.dailymotion.com/video/x85ngrp",
+          "platform": "dailymotion",
+          "videoId": "x85ngrp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 67,
+          "scope": "unknown"
+        },
+        {
+          "title": "Texano habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n80p",
+          "platform": "dailymotion",
+          "videoId": "x85n80p",
+          "origin": "Dailymotion pesquisa",
+          "duration": 38,
+          "scope": "unknown"
+        },
+        {
+          "title": "Taya habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85nh8v",
+          "platform": "dailymotion",
+          "videoId": "x85nh8v",
+          "origin": "Dailymotion pesquisa",
+          "duration": 83,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E09 2016",
+          "url": "https://www.dailymotion.com/video/x6si2ho",
+          "platform": "dailymotion",
+          "videoId": "x6si2ho",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2766,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S01E12 2015",
+          "url": "https://www.dailymotion.com/video/x6v54uu",
+          "platform": "dailymotion",
+          "videoId": "x6v54uu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2699,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "Lucha Underground S03E38 full episode": {
+      "at": 1798497511.851586,
+      "items": [
+        {
+          "title": "Lucha Underground S03E20",
+          "url": "https://www.dailymotion.com/video/x6ciy9i",
+          "platform": "dailymotion",
+          "videoId": "x6ciy9i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2681,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S3",
+          "url": "https://www.dailymotion.com/video/x86skqe",
+          "platform": "dailymotion",
+          "videoId": "x86skqe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 45,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03E21",
+          "url": "https://www.dailymotion.com/video/x6prcc7",
+          "platform": "dailymotion",
+          "videoId": "x6prcc7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2691,
+          "scope": "unknown"
+        },
+        {
+          "title": "Reporte especial: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n19c",
+          "platform": "dailymotion",
+          "videoId": "x85n19c",
+          "origin": "Dailymotion pesquisa",
+          "duration": 277,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03 E32",
+          "url": "https://www.dailymotion.com/video/x6cj8ek",
+          "platform": "dailymotion",
+          "videoId": "x6cj8ek",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2693,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground - chaque samedi",
+          "url": "https://www.dailymotion.com/video/x88siio",
+          "platform": "dailymotion",
+          "videoId": "x88siio",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        },
+        {
+          "title": "Honest Review: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x3k81k4",
+          "platform": "dailymotion",
+          "videoId": "x3k81k4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 940,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E019",
+          "url": "https://www.dailymotion.com/video/x6sj8pq",
+          "platform": "dailymotion",
+          "videoId": "x6sj8pq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2702,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground s01e01",
+          "url": "https://www.dailymotion.com/video/x6v54gi",
+          "platform": "dailymotion",
+          "videoId": "x6v54gi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2638,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S01E12 2015",
+          "url": "https://www.dailymotion.com/video/x6v54uu",
+          "platform": "dailymotion",
+          "videoId": "x6v54uu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2699,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E09 2016",
+          "url": "https://www.dailymotion.com/video/x6si2ho",
+          "platform": "dailymotion",
+          "videoId": "x6si2ho",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2766,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground: Drago y Aerostar",
+          "url": "https://www.dailymotion.com/video/x85ngrp",
+          "platform": "dailymotion",
+          "videoId": "x85ngrp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 67,
+          "scope": "unknown"
+        },
+        {
+          "title": "Texano habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n80p",
+          "platform": "dailymotion",
+          "videoId": "x85n80p",
+          "origin": "Dailymotion pesquisa",
+          "duration": 38,
+          "scope": "unknown"
+        },
+        {
+          "title": "Taya habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85nh8v",
+          "platform": "dailymotion",
+          "videoId": "x85nh8v",
+          "origin": "Dailymotion pesquisa",
+          "duration": 83,
+          "scope": "unknown"
+        },
+        {
+          "title": "\"Las Reinas\" de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n3q7",
+          "platform": "dailymotion",
+          "videoId": "x85n3q7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 187,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E05 2016",
+          "url": "https://www.dailymotion.com/video/x6v5akh",
+          "platform": "dailymotion",
+          "videoId": "x6v5akh",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2802,
+          "scope": "unknown"
+        },
+        {
+          "title": "Fenix VS Killshot (Lucha Underground)",
+          "url": "https://www.dailymotion.com/video/x2ov0d1",
+          "platform": "dailymotion",
+          "videoId": "x2ov0d1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 178,
+          "scope": "match"
+        },
+        {
+          "title": "Watch Lucha Underground S02E22 2016",
+          "url": "https://www.dailymotion.com/video/x6v5aun",
+          "platform": "dailymotion",
+          "videoId": "x6v5aun",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2683,
+          "scope": "unknown"
+        },
+        {
+          "title": "Catch - Lucha Underground - chaque samedi",
+          "url": "https://www.dailymotion.com/video/x88vhxd",
+          "platform": "dailymotion",
+          "videoId": "x88vhxd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "Lucha Underground 3x38 full episode": {
+      "at": 1798497511.851586,
+      "items": [
+        {
+          "title": "Lucha Underground S03E20",
+          "url": "https://www.dailymotion.com/video/x6ciy9i",
+          "platform": "dailymotion",
+          "videoId": "x6ciy9i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2681,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S3",
+          "url": "https://www.dailymotion.com/video/x86skqe",
+          "platform": "dailymotion",
+          "videoId": "x86skqe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 45,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03E21",
+          "url": "https://www.dailymotion.com/video/x6prcc7",
+          "platform": "dailymotion",
+          "videoId": "x6prcc7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2691,
+          "scope": "unknown"
+        },
+        {
+          "title": "Reporte especial: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n19c",
+          "platform": "dailymotion",
+          "videoId": "x85n19c",
+          "origin": "Dailymotion pesquisa",
+          "duration": 277,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground - chaque samedi",
+          "url": "https://www.dailymotion.com/video/x88siio",
+          "platform": "dailymotion",
+          "videoId": "x88siio",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03 E32",
+          "url": "https://www.dailymotion.com/video/x6cj8ek",
+          "platform": "dailymotion",
+          "videoId": "x6cj8ek",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2693,
+          "scope": "unknown"
+        },
+        {
+          "title": "Honest Review: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x3k81k4",
+          "platform": "dailymotion",
+          "videoId": "x3k81k4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 940,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E019",
+          "url": "https://www.dailymotion.com/video/x6sj8pq",
+          "platform": "dailymotion",
+          "videoId": "x6sj8pq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2702,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground s01e01",
+          "url": "https://www.dailymotion.com/video/x6v54gi",
+          "platform": "dailymotion",
+          "videoId": "x6v54gi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2638,
+          "scope": "unknown"
+        },
+        {
+          "title": "Fenix VS Killshot (Lucha Underground)",
+          "url": "https://www.dailymotion.com/video/x2ov0d1",
+          "platform": "dailymotion",
+          "videoId": "x2ov0d1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 178,
+          "scope": "match"
+        },
+        {
+          "title": "Watch Lucha Underground S01E12 2015",
+          "url": "https://www.dailymotion.com/video/x6v54uu",
+          "platform": "dailymotion",
+          "videoId": "x6v54uu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2699,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E09 2016",
+          "url": "https://www.dailymotion.com/video/x6si2ho",
+          "platform": "dailymotion",
+          "videoId": "x6si2ho",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2766,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground: Drago y Aerostar",
+          "url": "https://www.dailymotion.com/video/x85ngrp",
+          "platform": "dailymotion",
+          "videoId": "x85ngrp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 67,
+          "scope": "unknown"
+        },
+        {
+          "title": "Texano habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n80p",
+          "platform": "dailymotion",
+          "videoId": "x85n80p",
+          "origin": "Dailymotion pesquisa",
+          "duration": 38,
+          "scope": "unknown"
+        },
+        {
+          "title": "Taya habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85nh8v",
+          "platform": "dailymotion",
+          "videoId": "x85nh8v",
+          "origin": "Dailymotion pesquisa",
+          "duration": 83,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E22 2016",
+          "url": "https://www.dailymotion.com/video/x6v5aun",
+          "platform": "dailymotion",
+          "videoId": "x6v5aun",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2683,
+          "scope": "unknown"
+        },
+        {
+          "title": "\"Las Reinas\" de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n3q7",
+          "platform": "dailymotion",
+          "videoId": "x85n3q7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 187,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E05 2016",
+          "url": "https://www.dailymotion.com/video/x6v5akh",
+          "platform": "dailymotion",
+          "videoId": "x6v5akh",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2802,
+          "scope": "unknown"
+        },
+        {
+          "title": "Catch - Lucha Underground - chaque samedi",
+          "url": "https://www.dailymotion.com/video/x88vhxd",
+          "platform": "dailymotion",
+          "videoId": "x88vhxd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "Lucha Underground Season 3 Episode 38 complete": {
+      "at": 1798497511.851586,
+      "items": [
+        {
+          "title": "Wrestling Finishers (Season 1) Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x46akxj",
+          "platform": "dailymotion",
+          "videoId": "x46akxj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 306,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03E20",
+          "url": "https://www.dailymotion.com/video/x6ciy9i",
+          "platform": "dailymotion",
+          "videoId": "x6ciy9i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2681,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S3",
+          "url": "https://www.dailymotion.com/video/x86skqe",
+          "platform": "dailymotion",
+          "videoId": "x86skqe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 45,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03E21",
+          "url": "https://www.dailymotion.com/video/x6prcc7",
+          "platform": "dailymotion",
+          "videoId": "x6prcc7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2691,
+          "scope": "unknown"
+        },
+        {
+          "title": "Moveset Breakdown - Johnny Mundo (Lucha Underground Season 1)",
+          "url": "https://www.dailymotion.com/video/x46akxg",
+          "platform": "dailymotion",
+          "videoId": "x46akxg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 275,
+          "scope": "unknown"
+        },
+        {
+          "title": "Moveset Breakdown - Sexy Star (Lucha Underground Season 1)",
+          "url": "https://www.dailymotion.com/video/x46akxk",
+          "platform": "dailymotion",
+          "videoId": "x46akxk",
+          "origin": "Dailymotion pesquisa",
+          "duration": 208,
+          "scope": "unknown"
+        },
+        {
+          "title": "Reporte especial: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n19c",
+          "platform": "dailymotion",
+          "videoId": "x85n19c",
+          "origin": "Dailymotion pesquisa",
+          "duration": 277,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground s01e01",
+          "url": "https://www.dailymotion.com/video/x6v54gi",
+          "platform": "dailymotion",
+          "videoId": "x6v54gi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2638,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03 E32",
+          "url": "https://www.dailymotion.com/video/x6cj8ek",
+          "platform": "dailymotion",
+          "videoId": "x6cj8ek",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2693,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground - chaque samedi",
+          "url": "https://www.dailymotion.com/video/x88siio",
+          "platform": "dailymotion",
+          "videoId": "x88siio",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        },
+        {
+          "title": "SO Season 3 Episode 38",
+          "url": "https://www.dailymotion.com/video/x4ixkea",
+          "platform": "dailymotion",
+          "videoId": "x4ixkea",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2376,
+          "scope": "unknown"
+        },
+        {
+          "title": "Honest Review: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x3k81k4",
+          "platform": "dailymotion",
+          "videoId": "x3k81k4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 940,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E019",
+          "url": "https://www.dailymotion.com/video/x6sj8pq",
+          "platform": "dailymotion",
+          "videoId": "x6sj8pq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2702,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S01E12 2015",
+          "url": "https://www.dailymotion.com/video/x6v54uu",
+          "platform": "dailymotion",
+          "videoId": "x6v54uu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2699,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E09 2016",
+          "url": "https://www.dailymotion.com/video/x6si2ho",
+          "platform": "dailymotion",
+          "videoId": "x6si2ho",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2766,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground: Drago y Aerostar",
+          "url": "https://www.dailymotion.com/video/x85ngrp",
+          "platform": "dailymotion",
+          "videoId": "x85ngrp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 67,
+          "scope": "unknown"
+        },
+        {
+          "title": "Texano habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n80p",
+          "platform": "dailymotion",
+          "videoId": "x85n80p",
+          "origin": "Dailymotion pesquisa",
+          "duration": 38,
+          "scope": "unknown"
+        },
+        {
+          "title": "Taya habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85nh8v",
+          "platform": "dailymotion",
+          "videoId": "x85nh8v",
+          "origin": "Dailymotion pesquisa",
+          "duration": 83,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "Lucha Underground S03E37 full episode": {
+      "at": 1798497511.851586,
+      "items": [
+        {
+          "title": "Lucha Underground S03E20",
+          "url": "https://www.dailymotion.com/video/x6ciy9i",
+          "platform": "dailymotion",
+          "videoId": "x6ciy9i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2681,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S3",
+          "url": "https://www.dailymotion.com/video/x86skqe",
+          "platform": "dailymotion",
+          "videoId": "x86skqe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 45,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03E21",
+          "url": "https://www.dailymotion.com/video/x6prcc7",
+          "platform": "dailymotion",
+          "videoId": "x6prcc7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2691,
+          "scope": "unknown"
+        },
+        {
+          "title": "Reporte especial: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n19c",
+          "platform": "dailymotion",
+          "videoId": "x85n19c",
+          "origin": "Dailymotion pesquisa",
+          "duration": 277,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground s01e01",
+          "url": "https://www.dailymotion.com/video/x6v54gi",
+          "platform": "dailymotion",
+          "videoId": "x6v54gi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2638,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03 E32",
+          "url": "https://www.dailymotion.com/video/x6cj8ek",
+          "platform": "dailymotion",
+          "videoId": "x6cj8ek",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2693,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground - chaque samedi",
+          "url": "https://www.dailymotion.com/video/x88siio",
+          "platform": "dailymotion",
+          "videoId": "x88siio",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        },
+        {
+          "title": "Honest Review: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x3k81k4",
+          "platform": "dailymotion",
+          "videoId": "x3k81k4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 940,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E019",
+          "url": "https://www.dailymotion.com/video/x6sj8pq",
+          "platform": "dailymotion",
+          "videoId": "x6sj8pq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2702,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S01E12 2015",
+          "url": "https://www.dailymotion.com/video/x6v54uu",
+          "platform": "dailymotion",
+          "videoId": "x6v54uu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2699,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E09 2016",
+          "url": "https://www.dailymotion.com/video/x6si2ho",
+          "platform": "dailymotion",
+          "videoId": "x6si2ho",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2766,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground: Drago y Aerostar",
+          "url": "https://www.dailymotion.com/video/x85ngrp",
+          "platform": "dailymotion",
+          "videoId": "x85ngrp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 67,
+          "scope": "unknown"
+        },
+        {
+          "title": "Texano habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n80p",
+          "platform": "dailymotion",
+          "videoId": "x85n80p",
+          "origin": "Dailymotion pesquisa",
+          "duration": 38,
+          "scope": "unknown"
+        },
+        {
+          "title": "Taya habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85nh8v",
+          "platform": "dailymotion",
+          "videoId": "x85nh8v",
+          "origin": "Dailymotion pesquisa",
+          "duration": 83,
+          "scope": "unknown"
+        },
+        {
+          "title": "\"Las Reinas\" de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n3q7",
+          "platform": "dailymotion",
+          "videoId": "x85n3q7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 187,
+          "scope": "unknown"
+        },
+        {
+          "title": "Fenix VS Killshot (Lucha Underground)",
+          "url": "https://www.dailymotion.com/video/x2ov0d1",
+          "platform": "dailymotion",
+          "videoId": "x2ov0d1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 178,
+          "scope": "match"
+        },
+        {
+          "title": "Watch Lucha Underground S02E22 2016",
+          "url": "https://www.dailymotion.com/video/x6v5aun",
+          "platform": "dailymotion",
+          "videoId": "x6v5aun",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2683,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E05 2016",
+          "url": "https://www.dailymotion.com/video/x6v5akh",
+          "platform": "dailymotion",
+          "videoId": "x6v5akh",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2802,
+          "scope": "unknown"
+        },
+        {
+          "title": "Catch - Lucha Underground - chaque samedi",
+          "url": "https://www.dailymotion.com/video/x88vhxd",
+          "platform": "dailymotion",
+          "videoId": "x88vhxd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "Lucha Underground 3x37 full episode": {
+      "at": 1798497511.851586,
+      "items": [
+        {
+          "title": "Lucha Underground S03E20",
+          "url": "https://www.dailymotion.com/video/x6ciy9i",
+          "platform": "dailymotion",
+          "videoId": "x6ciy9i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2681,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S3",
+          "url": "https://www.dailymotion.com/video/x86skqe",
+          "platform": "dailymotion",
+          "videoId": "x86skqe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 45,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03E21",
+          "url": "https://www.dailymotion.com/video/x6prcc7",
+          "platform": "dailymotion",
+          "videoId": "x6prcc7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2691,
+          "scope": "unknown"
+        },
+        {
+          "title": "Reporte especial: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n19c",
+          "platform": "dailymotion",
+          "videoId": "x85n19c",
+          "origin": "Dailymotion pesquisa",
+          "duration": 277,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground - chaque samedi",
+          "url": "https://www.dailymotion.com/video/x88siio",
+          "platform": "dailymotion",
+          "videoId": "x88siio",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03 E32",
+          "url": "https://www.dailymotion.com/video/x6cj8ek",
+          "platform": "dailymotion",
+          "videoId": "x6cj8ek",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2693,
+          "scope": "unknown"
+        },
+        {
+          "title": "Honest Review: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x3k81k4",
+          "platform": "dailymotion",
+          "videoId": "x3k81k4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 940,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E019",
+          "url": "https://www.dailymotion.com/video/x6sj8pq",
+          "platform": "dailymotion",
+          "videoId": "x6sj8pq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2702,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground s01e01",
+          "url": "https://www.dailymotion.com/video/x6v54gi",
+          "platform": "dailymotion",
+          "videoId": "x6v54gi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2638,
+          "scope": "unknown"
+        },
+        {
+          "title": "Fenix VS Killshot (Lucha Underground)",
+          "url": "https://www.dailymotion.com/video/x2ov0d1",
+          "platform": "dailymotion",
+          "videoId": "x2ov0d1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 178,
+          "scope": "match"
+        },
+        {
+          "title": "Watch Lucha Underground S01E12 2015",
+          "url": "https://www.dailymotion.com/video/x6v54uu",
+          "platform": "dailymotion",
+          "videoId": "x6v54uu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2699,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E09 2016",
+          "url": "https://www.dailymotion.com/video/x6si2ho",
+          "platform": "dailymotion",
+          "videoId": "x6si2ho",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2766,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground: Drago y Aerostar",
+          "url": "https://www.dailymotion.com/video/x85ngrp",
+          "platform": "dailymotion",
+          "videoId": "x85ngrp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 67,
+          "scope": "unknown"
+        },
+        {
+          "title": "Texano habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n80p",
+          "platform": "dailymotion",
+          "videoId": "x85n80p",
+          "origin": "Dailymotion pesquisa",
+          "duration": 38,
+          "scope": "unknown"
+        },
+        {
+          "title": "Taya habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85nh8v",
+          "platform": "dailymotion",
+          "videoId": "x85nh8v",
+          "origin": "Dailymotion pesquisa",
+          "duration": 83,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E22 2016",
+          "url": "https://www.dailymotion.com/video/x6v5aun",
+          "platform": "dailymotion",
+          "videoId": "x6v5aun",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2683,
+          "scope": "unknown"
+        },
+        {
+          "title": "\"Las Reinas\" de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n3q7",
+          "platform": "dailymotion",
+          "videoId": "x85n3q7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 187,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E05 2016",
+          "url": "https://www.dailymotion.com/video/x6v5akh",
+          "platform": "dailymotion",
+          "videoId": "x6v5akh",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2802,
+          "scope": "unknown"
+        },
+        {
+          "title": "Catch - Lucha Underground - chaque samedi",
+          "url": "https://www.dailymotion.com/video/x88vhxd",
+          "platform": "dailymotion",
+          "videoId": "x88vhxd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "Lucha Underground Season 3 Episode 37 complete": {
+      "at": 1798497511.851586,
+      "items": [
+        {
+          "title": "Wrestling Finishers (Season 1) Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x46akxj",
+          "platform": "dailymotion",
+          "videoId": "x46akxj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 306,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03E20",
+          "url": "https://www.dailymotion.com/video/x6ciy9i",
+          "platform": "dailymotion",
+          "videoId": "x6ciy9i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2681,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03E21",
+          "url": "https://www.dailymotion.com/video/x6prcc7",
+          "platform": "dailymotion",
+          "videoId": "x6prcc7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2691,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S3",
+          "url": "https://www.dailymotion.com/video/x86skqe",
+          "platform": "dailymotion",
+          "videoId": "x86skqe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 45,
+          "scope": "unknown"
+        },
+        {
+          "title": "Moveset Breakdown - Sexy Star (Lucha Underground Season 1)",
+          "url": "https://www.dailymotion.com/video/x46akxk",
+          "platform": "dailymotion",
+          "videoId": "x46akxk",
+          "origin": "Dailymotion pesquisa",
+          "duration": 208,
+          "scope": "unknown"
+        },
+        {
+          "title": "Moveset Breakdown - Johnny Mundo (Lucha Underground Season 1)",
+          "url": "https://www.dailymotion.com/video/x46akxg",
+          "platform": "dailymotion",
+          "videoId": "x46akxg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 275,
+          "scope": "unknown"
+        },
+        {
+          "title": "Reporte especial: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n19c",
+          "platform": "dailymotion",
+          "videoId": "x85n19c",
+          "origin": "Dailymotion pesquisa",
+          "duration": 277,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03 E32",
+          "url": "https://www.dailymotion.com/video/x6cj8ek",
+          "platform": "dailymotion",
+          "videoId": "x6cj8ek",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2693,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground - chaque samedi",
+          "url": "https://www.dailymotion.com/video/x88siio",
+          "platform": "dailymotion",
+          "videoId": "x88siio",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        },
+        {
+          "title": "Honest Review: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x3k81k4",
+          "platform": "dailymotion",
+          "videoId": "x3k81k4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 940,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E019",
+          "url": "https://www.dailymotion.com/video/x6sj8pq",
+          "platform": "dailymotion",
+          "videoId": "x6sj8pq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2702,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground s01e01",
+          "url": "https://www.dailymotion.com/video/x6v54gi",
+          "platform": "dailymotion",
+          "videoId": "x6v54gi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2638,
+          "scope": "unknown"
+        },
+        {
+          "title": "Zoom Season 3 Episode 37",
+          "url": "https://www.dailymotion.com/video/x3k4udr",
+          "platform": "dailymotion",
+          "videoId": "x3k4udr",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1721,
+          "scope": "unknown"
+        },
+        {
+          "title": "Luther chif season 3 episode 37",
+          "url": "https://www.dailymotion.com/video/xa3i302",
+          "platform": "dailymotion",
+          "videoId": "xa3i302",
+          "origin": "Dailymotion pesquisa",
+          "duration": 70,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground: Drago y Aerostar",
+          "url": "https://www.dailymotion.com/video/x85ngrp",
+          "platform": "dailymotion",
+          "videoId": "x85ngrp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 67,
+          "scope": "unknown"
+        },
+        {
+          "title": "Texano habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n80p",
+          "platform": "dailymotion",
+          "videoId": "x85n80p",
+          "origin": "Dailymotion pesquisa",
+          "duration": 38,
+          "scope": "unknown"
+        },
+        {
+          "title": "Taya habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85nh8v",
+          "platform": "dailymotion",
+          "videoId": "x85nh8v",
+          "origin": "Dailymotion pesquisa",
+          "duration": 83,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E09 2016",
+          "url": "https://www.dailymotion.com/video/x6si2ho",
+          "platform": "dailymotion",
+          "videoId": "x6si2ho",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2766,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "Lucha Underground S03E36 full episode": {
+      "at": 1798497511.851586,
+      "items": [
+        {
+          "title": "Lucha Underground S03E20",
+          "url": "https://www.dailymotion.com/video/x6ciy9i",
+          "platform": "dailymotion",
+          "videoId": "x6ciy9i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2681,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S3",
+          "url": "https://www.dailymotion.com/video/x86skqe",
+          "platform": "dailymotion",
+          "videoId": "x86skqe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 45,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03E21",
+          "url": "https://www.dailymotion.com/video/x6prcc7",
+          "platform": "dailymotion",
+          "videoId": "x6prcc7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2691,
+          "scope": "unknown"
+        },
+        {
+          "title": "Reporte especial: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n19c",
+          "platform": "dailymotion",
+          "videoId": "x85n19c",
+          "origin": "Dailymotion pesquisa",
+          "duration": 277,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground s01e01",
+          "url": "https://www.dailymotion.com/video/x6v54gi",
+          "platform": "dailymotion",
+          "videoId": "x6v54gi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2638,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03 E32",
+          "url": "https://www.dailymotion.com/video/x6cj8ek",
+          "platform": "dailymotion",
+          "videoId": "x6cj8ek",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2693,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground - chaque samedi",
+          "url": "https://www.dailymotion.com/video/x88siio",
+          "platform": "dailymotion",
+          "videoId": "x88siio",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        },
+        {
+          "title": "Honest Review: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x3k81k4",
+          "platform": "dailymotion",
+          "videoId": "x3k81k4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 940,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E019",
+          "url": "https://www.dailymotion.com/video/x6sj8pq",
+          "platform": "dailymotion",
+          "videoId": "x6sj8pq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2702,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S01E12 2015",
+          "url": "https://www.dailymotion.com/video/x6v54uu",
+          "platform": "dailymotion",
+          "videoId": "x6v54uu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2699,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E09 2016",
+          "url": "https://www.dailymotion.com/video/x6si2ho",
+          "platform": "dailymotion",
+          "videoId": "x6si2ho",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2766,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground: Drago y Aerostar",
+          "url": "https://www.dailymotion.com/video/x85ngrp",
+          "platform": "dailymotion",
+          "videoId": "x85ngrp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 67,
+          "scope": "unknown"
+        },
+        {
+          "title": "Texano habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n80p",
+          "platform": "dailymotion",
+          "videoId": "x85n80p",
+          "origin": "Dailymotion pesquisa",
+          "duration": 38,
+          "scope": "unknown"
+        },
+        {
+          "title": "Taya habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85nh8v",
+          "platform": "dailymotion",
+          "videoId": "x85nh8v",
+          "origin": "Dailymotion pesquisa",
+          "duration": 83,
+          "scope": "unknown"
+        },
+        {
+          "title": "Fenix VS Killshot (Lucha Underground)",
+          "url": "https://www.dailymotion.com/video/x2ov0d1",
+          "platform": "dailymotion",
+          "videoId": "x2ov0d1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 178,
+          "scope": "match"
+        },
+        {
+          "title": "Watch Lucha Underground S02E22 2016",
+          "url": "https://www.dailymotion.com/video/x6v5aun",
+          "platform": "dailymotion",
+          "videoId": "x6v5aun",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2683,
+          "scope": "unknown"
+        },
+        {
+          "title": "\"Las Reinas\" de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n3q7",
+          "platform": "dailymotion",
+          "videoId": "x85n3q7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 187,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E05 2016",
+          "url": "https://www.dailymotion.com/video/x6v5akh",
+          "platform": "dailymotion",
+          "videoId": "x6v5akh",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2802,
+          "scope": "unknown"
+        },
+        {
+          "title": "Catch - Lucha Underground - chaque samedi",
+          "url": "https://www.dailymotion.com/video/x88vhxd",
+          "platform": "dailymotion",
+          "videoId": "x88vhxd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "Lucha Underground 3x36 full episode": {
+      "at": 1798497511.851586,
+      "items": [
+        {
+          "title": "Lucha Underground S03E20",
+          "url": "https://www.dailymotion.com/video/x6ciy9i",
+          "platform": "dailymotion",
+          "videoId": "x6ciy9i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2681,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03E21",
+          "url": "https://www.dailymotion.com/video/x6prcc7",
+          "platform": "dailymotion",
+          "videoId": "x6prcc7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2691,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S3",
+          "url": "https://www.dailymotion.com/video/x86skqe",
+          "platform": "dailymotion",
+          "videoId": "x86skqe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 45,
+          "scope": "unknown"
+        },
+        {
+          "title": "Reporte especial: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n19c",
+          "platform": "dailymotion",
+          "videoId": "x85n19c",
+          "origin": "Dailymotion pesquisa",
+          "duration": 277,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground - chaque samedi",
+          "url": "https://www.dailymotion.com/video/x88siio",
+          "platform": "dailymotion",
+          "videoId": "x88siio",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03 E32",
+          "url": "https://www.dailymotion.com/video/x6cj8ek",
+          "platform": "dailymotion",
+          "videoId": "x6cj8ek",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2693,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E019",
+          "url": "https://www.dailymotion.com/video/x6sj8pq",
+          "platform": "dailymotion",
+          "videoId": "x6sj8pq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2702,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground s01e01",
+          "url": "https://www.dailymotion.com/video/x6v54gi",
+          "platform": "dailymotion",
+          "videoId": "x6v54gi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2638,
+          "scope": "unknown"
+        },
+        {
+          "title": "Honest Review: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x3k81k4",
+          "platform": "dailymotion",
+          "videoId": "x3k81k4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 940,
+          "scope": "unknown"
+        },
+        {
+          "title": "Fenix VS Killshot (Lucha Underground)",
+          "url": "https://www.dailymotion.com/video/x2ov0d1",
+          "platform": "dailymotion",
+          "videoId": "x2ov0d1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 178,
+          "scope": "match"
+        },
+        {
+          "title": "Lucha Underground: Drago y Aerostar",
+          "url": "https://www.dailymotion.com/video/x85ngrp",
+          "platform": "dailymotion",
+          "videoId": "x85ngrp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 67,
+          "scope": "unknown"
+        },
+        {
+          "title": "Texano habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n80p",
+          "platform": "dailymotion",
+          "videoId": "x85n80p",
+          "origin": "Dailymotion pesquisa",
+          "duration": 38,
+          "scope": "unknown"
+        },
+        {
+          "title": "Taya habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85nh8v",
+          "platform": "dailymotion",
+          "videoId": "x85nh8v",
+          "origin": "Dailymotion pesquisa",
+          "duration": 83,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E09 2016",
+          "url": "https://www.dailymotion.com/video/x6si2ho",
+          "platform": "dailymotion",
+          "videoId": "x6si2ho",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2766,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S01E12 2015",
+          "url": "https://www.dailymotion.com/video/x6v54uu",
+          "platform": "dailymotion",
+          "videoId": "x6v54uu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2699,
+          "scope": "unknown"
+        },
+        {
+          "title": "\"Las Reinas\" de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n3q7",
+          "platform": "dailymotion",
+          "videoId": "x85n3q7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 187,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E05 2016",
+          "url": "https://www.dailymotion.com/video/x6v5akh",
+          "platform": "dailymotion",
+          "videoId": "x6v5akh",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2802,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E22 2016",
+          "url": "https://www.dailymotion.com/video/x6v5aun",
+          "platform": "dailymotion",
+          "videoId": "x6v5aun",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2683,
+          "scope": "unknown"
+        },
+        {
+          "title": "Catch - Lucha Underground - chaque samedi",
+          "url": "https://www.dailymotion.com/video/x88vhxd",
+          "platform": "dailymotion",
+          "videoId": "x88vhxd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "Lucha Underground Season 3 Episode 36 complete": {
+      "at": 1798497511.851586,
+      "items": [
+        {
+          "title": "Wrestling Finishers (Season 1) Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x46akxj",
+          "platform": "dailymotion",
+          "videoId": "x46akxj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 306,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03E20",
+          "url": "https://www.dailymotion.com/video/x6ciy9i",
+          "platform": "dailymotion",
+          "videoId": "x6ciy9i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2681,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03E21",
+          "url": "https://www.dailymotion.com/video/x6prcc7",
+          "platform": "dailymotion",
+          "videoId": "x6prcc7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2691,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S3",
+          "url": "https://www.dailymotion.com/video/x86skqe",
+          "platform": "dailymotion",
+          "videoId": "x86skqe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 45,
+          "scope": "unknown"
+        },
+        {
+          "title": "Moveset Breakdown - Johnny Mundo (Lucha Underground Season 1)",
+          "url": "https://www.dailymotion.com/video/x46akxg",
+          "platform": "dailymotion",
+          "videoId": "x46akxg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 275,
+          "scope": "unknown"
+        },
+        {
+          "title": "Moveset Breakdown - Sexy Star (Lucha Underground Season 1)",
+          "url": "https://www.dailymotion.com/video/x46akxk",
+          "platform": "dailymotion",
+          "videoId": "x46akxk",
+          "origin": "Dailymotion pesquisa",
+          "duration": 208,
+          "scope": "unknown"
+        },
+        {
+          "title": "Reporte especial: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n19c",
+          "platform": "dailymotion",
+          "videoId": "x85n19c",
+          "origin": "Dailymotion pesquisa",
+          "duration": 277,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground - chaque samedi",
+          "url": "https://www.dailymotion.com/video/x88siio",
+          "platform": "dailymotion",
+          "videoId": "x88siio",
+          "origin": "Dailymotion pesquisa",
+          "duration": 36,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground s01e01",
+          "url": "https://www.dailymotion.com/video/x6v54gi",
+          "platform": "dailymotion",
+          "videoId": "x6v54gi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2638,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lucha Underground S03 E32",
+          "url": "https://www.dailymotion.com/video/x6cj8ek",
+          "platform": "dailymotion",
+          "videoId": "x6cj8ek",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2693,
+          "scope": "unknown"
+        },
+        {
+          "title": "Honest Review: Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x3k81k4",
+          "platform": "dailymotion",
+          "videoId": "x3k81k4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 940,
+          "scope": "unknown"
+        },
+        {
+          "title": "Zoom Season 3 Episode 36",
+          "url": "https://www.dailymotion.com/video/x3k4uc0",
+          "platform": "dailymotion",
+          "videoId": "x3k4uc0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1720,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch Lucha Underground S02E019",
+          "url": "https://www.dailymotion.com/video/x6sj8pq",
+          "platform": "dailymotion",
+          "videoId": "x6sj8pq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2702,
+          "scope": "unknown"
+        },
+        {
+          "title": "PopPixie - Season 1 Episode 36 - The Elves' Underground Assault [FULL EPISODE]",
+          "url": "https://www.dailymotion.com/video/x8wzh5m",
+          "platform": "dailymotion",
+          "videoId": "x8wzh5m",
+          "origin": "Dailymotion pesquisa",
+          "duration": 819,
+          "scope": "show"
+        },
+        {
+          "title": "Fenix VS Killshot (Lucha Underground)",
+          "url": "https://www.dailymotion.com/video/x2ov0d1",
+          "platform": "dailymotion",
+          "videoId": "x2ov0d1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 178,
+          "scope": "match"
+        },
+        {
+          "title": "Lucha Underground: Drago y Aerostar",
+          "url": "https://www.dailymotion.com/video/x85ngrp",
+          "platform": "dailymotion",
+          "videoId": "x85ngrp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 67,
+          "scope": "unknown"
+        },
+        {
+          "title": "Texano habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85n80p",
+          "platform": "dailymotion",
+          "videoId": "x85n80p",
+          "origin": "Dailymotion pesquisa",
+          "duration": 38,
+          "scope": "unknown"
+        },
+        {
+          "title": "Taya habla de Lucha Underground",
+          "url": "https://www.dailymotion.com/video/x85nh8v",
+          "platform": "dailymotion",
+          "videoId": "x85nh8v",
+          "origin": "Dailymotion pesquisa",
+          "duration": 83,
+          "scope": "unknown"
+        }
+      ]
     }
   },
   "dailySearchCursor": {
@@ -62297,63 +65381,10 @@
     "roh|2026": 0,
     "lucha|2014": 0,
     "lucha|2015": 5,
-    "lucha|2016": 5
+    "lucha|2016": 5,
+    "lucha|2017": 5
   },
   "individualCandidates": [
-    {
-      "title": "Headlines 2000 2nd July 2018",
-      "url": "https://www.dailymotion.com/video/x6neth6",
-      "platform": "dailymotion",
-      "videoId": "x6neth6",
-      "origin": "Dailymotion pesquisa",
-      "duration": 71,
-      "scope": "unknown"
-    },
-    {
-      "title": "Headlines 2000 2nd June 2018",
-      "url": "https://www.dailymotion.com/video/x6kwg8a",
-      "platform": "dailymotion",
-      "videoId": "x6kwg8a",
-      "origin": "Dailymotion pesquisa",
-      "duration": 99,
-      "scope": "unknown"
-    },
-    {
-      "title": "Headlines 2000 2nd August 2018",
-      "url": "https://www.dailymotion.com/video/x6r7xan",
-      "platform": "dailymotion",
-      "videoId": "x6r7xan",
-      "origin": "Dailymotion pesquisa",
-      "duration": 87,
-      "scope": "unknown"
-    },
-    {
-      "title": "2nd Advocate Talks On Court Judgement For Aryan Khan",
-      "url": "https://www.dailymotion.com/video/x84oe69",
-      "platform": "dailymotion",
-      "videoId": "x84oe69",
-      "origin": "Dailymotion pesquisa",
-      "duration": 260,
-      "scope": "unknown"
-    },
-    {
-      "title": "Arsenal v Bayern Munich Champions League 2nd Group Stage 05-12-2000",
-      "url": "https://www.dailymotion.com/video/xc0s6i2",
-      "platform": "dailymotion",
-      "videoId": "xc0s6i2",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1274,
-      "scope": "unknown"
-    },
-    {
-      "title": "Headlines | ARYNews | 2000 | 2nd July 2019",
-      "url": "https://www.dailymotion.com/video/x7cd0kl",
-      "platform": "dailymotion",
-      "videoId": "x7cd0kl",
-      "origin": "Dailymotion pesquisa",
-      "duration": 74,
-      "scope": "unknown"
-    },
     {
       "title": "Arsenal vs Barcelona 2000 2nd half",
       "url": "https://www.dailymotion.com/video/x23ej9s",
@@ -80299,6 +83330,60 @@
       "origin": "Dailymotion pesquisa",
       "duration": 579,
       "scope": "match"
+    },
+    {
+      "title": "SO Season 3 Episode 40",
+      "url": "https://www.dailymotion.com/video/x4jbvwg",
+      "platform": "dailymotion",
+      "videoId": "x4jbvwg",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2332,
+      "scope": "unknown"
+    },
+    {
+      "title": "Zoom Season 3 Episode 39",
+      "url": "https://www.dailymotion.com/video/x3k4ufg",
+      "platform": "dailymotion",
+      "videoId": "x3k4ufg",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1720,
+      "scope": "unknown"
+    },
+    {
+      "title": "SO Season 3 Episode 38",
+      "url": "https://www.dailymotion.com/video/x4ixkea",
+      "platform": "dailymotion",
+      "videoId": "x4ixkea",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2376,
+      "scope": "unknown"
+    },
+    {
+      "title": "Zoom Season 3 Episode 37",
+      "url": "https://www.dailymotion.com/video/x3k4udr",
+      "platform": "dailymotion",
+      "videoId": "x3k4udr",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1721,
+      "scope": "unknown"
+    },
+    {
+      "title": "Luther chif season 3 episode 37",
+      "url": "https://www.dailymotion.com/video/xa3i302",
+      "platform": "dailymotion",
+      "videoId": "xa3i302",
+      "origin": "Dailymotion pesquisa",
+      "duration": 70,
+      "scope": "unknown"
+    },
+    {
+      "title": "Zoom Season 3 Episode 36",
+      "url": "https://www.dailymotion.com/video/x3k4uc0",
+      "platform": "dailymotion",
+      "videoId": "x3k4uc0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1720,
+      "scope": "unknown"
     }
   ],
   "enabled": true
