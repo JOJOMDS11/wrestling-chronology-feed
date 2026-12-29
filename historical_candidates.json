@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-29T17:22:59.869383+00:00",
-  "cursor": 59,
+  "generatedAt": "2026-12-29T23:45:13.547310+00:00",
+  "cursor": 60,
   "done": [
     "lucha|2014",
     "lucha|2015",
@@ -60,14 +60,15 @@
     "roh|2021",
     "roh|2025",
     "roh|2026",
-    "tna|2003"
+    "tna|2003",
+    "tna|2011"
   ],
   "progress": {
-    "processed": 59,
+    "processed": 60,
     "total": 104,
     "lastGroup": [
       "tna",
-      "2003"
+      "2011"
     ]
   },
   "warnings": [],
@@ -4707,12 +4708,19 @@
       "title": "NWA-TNA PPV #62: One Cent PPV Special",
       "company": "tna",
       "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2011-02-24:global-impact-3",
+      "date": "2011-02-24",
+      "title": "Global Impact 3",
+      "company": "tna",
+      "candidates": []
     }
   ],
   "references": [],
   "dailyPages": {
     "njpw_fan": 16,
-    "SenorLARIATO": 3,
+    "SenorLARIATO": 4,
     "lapida_ph": 2,
     "braunnnie": 15
   },
@@ -23329,7 +23337,7 @@
       }
     ]
   },
-  "profileCursor": 58,
+  "profileCursor": 59,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -69504,6 +69512,191 @@
           "scope": "match"
         }
       ]
+    },
+    "TNA Global Impact 3 2011-02-24": {
+      "at": 1798587912.090319,
+      "items": [
+        {
+          "title": "TNA: \"Global Impact!\" (May 3, 2006)",
+          "url": "https://www.dailymotion.com/video/x5upfb5",
+          "platform": "dailymotion",
+          "videoId": "x5upfb5",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1346,
+          "scope": "unknown"
+        },
+        {
+          "title": "02 TNA iMPACT du 24 mai",
+          "url": "https://www.dailymotion.com/video/x22u1e",
+          "platform": "dailymotion",
+          "videoId": "x22u1e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1132,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA iMPACT 17/02/2011 Part 2/7",
+          "url": "https://www.dailymotion.com/video/xh38u2",
+          "platform": "dailymotion",
+          "videoId": "xh38u2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 726,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA iMPACT 17/02/2011 Part 1/7",
+          "url": "https://www.dailymotion.com/video/xh38rq",
+          "platform": "dailymotion",
+          "videoId": "xh38rq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 724,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA iMPACT 17/02/2011 Part 7/7",
+          "url": "https://www.dailymotion.com/video/xh396e",
+          "platform": "dailymotion",
+          "videoId": "xh396e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 728,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA iMPACT 17/02/2011 Part 6/7",
+          "url": "https://www.dailymotion.com/video/xh3934",
+          "platform": "dailymotion",
+          "videoId": "xh3934",
+          "origin": "Dailymotion pesquisa",
+          "duration": 724,
+          "scope": "unknown"
+        },
+        {
+          "title": "Tna impact 24-01-08 part 3",
+          "url": "https://www.dailymotion.com/video/x48dx8",
+          "platform": "dailymotion",
+          "videoId": "x48dx8",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1080,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Impact Wrestling - 09-02-2016 - 3",
+          "url": "https://www.dailymotion.com/video/x3rkegr",
+          "platform": "dailymotion",
+          "videoId": "x3rkegr",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1661,
+          "scope": "unknown"
+        },
+        {
+          "title": "Desirulez.net - 12th may 2011 - tna impact - part 3",
+          "url": "https://www.dailymotion.com/video/xiop1j",
+          "platform": "dailymotion",
+          "videoId": "xiop1j",
+          "origin": "Dailymotion pesquisa",
+          "duration": 839,
+          "scope": "unknown"
+        },
+        {
+          "title": "DesiRulez.NET - 3rd March 2011 - TNA Impact - Part 3",
+          "url": "https://www.dailymotion.com/video/xhd2ko",
+          "platform": "dailymotion",
+          "videoId": "xhd2ko",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1114,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Impact - 2/10/2011",
+          "url": "https://www.dailymotion.com/video/xh0b2h",
+          "platform": "dailymotion",
+          "videoId": "xh0b2h",
+          "origin": "Dailymotion pesquisa",
+          "duration": 331,
+          "scope": "unknown"
+        },
+        {
+          "title": "WWE TNA - Impact - 13/01/2011 Part 3",
+          "url": "https://www.dailymotion.com/video/xgk1vy",
+          "platform": "dailymotion",
+          "videoId": "xgk1vy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 673,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Impact 3/24/11 Part 4/6",
+          "url": "https://www.dailymotion.com/video/xhtcxi",
+          "platform": "dailymotion",
+          "videoId": "xhtcxi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 832,
+          "scope": "unknown"
+        },
+        {
+          "title": "02 TNA iMPACT march 9",
+          "url": "https://www.dailymotion.com/video/x1ep04",
+          "platform": "dailymotion",
+          "videoId": "x1ep04",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1073,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA  Global Impact - Next Thursday On SpikeTV",
+          "url": "https://www.dailymotion.com/video/x40d7l",
+          "platform": "dailymotion",
+          "videoId": "x40d7l",
+          "origin": "Dailymotion pesquisa",
+          "duration": 20,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA iMPACT 31 03 2011 PT1",
+          "url": "https://www.dailymotion.com/video/xhwrsc",
+          "platform": "dailymotion",
+          "videoId": "xhwrsc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1080,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA iMPACT 6/01/2011 PT1",
+          "url": "https://www.dailymotion.com/video/xgg94g",
+          "platform": "dailymotion",
+          "videoId": "xgg94g",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1074,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA iMPACT 6/01/2011 PT2",
+          "url": "https://www.dailymotion.com/video/xgg9bc",
+          "platform": "dailymotion",
+          "videoId": "xgg9bc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1074,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA iMPACT 31 03 2011 PT3",
+          "url": "https://www.dailymotion.com/video/xhwsjt",
+          "platform": "dailymotion",
+          "videoId": "xhwsjt",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1080,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA iMPACT 6/01/2011 PT3",
+          "url": "https://www.dailymotion.com/video/xgg9il",
+          "platform": "dailymotion",
+          "videoId": "xgg9il",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1074,
+          "scope": "unknown"
+        }
+      ]
     }
   },
   "dailySearchCursor": {
@@ -69563,189 +69756,10 @@
     "lucha|2016": 5,
     "lucha|2017": 5,
     "lucha|2018": 5,
-    "tna|2003": 0
+    "tna|2003": 0,
+    "tna|2011": 0
   },
   "individualCandidates": [
-    {
-      "title": ">Starr Williams< - DO NOT JUDGE",
-      "url": "https://www.dailymotion.com/video/x29kmix",
-      "platform": "dailymotion",
-      "videoId": "x29kmix",
-      "origin": "Dailymotion pesquisa",
-      "duration": 31,
-      "scope": "unknown"
-    },
-    {
-      "title": "Yoshiaki Fujiwara vs Riki Choshu NJPW 6/9/87",
-      "url": "https://www.dailymotion.com/video/xae7f4",
-      "platform": "dailymotion",
-      "videoId": "xae7f4",
-      "origin": "Dailymotion pesquisa",
-      "duration": 808,
-      "scope": "match"
-    },
-    {
-      "title": "Akira Maeda + Riki Choshu Shoot (NJPW 11.19.1987) - Video Da",
-      "url": "https://www.dailymotion.com/video/x5etjhx",
-      "platform": "dailymotion",
-      "videoId": "x5etjhx",
-      "origin": "Dailymotion pesquisa",
-      "duration": 423,
-      "scope": "unknown"
-    },
-    {
-      "title": "Paul Orndorff vs. Riki Choshu - 4/15/1983 - NJPW",
-      "url": "https://www.dailymotion.com/video/x8zb8v4",
-      "platform": "dailymotion",
-      "videoId": "x8zb8v4",
-      "origin": "Dailymotion pesquisa",
-      "duration": 718,
-      "scope": "match"
-    },
-    {
-      "title": "Riki Chōshū VS The Great Muta, NJPW, 1992, Part 2.",
-      "url": "https://www.dailymotion.com/video/x6d65u",
-      "platform": "dailymotion",
-      "videoId": "x6d65u",
-      "origin": "Dailymotion pesquisa",
-      "duration": 504,
-      "scope": "match"
-    },
-    {
-      "title": "Riki Chōshū VS The Great Muta, NJPW, 1992, Part 1.",
-      "url": "https://www.dailymotion.com/video/x6d5kz",
-      "platform": "dailymotion",
-      "videoId": "x6d5kz",
-      "origin": "Dailymotion pesquisa",
-      "duration": 506,
-      "scope": "match"
-    },
-    {
-      "title": "Riki Choshu vs. Atsushi Onita – No Ropes Barbed Wire Exploding Deathmatch: (7/30/2000) Yokohama Arena",
-      "url": "https://www.dailymotion.com/video/x9m7mqi",
-      "platform": "dailymotion",
-      "videoId": "x9m7mqi",
-      "origin": "Dailymotion pesquisa",
-      "duration": 719,
-      "scope": "match"
-    },
-    {
-      "title": "Choshu Riki vs Onita Atsushi - No rope barbed wire electric explosion death match: (7/30/2000)",
-      "url": "https://www.dailymotion.com/video/x9ef6ka",
-      "platform": "dailymotion",
-      "videoId": "x9ef6ka",
-      "origin": "Dailymotion pesquisa",
-      "duration": 719,
-      "scope": "match"
-    },
-    {
-      "title": "Tatsumi Fujinami, Riki Choshu, Osamu Kido, Hiroshi Hase, Takayuki Iizuka vs Genichiro Tenryu and Ashura Hara, Takashi Ishikawa, Hiromichi Fuyuki, Koki Kitahara (NJPW Fighting Spirit 1993 - Tag 12)",
-      "url": "https://www.dailymotion.com/video/xbdylci",
-      "platform": "dailymotion",
-      "videoId": "xbdylci",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2230,
-      "scope": "match"
-    },
-    {
-      "title": "Riki Choshu & Manabu Nakanishi vs Naoya Ogawa & Kazunari Murakami",
-      "url": "https://www.dailymotion.com/video/x581zzq",
-      "platform": "dailymotion",
-      "videoId": "x581zzq",
-      "origin": "Dailymotion pesquisa",
-      "duration": 819,
-      "scope": "match"
-    },
-    {
-      "title": "Match #03",
-      "url": "https://www.dailymotion.com/video/x8x21j",
-      "platform": "dailymotion",
-      "videoId": "x8x21j",
-      "origin": "Dailymotion pesquisa",
-      "duration": 720,
-      "scope": "unknown"
-    },
-    {
-      "title": "Riki Choshu & Animal Hamaguchi vs. Nikita Koloff & Krusher Khruschev (10/04/1986)",
-      "url": "https://www.dailymotion.com/video/x5whjia",
-      "platform": "dailymotion",
-      "videoId": "x5whjia",
-      "origin": "Dailymotion pesquisa",
-      "duration": 767,
-      "scope": "match"
-    },
-    {
-      "title": "Top  17 Movimientos de Canek \"El Principe Maya\"",
-      "url": "https://www.dailymotion.com/video/x6zkuba",
-      "platform": "dailymotion",
-      "videoId": "x6zkuba",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1473,
-      "scope": "unknown"
-    },
-    {
-      "title": "Heat dome impacts Central US",
-      "url": "https://www.dailymotion.com/video/xarkxua",
-      "platform": "dailymotion",
-      "videoId": "xarkxua",
-      "origin": "Dailymotion pesquisa",
-      "duration": 17,
-      "scope": "unknown"
-    },
-    {
-      "title": "SEC Championship Game 2000 - Georgia Dome",
-      "url": "https://www.dailymotion.com/video/x5bosj",
-      "platform": "dailymotion",
-      "videoId": "x5bosj",
-      "origin": "Dailymotion pesquisa",
-      "duration": 183,
-      "scope": "unknown"
-    },
-    {
-      "title": "Genshin Impact - Kaveh : dôme tissé de sentiments",
-      "url": "https://www.dailymotion.com/video/x8kl03k",
-      "platform": "dailymotion",
-      "videoId": "x8kl03k",
-      "origin": "Dailymotion pesquisa",
-      "duration": 83,
-      "scope": "unknown"
-    },
-    {
-      "title": "Enrique Iglesias - Bailamos (Live) (The Dome 2000)",
-      "url": "https://www.dailymotion.com/video/x377kan",
-      "platform": "dailymotion",
-      "videoId": "x377kan",
-      "origin": "Dailymotion pesquisa",
-      "duration": 231,
-      "scope": "unknown"
-    },
-    {
-      "title": "JA2 20H EMISSION DU 07/04/2000",
-      "url": "https://www.dailymotion.com/video/xfc222",
-      "platform": "dailymotion",
-      "videoId": "xfc222",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2184,
-      "scope": "unknown"
-    },
-    {
-      "title": "Impact : Kadolis, les matelas écoresponsables, par Cyrielle Hariel - 07/04",
-      "url": "https://www.dailymotion.com/video/x80gdft",
-      "platform": "dailymotion",
-      "videoId": "x80gdft",
-      "origin": "Dailymotion pesquisa",
-      "duration": 112,
-      "scope": "unknown"
-    },
-    {
-      "title": "SASHA® - If You Believe (The Dome 2000)",
-      "url": "https://www.dailymotion.com/video/x138zwp",
-      "platform": "dailymotion",
-      "videoId": "x138zwp",
-      "origin": "Dailymotion pesquisa",
-      "duration": 237,
-      "scope": "unknown"
-    },
     {
       "title": "SMART IMPACT - L'invité de SMART IMPACT : Benoît Jaubert (Optic 2000)",
       "url": "https://www.dailymotion.com/video/x8z5zos",
@@ -87565,6 +87579,186 @@
       "origin": "Dailymotion pesquisa",
       "duration": 1255,
       "scope": "match"
+    },
+    {
+      "title": "TNA: \"Global Impact!\" (May 3, 2006)",
+      "url": "https://www.dailymotion.com/video/x5upfb5",
+      "platform": "dailymotion",
+      "videoId": "x5upfb5",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1346,
+      "scope": "unknown"
+    },
+    {
+      "title": "02 TNA iMPACT du 24 mai",
+      "url": "https://www.dailymotion.com/video/x22u1e",
+      "platform": "dailymotion",
+      "videoId": "x22u1e",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1132,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA iMPACT 17/02/2011 Part 2/7",
+      "url": "https://www.dailymotion.com/video/xh38u2",
+      "platform": "dailymotion",
+      "videoId": "xh38u2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 726,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA iMPACT 17/02/2011 Part 1/7",
+      "url": "https://www.dailymotion.com/video/xh38rq",
+      "platform": "dailymotion",
+      "videoId": "xh38rq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 724,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA iMPACT 17/02/2011 Part 7/7",
+      "url": "https://www.dailymotion.com/video/xh396e",
+      "platform": "dailymotion",
+      "videoId": "xh396e",
+      "origin": "Dailymotion pesquisa",
+      "duration": 728,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA iMPACT 17/02/2011 Part 6/7",
+      "url": "https://www.dailymotion.com/video/xh3934",
+      "platform": "dailymotion",
+      "videoId": "xh3934",
+      "origin": "Dailymotion pesquisa",
+      "duration": 724,
+      "scope": "unknown"
+    },
+    {
+      "title": "Tna impact 24-01-08 part 3",
+      "url": "https://www.dailymotion.com/video/x48dx8",
+      "platform": "dailymotion",
+      "videoId": "x48dx8",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1080,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Impact Wrestling - 09-02-2016 - 3",
+      "url": "https://www.dailymotion.com/video/x3rkegr",
+      "platform": "dailymotion",
+      "videoId": "x3rkegr",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1661,
+      "scope": "unknown"
+    },
+    {
+      "title": "Desirulez.net - 12th may 2011 - tna impact - part 3",
+      "url": "https://www.dailymotion.com/video/xiop1j",
+      "platform": "dailymotion",
+      "videoId": "xiop1j",
+      "origin": "Dailymotion pesquisa",
+      "duration": 839,
+      "scope": "unknown"
+    },
+    {
+      "title": "DesiRulez.NET - 3rd March 2011 - TNA Impact - Part 3",
+      "url": "https://www.dailymotion.com/video/xhd2ko",
+      "platform": "dailymotion",
+      "videoId": "xhd2ko",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1114,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Impact - 2/10/2011",
+      "url": "https://www.dailymotion.com/video/xh0b2h",
+      "platform": "dailymotion",
+      "videoId": "xh0b2h",
+      "origin": "Dailymotion pesquisa",
+      "duration": 331,
+      "scope": "unknown"
+    },
+    {
+      "title": "WWE TNA - Impact - 13/01/2011 Part 3",
+      "url": "https://www.dailymotion.com/video/xgk1vy",
+      "platform": "dailymotion",
+      "videoId": "xgk1vy",
+      "origin": "Dailymotion pesquisa",
+      "duration": 673,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Impact 3/24/11 Part 4/6",
+      "url": "https://www.dailymotion.com/video/xhtcxi",
+      "platform": "dailymotion",
+      "videoId": "xhtcxi",
+      "origin": "Dailymotion pesquisa",
+      "duration": 832,
+      "scope": "unknown"
+    },
+    {
+      "title": "02 TNA iMPACT march 9",
+      "url": "https://www.dailymotion.com/video/x1ep04",
+      "platform": "dailymotion",
+      "videoId": "x1ep04",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1073,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA  Global Impact - Next Thursday On SpikeTV",
+      "url": "https://www.dailymotion.com/video/x40d7l",
+      "platform": "dailymotion",
+      "videoId": "x40d7l",
+      "origin": "Dailymotion pesquisa",
+      "duration": 20,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA iMPACT 31 03 2011 PT1",
+      "url": "https://www.dailymotion.com/video/xhwrsc",
+      "platform": "dailymotion",
+      "videoId": "xhwrsc",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1080,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA iMPACT 6/01/2011 PT1",
+      "url": "https://www.dailymotion.com/video/xgg94g",
+      "platform": "dailymotion",
+      "videoId": "xgg94g",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1074,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA iMPACT 6/01/2011 PT2",
+      "url": "https://www.dailymotion.com/video/xgg9bc",
+      "platform": "dailymotion",
+      "videoId": "xgg9bc",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1074,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA iMPACT 31 03 2011 PT3",
+      "url": "https://www.dailymotion.com/video/xhwsjt",
+      "platform": "dailymotion",
+      "videoId": "xhwsjt",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1080,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA iMPACT 6/01/2011 PT3",
+      "url": "https://www.dailymotion.com/video/xgg9il",
+      "platform": "dailymotion",
+      "videoId": "xgg9il",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1074,
+      "scope": "unknown"
     }
   ],
   "enabled": true
