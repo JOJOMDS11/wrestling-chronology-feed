@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-29T07:20:58.448608+00:00",
-  "cursor": 58,
+  "generatedAt": "2026-12-29T17:22:59.869383+00:00",
+  "cursor": 59,
   "done": [
     "lucha|2014",
     "lucha|2015",
@@ -59,14 +59,15 @@
     "roh|2020",
     "roh|2021",
     "roh|2025",
-    "roh|2026"
+    "roh|2026",
+    "tna|2003"
   ],
   "progress": {
-    "processed": 58,
+    "processed": 59,
     "total": 104,
     "lastGroup": [
-      "lucha",
-      "2018"
+      "tna",
+      "2003"
     ]
   },
   "warnings": [],
@@ -4685,11 +4686,32 @@
       "title": "S04E22 · Ultima Lucha Cuatro - Part 2",
       "company": "lucha",
       "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2003-12-31:nwa-tna-ppv-78-best-of-tna-2003-special",
+      "date": "2003-12-31",
+      "title": "NWA-TNA PPV #78: Best of TNA 2003 Special",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2003-12-24:nwa-tna-ppv-77-best-of-the-x-division-in-2003-special",
+      "date": "2003-12-24",
+      "title": "NWA-TNA PPV #77: Best of the X-Division in 2003 Special",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2003-09-10:nwa-tna-ppv-62-one-cent-ppv-special",
+      "date": "2003-09-10",
+      "title": "NWA-TNA PPV #62: One Cent PPV Special",
+      "company": "tna",
+      "candidates": []
     }
   ],
   "references": [],
   "dailyPages": {
-    "njpw_fan": 15,
+    "njpw_fan": 16,
     "SenorLARIATO": 3,
     "lapida_ph": 2,
     "braunnnie": 15
@@ -10148,6 +10170,456 @@
         "videoId": "xagq1r2",
         "origin": "Dailymotion njpw_fan",
         "duration": 1230,
+        "scope": "match"
+      },
+      {
+        "title": "Shuji Ishikawa vs. Daisuke Sekimoto - GHC Hardcore Openweight Championship Decision Match: NOAH Wrestle Magic 2026 (6/15/2026)",
+        "url": "https://www.dailymotion.com/video/xagc1fq",
+        "platform": "dailymotion",
+        "videoId": "xagc1fq",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 976,
+        "scope": "match"
+      },
+      {
+        "title": "HAYATA, Riiita & MAO vs. Rich Port Ayala, Reece Alexios & Danny Duggan - Six Man Tag Team Match: NOAH Wrestle Magic 2026 (6/15/2026)",
+        "url": "https://www.dailymotion.com/video/xagc1fy",
+        "platform": "dailymotion",
+        "videoId": "xagc1fy",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1128,
+        "scope": "match"
+      },
+      {
+        "title": "Ultimo Dragon, The Great Sasuke, Tsubasa, Hayabusa & Alejandro vs. Shuji Kondo, \"brother\" YASSHI, Takuya Sugawara, MAZADA & FUJITA (with NOSAWA Rongai) - TEAM ALEJANDRO vs. TEAM NOSAWA Ten Man Tag Team Match: NOAH Wrestle Magic 2026 (6/15/2026)",
+        "url": "https://www.dailymotion.com/video/xagc1fu",
+        "platform": "dailymotion",
+        "videoId": "xagc1fu",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1228,
+        "scope": "match"
+      },
+      {
+        "title": "Kaito Kiyomiya, Titus Alexander & Archie Cole vs. Zack Sabre Jr., Luis Mante & Chris Brookes - Six Man Tag Team Match: NOAH Wrestle Magic 2026 (6/15/2026)",
+        "url": "https://www.dailymotion.com/video/xagbysq",
+        "platform": "dailymotion",
+        "videoId": "xagbysq",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 2399,
+        "scope": "match"
+      },
+      {
+        "title": "MIRAI vs. Great Sakuya - GHC Women's Championship Decision Match: NOAH Wrestle Magic 2026 (6/15/2026)",
+        "url": "https://www.dailymotion.com/video/xagbysm",
+        "platform": "dailymotion",
+        "videoId": "xagbysm",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1082,
+        "scope": "match"
+      },
+      {
+        "title": "Mei Seira, Starlight Kid & Emma Maishima vs. Maki Itoh, Kian Furusawa & Rian - Six Woman Tag Team Match: STARDOM in KORAKUEN 2026 Jun. (6/14/2026)",
+        "url": "https://www.dailymotion.com/video/xagbyt2",
+        "platform": "dailymotion",
+        "videoId": "xagbyt2",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 993,
+        "scope": "match"
+      },
+      {
+        "title": "Sayaka Kurara vs. Anne Kanaya - Singles Match: STARDOM in KORAKUEN 2026 Jun. (6/14/2026)",
+        "url": "https://www.dailymotion.com/video/xagbysy",
+        "platform": "dailymotion",
+        "videoId": "xagbysy",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1001,
+        "scope": "match"
+      },
+      {
+        "title": "Hanan & Mato Hamabe vs. Saya Iida & HANAKO - Tag Team Match: STARDOM in KORAKUEN 2026 Jun. (6/14/2026)",
+        "url": "https://www.dailymotion.com/video/xagbysu",
+        "platform": "dailymotion",
+        "videoId": "xagbysu",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 896,
+        "scope": "match"
+      },
+      {
+        "title": "Saori Anou, Maika, Fuwa-chan & Utami Hayashishita vs. Natsuko Tora, Konami, Ruaka & Azusa Inaba - Eight Woman Tag Team Match: STARDOM in KORAKUEN 2026 Jun. (6/14/2026)",
+        "url": "https://www.dailymotion.com/video/xagblaq",
+        "platform": "dailymotion",
+        "videoId": "xagblaq",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1070,
+        "scope": "match"
+      },
+      {
+        "title": "Ami Sohrei, Hina & Lady C vs. Natsupoi, Yuna Mizumori & Aya Sakura - Artist of Stardom Championship Match: STARDOM in KORAKUEN 2026 Jun. (6/14/2026)",
+        "url": "https://www.dailymotion.com/video/xagblay",
+        "platform": "dailymotion",
+        "videoId": "xagblay",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 2129,
+        "scope": "match"
+      },
+      {
+        "title": "Ranna Yagami vs. Miku Kano - Future of Stardom Championship Match: STARDOM in KORAKUEN 2026 Jun. (6/14/2026)",
+        "url": "https://www.dailymotion.com/video/xagblam",
+        "platform": "dailymotion",
+        "videoId": "xagblam",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1101,
+        "scope": "match"
+      },
+      {
+        "title": "Syuri, Tomoka Inaba & Sayaka Sayama vs. Itsuki Aoki, Akira Jo & Xena - Six Woman Tag Team Match: STARDOM in KORAKUEN 2026 Jun. (6/14/2026)",
+        "url": "https://www.dailymotion.com/video/xagblai",
+        "platform": "dailymotion",
+        "videoId": "xagblai",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1017,
+        "scope": "match"
+      },
+      {
+        "title": "AZM & Miyu Amasaki vs. Hazuki & Koguma - Goddess of Stardom Championship Match: STARDOM in KORAKUEN 2026 Jun. (6/14/2026)",
+        "url": "https://www.dailymotion.com/video/xagbk0m",
+        "platform": "dailymotion",
+        "videoId": "xagbk0m",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 2074,
+        "scope": "match"
+      },
+      {
+        "title": "Konosuke Takeshita vs. SANADA - NJPW World Television Championship Match: NJPW Dominion in Osaka Jo Hall (6/14/2026)",
+        "url": "https://www.dailymotion.com/video/xafozu2",
+        "platform": "dailymotion",
+        "videoId": "xafozu2",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1495,
+        "scope": "match"
+      },
+      {
+        "title": "Jake Lee vs. El Phantasmo - No Disqualification Match: NJPW Dominion in Osaka Jo Hall (6/14/2026)",
+        "url": "https://www.dailymotion.com/video/xafoyta",
+        "platform": "dailymotion",
+        "videoId": "xafoyta",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 928,
+        "scope": "match"
+      },
+      {
+        "title": "Yuya Uemura & Taichi vs. TMDK (Zack Sabre Jr. & Ryohei Oiwa) - Special Tag Match: NJPW Dominion in Osaka Jo Hall (6/14/2026)",
+        "url": "https://www.dailymotion.com/video/xafoyt6",
+        "platform": "dailymotion",
+        "videoId": "xafoyt6",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1289,
+        "scope": "match"
+      },
+      {
+        "title": "DOUKI vs. YOH - IWGP Junior Heavyweight Championship Match: NJPW Dominion in Osaka Jo Hall (6/14/2026)",
+        "url": "https://www.dailymotion.com/video/xafoxiu",
+        "platform": "dailymotion",
+        "videoId": "xafoxiu",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1865,
+        "scope": "match"
+      },
+      {
+        "title": "Aaron Wolf vs. Ren Narita - NEVER Openweight Championship Match: NJPW Dominion in Osaka Jo Hall (6/14/2026)",
+        "url": "https://www.dailymotion.com/video/xafoy5y",
+        "platform": "dailymotion",
+        "videoId": "xafoy5y",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 979,
+        "scope": "match"
+      },
+      {
+        "title": "Knock Out Brothers (Yuto-Ice & Oskar) vs. United Empire (Great-O-Khan & Henare) - IWGP Tag Team Championship Match: NJPW Dominion in Osaka Jo Hall (6/14/2026)",
+        "url": "https://www.dailymotion.com/video/xafoy5u",
+        "platform": "dailymotion",
+        "videoId": "xafoy5u",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1896,
+        "scope": "match"
+      },
+      {
+        "title": "El Desperado vs. Mistico - Special Singles Match: NJPW Dominion in Osaka Jo Hall (6/14/2026)",
+        "url": "https://www.dailymotion.com/video/xafoy5q",
+        "platform": "dailymotion",
+        "videoId": "xafoy5q",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1471,
+        "scope": "match"
+      },
+      {
+        "title": "Andrade El Idolo vs. Shota Umino vs. Drilla Moloney - IWGP Global Heavyweight Championship 3-Way Match: NJPW Dominion in Osaka Jo Hall (6/14/2026)",
+        "url": "https://www.dailymotion.com/video/xafoxj2",
+        "platform": "dailymotion",
+        "videoId": "xafoxj2",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 2230,
+        "scope": "match"
+      },
+      {
+        "title": "Callum Newman vs. Yota Tsuji - IWGP Heavyweight Championship Match: NJPW Dominion in Osaka Jo Hall (6/14/2026)",
+        "url": "https://www.dailymotion.com/video/xafoxiy",
+        "platform": "dailymotion",
+        "videoId": "xafoxiy",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 2932,
+        "scope": "match"
+      },
+      {
+        "title": "Konosuke Takeshita vs. Super Sasadango Machine - Special Singles Match: NJPW vs DDT Team Yano vs. Team Sasadango Part2 (6/8/2026)",
+        "url": "https://www.dailymotion.com/video/xae2dba",
+        "platform": "dailymotion",
+        "videoId": "xae2dba",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 2066,
+        "scope": "match"
+      },
+      {
+        "title": "Toru Yano vs. Sanshiro Takagi - Weapon Rumble Hell Singles Match: NJPW vs DDT Team Yano vs. Team Sasadango Part2 (6/8/2026)",
+        "url": "https://www.dailymotion.com/video/xae2dbe",
+        "platform": "dailymotion",
+        "videoId": "xae2dbe",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 2097,
+        "scope": "match"
+      },
+      {
+        "title": "Hirooki Goto vs. Danshoku Dino - Special Singles Match: NJPW vs DDT Team Yano vs. Team Sasadango Part2 (6/8/2026)",
+        "url": "https://www.dailymotion.com/video/xae2dbi",
+        "platform": "dailymotion",
+        "videoId": "xae2dbi",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 758,
+        "scope": "match"
+      },
+      {
+        "title": "Hirooki Goto vs. Super Sasadango Machine - If Your Junior Laughs At You, You Lose Death Match: NJPW vs DDT Team Yano vs. Team Sasadango Part2 (6/8/2026)",
+        "url": "https://www.dailymotion.com/video/xae0zfa",
+        "platform": "dailymotion",
+        "videoId": "xae0zfa",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1433,
+        "scope": "match"
+      },
+      {
+        "title": "YOH & Ryusuke Taguchi vs. Antonio Honda & Kazuki Hirata - A Hell Where Only a Tapping Out Can End It Tag Team Match: NJPW vs DDT Team Yano vs. Team Sasadango Part2 (6/8/2026)",
+        "url": "https://www.dailymotion.com/video/xae0xo2",
+        "platform": "dailymotion",
+        "videoId": "xae0xo2",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1602,
+        "scope": "match"
+      },
+      {
+        "title": "Hirooki Goto vs. Danshoku Dino - Special Singles Match: NJPW vs DDT Team Yano vs. Team Sasadango Part2 (6/8/2026)",
+        "url": "https://www.dailymotion.com/video/xae0zf6",
+        "platform": "dailymotion",
+        "videoId": "xae0zf6",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 758,
+        "scope": "match"
+      },
+      {
+        "title": "KUSHIDA & El Desperado vs. Akito & MAO - Fluorescent Lighttubes IPPON Hell Tag Team Match: NJPW vs DDT Team Yano vs. Team Sasadango Part2 (6/8/2026)",
+        "url": "https://www.dailymotion.com/video/xae0xny",
+        "platform": "dailymotion",
+        "videoId": "xae0xny",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1592,
+        "scope": "match"
+      },
+      {
+        "title": "Hinata Kasai vs. Tatsuya Matsumoto - Special Singles Match: NJPW vs DDT Team Yano vs. Team Sasadango Part2 (6/8/2026)",
+        "url": "https://www.dailymotion.com/video/xae0xo6",
+        "platform": "dailymotion",
+        "videoId": "xae0xo6",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 815,
+        "scope": "match"
+      },
+      {
+        "title": "NJPW vs DDT Team Yano vs. Team Sasadango Part2 (6/8/2026)",
+        "url": "https://www.dailymotion.com/video/xae0xnu",
+        "platform": "dailymotion",
+        "videoId": "xae0xnu",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1117,
+        "scope": "match"
+      },
+      {
+        "title": "Kosei Fujita vs. YOH - Best of the Super Jr. 33 Final Match: NJPW Best Of The Super Junior 33 Final (6/7/2026)",
+        "url": "https://www.dailymotion.com/video/xaducga",
+        "platform": "dailymotion",
+        "videoId": "xaducga",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 2919,
+        "scope": "match"
+      },
+      {
+        "title": "Master Wato, Ryusuke Taguchi, Nick Wayne, Valiente Jr. & Daisuke Sasaki vs. Unbound Co. (Taiji Ishimori, Titan, Robbie X, Daiki Nagai & Gedo) - Ten Man Tag Team Match: NJPW Best Of The Super Junior 33 Final (6/7/2026)",
+        "url": "https://www.dailymotion.com/video/xadudpi",
+        "platform": "dailymotion",
+        "videoId": "xadudpi",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1286,
+        "scope": "match"
+      },
+      {
+        "title": "Shota Umino, Jado & El Phantasmo vs. Jake Lee, Francesco Akira & Jakob Austin Young - Six Man Tag Team Match: NJPW Best Of The Super Junior 33 Final (6/7/2026)",
+        "url": "https://www.dailymotion.com/video/xadudpm",
+        "platform": "dailymotion",
+        "videoId": "xadudpm",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1138,
+        "scope": "match"
+      },
+      {
+        "title": "Hirooki Goto, YOSHI-HASHI & Tatsuya Matsumoto vs. Tiger Mask, Masatora Yasuda & Taisei Nakahara - Six Man Tag Team Match: NJPW Best Of The Super Junior 33 Final (6/7/2026)",
+        "url": "https://www.dailymotion.com/video/xadudx2",
+        "platform": "dailymotion",
+        "videoId": "xadudx2",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 875,
+        "scope": "match"
+      },
+      {
+        "title": "Unbound Co. (Yota Tsuji, OSKAR & Yuto-Ice) vs. United Empire (Callum Newman, Great-O-Khan & Zane Jay) - Six Man Tag Team Match: NJPW Best Of The Super Junior 33 Final (6/7/2026)",
+        "url": "https://www.dailymotion.com/video/xaducge",
+        "platform": "dailymotion",
+        "videoId": "xaducge",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1759,
+        "scope": "match"
+      },
+      {
+        "title": "Yuya Uemura, Taichi & KUSHIDA vs. TMDK (Ryohei Oiwa, Robbie Eagles & Hartley Jackson) - Six Man Tag Team Match: NJPW Best Of The Super Junior 33 Final (6/7/2026)",
+        "url": "https://www.dailymotion.com/video/xaduczy",
+        "platform": "dailymotion",
+        "videoId": "xaduczy",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 989,
+        "scope": "match"
+      },
+      {
+        "title": "El Desperado & Hyo vs. HOUSE OF TORTURE (SHO & Yoshinobu Kanemaru) - Tag Team Match: NJPW Best Of The Super Junior 33 Final (6/7/2026)",
+        "url": "https://www.dailymotion.com/video/xadud02",
+        "platform": "dailymotion",
+        "videoId": "xadud02",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1026,
+        "scope": "match"
+      },
+      {
+        "title": "Aaron Wolf, Toru Yano & Jun Kasai vs. HOUSE OF TORTURE (Ren Narita, Yujiro Takahashi & Dick Togo) - Six Man Tag Team Match: NJPW Best Of The Super Junior 33 Final (6/7/2026)",
+        "url": "https://www.dailymotion.com/video/xaducg6",
+        "platform": "dailymotion",
+        "videoId": "xaducg6",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 846,
+        "scope": "match"
+      },
+      {
+        "title": "Yuya Uemura & Masatora Yasuda vs. TMDK (Ryohei Oiwa & Hartley Jackson) - Tag Team Match: NJPW Best Of The Super Junior 33 Day 13 (6/5/2026)",
+        "url": "https://www.dailymotion.com/video/xadg402",
+        "platform": "dailymotion",
+        "videoId": "xadg402",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 873,
+        "scope": "match"
+      },
+      {
+        "title": "Jun Kasai & Nick Wayne vs. Unbound Co. (Titan & Gedo) - Tag Team Match: NJPW Best Of The Super Junior 33 Day 13 (6/5/2026)",
+        "url": "https://www.dailymotion.com/video/xadg406",
+        "platform": "dailymotion",
+        "videoId": "xadg406",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 636,
+        "scope": "match"
+      },
+      {
+        "title": "Tiger Mask & Taisei Nakahara vs. Valiente Jr. & Tatsuya Matsumoto - Tag Team Match: NJPW Best Of The Super Junior 33 Day 13 (6/5/2026)",
+        "url": "https://www.dailymotion.com/video/xadg3zy",
+        "platform": "dailymotion",
+        "videoId": "xadg3zy",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 871,
+        "scope": "match"
+      },
+      {
+        "title": "Unbound Co. (Yota Tsuji, Taiji Ishimori, Robbie X & Daiki Nagai) vs. United Empire (Callum Newman, Francesco Akira, Jakob Austin Young & Zane Jay) - Eight Man Tag Team Match: NJPW Best Of The Super Junior 33 Day 13 (6/5/2026)",
+        "url": "https://www.dailymotion.com/video/xadg34a",
+        "platform": "dailymotion",
+        "videoId": "xadg34a",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1312,
+        "scope": "match"
+      },
+      {
+        "title": "El Desperado & Hyo vs. Daisuke Sasaki & Dick Togo - Tag Team Match: NJPW Best Of The Super Junior 33 Day 13 (6/5/2026)",
+        "url": "https://www.dailymotion.com/video/xadg342",
+        "platform": "dailymotion",
+        "videoId": "xadg342",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 787,
+        "scope": "match"
+      },
+      {
+        "title": "Aaron Wolf, Toru Yano, Ryusuke Taguchi & KUSHIDA vs. HOUSE OF TORTURE (Ren Narita, Yujiro Takahashi, SHO & Yoshinobu Kanemaru) - Eight Man Tag Team Match: NJPW Best Of The Super Junior 33 Day 13 (6/5/2026)",
+        "url": "https://www.dailymotion.com/video/xadg346",
+        "platform": "dailymotion",
+        "videoId": "xadg346",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1001,
+        "scope": "match"
+      },
+      {
+        "title": "Master Wato vs. YOH - Best of the Super Jr. 33 Semifinal Match: NJPW Best Of The Super Junior 33 Day 13 (6/5/2026)",
+        "url": "https://www.dailymotion.com/video/xadg226",
+        "platform": "dailymotion",
+        "videoId": "xadg226",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1563,
+        "scope": "match"
+      },
+      {
+        "title": "Kosei Fujita vs. Robbie Eagles - Best of the Super Jr. 33 Semifinal Match: NJPW Best Of The Super Junior 33 Day 13 (6/5/2026)",
+        "url": "https://www.dailymotion.com/video/xadg22a",
+        "platform": "dailymotion",
+        "videoId": "xadg22a",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1572,
+        "scope": "match"
+      },
+      {
+        "title": "El Desperado vs. Yoshinobu Kanemaru - B Block Tournament Match: NJPW Best Of The Super Junior 33 Day 12 (6/3/2026)",
+        "url": "https://www.dailymotion.com/video/xad8396",
+        "platform": "dailymotion",
+        "videoId": "xad8396",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 625,
+        "scope": "match"
+      },
+      {
+        "title": "Jakob Austin Young vs. SHO - B Block Tournament Match: NJPW Best Of The Super Junior 33 Day 12 (6/3/2026)",
+        "url": "https://www.dailymotion.com/video/xad838y",
+        "platform": "dailymotion",
+        "videoId": "xad838y",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 564,
+        "scope": "match"
+      },
+      {
+        "title": "KUSHIDA vs. Taiji Ishimori - B Block Tournament Match: NJPW Best Of The Sup er Junior 33 Day 12 (6/3/2026)",
+        "url": "https://www.dailymotion.com/video/xad8392",
+        "platform": "dailymotion",
+        "videoId": "xad8392",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 639,
         "scope": "match"
       }
     ],
@@ -22857,7 +23329,7 @@
       }
     ]
   },
-  "profileCursor": 57,
+  "profileCursor": 58,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -68594,6 +69066,444 @@
           "scope": "unknown"
         }
       ]
+    },
+    "TNA NWA-TNA PPV #78: Best of TNA 2003 Special 2003-12-31": {
+      "at": 1798564977.426206,
+      "items": [
+        {
+          "title": "Jeff Jarrett (c) VS AJ Styles (2/2)",
+          "url": "https://www.dailymotion.com/video/x9fzpd",
+          "platform": "dailymotion",
+          "videoId": "x9fzpd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 921,
+          "scope": "match"
+        },
+        {
+          "title": "NWA World Tag Team Titles Match AJ Styles & Jerry Lynn vs Lenny Lane & Bruce 03-07-02",
+          "url": "https://www.dailymotion.com/video/x3bv613",
+          "platform": "dailymotion",
+          "videoId": "x3bv613",
+          "origin": "Dailymotion pesquisa",
+          "duration": 926,
+          "scope": "match"
+        },
+        {
+          "title": "X Division Title Match AJ Styles vs Low Ki 17-07-02",
+          "url": "https://www.dailymotion.com/video/x3bvfx9",
+          "platform": "dailymotion",
+          "videoId": "x3bvfx9",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1019,
+          "scope": "match"
+        },
+        {
+          "title": "NWA World Tag Team Titles Match AJ Styles & Jerry Lynn vs Tempest & Slash 10-07-02",
+          "url": "https://www.dailymotion.com/video/x3bv75r",
+          "platform": "dailymotion",
+          "videoId": "x3bv75r",
+          "origin": "Dailymotion pesquisa",
+          "duration": 939,
+          "scope": "match"
+        },
+        {
+          "title": "NWA World Tag Team Titles Match AJ Styles & Jerry Lynn vs Jimmy Yang & Jorge Estrada",
+          "url": "https://www.dailymotion.com/video/x3cik2g",
+          "platform": "dailymotion",
+          "videoId": "x3cik2g",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1357,
+          "scope": "match"
+        },
+        {
+          "title": "Double Elimination Match for the X Division Title AJ Styles vs Psicosis vs Low Ki vs Jerry Lynn 26-06-02",
+          "url": "https://www.dailymotion.com/video/x3bv0ng",
+          "platform": "dailymotion",
+          "videoId": "x3bv0ng",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1758,
+          "scope": "match"
+        },
+        {
+          "title": "X Division Title Match AJ Styles vs David Young 03-07-02",
+          "url": "https://www.dailymotion.com/video/x3bv4iz",
+          "platform": "dailymotion",
+          "videoId": "x3bv4iz",
+          "origin": "Dailymotion pesquisa",
+          "duration": 706,
+          "scope": "match"
+        },
+        {
+          "title": "Low Ki vs Amazing Red 24-07-02",
+          "url": "https://www.dailymotion.com/video/x3cihsf",
+          "platform": "dailymotion",
+          "videoId": "x3cihsf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 548,
+          "scope": "match"
+        },
+        {
+          "title": "Gauntlet Match for the  NWA World Title 19-06-02",
+          "url": "https://www.dailymotion.com/video/x3bombh",
+          "platform": "dailymotion",
+          "videoId": "x3bombh",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2363,
+          "scope": "unknown"
+        },
+        {
+          "title": "Jeff Jarrett vs. Curt Henning NWA Title",
+          "url": "https://www.dailymotion.com/video/x8t6ps",
+          "platform": "dailymotion",
+          "videoId": "x8t6ps",
+          "origin": "Dailymotion pesquisa",
+          "duration": 796,
+          "scope": "match"
+        },
+        {
+          "title": "Don Callis (Cyrus) explains Ultimate X",
+          "url": "https://www.dailymotion.com/video/x5zpov8",
+          "platform": "dailymotion",
+          "videoId": "x5zpov8",
+          "origin": "Dailymotion pesquisa",
+          "duration": 130,
+          "scope": "unknown"
+        },
+        {
+          "title": "Ken Shamrock vs Malice, NWA TNA PPV #1",
+          "url": "https://www.dailymotion.com/video/x4ki9qy",
+          "platform": "dailymotion",
+          "videoId": "x4ki9qy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 471,
+          "scope": "match"
+        },
+        {
+          "title": "AJ Styles vs Primetime - X Title",
+          "url": "https://www.dailymotion.com/video/xjngh",
+          "platform": "dailymotion",
+          "videoId": "xjngh",
+          "origin": "Dailymotion pesquisa",
+          "duration": 896,
+          "scope": "match"
+        },
+        {
+          "title": "AJ Styles vs. Kid Kash (Street Fight) - TNA",
+          "url": "https://www.dailymotion.com/video/x2rn2e2",
+          "platform": "dailymotion",
+          "videoId": "x2rn2e2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1307,
+          "scope": "match"
+        },
+        {
+          "title": "Low Ki vs Christopher Daniels vs Kid Romeo vs Elix Skipper vs Tony Mamaluke vs Jerry Lynn 03-07-02",
+          "url": "https://www.dailymotion.com/video/x3bv85t",
+          "platform": "dailymotion",
+          "videoId": "x3bv85t",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1456,
+          "scope": "match"
+        },
+        {
+          "title": "K-Krush vs Brian Christopher",
+          "url": "https://www.dailymotion.com/video/xbb7n8",
+          "platform": "dailymotion",
+          "videoId": "xbb7n8",
+          "origin": "Dailymotion pesquisa",
+          "duration": 456,
+          "scope": "match"
+        },
+        {
+          "title": "AJ Styles vs D-Lo Brown - Ladder Match",
+          "url": "https://www.dailymotion.com/video/x4e76z",
+          "platform": "dailymotion",
+          "videoId": "x4e76z",
+          "origin": "Dailymotion pesquisa",
+          "duration": 762,
+          "scope": "match"
+        },
+        {
+          "title": "America's Most Wanted vs. The Naturals (Six Sides of Steel) - TNA 7/21/04",
+          "url": "https://www.dailymotion.com/video/x2vpgw6",
+          "platform": "dailymotion",
+          "videoId": "x2vpgw6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1315,
+          "scope": "match"
+        },
+        {
+          "title": "NWA: TNA - 2002",
+          "url": "https://www.dailymotion.com/video/x48oz5a",
+          "platform": "dailymotion",
+          "videoId": "x48oz5a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 284,
+          "scope": "unknown"
+        },
+        {
+          "title": "Something Else: The TNA One Cent PPV Part 2 of 2",
+          "url": "https://www.dailymotion.com/video/x9qag7w",
+          "platform": "dailymotion",
+          "videoId": "x9qag7w",
+          "origin": "Dailymotion pesquisa",
+          "duration": 6307,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "TNA NWA-TNA PPV #77: Best of the X-Division in 2003 Special 2003-12-24": {
+      "at": 1798564977.426206,
+      "items": [
+        {
+          "title": "AJ Styles vs Jeff Hardy X Division Title Match NWA-TNA PPV 06.23.2004",
+          "url": "https://www.dailymotion.com/video/x8349pj",
+          "platform": "dailymotion",
+          "videoId": "x8349pj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 786,
+          "scope": "match"
+        },
+        {
+          "title": "Jeff Jarrett (c) VS AJ Styles (2/2)",
+          "url": "https://www.dailymotion.com/video/x9fzpd",
+          "platform": "dailymotion",
+          "videoId": "x9fzpd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 921,
+          "scope": "match"
+        },
+        {
+          "title": "Low Ki vs Christopher Daniels vs Kid Romeo vs Elix Skipper vs Tony Mamaluke vs Jerry Lynn 03-07-02",
+          "url": "https://www.dailymotion.com/video/x3bv85t",
+          "platform": "dailymotion",
+          "videoId": "x3bv85t",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1456,
+          "scope": "match"
+        },
+        {
+          "title": "Don Callis (Cyrus) explains Ultimate X",
+          "url": "https://www.dailymotion.com/video/x5zpov8",
+          "platform": "dailymotion",
+          "videoId": "x5zpov8",
+          "origin": "Dailymotion pesquisa",
+          "duration": 130,
+          "scope": "unknown"
+        },
+        {
+          "title": "AJ Styles vs Primetime - X Title",
+          "url": "https://www.dailymotion.com/video/xjngh",
+          "platform": "dailymotion",
+          "videoId": "xjngh",
+          "origin": "Dailymotion pesquisa",
+          "duration": 896,
+          "scope": "match"
+        },
+        {
+          "title": "Something Else: The TNA One Cent PPV Part 2 of 2",
+          "url": "https://www.dailymotion.com/video/x9qag7w",
+          "platform": "dailymotion",
+          "videoId": "x9qag7w",
+          "origin": "Dailymotion pesquisa",
+          "duration": 6307,
+          "scope": "unknown"
+        },
+        {
+          "title": "AJ Styles vs Amazing Red",
+          "url": "https://www.dailymotion.com/video/x5m5ex",
+          "platform": "dailymotion",
+          "videoId": "x5m5ex",
+          "origin": "Dailymotion pesquisa",
+          "duration": 930,
+          "scope": "match"
+        }
+      ]
+    },
+    "TNA NWA-TNA PPV #62: One Cent PPV Special 2003-09-10": {
+      "at": 1798564977.426206,
+      "items": [
+        {
+          "title": "Abyss vs Sabu NWA-TNA PPV 07.21.2004",
+          "url": "https://www.dailymotion.com/video/x83dfac",
+          "platform": "dailymotion",
+          "videoId": "x83dfac",
+          "origin": "Dailymotion pesquisa",
+          "duration": 799,
+          "scope": "match"
+        },
+        {
+          "title": "nwa-tna.06.26.02.ppv.2.vhsrip.xvid-kyr_clip1",
+          "url": "https://www.dailymotion.com/video/xje7qi",
+          "platform": "dailymotion",
+          "videoId": "xje7qi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3149,
+          "scope": "unknown"
+        },
+        {
+          "title": "Raven vs Sabu NWA-TNA PPV 08.04.2004",
+          "url": "https://www.dailymotion.com/video/x84f620",
+          "platform": "dailymotion",
+          "videoId": "x84f620",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1007,
+          "scope": "match"
+        },
+        {
+          "title": "Ken Shamrock vs Malice, NWA TNA PPV #1",
+          "url": "https://www.dailymotion.com/video/x4ki9qy",
+          "platform": "dailymotion",
+          "videoId": "x4ki9qy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 471,
+          "scope": "match"
+        },
+        {
+          "title": "Jeff Hardy Contract Signing NWA-TNA PPV 07.21.2004",
+          "url": "https://www.dailymotion.com/video/x83ez0a",
+          "platform": "dailymotion",
+          "videoId": "x83ez0a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 823,
+          "scope": "unknown"
+        },
+        {
+          "title": "Raven Calls Out Sabu NWA-TNA PPV 07.28.2004",
+          "url": "https://www.dailymotion.com/video/x83t4hf",
+          "platform": "dailymotion",
+          "videoId": "x83t4hf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 561,
+          "scope": "unknown"
+        },
+        {
+          "title": "Abyss vs Sonny Siaki NWA-TNA PPV 08.04.2004",
+          "url": "https://www.dailymotion.com/video/x84fq0h",
+          "platform": "dailymotion",
+          "videoId": "x84fq0h",
+          "origin": "Dailymotion pesquisa",
+          "duration": 818,
+          "scope": "match"
+        },
+        {
+          "title": "Kid Kash vs AJ Styles NWA-TNA PPV 08.04.2004",
+          "url": "https://www.dailymotion.com/video/x84q0fp",
+          "platform": "dailymotion",
+          "videoId": "x84q0fp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1266,
+          "scope": "match"
+        },
+        {
+          "title": "Trinity vs Desire Stretcher Match NWA-TNA PPV 06.23.2004",
+          "url": "https://www.dailymotion.com/video/x82zhar",
+          "platform": "dailymotion",
+          "videoId": "x82zhar",
+          "origin": "Dailymotion pesquisa",
+          "duration": 732,
+          "scope": "match"
+        },
+        {
+          "title": "Monty Brown vs Jeff Hardy NWA-TNA PPV 07.28.2004",
+          "url": "https://www.dailymotion.com/video/x83tp69",
+          "platform": "dailymotion",
+          "videoId": "x83tp69",
+          "origin": "Dailymotion pesquisa",
+          "duration": 953,
+          "scope": "match"
+        },
+        {
+          "title": "David Young vs Mike Posey NWA-TNA PPV 07.28.2004",
+          "url": "https://www.dailymotion.com/video/x83nguj",
+          "platform": "dailymotion",
+          "videoId": "x83nguj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 677,
+          "scope": "match"
+        },
+        {
+          "title": "Something Else: The TNA One Cent PPV Part 2 of 2",
+          "url": "https://www.dailymotion.com/video/x9qag7w",
+          "platform": "dailymotion",
+          "videoId": "x9qag7w",
+          "origin": "Dailymotion pesquisa",
+          "duration": 6307,
+          "scope": "unknown"
+        },
+        {
+          "title": "NWA-TNA 03-09-03 PPV#60 Mad Mikey vs Lazz (part 1)",
+          "url": "https://www.dailymotion.com/video/x8h7do4",
+          "platform": "dailymotion",
+          "videoId": "x8h7do4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 332,
+          "scope": "match"
+        },
+        {
+          "title": "Vince Russo, Dusty Rhodes & Jeff Jarrett Segment NWA-TNA PPV 08.04.2004",
+          "url": "https://www.dailymotion.com/video/x84n3wa",
+          "platform": "dailymotion",
+          "videoId": "x84n3wa",
+          "origin": "Dailymotion pesquisa",
+          "duration": 742,
+          "scope": "unknown"
+        },
+        {
+          "title": "Big Vito & Trinity vs Sonny Siaki & Desire NWA-TNA PPV 07.07.2004",
+          "url": "https://www.dailymotion.com/video/x836vz7",
+          "platform": "dailymotion",
+          "videoId": "x836vz7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 552,
+          "scope": "match"
+        },
+        {
+          "title": "Big Vito vs Pat Kenney Street Fight NWA-TNA PPV 07.21.2004",
+          "url": "https://www.dailymotion.com/video/x839vnq",
+          "platform": "dailymotion",
+          "videoId": "x839vnq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 635,
+          "scope": "match"
+        },
+        {
+          "title": "NWA-TNA PPV #66 - Vampiro & Slash vs. C.M. Punk & Julio Dinero (15.10.2003)",
+          "url": "https://www.dailymotion.com/video/xwvp1s",
+          "platform": "dailymotion",
+          "videoId": "xwvp1s",
+          "origin": "Dailymotion pesquisa",
+          "duration": 392,
+          "scope": "match"
+        },
+        {
+          "title": "AJ Styles vs Jeff Hardy X Division Title Match NWA-TNA PPV 06.23.2004",
+          "url": "https://www.dailymotion.com/video/x8349pj",
+          "platform": "dailymotion",
+          "videoId": "x8349pj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 786,
+          "scope": "match"
+        },
+        {
+          "title": "Michael Shane & Frankie Kazarian vs Jerry Lynn & Chris Sabin NWA-TNA PPV 08.04.2004",
+          "url": "https://www.dailymotion.com/video/x84g88p",
+          "platform": "dailymotion",
+          "videoId": "x84g88p",
+          "origin": "Dailymotion pesquisa",
+          "duration": 667,
+          "scope": "match"
+        },
+        {
+          "title": "The Naturals vs America's Most Wanted Double Ladder Match NWA-TNA PPV 07.14.2004",
+          "url": "https://www.dailymotion.com/video/x838drf",
+          "platform": "dailymotion",
+          "videoId": "x838drf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1255,
+          "scope": "match"
+        }
+      ]
     }
   },
   "dailySearchCursor": {
@@ -68652,288 +69562,10 @@
     "lucha|2015": 5,
     "lucha|2016": 5,
     "lucha|2017": 5,
-    "lucha|2018": 5
+    "lucha|2018": 5,
+    "tna|2003": 0
   },
   "individualCandidates": [
-    {
-      "title": "David Levitas - The Judgement of Creation (2000)",
-      "url": "https://www.dailymotion.com/video/x1zk793",
-      "platform": "dailymotion",
-      "videoId": "x1zk793",
-      "origin": "Dailymotion pesquisa",
-      "duration": 87,
-      "scope": "unknown"
-    },
-    {
-      "title": "WWF Judgement Day 2000 Matchcard",
-      "url": "https://www.dailymotion.com/video/xvcl22",
-      "platform": "dailymotion",
-      "videoId": "xvcl22",
-      "origin": "Dailymotion pesquisa",
-      "duration": 51,
-      "scope": "unknown"
-    },
-    {
-      "title": "triple h vs the rock judgement day 2000",
-      "url": "https://www.dailymotion.com/video/xzv2g",
-      "platform": "dailymotion",
-      "videoId": "xzv2g",
-      "origin": "Dailymotion pesquisa",
-      "duration": 4172,
-      "scope": "match"
-    },
-    {
-      "title": "WWF Judgement Day 2000- Undertaker returns",
-      "url": "https://www.dailymotion.com/video/x519kv",
-      "platform": "dailymotion",
-      "videoId": "x519kv",
-      "origin": "Dailymotion pesquisa",
-      "duration": 152,
-      "scope": "unknown"
-    },
-    {
-      "title": "Judgement Day 2000 - Wrap Up Show",
-      "url": "https://www.dailymotion.com/video/x36s5jo",
-      "platform": "dailymotion",
-      "videoId": "x36s5jo",
-      "origin": "Dailymotion pesquisa",
-      "duration": 391,
-      "scope": "unknown"
-    },
-    {
-      "title": "Judgement Day 2000 HHH vs Rock Finale",
-      "url": "https://www.dailymotion.com/video/x1wnc2",
-      "platform": "dailymotion",
-      "videoId": "x1wnc2",
-      "origin": "Dailymotion pesquisa",
-      "duration": 271,
-      "scope": "match"
-    },
-    {
-      "title": "2000-05-21 - WWF Judgement Day - HHH vs The Rock",
-      "url": "https://www.dailymotion.com/video/x23i72",
-      "platform": "dailymotion",
-      "videoId": "x23i72",
-      "origin": "Dailymotion pesquisa",
-      "duration": 152,
-      "scope": "match"
-    },
-    {
-      "title": "Headlines 2000 2nd July 2018",
-      "url": "https://www.dailymotion.com/video/x6neth6",
-      "platform": "dailymotion",
-      "videoId": "x6neth6",
-      "origin": "Dailymotion pesquisa",
-      "duration": 71,
-      "scope": "unknown"
-    },
-    {
-      "title": "Headlines 2000 2nd June 2018",
-      "url": "https://www.dailymotion.com/video/x6kwg8a",
-      "platform": "dailymotion",
-      "videoId": "x6kwg8a",
-      "origin": "Dailymotion pesquisa",
-      "duration": 99,
-      "scope": "unknown"
-    },
-    {
-      "title": "Headlines 2000 2nd August 2018",
-      "url": "https://www.dailymotion.com/video/x6r7xan",
-      "platform": "dailymotion",
-      "videoId": "x6r7xan",
-      "origin": "Dailymotion pesquisa",
-      "duration": 87,
-      "scope": "unknown"
-    },
-    {
-      "title": "2nd Advocate Talks On Court Judgement For Aryan Khan",
-      "url": "https://www.dailymotion.com/video/x84oe69",
-      "platform": "dailymotion",
-      "videoId": "x84oe69",
-      "origin": "Dailymotion pesquisa",
-      "duration": 260,
-      "scope": "unknown"
-    },
-    {
-      "title": "Arsenal v Bayern Munich Champions League 2nd Group Stage 05-12-2000",
-      "url": "https://www.dailymotion.com/video/xc0s6i2",
-      "platform": "dailymotion",
-      "videoId": "xc0s6i2",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1274,
-      "scope": "unknown"
-    },
-    {
-      "title": "Headlines | ARYNews | 2000 | 2nd July 2019",
-      "url": "https://www.dailymotion.com/video/x7cd0kl",
-      "platform": "dailymotion",
-      "videoId": "x7cd0kl",
-      "origin": "Dailymotion pesquisa",
-      "duration": 74,
-      "scope": "unknown"
-    },
-    {
-      "title": "Arsenal vs Barcelona 2000 2nd half",
-      "url": "https://www.dailymotion.com/video/x23ej9s",
-      "platform": "dailymotion",
-      "videoId": "x23ej9s",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2899,
-      "scope": "match"
-    },
-    {
-      "title": "Abertura: Jornal do Amazonas (2000-09)",
-      "url": "https://www.dailymotion.com/video/x8pjvbj",
-      "platform": "dailymotion",
-      "videoId": "x8pjvbj",
-      "origin": "Dailymotion pesquisa",
-      "duration": 9,
-      "scope": "unknown"
-    },
-    {
-      "title": "JA2 20H EMISSION DU 10/09/2000",
-      "url": "https://www.dailymotion.com/video/xfcsgs",
-      "platform": "dailymotion",
-      "videoId": "xfcsgs",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2186,
-      "scope": "unknown"
-    },
-    {
-      "title": "Morocco judge stands abuse trial  - 10 Nov 09",
-      "url": "https://www.dailymotion.com/video/xr6m8k",
-      "platform": "dailymotion",
-      "videoId": "xr6m8k",
-      "origin": "Dailymotion pesquisa",
-      "duration": 128,
-      "scope": "unknown"
-    },
-    {
-      "title": "Globo saindo do ar em 09/07/2000",
-      "url": "https://www.dailymotion.com/video/x3ji6nj",
-      "platform": "dailymotion",
-      "videoId": "x3ji6nj",
-      "origin": "Dailymotion pesquisa",
-      "duration": 145,
-      "scope": "unknown"
-    },
-    {
-      "title": "dominique Pivain - Le juste Prix 10/09/2000",
-      "url": "https://www.dailymotion.com/video/xsb6j0",
-      "platform": "dailymotion",
-      "videoId": "xsb6j0",
-      "origin": "Dailymotion pesquisa",
-      "duration": 29,
-      "scope": "unknown"
-    },
-    {
-      "title": "2000 Tattoos But Dont Judge Me",
-      "url": "https://www.dailymotion.com/video/x6ci446",
-      "platform": "dailymotion",
-      "videoId": "x6ci446",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2655,
-      "scope": "unknown"
-    },
-    {
-      "title": "Linda McMahon Talks To Mick Foley [2000-10-09]",
-      "url": "https://www.dailymotion.com/video/x84lrqj",
-      "platform": "dailymotion",
-      "videoId": "x84lrqj",
-      "origin": "Dailymotion pesquisa",
-      "duration": 95,
-      "scope": "unknown"
-    },
-    {
-      "title": "DO NOT JUDGE ME",
-      "url": "https://www.dailymotion.com/video/x51lyx",
-      "platform": "dailymotion",
-      "videoId": "x51lyx",
-      "origin": "Dailymotion pesquisa",
-      "duration": 359,
-      "scope": "unknown"
-    },
-    {
-      "title": "10-10-2000 Commercials",
-      "url": "https://www.dailymotion.com/video/x4s0frj",
-      "platform": "dailymotion",
-      "videoId": "x4s0frj",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2773,
-      "scope": "unknown"
-    },
-    {
-      "title": "[Showbuckle] How NJPW Does Long-Term Storytelling",
-      "url": "https://www.dailymotion.com/video/x9dv0o4",
-      "platform": "dailymotion",
-      "videoId": "x9dv0o4",
-      "origin": "Dailymotion pesquisa",
-      "duration": 395,
-      "scope": "unknown"
-    },
-    {
-      "title": "THE WRESTLING ENTHUSIAST 10: NJPW WRESTLEKINGDOM 10 2016",
-      "url": "https://www.dailymotion.com/video/x3qtjxv",
-      "platform": "dailymotion",
-      "videoId": "x3qtjxv",
-      "origin": "Dailymotion pesquisa",
-      "duration": 882,
-      "scope": "unknown"
-    },
-    {
-      "title": "judge dredd - 09 - playing god",
-      "url": "https://www.dailymotion.com/video/x94i7vm",
-      "platform": "dailymotion",
-      "videoId": "x94i7vm",
-      "origin": "Dailymotion pesquisa",
-      "duration": 164,
-      "scope": "unknown"
-    },
-    {
-      "title": "2000 AD Pat Mills Interview - Judge Dredd Movies",
-      "url": "https://www.dailymotion.com/video/x72cya8",
-      "platform": "dailymotion",
-      "videoId": "x72cya8",
-      "origin": "Dailymotion pesquisa",
-      "duration": 483,
-      "scope": "unknown"
-    },
-    {
-      "title": "PBS Kids 2000 Program Break (TPT2) (10-10-2000)",
-      "url": "https://www.dailymotion.com/video/x8ki7ah",
-      "platform": "dailymotion",
-      "videoId": "x8ki7ah",
-      "origin": "Dailymotion pesquisa",
-      "duration": 173,
-      "scope": "unknown"
-    },
-    {
-      "title": "Mirage 2000-10",
-      "url": "https://www.dailymotion.com/video/x2xy3p",
-      "platform": "dailymotion",
-      "videoId": "x2xy3p",
-      "origin": "Dailymotion pesquisa",
-      "duration": 194,
-      "scope": "unknown"
-    },
-    {
-      "title": "Judges perform 10-1",
-      "url": "https://www.dailymotion.com/video/x4vp0xq",
-      "platform": "dailymotion",
-      "videoId": "x4vp0xq",
-      "origin": "Dailymotion pesquisa",
-      "duration": 371,
-      "scope": "unknown"
-    },
-    {
-      "title": "Aquarela do brasil(2000)",
-      "url": "https://www.dailymotion.com/video/xyv033",
-      "platform": "dailymotion",
-      "videoId": "xyv033",
-      "origin": "Dailymotion pesquisa",
-      "duration": 299,
-      "scope": "unknown"
-    },
     {
       "title": ">Starr Williams< - DO NOT JUDGE",
       "url": "https://www.dailymotion.com/video/x29kmix",
@@ -76945,84 +77577,12 @@
       "scope": "match"
     },
     {
-      "title": "Konosuke Takeshita vs. Super Sasadango Machine - Special Singles Match: NJPW vs DDT Team Yano vs. Team Sasadango Part2 (6/8/2026)",
-      "url": "https://www.dailymotion.com/video/xae2dba",
-      "platform": "dailymotion",
-      "videoId": "xae2dba",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2066,
-      "scope": "match"
-    },
-    {
-      "title": "NJPW vs DDT Team Yano vs. Team Sasadango Part2 (6/8/2026)",
-      "url": "https://www.dailymotion.com/video/xae0xnu",
-      "platform": "dailymotion",
-      "videoId": "xae0xnu",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1117,
-      "scope": "match"
-    },
-    {
-      "title": "Toru Yano vs. Sanshiro Takagi - Weapon Rumble Hell Singles Match: NJPW vs DDT Team Yano vs. Team Sasadango Part2 (6/8/2026)",
-      "url": "https://www.dailymotion.com/video/xae2dbe",
-      "platform": "dailymotion",
-      "videoId": "xae2dbe",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2097,
-      "scope": "match"
-    },
-    {
-      "title": "Hirooki Goto vs. Super Sasadango Machine - If Your Junior Laughs At You, You Lose Death Match: NJPW vs DDT Team Yano vs. Team Sasadango Part2 (6/8/2026)",
-      "url": "https://www.dailymotion.com/video/xae0zfa",
-      "platform": "dailymotion",
-      "videoId": "xae0zfa",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1433,
-      "scope": "match"
-    },
-    {
-      "title": "Hinata Kasai vs. Tatsuya Matsumoto - Special Singles Match: NJPW vs DDT Team Yano vs. Team Sasadango Part2 (6/8/2026)",
-      "url": "https://www.dailymotion.com/video/xae0xo6",
-      "platform": "dailymotion",
-      "videoId": "xae0xo6",
-      "origin": "Dailymotion pesquisa",
-      "duration": 815,
-      "scope": "match"
-    },
-    {
-      "title": "Hirooki Goto vs. Danshoku Dino - Special Singles Match: NJPW vs DDT Team Yano vs. Team Sasadango Part2 (6/8/2026)",
-      "url": "https://www.dailymotion.com/video/xae0zf6",
-      "platform": "dailymotion",
-      "videoId": "xae0zf6",
-      "origin": "Dailymotion pesquisa",
-      "duration": 758,
-      "scope": "match"
-    },
-    {
-      "title": "Hirooki Goto vs. Danshoku Dino - Special Singles Match: NJPW vs DDT Team Yano vs. Team Sasadango Part2 (6/8/2026)",
-      "url": "https://www.dailymotion.com/video/xae2dbi",
-      "platform": "dailymotion",
-      "videoId": "xae2dbi",
-      "origin": "Dailymotion pesquisa",
-      "duration": 758,
-      "scope": "match"
-    },
-    {
       "title": "Oleg Boltin & Toru Yano vs. Tetsuya Matsumoto & Zane Jay: NJPW Super Junior Tag League 2025 Day 3 (10/25/2025）",
       "url": "https://www.dailymotion.com/video/x9snvy2",
       "platform": "dailymotion",
       "videoId": "x9snvy2",
       "origin": "Dailymotion pesquisa",
       "duration": 702,
-      "scope": "match"
-    },
-    {
-      "title": "KUSHIDA & El Desperado vs. Akito & MAO - Fluorescent Lighttubes IPPON Hell Tag Team Match: NJPW vs DDT Team Yano vs. Team Sasadango Part2 (6/8/2026)",
-      "url": "https://www.dailymotion.com/video/xae0xny",
-      "platform": "dailymotion",
-      "videoId": "xae0xny",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1592,
       "scope": "match"
     },
     {
@@ -86654,6 +87214,357 @@
       "origin": "Dailymotion pesquisa",
       "duration": 1720,
       "scope": "unknown"
+    },
+    {
+      "title": "Jeff Jarrett (c) VS AJ Styles (2/2)",
+      "url": "https://www.dailymotion.com/video/x9fzpd",
+      "platform": "dailymotion",
+      "videoId": "x9fzpd",
+      "origin": "Dailymotion pesquisa",
+      "duration": 921,
+      "scope": "match"
+    },
+    {
+      "title": "NWA World Tag Team Titles Match AJ Styles & Jerry Lynn vs Lenny Lane & Bruce 03-07-02",
+      "url": "https://www.dailymotion.com/video/x3bv613",
+      "platform": "dailymotion",
+      "videoId": "x3bv613",
+      "origin": "Dailymotion pesquisa",
+      "duration": 926,
+      "scope": "match"
+    },
+    {
+      "title": "X Division Title Match AJ Styles vs Low Ki 17-07-02",
+      "url": "https://www.dailymotion.com/video/x3bvfx9",
+      "platform": "dailymotion",
+      "videoId": "x3bvfx9",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1019,
+      "scope": "match"
+    },
+    {
+      "title": "NWA World Tag Team Titles Match AJ Styles & Jerry Lynn vs Tempest & Slash 10-07-02",
+      "url": "https://www.dailymotion.com/video/x3bv75r",
+      "platform": "dailymotion",
+      "videoId": "x3bv75r",
+      "origin": "Dailymotion pesquisa",
+      "duration": 939,
+      "scope": "match"
+    },
+    {
+      "title": "NWA World Tag Team Titles Match AJ Styles & Jerry Lynn vs Jimmy Yang & Jorge Estrada",
+      "url": "https://www.dailymotion.com/video/x3cik2g",
+      "platform": "dailymotion",
+      "videoId": "x3cik2g",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1357,
+      "scope": "match"
+    },
+    {
+      "title": "Double Elimination Match for the X Division Title AJ Styles vs Psicosis vs Low Ki vs Jerry Lynn 26-06-02",
+      "url": "https://www.dailymotion.com/video/x3bv0ng",
+      "platform": "dailymotion",
+      "videoId": "x3bv0ng",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1758,
+      "scope": "match"
+    },
+    {
+      "title": "X Division Title Match AJ Styles vs David Young 03-07-02",
+      "url": "https://www.dailymotion.com/video/x3bv4iz",
+      "platform": "dailymotion",
+      "videoId": "x3bv4iz",
+      "origin": "Dailymotion pesquisa",
+      "duration": 706,
+      "scope": "match"
+    },
+    {
+      "title": "Low Ki vs Amazing Red 24-07-02",
+      "url": "https://www.dailymotion.com/video/x3cihsf",
+      "platform": "dailymotion",
+      "videoId": "x3cihsf",
+      "origin": "Dailymotion pesquisa",
+      "duration": 548,
+      "scope": "match"
+    },
+    {
+      "title": "Gauntlet Match for the  NWA World Title 19-06-02",
+      "url": "https://www.dailymotion.com/video/x3bombh",
+      "platform": "dailymotion",
+      "videoId": "x3bombh",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2363,
+      "scope": "unknown"
+    },
+    {
+      "title": "Jeff Jarrett vs. Curt Henning NWA Title",
+      "url": "https://www.dailymotion.com/video/x8t6ps",
+      "platform": "dailymotion",
+      "videoId": "x8t6ps",
+      "origin": "Dailymotion pesquisa",
+      "duration": 796,
+      "scope": "match"
+    },
+    {
+      "title": "Don Callis (Cyrus) explains Ultimate X",
+      "url": "https://www.dailymotion.com/video/x5zpov8",
+      "platform": "dailymotion",
+      "videoId": "x5zpov8",
+      "origin": "Dailymotion pesquisa",
+      "duration": 130,
+      "scope": "unknown"
+    },
+    {
+      "title": "Ken Shamrock vs Malice, NWA TNA PPV #1",
+      "url": "https://www.dailymotion.com/video/x4ki9qy",
+      "platform": "dailymotion",
+      "videoId": "x4ki9qy",
+      "origin": "Dailymotion pesquisa",
+      "duration": 471,
+      "scope": "match"
+    },
+    {
+      "title": "AJ Styles vs Primetime - X Title",
+      "url": "https://www.dailymotion.com/video/xjngh",
+      "platform": "dailymotion",
+      "videoId": "xjngh",
+      "origin": "Dailymotion pesquisa",
+      "duration": 896,
+      "scope": "match"
+    },
+    {
+      "title": "AJ Styles vs. Kid Kash (Street Fight) - TNA",
+      "url": "https://www.dailymotion.com/video/x2rn2e2",
+      "platform": "dailymotion",
+      "videoId": "x2rn2e2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1307,
+      "scope": "match"
+    },
+    {
+      "title": "Low Ki vs Christopher Daniels vs Kid Romeo vs Elix Skipper vs Tony Mamaluke vs Jerry Lynn 03-07-02",
+      "url": "https://www.dailymotion.com/video/x3bv85t",
+      "platform": "dailymotion",
+      "videoId": "x3bv85t",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1456,
+      "scope": "match"
+    },
+    {
+      "title": "K-Krush vs Brian Christopher",
+      "url": "https://www.dailymotion.com/video/xbb7n8",
+      "platform": "dailymotion",
+      "videoId": "xbb7n8",
+      "origin": "Dailymotion pesquisa",
+      "duration": 456,
+      "scope": "match"
+    },
+    {
+      "title": "AJ Styles vs D-Lo Brown - Ladder Match",
+      "url": "https://www.dailymotion.com/video/x4e76z",
+      "platform": "dailymotion",
+      "videoId": "x4e76z",
+      "origin": "Dailymotion pesquisa",
+      "duration": 762,
+      "scope": "match"
+    },
+    {
+      "title": "America's Most Wanted vs. The Naturals (Six Sides of Steel) - TNA 7/21/04",
+      "url": "https://www.dailymotion.com/video/x2vpgw6",
+      "platform": "dailymotion",
+      "videoId": "x2vpgw6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1315,
+      "scope": "match"
+    },
+    {
+      "title": "NWA: TNA - 2002",
+      "url": "https://www.dailymotion.com/video/x48oz5a",
+      "platform": "dailymotion",
+      "videoId": "x48oz5a",
+      "origin": "Dailymotion pesquisa",
+      "duration": 284,
+      "scope": "unknown"
+    },
+    {
+      "title": "Something Else: The TNA One Cent PPV Part 2 of 2",
+      "url": "https://www.dailymotion.com/video/x9qag7w",
+      "platform": "dailymotion",
+      "videoId": "x9qag7w",
+      "origin": "Dailymotion pesquisa",
+      "duration": 6307,
+      "scope": "unknown"
+    },
+    {
+      "title": "AJ Styles vs Jeff Hardy X Division Title Match NWA-TNA PPV 06.23.2004",
+      "url": "https://www.dailymotion.com/video/x8349pj",
+      "platform": "dailymotion",
+      "videoId": "x8349pj",
+      "origin": "Dailymotion pesquisa",
+      "duration": 786,
+      "scope": "match"
+    },
+    {
+      "title": "AJ Styles vs Amazing Red",
+      "url": "https://www.dailymotion.com/video/x5m5ex",
+      "platform": "dailymotion",
+      "videoId": "x5m5ex",
+      "origin": "Dailymotion pesquisa",
+      "duration": 930,
+      "scope": "match"
+    },
+    {
+      "title": "Abyss vs Sabu NWA-TNA PPV 07.21.2004",
+      "url": "https://www.dailymotion.com/video/x83dfac",
+      "platform": "dailymotion",
+      "videoId": "x83dfac",
+      "origin": "Dailymotion pesquisa",
+      "duration": 799,
+      "scope": "match"
+    },
+    {
+      "title": "nwa-tna.06.26.02.ppv.2.vhsrip.xvid-kyr_clip1",
+      "url": "https://www.dailymotion.com/video/xje7qi",
+      "platform": "dailymotion",
+      "videoId": "xje7qi",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3149,
+      "scope": "unknown"
+    },
+    {
+      "title": "Raven vs Sabu NWA-TNA PPV 08.04.2004",
+      "url": "https://www.dailymotion.com/video/x84f620",
+      "platform": "dailymotion",
+      "videoId": "x84f620",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1007,
+      "scope": "match"
+    },
+    {
+      "title": "Jeff Hardy Contract Signing NWA-TNA PPV 07.21.2004",
+      "url": "https://www.dailymotion.com/video/x83ez0a",
+      "platform": "dailymotion",
+      "videoId": "x83ez0a",
+      "origin": "Dailymotion pesquisa",
+      "duration": 823,
+      "scope": "unknown"
+    },
+    {
+      "title": "Raven Calls Out Sabu NWA-TNA PPV 07.28.2004",
+      "url": "https://www.dailymotion.com/video/x83t4hf",
+      "platform": "dailymotion",
+      "videoId": "x83t4hf",
+      "origin": "Dailymotion pesquisa",
+      "duration": 561,
+      "scope": "unknown"
+    },
+    {
+      "title": "Abyss vs Sonny Siaki NWA-TNA PPV 08.04.2004",
+      "url": "https://www.dailymotion.com/video/x84fq0h",
+      "platform": "dailymotion",
+      "videoId": "x84fq0h",
+      "origin": "Dailymotion pesquisa",
+      "duration": 818,
+      "scope": "match"
+    },
+    {
+      "title": "Kid Kash vs AJ Styles NWA-TNA PPV 08.04.2004",
+      "url": "https://www.dailymotion.com/video/x84q0fp",
+      "platform": "dailymotion",
+      "videoId": "x84q0fp",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1266,
+      "scope": "match"
+    },
+    {
+      "title": "Trinity vs Desire Stretcher Match NWA-TNA PPV 06.23.2004",
+      "url": "https://www.dailymotion.com/video/x82zhar",
+      "platform": "dailymotion",
+      "videoId": "x82zhar",
+      "origin": "Dailymotion pesquisa",
+      "duration": 732,
+      "scope": "match"
+    },
+    {
+      "title": "Monty Brown vs Jeff Hardy NWA-TNA PPV 07.28.2004",
+      "url": "https://www.dailymotion.com/video/x83tp69",
+      "platform": "dailymotion",
+      "videoId": "x83tp69",
+      "origin": "Dailymotion pesquisa",
+      "duration": 953,
+      "scope": "match"
+    },
+    {
+      "title": "David Young vs Mike Posey NWA-TNA PPV 07.28.2004",
+      "url": "https://www.dailymotion.com/video/x83nguj",
+      "platform": "dailymotion",
+      "videoId": "x83nguj",
+      "origin": "Dailymotion pesquisa",
+      "duration": 677,
+      "scope": "match"
+    },
+    {
+      "title": "NWA-TNA 03-09-03 PPV#60 Mad Mikey vs Lazz (part 1)",
+      "url": "https://www.dailymotion.com/video/x8h7do4",
+      "platform": "dailymotion",
+      "videoId": "x8h7do4",
+      "origin": "Dailymotion pesquisa",
+      "duration": 332,
+      "scope": "match"
+    },
+    {
+      "title": "Vince Russo, Dusty Rhodes & Jeff Jarrett Segment NWA-TNA PPV 08.04.2004",
+      "url": "https://www.dailymotion.com/video/x84n3wa",
+      "platform": "dailymotion",
+      "videoId": "x84n3wa",
+      "origin": "Dailymotion pesquisa",
+      "duration": 742,
+      "scope": "unknown"
+    },
+    {
+      "title": "Big Vito & Trinity vs Sonny Siaki & Desire NWA-TNA PPV 07.07.2004",
+      "url": "https://www.dailymotion.com/video/x836vz7",
+      "platform": "dailymotion",
+      "videoId": "x836vz7",
+      "origin": "Dailymotion pesquisa",
+      "duration": 552,
+      "scope": "match"
+    },
+    {
+      "title": "Big Vito vs Pat Kenney Street Fight NWA-TNA PPV 07.21.2004",
+      "url": "https://www.dailymotion.com/video/x839vnq",
+      "platform": "dailymotion",
+      "videoId": "x839vnq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 635,
+      "scope": "match"
+    },
+    {
+      "title": "NWA-TNA PPV #66 - Vampiro & Slash vs. C.M. Punk & Julio Dinero (15.10.2003)",
+      "url": "https://www.dailymotion.com/video/xwvp1s",
+      "platform": "dailymotion",
+      "videoId": "xwvp1s",
+      "origin": "Dailymotion pesquisa",
+      "duration": 392,
+      "scope": "match"
+    },
+    {
+      "title": "Michael Shane & Frankie Kazarian vs Jerry Lynn & Chris Sabin NWA-TNA PPV 08.04.2004",
+      "url": "https://www.dailymotion.com/video/x84g88p",
+      "platform": "dailymotion",
+      "videoId": "x84g88p",
+      "origin": "Dailymotion pesquisa",
+      "duration": 667,
+      "scope": "match"
+    },
+    {
+      "title": "The Naturals vs America's Most Wanted Double Ladder Match NWA-TNA PPV 07.14.2004",
+      "url": "https://www.dailymotion.com/video/x838drf",
+      "platform": "dailymotion",
+      "videoId": "x838drf",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1255,
+      "scope": "match"
     }
   ],
   "enabled": true
