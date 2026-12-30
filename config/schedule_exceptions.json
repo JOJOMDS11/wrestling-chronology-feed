@@ -1277,6 +1277,18 @@
       "provisional": false,
       "sources": [],
       "status": "awaiting_video"
+    },
+    {
+      "id": "auto:wwe:2026-12-29:nxt",
+      "company": "wwe",
+      "date": "2026-12-29",
+      "year": 2026,
+      "title": "WWE NXT",
+      "show": "NXT",
+      "official_url": "https://www.wwe.com/shows/wwenxt/2026-12-29",
+      "provisional": false,
+      "sources": [],
+      "status": "awaiting_video"
     }
   ],
   "suppressedForecasts": [
