@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-29T23:45:13.547310+00:00",
-  "cursor": 60,
+  "generatedAt": "2026-12-30T06:45:36.290543+00:00",
+  "cursor": 61,
   "done": [
     "lucha|2014",
     "lucha|2015",
@@ -61,14 +61,15 @@
     "roh|2025",
     "roh|2026",
     "tna|2003",
-    "tna|2011"
+    "tna|2011",
+    "tna|2013"
   ],
   "progress": {
-    "processed": 60,
+    "processed": 61,
     "total": 104,
     "lastGroup": [
       "tna",
-      "2011"
+      "2013"
     ]
   },
   "warnings": [],
@@ -4715,13 +4716,48 @@
       "title": "Global Impact 3",
       "company": "tna",
       "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2013-12-06:world-cup",
+      "date": "2013-12-06",
+      "title": "World Cup",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2013-11-01:tournament-of-champions",
+      "date": "2013-11-01",
+      "title": "Tournament of Champions",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2013-09-06:knockouts-knockdown",
+      "date": "2013-09-06",
+      "title": "Knockouts Knockdown",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2013-08-02:10-reunion",
+      "date": "2013-08-02",
+      "title": "10 Reunion",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2013-07-05:hardcore-justice-2",
+      "date": "2013-07-05",
+      "title": "Hardcore Justice 2",
+      "company": "tna",
+      "candidates": []
     }
   ],
   "references": [],
   "dailyPages": {
     "njpw_fan": 16,
     "SenorLARIATO": 4,
-    "lapida_ph": 2,
+    "lapida_ph": 3,
     "braunnnie": 15
   },
   "dailyCache": {
@@ -23337,7 +23373,7 @@
       }
     ]
   },
-  "profileCursor": 59,
+  "profileCursor": 60,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -69697,6 +69733,913 @@
           "scope": "unknown"
         }
       ]
+    },
+    "TNA World Cup 2013-12-06": {
+      "at": 1798613131.83175,
+      "items": [
+        {
+          "title": "Catch TNA - World Cup 2016",
+          "url": "https://www.dailymotion.com/video/x4md1fc",
+          "platform": "dailymotion",
+          "videoId": "x4md1fc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 30,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Xplosion June 12, 2013",
+          "url": "https://www.dailymotion.com/video/x10vg51",
+          "platform": "dailymotion",
+          "videoId": "x10vg51",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2920,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA iMPACT One Night Only WORLD CUP (Dec 10th, 2013) Part 5",
+          "url": "https://www.dailymotion.com/video/x19et0d",
+          "platform": "dailymotion",
+          "videoId": "x19et0d",
+          "origin": "Dailymotion pesquisa",
+          "duration": 895,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA iMPACT One Night Only WORLD CUP (Dec 10th, 2013) Part 9",
+          "url": "https://www.dailymotion.com/video/x19id2r",
+          "platform": "dailymotion",
+          "videoId": "x19id2r",
+          "origin": "Dailymotion pesquisa",
+          "duration": 976,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA iMPACT One Night Only WORLD CUP (Dec 10th, 2013) Part 3",
+          "url": "https://www.dailymotion.com/video/x19cq8m",
+          "platform": "dailymotion",
+          "videoId": "x19cq8m",
+          "origin": "Dailymotion pesquisa",
+          "duration": 976,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA iMPACT One Night Only WORLD CUP (Dec 10th, 2013) Part 7",
+          "url": "https://www.dailymotion.com/video/x19ibfi",
+          "platform": "dailymotion",
+          "videoId": "x19ibfi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 976,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA iMPACT One Night Only WORLD CUP (Dec 10th, 2013) Part 11",
+          "url": "https://www.dailymotion.com/video/x19igvd",
+          "platform": "dailymotion",
+          "videoId": "x19igvd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 652,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA iMPACT One Night Only WORLD CUP (Dec 10th, 2013) Part 6",
+          "url": "https://www.dailymotion.com/video/x19iayd",
+          "platform": "dailymotion",
+          "videoId": "x19iayd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 976,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA iMPACT One Night Only WORLD CUP (Dec 10th, 2013) Part 2",
+          "url": "https://www.dailymotion.com/video/x19cn60",
+          "platform": "dailymotion",
+          "videoId": "x19cn60",
+          "origin": "Dailymotion pesquisa",
+          "duration": 895,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA iMPACT One Night Only WORLD CUP (Dec 10th, 2013) Part 10",
+          "url": "https://www.dailymotion.com/video/x19id3q",
+          "platform": "dailymotion",
+          "videoId": "x19id3q",
+          "origin": "Dailymotion pesquisa",
+          "duration": 652,
+          "scope": "unknown"
+        },
+        {
+          "title": "Dernières minutes de ERT World (12/06/2013)",
+          "url": "https://www.dailymotion.com/video/x10u6zv",
+          "platform": "dailymotion",
+          "videoId": "x10u6zv",
+          "origin": "Dailymotion pesquisa",
+          "duration": 417,
+          "scope": "unknown"
+        },
+        {
+          "title": "World Cup 06 #4",
+          "url": "https://www.dailymotion.com/video/x146hz",
+          "platform": "dailymotion",
+          "videoId": "x146hz",
+          "origin": "Dailymotion pesquisa",
+          "duration": 682,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Victory Road World Cup 08 Pt 2",
+          "url": "https://www.dailymotion.com/video/x65paf",
+          "platform": "dailymotion",
+          "videoId": "x65paf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 836,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Victory Road World Cup 08 Pt 1",
+          "url": "https://www.dailymotion.com/video/x65osd",
+          "platform": "dailymotion",
+          "videoId": "x65osd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 846,
+          "scope": "unknown"
+        },
+        {
+          "title": "England vs Ireland (12-06-1990) 1990 World Cup",
+          "url": "https://www.dailymotion.com/video/x4ia0ju",
+          "platform": "dailymotion",
+          "videoId": "x4ia0ju",
+          "origin": "Dailymotion pesquisa",
+          "duration": 327,
+          "scope": "match"
+        },
+        {
+          "title": "FIFA World Cup 2014 - Brazil vs Croatia 12/06/2014 -- (World Cup 2014) Complete Match News",
+          "url": "https://www.dailymotion.com/video/x1zetwj",
+          "platform": "dailymotion",
+          "videoId": "x1zetwj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 82,
+          "scope": "match"
+        },
+        {
+          "title": "Footbaal Pulse(World Cup Transmission) EP # 12(28-06-2018)",
+          "url": "https://www.dailymotion.com/video/x6n1ogj",
+          "platform": "dailymotion",
+          "videoId": "x6n1ogj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2090,
+          "scope": "unknown"
+        },
+        {
+          "title": "FTW: Homeless World Cup 2013",
+          "url": "https://www.dailymotion.com/video/x58lpmh",
+          "platform": "dailymotion",
+          "videoId": "x58lpmh",
+          "origin": "Dailymotion pesquisa",
+          "duration": 463,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "TNA Tournament of Champions 2013-11-01": {
+      "at": 1798613131.83175,
+      "items": [
+        {
+          "title": "TNA One Night Only Tournament Of Champions Part 1",
+          "url": "https://www.dailymotion.com/video/x16qv1q",
+          "platform": "dailymotion",
+          "videoId": "x16qv1q",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3300,
+          "scope": "unknown"
+        },
+        {
+          "title": "11-year-old competive golfer heading for Champion of Champions Tournament",
+          "url": "https://www.dailymotion.com/video/x9kutk8",
+          "platform": "dailymotion",
+          "videoId": "x9kutk8",
+          "origin": "Dailymotion pesquisa",
+          "duration": 40,
+          "scope": "unknown"
+        },
+        {
+          "title": "Squash : J.P. Morgan Tournament of Champions 2013 Round 1 Roundup Part1",
+          "url": "https://www.dailymotion.com/video/x79m4is",
+          "platform": "dailymotion",
+          "videoId": "x79m4is",
+          "origin": "Dailymotion pesquisa",
+          "duration": 416,
+          "scope": "unknown"
+        },
+        {
+          "title": "Squash: Free Match Friday - Grinham v Brown - Tournament of Champions 2013",
+          "url": "https://www.dailymotion.com/video/x79m9uq",
+          "platform": "dailymotion",
+          "videoId": "x79m9uq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3067,
+          "scope": "unknown"
+        },
+        {
+          "title": "Squash : J.P. Morgan Tournament of Champions 2013 Quarter Final Roundup Part1",
+          "url": "https://www.dailymotion.com/video/x79m4px",
+          "platform": "dailymotion",
+          "videoId": "x79m4px",
+          "origin": "Dailymotion pesquisa",
+          "duration": 443,
+          "scope": "unknown"
+        },
+        {
+          "title": "Squash : J.P. Morgan Tournament of Champions 2013 Round 2 Roundup Part1",
+          "url": "https://www.dailymotion.com/video/x79m4jj",
+          "platform": "dailymotion",
+          "videoId": "x79m4jj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 428,
+          "scope": "unknown"
+        },
+        {
+          "title": "Squash : J.P. Morgan Tournament of Champions 2013 Round 1 Roundup Part2",
+          "url": "https://www.dailymotion.com/video/x79m4ml",
+          "platform": "dailymotion",
+          "videoId": "x79m4ml",
+          "origin": "Dailymotion pesquisa",
+          "duration": 418,
+          "scope": "unknown"
+        },
+        {
+          "title": "Squash : J.P. Morgan Tournament of Champions 2013 Round 2 Roundup Part2",
+          "url": "https://www.dailymotion.com/video/x79m4n1",
+          "platform": "dailymotion",
+          "videoId": "x79m4n1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 413,
+          "scope": "unknown"
+        },
+        {
+          "title": "Squash : J.P. Morgan Tournament of Champions 2013 Quarter Final Roundup Part2",
+          "url": "https://www.dailymotion.com/video/x79m4n0",
+          "platform": "dailymotion",
+          "videoId": "x79m4n0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 487,
+          "scope": "unknown"
+        },
+        {
+          "title": "Squash : J.P. Morgan Tournament of Champions 2013 Round 1 Roundup Part4",
+          "url": "https://www.dailymotion.com/video/x79m4jd",
+          "platform": "dailymotion",
+          "videoId": "x79m4jd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 452,
+          "scope": "unknown"
+        },
+        {
+          "title": "Squash : J.P. Morgan Tournament of Champions 2013 Round 1 Roundup Part3",
+          "url": "https://www.dailymotion.com/video/x79m4lu",
+          "platform": "dailymotion",
+          "videoId": "x79m4lu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 369,
+          "scope": "unknown"
+        },
+        {
+          "title": "Jeopardy! Tournament of Champions: Semifinals #3 & Final Results (3/11/24)",
+          "url": "https://www.dailymotion.com/video/x8wj3ku",
+          "platform": "dailymotion",
+          "videoId": "x8wj3ku",
+          "origin": "Dailymotion pesquisa",
+          "duration": 142,
+          "scope": "unknown"
+        },
+        {
+          "title": "Stoper Point 01 - FreeStyle Girls Kabaddi Tournament 2013 Match 11",
+          "url": "https://www.dailymotion.com/video/x14x1tf",
+          "platform": "dailymotion",
+          "videoId": "x14x1tf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 29,
+          "scope": "unknown"
+        },
+        {
+          "title": "Um Actually - Season 11 - Episode 10: Tournament of Champions '26 Part 2",
+          "url": "https://www.dailymotion.com/video/xbqvwxa",
+          "platform": "dailymotion",
+          "videoId": "xbqvwxa",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1872,
+          "scope": "unknown"
+        },
+        {
+          "title": "Squash : J.P. Morgan Tournament of Champions 2013 WSA Final Roundup - Grinham v Brown",
+          "url": "https://www.dailymotion.com/video/x79m4l6",
+          "platform": "dailymotion",
+          "videoId": "x79m4l6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 239,
+          "scope": "unknown"
+        },
+        {
+          "title": "Squash : J.P. Morgan Tournament of Champions 2013 PSA Final Roundup - Ashour v Gaultier",
+          "url": "https://www.dailymotion.com/video/x79m4kp",
+          "platform": "dailymotion",
+          "videoId": "x79m4kp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 510,
+          "scope": "unknown"
+        },
+        {
+          "title": "Squash : J.P. Morgan Tournament of Champions 2013 Semi Final Roundup Part2 Gaultier v Matthew",
+          "url": "https://www.dailymotion.com/video/x79m4ma",
+          "platform": "dailymotion",
+          "videoId": "x79m4ma",
+          "origin": "Dailymotion pesquisa",
+          "duration": 346,
+          "scope": "unknown"
+        },
+        {
+          "title": "Squash : J.P. Morgan Tournament of Champions 2013 Semi Final Roundup Part1 Willstrop v Ashour",
+          "url": "https://www.dailymotion.com/video/x79m4j5",
+          "platform": "dailymotion",
+          "videoId": "x79m4j5",
+          "origin": "Dailymotion pesquisa",
+          "duration": 349,
+          "scope": "unknown"
+        },
+        {
+          "title": "#Jeopardy Tournament of Champions Quarterfinals #4 Results (20th Century Art on Final Jeopardy) 11/7/19",
+          "url": "https://www.dailymotion.com/video/x7nuha9",
+          "platform": "dailymotion",
+          "videoId": "x7nuha9",
+          "origin": "Dailymotion pesquisa",
+          "duration": 114,
+          "scope": "unknown"
+        },
+        {
+          "title": "Jeopardy! Tournament of Champions Finals Day 1 (Old Testament Books on Final Jeopardy) 11/14/19",
+          "url": "https://www.dailymotion.com/video/x7o4kn8",
+          "platform": "dailymotion",
+          "videoId": "x7o4kn8",
+          "origin": "Dailymotion pesquisa",
+          "duration": 118,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "TNA Knockouts Knockdown 2013-09-06": {
+      "at": 1798613131.83175,
+      "items": [
+        {
+          "title": "Catch - TNA - Knockouts Knockdown 2016",
+          "url": "https://www.dailymotion.com/video/x46ahvf",
+          "platform": "dailymotion",
+          "videoId": "x46ahvf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 30,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Knockouts Knockdown 3 - Gauntlet Battle Royal",
+          "url": "https://www.dailymotion.com/video/x32oeku",
+          "platform": "dailymotion",
+          "videoId": "x32oeku",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1052,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Knockouts Knockdown 2016: Rosemary vs Veda Scott",
+          "url": "https://www.dailymotion.com/video/x4acswk",
+          "platform": "dailymotion",
+          "videoId": "x4acswk",
+          "origin": "Dailymotion pesquisa",
+          "duration": 820,
+          "scope": "match"
+        },
+        {
+          "title": "TNA Knockouts Knockdown 3 - Brooke vs Mia Yim",
+          "url": "https://www.dailymotion.com/video/x32okpc",
+          "platform": "dailymotion",
+          "videoId": "x32okpc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 421,
+          "scope": "match"
+        },
+        {
+          "title": "TNA Knockouts Knockdown 3 - Havok vs Solo Darling",
+          "url": "https://www.dailymotion.com/video/x32osju",
+          "platform": "dailymotion",
+          "videoId": "x32osju",
+          "origin": "Dailymotion pesquisa",
+          "duration": 493,
+          "scope": "match"
+        },
+        {
+          "title": "TNA Knockouts Knockdown 3 - Angelina Love vs Thea Trinidad",
+          "url": "https://www.dailymotion.com/video/x32ox4z",
+          "platform": "dailymotion",
+          "videoId": "x32ox4z",
+          "origin": "Dailymotion pesquisa",
+          "duration": 628,
+          "scope": "match"
+        },
+        {
+          "title": "TNA Knockouts Knockdown 3 - Taryn Terrell vs Su Yung",
+          "url": "https://www.dailymotion.com/video/x32open",
+          "platform": "dailymotion",
+          "videoId": "x32open",
+          "origin": "Dailymotion pesquisa",
+          "duration": 604,
+          "scope": "match"
+        },
+        {
+          "title": "TNA Knockouts Knockdown 3 - Gail Kim vs Laura (Cherry Bomb)",
+          "url": "https://www.dailymotion.com/video/x32p5si",
+          "platform": "dailymotion",
+          "videoId": "x32p5si",
+          "origin": "Dailymotion pesquisa",
+          "duration": 733,
+          "scope": "match"
+        },
+        {
+          "title": "TNA Knockouts Knockdown 3 - Awesome Kong vs MaryKate (Rosie Lottalove)",
+          "url": "https://www.dailymotion.com/video/x32oiz6",
+          "platform": "dailymotion",
+          "videoId": "x32oiz6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 406,
+          "scope": "match"
+        },
+        {
+          "title": "TNA One Night Only: Knockouts Knockdown 4 (2016) - Part 03",
+          "url": "https://www.dailymotion.com/video/x4ooiv1",
+          "platform": "dailymotion",
+          "videoId": "x4ooiv1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3246,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA One Night Only: Knockouts Knockdown 4 (2016) - Part 02",
+          "url": "https://www.dailymotion.com/video/x4ooiuu",
+          "platform": "dailymotion",
+          "videoId": "x4ooiuu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3117,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA One Night Only: Knockouts Knockdown 4 (2016) - Part 01",
+          "url": "https://www.dailymotion.com/video/x4ooiug",
+          "platform": "dailymotion",
+          "videoId": "x4ooiug",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3125,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Knockouts Knockdown 3 - Madison Rayne vs Alicia (Alexxis Nevaeh)",
+          "url": "https://www.dailymotion.com/video/x32p0jf",
+          "platform": "dailymotion",
+          "videoId": "x32p0jf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 620,
+          "scope": "match"
+        },
+        {
+          "title": "TNA One Night Only: Knockouts Knockdown 2016 - Veda Scott vs Rosemary",
+          "url": "https://www.dailymotion.com/video/x4724l9",
+          "platform": "dailymotion",
+          "videoId": "x4724l9",
+          "origin": "Dailymotion pesquisa",
+          "duration": 796,
+          "scope": "match"
+        },
+        {
+          "title": "TNA One Night Only: Victory Road – Knockouts Knockdown (2017) - Part 01",
+          "url": "https://www.dailymotion.com/video/x5igilf",
+          "platform": "dailymotion",
+          "videoId": "x5igilf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3488,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA- Knockouts Knockdown 2016 - Maria & Mike Bennett vs. Gail Kim & DJZ.",
+          "url": "https://www.dailymotion.com/video/x50sydn",
+          "platform": "dailymotion",
+          "videoId": "x50sydn",
+          "origin": "Dailymotion pesquisa",
+          "duration": 734,
+          "scope": "match"
+        },
+        {
+          "title": "TNA Knockouts Knockdown 2016 Maria & Mike Bennett vs Gail Kim & DJZ",
+          "url": "https://www.dailymotion.com/video/x55kzwk",
+          "platform": "dailymotion",
+          "videoId": "x55kzwk",
+          "origin": "Dailymotion pesquisa",
+          "duration": 734,
+          "scope": "match"
+        },
+        {
+          "title": "All TNA Women's Knockouts Championship Title Changes (2007 - 2013)",
+          "url": "https://www.dailymotion.com/video/xyg9ju",
+          "platform": "dailymotion",
+          "videoId": "xyg9ju",
+          "origin": "Dailymotion pesquisa",
+          "duration": 382,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Genesis 2013 - Knockouts Gauntlet number 1 contenders match full (HQ)",
+          "url": "https://www.dailymotion.com/video/xws2at",
+          "platform": "dailymotion",
+          "videoId": "xws2at",
+          "origin": "Dailymotion pesquisa",
+          "duration": 912,
+          "scope": "unknown"
+        },
+        {
+          "title": "MsChif vs TNA Knockout Sienna aka AIIysin Kay (2013)",
+          "url": "https://www.dailymotion.com/video/x5bsu3b",
+          "platform": "dailymotion",
+          "videoId": "x5bsu3b",
+          "origin": "Dailymotion pesquisa",
+          "duration": 341,
+          "scope": "match"
+        }
+      ]
+    },
+    "TNA 10 Reunion 2013-08-02": {
+      "at": 1798613131.83175,
+      "items": [
+        {
+          "title": "02/08/2013 حوار  - 02/08/2013 حوار",
+          "url": "https://www.dailymotion.com/video/x12l350",
+          "platform": "dailymotion",
+          "videoId": "x12l350",
+          "origin": "Dailymotion pesquisa",
+          "duration": 680,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA IMPACT 10/10/2013 PART 1/3",
+          "url": "https://www.dailymotion.com/video/x15z57s",
+          "platform": "dailymotion",
+          "videoId": "x15z57s",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1803,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA IMPACT 10/10/2013 PART 2/3",
+          "url": "https://www.dailymotion.com/video/x15z5iz",
+          "platform": "dailymotion",
+          "videoId": "x15z5iz",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1809,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA IMPACT 10/10/2013 PART 3/3",
+          "url": "https://www.dailymotion.com/video/x15z5yr",
+          "platform": "dailymotion",
+          "videoId": "x15z5yr",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1484,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Impact 10/07/08 part 3",
+          "url": "https://www.dailymotion.com/video/x63gcy",
+          "platform": "dailymotion",
+          "videoId": "x63gcy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 580,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA one night only 10 reunion 10 jahre tna team 3d vs .lax vs bad influence",
+          "url": "https://www.dailymotion.com/video/x815i01",
+          "platform": "dailymotion",
+          "videoId": "x815i01",
+          "origin": "Dailymotion pesquisa",
+          "duration": 993,
+          "scope": "match"
+        },
+        {
+          "title": "Couplage ForeFire-MesoNH Reunion 02-2013",
+          "url": "https://www.dailymotion.com/video/xxnbvs",
+          "platform": "dailymotion",
+          "videoId": "xxnbvs",
+          "origin": "Dailymotion pesquisa",
+          "duration": 90,
+          "scope": "unknown"
+        },
+        {
+          "title": "ΟΡΝΙΘΟΣΚΑΛΙΣΜΑΤΑ 08/02/2013",
+          "url": "https://www.dailymotion.com/video/xxe2pa",
+          "platform": "dailymotion",
+          "videoId": "xxe2pa",
+          "origin": "Dailymotion pesquisa",
+          "duration": 130,
+          "scope": "unknown"
+        },
+        {
+          "title": "Tna Impact! 12/25/08 pt.10",
+          "url": "https://www.dailymotion.com/video/x7vlja",
+          "platform": "dailymotion",
+          "videoId": "x7vlja",
+          "origin": "Dailymotion pesquisa",
+          "duration": 583,
+          "scope": "unknown"
+        },
+        {
+          "title": "ΟΡΝΙΘΟΣΚΑΛΙΣΜΑΤΑ 02/08/2013",
+          "url": "https://www.dailymotion.com/video/x13gvju",
+          "platform": "dailymotion",
+          "videoId": "x13gvju",
+          "origin": "Dailymotion pesquisa",
+          "duration": 182,
+          "scope": "unknown"
+        },
+        {
+          "title": "TV Kreol REUNION MAG 10 10 2013",
+          "url": "https://www.dailymotion.com/video/x15t031",
+          "platform": "dailymotion",
+          "videoId": "x15t031",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3302,
+          "scope": "unknown"
+        },
+        {
+          "title": "Comentario Julio Martinez Pozo sobre reunión PRD 02-08-2013 parte2 en Elsoldelamañana",
+          "url": "https://www.dailymotion.com/video/x75zayx",
+          "platform": "dailymotion",
+          "videoId": "x75zayx",
+          "origin": "Dailymotion pesquisa",
+          "duration": 514,
+          "scope": "unknown"
+        },
+        {
+          "title": "TEDS 2013 02 08 Monologue",
+          "url": "https://www.dailymotion.com/video/xxdrcl",
+          "platform": "dailymotion",
+          "videoId": "xxdrcl",
+          "origin": "Dailymotion pesquisa",
+          "duration": 518,
+          "scope": "unknown"
+        },
+        {
+          "title": "AP 90 - 02-08-2013",
+          "url": "https://www.dailymotion.com/video/x12lizw",
+          "platform": "dailymotion",
+          "videoId": "x12lizw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 92,
+          "scope": "unknown"
+        },
+        {
+          "title": "Comentario Julio Martinez Pozo sobre reunión PRD 02-08-2013 parte1 en Elsoldelamañana",
+          "url": "https://www.dailymotion.com/video/x75zb0u",
+          "platform": "dailymotion",
+          "videoId": "x75zb0u",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1325,
+          "scope": "unknown"
+        },
+        {
+          "title": "Günün manşeti 02-08-2013",
+          "url": "https://www.dailymotion.com/video/x12lg27",
+          "platform": "dailymotion",
+          "videoId": "x12lg27",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2021,
+          "scope": "unknown"
+        },
+        {
+          "title": "National 90 - 02-08-2013",
+          "url": "https://www.dailymotion.com/video/x12lizd",
+          "platform": "dailymotion",
+          "videoId": "x12lizd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 92,
+          "scope": "unknown"
+        },
+        {
+          "title": "International 90 - 02-08-2013",
+          "url": "https://www.dailymotion.com/video/x12lj09",
+          "platform": "dailymotion",
+          "videoId": "x12lj09",
+          "origin": "Dailymotion pesquisa",
+          "duration": 92,
+          "scope": "unknown"
+        },
+        {
+          "title": "July 08. 2013 JMK #02",
+          "url": "https://www.dailymotion.com/video/x11p22u",
+          "platform": "dailymotion",
+          "videoId": "x11p22u",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1364,
+          "scope": "unknown"
+        },
+        {
+          "title": "TG 08 10 2013",
+          "url": "https://www.dailymotion.com/video/x15q7et",
+          "platform": "dailymotion",
+          "videoId": "x15q7et",
+          "origin": "Dailymotion pesquisa",
+          "duration": 453,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "TNA Hardcore Justice 2 2013-07-05": {
+      "at": 1798613131.83175,
+      "items": [
+        {
+          "title": "Catch TNA : Hardcore Justice",
+          "url": "https://www.dailymotion.com/video/x2nrgut",
+          "platform": "dailymotion",
+          "videoId": "x2nrgut",
+          "origin": "Dailymotion pesquisa",
+          "duration": 21,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA One Night Only HardCore Justice 2 - 2013 Replay Part 4",
+          "url": "https://www.dailymotion.com/video/x11km68",
+          "platform": "dailymotion",
+          "videoId": "x11km68",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1801,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA One Night Only HardCore Justice 2 - 2013 Replay Part 3",
+          "url": "https://www.dailymotion.com/video/x11klp2",
+          "platform": "dailymotion",
+          "videoId": "x11klp2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1902,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Hardcore Justice : August 12, 2012",
+          "url": "https://www.dailymotion.com/video/x12blpw",
+          "platform": "dailymotion",
+          "videoId": "x12blpw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1459,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Hardcore Justice 2013 - 8/15/2013 - August 15 2013 Full Show Present",
+          "url": "https://www.dailymotion.com/video/x1374le",
+          "platform": "dailymotion",
+          "videoId": "x1374le",
+          "origin": "Dailymotion pesquisa",
+          "duration": 858,
+          "scope": "show"
+        },
+        {
+          "title": "Joel Gertner Returns at TNA Hardcore Justice!",
+          "url": "https://www.dailymotion.com/video/xee0xa",
+          "platform": "dailymotion",
+          "videoId": "xee0xa",
+          "origin": "Dailymotion pesquisa",
+          "duration": 76,
+          "scope": "unknown"
+        },
+        {
+          "title": "720p TNA HardCore Justice 2011 Mickie James vs Winter",
+          "url": "https://www.dailymotion.com/video/x51dch4",
+          "platform": "dailymotion",
+          "videoId": "x51dch4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 883,
+          "scope": "match"
+        },
+        {
+          "title": "TNA Hardcore Justice - TNA Heavyweight Championship Match - Austin Aries (c) vs. Bobby Roode",
+          "url": "https://www.dailymotion.com/video/x29pjxe",
+          "platform": "dailymotion",
+          "videoId": "x29pjxe",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2341,
+          "scope": "match"
+        },
+        {
+          "title": "TNA Wrestling Present HardCORE Justice- August 8 Live On PPV",
+          "url": "https://www.dailymotion.com/video/x9pux9m",
+          "platform": "dailymotion",
+          "videoId": "x9pux9m",
+          "origin": "Dailymotion pesquisa",
+          "duration": 803,
+          "scope": "unknown"
+        },
+        {
+          "title": "JUSTICE MEXICO 10/05/07 PT 2",
+          "url": "https://www.dailymotion.com/video/x36mew",
+          "platform": "dailymotion",
+          "videoId": "x36mew",
+          "origin": "Dailymotion pesquisa",
+          "duration": 97,
+          "scope": "unknown"
+        },
+        {
+          "title": "2013-05-07",
+          "url": "https://www.dailymotion.com/video/xznspt",
+          "platform": "dailymotion",
+          "videoId": "xznspt",
+          "origin": "Dailymotion pesquisa",
+          "duration": 380,
+          "scope": "unknown"
+        },
+        {
+          "title": "JUSTICE MEXICO 05/10/07",
+          "url": "https://www.dailymotion.com/video/x36cmg",
+          "platform": "dailymotion",
+          "videoId": "x36cmg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 125,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA iMPACT 07/05/2009 Part 5/9",
+          "url": "https://www.dailymotion.com/video/x980mj",
+          "platform": "dailymotion",
+          "videoId": "x980mj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 602,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA iMPACT 07/05/2009 Part 3/9",
+          "url": "https://www.dailymotion.com/video/x980jy",
+          "platform": "dailymotion",
+          "videoId": "x980jy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 601,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA iMPACT 07/05/2009 Part 9/9",
+          "url": "https://www.dailymotion.com/video/x980pr",
+          "platform": "dailymotion",
+          "videoId": "x980pr",
+          "origin": "Dailymotion pesquisa",
+          "duration": 595,
+          "scope": "unknown"
+        },
+        {
+          "title": "Hardcore Justice - desipad.com - 1",
+          "url": "https://www.dailymotion.com/video/xkfjd1",
+          "platform": "dailymotion",
+          "videoId": "xkfjd1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 916,
+          "scope": "unknown"
+        },
+        {
+          "title": "Hardcore Justice - desipad.com - 8",
+          "url": "https://www.dailymotion.com/video/xkfk20",
+          "platform": "dailymotion",
+          "videoId": "xkfk20",
+          "origin": "Dailymotion pesquisa",
+          "duration": 916,
+          "scope": "unknown"
+        },
+        {
+          "title": "Bad Influence vs. The Young Bucks Ladder Match-Hardcore Justice 2013",
+          "url": "https://www.dailymotion.com/video/x4ru4yz",
+          "platform": "dailymotion",
+          "videoId": "x4ru4yz",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1182,
+          "scope": "match"
+        },
+        {
+          "title": "TVBQ Notícias - 05/07/2013",
+          "url": "https://www.dailymotion.com/video/x11nuru",
+          "platform": "dailymotion",
+          "videoId": "x11nuru",
+          "origin": "Dailymotion pesquisa",
+          "duration": 408,
+          "scope": "unknown"
+        },
+        {
+          "title": "International 90 - 05-07-2013",
+          "url": "https://www.dailymotion.com/video/x11joo0",
+          "platform": "dailymotion",
+          "videoId": "x11joo0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 92,
+          "scope": "unknown"
+        }
+      ]
     }
   },
   "dailySearchCursor": {
@@ -69757,882 +70700,10 @@
     "lucha|2017": 5,
     "lucha|2018": 5,
     "tna|2003": 0,
-    "tna|2011": 0
+    "tna|2011": 0,
+    "tna|2013": 0
   },
   "individualCandidates": [
-    {
-      "title": "SMART IMPACT - L'invité de SMART IMPACT : Benoît Jaubert (Optic 2000)",
-      "url": "https://www.dailymotion.com/video/x8z5zos",
-      "platform": "dailymotion",
-      "videoId": "x8z5zos",
-      "origin": "Dailymotion pesquisa",
-      "duration": 638,
-      "scope": "unknown"
-    },
-    {
-      "title": "20 heures le journal : [émission du 4 Juillet 2000]",
-      "url": "https://www.dailymotion.com/video/xfc2c8",
-      "platform": "dailymotion",
-      "videoId": "xfc2c8",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2363,
-      "scope": "unknown"
-    },
-    {
-      "title": "10-8-2001 RAW wcw tag team match",
-      "url": "https://www.dailymotion.com/video/xa4kmk",
-      "platform": "dailymotion",
-      "videoId": "xa4kmk",
-      "origin": "Dailymotion pesquisa",
-      "duration": 327,
-      "scope": "match"
-    },
-    {
-      "title": "Hiroyoshi Tenzan vs. Jushin Liger (NJPW 8/4/2001)",
-      "url": "https://www.dailymotion.com/video/x7dzvj4",
-      "platform": "dailymotion",
-      "videoId": "x7dzvj4",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1088,
-      "scope": "match"
-    },
-    {
-      "title": "AJPW vs. NJPW - 10-27-2001 - Keiji Mutoh (c) vs. Masahiro Chono (Triple Crown Title)",
-      "url": "https://www.dailymotion.com/video/x7tx41d",
-      "platform": "dailymotion",
-      "videoId": "x7tx41d",
-      "origin": "Dailymotion pesquisa",
-      "duration": 848,
-      "scope": "match"
-    },
-    {
-      "title": "President Trump indicates he may sign brand-new travel ban next week",
-      "url": "https://www.dailymotion.com/video/x5benh1",
-      "platform": "dailymotion",
-      "videoId": "x5benh1",
-      "origin": "Dailymotion pesquisa",
-      "duration": 43,
-      "scope": "unknown"
-    },
-    {
-      "title": "Kensuke Sasaki vs Shinjiro Otani (NJPW Fighting Spirit 2001 - Tag 12)",
-      "url": "https://www.dailymotion.com/video/xbeoxbm",
-      "platform": "dailymotion",
-      "videoId": "xbeoxbm",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1170,
-      "scope": "match"
-    },
-    {
-      "title": "President Trump indicates he may sign brand-new travel ban next week",
-      "url": "https://www.dailymotion.com/video/x5be2f0",
-      "platform": "dailymotion",
-      "videoId": "x5be2f0",
-      "origin": "Dailymotion pesquisa",
-      "duration": 47,
-      "scope": "unknown"
-    },
-    {
-      "title": "Maharashtra Reels Under Torrential Rains Rains Indicated For Next 48 Hours NewsX",
-      "url": "https://www.dailymotion.com/video/x840pm3",
-      "platform": "dailymotion",
-      "videoId": "x840pm3",
-      "origin": "Dailymotion pesquisa",
-      "duration": 175,
-      "scope": "unknown"
-    },
-    {
-      "title": "Medical examiner records indicate that investigators found a gas can next to the body of Jeff Mather",
-      "url": "https://www.dailymotion.com/video/x3mmddl",
-      "platform": "dailymotion",
-      "videoId": "x3mmddl",
-      "origin": "Dailymotion pesquisa",
-      "duration": 79,
-      "scope": "unknown"
-    },
-    {
-      "title": "Shahbaz Sharif's Speech Indicated That Khawaja Asif's Number Is Next.. Nusrat Javed",
-      "url": "https://www.dailymotion.com/video/x6vmx0q",
-      "platform": "dailymotion",
-      "videoId": "x6vmx0q",
-      "origin": "Dailymotion pesquisa",
-      "duration": 114,
-      "scope": "unknown"
-    },
-    {
-      "title": "20 heures le journal : [émission du 10 Août 2001]",
-      "url": "https://www.dailymotion.com/video/xfcoo5",
-      "platform": "dailymotion",
-      "videoId": "xfcoo5",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2181,
-      "scope": "unknown"
-    },
-    {
-      "title": "Edition nationale : [émission du 8 Octobre 2001]",
-      "url": "https://www.dailymotion.com/video/xfcp0t",
-      "platform": "dailymotion",
-      "videoId": "xfcp0t",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2052,
-      "scope": "unknown"
-    },
-    {
-      "title": "Covid-19 data indicates Delhi may be past peak: What next? | Oneindia news",
-      "url": "https://www.dailymotion.com/video/x7v4fiq",
-      "platform": "dailymotion",
-      "videoId": "x7v4fiq",
-      "origin": "Dailymotion pesquisa",
-      "duration": 91,
-      "scope": "unknown"
-    },
-    {
-      "title": "NHC from Miami Indicates Potential for Next Atlantic Storm to be Named Dolly",
-      "url": "https://www.dailymotion.com/video/xb10wuu",
-      "platform": "dailymotion",
-      "videoId": "xb10wuu",
-      "origin": "Dailymotion pesquisa",
-      "duration": 62,
-      "scope": "unknown"
-    },
-    {
-      "title": "\"See you next Wednesday\" - 2001: A Space Odyssey",
-      "url": "https://www.dailymotion.com/video/x4bowr3",
-      "platform": "dailymotion",
-      "videoId": "x4bowr3",
-      "origin": "Dailymotion pesquisa",
-      "duration": 30,
-      "scope": "unknown"
-    },
-    {
-      "title": "Scott Storch on \"Chronic 2001\" Sessions, Cocaine & Next Album",
-      "url": "https://www.dailymotion.com/video/x581s83",
-      "platform": "dailymotion",
-      "videoId": "x581s83",
-      "origin": "Dailymotion pesquisa",
-      "duration": 421,
-      "scope": "unknown"
-    },
-    {
-      "title": "AJPW vs. NJPW - 09-23-2001 - Keiji Mutoh (c) vs. Scott Hall (Triple Crown Title)",
-      "url": "https://www.dailymotion.com/video/x7tw45o",
-      "platform": "dailymotion",
-      "videoId": "x7tw45o",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1464,
-      "scope": "match"
-    },
-    {
-      "title": "Stacy Keibler 4th Titantron (The Girl Next Door) (Full Remake) [2001-2002]",
-      "url": "https://www.dailymotion.com/video/x9r8ftc",
-      "platform": "dailymotion",
-      "videoId": "x9r8ftc",
-      "origin": "Dailymotion pesquisa",
-      "duration": 165,
-      "scope": "unknown"
-    },
-    {
-      "title": "France 3 - 17 Avril 2001 - Coming-next, teasers, pubs, générique \"Libre Court\"",
-      "url": "https://www.dailymotion.com/video/x8hmm7m",
-      "platform": "dailymotion",
-      "videoId": "x8hmm7m",
-      "origin": "Dailymotion pesquisa",
-      "duration": 424,
-      "scope": "unknown"
-    },
-    {
-      "title": "Hiroshi Hase & Keiji Muto vs. Jun Akiyama & Yuji Nagata (NJPW - 08.10.2001)",
-      "url": "https://www.dailymotion.com/video/x32ox5b",
-      "platform": "dailymotion",
-      "videoId": "x32ox5b",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2400,
-      "scope": "match"
-    },
-    {
-      "title": "Hiroshi Tanahashi’s Farewell Message: NJPW WRESTLE KINGDOM 20 in Tokyo Dome (1/4/2026)",
-      "url": "https://www.dailymotion.com/video/x9yjel8",
-      "platform": "dailymotion",
-      "videoId": "x9yjel8",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1614,
-      "scope": "unknown"
-    },
-    {
-      "title": "Ayumi Hamasaki - Opening (Dome Tour 2001)",
-      "url": "https://www.dailymotion.com/video/xtcnos",
-      "platform": "dailymotion",
-      "videoId": "xtcnos",
-      "origin": "Dailymotion pesquisa",
-      "duration": 382,
-      "scope": "unknown"
-    },
-    {
-      "title": "Hiroshi Tanahashi's retirement ceremony: NJPW WRESTLE KINGDOM 20 in Tokyo Dome (1/4/2026)",
-      "url": "https://www.dailymotion.com/video/x9yjel6",
-      "platform": "dailymotion",
-      "videoId": "x9yjel6",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2118,
-      "scope": "unknown"
-    },
-    {
-      "title": "El Phantasmo (c) vs. Chris Brookes - NJPW World Television Title Match: NJPW WRESTLE KINGDOM 20 in Tokyo Dome (1/4/2026)",
-      "url": "https://www.dailymotion.com/video/x9yjf8g",
-      "platform": "dailymotion",
-      "videoId": "x9yjf8g",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1171,
-      "scope": "match"
-    },
-    {
-      "title": "Ayumi Hamasaki - Surreal live (Dome Tour 2001)",
-      "url": "https://www.dailymotion.com/video/xmoyx9",
-      "platform": "dailymotion",
-      "videoId": "xmoyx9",
-      "origin": "Dailymotion pesquisa",
-      "duration": 344,
-      "scope": "unknown"
-    },
-    {
-      "title": "ayumi hamasaki dome tour 2001 HK CM",
-      "url": "https://www.dailymotion.com/video/x73543m",
-      "platform": "dailymotion",
-      "videoId": "x73543m",
-      "origin": "Dailymotion pesquisa",
-      "duration": 30,
-      "scope": "unknown"
-    },
-    {
-      "title": "Syuri (c) vs. Saya Kamitani (c) - IWGP Women’s Title / NJPW STRONG Women’s Title Match: NJPW WRESTLE KINGDOM 20 in Tokyo Dome (1/4/2026)",
-      "url": "https://www.dailymotion.com/video/x9yjevu",
-      "platform": "dailymotion",
-      "videoId": "x9yjevu",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1284,
-      "scope": "match"
-    },
-    {
-      "title": "20 heures le journal : [émission du 7 Juillet 2001]",
-      "url": "https://www.dailymotion.com/video/xfcogs",
-      "platform": "dailymotion",
-      "videoId": "xfcogs",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2262,
-      "scope": "unknown"
-    },
-    {
-      "title": "20 heures le journal : [émission du 20 Juillet 2001]",
-      "url": "https://www.dailymotion.com/video/xfcokn",
-      "platform": "dailymotion",
-      "videoId": "xfcokn",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2156,
-      "scope": "unknown"
-    },
-    {
-      "title": "Dr. Wagner Jr. vs. Minoru Tanaka",
-      "url": "https://www.dailymotion.com/video/x7fyvz1",
-      "platform": "dailymotion",
-      "videoId": "x7fyvz1",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1051,
-      "scope": "match"
-    },
-    {
-      "title": "Jon Moxley(Dean Ambrose) Vs Shota Umino - NJPW Dominion 2019",
-      "url": "https://www.dailymotion.com/video/x7amt5y",
-      "platform": "dailymotion",
-      "videoId": "x7amt5y",
-      "origin": "Dailymotion pesquisa",
-      "duration": 100,
-      "scope": "match"
-    },
-    {
-      "title": "06-12-95 Hash Hirata vs Ten Chono",
-      "url": "https://www.dailymotion.com/video/xjulha",
-      "platform": "dailymotion",
-      "videoId": "xjulha",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1170,
-      "scope": "match"
-    },
-    {
-      "title": "Kelly Pavlik vs Grady Brewer [2001-06-08]",
-      "url": "https://www.dailymotion.com/video/x6t28qt",
-      "platform": "dailymotion",
-      "videoId": "x6t28qt",
-      "origin": "Dailymotion pesquisa",
-      "duration": 552,
-      "scope": "match"
-    },
-    {
-      "title": "45-WWF-Raw2001-Stone Cold Vs Y2J-Jesse Ventura-Hugh Morrus",
-      "url": "https://www.dailymotion.com/video/x56dy81",
-      "platform": "dailymotion",
-      "videoId": "x56dy81",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1427,
-      "scope": "match"
-    },
-    {
-      "title": "53-WWF SD 2001- Stone Cold Vs Michael cole y Tazz",
-      "url": "https://www.dailymotion.com/video/x5f3dpj",
-      "platform": "dailymotion",
-      "videoId": "x5f3dpj",
-      "origin": "Dailymotion pesquisa",
-      "duration": 554,
-      "scope": "match"
-    },
-    {
-      "title": "65-WWF-Raw2001- Shane Vs La Roca/Lucha callejera",
-      "url": "https://www.dailymotion.com/video/x5tnzlu",
-      "platform": "dailymotion",
-      "videoId": "x5tnzlu",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1065,
-      "scope": "match"
-    },
-    {
-      "title": "SM_trial Livraison de Slobodan Milosevic",
-      "url": "https://www.dailymotion.com/video/xy2xh",
-      "platform": "dailymotion",
-      "videoId": "xy2xh",
-      "origin": "Dailymotion pesquisa",
-      "duration": 35,
-      "scope": "unknown"
-    },
-    {
-      "title": "46-WWF SD 2001-SCSA/Vince Vs Benoit/Y2J",
-      "url": "https://www.dailymotion.com/video/x56e90x",
-      "platform": "dailymotion",
-      "videoId": "x56e90x",
-      "origin": "Dailymotion pesquisa",
-      "duration": 489,
-      "scope": "match"
-    },
-    {
-      "title": "99-WWF SD 2001-Ultimo show antes de Vengeance",
-      "url": "https://www.dailymotion.com/video/x66ntav",
-      "platform": "dailymotion",
-      "videoId": "x66ntav",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2112,
-      "scope": "unknown"
-    },
-    {
-      "title": "48-WWF SD 2001- Ultimo antes de KOTR",
-      "url": "https://www.dailymotion.com/video/x59679c",
-      "platform": "dailymotion",
-      "videoId": "x59679c",
-      "origin": "Dailymotion pesquisa",
-      "duration": 213,
-      "scope": "unknown"
-    },
-    {
-      "title": "06 gp autriche 2001 p6",
-      "url": "https://www.dailymotion.com/video/x6ddsf2",
-      "platform": "dailymotion",
-      "videoId": "x6ddsf2",
-      "origin": "Dailymotion pesquisa",
-      "duration": 789,
-      "scope": "unknown"
-    },
-    {
-      "title": "06 gp autriche 2001 p1",
-      "url": "https://www.dailymotion.com/video/x6d9u88",
-      "platform": "dailymotion",
-      "videoId": "x6d9u88",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1003,
-      "scope": "unknown"
-    },
-    {
-      "title": "Jeff Joseph Feat Karibbean Force - Karibbean Fiesta",
-      "url": "https://www.dailymotion.com/video/xbzu2u",
-      "platform": "dailymotion",
-      "videoId": "xbzu2u",
-      "origin": "Dailymotion pesquisa",
-      "duration": 220,
-      "scope": "unknown"
-    },
-    {
-      "title": "Coldplay Trouble 2001-06-27 David Letterman Show",
-      "url": "https://www.dailymotion.com/video/xldrp2",
-      "platform": "dailymotion",
-      "videoId": "xldrp2",
-      "origin": "Dailymotion pesquisa",
-      "duration": 252,
-      "scope": "unknown"
-    },
-    {
-      "title": "2001-04-06 - Fedor Emelianenko vs Mihail Apostolov",
-      "url": "https://www.dailymotion.com/video/x77j6gd",
-      "platform": "dailymotion",
-      "videoId": "x77j6gd",
-      "origin": "Dailymotion pesquisa",
-      "duration": 253,
-      "scope": "match"
-    },
-    {
-      "title": "ベッカム フリーキック イングランドvsギリシャ 2001 10 06",
-      "url": "https://www.dailymotion.com/video/x4jss79",
-      "platform": "dailymotion",
-      "videoId": "x4jss79",
-      "origin": "Dailymotion pesquisa",
-      "duration": 65,
-      "scope": "unknown"
-    },
-    {
-      "title": "Weezer - 15 Surf Wax America (Live Sweden 2001)",
-      "url": "https://www.dailymotion.com/video/x3gnby",
-      "platform": "dailymotion",
-      "videoId": "x3gnby",
-      "origin": "Dailymotion pesquisa",
-      "duration": 256,
-      "scope": "unknown"
-    },
-    {
-      "title": "Alizee Stars a Domicile Julia 06-01-2001",
-      "url": "https://www.dailymotion.com/video/x4lxwgf",
-      "platform": "dailymotion",
-      "videoId": "x4lxwgf",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1661,
-      "scope": "unknown"
-    },
-    {
-      "title": "Kazuchika Okada Debut: AEW Dynamite, June 22, 2022",
-      "url": "https://www.dailymotion.com/video/x8crj82",
-      "platform": "dailymotion",
-      "videoId": "x8crj82",
-      "origin": "Dailymotion pesquisa",
-      "duration": 117,
-      "scope": "unknown"
-    },
-    {
-      "title": "【NJPW】AJ styles Taitantron",
-      "url": "https://www.dailymotion.com/video/x4cbb35",
-      "platform": "dailymotion",
-      "videoId": "x4cbb35",
-      "origin": "Dailymotion pesquisa",
-      "duration": 319,
-      "scope": "unknown"
-    },
-    {
-      "title": "AJ Styles NJPW Theme",
-      "url": "https://www.dailymotion.com/video/x5zqtx2",
-      "platform": "dailymotion",
-      "videoId": "x5zqtx2",
-      "origin": "Dailymotion pesquisa",
-      "duration": 323,
-      "scope": "unknown"
-    },
-    {
-      "title": "Giulia vs Yuu | NJPW STRONG Women's Championship MatchGiulia vs Yuu NJPW STRONG Women's Championship",
-      "url": "https://www.dailymotion.com/video/x8nf775",
-      "platform": "dailymotion",
-      "videoId": "x8nf775",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1136,
-      "scope": "match"
-    },
-    {
-      "title": "20 heures le journal : [émission du 9 Avril 2001]",
-      "url": "https://www.dailymotion.com/video/xfcqbc",
-      "platform": "dailymotion",
-      "videoId": "xfcqbc",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2235,
-      "scope": "unknown"
-    },
-    {
-      "title": "Kota Ibushi vs AJ Styles (NJPW Invasion Attack 2015)",
-      "url": "https://www.dailymotion.com/video/xbazvwe",
-      "platform": "dailymotion",
-      "videoId": "xbazvwe",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2866,
-      "scope": "match"
-    },
-    {
-      "title": "20 heures le journal : [émission du 4 septembre 2001]",
-      "url": "https://www.dailymotion.com/video/xfcotr",
-      "platform": "dailymotion",
-      "videoId": "xfcotr",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2305,
-      "scope": "unknown"
-    },
-    {
-      "title": "Tomohiro Ishii vs Drilla Moloney - NJPW STRONG Openweight Title Match: NJPW Resurgence 2025 (5/9/2025)",
-      "url": "https://www.dailymotion.com/video/x9j9f5s",
-      "platform": "dailymotion",
-      "videoId": "x9j9f5s",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1176,
-      "scope": "match"
-    },
-    {
-      "title": "Shinsuke Nakamura - King of Strong Style",
-      "url": "https://www.dailymotion.com/video/x3r36j3",
-      "platform": "dailymotion",
-      "videoId": "x3r36j3",
-      "origin": "Dailymotion pesquisa",
-      "duration": 304,
-      "scope": "unknown"
-    },
-    {
-      "title": "MTV Total Britney Live 2001 Stronger Live",
-      "url": "https://www.dailymotion.com/video/x36p0d",
-      "platform": "dailymotion",
-      "videoId": "x36p0d",
-      "origin": "Dailymotion pesquisa",
-      "duration": 233,
-      "scope": "unknown"
-    },
-    {
-      "title": "2001 World Rowing Cup I, Princeton, United States - Full Programme",
-      "url": "https://www.dailymotion.com/video/x86ziwp",
-      "platform": "dailymotion",
-      "videoId": "x86ziwp",
-      "origin": "Dailymotion pesquisa",
-      "duration": 12838,
-      "scope": "unknown"
-    },
-    {
-      "title": "Magenta  – Revolutions Rock Style:\tProg Rock 2001",
-      "url": "https://www.dailymotion.com/video/x8e3867",
-      "platform": "dailymotion",
-      "videoId": "x8e3867",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2461,
-      "scope": "unknown"
-    },
-    {
-      "title": "New Japan 10-14-2002",
-      "url": "https://www.dailymotion.com/video/x8otfo1",
-      "platform": "dailymotion",
-      "videoId": "x8otfo1",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1623,
-      "scope": "unknown"
-    },
-    {
-      "title": "Commercial - WWE Live Shows (2002-10-14)",
-      "url": "https://www.dailymotion.com/video/x8hfxgs",
-      "platform": "dailymotion",
-      "videoId": "x8hfxgs",
-      "origin": "Dailymotion pesquisa",
-      "duration": 27,
-      "scope": "unknown"
-    },
-    {
-      "title": "La Bloc -Ep. 14 - Zidul (10 octombrie 2002)",
-      "url": "https://www.dailymotion.com/video/x8r79d3",
-      "platform": "dailymotion",
-      "videoId": "x8r79d3",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1660,
-      "scope": "unknown"
-    },
-    {
-      "title": "Jushin Liger vs. Curry Man (NJPW 5/30/2002)",
-      "url": "https://www.dailymotion.com/video/x7d5b2r",
-      "platform": "dailymotion",
-      "videoId": "x7d5b2r",
-      "origin": "Dailymotion pesquisa",
-      "duration": 925,
-      "scope": "match"
-    },
-    {
-      "title": "The Spiral",
-      "url": "https://www.dailymotion.com/video/xc3s12q",
-      "platform": "dailymotion",
-      "videoId": "xc3s12q",
-      "origin": "Dailymotion pesquisa",
-      "duration": 74,
-      "scope": "unknown"
-    },
-    {
-      "title": "The Spiral - ARTE Bande-annonce du 10 septembre",
-      "url": "https://www.dailymotion.com/video/x89scp3",
-      "platform": "dailymotion",
-      "videoId": "x89scp3",
-      "origin": "Dailymotion pesquisa",
-      "duration": 40,
-      "scope": "unknown"
-    },
-    {
-      "title": "Bas Rutten vs Yuji Nagata - NJPW Summer Fight Series 2002",
-      "url": "https://www.dailymotion.com/video/x6nep02",
-      "platform": "dailymotion",
-      "videoId": "x6nep02",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1180,
-      "scope": "match"
-    },
-    {
-      "title": "klose 14 suudi 2002",
-      "url": "https://www.dailymotion.com/video/x7qdoml",
-      "platform": "dailymotion",
-      "videoId": "x7qdoml",
-      "origin": "Dailymotion pesquisa",
-      "duration": 9,
-      "scope": "unknown"
-    },
-    {
-      "title": "UVVDM #14 - Telethon 2002",
-      "url": "https://www.dailymotion.com/video/x4m79a",
-      "platform": "dailymotion",
-      "videoId": "x4m79a",
-      "origin": "Dailymotion pesquisa",
-      "duration": 12,
-      "scope": "unknown"
-    },
-    {
-      "title": "stephanie january 14, 2002",
-      "url": "https://www.dailymotion.com/video/x3i9x6",
-      "platform": "dailymotion",
-      "videoId": "x3i9x6",
-      "origin": "Dailymotion pesquisa",
-      "duration": 27,
-      "scope": "unknown"
-    },
-    {
-      "title": "2002-10-27truelovewaits",
-      "url": "https://www.dailymotion.com/video/x3o9g6",
-      "platform": "dailymotion",
-      "videoId": "x3o9g6",
-      "origin": "Dailymotion pesquisa",
-      "duration": 287,
-      "scope": "unknown"
-    },
-    {
-      "title": "Korn - Got the life Live at The hammerstein 2002 14/14",
-      "url": "https://www.dailymotion.com/video/xb0xya",
-      "platform": "dailymotion",
-      "videoId": "xb0xya",
-      "origin": "Dailymotion pesquisa",
-      "duration": 375,
-      "scope": "unknown"
-    },
-    {
-      "title": "The Celestial Spiral",
-      "url": "https://www.dailymotion.com/video/xb3mb6y",
-      "platform": "dailymotion",
-      "videoId": "xb3mb6y",
-      "origin": "Dailymotion pesquisa",
-      "duration": 8,
-      "scope": "unknown"
-    },
-    {
-      "title": "Spiral movie - Spiral From the Book of Saw",
-      "url": "https://www.dailymotion.com/video/x7rj9dr",
-      "platform": "dailymotion",
-      "videoId": "x7rj9dr",
-      "origin": "Dailymotion pesquisa",
-      "duration": 101,
-      "scope": "unknown"
-    },
-    {
-      "title": "25.Rumba - The Spiral and Other Spirals (Gold)",
-      "url": "https://www.dailymotion.com/video/xt5pll",
-      "platform": "dailymotion",
-      "videoId": "xt5pll",
-      "origin": "Dailymotion pesquisa",
-      "duration": 315,
-      "scope": "unknown"
-    },
-    {
-      "title": "Tuyệt Thế Song Kiều | 2002 | Tập 14 | GIALAC0210",
-      "url": "https://www.dailymotion.com/video/x8rt0s6",
-      "platform": "dailymotion",
-      "videoId": "x8rt0s6",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2950,
-      "scope": "unknown"
-    },
-    {
-      "title": "WWF Heat April 14, 2002",
-      "url": "https://www.dailymotion.com/video/x8hbent",
-      "platform": "dailymotion",
-      "videoId": "x8hbent",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1404,
-      "scope": "unknown"
-    },
-    {
-      "title": "raw 10 juin 2002",
-      "url": "https://www.dailymotion.com/video/x7vyvdy",
-      "platform": "dailymotion",
-      "videoId": "x7vyvdy",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2695,
-      "scope": "unknown"
-    },
-    {
-      "title": "Battle Royal (2002-06-06)",
-      "url": "https://www.dailymotion.com/video/x5pb5s6",
-      "platform": "dailymotion",
-      "videoId": "x5pb5s6",
-      "origin": "Dailymotion pesquisa",
-      "duration": 744,
-      "scope": "unknown"
-    },
-    {
-      "title": "NORTH ZONE CRICKET BATTLE",
-      "url": "https://www.dailymotion.com/video/x8l9apz",
-      "platform": "dailymotion",
-      "videoId": "x8l9apz",
-      "origin": "Dailymotion pesquisa",
-      "duration": 193,
-      "scope": "unknown"
-    },
-    {
-      "title": "Shakira - Objection(live VMA 2002)(Zone)",
-      "url": "https://www.dailymotion.com/video/x6ruga",
-      "platform": "dailymotion",
-      "videoId": "x6ruga",
-      "origin": "Dailymotion pesquisa",
-      "duration": 250,
-      "scope": "unknown"
-    },
-    {
-      "title": "Fortnite Battle Royale - Zone Wars",
-      "url": "https://www.dailymotion.com/video/x7lrfmz",
-      "platform": "dailymotion",
-      "videoId": "x7lrfmz",
-      "origin": "Dailymotion pesquisa",
-      "duration": 30,
-      "scope": "unknown"
-    },
-    {
-      "title": "20 heures le journal : [émission du 7 Juin 2002]",
-      "url": "https://www.dailymotion.com/video/xfbnci",
-      "platform": "dailymotion",
-      "videoId": "xfbnci",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2470,
-      "scope": "unknown"
-    },
-    {
-      "title": "20 heures le journal : [émission du 6 Juillet 2002]",
-      "url": "https://www.dailymotion.com/video/xfbng8",
-      "platform": "dailymotion",
-      "videoId": "xfbng8",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2105,
-      "scope": "unknown"
-    },
-    {
-      "title": "WipEout HD Fury : Zone Battle",
-      "url": "https://www.dailymotion.com/video/x89ipa8",
-      "platform": "dailymotion",
-      "videoId": "x89ipa8",
-      "origin": "Dailymotion pesquisa",
-      "duration": 109,
-      "scope": "unknown"
-    },
-    {
-      "title": "Tight Eyez Battle zone 3",
-      "url": "https://www.dailymotion.com/video/x3naj4",
-      "platform": "dailymotion",
-      "videoId": "x3naj4",
-      "origin": "Dailymotion pesquisa",
-      "duration": 158,
-      "scope": "unknown"
-    },
-    {
-      "title": "Battle of The Year 2002- Final",
-      "url": "https://www.dailymotion.com/video/x1avak",
-      "platform": "dailymotion",
-      "videoId": "x1avak",
-      "origin": "Dailymotion pesquisa",
-      "duration": 333,
-      "scope": "unknown"
-    },
-    {
-      "title": "WWE 20 man battle royal 2002",
-      "url": "https://www.dailymotion.com/video/x78o81",
-      "platform": "dailymotion",
-      "videoId": "x78o81",
-      "origin": "Dailymotion pesquisa",
-      "duration": 691,
-      "scope": "unknown"
-    },
-    {
-      "title": "Best Motoring - Supercar dream battle 2002",
-      "url": "https://www.dailymotion.com/video/x43b8o",
-      "platform": "dailymotion",
-      "videoId": "x43b8o",
-      "origin": "Dailymotion pesquisa",
-      "duration": 554,
-      "scope": "unknown"
-    },
-    {
-      "title": "All aboard Ukraine’s battle zone train",
-      "url": "https://www.dailymotion.com/video/x8t6u2y",
-      "platform": "dailymotion",
-      "videoId": "x8t6u2y",
-      "origin": "Dailymotion pesquisa",
-      "duration": 204,
-      "scope": "unknown"
-    },
-    {
-      "title": "Terra Battle : la zone de métal",
-      "url": "https://www.dailymotion.com/video/x286ufv",
-      "platform": "dailymotion",
-      "videoId": "x286ufv",
-      "origin": "Dailymotion pesquisa",
-      "duration": 177,
-      "scope": "unknown"
-    },
-    {
-      "title": "Festival Zone 61 : battle de graff",
-      "url": "https://www.dailymotion.com/video/x68skei",
-      "platform": "dailymotion",
-      "videoId": "x68skei",
-      "origin": "Dailymotion pesquisa",
-      "duration": 123,
-      "scope": "unknown"
-    },
-    {
-      "title": "Dance All Battle '08 zone 972(4)",
-      "url": "https://www.dailymotion.com/video/x5j454",
-      "platform": "dailymotion",
-      "videoId": "x5j454",
-      "origin": "Dailymotion pesquisa",
-      "duration": 154,
-      "scope": "unknown"
-    },
-    {
-      "title": "DROP ZONE BATTLES! - Star Wars: Battlefront Gameplay",
-      "url": "https://www.dailymotion.com/video/x3q4jmx",
-      "platform": "dailymotion",
-      "videoId": "x3q4jmx",
-      "origin": "Dailymotion pesquisa",
-      "duration": 305,
-      "scope": "unknown"
-    },
-    {
-      "title": "Tales of Series Official 30th Anniversary Memorial Video",
-      "url": "https://www.dailymotion.com/video/x9vtk1g",
-      "platform": "dailymotion",
-      "videoId": "x9vtk1g",
-      "origin": "Dailymotion pesquisa",
-      "duration": 99,
-      "scope": "unknown"
-    },
-    {
-      "title": "Ace Combat 6 Fires of Liberation Official 30th Anniversary Memorial Movie",
-      "url": "https://www.dailymotion.com/video/xa0ko4a",
-      "platform": "dailymotion",
-      "videoId": "xa0ko4a",
-      "origin": "Dailymotion pesquisa",
-      "duration": 33,
-      "scope": "unknown"
-    },
     {
       "title": "Opening to Back to The Future 30th Anniversary 2002 DVD Australia",
       "url": "https://www.dailymotion.com/video/xayowoe",
@@ -87758,6 +87829,879 @@
       "videoId": "xgg9il",
       "origin": "Dailymotion pesquisa",
       "duration": 1074,
+      "scope": "unknown"
+    },
+    {
+      "title": "Catch TNA - World Cup 2016",
+      "url": "https://www.dailymotion.com/video/x4md1fc",
+      "platform": "dailymotion",
+      "videoId": "x4md1fc",
+      "origin": "Dailymotion pesquisa",
+      "duration": 30,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Xplosion June 12, 2013",
+      "url": "https://www.dailymotion.com/video/x10vg51",
+      "platform": "dailymotion",
+      "videoId": "x10vg51",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2920,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA iMPACT One Night Only WORLD CUP (Dec 10th, 2013) Part 5",
+      "url": "https://www.dailymotion.com/video/x19et0d",
+      "platform": "dailymotion",
+      "videoId": "x19et0d",
+      "origin": "Dailymotion pesquisa",
+      "duration": 895,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA iMPACT One Night Only WORLD CUP (Dec 10th, 2013) Part 9",
+      "url": "https://www.dailymotion.com/video/x19id2r",
+      "platform": "dailymotion",
+      "videoId": "x19id2r",
+      "origin": "Dailymotion pesquisa",
+      "duration": 976,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA iMPACT One Night Only WORLD CUP (Dec 10th, 2013) Part 3",
+      "url": "https://www.dailymotion.com/video/x19cq8m",
+      "platform": "dailymotion",
+      "videoId": "x19cq8m",
+      "origin": "Dailymotion pesquisa",
+      "duration": 976,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA iMPACT One Night Only WORLD CUP (Dec 10th, 2013) Part 7",
+      "url": "https://www.dailymotion.com/video/x19ibfi",
+      "platform": "dailymotion",
+      "videoId": "x19ibfi",
+      "origin": "Dailymotion pesquisa",
+      "duration": 976,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA iMPACT One Night Only WORLD CUP (Dec 10th, 2013) Part 11",
+      "url": "https://www.dailymotion.com/video/x19igvd",
+      "platform": "dailymotion",
+      "videoId": "x19igvd",
+      "origin": "Dailymotion pesquisa",
+      "duration": 652,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA iMPACT One Night Only WORLD CUP (Dec 10th, 2013) Part 6",
+      "url": "https://www.dailymotion.com/video/x19iayd",
+      "platform": "dailymotion",
+      "videoId": "x19iayd",
+      "origin": "Dailymotion pesquisa",
+      "duration": 976,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA iMPACT One Night Only WORLD CUP (Dec 10th, 2013) Part 2",
+      "url": "https://www.dailymotion.com/video/x19cn60",
+      "platform": "dailymotion",
+      "videoId": "x19cn60",
+      "origin": "Dailymotion pesquisa",
+      "duration": 895,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA iMPACT One Night Only WORLD CUP (Dec 10th, 2013) Part 10",
+      "url": "https://www.dailymotion.com/video/x19id3q",
+      "platform": "dailymotion",
+      "videoId": "x19id3q",
+      "origin": "Dailymotion pesquisa",
+      "duration": 652,
+      "scope": "unknown"
+    },
+    {
+      "title": "Dernières minutes de ERT World (12/06/2013)",
+      "url": "https://www.dailymotion.com/video/x10u6zv",
+      "platform": "dailymotion",
+      "videoId": "x10u6zv",
+      "origin": "Dailymotion pesquisa",
+      "duration": 417,
+      "scope": "unknown"
+    },
+    {
+      "title": "World Cup 06 #4",
+      "url": "https://www.dailymotion.com/video/x146hz",
+      "platform": "dailymotion",
+      "videoId": "x146hz",
+      "origin": "Dailymotion pesquisa",
+      "duration": 682,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Victory Road World Cup 08 Pt 2",
+      "url": "https://www.dailymotion.com/video/x65paf",
+      "platform": "dailymotion",
+      "videoId": "x65paf",
+      "origin": "Dailymotion pesquisa",
+      "duration": 836,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Victory Road World Cup 08 Pt 1",
+      "url": "https://www.dailymotion.com/video/x65osd",
+      "platform": "dailymotion",
+      "videoId": "x65osd",
+      "origin": "Dailymotion pesquisa",
+      "duration": 846,
+      "scope": "unknown"
+    },
+    {
+      "title": "England vs Ireland (12-06-1990) 1990 World Cup",
+      "url": "https://www.dailymotion.com/video/x4ia0ju",
+      "platform": "dailymotion",
+      "videoId": "x4ia0ju",
+      "origin": "Dailymotion pesquisa",
+      "duration": 327,
+      "scope": "match"
+    },
+    {
+      "title": "FIFA World Cup 2014 - Brazil vs Croatia 12/06/2014 -- (World Cup 2014) Complete Match News",
+      "url": "https://www.dailymotion.com/video/x1zetwj",
+      "platform": "dailymotion",
+      "videoId": "x1zetwj",
+      "origin": "Dailymotion pesquisa",
+      "duration": 82,
+      "scope": "match"
+    },
+    {
+      "title": "Footbaal Pulse(World Cup Transmission) EP # 12(28-06-2018)",
+      "url": "https://www.dailymotion.com/video/x6n1ogj",
+      "platform": "dailymotion",
+      "videoId": "x6n1ogj",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2090,
+      "scope": "unknown"
+    },
+    {
+      "title": "FTW: Homeless World Cup 2013",
+      "url": "https://www.dailymotion.com/video/x58lpmh",
+      "platform": "dailymotion",
+      "videoId": "x58lpmh",
+      "origin": "Dailymotion pesquisa",
+      "duration": 463,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA One Night Only Tournament Of Champions Part 1",
+      "url": "https://www.dailymotion.com/video/x16qv1q",
+      "platform": "dailymotion",
+      "videoId": "x16qv1q",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3300,
+      "scope": "unknown"
+    },
+    {
+      "title": "11-year-old competive golfer heading for Champion of Champions Tournament",
+      "url": "https://www.dailymotion.com/video/x9kutk8",
+      "platform": "dailymotion",
+      "videoId": "x9kutk8",
+      "origin": "Dailymotion pesquisa",
+      "duration": 40,
+      "scope": "unknown"
+    },
+    {
+      "title": "Squash : J.P. Morgan Tournament of Champions 2013 Round 1 Roundup Part1",
+      "url": "https://www.dailymotion.com/video/x79m4is",
+      "platform": "dailymotion",
+      "videoId": "x79m4is",
+      "origin": "Dailymotion pesquisa",
+      "duration": 416,
+      "scope": "unknown"
+    },
+    {
+      "title": "Squash: Free Match Friday - Grinham v Brown - Tournament of Champions 2013",
+      "url": "https://www.dailymotion.com/video/x79m9uq",
+      "platform": "dailymotion",
+      "videoId": "x79m9uq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3067,
+      "scope": "unknown"
+    },
+    {
+      "title": "Squash : J.P. Morgan Tournament of Champions 2013 Quarter Final Roundup Part1",
+      "url": "https://www.dailymotion.com/video/x79m4px",
+      "platform": "dailymotion",
+      "videoId": "x79m4px",
+      "origin": "Dailymotion pesquisa",
+      "duration": 443,
+      "scope": "unknown"
+    },
+    {
+      "title": "Squash : J.P. Morgan Tournament of Champions 2013 Round 2 Roundup Part1",
+      "url": "https://www.dailymotion.com/video/x79m4jj",
+      "platform": "dailymotion",
+      "videoId": "x79m4jj",
+      "origin": "Dailymotion pesquisa",
+      "duration": 428,
+      "scope": "unknown"
+    },
+    {
+      "title": "Squash : J.P. Morgan Tournament of Champions 2013 Round 1 Roundup Part2",
+      "url": "https://www.dailymotion.com/video/x79m4ml",
+      "platform": "dailymotion",
+      "videoId": "x79m4ml",
+      "origin": "Dailymotion pesquisa",
+      "duration": 418,
+      "scope": "unknown"
+    },
+    {
+      "title": "Squash : J.P. Morgan Tournament of Champions 2013 Round 2 Roundup Part2",
+      "url": "https://www.dailymotion.com/video/x79m4n1",
+      "platform": "dailymotion",
+      "videoId": "x79m4n1",
+      "origin": "Dailymotion pesquisa",
+      "duration": 413,
+      "scope": "unknown"
+    },
+    {
+      "title": "Squash : J.P. Morgan Tournament of Champions 2013 Quarter Final Roundup Part2",
+      "url": "https://www.dailymotion.com/video/x79m4n0",
+      "platform": "dailymotion",
+      "videoId": "x79m4n0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 487,
+      "scope": "unknown"
+    },
+    {
+      "title": "Squash : J.P. Morgan Tournament of Champions 2013 Round 1 Roundup Part4",
+      "url": "https://www.dailymotion.com/video/x79m4jd",
+      "platform": "dailymotion",
+      "videoId": "x79m4jd",
+      "origin": "Dailymotion pesquisa",
+      "duration": 452,
+      "scope": "unknown"
+    },
+    {
+      "title": "Squash : J.P. Morgan Tournament of Champions 2013 Round 1 Roundup Part3",
+      "url": "https://www.dailymotion.com/video/x79m4lu",
+      "platform": "dailymotion",
+      "videoId": "x79m4lu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 369,
+      "scope": "unknown"
+    },
+    {
+      "title": "Jeopardy! Tournament of Champions: Semifinals #3 & Final Results (3/11/24)",
+      "url": "https://www.dailymotion.com/video/x8wj3ku",
+      "platform": "dailymotion",
+      "videoId": "x8wj3ku",
+      "origin": "Dailymotion pesquisa",
+      "duration": 142,
+      "scope": "unknown"
+    },
+    {
+      "title": "Stoper Point 01 - FreeStyle Girls Kabaddi Tournament 2013 Match 11",
+      "url": "https://www.dailymotion.com/video/x14x1tf",
+      "platform": "dailymotion",
+      "videoId": "x14x1tf",
+      "origin": "Dailymotion pesquisa",
+      "duration": 29,
+      "scope": "unknown"
+    },
+    {
+      "title": "Um Actually - Season 11 - Episode 10: Tournament of Champions '26 Part 2",
+      "url": "https://www.dailymotion.com/video/xbqvwxa",
+      "platform": "dailymotion",
+      "videoId": "xbqvwxa",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1872,
+      "scope": "unknown"
+    },
+    {
+      "title": "Squash : J.P. Morgan Tournament of Champions 2013 WSA Final Roundup - Grinham v Brown",
+      "url": "https://www.dailymotion.com/video/x79m4l6",
+      "platform": "dailymotion",
+      "videoId": "x79m4l6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 239,
+      "scope": "unknown"
+    },
+    {
+      "title": "Squash : J.P. Morgan Tournament of Champions 2013 PSA Final Roundup - Ashour v Gaultier",
+      "url": "https://www.dailymotion.com/video/x79m4kp",
+      "platform": "dailymotion",
+      "videoId": "x79m4kp",
+      "origin": "Dailymotion pesquisa",
+      "duration": 510,
+      "scope": "unknown"
+    },
+    {
+      "title": "Squash : J.P. Morgan Tournament of Champions 2013 Semi Final Roundup Part2 Gaultier v Matthew",
+      "url": "https://www.dailymotion.com/video/x79m4ma",
+      "platform": "dailymotion",
+      "videoId": "x79m4ma",
+      "origin": "Dailymotion pesquisa",
+      "duration": 346,
+      "scope": "unknown"
+    },
+    {
+      "title": "Squash : J.P. Morgan Tournament of Champions 2013 Semi Final Roundup Part1 Willstrop v Ashour",
+      "url": "https://www.dailymotion.com/video/x79m4j5",
+      "platform": "dailymotion",
+      "videoId": "x79m4j5",
+      "origin": "Dailymotion pesquisa",
+      "duration": 349,
+      "scope": "unknown"
+    },
+    {
+      "title": "#Jeopardy Tournament of Champions Quarterfinals #4 Results (20th Century Art on Final Jeopardy) 11/7/19",
+      "url": "https://www.dailymotion.com/video/x7nuha9",
+      "platform": "dailymotion",
+      "videoId": "x7nuha9",
+      "origin": "Dailymotion pesquisa",
+      "duration": 114,
+      "scope": "unknown"
+    },
+    {
+      "title": "Jeopardy! Tournament of Champions Finals Day 1 (Old Testament Books on Final Jeopardy) 11/14/19",
+      "url": "https://www.dailymotion.com/video/x7o4kn8",
+      "platform": "dailymotion",
+      "videoId": "x7o4kn8",
+      "origin": "Dailymotion pesquisa",
+      "duration": 118,
+      "scope": "unknown"
+    },
+    {
+      "title": "Catch - TNA - Knockouts Knockdown 2016",
+      "url": "https://www.dailymotion.com/video/x46ahvf",
+      "platform": "dailymotion",
+      "videoId": "x46ahvf",
+      "origin": "Dailymotion pesquisa",
+      "duration": 30,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Knockouts Knockdown 3 - Gauntlet Battle Royal",
+      "url": "https://www.dailymotion.com/video/x32oeku",
+      "platform": "dailymotion",
+      "videoId": "x32oeku",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1052,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Knockouts Knockdown 2016: Rosemary vs Veda Scott",
+      "url": "https://www.dailymotion.com/video/x4acswk",
+      "platform": "dailymotion",
+      "videoId": "x4acswk",
+      "origin": "Dailymotion pesquisa",
+      "duration": 820,
+      "scope": "match"
+    },
+    {
+      "title": "TNA Knockouts Knockdown 3 - Brooke vs Mia Yim",
+      "url": "https://www.dailymotion.com/video/x32okpc",
+      "platform": "dailymotion",
+      "videoId": "x32okpc",
+      "origin": "Dailymotion pesquisa",
+      "duration": 421,
+      "scope": "match"
+    },
+    {
+      "title": "TNA Knockouts Knockdown 3 - Havok vs Solo Darling",
+      "url": "https://www.dailymotion.com/video/x32osju",
+      "platform": "dailymotion",
+      "videoId": "x32osju",
+      "origin": "Dailymotion pesquisa",
+      "duration": 493,
+      "scope": "match"
+    },
+    {
+      "title": "TNA Knockouts Knockdown 3 - Angelina Love vs Thea Trinidad",
+      "url": "https://www.dailymotion.com/video/x32ox4z",
+      "platform": "dailymotion",
+      "videoId": "x32ox4z",
+      "origin": "Dailymotion pesquisa",
+      "duration": 628,
+      "scope": "match"
+    },
+    {
+      "title": "TNA Knockouts Knockdown 3 - Taryn Terrell vs Su Yung",
+      "url": "https://www.dailymotion.com/video/x32open",
+      "platform": "dailymotion",
+      "videoId": "x32open",
+      "origin": "Dailymotion pesquisa",
+      "duration": 604,
+      "scope": "match"
+    },
+    {
+      "title": "TNA Knockouts Knockdown 3 - Gail Kim vs Laura (Cherry Bomb)",
+      "url": "https://www.dailymotion.com/video/x32p5si",
+      "platform": "dailymotion",
+      "videoId": "x32p5si",
+      "origin": "Dailymotion pesquisa",
+      "duration": 733,
+      "scope": "match"
+    },
+    {
+      "title": "TNA Knockouts Knockdown 3 - Awesome Kong vs MaryKate (Rosie Lottalove)",
+      "url": "https://www.dailymotion.com/video/x32oiz6",
+      "platform": "dailymotion",
+      "videoId": "x32oiz6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 406,
+      "scope": "match"
+    },
+    {
+      "title": "TNA One Night Only: Knockouts Knockdown 4 (2016) - Part 03",
+      "url": "https://www.dailymotion.com/video/x4ooiv1",
+      "platform": "dailymotion",
+      "videoId": "x4ooiv1",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3246,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA One Night Only: Knockouts Knockdown 4 (2016) - Part 02",
+      "url": "https://www.dailymotion.com/video/x4ooiuu",
+      "platform": "dailymotion",
+      "videoId": "x4ooiuu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3117,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA One Night Only: Knockouts Knockdown 4 (2016) - Part 01",
+      "url": "https://www.dailymotion.com/video/x4ooiug",
+      "platform": "dailymotion",
+      "videoId": "x4ooiug",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3125,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Knockouts Knockdown 3 - Madison Rayne vs Alicia (Alexxis Nevaeh)",
+      "url": "https://www.dailymotion.com/video/x32p0jf",
+      "platform": "dailymotion",
+      "videoId": "x32p0jf",
+      "origin": "Dailymotion pesquisa",
+      "duration": 620,
+      "scope": "match"
+    },
+    {
+      "title": "TNA One Night Only: Knockouts Knockdown 2016 - Veda Scott vs Rosemary",
+      "url": "https://www.dailymotion.com/video/x4724l9",
+      "platform": "dailymotion",
+      "videoId": "x4724l9",
+      "origin": "Dailymotion pesquisa",
+      "duration": 796,
+      "scope": "match"
+    },
+    {
+      "title": "TNA One Night Only: Victory Road – Knockouts Knockdown (2017) - Part 01",
+      "url": "https://www.dailymotion.com/video/x5igilf",
+      "platform": "dailymotion",
+      "videoId": "x5igilf",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3488,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA- Knockouts Knockdown 2016 - Maria & Mike Bennett vs. Gail Kim & DJZ.",
+      "url": "https://www.dailymotion.com/video/x50sydn",
+      "platform": "dailymotion",
+      "videoId": "x50sydn",
+      "origin": "Dailymotion pesquisa",
+      "duration": 734,
+      "scope": "match"
+    },
+    {
+      "title": "TNA Knockouts Knockdown 2016 Maria & Mike Bennett vs Gail Kim & DJZ",
+      "url": "https://www.dailymotion.com/video/x55kzwk",
+      "platform": "dailymotion",
+      "videoId": "x55kzwk",
+      "origin": "Dailymotion pesquisa",
+      "duration": 734,
+      "scope": "match"
+    },
+    {
+      "title": "All TNA Women's Knockouts Championship Title Changes (2007 - 2013)",
+      "url": "https://www.dailymotion.com/video/xyg9ju",
+      "platform": "dailymotion",
+      "videoId": "xyg9ju",
+      "origin": "Dailymotion pesquisa",
+      "duration": 382,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Genesis 2013 - Knockouts Gauntlet number 1 contenders match full (HQ)",
+      "url": "https://www.dailymotion.com/video/xws2at",
+      "platform": "dailymotion",
+      "videoId": "xws2at",
+      "origin": "Dailymotion pesquisa",
+      "duration": 912,
+      "scope": "unknown"
+    },
+    {
+      "title": "MsChif vs TNA Knockout Sienna aka AIIysin Kay (2013)",
+      "url": "https://www.dailymotion.com/video/x5bsu3b",
+      "platform": "dailymotion",
+      "videoId": "x5bsu3b",
+      "origin": "Dailymotion pesquisa",
+      "duration": 341,
+      "scope": "match"
+    },
+    {
+      "title": "02/08/2013 حوار  - 02/08/2013 حوار",
+      "url": "https://www.dailymotion.com/video/x12l350",
+      "platform": "dailymotion",
+      "videoId": "x12l350",
+      "origin": "Dailymotion pesquisa",
+      "duration": 680,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA IMPACT 10/10/2013 PART 1/3",
+      "url": "https://www.dailymotion.com/video/x15z57s",
+      "platform": "dailymotion",
+      "videoId": "x15z57s",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1803,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA IMPACT 10/10/2013 PART 2/3",
+      "url": "https://www.dailymotion.com/video/x15z5iz",
+      "platform": "dailymotion",
+      "videoId": "x15z5iz",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1809,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA IMPACT 10/10/2013 PART 3/3",
+      "url": "https://www.dailymotion.com/video/x15z5yr",
+      "platform": "dailymotion",
+      "videoId": "x15z5yr",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1484,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Impact 10/07/08 part 3",
+      "url": "https://www.dailymotion.com/video/x63gcy",
+      "platform": "dailymotion",
+      "videoId": "x63gcy",
+      "origin": "Dailymotion pesquisa",
+      "duration": 580,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA one night only 10 reunion 10 jahre tna team 3d vs .lax vs bad influence",
+      "url": "https://www.dailymotion.com/video/x815i01",
+      "platform": "dailymotion",
+      "videoId": "x815i01",
+      "origin": "Dailymotion pesquisa",
+      "duration": 993,
+      "scope": "match"
+    },
+    {
+      "title": "Couplage ForeFire-MesoNH Reunion 02-2013",
+      "url": "https://www.dailymotion.com/video/xxnbvs",
+      "platform": "dailymotion",
+      "videoId": "xxnbvs",
+      "origin": "Dailymotion pesquisa",
+      "duration": 90,
+      "scope": "unknown"
+    },
+    {
+      "title": "ΟΡΝΙΘΟΣΚΑΛΙΣΜΑΤΑ 08/02/2013",
+      "url": "https://www.dailymotion.com/video/xxe2pa",
+      "platform": "dailymotion",
+      "videoId": "xxe2pa",
+      "origin": "Dailymotion pesquisa",
+      "duration": 130,
+      "scope": "unknown"
+    },
+    {
+      "title": "Tna Impact! 12/25/08 pt.10",
+      "url": "https://www.dailymotion.com/video/x7vlja",
+      "platform": "dailymotion",
+      "videoId": "x7vlja",
+      "origin": "Dailymotion pesquisa",
+      "duration": 583,
+      "scope": "unknown"
+    },
+    {
+      "title": "ΟΡΝΙΘΟΣΚΑΛΙΣΜΑΤΑ 02/08/2013",
+      "url": "https://www.dailymotion.com/video/x13gvju",
+      "platform": "dailymotion",
+      "videoId": "x13gvju",
+      "origin": "Dailymotion pesquisa",
+      "duration": 182,
+      "scope": "unknown"
+    },
+    {
+      "title": "TV Kreol REUNION MAG 10 10 2013",
+      "url": "https://www.dailymotion.com/video/x15t031",
+      "platform": "dailymotion",
+      "videoId": "x15t031",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3302,
+      "scope": "unknown"
+    },
+    {
+      "title": "Comentario Julio Martinez Pozo sobre reunión PRD 02-08-2013 parte2 en Elsoldelamañana",
+      "url": "https://www.dailymotion.com/video/x75zayx",
+      "platform": "dailymotion",
+      "videoId": "x75zayx",
+      "origin": "Dailymotion pesquisa",
+      "duration": 514,
+      "scope": "unknown"
+    },
+    {
+      "title": "TEDS 2013 02 08 Monologue",
+      "url": "https://www.dailymotion.com/video/xxdrcl",
+      "platform": "dailymotion",
+      "videoId": "xxdrcl",
+      "origin": "Dailymotion pesquisa",
+      "duration": 518,
+      "scope": "unknown"
+    },
+    {
+      "title": "AP 90 - 02-08-2013",
+      "url": "https://www.dailymotion.com/video/x12lizw",
+      "platform": "dailymotion",
+      "videoId": "x12lizw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 92,
+      "scope": "unknown"
+    },
+    {
+      "title": "Comentario Julio Martinez Pozo sobre reunión PRD 02-08-2013 parte1 en Elsoldelamañana",
+      "url": "https://www.dailymotion.com/video/x75zb0u",
+      "platform": "dailymotion",
+      "videoId": "x75zb0u",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1325,
+      "scope": "unknown"
+    },
+    {
+      "title": "Günün manşeti 02-08-2013",
+      "url": "https://www.dailymotion.com/video/x12lg27",
+      "platform": "dailymotion",
+      "videoId": "x12lg27",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2021,
+      "scope": "unknown"
+    },
+    {
+      "title": "National 90 - 02-08-2013",
+      "url": "https://www.dailymotion.com/video/x12lizd",
+      "platform": "dailymotion",
+      "videoId": "x12lizd",
+      "origin": "Dailymotion pesquisa",
+      "duration": 92,
+      "scope": "unknown"
+    },
+    {
+      "title": "International 90 - 02-08-2013",
+      "url": "https://www.dailymotion.com/video/x12lj09",
+      "platform": "dailymotion",
+      "videoId": "x12lj09",
+      "origin": "Dailymotion pesquisa",
+      "duration": 92,
+      "scope": "unknown"
+    },
+    {
+      "title": "July 08. 2013 JMK #02",
+      "url": "https://www.dailymotion.com/video/x11p22u",
+      "platform": "dailymotion",
+      "videoId": "x11p22u",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1364,
+      "scope": "unknown"
+    },
+    {
+      "title": "TG 08 10 2013",
+      "url": "https://www.dailymotion.com/video/x15q7et",
+      "platform": "dailymotion",
+      "videoId": "x15q7et",
+      "origin": "Dailymotion pesquisa",
+      "duration": 453,
+      "scope": "unknown"
+    },
+    {
+      "title": "Catch TNA : Hardcore Justice",
+      "url": "https://www.dailymotion.com/video/x2nrgut",
+      "platform": "dailymotion",
+      "videoId": "x2nrgut",
+      "origin": "Dailymotion pesquisa",
+      "duration": 21,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA One Night Only HardCore Justice 2 - 2013 Replay Part 4",
+      "url": "https://www.dailymotion.com/video/x11km68",
+      "platform": "dailymotion",
+      "videoId": "x11km68",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1801,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA One Night Only HardCore Justice 2 - 2013 Replay Part 3",
+      "url": "https://www.dailymotion.com/video/x11klp2",
+      "platform": "dailymotion",
+      "videoId": "x11klp2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1902,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Hardcore Justice : August 12, 2012",
+      "url": "https://www.dailymotion.com/video/x12blpw",
+      "platform": "dailymotion",
+      "videoId": "x12blpw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1459,
+      "scope": "unknown"
+    },
+    {
+      "title": "Joel Gertner Returns at TNA Hardcore Justice!",
+      "url": "https://www.dailymotion.com/video/xee0xa",
+      "platform": "dailymotion",
+      "videoId": "xee0xa",
+      "origin": "Dailymotion pesquisa",
+      "duration": 76,
+      "scope": "unknown"
+    },
+    {
+      "title": "720p TNA HardCore Justice 2011 Mickie James vs Winter",
+      "url": "https://www.dailymotion.com/video/x51dch4",
+      "platform": "dailymotion",
+      "videoId": "x51dch4",
+      "origin": "Dailymotion pesquisa",
+      "duration": 883,
+      "scope": "match"
+    },
+    {
+      "title": "TNA Hardcore Justice - TNA Heavyweight Championship Match - Austin Aries (c) vs. Bobby Roode",
+      "url": "https://www.dailymotion.com/video/x29pjxe",
+      "platform": "dailymotion",
+      "videoId": "x29pjxe",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2341,
+      "scope": "match"
+    },
+    {
+      "title": "TNA Wrestling Present HardCORE Justice- August 8 Live On PPV",
+      "url": "https://www.dailymotion.com/video/x9pux9m",
+      "platform": "dailymotion",
+      "videoId": "x9pux9m",
+      "origin": "Dailymotion pesquisa",
+      "duration": 803,
+      "scope": "unknown"
+    },
+    {
+      "title": "JUSTICE MEXICO 10/05/07 PT 2",
+      "url": "https://www.dailymotion.com/video/x36mew",
+      "platform": "dailymotion",
+      "videoId": "x36mew",
+      "origin": "Dailymotion pesquisa",
+      "duration": 97,
+      "scope": "unknown"
+    },
+    {
+      "title": "2013-05-07",
+      "url": "https://www.dailymotion.com/video/xznspt",
+      "platform": "dailymotion",
+      "videoId": "xznspt",
+      "origin": "Dailymotion pesquisa",
+      "duration": 380,
+      "scope": "unknown"
+    },
+    {
+      "title": "JUSTICE MEXICO 05/10/07",
+      "url": "https://www.dailymotion.com/video/x36cmg",
+      "platform": "dailymotion",
+      "videoId": "x36cmg",
+      "origin": "Dailymotion pesquisa",
+      "duration": 125,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA iMPACT 07/05/2009 Part 5/9",
+      "url": "https://www.dailymotion.com/video/x980mj",
+      "platform": "dailymotion",
+      "videoId": "x980mj",
+      "origin": "Dailymotion pesquisa",
+      "duration": 602,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA iMPACT 07/05/2009 Part 3/9",
+      "url": "https://www.dailymotion.com/video/x980jy",
+      "platform": "dailymotion",
+      "videoId": "x980jy",
+      "origin": "Dailymotion pesquisa",
+      "duration": 601,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA iMPACT 07/05/2009 Part 9/9",
+      "url": "https://www.dailymotion.com/video/x980pr",
+      "platform": "dailymotion",
+      "videoId": "x980pr",
+      "origin": "Dailymotion pesquisa",
+      "duration": 595,
+      "scope": "unknown"
+    },
+    {
+      "title": "Hardcore Justice - desipad.com - 1",
+      "url": "https://www.dailymotion.com/video/xkfjd1",
+      "platform": "dailymotion",
+      "videoId": "xkfjd1",
+      "origin": "Dailymotion pesquisa",
+      "duration": 916,
+      "scope": "unknown"
+    },
+    {
+      "title": "Hardcore Justice - desipad.com - 8",
+      "url": "https://www.dailymotion.com/video/xkfk20",
+      "platform": "dailymotion",
+      "videoId": "xkfk20",
+      "origin": "Dailymotion pesquisa",
+      "duration": 916,
+      "scope": "unknown"
+    },
+    {
+      "title": "Bad Influence vs. The Young Bucks Ladder Match-Hardcore Justice 2013",
+      "url": "https://www.dailymotion.com/video/x4ru4yz",
+      "platform": "dailymotion",
+      "videoId": "x4ru4yz",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1182,
+      "scope": "match"
+    },
+    {
+      "title": "TVBQ Notícias - 05/07/2013",
+      "url": "https://www.dailymotion.com/video/x11nuru",
+      "platform": "dailymotion",
+      "videoId": "x11nuru",
+      "origin": "Dailymotion pesquisa",
+      "duration": 408,
+      "scope": "unknown"
+    },
+    {
+      "title": "International 90 - 05-07-2013",
+      "url": "https://www.dailymotion.com/video/x11joo0",
+      "platform": "dailymotion",
+      "videoId": "x11joo0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 92,
       "scope": "unknown"
     }
   ],
