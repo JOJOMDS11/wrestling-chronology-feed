@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-31T17:19:15.060657+00:00",
-  "cursor": 65,
+  "generatedAt": "2026-12-31T23:42:33.432794+00:00",
+  "cursor": 66,
   "done": [
     "lucha|2014",
     "lucha|2015",
@@ -66,14 +66,15 @@
     "tna|2014",
     "tna|2015",
     "tna|2016",
-    "tna|2017"
+    "tna|2017",
+    "tna|2018"
   ],
   "progress": {
-    "processed": 65,
+    "processed": 66,
     "total": 104,
     "lastGroup": [
       "tna",
-      "2017"
+      "2018"
     ]
   },
   "warnings": [],
@@ -5062,6 +5063,104 @@
           "scope": "show"
         }
       ]
+    },
+    {
+      "targetId": "wiki:tna:2018-12-21:back-to-cali",
+      "date": "2018-12-21",
+      "title": "Back to Cali",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2018-11-30:gold-rush",
+      "date": "2018-11-30",
+      "title": "Gold Rush",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2018-11-16:bcw-25th-anniversary",
+      "date": "2018-11-16",
+      "title": "BCW 25th Anniversary",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2018-09-14:night-of-the-dummies",
+      "date": "2018-09-14",
+      "title": "Night of the Dummies",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2018-08-31:bad-intentions",
+      "date": "2018-08-31",
+      "title": "Bad Intentions",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2018-07-22:slammiversary-xvi",
+      "date": "2018-07-22",
+      "title": "Slammiversary XVI",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2018-06-15:zero-fear",
+      "date": "2018-06-15",
+      "title": "Zero Fear",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2018-05-11:cali-combat",
+      "date": "2018-05-11",
+      "title": "Cali Combat",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2018-03-16:march-breakdown",
+      "date": "2018-03-16",
+      "title": "March Breakdown",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2018-03-09:last-chancery",
+      "date": "2018-03-09",
+      "title": "Last Chancery",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2018-02-16:canadian-clash",
+      "date": "2018-02-16",
+      "title": "Canadian Clash",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2018-02-09:brace-for-impact",
+      "date": "2018-02-09",
+      "title": "Brace for Impact",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2018-01-18:barbed-wire-massacre-iii",
+      "date": "2018-01-18",
+      "title": "Barbed Wire Massacre III",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2018-01-10:collision-in-oklahoma",
+      "date": "2018-01-10",
+      "title": "Collision in Oklahoma",
+      "company": "tna",
+      "candidates": []
     }
   ],
   "references": [],
@@ -5069,7 +5168,7 @@
     "njpw_fan": 17,
     "SenorLARIATO": 5,
     "lapida_ph": 4,
-    "braunnnie": 16
+    "braunnnie": 17
   },
   "dailyCache": {
     "njpw_fan": [
@@ -24464,10 +24563,433 @@
         "origin": "Dailymotion braunnnie",
         "duration": 1624,
         "scope": "match"
+      },
+      {
+        "title": "SHO vs Shingo Takagi (NJPW New Japan Cup 2020 - Tag 3)",
+        "url": "https://www.dailymotion.com/video/xbjo0ue",
+        "platform": "dailymotion",
+        "videoId": "xbjo0ue",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1403,
+        "scope": "match"
+      },
+      {
+        "title": "Kazuchika Okada vs Hiromu Takahashi (NJPW New Japan Cup 2020 - Tag 8)",
+        "url": "https://www.dailymotion.com/video/xbjk6aa",
+        "platform": "dailymotion",
+        "videoId": "xbjk6aa",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2838,
+        "scope": "match"
+      },
+      {
+        "title": "Kota Ibushi vs Zack Sabre Jr. (NJPW New Japan Cup 2020 - Tag 3)",
+        "url": "https://www.dailymotion.com/video/xbjk7ym",
+        "platform": "dailymotion",
+        "videoId": "xbjk7ym",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1214,
+        "scope": "match"
+      },
+      {
+        "title": "Togi Makabe vs Tomohiro Ishii (NJPW New Japan Cup 2020 - Tag 5)",
+        "url": "https://www.dailymotion.com/video/xbjk7cy",
+        "platform": "dailymotion",
+        "videoId": "xbjk7cy",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1056,
+        "scope": "match"
+      },
+      {
+        "title": "Tomohiro Ishii vs Hiromu Takahashi (NJPW New Japan Cup 2020 - Tag 7)",
+        "url": "https://www.dailymotion.com/video/xbjk6uy",
+        "platform": "dailymotion",
+        "videoId": "xbjk6uy",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1800,
+        "scope": "match"
+      },
+      {
+        "title": "Titan vs El Phantasmo (NJPW Best Of The Super Junior 29 - Tag 6)",
+        "url": "https://www.dailymotion.com/video/xbjk3ri",
+        "platform": "dailymotion",
+        "videoId": "xbjk3ri",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1253,
+        "scope": "match"
+      },
+      {
+        "title": "Titan vs El Desperado (NJPW Best Of The Super Junior 29 - Tag 2)",
+        "url": "https://www.dailymotion.com/video/xbjk4hq",
+        "platform": "dailymotion",
+        "videoId": "xbjk4hq",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1714,
+        "scope": "match"
+      },
+      {
+        "title": "El Desperado vs TJP (NJPW Best Of The Super Junior 29 - Tag 4)",
+        "url": "https://www.dailymotion.com/video/xbjk436",
+        "platform": "dailymotion",
+        "videoId": "xbjk436",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1772,
+        "scope": "match"
+      },
+      {
+        "title": "Wheeler Yuta vs El Desperado (NJPW Best Of The Super Junior 29 - Tag 6)",
+        "url": "https://www.dailymotion.com/video/xbjjrjy",
+        "platform": "dailymotion",
+        "videoId": "xbjjrjy",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1718,
+        "scope": "match"
+      },
+      {
+        "title": "El Desperado vs El Lindaman (NJPW Best Of The Super Junior 29 - Tag 7)",
+        "url": "https://www.dailymotion.com/video/xbj4g6i",
+        "platform": "dailymotion",
+        "videoId": "xbj4g6i",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1870,
+        "scope": "match"
+      },
+      {
+        "title": "YOH vs Hiromu Takahashi (NJPW Best Of The Super Junior 29 - Tag 8)",
+        "url": "https://www.dailymotion.com/video/xbj4fjq",
+        "platform": "dailymotion",
+        "videoId": "xbj4fjq",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1864,
+        "scope": "match"
+      },
+      {
+        "title": "Ace Austin vs Taiji Ishimori (NJPW Best Of The Super Junior 29 - Tag 9)",
+        "url": "https://www.dailymotion.com/video/xbj4eni",
+        "platform": "dailymotion",
+        "videoId": "xbj4eni",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1078,
+        "scope": "match"
+      },
+      {
+        "title": "El Desperado vs DOUKI (NJPW Best Of The Super Junior 29 - Tag 10)",
+        "url": "https://www.dailymotion.com/video/xbj4dda",
+        "platform": "dailymotion",
+        "videoId": "xbj4dda",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2433,
+        "scope": "match"
+      },
+      {
+        "title": "Robbie Eagles vs El Phantasmo (NJPW Best Of The Super Junior 29 - Tag 9)",
+        "url": "https://www.dailymotion.com/video/xbj4dzm",
+        "platform": "dailymotion",
+        "videoId": "xbj4dzm",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2279,
+        "scope": "match"
+      },
+      {
+        "title": "El Desperado vs El Phantasmo (NJPW Best Of The Super Junior 29 - Tag 12)",
+        "url": "https://www.dailymotion.com/video/xbj01ay",
+        "platform": "dailymotion",
+        "videoId": "xbj01ay",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1596,
+        "scope": "match"
+      },
+      {
+        "title": "Hiromu Takahashi vs El Desperado (NJPW Best Of The Super Junior 29 - Tag 13)",
+        "url": "https://www.dailymotion.com/video/xbizy9y",
+        "platform": "dailymotion",
+        "videoId": "xbizy9y",
+        "origin": "Dailymotion braunnnie",
+        "duration": 4125,
+        "scope": "match"
+      },
+      {
+        "title": "Hiromu Takahashi vs Taiji Ishimori (NJPW Best Of The Super Junior 29 - Tag 12)",
+        "url": "https://www.dailymotion.com/video/xbj001e",
+        "platform": "dailymotion",
+        "videoId": "xbj001e",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2650,
+        "scope": "match"
+      },
+      {
+        "title": "Robbie Eagles vs El Phantasmo (NJPW Best Of The Super Junior XXVIII - Tag 4)",
+        "url": "https://www.dailymotion.com/video/xbiztj6",
+        "platform": "dailymotion",
+        "videoId": "xbiztj6",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1552,
+        "scope": "match"
+      },
+      {
+        "title": "Hiromu Takahashi vs El Desperado (NJPW Best Of The Super Junior XXVIII - Tag 4)",
+        "url": "https://www.dailymotion.com/video/xbizrj2",
+        "platform": "dailymotion",
+        "videoId": "xbizrj2",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2788,
+        "scope": "match"
+      },
+      {
+        "title": "Hiromu Takahashi vs El Phantasmo (NJPW Best Of The Super Junior XXVIII - Tag 7)",
+        "url": "https://www.dailymotion.com/video/xbizohm",
+        "platform": "dailymotion",
+        "videoId": "xbizohm",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2218,
+        "scope": "match"
+      },
+      {
+        "title": "El Desperado vs El Phantasmo (NJPW Best Of The Super Junior XXVIII - Tag 11)",
+        "url": "https://www.dailymotion.com/video/xbizloq",
+        "platform": "dailymotion",
+        "videoId": "xbizloq",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1682,
+        "scope": "match"
+      },
+      {
+        "title": "Hiromu Takahashi vs Taiji Ishimori (NJPW Best Of The Super Junior XXVIII - Tag 6)",
+        "url": "https://www.dailymotion.com/video/xbizn3q",
+        "platform": "dailymotion",
+        "videoId": "xbizn3q",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2060,
+        "scope": "match"
+      },
+      {
+        "title": "Robbie Eagles vs Hiromu Takahashi (NJPW Best Of The Super Junior XXVIII - Tag 11)",
+        "url": "https://www.dailymotion.com/video/xbiiv16",
+        "platform": "dailymotion",
+        "videoId": "xbiiv16",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2371,
+        "scope": "match"
+      },
+      {
+        "title": "Hiromu Takahashi vs YOH (NJPW Best Of The Super Junior XXVIII & World Tag League 2021 - Tag 12)",
+        "url": "https://www.dailymotion.com/video/xbiiu8y",
+        "platform": "dailymotion",
+        "videoId": "xbiiu8y",
+        "origin": "Dailymotion braunnnie",
+        "duration": 4319,
+        "scope": "match"
+      },
+      {
+        "title": "Hiromu Takahashi vs Taiji Ishimori (NJPW Best Of The Super Junior XXVII & World Tag League 2020 - Tag 1)",
+        "url": "https://www.dailymotion.com/video/xbiibn2",
+        "platform": "dailymotion",
+        "videoId": "xbiibn2",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2375,
+        "scope": "match"
+      },
+      {
+        "title": "Hiromu Takahashi vs El Desperado (NJPW Best Of The Super Junior XXVII & World Tag League 2020 - Tag 3)",
+        "url": "https://www.dailymotion.com/video/xbiibn6",
+        "platform": "dailymotion",
+        "videoId": "xbiibn6",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2158,
+        "scope": "match"
+      },
+      {
+        "title": "SHO vs Robbie Eagles (NJPW Best Of The Super Junior XXVII & World Tag League 2020 - Tag 5)",
+        "url": "https://www.dailymotion.com/video/xbiibna",
+        "platform": "dailymotion",
+        "videoId": "xbiibna",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1483,
+        "scope": "match"
+      },
+      {
+        "title": "Hiromu Takahashi vs DOUKI (NJPW Best Of The Super Junior XXVII & World Tag League 2020 - Tag 7)",
+        "url": "https://www.dailymotion.com/video/xbi9okm",
+        "platform": "dailymotion",
+        "videoId": "xbi9okm",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1490,
+        "scope": "match"
+      },
+      {
+        "title": "Robbie Eagles vs Hiromu Takahashi (NJPW Best Of The Super Junior XXVII & World Tag League 2020 - Tag 11)",
+        "url": "https://www.dailymotion.com/video/xbi9nda",
+        "platform": "dailymotion",
+        "videoId": "xbi9nda",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2368,
+        "scope": "match"
+      },
+      {
+        "title": "SHO vs Hiromu Takahashi (NJPW Best Of The Super Junior XXVII & World Tag League 2020 - Tag 13)",
+        "url": "https://www.dailymotion.com/video/xbi9mfm",
+        "platform": "dailymotion",
+        "videoId": "xbi9mfm",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2308,
+        "scope": "match"
+      },
+      {
+        "title": "Robbie Eagles vs El Desperado (NJPW Best Of The Super Junior XXVII & World Tag League 2020 - Tag 15)",
+        "url": "https://www.dailymotion.com/video/xbi9kwy",
+        "platform": "dailymotion",
+        "videoId": "xbi9kwy",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1182,
+        "scope": "match"
+      },
+      {
+        "title": "Ryusuke Taguchi vs Hiromu Takahashi (NJPW Best Of The Super Junior XXVII & World Tag League 2020 - Tag 15)",
+        "url": "https://www.dailymotion.com/video/xbi9jom",
+        "platform": "dailymotion",
+        "videoId": "xbi9jom",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2398,
+        "scope": "match"
+      },
+      {
+        "title": "Kazuchika Okada vs Jeff Cobb (NJPW G1 Climax 32 - Tag 1)",
+        "url": "https://www.dailymotion.com/video/xbi9bry",
+        "platform": "dailymotion",
+        "videoId": "xbi9bry",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2641,
+        "scope": "match"
+      },
+      {
+        "title": "Will Ospreay vs EL Phantasmo (NJPW G1 Climax 32 - Tag 1)",
+        "url": "https://www.dailymotion.com/video/xbi9czm",
+        "platform": "dailymotion",
+        "videoId": "xbi9czm",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1288,
+        "scope": "match"
+      },
+      {
+        "title": "Tomohiro Ishii vs Taichi (NJPW G1 Climax 32 - Tag 2)",
+        "url": "https://www.dailymotion.com/video/xbi99je",
+        "platform": "dailymotion",
+        "videoId": "xbi99je",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1470,
+        "scope": "match"
+      },
+      {
+        "title": "Zack Sabre Jr. vs KENTA (NJPW G1 Climax 32 - Tag 2)",
+        "url": "https://www.dailymotion.com/video/xbhu7ta",
+        "platform": "dailymotion",
+        "videoId": "xbhu7ta",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1755,
+        "scope": "match"
+      },
+      {
+        "title": "Tomohiro Ishii vs Jay White (NJPW G1 Climax 32 - Tag 4)",
+        "url": "https://www.dailymotion.com/video/xbhu5nu",
+        "platform": "dailymotion",
+        "videoId": "xbhu5nu",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2430,
+        "scope": "match"
+      },
+      {
+        "title": "Hiroshi Tanahashi vs Tetsuya Naito (NJPW G1 Climax 32 - Tag 5)",
+        "url": "https://www.dailymotion.com/video/xbhu4r2",
+        "platform": "dailymotion",
+        "videoId": "xbhu4r2",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2684,
+        "scope": "match"
+      },
+      {
+        "title": "YOSHI-HASHI vs Shingo Takagi (NJPW G1 Climax 32 - Tag 4)",
+        "url": "https://www.dailymotion.com/video/xbhu6ra",
+        "platform": "dailymotion",
+        "videoId": "xbhu6ra",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1501,
+        "scope": "match"
+      },
+      {
+        "title": "David Finlay vs Juice Robinson (NJPW G1 Climax 32 - Tag 6)",
+        "url": "https://www.dailymotion.com/video/xbhu3j2",
+        "platform": "dailymotion",
+        "videoId": "xbhu3j2",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2286,
+        "scope": "match"
+      },
+      {
+        "title": "Hiroshi Tanahashi vs Zack Sabre Jr. (NJPW G1 Climax 32 - Tag 8)",
+        "url": "https://www.dailymotion.com/video/xbhnwca",
+        "platform": "dailymotion",
+        "videoId": "xbhnwca",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2451,
+        "scope": "match"
+      },
+      {
+        "title": "David Finlay vs Will Ospreay (NJPW G1 Climax 32 - Tag 10)",
+        "url": "https://www.dailymotion.com/video/xbhnuae",
+        "platform": "dailymotion",
+        "videoId": "xbhnuae",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1672,
+        "scope": "match"
+      },
+      {
+        "title": "Hirooki Goto vs Zack Sabre Jr. (NJPW G1 Climax 32 - Tag 12)",
+        "url": "https://www.dailymotion.com/video/xbhnr3e",
+        "platform": "dailymotion",
+        "videoId": "xbhnr3e",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1474,
+        "scope": "match"
+      },
+      {
+        "title": "Shingo Takagi vs Will Ospreay (NJPW G1 Climax 32 - Tag 12)",
+        "url": "https://www.dailymotion.com/video/xbhnppm",
+        "platform": "dailymotion",
+        "videoId": "xbhnppm",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2665,
+        "scope": "match"
+      },
+      {
+        "title": "Kazuchika Okada vs JONAH (NJPW G1 Climax 32 - Tag 13)",
+        "url": "https://www.dailymotion.com/video/xbhnogu",
+        "platform": "dailymotion",
+        "videoId": "xbhnogu",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2175,
+        "scope": "match"
+      },
+      {
+        "title": "Hiroshi Tanahashi vs Hirooki Goto (NJPW G1 Climax 32 - Tag 15)",
+        "url": "https://www.dailymotion.com/video/xbhnmuq",
+        "platform": "dailymotion",
+        "videoId": "xbhnmuq",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1935,
+        "scope": "match"
+      },
+      {
+        "title": "YOSHI-HASHI vs Will Ospreay (NJPW G1 Climax 32 - Tag 16)",
+        "url": "https://www.dailymotion.com/video/xbhnkkm",
+        "platform": "dailymotion",
+        "videoId": "xbhnkkm",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1636,
+        "scope": "match"
       }
     ]
   },
-  "profileCursor": 64,
+  "profileCursor": 65,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -75362,6 +75884,913 @@
           "scope": "unknown"
         }
       ]
+    },
+    "TNA Back to Cali 2018-12-21": {
+      "at": 1798760549.095558,
+      "items": [
+        {
+          "title": "Back to Cali",
+          "url": "https://www.dailymotion.com/video/x517kb7",
+          "platform": "dailymotion",
+          "videoId": "x517kb7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 527,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Wrestling - WHAT COMING BACK TO TNA AT #TNARebellion??",
+          "url": "https://www.dailymotion.com/video/xa4u7oi",
+          "platform": "dailymotion",
+          "videoId": "xa4u7oi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 26,
+          "scope": "unknown"
+        },
+        {
+          "title": "Impact! Wrestling One Night Only: Back to Cali (2018) - Part 02",
+          "url": "https://www.dailymotion.com/video/x6zcvtn",
+          "platform": "dailymotion",
+          "videoId": "x6zcvtn",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3202,
+          "scope": "unknown"
+        },
+        {
+          "title": "Impact! Wrestling One Night Only: Back to Cali (2018) - Part 02",
+          "url": "https://www.dailymotion.com/video/x6zb320",
+          "platform": "dailymotion",
+          "videoId": "x6zb320",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3202,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Impact 6-21-12 HQ Part 2",
+          "url": "https://www.dailymotion.com/video/xrojux",
+          "platform": "dailymotion",
+          "videoId": "xrojux",
+          "origin": "Dailymotion pesquisa",
+          "duration": 412,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Impact 6-21-12 HQ Part 5",
+          "url": "https://www.dailymotion.com/video/xrokn1",
+          "platform": "dailymotion",
+          "videoId": "xrokn1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 695,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Impact 6-21-12 HQ Part 7",
+          "url": "https://www.dailymotion.com/video/xrol9w",
+          "platform": "dailymotion",
+          "videoId": "xrol9w",
+          "origin": "Dailymotion pesquisa",
+          "duration": 640,
+          "scope": "unknown"
+        },
+        {
+          "title": "GOING BACK TO CALI | MIA to SFO",
+          "url": "https://www.dailymotion.com/video/x671ltf",
+          "platform": "dailymotion",
+          "videoId": "x671ltf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 521,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Impact 6-21-12 HQ Part 3",
+          "url": "https://www.dailymotion.com/video/xrojzw",
+          "platform": "dailymotion",
+          "videoId": "xrojzw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 423,
+          "scope": "unknown"
+        },
+        {
+          "title": "Notorious b_i_g going back to cali",
+          "url": "https://www.dailymotion.com/video/x2c7se",
+          "platform": "dailymotion",
+          "videoId": "x2c7se",
+          "origin": "Dailymotion pesquisa",
+          "duration": 233,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Impact 6-21-12 HQ Part 1",
+          "url": "https://www.dailymotion.com/video/xrojs5",
+          "platform": "dailymotion",
+          "videoId": "xrojs5",
+          "origin": "Dailymotion pesquisa",
+          "duration": 871,
+          "scope": "unknown"
+        },
+        {
+          "title": "Notorious B.I.G. Going Back To Cali",
+          "url": "https://www.dailymotion.com/video/x328njd",
+          "platform": "dailymotion",
+          "videoId": "x328njd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 234,
+          "scope": "unknown"
+        },
+        {
+          "title": "WWE Stars Going BACK To NXT?! Ex TNA Stars To WWE?! | Wrestletalk Sept. 2018",
+          "url": "https://www.dailymotion.com/video/x6u5vef",
+          "platform": "dailymotion",
+          "videoId": "x6u5vef",
+          "origin": "Dailymotion pesquisa",
+          "duration": 288,
+          "scope": "unknown"
+        },
+        {
+          "title": "Demun Jones \"Going Back to Cali\" Live",
+          "url": "https://www.dailymotion.com/video/x5tupu1",
+          "platform": "dailymotion",
+          "videoId": "x5tupu1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 68,
+          "scope": "unknown"
+        },
+        {
+          "title": "LL COOL J - Going Back To Cali",
+          "url": "https://www.dailymotion.com/video/x6xbqdd",
+          "platform": "dailymotion",
+          "videoId": "x6xbqdd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 230,
+          "scope": "unknown"
+        },
+        {
+          "title": "Notorious BIG- I'm going back to Cali",
+          "url": "https://www.dailymotion.com/video/x2sg5qh",
+          "platform": "dailymotion",
+          "videoId": "x2sg5qh",
+          "origin": "Dailymotion pesquisa",
+          "duration": 237,
+          "scope": "unknown"
+        },
+        {
+          "title": "LL COOL J - Going Back To Cali",
+          "url": "https://www.dailymotion.com/video/x6xbori",
+          "platform": "dailymotion",
+          "videoId": "x6xbori",
+          "origin": "Dailymotion pesquisa",
+          "duration": 227,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA: The 3/21 Edition Of \"TNA Today\"",
+          "url": "https://www.dailymotion.com/video/x5vlxya",
+          "platform": "dailymotion",
+          "videoId": "x5vlxya",
+          "origin": "Dailymotion pesquisa",
+          "duration": 537,
+          "scope": "unknown"
+        },
+        {
+          "title": "Biggie Smalls - Going Back To Cali (With Lyrics)",
+          "url": "https://www.dailymotion.com/video/x2t7xzf",
+          "platform": "dailymotion",
+          "videoId": "x2t7xzf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 234,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA: The 4/12 Edition Of \"TNA Today\"",
+          "url": "https://www.dailymotion.com/video/x5vlyxb",
+          "platform": "dailymotion",
+          "videoId": "x5vlyxb",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1063,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "TNA Gold Rush 2018-11-30": {
+      "at": 1798760549.095558,
+      "items": [
+        {
+          "title": "TNA iMPACT 30/07/2009 Part 11/11",
+          "url": "https://www.dailymotion.com/video/xa0pgx",
+          "platform": "dailymotion",
+          "videoId": "xa0pgx",
+          "origin": "Dailymotion pesquisa",
+          "duration": 182,
+          "scope": "unknown"
+        },
+        {
+          "title": "2018 Porsche Panamera Sport Turismo Gold Rush",
+          "url": "https://www.dailymotion.com/video/x8ojj7c",
+          "platform": "dailymotion",
+          "videoId": "x8ojj7c",
+          "origin": "Dailymotion pesquisa",
+          "duration": 77,
+          "scope": "unknown"
+        },
+        {
+          "title": "Gold rush",
+          "url": "https://www.dailymotion.com/video/x9hrbbs",
+          "platform": "dailymotion",
+          "videoId": "x9hrbbs",
+          "origin": "Dailymotion pesquisa",
+          "duration": 115,
+          "scope": "unknown"
+        },
+        {
+          "title": "Gold Rush",
+          "url": "https://www.dailymotion.com/video/x7mbu5q",
+          "platform": "dailymotion",
+          "videoId": "x7mbu5q",
+          "origin": "Dailymotion pesquisa",
+          "duration": 54,
+          "scope": "unknown"
+        },
+        {
+          "title": "GOLD RUSH",
+          "url": "https://www.dailymotion.com/video/x4n0q70",
+          "platform": "dailymotion",
+          "videoId": "x4n0q70",
+          "origin": "Dailymotion pesquisa",
+          "duration": 59,
+          "scope": "unknown"
+        },
+        {
+          "title": "Gold Rush",
+          "url": "https://www.dailymotion.com/video/x30ufi",
+          "platform": "dailymotion",
+          "videoId": "x30ufi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 60,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA iMPACT 30/07/2009 Part 9/11",
+          "url": "https://www.dailymotion.com/video/xa0pfl",
+          "platform": "dailymotion",
+          "videoId": "xa0pfl",
+          "origin": "Dailymotion pesquisa",
+          "duration": 556,
+          "scope": "unknown"
+        },
+        {
+          "title": "Cashless Gold Rush",
+          "url": "https://www.dailymotion.com/video/x7mba5b",
+          "platform": "dailymotion",
+          "videoId": "x7mba5b",
+          "origin": "Dailymotion pesquisa",
+          "duration": 72,
+          "scope": "unknown"
+        },
+        {
+          "title": "Gold Rush Daze",
+          "url": "https://www.dailymotion.com/video/x7fv55h",
+          "platform": "dailymotion",
+          "videoId": "x7fv55h",
+          "origin": "Dailymotion pesquisa",
+          "duration": 430,
+          "scope": "unknown"
+        },
+        {
+          "title": "Bombay – “Gold Rush“",
+          "url": "https://www.dailymotion.com/video/x3uge3o",
+          "platform": "dailymotion",
+          "videoId": "x3uge3o",
+          "origin": "Dailymotion pesquisa",
+          "duration": 200,
+          "scope": "unknown"
+        },
+        {
+          "title": "Alaskan Gold Rush",
+          "url": "https://www.dailymotion.com/video/xazvtbm",
+          "platform": "dailymotion",
+          "videoId": "xazvtbm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4461,
+          "scope": "unknown"
+        },
+        {
+          "title": "Digital Gold Rush",
+          "url": "https://www.dailymotion.com/video/x9gw88e",
+          "platform": "dailymotion",
+          "videoId": "x9gw88e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 75,
+          "scope": "unknown"
+        },
+        {
+          "title": "Alaskan Gold Rush",
+          "url": "https://www.dailymotion.com/video/xbr6p3e",
+          "platform": "dailymotion",
+          "videoId": "xbr6p3e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4461,
+          "scope": "unknown"
+        },
+        {
+          "title": "Alaskan Gold Rush",
+          "url": "https://www.dailymotion.com/video/xc9calu",
+          "platform": "dailymotion",
+          "videoId": "xc9calu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4462,
+          "scope": "unknown"
+        },
+        {
+          "title": "Russia's gold rush",
+          "url": "https://www.dailymotion.com/video/x89zz17",
+          "platform": "dailymotion",
+          "videoId": "x89zz17",
+          "origin": "Dailymotion pesquisa",
+          "duration": 100,
+          "scope": "unknown"
+        },
+        {
+          "title": "Gold Rush Daze",
+          "url": "https://www.dailymotion.com/video/x3a819e",
+          "platform": "dailymotion",
+          "videoId": "x3a819e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 431,
+          "scope": "unknown"
+        },
+        {
+          "title": "Gold Rush Gang",
+          "url": "https://www.dailymotion.com/video/x9qv5lm",
+          "platform": "dailymotion",
+          "videoId": "x9qv5lm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 146,
+          "scope": "unknown"
+        },
+        {
+          "title": "Scotland's Gold Rush",
+          "url": "https://www.dailymotion.com/video/x7dd3ib",
+          "platform": "dailymotion",
+          "videoId": "x7dd3ib",
+          "origin": "Dailymotion pesquisa",
+          "duration": 48,
+          "scope": "unknown"
+        },
+        {
+          "title": "Dhanatrayodashi 2018  Huge Rush at Gold Shops in Hyderabad",
+          "url": "https://www.dailymotion.com/video/x6wmsne",
+          "platform": "dailymotion",
+          "videoId": "x6wmsne",
+          "origin": "Dailymotion pesquisa",
+          "duration": 367,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "TNA BCW 25th Anniversary 2018-11-16": {
+      "at": 1798760549.095558,
+      "items": [
+        {
+          "title": "Impact! Wrestling One Night Only: BCW 25th Anniversary (2018) - Part 02",
+          "url": "https://www.dailymotion.com/video/x6xbyf7",
+          "platform": "dailymotion",
+          "videoId": "x6xbyf7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3303,
+          "scope": "unknown"
+        },
+        {
+          "title": "Impact! Wrestling One Night Only: BCW 25th Anniversary (2018) - Part 01",
+          "url": "https://www.dailymotion.com/video/x6x9fbp",
+          "platform": "dailymotion",
+          "videoId": "x6x9fbp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3336,
+          "scope": "unknown"
+        },
+        {
+          "title": "Impact! Wrestling One Night Only: BCW 25th Anniversary (2018) - Part 02",
+          "url": "https://www.dailymotion.com/video/x6x9fce",
+          "platform": "dailymotion",
+          "videoId": "x6x9fce",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3303,
+          "scope": "unknown"
+        },
+        {
+          "title": "Impact! Wrestling One Night Only: BCW 25th Anniversary (2018) - Part 03",
+          "url": "https://www.dailymotion.com/video/x6x9fdz",
+          "platform": "dailymotion",
+          "videoId": "x6x9fdz",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2942,
+          "scope": "unknown"
+        },
+        {
+          "title": "Dhital uncle 25th anniversary 11",
+          "url": "https://www.dailymotion.com/video/x3yqz7",
+          "platform": "dailymotion",
+          "videoId": "x3yqz7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 74,
+          "scope": "unknown"
+        },
+        {
+          "title": "SMS 25th anniversary",
+          "url": "https://www.dailymotion.com/video/x6bckro",
+          "platform": "dailymotion",
+          "videoId": "x6bckro",
+          "origin": "Dailymotion pesquisa",
+          "duration": 51,
+          "scope": "unknown"
+        },
+        {
+          "title": "25th Anniversary wishes",
+          "url": "https://www.dailymotion.com/video/xc20lgu",
+          "platform": "dailymotion",
+          "videoId": "xc20lgu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 5,
+          "scope": "unknown"
+        },
+        {
+          "title": "SMS 25th anniversary",
+          "url": "https://www.dailymotion.com/video/x6bjqwy",
+          "platform": "dailymotion",
+          "videoId": "x6bjqwy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 51,
+          "scope": "unknown"
+        },
+        {
+          "title": "Hamas 25th anniversary",
+          "url": "https://www.dailymotion.com/video/xvww5m",
+          "platform": "dailymotion",
+          "videoId": "xvww5m",
+          "origin": "Dailymotion pesquisa",
+          "duration": 20,
+          "scope": "unknown"
+        },
+        {
+          "title": "SMS 25th anniversary",
+          "url": "https://www.dailymotion.com/video/x6bcksr",
+          "platform": "dailymotion",
+          "videoId": "x6bcksr",
+          "origin": "Dailymotion pesquisa",
+          "duration": 51,
+          "scope": "unknown"
+        },
+        {
+          "title": "Titanic 25th Anniversary",
+          "url": "https://www.dailymotion.com/video/x8h6e29",
+          "platform": "dailymotion",
+          "videoId": "x8h6e29",
+          "origin": "Dailymotion pesquisa",
+          "duration": 102,
+          "scope": "unknown"
+        },
+        {
+          "title": "Shantona 25th Anniversary",
+          "url": "https://www.dailymotion.com/video/x8nt0cq",
+          "platform": "dailymotion",
+          "videoId": "x8nt0cq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 185,
+          "scope": "unknown"
+        },
+        {
+          "title": "[Newslife] 25th Mt. Pinatubo eruption anniversary [06|15|16]",
+          "url": "https://www.dailymotion.com/video/x51z32c",
+          "platform": "dailymotion",
+          "videoId": "x51z32c",
+          "origin": "Dailymotion pesquisa",
+          "duration": 190,
+          "scope": "unknown"
+        },
+        {
+          "title": "NFS No Limits Gameplay - NFS 25th Anniversary - Bugatti Chiron - Day 7 (Event 11 - 16)",
+          "url": "https://www.dailymotion.com/video/x7t94cn",
+          "platform": "dailymotion",
+          "videoId": "x7t94cn",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1004,
+          "scope": "unknown"
+        },
+        {
+          "title": "See You soon family! @ Rototom Sunsplash 2018 | 25th anniversary",
+          "url": "https://www.dailymotion.com/video/x6bji8r",
+          "platform": "dailymotion",
+          "videoId": "x6bji8r",
+          "origin": "Dailymotion pesquisa",
+          "duration": 108,
+          "scope": "unknown"
+        },
+        {
+          "title": "ELLE Brazil 25th Anniversary",
+          "url": "https://www.dailymotion.com/video/x894pqq",
+          "platform": "dailymotion",
+          "videoId": "x894pqq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 100,
+          "scope": "unknown"
+        },
+        {
+          "title": "Lockerbie disaster 25th anniversary",
+          "url": "https://www.dailymotion.com/video/x6ki7v9",
+          "platform": "dailymotion",
+          "videoId": "x6ki7v9",
+          "origin": "Dailymotion pesquisa",
+          "duration": 87,
+          "scope": "unknown"
+        },
+        {
+          "title": "Paul Yaffe's 25th Anniversary",
+          "url": "https://www.dailymotion.com/video/x434590",
+          "platform": "dailymotion",
+          "videoId": "x434590",
+          "origin": "Dailymotion pesquisa",
+          "duration": 73,
+          "scope": "unknown"
+        },
+        {
+          "title": "The Sopranos 25th Anniversary",
+          "url": "https://www.dailymotion.com/video/x8ragsw",
+          "platform": "dailymotion",
+          "videoId": "x8ragsw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 70,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "TNA Night of the Dummies 2018-09-14": {
+      "at": 1798760549.095558,
+      "items": [
+        {
+          "title": "Impact Wrestling One Night Only: Night of the Dummies (2018) - Part 02",
+          "url": "https://www.dailymotion.com/video/x6to0kp",
+          "platform": "dailymotion",
+          "videoId": "x6to0kp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3274,
+          "scope": "unknown"
+        },
+        {
+          "title": "Impact Wrestling One Night Only: Night of the Dummies (2018) - Part 01",
+          "url": "https://www.dailymotion.com/video/x6to0jv",
+          "platform": "dailymotion",
+          "videoId": "x6to0jv",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3273,
+          "scope": "unknown"
+        },
+        {
+          "title": "Istine i lazi 2 sezona 63 epizoda - Istine i lazi 2 sezona 63 epizoda",
+          "url": "https://www.dailymotion.com/video/x6ypkfr",
+          "platform": "dailymotion",
+          "videoId": "x6ypkfr",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1919,
+          "scope": "unknown"
+        },
+        {
+          "title": "Pogresan covek 64 epizoda - Pogresan covek 64 epizoda",
+          "url": "https://www.dailymotion.com/video/x6ypkcw",
+          "platform": "dailymotion",
+          "videoId": "x6ypkcw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2337,
+          "scope": "unknown"
+        },
+        {
+          "title": "Top 10: Feb. 23rd",
+          "url": "https://www.dailymotion.com/video/x8d2haq",
+          "platform": "dailymotion",
+          "videoId": "x8d2haq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 189,
+          "scope": "unknown"
+        },
+        {
+          "title": "เมียหลวง MiaLuang Ep.13",
+          "url": "https://www.dailymotion.com/video/x6yk8rz",
+          "platform": "dailymotion",
+          "videoId": "x6yk8rz",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3346,
+          "scope": "unknown"
+        },
+        {
+          "title": "แผนรักลวงใจ Ep.118",
+          "url": "https://www.dailymotion.com/video/x6yk8gh",
+          "platform": "dailymotion",
+          "videoId": "x6yk8gh",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3120,
+          "scope": "unknown"
+        },
+        {
+          "title": "Istanbulsa navesta 61 Bölüm Part 2/3",
+          "url": "https://www.dailymotion.com/video/x6zjqv3",
+          "platform": "dailymotion",
+          "videoId": "x6zjqv3",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2400,
+          "scope": "unknown"
+        },
+        {
+          "title": "Sokolov breg - Epizoda 6,",
+          "url": "https://www.dailymotion.com/video/x6zlt9c",
+          "platform": "dailymotion",
+          "videoId": "x6zlt9c",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3380,
+          "scope": "unknown"
+        },
+        {
+          "title": "Istine i lazi 2 sezona 75 epizoda - Istine i lazi 2 sezona 76 epizoda,",
+          "url": "https://www.dailymotion.com/video/x6zjpye",
+          "platform": "dailymotion",
+          "videoId": "x6zjpye",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1961,
+          "scope": "unknown"
+        },
+        {
+          "title": "Istine i lazi 2 sezona 76 epizoda - Istine i lazi 2 sezona 77 epizoda,",
+          "url": "https://www.dailymotion.com/video/x6zlsqm",
+          "platform": "dailymotion",
+          "videoId": "x6zlsqm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2362,
+          "scope": "unknown"
+        },
+        {
+          "title": "Sokolov breg - Epizoda 7,",
+          "url": "https://www.dailymotion.com/video/x6zltdd",
+          "platform": "dailymotion",
+          "videoId": "x6zltdd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1875,
+          "scope": "unknown"
+        },
+        {
+          "title": "Istanbulsa navesta 61 Bölüm Part 1/3",
+          "url": "https://www.dailymotion.com/video/x6zjqr2",
+          "platform": "dailymotion",
+          "videoId": "x6zjqr2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2890,
+          "scope": "unknown"
+        },
+        {
+          "title": "Pogresan covek 76 epizoda - Pogresan covek 77 epizoda,",
+          "url": "https://www.dailymotion.com/video/x6zlsm1",
+          "platform": "dailymotion",
+          "videoId": "x6zlsm1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1997,
+          "scope": "unknown"
+        },
+        {
+          "title": "Istanbulsa navesta 61 Bölüm Part 3/3",
+          "url": "https://www.dailymotion.com/video/x6zjqvs",
+          "platform": "dailymotion",
+          "videoId": "x6zjqvs",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2257,
+          "scope": "unknown"
+        },
+        {
+          "title": "Sokolov breg - Epizoda 5,",
+          "url": "https://www.dailymotion.com/video/x6zlt49",
+          "platform": "dailymotion",
+          "videoId": "x6zlt49",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3530,
+          "scope": "unknown"
+        },
+        {
+          "title": "Pogresan covek 75 epizoda - Pogresan covek 76 epizoda,",
+          "url": "https://www.dailymotion.com/video/x6zjpus",
+          "platform": "dailymotion",
+          "videoId": "x6zjpus",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2329,
+          "scope": "unknown"
+        },
+        {
+          "title": "Pogresan covek 141 epizoda - Pogresan covek 142 epizoda,",
+          "url": "https://www.dailymotion.com/video/x70001r",
+          "platform": "dailymotion",
+          "videoId": "x70001r",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2805,
+          "scope": "unknown"
+        },
+        {
+          "title": "Sokolov breg - Epizoda 10,",
+          "url": "https://www.dailymotion.com/video/x70sbxb",
+          "platform": "dailymotion",
+          "videoId": "x70sbxb",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2795,
+          "scope": "unknown"
+        },
+        {
+          "title": "Sokolov breg - Epizoda 9,",
+          "url": "https://www.dailymotion.com/video/x70sbop",
+          "platform": "dailymotion",
+          "videoId": "x70sbop",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2795,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "TNA Bad Intentions 2018-08-31": {
+      "at": 1798760549.095558,
+      "items": [
+        {
+          "title": "Good Boy, Bad Intentions Drama",
+          "url": "https://www.dailymotion.com/video/xc7esqa",
+          "platform": "dailymotion",
+          "videoId": "xc7esqa",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3769,
+          "scope": "unknown"
+        },
+        {
+          "title": "01 Bad Intentions DR DRE",
+          "url": "https://www.dailymotion.com/video/x54xkp",
+          "platform": "dailymotion",
+          "videoId": "x54xkp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 442,
+          "scope": "unknown"
+        },
+        {
+          "title": "Good Boy, Bad Intentions: Full Episodes",
+          "url": "https://www.dailymotion.com/video/xc7yobq",
+          "platform": "dailymotion",
+          "videoId": "xc7yobq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3769,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Xplosion July 31, 2013",
+          "url": "https://www.dailymotion.com/video/x12l7dp",
+          "platform": "dailymotion",
+          "videoId": "x12l7dp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2821,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA 31/01/2008 PART-6",
+          "url": "https://www.dailymotion.com/video/x48smi",
+          "platform": "dailymotion",
+          "videoId": "x48smi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 607,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA iMPACT 31 03 2011 PT3",
+          "url": "https://www.dailymotion.com/video/xhwsjt",
+          "platform": "dailymotion",
+          "videoId": "xhwsjt",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1080,
+          "scope": "unknown"
+        },
+        {
+          "title": "Alli and Kane challenges had 'no bad intentions' - Pochettino",
+          "url": "https://www.dailymotion.com/video/x6c1jyi",
+          "platform": "dailymotion",
+          "videoId": "x6c1jyi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 62,
+          "scope": "unknown"
+        },
+        {
+          "title": "Alli and Kane challenges had 'no bad intentions' - Pochettino",
+          "url": "https://www.dailymotion.com/video/x6c1k93",
+          "platform": "dailymotion",
+          "videoId": "x6c1k93",
+          "origin": "Dailymotion pesquisa",
+          "duration": 62,
+          "scope": "unknown"
+        },
+        {
+          "title": "Alli and Kane challenges had 'no bad intentions' - Pochettino",
+          "url": "https://www.dailymotion.com/video/x6c1k1h",
+          "platform": "dailymotion",
+          "videoId": "x6c1k1h",
+          "origin": "Dailymotion pesquisa",
+          "duration": 62,
+          "scope": "unknown"
+        },
+        {
+          "title": "DILLIAN WHYTE OFFICIAL MEDIA WORKOUT IN BRIXTON : BAD INTENTIONS",
+          "url": "https://www.dailymotion.com/video/x72v22q",
+          "platform": "dailymotion",
+          "videoId": "x72v22q",
+          "origin": "Dailymotion pesquisa",
+          "duration": 711,
+          "scope": "unknown"
+        },
+        {
+          "title": "Good Boy, Bad Intentions Version - Watch the Full Movie",
+          "url": "https://www.dailymotion.com/video/xc8znue",
+          "platform": "dailymotion",
+          "videoId": "xc8znue",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3769,
+          "scope": "unknown"
+        },
+        {
+          "title": "The Seed of Love: Alexa’s selfish intentions (Episode 31)",
+          "url": "https://www.dailymotion.com/video/x8lviul",
+          "platform": "dailymotion",
+          "videoId": "x8lviul",
+          "origin": "Dailymotion pesquisa",
+          "duration": 194,
+          "scope": "unknown"
+        },
+        {
+          "title": "KEVIN MITCHELL WARMS UP FOR THE MEDIA & CROWD / BAD INTENTIONS",
+          "url": "https://www.dailymotion.com/video/x72v20i",
+          "platform": "dailymotion",
+          "videoId": "x72v20i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 263,
+          "scope": "unknown"
+        },
+        {
+          "title": "WHEN ANTHONY JOSHUA CAUGHT UP WITH MICHAEL BUFFER / BAD INTENTIONS",
+          "url": "https://www.dailymotion.com/video/x72v24v",
+          "platform": "dailymotion",
+          "videoId": "x72v24v",
+          "origin": "Dailymotion pesquisa",
+          "duration": 108,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Xplosion Match: Christopher Daniels vs. Bad Bones",
+          "url": "https://www.dailymotion.com/video/x5unajw",
+          "platform": "dailymotion",
+          "videoId": "x5unajw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 464,
+          "scope": "match"
+        },
+        {
+          "title": "Kurt Angle vs Tomko 31 Enero TNA Impact",
+          "url": "https://www.dailymotion.com/video/x48rj2",
+          "platform": "dailymotion",
+          "videoId": "x48rj2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 444,
+          "scope": "match"
+        },
+        {
+          "title": "Vince Russo: Why Hogan & Bischoff were bad for TNA",
+          "url": "https://www.dailymotion.com/video/x6lsmk3",
+          "platform": "dailymotion",
+          "videoId": "x6lsmk3",
+          "origin": "Dailymotion pesquisa",
+          "duration": 242,
+          "scope": "unknown"
+        },
+        {
+          "title": "ANTHONY JOSHUA SHADOW BOXING & SKIPPING FOOTAGE / JOSHUA v WHYTE / BAD INTENTIONS",
+          "url": "https://www.dailymotion.com/video/x72v24d",
+          "platform": "dailymotion",
+          "videoId": "x72v24d",
+          "origin": "Dailymotion pesquisa",
+          "duration": 148,
+          "scope": "unknown"
+        },
+        {
+          "title": "20180329principalitywrupodcast13",
+          "url": "https://www.dailymotion.com/video/x85dorb",
+          "platform": "dailymotion",
+          "videoId": "x85dorb",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1674,
+          "scope": "unknown"
+        },
+        {
+          "title": "CHRIS EUBANK JR & ADAM BOOTH - FULL MEDIA WORKOUT / BAD INTENTIONS / iFL TV",
+          "url": "https://www.dailymotion.com/video/x72v205",
+          "platform": "dailymotion",
+          "videoId": "x72v205",
+          "origin": "Dailymotion pesquisa",
+          "duration": 830,
+          "scope": "unknown"
+        }
+      ]
     }
   },
   "dailySearchCursor": {
@@ -75427,801 +76856,10 @@
     "tna|2014": 5,
     "tna|2015": 5,
     "tna|2016": 5,
-    "tna|2017": 5
+    "tna|2017": 5,
+    "tna|2018": 5
   },
   "individualCandidates": [
-    {
-      "title": "Ray Davies - All day and all of the night - 25th Anniversary Rock and Roll Hall of Fame Concert (2009)",
-      "url": "https://www.dailymotion.com/video/x39z5nr",
-      "platform": "dailymotion",
-      "videoId": "x39z5nr",
-      "origin": "Dailymotion pesquisa",
-      "duration": 213,
-      "scope": "unknown"
-    },
-    {
-      "title": "Masahiro Chono, Mutoh, and Kobashi vs. Nakanishi, Kojima, and Akiyama in New Japan on 10/12/09",
-      "url": "https://www.dailymotion.com/video/x2qfkr5",
-      "platform": "dailymotion",
-      "videoId": "x2qfkr5",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2419,
-      "scope": "match"
-    },
-    {
-      "title": "Jado & Gedo vs Masahiro Chono & Riki Choshu",
-      "url": "https://www.dailymotion.com/video/x90f7o",
-      "platform": "dailymotion",
-      "videoId": "x90f7o",
-      "origin": "Dailymotion pesquisa",
-      "duration": 507,
-      "scope": "match"
-    },
-    {
-      "title": "Masahiro Chono,Yuji NagatavsTakashi Iizuka,Tomohiro Ishi 1-2",
-      "url": "https://www.dailymotion.com/video/xaapk1",
-      "platform": "dailymotion",
-      "videoId": "xaapk1",
-      "origin": "Dailymotion pesquisa",
-      "duration": 402,
-      "scope": "unknown"
-    },
-    {
-      "title": "Masahiro Chono,Yuji NagatavsTakashi Iizuka,Tomohiro Ishi 2-2",
-      "url": "https://www.dailymotion.com/video/xaaqfm",
-      "platform": "dailymotion",
-      "videoId": "xaaqfm",
-      "origin": "Dailymotion pesquisa",
-      "duration": 555,
-      "scope": "unknown"
-    },
-    {
-      "title": "SoCal Pro Wrestling 2 Year Anniversary Music Video",
-      "url": "https://www.dailymotion.com/video/x9490d",
-      "platform": "dailymotion",
-      "videoId": "x9490d",
-      "origin": "Dailymotion pesquisa",
-      "duration": 306,
-      "scope": "unknown"
-    },
-    {
-      "title": "Sesame Street: Follow That Bird- Mushroom City",
-      "url": "https://www.dailymotion.com/video/x8kdhh",
-      "platform": "dailymotion",
-      "videoId": "x8kdhh",
-      "origin": "Dailymotion pesquisa",
-      "duration": 92,
-      "scope": "unknown"
-    },
-    {
-      "title": "IV. Subida a Udana 26-09-2009",
-      "url": "https://www.dailymotion.com/video/xampn0",
-      "platform": "dailymotion",
-      "videoId": "xampn0",
-      "origin": "Dailymotion pesquisa",
-      "duration": 569,
-      "scope": "unknown"
-    },
-    {
-      "title": "2009-09-25 (Conveyor Belt)",
-      "url": "https://www.dailymotion.com/video/x8wjoyu",
-      "platform": "dailymotion",
-      "videoId": "x8wjoyu",
-      "origin": "Dailymotion pesquisa",
-      "duration": 279,
-      "scope": "unknown"
-    },
-    {
-      "title": "REPORTAGES : EPONA - 25 09 2009",
-      "url": "https://www.dailymotion.com/video/x6h8y9z",
-      "platform": "dailymotion",
-      "videoId": "x6h8y9z",
-      "origin": "Dailymotion pesquisa",
-      "duration": 557,
-      "scope": "unknown"
-    },
-    {
-      "title": "Superdiretta Multiplayer.it #61 09/02/2009 Street Fighter IV",
-      "url": "https://www.dailymotion.com/video/xabj76w",
-      "platform": "dailymotion",
-      "videoId": "xabj76w",
-      "origin": "Dailymotion pesquisa",
-      "duration": 3973,
-      "scope": "unknown"
-    },
-    {
-      "title": "Jean Pascal vs Silvio Branco 2009-09-25",
-      "url": "https://www.dailymotion.com/video/xo5yuh",
-      "platform": "dailymotion",
-      "videoId": "xo5yuh",
-      "origin": "Dailymotion pesquisa",
-      "duration": 3368,
-      "scope": "match"
-    },
-    {
-      "title": "Miss America @ La Chimère, Lille 25-09-2009",
-      "url": "https://www.dailymotion.com/video/xam6d8",
-      "platform": "dailymotion",
-      "videoId": "xam6d8",
-      "origin": "Dailymotion pesquisa",
-      "duration": 487,
-      "scope": "unknown"
-    },
-    {
-      "title": "metin2 2009-09-02 21-13-25-62",
-      "url": "https://www.dailymotion.com/video/xad6j5",
-      "platform": "dailymotion",
-      "videoId": "xad6j5",
-      "origin": "Dailymotion pesquisa",
-      "duration": 9,
-      "scope": "unknown"
-    },
-    {
-      "title": "Meteo Italia 25/09/2009 - Previsioni by ilMeteo.it",
-      "url": "https://www.dailymotion.com/video/xifhkl",
-      "platform": "dailymotion",
-      "videoId": "xifhkl",
-      "origin": "Dailymotion pesquisa",
-      "duration": 114,
-      "scope": "unknown"
-    },
-    {
-      "title": "CULTURE : Whaou!!! Sortez d'chez vous! - 25 09 2009",
-      "url": "https://www.dailymotion.com/video/x6h8y9x",
-      "platform": "dailymotion",
-      "videoId": "x6h8y9x",
-      "origin": "Dailymotion pesquisa",
-      "duration": 247,
-      "scope": "unknown"
-    },
-    {
-      "title": "- gio 20 ago 2009 09:25:55 PDT",
-      "url": "https://www.dailymotion.com/video/x4hyyh5",
-      "platform": "dailymotion",
-      "videoId": "x4hyyh5",
-      "origin": "Dailymotion pesquisa",
-      "duration": 74,
-      "scope": "unknown"
-    },
-    {
-      "title": "Kurt Angle vs Hiroshi Tanahashi - IWGP Heavyweight Championship: NJPW Resolution'09 (4/5/2009）",
-      "url": "https://www.dailymotion.com/video/x9t20zo",
-      "platform": "dailymotion",
-      "videoId": "x9t20zo",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1949,
-      "scope": "match"
-    },
-    {
-      "title": "IV encuentro de improvisación poética de Oralitura Habana SOMOS 29-09-25",
-      "url": "https://www.dailymotion.com/video/x9reiny",
-      "platform": "dailymotion",
-      "videoId": "x9reiny",
-      "origin": "Dailymotion pesquisa",
-      "duration": 423,
-      "scope": "unknown"
-    },
-    {
-      "title": "WWE Smackdown 09/25/2009 - CM Punk v.s The Undertaker",
-      "url": "https://www.dailymotion.com/video/x4n9lng",
-      "platform": "dailymotion",
-      "videoId": "x4n9lng",
-      "origin": "Dailymotion pesquisa",
-      "duration": 922,
-      "scope": "unknown"
-    },
-    {
-      "title": "Beat Torrent Live @ Marsatac 2009",
-      "url": "https://www.dailymotion.com/video/xat02o",
-      "platform": "dailymotion",
-      "videoId": "xat02o",
-      "origin": "Dailymotion pesquisa",
-      "duration": 148,
-      "scope": "unknown"
-    },
-    {
-      "title": "CULTURE : Whaou!!! Sortez d'chez vous! - 16 09 2009",
-      "url": "https://www.dailymotion.com/video/x6h8y8i",
-      "platform": "dailymotion",
-      "videoId": "x6h8y8i",
-      "origin": "Dailymotion pesquisa",
-      "duration": 229,
-      "scope": "unknown"
-    },
-    {
-      "title": "Exposition Brigitte Bardot",
-      "url": "https://www.dailymotion.com/video/xaqii4",
-      "platform": "dailymotion",
-      "videoId": "xaqii4",
-      "origin": "Dailymotion pesquisa",
-      "duration": 144,
-      "scope": "unknown"
-    },
-    {
-      "title": "Laura_Prigent_France_2009",
-      "url": "https://www.dailymotion.com/video/x86t5v",
-      "platform": "dailymotion",
-      "videoId": "x86t5v",
-      "origin": "Dailymotion pesquisa",
-      "duration": 144,
-      "scope": "unknown"
-    },
-    {
-      "title": "Maikel Peréz Jackson en Neverland en MCC (25 01 2011) Part 1",
-      "url": "https://www.dailymotion.com/video/x37f1f0",
-      "platform": "dailymotion",
-      "videoId": "x37f1f0",
-      "origin": "Dailymotion pesquisa",
-      "duration": 969,
-      "scope": "unknown"
-    },
-    {
-      "title": "REPORTAGES : Artn'drums 25 11 09",
-      "url": "https://www.dailymotion.com/video/x6h8ymm",
-      "platform": "dailymotion",
-      "videoId": "x6h8ymm",
-      "origin": "Dailymotion pesquisa",
-      "duration": 193,
-      "scope": "unknown"
-    },
-    {
-      "title": "Jason Mraz : I'm Yours (Gratitude Café Tour - Spokane)",
-      "url": "https://www.dailymotion.com/video/xamfoz",
-      "platform": "dailymotion",
-      "videoId": "xamfoz",
-      "origin": "Dailymotion pesquisa",
-      "duration": 414,
-      "scope": "unknown"
-    },
-    {
-      "title": "JT du 21-07-2009",
-      "url": "https://www.dailymotion.com/video/xzyp1y",
-      "platform": "dailymotion",
-      "videoId": "xzyp1y",
-      "origin": "Dailymotion pesquisa",
-      "duration": 180,
-      "scope": "unknown"
-    },
-    {
-      "title": "III. Rallye Balcón de Bizkaia 07-11-2009",
-      "url": "https://www.dailymotion.com/video/xb5m9u",
-      "platform": "dailymotion",
-      "videoId": "xb5m9u",
-      "origin": "Dailymotion pesquisa",
-      "duration": 749,
-      "scope": "unknown"
-    },
-    {
-      "title": "Concert Jessy Matador 21/07/2009",
-      "url": "https://www.dailymotion.com/video/x9yhui",
-      "platform": "dailymotion",
-      "videoId": "x9yhui",
-      "origin": "Dailymotion pesquisa",
-      "duration": 52,
-      "scope": "unknown"
-    },
-    {
-      "title": "2009 07 10 21 29 30",
-      "url": "https://www.dailymotion.com/video/x4dqcdo",
-      "platform": "dailymotion",
-      "videoId": "x4dqcdo",
-      "origin": "Dailymotion pesquisa",
-      "duration": 47,
-      "scope": "unknown"
-    },
-    {
-      "title": "CULTURE : Le Festiv’Off des Webreporters - 21 07 2009",
-      "url": "https://www.dailymotion.com/video/x6h8y4v",
-      "platform": "dailymotion",
-      "videoId": "x6h8y4v",
-      "origin": "Dailymotion pesquisa",
-      "duration": 168,
-      "scope": "unknown"
-    },
-    {
-      "title": "Meteo Italia 21/07/2009 - Previsioni by ilMeteo.it",
-      "url": "https://www.dailymotion.com/video/xifgg6",
-      "platform": "dailymotion",
-      "videoId": "xifgg6",
-      "origin": "Dailymotion pesquisa",
-      "duration": 115,
-      "scope": "unknown"
-    },
-    {
-      "title": "OM VS BORDEAUX (1.2) .LE 21/07/2009 MATCH AMICAL",
-      "url": "https://www.dailymotion.com/video/x9xkwo",
-      "platform": "dailymotion",
-      "videoId": "x9xkwo",
-      "origin": "Dailymotion pesquisa",
-      "duration": 63,
-      "scope": "match"
-    },
-    {
-      "title": "nikko fritz live  21 07 2009 hardtek tribe psy fruity loops",
-      "url": "https://www.dailymotion.com/video/xaiwer",
-      "platform": "dailymotion",
-      "videoId": "xaiwer",
-      "origin": "Dailymotion pesquisa",
-      "duration": 557,
-      "scope": "unknown"
-    },
-    {
-      "title": "2014 World Rowing Cup III - Lightweight Men's Double Sculls (LM2x) Final",
-      "url": "https://www.dailymotion.com/video/x83samg",
-      "platform": "dailymotion",
-      "videoId": "x83samg",
-      "origin": "Dailymotion pesquisa",
-      "duration": 665,
-      "scope": "unknown"
-    },
-    {
-      "title": "Alberto Puello vs Jesus Antonio Rubio (21-07-2021) Full Fight",
-      "url": "https://www.dailymotion.com/video/x82zp42",
-      "platform": "dailymotion",
-      "videoId": "x82zp42",
-      "origin": "Dailymotion pesquisa",
-      "duration": 3179,
-      "scope": "match"
-    },
-    {
-      "title": "Lloret de mar 2009 film",
-      "url": "https://www.dailymotion.com/video/xa8yl0",
-      "platform": "dailymotion",
-      "videoId": "xa8yl0",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1150,
-      "scope": "unknown"
-    },
-    {
-      "title": "10 mistakes microISVs make",
-      "url": "https://www.dailymotion.com/video/xncqiv",
-      "platform": "dailymotion",
-      "videoId": "xncqiv",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1640,
-      "scope": "unknown"
-    },
-    {
-      "title": "U2  - With or without you - Live in Paris (11-07-2009)",
-      "url": "https://www.dailymotion.com/video/xd4682",
-      "platform": "dailymotion",
-      "videoId": "xd4682",
-      "origin": "Dailymotion pesquisa",
-      "duration": 324,
-      "scope": "unknown"
-    },
-    {
-      "title": "Lucky Fonz III interview - Otto Wichers (deel 2)",
-      "url": "https://www.dailymotion.com/video/xrwjgv",
-      "platform": "dailymotion",
-      "videoId": "xrwjgv",
-      "origin": "Dailymotion pesquisa",
-      "duration": 120,
-      "scope": "unknown"
-    },
-    {
-      "title": "Lucky Fonz III interview - Otto Wichers (deel 5)",
-      "url": "https://www.dailymotion.com/video/xrwjgo",
-      "platform": "dailymotion",
-      "videoId": "xrwjgo",
-      "origin": "Dailymotion pesquisa",
-      "duration": 233,
-      "scope": "unknown"
-    },
-    {
-      "title": "Lucky Fonz III interview - Otto Wichers (deel 4)",
-      "url": "https://www.dailymotion.com/video/xrwjgq",
-      "platform": "dailymotion",
-      "videoId": "xrwjgq",
-      "origin": "Dailymotion pesquisa",
-      "duration": 262,
-      "scope": "unknown"
-    },
-    {
-      "title": "Lucky Fonz III interview - Otto Wichers  (deel 1)",
-      "url": "https://www.dailymotion.com/video/xruuuk",
-      "platform": "dailymotion",
-      "videoId": "xruuuk",
-      "origin": "Dailymotion pesquisa",
-      "duration": 338,
-      "scope": "unknown"
-    },
-    {
-      "title": "Lucky Fonz III interview - Otto Wichers (deel 6)",
-      "url": "https://www.dailymotion.com/video/xrwjgl",
-      "platform": "dailymotion",
-      "videoId": "xrwjgl",
-      "origin": "Dailymotion pesquisa",
-      "duration": 309,
-      "scope": "unknown"
-    },
-    {
-      "title": "Lucky Fonz III interview - Otto Wichers (deel 3)",
-      "url": "https://www.dailymotion.com/video/xrwjgt",
-      "platform": "dailymotion",
-      "videoId": "xrwjgt",
-      "origin": "Dailymotion pesquisa",
-      "duration": 116,
-      "scope": "unknown"
-    },
-    {
-      "title": "Kazuchika Okada Vs Chris Jericho - NJPW dominion 2019",
-      "url": "https://www.dailymotion.com/video/x7an454",
-      "platform": "dailymotion",
-      "videoId": "x7an454",
-      "origin": "Dailymotion pesquisa",
-      "duration": 100,
-      "scope": "match"
-    },
-    {
-      "title": "AJ Styles vs. Kazuchika Okada: NJPW Dominion (7/5/2015)",
-      "url": "https://www.dailymotion.com/video/x9yf3za",
-      "platform": "dailymotion",
-      "videoId": "x9yf3za",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2465,
-      "scope": "match"
-    },
-    {
-      "title": "Prince Devitt vs Hiroshi Tanahashi: NJPW Dominion (6/22/2013)",
-      "url": "https://www.dailymotion.com/video/x9iacqm",
-      "platform": "dailymotion",
-      "videoId": "x9iacqm",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1356,
-      "scope": "match"
-    },
-    {
-      "title": "NJPW Dominion 6.9 in Osaka-jo Hall | movie | 2019 | Official Featurette",
-      "url": "https://www.dailymotion.com/video/x8i2cts",
-      "platform": "dailymotion",
-      "videoId": "x8i2cts",
-      "origin": "Dailymotion pesquisa",
-      "duration": 116,
-      "scope": "unknown"
-    },
-    {
-      "title": "SwitchFoot At Kings Dominion July 2009",
-      "url": "https://www.dailymotion.com/video/xb3uw3",
-      "platform": "dailymotion",
-      "videoId": "xb3uw3",
-      "origin": "Dailymotion pesquisa",
-      "duration": 172,
-      "scope": "unknown"
-    },
-    {
-      "title": "Final4 2011 - Cologne Arena",
-      "url": "https://www.dailymotion.com/video/xj3kon",
-      "platform": "dailymotion",
-      "videoId": "xj3kon",
-      "origin": "Dailymotion pesquisa",
-      "duration": 123,
-      "scope": "unknown"
-    },
-    {
-      "title": "Arena 2011 Full Movie Explained _ Deadly Fight Arena Thriller",
-      "url": "https://www.dailymotion.com/video/xa8mzka",
-      "platform": "dailymotion",
-      "videoId": "xa8mzka",
-      "origin": "Dailymotion pesquisa",
-      "duration": 480,
-      "scope": "unknown"
-    },
-    {
-      "title": "Snoop Dogg Live @ Yas Arena, Abu Dhabi, United Arab Emirates, 05-06-2011",
-      "url": "https://www.dailymotion.com/video/xjdnja",
-      "platform": "dailymotion",
-      "videoId": "xjdnja",
-      "origin": "Dailymotion pesquisa",
-      "duration": 289,
-      "scope": "unknown"
-    },
-    {
-      "title": "Prince Devitt vs Taka Michinoku (NJPW Power Struggle 2011)",
-      "url": "https://www.dailymotion.com/video/xb9pttm",
-      "platform": "dailymotion",
-      "videoId": "xb9pttm",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1025,
-      "scope": "match"
-    },
-    {
-      "title": "Tomohiro Ishii vs Yuji Nagata (NJPW Power Struggle 2011)",
-      "url": "https://www.dailymotion.com/video/xb9pvmm",
-      "platform": "dailymotion",
-      "videoId": "xb9pvmm",
-      "origin": "Dailymotion pesquisa",
-      "duration": 776,
-      "scope": "match"
-    },
-    {
-      "title": "ZORÁN - 2011 - Aréna koncert részletek 2. (1:02:05) / LGT, Szabó Tamás, Orosz Zoltán",
-      "url": "https://www.dailymotion.com/video/x92dmkg",
-      "platform": "dailymotion",
-      "videoId": "x92dmkg",
-      "origin": "Dailymotion pesquisa",
-      "duration": 3726,
-      "scope": "unknown"
-    },
-    {
-      "title": "2011 05 27 15 23 49 449",
-      "url": "https://www.dailymotion.com/video/x4f9jla",
-      "platform": "dailymotion",
-      "videoId": "x4f9jla",
-      "origin": "Dailymotion pesquisa",
-      "duration": 77,
-      "scope": "unknown"
-    },
-    {
-      "title": "\"Cage vs Cons\" MMA West Fest @ LA Sports Arena, Los Angeles, CA, 05-21-2011",
-      "url": "https://www.dailymotion.com/video/xi15gs",
-      "platform": "dailymotion",
-      "videoId": "xi15gs",
-      "origin": "Dailymotion pesquisa",
-      "duration": 150,
-      "scope": "match"
-    },
-    {
-      "title": "\"Cage vs Cons\" MMA & West Fest @ LA Sports Arena, Los Angeles, CA, 05-21-2011",
-      "url": "https://www.dailymotion.com/video/xht4ec",
-      "platform": "dailymotion",
-      "videoId": "xht4ec",
-      "origin": "Dailymotion pesquisa",
-      "duration": 127,
-      "scope": "match"
-    },
-    {
-      "title": "Nur Aiman Zariff pastikan EMAS acara basikal lebuhraya!",
-      "url": "https://www.dailymotion.com/video/x8b0ct3",
-      "platform": "dailymotion",
-      "videoId": "x8b0ct3",
-      "origin": "Dailymotion pesquisa",
-      "duration": 94,
-      "scope": "unknown"
-    },
-    {
-      "title": "Arena (2011) Film Explained in Hindi/English",
-      "url": "https://www.dailymotion.com/video/x8gq8un",
-      "platform": "dailymotion",
-      "videoId": "x8gq8un",
-      "origin": "Dailymotion pesquisa",
-      "duration": 568,
-      "scope": "unknown"
-    },
-    {
-      "title": "Arena (2011) Film Explained in Hindi Urdu",
-      "url": "https://www.dailymotion.com/video/x8lzwqh",
-      "platform": "dailymotion",
-      "videoId": "x8lzwqh",
-      "origin": "Dailymotion pesquisa",
-      "duration": 534,
-      "scope": "unknown"
-    },
-    {
-      "title": "Brad Maloney akur dalam kekecewaan",
-      "url": "https://www.dailymotion.com/video/x8asvj5",
-      "platform": "dailymotion",
-      "videoId": "x8asvj5",
-      "origin": "Dailymotion pesquisa",
-      "duration": 159,
-      "scope": "unknown"
-    },
-    {
-      "title": "Hasrat Khiew Tze Yean cabar kelompok utama tidak kesampaian!",
-      "url": "https://www.dailymotion.com/video/x8b0cvv",
-      "platform": "dailymotion",
-      "videoId": "x8b0cvv",
-      "origin": "Dailymotion pesquisa",
-      "duration": 163,
-      "scope": "unknown"
-    },
-    {
-      "title": "Erry Hidayat PECAH REKOD negara dengan catatan 316kg!",
-      "url": "https://www.dailymotion.com/video/x8b0crb",
-      "platform": "dailymotion",
-      "videoId": "x8b0crb",
-      "origin": "Dailymotion pesquisa",
-      "duration": 91,
-      "scope": "unknown"
-    },
-    {
-      "title": "Ranking ke-11 bukan ukuran Skuad Negara berdepan Oman",
-      "url": "https://www.dailymotion.com/video/x8b10t4",
-      "platform": "dailymotion",
-      "videoId": "x8b10t4",
-      "origin": "Dailymotion pesquisa",
-      "duration": 129,
-      "scope": "unknown"
-    },
-    {
-      "title": "Hiroshi Tanahashi vs. Shinsuke Nakamura – NJPW G1 Climax Special (9/19/2011)",
-      "url": "https://www.dailymotion.com/video/x9vwehm",
-      "platform": "dailymotion",
-      "videoId": "x9vwehm",
-      "origin": "Dailymotion pesquisa",
-      "duration": 3483,
-      "scope": "match"
-    },
-    {
-      "title": "Luqman Hakim dedikasikan gol buat rakan sepasukan dan keluarga",
-      "url": "https://www.dailymotion.com/video/x8ar44k",
-      "platform": "dailymotion",
-      "videoId": "x8ar44k",
-      "origin": "Dailymotion pesquisa",
-      "duration": 145,
-      "scope": "unknown"
-    },
-    {
-      "title": "Fos/Evreux 76-62: Un match de \"M\" pour Ludovic Chelle (vidéo)",
-      "url": "https://www.dailymotion.com/video/x6achy5",
-      "platform": "dailymotion",
-      "videoId": "x6achy5",
-      "origin": "Dailymotion pesquisa",
-      "duration": 62,
-      "scope": "unknown"
-    },
-    {
-      "title": "Jacky Bichard se projette déjà vers les play-offs",
-      "url": "https://www.dailymotion.com/video/x6aeuxi",
-      "platform": "dailymotion",
-      "videoId": "x6aeuxi",
-      "origin": "Dailymotion pesquisa",
-      "duration": 58,
-      "scope": "unknown"
-    },
-    {
-      "title": "|1/2| A VIDA DA GENTE - 05/11/11 SÁBADO [Cap.36] - www.13edu13edu13.com",
-      "url": "https://www.dailymotion.com/video/xm626p",
-      "platform": "dailymotion",
-      "videoId": "xm626p",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1105,
-      "scope": "unknown"
-    },
-    {
-      "title": "Fos Ouest provence Basket. Collector pour les fans, la dernière présentation de l'effectif 2010/2011",
-      "url": "https://www.dailymotion.com/video/x6acjca",
-      "platform": "dailymotion",
-      "videoId": "x6acjca",
-      "origin": "Dailymotion pesquisa",
-      "duration": 94,
-      "scope": "unknown"
-    },
-    {
-      "title": "Clément Cavallo nouvelle recrue de Fos sur Mer",
-      "url": "https://www.dailymotion.com/video/x6acpuv",
-      "platform": "dailymotion",
-      "videoId": "x6acpuv",
-      "origin": "Dailymotion pesquisa",
-      "duration": 61,
-      "scope": "unknown"
-    },
-    {
-      "title": "La der pour Babou Cissé mercredi.( Vidéo)",
-      "url": "https://www.dailymotion.com/video/x6acjat",
-      "platform": "dailymotion",
-      "videoId": "x6acjat",
-      "origin": "Dailymotion pesquisa",
-      "duration": 57,
-      "scope": "unknown"
-    },
-    {
-      "title": "Fos/Evreux 76-62: le coaching de Rémi Giuitta (vidéo)",
-      "url": "https://www.dailymotion.com/video/x6acj95",
-      "platform": "dailymotion",
-      "videoId": "x6acj95",
-      "origin": "Dailymotion pesquisa",
-      "duration": 29,
-      "scope": "unknown"
-    },
-    {
-      "title": "Le panier d'Aaron harris sur le buzzer qui permet de donner la victoire au MSB",
-      "url": "https://www.dailymotion.com/video/x6ad00e",
-      "platform": "dailymotion",
-      "videoId": "x6ad00e",
-      "origin": "Dailymotion pesquisa",
-      "duration": 49,
-      "scope": "unknown"
-    },
-    {
-      "title": "The Best Match From Every Year Of WWE Raw | partsFUNknown",
-      "url": "https://www.dailymotion.com/video/x8p1f95",
-      "platform": "dailymotion",
-      "videoId": "x8p1f95",
-      "origin": "Dailymotion pesquisa",
-      "duration": 957,
-      "scope": "unknown"
-    },
-    {
-      "title": "l'ALM Evreux Basket sur le parquet de Fos Ouest Provence: l'interview de Rémy Valin",
-      "url": "https://www.dailymotion.com/video/x6achxz",
-      "platform": "dailymotion",
-      "videoId": "x6achxz",
-      "origin": "Dailymotion pesquisa",
-      "duration": 38,
-      "scope": "unknown"
-    },
-    {
-      "title": "Le milieu de terrain du FC Martigues Lulu Chavas nous raconte son but",
-      "url": "https://www.dailymotion.com/video/x6ad00h",
-      "platform": "dailymotion",
-      "videoId": "x6ad00h",
-      "origin": "Dailymotion pesquisa",
-      "duration": 29,
-      "scope": "unknown"
-    },
-    {
-      "title": "Boris Ponge milieu de terrain FC Martigues",
-      "url": "https://www.dailymotion.com/video/x6acp1l",
-      "platform": "dailymotion",
-      "videoId": "x6acp1l",
-      "origin": "Dailymotion pesquisa",
-      "duration": 54,
-      "scope": "unknown"
-    },
-    {
-      "title": "Fos/Evreux 76-62. Karim Atamna: \"le vrai visage de Fos en deuxième mi-temps\"  (vidéo)",
-      "url": "https://www.dailymotion.com/video/x6acj90",
-      "platform": "dailymotion",
-      "videoId": "x6acj90",
-      "origin": "Dailymotion pesquisa",
-      "duration": 55,
-      "scope": "unknown"
-    },
-    {
-      "title": "Le portier du FC Istres Denis Petric avant la venue d'Amiens",
-      "url": "https://www.dailymotion.com/video/x6ad8u3",
-      "platform": "dailymotion",
-      "videoId": "x6ad8u3",
-      "origin": "Dailymotion pesquisa",
-      "duration": 75,
-      "scope": "unknown"
-    },
-    {
-      "title": "Yellow Magic Orchestra - YMO (2011) 320 kbps Free Download",
-      "url": "https://www.dailymotion.com/video/xjppuf",
-      "platform": "dailymotion",
-      "videoId": "xjppuf",
-      "origin": "Dailymotion pesquisa",
-      "duration": 7,
-      "scope": "unknown"
-    },
-    {
-      "title": "Nanterre / Fos Ouest Provence. Le \"géant vert\" a terrassé les Fosséens (vidéos)",
-      "url": "https://www.dailymotion.com/video/x69j9ny",
-      "platform": "dailymotion",
-      "videoId": "x69j9ny",
-      "origin": "Dailymotion pesquisa",
-      "duration": 110,
-      "scope": "unknown"
-    },
-    {
-      "title": "Victoire du FC Martigues pour la der de la saison (Vidéo)",
-      "url": "https://www.dailymotion.com/video/x6acjan",
-      "platform": "dailymotion",
-      "videoId": "x6acjan",
-      "origin": "Dailymotion pesquisa",
-      "duration": 30,
-      "scope": "unknown"
-    },
-    {
-      "title": "Nanterre / Fos Ouest Provence. Le \"géant vert\" a terrassé les Fosséens (vidéos)",
-      "url": "https://www.dailymotion.com/video/x69j9py",
-      "platform": "dailymotion",
-      "videoId": "x69j9py",
-      "origin": "Dailymotion pesquisa",
-      "duration": 336,
-      "scope": "unknown"
-    },
-    {
-      "title": "Ultimate Best of Justice / 2006-2011 / HQ Audio quality (1080p)",
-      "url": "https://www.dailymotion.com/video/x2as2oe",
-      "platform": "dailymotion",
-      "videoId": "x2as2oe",
-      "origin": "Dailymotion pesquisa",
-      "duration": 4406,
-      "scope": "unknown"
-    },
     {
       "title": "Owl City - All Things Bright and Beautiful (2011) HQ Full Album Free Download",
       "url": "https://www.dailymotion.com/video/xitq5t",
@@ -78275,15 +78913,6 @@
       "scope": "match"
     },
     {
-      "title": "Kazuchika Okada vs Hiromu Takahashi (NJPW New Japan Cup 2020 - Tag 8)",
-      "url": "https://www.dailymotion.com/video/xbjk6aa",
-      "platform": "dailymotion",
-      "videoId": "xbjk6aa",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2838,
-      "scope": "match"
-    },
-    {
       "title": "[NJPW] Hiroshi Tanahashi vs. Kazuchika Okada (2/12/2012)",
       "url": "https://www.dailymotion.com/video/xa77f4s",
       "platform": "dailymotion",
@@ -78317,15 +78946,6 @@
       "videoId": "xb7ey5e",
       "origin": "Dailymotion pesquisa",
       "duration": 3447,
-      "scope": "match"
-    },
-    {
-      "title": "Kazuchika Okada vs JONAH (NJPW G1 Climax 32 - Tag 13)",
-      "url": "https://www.dailymotion.com/video/xbhnogu",
-      "platform": "dailymotion",
-      "videoId": "xbhnogu",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2175,
       "scope": "match"
     },
     {
@@ -93428,6 +94048,816 @@
       "videoId": "x5uptsc",
       "origin": "Dailymotion pesquisa",
       "duration": 77,
+      "scope": "unknown"
+    },
+    {
+      "title": "Back to Cali",
+      "url": "https://www.dailymotion.com/video/x517kb7",
+      "platform": "dailymotion",
+      "videoId": "x517kb7",
+      "origin": "Dailymotion pesquisa",
+      "duration": 527,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Wrestling - WHAT COMING BACK TO TNA AT #TNARebellion??",
+      "url": "https://www.dailymotion.com/video/xa4u7oi",
+      "platform": "dailymotion",
+      "videoId": "xa4u7oi",
+      "origin": "Dailymotion pesquisa",
+      "duration": 26,
+      "scope": "unknown"
+    },
+    {
+      "title": "Impact! Wrestling One Night Only: Back to Cali (2018) - Part 02",
+      "url": "https://www.dailymotion.com/video/x6zcvtn",
+      "platform": "dailymotion",
+      "videoId": "x6zcvtn",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3202,
+      "scope": "unknown"
+    },
+    {
+      "title": "Impact! Wrestling One Night Only: Back to Cali (2018) - Part 02",
+      "url": "https://www.dailymotion.com/video/x6zb320",
+      "platform": "dailymotion",
+      "videoId": "x6zb320",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3202,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Impact 6-21-12 HQ Part 2",
+      "url": "https://www.dailymotion.com/video/xrojux",
+      "platform": "dailymotion",
+      "videoId": "xrojux",
+      "origin": "Dailymotion pesquisa",
+      "duration": 412,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Impact 6-21-12 HQ Part 5",
+      "url": "https://www.dailymotion.com/video/xrokn1",
+      "platform": "dailymotion",
+      "videoId": "xrokn1",
+      "origin": "Dailymotion pesquisa",
+      "duration": 695,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Impact 6-21-12 HQ Part 7",
+      "url": "https://www.dailymotion.com/video/xrol9w",
+      "platform": "dailymotion",
+      "videoId": "xrol9w",
+      "origin": "Dailymotion pesquisa",
+      "duration": 640,
+      "scope": "unknown"
+    },
+    {
+      "title": "GOING BACK TO CALI | MIA to SFO",
+      "url": "https://www.dailymotion.com/video/x671ltf",
+      "platform": "dailymotion",
+      "videoId": "x671ltf",
+      "origin": "Dailymotion pesquisa",
+      "duration": 521,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Impact 6-21-12 HQ Part 3",
+      "url": "https://www.dailymotion.com/video/xrojzw",
+      "platform": "dailymotion",
+      "videoId": "xrojzw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 423,
+      "scope": "unknown"
+    },
+    {
+      "title": "Notorious b_i_g going back to cali",
+      "url": "https://www.dailymotion.com/video/x2c7se",
+      "platform": "dailymotion",
+      "videoId": "x2c7se",
+      "origin": "Dailymotion pesquisa",
+      "duration": 233,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Impact 6-21-12 HQ Part 1",
+      "url": "https://www.dailymotion.com/video/xrojs5",
+      "platform": "dailymotion",
+      "videoId": "xrojs5",
+      "origin": "Dailymotion pesquisa",
+      "duration": 871,
+      "scope": "unknown"
+    },
+    {
+      "title": "Notorious B.I.G. Going Back To Cali",
+      "url": "https://www.dailymotion.com/video/x328njd",
+      "platform": "dailymotion",
+      "videoId": "x328njd",
+      "origin": "Dailymotion pesquisa",
+      "duration": 234,
+      "scope": "unknown"
+    },
+    {
+      "title": "WWE Stars Going BACK To NXT?! Ex TNA Stars To WWE?! | Wrestletalk Sept. 2018",
+      "url": "https://www.dailymotion.com/video/x6u5vef",
+      "platform": "dailymotion",
+      "videoId": "x6u5vef",
+      "origin": "Dailymotion pesquisa",
+      "duration": 288,
+      "scope": "unknown"
+    },
+    {
+      "title": "Demun Jones \"Going Back to Cali\" Live",
+      "url": "https://www.dailymotion.com/video/x5tupu1",
+      "platform": "dailymotion",
+      "videoId": "x5tupu1",
+      "origin": "Dailymotion pesquisa",
+      "duration": 68,
+      "scope": "unknown"
+    },
+    {
+      "title": "LL COOL J - Going Back To Cali",
+      "url": "https://www.dailymotion.com/video/x6xbqdd",
+      "platform": "dailymotion",
+      "videoId": "x6xbqdd",
+      "origin": "Dailymotion pesquisa",
+      "duration": 230,
+      "scope": "unknown"
+    },
+    {
+      "title": "Notorious BIG- I'm going back to Cali",
+      "url": "https://www.dailymotion.com/video/x2sg5qh",
+      "platform": "dailymotion",
+      "videoId": "x2sg5qh",
+      "origin": "Dailymotion pesquisa",
+      "duration": 237,
+      "scope": "unknown"
+    },
+    {
+      "title": "LL COOL J - Going Back To Cali",
+      "url": "https://www.dailymotion.com/video/x6xbori",
+      "platform": "dailymotion",
+      "videoId": "x6xbori",
+      "origin": "Dailymotion pesquisa",
+      "duration": 227,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA: The 3/21 Edition Of \"TNA Today\"",
+      "url": "https://www.dailymotion.com/video/x5vlxya",
+      "platform": "dailymotion",
+      "videoId": "x5vlxya",
+      "origin": "Dailymotion pesquisa",
+      "duration": 537,
+      "scope": "unknown"
+    },
+    {
+      "title": "Biggie Smalls - Going Back To Cali (With Lyrics)",
+      "url": "https://www.dailymotion.com/video/x2t7xzf",
+      "platform": "dailymotion",
+      "videoId": "x2t7xzf",
+      "origin": "Dailymotion pesquisa",
+      "duration": 234,
+      "scope": "unknown"
+    },
+    {
+      "title": "2018 Porsche Panamera Sport Turismo Gold Rush",
+      "url": "https://www.dailymotion.com/video/x8ojj7c",
+      "platform": "dailymotion",
+      "videoId": "x8ojj7c",
+      "origin": "Dailymotion pesquisa",
+      "duration": 77,
+      "scope": "unknown"
+    },
+    {
+      "title": "Gold rush",
+      "url": "https://www.dailymotion.com/video/x9hrbbs",
+      "platform": "dailymotion",
+      "videoId": "x9hrbbs",
+      "origin": "Dailymotion pesquisa",
+      "duration": 115,
+      "scope": "unknown"
+    },
+    {
+      "title": "Gold Rush",
+      "url": "https://www.dailymotion.com/video/x7mbu5q",
+      "platform": "dailymotion",
+      "videoId": "x7mbu5q",
+      "origin": "Dailymotion pesquisa",
+      "duration": 54,
+      "scope": "unknown"
+    },
+    {
+      "title": "GOLD RUSH",
+      "url": "https://www.dailymotion.com/video/x4n0q70",
+      "platform": "dailymotion",
+      "videoId": "x4n0q70",
+      "origin": "Dailymotion pesquisa",
+      "duration": 59,
+      "scope": "unknown"
+    },
+    {
+      "title": "Gold Rush",
+      "url": "https://www.dailymotion.com/video/x30ufi",
+      "platform": "dailymotion",
+      "videoId": "x30ufi",
+      "origin": "Dailymotion pesquisa",
+      "duration": 60,
+      "scope": "unknown"
+    },
+    {
+      "title": "Cashless Gold Rush",
+      "url": "https://www.dailymotion.com/video/x7mba5b",
+      "platform": "dailymotion",
+      "videoId": "x7mba5b",
+      "origin": "Dailymotion pesquisa",
+      "duration": 72,
+      "scope": "unknown"
+    },
+    {
+      "title": "Gold Rush Daze",
+      "url": "https://www.dailymotion.com/video/x7fv55h",
+      "platform": "dailymotion",
+      "videoId": "x7fv55h",
+      "origin": "Dailymotion pesquisa",
+      "duration": 430,
+      "scope": "unknown"
+    },
+    {
+      "title": "Bombay – “Gold Rush“",
+      "url": "https://www.dailymotion.com/video/x3uge3o",
+      "platform": "dailymotion",
+      "videoId": "x3uge3o",
+      "origin": "Dailymotion pesquisa",
+      "duration": 200,
+      "scope": "unknown"
+    },
+    {
+      "title": "Alaskan Gold Rush",
+      "url": "https://www.dailymotion.com/video/xazvtbm",
+      "platform": "dailymotion",
+      "videoId": "xazvtbm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 4461,
+      "scope": "unknown"
+    },
+    {
+      "title": "Digital Gold Rush",
+      "url": "https://www.dailymotion.com/video/x9gw88e",
+      "platform": "dailymotion",
+      "videoId": "x9gw88e",
+      "origin": "Dailymotion pesquisa",
+      "duration": 75,
+      "scope": "unknown"
+    },
+    {
+      "title": "Alaskan Gold Rush",
+      "url": "https://www.dailymotion.com/video/xbr6p3e",
+      "platform": "dailymotion",
+      "videoId": "xbr6p3e",
+      "origin": "Dailymotion pesquisa",
+      "duration": 4461,
+      "scope": "unknown"
+    },
+    {
+      "title": "Alaskan Gold Rush",
+      "url": "https://www.dailymotion.com/video/xc9calu",
+      "platform": "dailymotion",
+      "videoId": "xc9calu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 4462,
+      "scope": "unknown"
+    },
+    {
+      "title": "Russia's gold rush",
+      "url": "https://www.dailymotion.com/video/x89zz17",
+      "platform": "dailymotion",
+      "videoId": "x89zz17",
+      "origin": "Dailymotion pesquisa",
+      "duration": 100,
+      "scope": "unknown"
+    },
+    {
+      "title": "Gold Rush Daze",
+      "url": "https://www.dailymotion.com/video/x3a819e",
+      "platform": "dailymotion",
+      "videoId": "x3a819e",
+      "origin": "Dailymotion pesquisa",
+      "duration": 431,
+      "scope": "unknown"
+    },
+    {
+      "title": "Gold Rush Gang",
+      "url": "https://www.dailymotion.com/video/x9qv5lm",
+      "platform": "dailymotion",
+      "videoId": "x9qv5lm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 146,
+      "scope": "unknown"
+    },
+    {
+      "title": "Scotland's Gold Rush",
+      "url": "https://www.dailymotion.com/video/x7dd3ib",
+      "platform": "dailymotion",
+      "videoId": "x7dd3ib",
+      "origin": "Dailymotion pesquisa",
+      "duration": 48,
+      "scope": "unknown"
+    },
+    {
+      "title": "Dhanatrayodashi 2018  Huge Rush at Gold Shops in Hyderabad",
+      "url": "https://www.dailymotion.com/video/x6wmsne",
+      "platform": "dailymotion",
+      "videoId": "x6wmsne",
+      "origin": "Dailymotion pesquisa",
+      "duration": 367,
+      "scope": "unknown"
+    },
+    {
+      "title": "Impact! Wrestling One Night Only: BCW 25th Anniversary (2018) - Part 02",
+      "url": "https://www.dailymotion.com/video/x6xbyf7",
+      "platform": "dailymotion",
+      "videoId": "x6xbyf7",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3303,
+      "scope": "unknown"
+    },
+    {
+      "title": "Impact! Wrestling One Night Only: BCW 25th Anniversary (2018) - Part 01",
+      "url": "https://www.dailymotion.com/video/x6x9fbp",
+      "platform": "dailymotion",
+      "videoId": "x6x9fbp",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3336,
+      "scope": "unknown"
+    },
+    {
+      "title": "Impact! Wrestling One Night Only: BCW 25th Anniversary (2018) - Part 02",
+      "url": "https://www.dailymotion.com/video/x6x9fce",
+      "platform": "dailymotion",
+      "videoId": "x6x9fce",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3303,
+      "scope": "unknown"
+    },
+    {
+      "title": "Impact! Wrestling One Night Only: BCW 25th Anniversary (2018) - Part 03",
+      "url": "https://www.dailymotion.com/video/x6x9fdz",
+      "platform": "dailymotion",
+      "videoId": "x6x9fdz",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2942,
+      "scope": "unknown"
+    },
+    {
+      "title": "Dhital uncle 25th anniversary 11",
+      "url": "https://www.dailymotion.com/video/x3yqz7",
+      "platform": "dailymotion",
+      "videoId": "x3yqz7",
+      "origin": "Dailymotion pesquisa",
+      "duration": 74,
+      "scope": "unknown"
+    },
+    {
+      "title": "SMS 25th anniversary",
+      "url": "https://www.dailymotion.com/video/x6bckro",
+      "platform": "dailymotion",
+      "videoId": "x6bckro",
+      "origin": "Dailymotion pesquisa",
+      "duration": 51,
+      "scope": "unknown"
+    },
+    {
+      "title": "25th Anniversary wishes",
+      "url": "https://www.dailymotion.com/video/xc20lgu",
+      "platform": "dailymotion",
+      "videoId": "xc20lgu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 5,
+      "scope": "unknown"
+    },
+    {
+      "title": "SMS 25th anniversary",
+      "url": "https://www.dailymotion.com/video/x6bjqwy",
+      "platform": "dailymotion",
+      "videoId": "x6bjqwy",
+      "origin": "Dailymotion pesquisa",
+      "duration": 51,
+      "scope": "unknown"
+    },
+    {
+      "title": "Hamas 25th anniversary",
+      "url": "https://www.dailymotion.com/video/xvww5m",
+      "platform": "dailymotion",
+      "videoId": "xvww5m",
+      "origin": "Dailymotion pesquisa",
+      "duration": 20,
+      "scope": "unknown"
+    },
+    {
+      "title": "SMS 25th anniversary",
+      "url": "https://www.dailymotion.com/video/x6bcksr",
+      "platform": "dailymotion",
+      "videoId": "x6bcksr",
+      "origin": "Dailymotion pesquisa",
+      "duration": 51,
+      "scope": "unknown"
+    },
+    {
+      "title": "Titanic 25th Anniversary",
+      "url": "https://www.dailymotion.com/video/x8h6e29",
+      "platform": "dailymotion",
+      "videoId": "x8h6e29",
+      "origin": "Dailymotion pesquisa",
+      "duration": 102,
+      "scope": "unknown"
+    },
+    {
+      "title": "Shantona 25th Anniversary",
+      "url": "https://www.dailymotion.com/video/x8nt0cq",
+      "platform": "dailymotion",
+      "videoId": "x8nt0cq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 185,
+      "scope": "unknown"
+    },
+    {
+      "title": "[Newslife] 25th Mt. Pinatubo eruption anniversary [06|15|16]",
+      "url": "https://www.dailymotion.com/video/x51z32c",
+      "platform": "dailymotion",
+      "videoId": "x51z32c",
+      "origin": "Dailymotion pesquisa",
+      "duration": 190,
+      "scope": "unknown"
+    },
+    {
+      "title": "NFS No Limits Gameplay - NFS 25th Anniversary - Bugatti Chiron - Day 7 (Event 11 - 16)",
+      "url": "https://www.dailymotion.com/video/x7t94cn",
+      "platform": "dailymotion",
+      "videoId": "x7t94cn",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1004,
+      "scope": "unknown"
+    },
+    {
+      "title": "See You soon family! @ Rototom Sunsplash 2018 | 25th anniversary",
+      "url": "https://www.dailymotion.com/video/x6bji8r",
+      "platform": "dailymotion",
+      "videoId": "x6bji8r",
+      "origin": "Dailymotion pesquisa",
+      "duration": 108,
+      "scope": "unknown"
+    },
+    {
+      "title": "ELLE Brazil 25th Anniversary",
+      "url": "https://www.dailymotion.com/video/x894pqq",
+      "platform": "dailymotion",
+      "videoId": "x894pqq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 100,
+      "scope": "unknown"
+    },
+    {
+      "title": "Lockerbie disaster 25th anniversary",
+      "url": "https://www.dailymotion.com/video/x6ki7v9",
+      "platform": "dailymotion",
+      "videoId": "x6ki7v9",
+      "origin": "Dailymotion pesquisa",
+      "duration": 87,
+      "scope": "unknown"
+    },
+    {
+      "title": "Paul Yaffe's 25th Anniversary",
+      "url": "https://www.dailymotion.com/video/x434590",
+      "platform": "dailymotion",
+      "videoId": "x434590",
+      "origin": "Dailymotion pesquisa",
+      "duration": 73,
+      "scope": "unknown"
+    },
+    {
+      "title": "The Sopranos 25th Anniversary",
+      "url": "https://www.dailymotion.com/video/x8ragsw",
+      "platform": "dailymotion",
+      "videoId": "x8ragsw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 70,
+      "scope": "unknown"
+    },
+    {
+      "title": "Impact Wrestling One Night Only: Night of the Dummies (2018) - Part 02",
+      "url": "https://www.dailymotion.com/video/x6to0kp",
+      "platform": "dailymotion",
+      "videoId": "x6to0kp",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3274,
+      "scope": "unknown"
+    },
+    {
+      "title": "Impact Wrestling One Night Only: Night of the Dummies (2018) - Part 01",
+      "url": "https://www.dailymotion.com/video/x6to0jv",
+      "platform": "dailymotion",
+      "videoId": "x6to0jv",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3273,
+      "scope": "unknown"
+    },
+    {
+      "title": "Istine i lazi 2 sezona 63 epizoda - Istine i lazi 2 sezona 63 epizoda",
+      "url": "https://www.dailymotion.com/video/x6ypkfr",
+      "platform": "dailymotion",
+      "videoId": "x6ypkfr",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1919,
+      "scope": "unknown"
+    },
+    {
+      "title": "Pogresan covek 64 epizoda - Pogresan covek 64 epizoda",
+      "url": "https://www.dailymotion.com/video/x6ypkcw",
+      "platform": "dailymotion",
+      "videoId": "x6ypkcw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2337,
+      "scope": "unknown"
+    },
+    {
+      "title": "Top 10: Feb. 23rd",
+      "url": "https://www.dailymotion.com/video/x8d2haq",
+      "platform": "dailymotion",
+      "videoId": "x8d2haq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 189,
+      "scope": "unknown"
+    },
+    {
+      "title": "เมียหลวง MiaLuang Ep.13",
+      "url": "https://www.dailymotion.com/video/x6yk8rz",
+      "platform": "dailymotion",
+      "videoId": "x6yk8rz",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3346,
+      "scope": "unknown"
+    },
+    {
+      "title": "แผนรักลวงใจ Ep.118",
+      "url": "https://www.dailymotion.com/video/x6yk8gh",
+      "platform": "dailymotion",
+      "videoId": "x6yk8gh",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3120,
+      "scope": "unknown"
+    },
+    {
+      "title": "Istanbulsa navesta 61 Bölüm Part 2/3",
+      "url": "https://www.dailymotion.com/video/x6zjqv3",
+      "platform": "dailymotion",
+      "videoId": "x6zjqv3",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2400,
+      "scope": "unknown"
+    },
+    {
+      "title": "Sokolov breg - Epizoda 6,",
+      "url": "https://www.dailymotion.com/video/x6zlt9c",
+      "platform": "dailymotion",
+      "videoId": "x6zlt9c",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3380,
+      "scope": "unknown"
+    },
+    {
+      "title": "Istine i lazi 2 sezona 76 epizoda - Istine i lazi 2 sezona 77 epizoda,",
+      "url": "https://www.dailymotion.com/video/x6zlsqm",
+      "platform": "dailymotion",
+      "videoId": "x6zlsqm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2362,
+      "scope": "unknown"
+    },
+    {
+      "title": "Sokolov breg - Epizoda 7,",
+      "url": "https://www.dailymotion.com/video/x6zltdd",
+      "platform": "dailymotion",
+      "videoId": "x6zltdd",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1875,
+      "scope": "unknown"
+    },
+    {
+      "title": "Istanbulsa navesta 61 Bölüm Part 1/3",
+      "url": "https://www.dailymotion.com/video/x6zjqr2",
+      "platform": "dailymotion",
+      "videoId": "x6zjqr2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2890,
+      "scope": "unknown"
+    },
+    {
+      "title": "Pogresan covek 76 epizoda - Pogresan covek 77 epizoda,",
+      "url": "https://www.dailymotion.com/video/x6zlsm1",
+      "platform": "dailymotion",
+      "videoId": "x6zlsm1",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1997,
+      "scope": "unknown"
+    },
+    {
+      "title": "Istanbulsa navesta 61 Bölüm Part 3/3",
+      "url": "https://www.dailymotion.com/video/x6zjqvs",
+      "platform": "dailymotion",
+      "videoId": "x6zjqvs",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2257,
+      "scope": "unknown"
+    },
+    {
+      "title": "Sokolov breg - Epizoda 5,",
+      "url": "https://www.dailymotion.com/video/x6zlt49",
+      "platform": "dailymotion",
+      "videoId": "x6zlt49",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3530,
+      "scope": "unknown"
+    },
+    {
+      "title": "Pogresan covek 75 epizoda - Pogresan covek 76 epizoda,",
+      "url": "https://www.dailymotion.com/video/x6zjpus",
+      "platform": "dailymotion",
+      "videoId": "x6zjpus",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2329,
+      "scope": "unknown"
+    },
+    {
+      "title": "Good Boy, Bad Intentions Drama",
+      "url": "https://www.dailymotion.com/video/xc7esqa",
+      "platform": "dailymotion",
+      "videoId": "xc7esqa",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3769,
+      "scope": "unknown"
+    },
+    {
+      "title": "01 Bad Intentions DR DRE",
+      "url": "https://www.dailymotion.com/video/x54xkp",
+      "platform": "dailymotion",
+      "videoId": "x54xkp",
+      "origin": "Dailymotion pesquisa",
+      "duration": 442,
+      "scope": "unknown"
+    },
+    {
+      "title": "Good Boy, Bad Intentions: Full Episodes",
+      "url": "https://www.dailymotion.com/video/xc7yobq",
+      "platform": "dailymotion",
+      "videoId": "xc7yobq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3769,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Xplosion July 31, 2013",
+      "url": "https://www.dailymotion.com/video/x12l7dp",
+      "platform": "dailymotion",
+      "videoId": "x12l7dp",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2821,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA 31/01/2008 PART-6",
+      "url": "https://www.dailymotion.com/video/x48smi",
+      "platform": "dailymotion",
+      "videoId": "x48smi",
+      "origin": "Dailymotion pesquisa",
+      "duration": 607,
+      "scope": "unknown"
+    },
+    {
+      "title": "Alli and Kane challenges had 'no bad intentions' - Pochettino",
+      "url": "https://www.dailymotion.com/video/x6c1jyi",
+      "platform": "dailymotion",
+      "videoId": "x6c1jyi",
+      "origin": "Dailymotion pesquisa",
+      "duration": 62,
+      "scope": "unknown"
+    },
+    {
+      "title": "Alli and Kane challenges had 'no bad intentions' - Pochettino",
+      "url": "https://www.dailymotion.com/video/x6c1k93",
+      "platform": "dailymotion",
+      "videoId": "x6c1k93",
+      "origin": "Dailymotion pesquisa",
+      "duration": 62,
+      "scope": "unknown"
+    },
+    {
+      "title": "Alli and Kane challenges had 'no bad intentions' - Pochettino",
+      "url": "https://www.dailymotion.com/video/x6c1k1h",
+      "platform": "dailymotion",
+      "videoId": "x6c1k1h",
+      "origin": "Dailymotion pesquisa",
+      "duration": 62,
+      "scope": "unknown"
+    },
+    {
+      "title": "DILLIAN WHYTE OFFICIAL MEDIA WORKOUT IN BRIXTON : BAD INTENTIONS",
+      "url": "https://www.dailymotion.com/video/x72v22q",
+      "platform": "dailymotion",
+      "videoId": "x72v22q",
+      "origin": "Dailymotion pesquisa",
+      "duration": 711,
+      "scope": "unknown"
+    },
+    {
+      "title": "Good Boy, Bad Intentions Version - Watch the Full Movie",
+      "url": "https://www.dailymotion.com/video/xc8znue",
+      "platform": "dailymotion",
+      "videoId": "xc8znue",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3769,
+      "scope": "unknown"
+    },
+    {
+      "title": "The Seed of Love: Alexa’s selfish intentions (Episode 31)",
+      "url": "https://www.dailymotion.com/video/x8lviul",
+      "platform": "dailymotion",
+      "videoId": "x8lviul",
+      "origin": "Dailymotion pesquisa",
+      "duration": 194,
+      "scope": "unknown"
+    },
+    {
+      "title": "KEVIN MITCHELL WARMS UP FOR THE MEDIA & CROWD / BAD INTENTIONS",
+      "url": "https://www.dailymotion.com/video/x72v20i",
+      "platform": "dailymotion",
+      "videoId": "x72v20i",
+      "origin": "Dailymotion pesquisa",
+      "duration": 263,
+      "scope": "unknown"
+    },
+    {
+      "title": "WHEN ANTHONY JOSHUA CAUGHT UP WITH MICHAEL BUFFER / BAD INTENTIONS",
+      "url": "https://www.dailymotion.com/video/x72v24v",
+      "platform": "dailymotion",
+      "videoId": "x72v24v",
+      "origin": "Dailymotion pesquisa",
+      "duration": 108,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Xplosion Match: Christopher Daniels vs. Bad Bones",
+      "url": "https://www.dailymotion.com/video/x5unajw",
+      "platform": "dailymotion",
+      "videoId": "x5unajw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 464,
+      "scope": "match"
+    },
+    {
+      "title": "Kurt Angle vs Tomko 31 Enero TNA Impact",
+      "url": "https://www.dailymotion.com/video/x48rj2",
+      "platform": "dailymotion",
+      "videoId": "x48rj2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 444,
+      "scope": "match"
+    },
+    {
+      "title": "Vince Russo: Why Hogan & Bischoff were bad for TNA",
+      "url": "https://www.dailymotion.com/video/x6lsmk3",
+      "platform": "dailymotion",
+      "videoId": "x6lsmk3",
+      "origin": "Dailymotion pesquisa",
+      "duration": 242,
+      "scope": "unknown"
+    },
+    {
+      "title": "ANTHONY JOSHUA SHADOW BOXING & SKIPPING FOOTAGE / JOSHUA v WHYTE / BAD INTENTIONS",
+      "url": "https://www.dailymotion.com/video/x72v24d",
+      "platform": "dailymotion",
+      "videoId": "x72v24d",
+      "origin": "Dailymotion pesquisa",
+      "duration": 148,
+      "scope": "unknown"
+    },
+    {
+      "title": "20180329principalitywrupodcast13",
+      "url": "https://www.dailymotion.com/video/x85dorb",
+      "platform": "dailymotion",
+      "videoId": "x85dorb",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1674,
+      "scope": "unknown"
+    },
+    {
+      "title": "CHRIS EUBANK JR & ADAM BOOTH - FULL MEDIA WORKOUT / BAD INTENTIONS / iFL TV",
+      "url": "https://www.dailymotion.com/video/x72v205",
+      "platform": "dailymotion",
+      "videoId": "x72v205",
+      "origin": "Dailymotion pesquisa",
+      "duration": 830,
       "scope": "unknown"
     }
   ],
