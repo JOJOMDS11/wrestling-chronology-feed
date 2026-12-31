@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-30T23:43:56.188878+00:00",
-  "cursor": 63,
+  "generatedAt": "2026-12-31T06:43:58.912289+00:00",
+  "cursor": 64,
   "done": [
     "lucha|2014",
     "lucha|2015",
@@ -64,14 +64,15 @@
     "tna|2011",
     "tna|2013",
     "tna|2014",
-    "tna|2015"
+    "tna|2015",
+    "tna|2016"
   ],
   "progress": {
-    "processed": 63,
+    "processed": 64,
     "total": 104,
     "lastGroup": [
       "tna",
-      "2015"
+      "2016"
     ]
   },
   "warnings": [],
@@ -4886,12 +4887,104 @@
       "title": "Turning Point",
       "company": "tna",
       "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2016-12-12:december",
+      "date": "2016-12-12",
+      "title": "December",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2016-11-04:against-all-odds",
+      "date": "2016-11-04",
+      "title": "Against All Odds",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2016-09-16:september",
+      "date": "2016-09-16",
+      "title": "September",
+      "company": "tna",
+      "candidates": [
+        {
+          "title": "TNA One Night Only September 2016: 9/16/16 - [16th September 2016] - 16/9/2016 Full Show Part 1/3 (HQ)",
+          "url": "https://www.dailymotion.com/video/x4uifb3",
+          "platform": "dailymotion",
+          "videoId": "x4uifb3",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3313,
+          "scope": "show"
+        }
+      ]
+    },
+    {
+      "targetId": "wiki:tna:2016-08-26:x-travaganza",
+      "date": "2016-08-26",
+      "title": "X-Travaganza",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2016-07-22:world-cup",
+      "date": "2016-07-22",
+      "title": "World Cup",
+      "company": "tna",
+      "candidates": [
+        {
+          "title": "TNA One Night Only: World Cup 7/22/16 - [22nd July 2016] - 22/7/2016 Full Show Part 1/3 (HQ)",
+          "url": "https://www.dailymotion.com/video/x4ntsee",
+          "platform": "dailymotion",
+          "videoId": "x4ntsee",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3234,
+          "scope": "show"
+        },
+        {
+          "title": "TNA One Night Only: World Cup 7/22/16 - [22nd July 2016] - 22/7/2016 Full Show Part 3/3 (HQ)",
+          "url": "https://www.dailymotion.com/video/x4ntsef",
+          "platform": "dailymotion",
+          "videoId": "x4ntsef",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3412,
+          "scope": "show"
+        }
+      ]
+    },
+    {
+      "targetId": "wiki:tna:2016-05-20:victory-road",
+      "date": "2016-05-20",
+      "title": "Victory Road",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2016-04-22:knockouts-knockdown",
+      "date": "2016-04-22",
+      "title": "Knockouts Knockdown",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2016-03-04:joker-s-wild",
+      "date": "2016-03-04",
+      "title": "Joker's Wild",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2016-02-05:rivals",
+      "date": "2016-02-05",
+      "title": "Rivals",
+      "company": "tna",
+      "candidates": []
     }
   ],
   "references": [],
   "dailyPages": {
     "njpw_fan": 17,
-    "SenorLARIATO": 4,
+    "SenorLARIATO": 5,
     "lapida_ph": 3,
     "braunnnie": 16
   },
@@ -24291,7 +24384,7 @@
       }
     ]
   },
-  "profileCursor": 62,
+  "profileCursor": 63,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -73390,6 +73483,895 @@
           "scope": "match"
         }
       ]
+    },
+    "TNA December 2016-12-12": {
+      "at": 1798699434.260834,
+      "items": [
+        {
+          "title": "TNA IMPACT Wrestling 12/15/16 - [15th December 2016] - 15/12/2016 Full Show Part 2/2 (HDTV)",
+          "url": "https://www.dailymotion.com/video/x55dshd",
+          "platform": "dailymotion",
+          "videoId": "x55dshd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2739,
+          "scope": "show"
+        },
+        {
+          "title": "TNA IMPACT Wrestling 12/8/16 - [8th December 2016] - 8/12/2016 Full Show Part 1/2 (HDTV)",
+          "url": "https://www.dailymotion.com/video/x54r9o9",
+          "platform": "dailymotion",
+          "videoId": "x54r9o9",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2741,
+          "scope": "show"
+        },
+        {
+          "title": "TNA Impact Wrestling - 12-04-2016 - 3",
+          "url": "https://www.dailymotion.com/video/x44gds3",
+          "platform": "dailymotion",
+          "videoId": "x44gds3",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1432,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Impact Wrestling - 12-04-2016 - 1",
+          "url": "https://www.dailymotion.com/video/x44g95v",
+          "platform": "dailymotion",
+          "videoId": "x44g95v",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1800,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Impact Wrestling - 12-01-2016 - 3",
+          "url": "https://www.dailymotion.com/video/x3mu7ye",
+          "platform": "dailymotion",
+          "videoId": "x3mu7ye",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2118,
+          "scope": "unknown"
+        },
+        {
+          "title": "Eat Bulaga December 12 2016",
+          "url": "https://www.dailymotion.com/video/x6lx29p",
+          "platform": "dailymotion",
+          "videoId": "x6lx29p",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3056,
+          "scope": "unknown"
+        },
+        {
+          "title": "Waqtnews Headlines 12:00 AM 12 December 2016",
+          "url": "https://www.dailymotion.com/video/x54z63c",
+          "platform": "dailymotion",
+          "videoId": "x54z63c",
+          "origin": "Dailymotion pesquisa",
+          "duration": 238,
+          "scope": "unknown"
+        },
+        {
+          "title": "NTV Shironam | 12 December, 2016",
+          "url": "https://www.dailymotion.com/video/x54zvva",
+          "platform": "dailymotion",
+          "videoId": "x54zvva",
+          "origin": "Dailymotion pesquisa",
+          "duration": 336,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA IMPACT 12 January 2016 Part 1/2",
+          "url": "https://www.dailymotion.com/video/x3svufu",
+          "platform": "dailymotion",
+          "videoId": "x3svufu",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3040,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Impact Wrestling 26 December 2024 Full Show  FHD - TNA Impact Wrestling Today Full show 12/12/2024 FHD",
+          "url": "https://www.dailymotion.com/video/x9beh4o",
+          "platform": "dailymotion",
+          "videoId": "x9beh4o",
+          "origin": "Dailymotion pesquisa",
+          "duration": 5157,
+          "scope": "show"
+        },
+        {
+          "title": "NTV Dupurer Khobor | 12 December, 2016",
+          "url": "https://www.dailymotion.com/video/x550imi",
+          "platform": "dailymotion",
+          "videoId": "x550imi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1524,
+          "scope": "unknown"
+        },
+        {
+          "title": "NTV Shondhyar Khobor | 12 December, 2016",
+          "url": "https://www.dailymotion.com/video/x5512vw",
+          "platform": "dailymotion",
+          "videoId": "x5512vw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2009,
+          "scope": "unknown"
+        },
+        {
+          "title": "NTV Shokaler Khobor | 12 December, 2016",
+          "url": "https://www.dailymotion.com/video/x54zo9a",
+          "platform": "dailymotion",
+          "videoId": "x54zo9a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1844,
+          "scope": "unknown"
+        },
+        {
+          "title": "NTV Desher Khobor | 12 December, 2016",
+          "url": "https://www.dailymotion.com/video/x550tel",
+          "platform": "dailymotion",
+          "videoId": "x550tel",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1386,
+          "scope": "unknown"
+        },
+        {
+          "title": "NTV Modhyanner Khobor | 12 December, 2016",
+          "url": "https://www.dailymotion.com/video/x5506ry",
+          "platform": "dailymotion",
+          "videoId": "x5506ry",
+          "origin": "Dailymotion pesquisa",
+          "duration": 964,
+          "scope": "unknown"
+        },
+        {
+          "title": "NTV Rater Khobor | 12 December, 2016",
+          "url": "https://www.dailymotion.com/video/x551nks",
+          "platform": "dailymotion",
+          "videoId": "x551nks",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2429,
+          "scope": "unknown"
+        },
+        {
+          "title": "Tna Impact! 12/25/08 pt.12",
+          "url": "https://www.dailymotion.com/video/x7vqop",
+          "platform": "dailymotion",
+          "videoId": "x7vqop",
+          "origin": "Dailymotion pesquisa",
+          "duration": 260,
+          "scope": "unknown"
+        },
+        {
+          "title": "Horoscope for Monday December 12, 2016",
+          "url": "https://www.dailymotion.com/video/x55zzes",
+          "platform": "dailymotion",
+          "videoId": "x55zzes",
+          "origin": "Dailymotion pesquisa",
+          "duration": 775,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Genesis 1/12",
+          "url": "https://www.dailymotion.com/video/xgifa1",
+          "platform": "dailymotion",
+          "videoId": "xgifa1",
+          "origin": "Dailymotion pesquisa",
+          "duration": 873,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "TNA Against All Odds 2016-11-04": {
+      "at": 1798699434.260834,
+      "items": [
+        {
+          "title": "TNA Against All Odds - 02.13.11 - 11",
+          "url": "https://www.dailymotion.com/video/xh18vs",
+          "platform": "dailymotion",
+          "videoId": "xh18vs",
+          "origin": "Dailymotion pesquisa",
+          "duration": 874,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Against All Odds",
+          "url": "https://www.dailymotion.com/video/x9kytsk",
+          "platform": "dailymotion",
+          "videoId": "x9kytsk",
+          "origin": "Dailymotion pesquisa",
+          "duration": 4245,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Against All Odds",
+          "url": "https://www.dailymotion.com/video/x9kyvlm",
+          "platform": "dailymotion",
+          "videoId": "x9kyvlm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2757,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA  Against  All Odds",
+          "url": "https://www.dailymotion.com/video/x42mwg",
+          "platform": "dailymotion",
+          "videoId": "x42mwg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 30,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Against All Odds",
+          "url": "https://www.dailymotion.com/video/x9kytgw",
+          "platform": "dailymotion",
+          "videoId": "x9kytgw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3734,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Against All Odds 2011 Review",
+          "url": "https://www.dailymotion.com/video/x1xjesi",
+          "platform": "dailymotion",
+          "videoId": "x1xjesi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1911,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Against All Odds - 02.13.11 - 8",
+          "url": "https://www.dailymotion.com/video/xh18r9",
+          "platform": "dailymotion",
+          "videoId": "xh18r9",
+          "origin": "Dailymotion pesquisa",
+          "duration": 874,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA One Night Only: Against All Odds (2016) - Part 01",
+          "url": "https://www.dailymotion.com/video/x53wqdj",
+          "platform": "dailymotion",
+          "videoId": "x53wqdj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3266,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA One Night Only: Against All Odds (2016) - Part 03",
+          "url": "https://www.dailymotion.com/video/x53wr2d",
+          "platform": "dailymotion",
+          "videoId": "x53wr2d",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3266,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA One Night Only: Against All Odds (2016) - Part 02",
+          "url": "https://www.dailymotion.com/video/x53wqrb",
+          "platform": "dailymotion",
+          "videoId": "x53wqrb",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3266,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Against All Odds 02.08.09 part 6",
+          "url": "https://www.dailymotion.com/video/x8bna5",
+          "platform": "dailymotion",
+          "videoId": "x8bna5",
+          "origin": "Dailymotion pesquisa",
+          "duration": 852,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Against All Odds 2009 Part 10",
+          "url": "https://www.dailymotion.com/video/x8cs8d",
+          "platform": "dailymotion",
+          "videoId": "x8cs8d",
+          "origin": "Dailymotion pesquisa",
+          "duration": 917,
+          "scope": "unknown"
+        },
+        {
+          "title": "Watch TNA Against All Odds 2011 Online",
+          "url": "https://www.dailymotion.com/video/xh0gxr",
+          "platform": "dailymotion",
+          "videoId": "xh0gxr",
+          "origin": "Dailymotion pesquisa",
+          "duration": 70,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Against All Odds 02.08.09 part 4",
+          "url": "https://www.dailymotion.com/video/x8bn5i",
+          "platform": "dailymotion",
+          "videoId": "x8bn5i",
+          "origin": "Dailymotion pesquisa",
+          "duration": 852,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Against All Odds 2009 Part 12",
+          "url": "https://www.dailymotion.com/video/x8cqed",
+          "platform": "dailymotion",
+          "videoId": "x8cqed",
+          "origin": "Dailymotion pesquisa",
+          "duration": 532,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Against All Odds 2009 Part 1",
+          "url": "https://www.dailymotion.com/video/x8bzna",
+          "platform": "dailymotion",
+          "videoId": "x8bzna",
+          "origin": "Dailymotion pesquisa",
+          "duration": 707,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA: Against All Odds 2005 Opening Video",
+          "url": "https://www.dailymotion.com/video/x5up9gd",
+          "platform": "dailymotion",
+          "videoId": "x5up9gd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 159,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Against All Odds 02.08.09 part 10",
+          "url": "https://www.dailymotion.com/video/x8bnlv",
+          "platform": "dailymotion",
+          "videoId": "x8bnlv",
+          "origin": "Dailymotion pesquisa",
+          "duration": 852,
+          "scope": "unknown"
+        },
+        {
+          "title": "Tna Against All Odds 2009 pt.11 Main Event Mafia Backstage",
+          "url": "https://www.dailymotion.com/video/x8e11w",
+          "platform": "dailymotion",
+          "videoId": "x8e11w",
+          "origin": "Dailymotion pesquisa",
+          "duration": 175,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Against All Odds 2011 Part 1/14",
+          "url": "https://www.dailymotion.com/video/xh18jj",
+          "platform": "dailymotion",
+          "videoId": "xh18jj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 749,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "TNA September 2016-09-16": {
+      "at": 1798699434.260834,
+      "items": [
+        {
+          "title": "TNA One Night Only September 2016: 9/16/16 - [16th September 2016] - 16/9/2016 Full Show Part 1/3 (HQ)",
+          "url": "https://www.dailymotion.com/video/x4uifb3",
+          "platform": "dailymotion",
+          "videoId": "x4uifb3",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3313,
+          "scope": "show"
+        },
+        {
+          "title": "AbbTakk Headlines - 09 AM - 16 September 2016",
+          "url": "https://www.dailymotion.com/video/x4teypz",
+          "platform": "dailymotion",
+          "videoId": "x4teypz",
+          "origin": "Dailymotion pesquisa",
+          "duration": 307,
+          "scope": "unknown"
+        },
+        {
+          "title": "Waqtnews Headlines 09:00 PM 16 September 2016",
+          "url": "https://www.dailymotion.com/video/x4th4d9",
+          "platform": "dailymotion",
+          "videoId": "x4th4d9",
+          "origin": "Dailymotion pesquisa",
+          "duration": 273,
+          "scope": "unknown"
+        },
+        {
+          "title": "Waqtnews Headlines 09:00 AM 16 September 2016",
+          "url": "https://www.dailymotion.com/video/x4tel0f",
+          "platform": "dailymotion",
+          "videoId": "x4tel0f",
+          "origin": "Dailymotion pesquisa",
+          "duration": 155,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA One Night Only: September (2016) - Part 03",
+          "url": "https://www.dailymotion.com/video/x4tpmax",
+          "platform": "dailymotion",
+          "videoId": "x4tpmax",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3234,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA One Night Only: September (2016) - Part 02",
+          "url": "https://www.dailymotion.com/video/x4tplv2",
+          "platform": "dailymotion",
+          "videoId": "x4tplv2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3234,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA One Night Only: September (2016) - Part 01",
+          "url": "https://www.dailymotion.com/video/x4tpkth",
+          "platform": "dailymotion",
+          "videoId": "x4tpkth",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3234,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Impact Wrestling - 09-02-2016 - 1",
+          "url": "https://www.dailymotion.com/video/x3rk390",
+          "platform": "dailymotion",
+          "videoId": "x3rk390",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1680,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Impact Wrestling - 09-02-2016 - 3",
+          "url": "https://www.dailymotion.com/video/x3rkegr",
+          "platform": "dailymotion",
+          "videoId": "x3rkegr",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1661,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Impact Wrestling - 09-02-2016 - 2",
+          "url": "https://www.dailymotion.com/video/x3rk9i2",
+          "platform": "dailymotion",
+          "videoId": "x3rk9i2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1680,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Xplosion September.09.2005",
+          "url": "https://www.dailymotion.com/video/x4xq77",
+          "platform": "dailymotion",
+          "videoId": "x4xq77",
+          "origin": "Dailymotion pesquisa",
+          "duration": 885,
+          "scope": "unknown"
+        },
+        {
+          "title": "Marlene Lufen 16. September 2016",
+          "url": "https://www.dailymotion.com/video/x6wiyhw",
+          "platform": "dailymotion",
+          "videoId": "x6wiyhw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 18,
+          "scope": "unknown"
+        },
+        {
+          "title": "NTV Shironam | 09 September 2016",
+          "url": "https://www.dailymotion.com/video/x4sllmp",
+          "platform": "dailymotion",
+          "videoId": "x4sllmp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 294,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA IMPACT Wrestling 9/1/16 - [1st September 2016] - 1/9/2016 Full Show Part 1/2 (HDTV)",
+          "url": "https://www.dailymotion.com/video/x4ri45p",
+          "platform": "dailymotion",
+          "videoId": "x4ri45p",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2520,
+          "scope": "show"
+        },
+        {
+          "title": "TNA IMPACT Wrestling 9/8/16 - [8th September 2016] - 8/9/2016 Full Show Part 2/2 (HDTV)",
+          "url": "https://www.dailymotion.com/video/x4sma6a",
+          "platform": "dailymotion",
+          "videoId": "x4sma6a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2525,
+          "scope": "show"
+        },
+        {
+          "title": "TNA IMPACT Wrestling 9/22/16 - [22nd September 2016] - 22/9/2016 Full Show Part 1/2 (HDTV)",
+          "url": "https://www.dailymotion.com/video/x4ud3mo",
+          "platform": "dailymotion",
+          "videoId": "x4ud3mo",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2512,
+          "scope": "show"
+        },
+        {
+          "title": "NTV Shironam | 16 September, 2016",
+          "url": "https://www.dailymotion.com/video/x4tejh5",
+          "platform": "dailymotion",
+          "videoId": "x4tejh5",
+          "origin": "Dailymotion pesquisa",
+          "duration": 186,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Impact Wrestling Part 3 – 15th September 2016  Full Show",
+          "url": "https://www.dailymotion.com/video/x4tga8l",
+          "platform": "dailymotion",
+          "videoId": "x4tga8l",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1653,
+          "scope": "show"
+        }
+      ]
+    },
+    "TNA X-Travaganza 2016-08-26": {
+      "at": 1798699434.260834,
+      "items": [
+        {
+          "title": "Catch TNA - X-TRAVAGANZA",
+          "url": "https://www.dailymotion.com/video/x4prjnw",
+          "platform": "dailymotion",
+          "videoId": "x4prjnw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 29,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA One Night Only: August 2016 (X-Travaganza 4) - Part 02",
+          "url": "https://www.dailymotion.com/video/x4qvzis",
+          "platform": "dailymotion",
+          "videoId": "x4qvzis",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3216,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA One Night Only: August 2016 (X-Travaganza 4) - Part 03",
+          "url": "https://www.dailymotion.com/video/x4qvzuy",
+          "platform": "dailymotion",
+          "videoId": "x4qvzuy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3216,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA One Night Only: August 2016 (X-Travaganza 4) - Part 01",
+          "url": "https://www.dailymotion.com/video/x4qvzc2",
+          "platform": "dailymotion",
+          "videoId": "x4qvzc2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3216,
+          "scope": "unknown"
+        },
+        {
+          "title": "Catch TNA - One Night Only X-TRAVAGANZA sur MCS",
+          "url": "https://www.dailymotion.com/video/x2o9m3e",
+          "platform": "dailymotion",
+          "videoId": "x2o9m3e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 30,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA iMPACT 26 January 2016 - Part 2/2",
+          "url": "https://www.dailymotion.com/video/x3uojy3",
+          "platform": "dailymotion",
+          "videoId": "x3uojy3",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2710,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA iMPACT 26 January 2016 - Part 1/2",
+          "url": "https://www.dailymotion.com/video/x3uoiz9",
+          "platform": "dailymotion",
+          "videoId": "x3uoiz9",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2710,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA 24 May 2016 - Thrilling Conclusion To Ultimate X",
+          "url": "https://www.dailymotion.com/video/x4co7ey",
+          "platform": "dailymotion",
+          "videoId": "x4co7ey",
+          "origin": "Dailymotion pesquisa",
+          "duration": 61,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Impact ! - Ultimate X",
+          "url": "https://www.dailymotion.com/video/x19qdqz",
+          "platform": "dailymotion",
+          "videoId": "x19qdqz",
+          "origin": "Dailymotion pesquisa",
+          "duration": 70,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Destination X 2006 Scott Steiner debuts TNA",
+          "url": "https://www.dailymotion.com/video/x2twm32",
+          "platform": "dailymotion",
+          "videoId": "x2twm32",
+          "origin": "Dailymotion pesquisa",
+          "duration": 357,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA: The 3/26 Edition Of \"TNA Today\"",
+          "url": "https://www.dailymotion.com/video/x5vly3y",
+          "platform": "dailymotion",
+          "videoId": "x5vly3y",
+          "origin": "Dailymotion pesquisa",
+          "duration": 782,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA iMPACT! : Midway Gamers' Day 08 : The Making of Ultimate X",
+          "url": "https://www.dailymotion.com/video/x89i00h",
+          "platform": "dailymotion",
+          "videoId": "x89i00h",
+          "origin": "Dailymotion pesquisa",
+          "duration": 146,
+          "scope": "unknown"
+        },
+        {
+          "title": "05 TNA Destination X  2007",
+          "url": "https://www.dailymotion.com/video/x1fkmc",
+          "platform": "dailymotion",
+          "videoId": "x1fkmc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 907,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA: Destination X  Opening Video",
+          "url": "https://www.dailymotion.com/video/x5up9b2",
+          "platform": "dailymotion",
+          "videoId": "x5up9b2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 125,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Impact ! - Ultimate X FFA",
+          "url": "https://www.dailymotion.com/video/x19qdrm",
+          "platform": "dailymotion",
+          "videoId": "x19qdrm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 93,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA: Destination X 2005 Opening Video",
+          "url": "https://www.dailymotion.com/video/x5up9h0",
+          "platform": "dailymotion",
+          "videoId": "x5up9h0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 152,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA: Team Pacman Beats Triple X",
+          "url": "https://www.dailymotion.com/video/x5vmh7e",
+          "platform": "dailymotion",
+          "videoId": "x5vmh7e",
+          "origin": "Dailymotion pesquisa",
+          "duration": 70,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA International Champion Jason Hotch will enter the World X-Cup at TNA Destination X",
+          "url": "https://www.dailymotion.com/video/xbvrjha",
+          "platform": "dailymotion",
+          "videoId": "xbvrjha",
+          "origin": "Dailymotion pesquisa",
+          "duration": 29,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA - 2003 Super X Cup Tournament",
+          "url": "https://www.dailymotion.com/video/xlbcyq",
+          "platform": "dailymotion",
+          "videoId": "xlbcyq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3466,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "TNA World Cup 2016-07-22": {
+      "at": 1798699434.260834,
+      "items": [
+        {
+          "title": "Catch TNA - World Cup 2016",
+          "url": "https://www.dailymotion.com/video/x4md1fc",
+          "platform": "dailymotion",
+          "videoId": "x4md1fc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 30,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA One Night Only: World Cup 7/22/16 - [22nd July 2016] - 22/7/2016 Full Show Part 1/3 (HQ)",
+          "url": "https://www.dailymotion.com/video/x4ntsee",
+          "platform": "dailymotion",
+          "videoId": "x4ntsee",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3234,
+          "scope": "show"
+        },
+        {
+          "title": "TNA One Night Only: World Cup 7/22/16 - [22nd July 2016] - 22/7/2016 Full Show Part 3/3 (HQ)",
+          "url": "https://www.dailymotion.com/video/x4ntsef",
+          "platform": "dailymotion",
+          "videoId": "x4ntsef",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3412,
+          "scope": "show"
+        },
+        {
+          "title": "TNA One Night Only: World Cup of Wrestling 4 (2016) - Part 01",
+          "url": "https://www.dailymotion.com/video/x4nw6hl",
+          "platform": "dailymotion",
+          "videoId": "x4nw6hl",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3361,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA One Night Only: World Cup of Wrestling 4 (2016) - Part 03",
+          "url": "https://www.dailymotion.com/video/x4nw6ip",
+          "platform": "dailymotion",
+          "videoId": "x4nw6ip",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3508,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA One Night Only: World Cup of Wrestling 4 (2016) - Part 02",
+          "url": "https://www.dailymotion.com/video/x4nw6i5",
+          "platform": "dailymotion",
+          "videoId": "x4nw6i5",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3361,
+          "scope": "unknown"
+        },
+        {
+          "title": "UCI World Cup'07",
+          "url": "https://www.dailymotion.com/video/xh1z02",
+          "platform": "dailymotion",
+          "videoId": "xh1z02",
+          "origin": "Dailymotion pesquisa",
+          "duration": 140,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Victory Road World Cup 08 Pt 2",
+          "url": "https://www.dailymotion.com/video/x65paf",
+          "platform": "dailymotion",
+          "videoId": "x65paf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 836,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Victory Road World Cup 08 Pt 1",
+          "url": "https://www.dailymotion.com/video/x65osd",
+          "platform": "dailymotion",
+          "videoId": "x65osd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 846,
+          "scope": "unknown"
+        },
+        {
+          "title": "ICC T20 World Cup 2016 Promo Song - 2016 World Cup",
+          "url": "https://www.dailymotion.com/video/x3je6wo",
+          "platform": "dailymotion",
+          "videoId": "x3je6wo",
+          "origin": "Dailymotion pesquisa",
+          "duration": 138,
+          "scope": "unknown"
+        },
+        {
+          "title": "Dubai World Cup 07",
+          "url": "https://www.dailymotion.com/video/x1lgiw",
+          "platform": "dailymotion",
+          "videoId": "x1lgiw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 155,
+          "scope": "unknown"
+        },
+        {
+          "title": "ICC T20 World Cup 2016 Promo Song - 2016 World Cup",
+          "url": "https://www.dailymotion.com/video/x3nry6x",
+          "platform": "dailymotion",
+          "videoId": "x3nry6x",
+          "origin": "Dailymotion pesquisa",
+          "duration": 138,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Impact Wrestling - 22-03-2016 - 1",
+          "url": "https://www.dailymotion.com/video/x3zutpy",
+          "platform": "dailymotion",
+          "videoId": "x3zutpy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1680,
+          "scope": "unknown"
+        },
+        {
+          "title": "WORLD CUP 2014 - OLYMPICS 2016 Brazil hosting WORLD CUP ...",
+          "url": "https://www.dailymotion.com/video/xe0p5r",
+          "platform": "dailymotion",
+          "videoId": "xe0p5r",
+          "origin": "Dailymotion pesquisa",
+          "duration": 147,
+          "scope": "unknown"
+        },
+        {
+          "title": "ICC T20 World Cup song 2016 Promo Song - 2016 World Cup || india",
+          "url": "https://www.dailymotion.com/video/x3o4cqt",
+          "platform": "dailymotion",
+          "videoId": "x3o4cqt",
+          "origin": "Dailymotion pesquisa",
+          "duration": 138,
+          "scope": "unknown"
+        },
+        {
+          "title": "TRT World - World in Two Minutes, 2016, January 22, 07:00 GMT",
+          "url": "https://www.dailymotion.com/video/x56mmpz",
+          "platform": "dailymotion",
+          "videoId": "x56mmpz",
+          "origin": "Dailymotion pesquisa",
+          "duration": 140,
+          "scope": "unknown"
+        },
+        {
+          "title": "TRT World - World in Two Minutes, 2016, April 22, 07:00 GMT",
+          "url": "https://www.dailymotion.com/video/x56sigd",
+          "platform": "dailymotion",
+          "videoId": "x56sigd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 148,
+          "scope": "unknown"
+        },
+        {
+          "title": "Sport - 2016/07/22",
+          "url": "https://www.dailymotion.com/video/x4lamd4",
+          "platform": "dailymotion",
+          "videoId": "x4lamd4",
+          "origin": "Dailymotion pesquisa",
+          "duration": 274,
+          "scope": "unknown"
+        },
+        {
+          "title": "2016 Women's World Cup Training",
+          "url": "https://www.dailymotion.com/video/x5fl8mt",
+          "platform": "dailymotion",
+          "videoId": "x5fl8mt",
+          "origin": "Dailymotion pesquisa",
+          "duration": 43,
+          "scope": "unknown"
+        },
+        {
+          "title": "2016-07-22 - Cukarin",
+          "url": "https://www.dailymotion.com/video/x4lm8mx",
+          "platform": "dailymotion",
+          "videoId": "x4lm8mx",
+          "origin": "Dailymotion pesquisa",
+          "duration": 6015,
+          "scope": "unknown"
+        }
+      ]
     }
   },
   "dailySearchCursor": {
@@ -73453,657 +74435,10 @@
     "tna|2011": 0,
     "tna|2013": 0,
     "tna|2014": 5,
-    "tna|2015": 5
+    "tna|2015": 5,
+    "tna|2016": 5
   },
   "individualCandidates": [
-    {
-      "title": "Elio e le Storie Tese - Grazie per la splendida serata \"Live in Villa Arconati 21/07/2005\"",
-      "url": "https://www.dailymotion.com/video/x4otstn",
-      "platform": "dailymotion",
-      "videoId": "x4otstn",
-      "origin": "Dailymotion pesquisa",
-      "duration": 4141,
-      "scope": "unknown"
-    },
-    {
-      "title": "Elio e Le Storie Tese - Fossi figo \"Live in Villa Arconati 21.07.2005\"",
-      "url": "https://www.dailymotion.com/video/x4otria",
-      "platform": "dailymotion",
-      "videoId": "x4otria",
-      "origin": "Dailymotion pesquisa",
-      "duration": 418,
-      "scope": "unknown"
-    },
-    {
-      "title": "Elio e Le Storie Tese - L'astronauta pasticcione \"Live in Villa Arconati 21.07.2005\"",
-      "url": "https://www.dailymotion.com/video/x4otqot",
-      "platform": "dailymotion",
-      "videoId": "x4otqot",
-      "origin": "Dailymotion pesquisa",
-      "duration": 444,
-      "scope": "unknown"
-    },
-    {
-      "title": "Elio e Le Storie Tese - Bis \"Live in Villa Arconati 21.07.2005\"",
-      "url": "https://www.dailymotion.com/video/x4otrf7",
-      "platform": "dailymotion",
-      "videoId": "x4otrf7",
-      "origin": "Dailymotion pesquisa",
-      "duration": 341,
-      "scope": "unknown"
-    },
-    {
-      "title": "Elio e Le Storie Tese - Gomito a gomito con l'aborto \"Live in Villa Arconati 21.07.2005\"",
-      "url": "https://www.dailymotion.com/video/x4otqoe",
-      "platform": "dailymotion",
-      "videoId": "x4otqoe",
-      "origin": "Dailymotion pesquisa",
-      "duration": 446,
-      "scope": "unknown"
-    },
-    {
-      "title": "Elio e Le Storie Tese - Alfieri \"Live in Villa Arconati 21.07.2005\"",
-      "url": "https://www.dailymotion.com/video/x4otrgu",
-      "platform": "dailymotion",
-      "videoId": "x4otrgu",
-      "origin": "Dailymotion pesquisa",
-      "duration": 361,
-      "scope": "unknown"
-    },
-    {
-      "title": "Elio e Le Storie Tese - Gimmi I. \"Live in Villa Arconati 21.07.2005\"",
-      "url": "https://www.dailymotion.com/video/x4otrdm",
-      "platform": "dailymotion",
-      "videoId": "x4otrdm",
-      "origin": "Dailymotion pesquisa",
-      "duration": 282,
-      "scope": "unknown"
-    },
-    {
-      "title": "Star Wars Medley [Piano Tutorial] (Synthesia) // David Kaylor",
-      "url": "https://www.dailymotion.com/video/x43rok1",
-      "platform": "dailymotion",
-      "videoId": "x43rok1",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1858,
-      "scope": "unknown"
-    },
-    {
-      "title": "Así Era Vivir En Tenochtitlan: La Ciudad Azteca Sobre Un Lago",
-      "url": "https://www.dailymotion.com/video/xc3snrm",
-      "platform": "dailymotion",
-      "videoId": "xc3snrm",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1314,
-      "scope": "unknown"
-    },
-    {
-      "title": "20 heures le journal : [émission du 26 mars 2005]",
-      "url": "https://www.dailymotion.com/video/xfc8uf",
-      "platform": "dailymotion",
-      "videoId": "xfc8uf",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2260,
-      "scope": "unknown"
-    },
-    {
-      "title": "03-21-94 Hashimoto vs Norton",
-      "url": "https://www.dailymotion.com/video/xjukwx",
-      "platform": "dailymotion",
-      "videoId": "xjukwx",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1296,
-      "scope": "match"
-    },
-    {
-      "title": "Brock Lesnar vs. Akebono IWGP Heavyweight Title Match NJPW Circuit 2006",
-      "url": "https://www.dailymotion.com/video/x8oxpl2",
-      "platform": "dailymotion",
-      "videoId": "x8oxpl2",
-      "origin": "Dailymotion pesquisa",
-      "duration": 35,
-      "scope": "match"
-    },
-    {
-      "title": "WWE - Royal Rumble 2005 (Part 2/6)",
-      "url": "https://www.dailymotion.com/video/x87sqg",
-      "platform": "dailymotion",
-      "videoId": "x87sqg",
-      "origin": "Dailymotion pesquisa",
-      "duration": 601,
-      "scope": "unknown"
-    },
-    {
-      "title": "Далее на Fox Kids/Jetix/Disney Channel Russia (1999-2021)",
-      "url": "https://www.dailymotion.com/video/x88k6d5",
-      "platform": "dailymotion",
-      "videoId": "x88k6d5",
-      "origin": "Dailymotion pesquisa",
-      "duration": 258,
-      "scope": "unknown"
-    },
-    {
-      "title": "Le Banner Vs Akiyama 2005",
-      "url": "https://www.dailymotion.com/video/x4hmi0",
-      "platform": "dailymotion",
-      "videoId": "x4hmi0",
-      "origin": "Dailymotion pesquisa",
-      "duration": 531,
-      "scope": "match"
-    },
-    {
-      "title": "Kacchoiize!JAPAN[PV]v-u-den(2nd-050307)",
-      "url": "https://www.dailymotion.com/video/x1hjrc",
-      "platform": "dailymotion",
-      "videoId": "x1hjrc",
-      "origin": "Dailymotion pesquisa",
-      "duration": 256,
-      "scope": "unknown"
-    },
-    {
-      "title": "Winter Love 2nd Last Episode 26_10_July_2026_[_Mawra_Hocane___Khushhal_Khan_-_HUM_TV(360p)",
-      "url": "https://www.dailymotion.com/video/xao67x2",
-      "platform": "dailymotion",
-      "videoId": "xao67x2",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2164,
-      "scope": "unknown"
-    },
-    {
-      "title": "Đuổi Hình Bắt Chữ - 26/03/2005",
-      "url": "https://www.dailymotion.com/video/x3ttfuk",
-      "platform": "dailymotion",
-      "videoId": "x3ttfuk",
-      "origin": "Dailymotion pesquisa",
-      "duration": 3114,
-      "scope": "unknown"
-    },
-    {
-      "title": "Dennis McCann vs Luis Moreno (26-03-2021) Full Fight",
-      "url": "https://www.dailymotion.com/video/x80ga9s",
-      "platform": "dailymotion",
-      "videoId": "x80ga9s",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1905,
-      "scope": "match"
-    },
-    {
-      "title": "S9x10 Skip's Big Idea (US DUB)",
-      "url": "https://www.dailymotion.com/video/x8ks70p",
-      "platform": "dailymotion",
-      "videoId": "x8ks70p",
-      "origin": "Dailymotion pesquisa",
-      "duration": 624,
-      "scope": "unknown"
-    },
-    {
-      "title": "Kelly Pavlik vs Dorian Beaupierre [2005-03-04]",
-      "url": "https://www.dailymotion.com/video/x6t28g5",
-      "platform": "dailymotion",
-      "videoId": "x6t28g5",
-      "origin": "Dailymotion pesquisa",
-      "duration": 984,
-      "scope": "match"
-    },
-    {
-      "title": "Disney's The Lion King™: Simba's Big Adventure (V.Smile) - Full Game HD Walkthrough - No Commentary",
-      "url": "https://www.dailymotion.com/video/x8xf2gy",
-      "platform": "dailymotion",
-      "videoId": "x8xf2gy",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2158,
-      "scope": "unknown"
-    },
-    {
-      "title": "POV: You Mastered Elevators for $22/Hr While They Got Degrees — 8 Years Later, His Tower Froze",
-      "url": "https://www.dailymotion.com/video/xc441k2",
-      "platform": "dailymotion",
-      "videoId": "xc441k2",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1301,
-      "scope": "unknown"
-    },
-    {
-      "title": "CM Punk SHOCK WRESTLING RETURN! WWE Star LEAVES For AEW! | WrestleTalk News Apr. 2019",
-      "url": "https://www.dailymotion.com/video/x76c1mi",
-      "platform": "dailymotion",
-      "videoId": "x76c1mi",
-      "origin": "Dailymotion pesquisa",
-      "duration": 669,
-      "scope": "unknown"
-    },
-    {
-      "title": "10 Worst Luxury SUVs That Bankrupt Owners After Warranty",
-      "url": "https://www.dailymotion.com/video/xbza4vm",
-      "platform": "dailymotion",
-      "videoId": "xbza4vm",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1011,
-      "scope": "unknown"
-    },
-    {
-      "title": "Not Just the Town Car: 6 Used Lincolns That Are Secretly Bulletproof",
-      "url": "https://www.dailymotion.com/video/xblpzk6",
-      "platform": "dailymotion",
-      "videoId": "xblpzk6",
-      "origin": "Dailymotion pesquisa",
-      "duration": 638,
-      "scope": "unknown"
-    },
-    {
-      "title": "Blob 11/07/2007",
-      "url": "https://www.dailymotion.com/video/x2j69s",
-      "platform": "dailymotion",
-      "videoId": "x2j69s",
-      "origin": "Dailymotion pesquisa",
-      "duration": 983,
-      "scope": "unknown"
-    },
-    {
-      "title": "2007-11-07-44282",
-      "url": "https://www.dailymotion.com/video/x3ey5z",
-      "platform": "dailymotion",
-      "videoId": "x3ey5z",
-      "origin": "Dailymotion pesquisa",
-      "duration": 182,
-      "scope": "unknown"
-    },
-    {
-      "title": "Kane Destruction Promo 11/27/07",
-      "url": "https://www.dailymotion.com/video/x7ekomj",
-      "platform": "dailymotion",
-      "videoId": "x7ekomj",
-      "origin": "Dailymotion pesquisa",
-      "duration": 71,
-      "scope": "unknown"
-    },
-    {
-      "title": "JT du 07-11-2007",
-      "url": "https://www.dailymotion.com/video/xzyqgc",
-      "platform": "dailymotion",
-      "videoId": "xzyqgc",
-      "origin": "Dailymotion pesquisa",
-      "duration": 217,
-      "scope": "unknown"
-    },
-    {
-      "title": "Gray Fox Mer 07/11/2007",
-      "url": "https://www.dailymotion.com/video/x3fcey",
-      "platform": "dailymotion",
-      "videoId": "x3fcey",
-      "origin": "Dailymotion pesquisa",
-      "duration": 26,
-      "scope": "unknown"
-    },
-    {
-      "title": "3000m steeple féminin 11/07/2007",
-      "url": "https://www.dailymotion.com/video/x2k1zo",
-      "platform": "dailymotion",
-      "videoId": "x2k1zo",
-      "origin": "Dailymotion pesquisa",
-      "duration": 161,
-      "scope": "unknown"
-    },
-    {
-      "title": "Foxxi misQ Bachoon Interview 2007-07-11",
-      "url": "https://www.dailymotion.com/video/x2j69p",
-      "platform": "dailymotion",
-      "videoId": "x2j69p",
-      "origin": "Dailymotion pesquisa",
-      "duration": 466,
-      "scope": "unknown"
-    },
-    {
-      "title": "2007-11-11 012",
-      "url": "https://www.dailymotion.com/video/x3g967",
-      "platform": "dailymotion",
-      "videoId": "x3g967",
-      "origin": "Dailymotion pesquisa",
-      "duration": 35,
-      "scope": "unknown"
-    },
-    {
-      "title": "309 destruction fatal 11",
-      "url": "https://www.dailymotion.com/video/xpaci",
-      "platform": "dailymotion",
-      "videoId": "xpaci",
-      "origin": "Dailymotion pesquisa",
-      "duration": 312,
-      "scope": "unknown"
-    },
-    {
-      "title": "Canteloup : revue de presque 07/11/2007",
-      "url": "https://www.dailymotion.com/video/x3eymo",
-      "platform": "dailymotion",
-      "videoId": "x3eymo",
-      "origin": "Dailymotion pesquisa",
-      "duration": 413,
-      "scope": "unknown"
-    },
-    {
-      "title": "Destruction express - Épisode 11",
-      "url": "https://www.dailymotion.com/video/xwwmsm",
-      "platform": "dailymotion",
-      "videoId": "xwwmsm",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1308,
-      "scope": "unknown"
-    },
-    {
-      "title": "I Télé Soir : 21 11 07 2007",
-      "url": "https://www.dailymotion.com/video/x3jqu0",
-      "platform": "dailymotion",
-      "videoId": "x3jqu0",
-      "origin": "Dailymotion pesquisa",
-      "duration": 797,
-      "scope": "unknown"
-    },
-    {
-      "title": "Premier Vol solo Gautier 07-11-2007",
-      "url": "https://www.dailymotion.com/video/x3i7b9",
-      "platform": "dailymotion",
-      "videoId": "x3i7b9",
-      "origin": "Dailymotion pesquisa",
-      "duration": 631,
-      "scope": "unknown"
-    },
-    {
-      "title": "Saisir et projeter Mer 07/11/2007",
-      "url": "https://www.dailymotion.com/video/x3f21p",
-      "platform": "dailymotion",
-      "videoId": "x3f21p",
-      "origin": "Dailymotion pesquisa",
-      "duration": 33,
-      "scope": "unknown"
-    },
-    {
-      "title": "Destruction | Revisiting 26/11",
-      "url": "https://www.dailymotion.com/video/x17xqic",
-      "platform": "dailymotion",
-      "videoId": "x17xqic",
-      "origin": "Dailymotion pesquisa",
-      "duration": 62,
-      "scope": "unknown"
-    },
-    {
-      "title": "FQR - Monza 11-11-2007",
-      "url": "https://www.dailymotion.com/video/x3hz8e",
-      "platform": "dailymotion",
-      "videoId": "x3hz8e",
-      "origin": "Dailymotion pesquisa",
-      "duration": 571,
-      "scope": "unknown"
-    },
-    {
-      "title": "Edizione del 11/11/2007",
-      "url": "https://www.dailymotion.com/video/x3g2i4",
-      "platform": "dailymotion",
-      "videoId": "x3g2i4",
-      "origin": "Dailymotion pesquisa",
-      "duration": 150,
-      "scope": "unknown"
-    },
-    {
-      "title": "Euroleague.TV News (11-11-2007)",
-      "url": "https://www.dailymotion.com/video/x5x99ak",
-      "platform": "dailymotion",
-      "videoId": "x5x99ak",
-      "origin": "Dailymotion pesquisa",
-      "duration": 260,
-      "scope": "unknown"
-    },
-    {
-      "title": "Concours 11/11/2007 Courcelles",
-      "url": "https://www.dailymotion.com/video/x4le4f",
-      "platform": "dailymotion",
-      "videoId": "x4le4f",
-      "origin": "Dailymotion pesquisa",
-      "duration": 54,
-      "scope": "unknown"
-    },
-    {
-      "title": "2007/07-08",
-      "url": "https://www.dailymotion.com/video/x4ioyn",
-      "platform": "dailymotion",
-      "videoId": "x4ioyn",
-      "origin": "Dailymotion pesquisa",
-      "duration": 113,
-      "scope": "unknown"
-    },
-    {
-      "title": "amistoso Eurobasket 2007 España  Alemania (28-08-07) 10",
-      "url": "https://www.dailymotion.com/video/x301fi",
-      "platform": "dailymotion",
-      "videoId": "x301fi",
-      "origin": "Dailymotion pesquisa",
-      "duration": 540,
-      "scope": "unknown"
-    },
-    {
-      "title": "2007-07-08-OdP-France2",
-      "url": "https://www.dailymotion.com/video/x2hsc6",
-      "platform": "dailymotion",
-      "videoId": "x2hsc6",
-      "origin": "Dailymotion pesquisa",
-      "duration": 133,
-      "scope": "unknown"
-    },
-    {
-      "title": "Japan Expo 08-07-2007",
-      "url": "https://www.dailymotion.com/video/x2hzpw",
-      "platform": "dailymotion",
-      "videoId": "x2hzpw",
-      "origin": "Dailymotion pesquisa",
-      "duration": 26,
-      "scope": "unknown"
-    },
-    {
-      "title": "Bezczelnik 2007-07-10",
-      "url": "https://www.dailymotion.com/video/x2i5wo",
-      "platform": "dailymotion",
-      "videoId": "x2i5wo",
-      "origin": "Dailymotion pesquisa",
-      "duration": 465,
-      "scope": "unknown"
-    },
-    {
-      "title": "2007-07-10-70616",
-      "url": "https://www.dailymotion.com/video/x2ih2h",
-      "platform": "dailymotion",
-      "videoId": "x2ih2h",
-      "origin": "Dailymotion pesquisa",
-      "duration": 45,
-      "scope": "unknown"
-    },
-    {
-      "title": "Blob 10/07/2007",
-      "url": "https://www.dailymotion.com/video/x2j62j",
-      "platform": "dailymotion",
-      "videoId": "x2j62j",
-      "origin": "Dailymotion pesquisa",
-      "duration": 942,
-      "scope": "unknown"
-    },
-    {
-      "title": "Edizione del 07/08/2007",
-      "url": "https://www.dailymotion.com/video/x2palu",
-      "platform": "dailymotion",
-      "videoId": "x2palu",
-      "origin": "Dailymotion pesquisa",
-      "duration": 148,
-      "scope": "unknown"
-    },
-    {
-      "title": "Corvette 07-10-2007",
-      "url": "https://www.dailymotion.com/video/x365ex",
-      "platform": "dailymotion",
-      "videoId": "x365ex",
-      "origin": "Dailymotion pesquisa",
-      "duration": 87,
-      "scope": "unknown"
-    },
-    {
-      "title": "JT 10 08 2007",
-      "url": "https://www.dailymotion.com/video/x2qxik",
-      "platform": "dailymotion",
-      "videoId": "x2qxik",
-      "origin": "Dailymotion pesquisa",
-      "duration": 929,
-      "scope": "unknown"
-    },
-    {
-      "title": "MOV00376 Rachid Taha 08/07/2007",
-      "url": "https://www.dailymotion.com/video/x5qjpr",
-      "platform": "dailymotion",
-      "videoId": "x5qjpr",
-      "origin": "Dailymotion pesquisa",
-      "duration": 71,
-      "scope": "unknown"
-    },
-    {
-      "title": "2007-07-08 A fireball  , GB",
-      "url": "https://www.dailymotion.com/video/x2ku5m",
-      "platform": "dailymotion",
-      "videoId": "x2ku5m",
-      "origin": "Dailymotion pesquisa",
-      "duration": 22,
-      "scope": "unknown"
-    },
-    {
-      "title": "20-08-07 FESTA LOMBA 2007",
-      "url": "https://www.dailymotion.com/video/x2ukz2",
-      "platform": "dailymotion",
-      "videoId": "x2ukz2",
-      "origin": "Dailymotion pesquisa",
-      "duration": 114,
-      "scope": "unknown"
-    },
-    {
-      "title": "MOV00404 Rachid Taha 08/07/2007",
-      "url": "https://www.dailymotion.com/video/x5qjxb",
-      "platform": "dailymotion",
-      "videoId": "x5qjxb",
-      "origin": "Dailymotion pesquisa",
-      "duration": 136,
-      "scope": "unknown"
-    },
-    {
-      "title": "Gamekult, l'émission du 07/08/2007",
-      "url": "https://www.dailymotion.com/video/x19snpu",
-      "platform": "dailymotion",
-      "videoId": "x19snpu",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1768,
-      "scope": "unknown"
-    },
-    {
-      "title": "Nena - Taff 10-08-2007",
-      "url": "https://www.dailymotion.com/video/x4yxhf8",
-      "platform": "dailymotion",
-      "videoId": "x4yxhf8",
-      "origin": "Dailymotion pesquisa",
-      "duration": 143,
-      "scope": "unknown"
-    },
-    {
-      "title": "Dijon - Nantes 08/10/2007",
-      "url": "https://www.dailymotion.com/video/x360x3",
-      "platform": "dailymotion",
-      "videoId": "x360x3",
-      "origin": "Dailymotion pesquisa",
-      "duration": 128,
-      "scope": "unknown"
-    },
-    {
-      "title": "Ftor creditlift 08-10-2007",
-      "url": "https://www.dailymotion.com/video/x3pmde",
-      "platform": "dailymotion",
-      "videoId": "x3pmde",
-      "origin": "Dailymotion pesquisa",
-      "duration": 93,
-      "scope": "unknown"
-    },
-    {
-      "title": "Circuit Chenevières 07/10/2007",
-      "url": "https://www.dailymotion.com/video/x36kn5",
-      "platform": "dailymotion",
-      "videoId": "x36kn5",
-      "origin": "Dailymotion pesquisa",
-      "duration": 700,
-      "scope": "unknown"
-    },
-    {
-      "title": "News www.veeduonline.com 2008-10-20",
-      "url": "https://www.dailymotion.com/video/x7582u",
-      "platform": "dailymotion",
-      "videoId": "x7582u",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1081,
-      "scope": "unknown"
-    },
-    {
-      "title": "JT du 20-10-2008",
-      "url": "https://www.dailymotion.com/video/xzyps5",
-      "platform": "dailymotion",
-      "videoId": "xzyps5",
-      "origin": "Dailymotion pesquisa",
-      "duration": 267,
-      "scope": "unknown"
-    },
-    {
-      "title": "EAG www.veeduonline.com 2008-10-20 CPt02",
-      "url": "https://www.dailymotion.com/video/x74ri5",
-      "platform": "dailymotion",
-      "videoId": "x74ri5",
-      "origin": "Dailymotion pesquisa",
-      "duration": 901,
-      "scope": "unknown"
-    },
-    {
-      "title": "Cookery Show www.veeduonline.com 2008-10-20",
-      "url": "https://www.dailymotion.com/video/x7bz97",
-      "platform": "dailymotion",
-      "videoId": "x7bz97",
-      "origin": "Dailymotion pesquisa",
-      "duration": 301,
-      "scope": "unknown"
-    },
-    {
-      "title": "アナ★バン! : 2008/10/20",
-      "url": "https://www.dailymotion.com/video/x75vbh",
-      "platform": "dailymotion",
-      "videoId": "x75vbh",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1015,
-      "scope": "unknown"
-    },
-    {
-      "title": "EAG www.veeduonline.com 2008-10-20 Pt01",
-      "url": "https://www.dailymotion.com/video/x74rng",
-      "platform": "dailymotion",
-      "videoId": "x74rng",
-      "origin": "Dailymotion pesquisa",
-      "duration": 601,
-      "scope": "unknown"
-    },
-    {
-      "title": "20 heures : [émission du 10 avril 2008]",
-      "url": "https://www.dailymotion.com/video/xfcn28",
-      "platform": "dailymotion",
-      "videoId": "xfcn28",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2290,
-      "scope": "unknown"
-    },
-    {
-      "title": "Tafsut 20 avril 2008 _ 10 _ Djamel Allam",
-      "url": "https://www.dailymotion.com/video/x57k6v",
-      "platform": "dailymotion",
-      "videoId": "x57k6v",
-      "origin": "Dailymotion pesquisa",
-      "duration": 18,
-      "scope": "unknown"
-    },
     {
       "title": "Unforgiven  7. 9. 2008 ( parte 10.  20 )",
       "url": "https://www.dailymotion.com/video/x6p8g8",
@@ -91455,6 +91790,654 @@
       "origin": "Dailymotion pesquisa",
       "duration": 453,
       "scope": "match"
+    },
+    {
+      "title": "TNA Impact Wrestling - 12-01-2016 - 3",
+      "url": "https://www.dailymotion.com/video/x3mu7ye",
+      "platform": "dailymotion",
+      "videoId": "x3mu7ye",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2118,
+      "scope": "unknown"
+    },
+    {
+      "title": "Eat Bulaga December 12 2016",
+      "url": "https://www.dailymotion.com/video/x6lx29p",
+      "platform": "dailymotion",
+      "videoId": "x6lx29p",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3056,
+      "scope": "unknown"
+    },
+    {
+      "title": "Waqtnews Headlines 12:00 AM 12 December 2016",
+      "url": "https://www.dailymotion.com/video/x54z63c",
+      "platform": "dailymotion",
+      "videoId": "x54z63c",
+      "origin": "Dailymotion pesquisa",
+      "duration": 238,
+      "scope": "unknown"
+    },
+    {
+      "title": "NTV Shironam | 12 December, 2016",
+      "url": "https://www.dailymotion.com/video/x54zvva",
+      "platform": "dailymotion",
+      "videoId": "x54zvva",
+      "origin": "Dailymotion pesquisa",
+      "duration": 336,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA IMPACT 12 January 2016 Part 1/2",
+      "url": "https://www.dailymotion.com/video/x3svufu",
+      "platform": "dailymotion",
+      "videoId": "x3svufu",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3040,
+      "scope": "unknown"
+    },
+    {
+      "title": "NTV Dupurer Khobor | 12 December, 2016",
+      "url": "https://www.dailymotion.com/video/x550imi",
+      "platform": "dailymotion",
+      "videoId": "x550imi",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1524,
+      "scope": "unknown"
+    },
+    {
+      "title": "NTV Shondhyar Khobor | 12 December, 2016",
+      "url": "https://www.dailymotion.com/video/x5512vw",
+      "platform": "dailymotion",
+      "videoId": "x5512vw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2009,
+      "scope": "unknown"
+    },
+    {
+      "title": "NTV Shokaler Khobor | 12 December, 2016",
+      "url": "https://www.dailymotion.com/video/x54zo9a",
+      "platform": "dailymotion",
+      "videoId": "x54zo9a",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1844,
+      "scope": "unknown"
+    },
+    {
+      "title": "NTV Desher Khobor | 12 December, 2016",
+      "url": "https://www.dailymotion.com/video/x550tel",
+      "platform": "dailymotion",
+      "videoId": "x550tel",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1386,
+      "scope": "unknown"
+    },
+    {
+      "title": "NTV Modhyanner Khobor | 12 December, 2016",
+      "url": "https://www.dailymotion.com/video/x5506ry",
+      "platform": "dailymotion",
+      "videoId": "x5506ry",
+      "origin": "Dailymotion pesquisa",
+      "duration": 964,
+      "scope": "unknown"
+    },
+    {
+      "title": "NTV Rater Khobor | 12 December, 2016",
+      "url": "https://www.dailymotion.com/video/x551nks",
+      "platform": "dailymotion",
+      "videoId": "x551nks",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2429,
+      "scope": "unknown"
+    },
+    {
+      "title": "Tna Impact! 12/25/08 pt.12",
+      "url": "https://www.dailymotion.com/video/x7vqop",
+      "platform": "dailymotion",
+      "videoId": "x7vqop",
+      "origin": "Dailymotion pesquisa",
+      "duration": 260,
+      "scope": "unknown"
+    },
+    {
+      "title": "Horoscope for Monday December 12, 2016",
+      "url": "https://www.dailymotion.com/video/x55zzes",
+      "platform": "dailymotion",
+      "videoId": "x55zzes",
+      "origin": "Dailymotion pesquisa",
+      "duration": 775,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Genesis 1/12",
+      "url": "https://www.dailymotion.com/video/xgifa1",
+      "platform": "dailymotion",
+      "videoId": "xgifa1",
+      "origin": "Dailymotion pesquisa",
+      "duration": 873,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Against All Odds - 02.13.11 - 11",
+      "url": "https://www.dailymotion.com/video/xh18vs",
+      "platform": "dailymotion",
+      "videoId": "xh18vs",
+      "origin": "Dailymotion pesquisa",
+      "duration": 874,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Against All Odds",
+      "url": "https://www.dailymotion.com/video/x9kytsk",
+      "platform": "dailymotion",
+      "videoId": "x9kytsk",
+      "origin": "Dailymotion pesquisa",
+      "duration": 4245,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Against All Odds",
+      "url": "https://www.dailymotion.com/video/x9kyvlm",
+      "platform": "dailymotion",
+      "videoId": "x9kyvlm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2757,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA  Against  All Odds",
+      "url": "https://www.dailymotion.com/video/x42mwg",
+      "platform": "dailymotion",
+      "videoId": "x42mwg",
+      "origin": "Dailymotion pesquisa",
+      "duration": 30,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Against All Odds",
+      "url": "https://www.dailymotion.com/video/x9kytgw",
+      "platform": "dailymotion",
+      "videoId": "x9kytgw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3734,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Against All Odds 2011 Review",
+      "url": "https://www.dailymotion.com/video/x1xjesi",
+      "platform": "dailymotion",
+      "videoId": "x1xjesi",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1911,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Against All Odds - 02.13.11 - 8",
+      "url": "https://www.dailymotion.com/video/xh18r9",
+      "platform": "dailymotion",
+      "videoId": "xh18r9",
+      "origin": "Dailymotion pesquisa",
+      "duration": 874,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA One Night Only: Against All Odds (2016) - Part 01",
+      "url": "https://www.dailymotion.com/video/x53wqdj",
+      "platform": "dailymotion",
+      "videoId": "x53wqdj",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3266,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA One Night Only: Against All Odds (2016) - Part 03",
+      "url": "https://www.dailymotion.com/video/x53wr2d",
+      "platform": "dailymotion",
+      "videoId": "x53wr2d",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3266,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA One Night Only: Against All Odds (2016) - Part 02",
+      "url": "https://www.dailymotion.com/video/x53wqrb",
+      "platform": "dailymotion",
+      "videoId": "x53wqrb",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3266,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Against All Odds 02.08.09 part 6",
+      "url": "https://www.dailymotion.com/video/x8bna5",
+      "platform": "dailymotion",
+      "videoId": "x8bna5",
+      "origin": "Dailymotion pesquisa",
+      "duration": 852,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Against All Odds 2009 Part 10",
+      "url": "https://www.dailymotion.com/video/x8cs8d",
+      "platform": "dailymotion",
+      "videoId": "x8cs8d",
+      "origin": "Dailymotion pesquisa",
+      "duration": 917,
+      "scope": "unknown"
+    },
+    {
+      "title": "Watch TNA Against All Odds 2011 Online",
+      "url": "https://www.dailymotion.com/video/xh0gxr",
+      "platform": "dailymotion",
+      "videoId": "xh0gxr",
+      "origin": "Dailymotion pesquisa",
+      "duration": 70,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Against All Odds 02.08.09 part 4",
+      "url": "https://www.dailymotion.com/video/x8bn5i",
+      "platform": "dailymotion",
+      "videoId": "x8bn5i",
+      "origin": "Dailymotion pesquisa",
+      "duration": 852,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Against All Odds 2009 Part 12",
+      "url": "https://www.dailymotion.com/video/x8cqed",
+      "platform": "dailymotion",
+      "videoId": "x8cqed",
+      "origin": "Dailymotion pesquisa",
+      "duration": 532,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Against All Odds 2009 Part 1",
+      "url": "https://www.dailymotion.com/video/x8bzna",
+      "platform": "dailymotion",
+      "videoId": "x8bzna",
+      "origin": "Dailymotion pesquisa",
+      "duration": 707,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA: Against All Odds 2005 Opening Video",
+      "url": "https://www.dailymotion.com/video/x5up9gd",
+      "platform": "dailymotion",
+      "videoId": "x5up9gd",
+      "origin": "Dailymotion pesquisa",
+      "duration": 159,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Against All Odds 02.08.09 part 10",
+      "url": "https://www.dailymotion.com/video/x8bnlv",
+      "platform": "dailymotion",
+      "videoId": "x8bnlv",
+      "origin": "Dailymotion pesquisa",
+      "duration": 852,
+      "scope": "unknown"
+    },
+    {
+      "title": "Tna Against All Odds 2009 pt.11 Main Event Mafia Backstage",
+      "url": "https://www.dailymotion.com/video/x8e11w",
+      "platform": "dailymotion",
+      "videoId": "x8e11w",
+      "origin": "Dailymotion pesquisa",
+      "duration": 175,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Against All Odds 2011 Part 1/14",
+      "url": "https://www.dailymotion.com/video/xh18jj",
+      "platform": "dailymotion",
+      "videoId": "xh18jj",
+      "origin": "Dailymotion pesquisa",
+      "duration": 749,
+      "scope": "unknown"
+    },
+    {
+      "title": "AbbTakk Headlines - 09 AM - 16 September 2016",
+      "url": "https://www.dailymotion.com/video/x4teypz",
+      "platform": "dailymotion",
+      "videoId": "x4teypz",
+      "origin": "Dailymotion pesquisa",
+      "duration": 307,
+      "scope": "unknown"
+    },
+    {
+      "title": "Waqtnews Headlines 09:00 PM 16 September 2016",
+      "url": "https://www.dailymotion.com/video/x4th4d9",
+      "platform": "dailymotion",
+      "videoId": "x4th4d9",
+      "origin": "Dailymotion pesquisa",
+      "duration": 273,
+      "scope": "unknown"
+    },
+    {
+      "title": "Waqtnews Headlines 09:00 AM 16 September 2016",
+      "url": "https://www.dailymotion.com/video/x4tel0f",
+      "platform": "dailymotion",
+      "videoId": "x4tel0f",
+      "origin": "Dailymotion pesquisa",
+      "duration": 155,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA One Night Only: September (2016) - Part 03",
+      "url": "https://www.dailymotion.com/video/x4tpmax",
+      "platform": "dailymotion",
+      "videoId": "x4tpmax",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3234,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA One Night Only: September (2016) - Part 02",
+      "url": "https://www.dailymotion.com/video/x4tplv2",
+      "platform": "dailymotion",
+      "videoId": "x4tplv2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3234,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA One Night Only: September (2016) - Part 01",
+      "url": "https://www.dailymotion.com/video/x4tpkth",
+      "platform": "dailymotion",
+      "videoId": "x4tpkth",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3234,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Impact Wrestling - 09-02-2016 - 1",
+      "url": "https://www.dailymotion.com/video/x3rk390",
+      "platform": "dailymotion",
+      "videoId": "x3rk390",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1680,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Impact Wrestling - 09-02-2016 - 2",
+      "url": "https://www.dailymotion.com/video/x3rk9i2",
+      "platform": "dailymotion",
+      "videoId": "x3rk9i2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1680,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Xplosion September.09.2005",
+      "url": "https://www.dailymotion.com/video/x4xq77",
+      "platform": "dailymotion",
+      "videoId": "x4xq77",
+      "origin": "Dailymotion pesquisa",
+      "duration": 885,
+      "scope": "unknown"
+    },
+    {
+      "title": "Marlene Lufen 16. September 2016",
+      "url": "https://www.dailymotion.com/video/x6wiyhw",
+      "platform": "dailymotion",
+      "videoId": "x6wiyhw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 18,
+      "scope": "unknown"
+    },
+    {
+      "title": "NTV Shironam | 09 September 2016",
+      "url": "https://www.dailymotion.com/video/x4sllmp",
+      "platform": "dailymotion",
+      "videoId": "x4sllmp",
+      "origin": "Dailymotion pesquisa",
+      "duration": 294,
+      "scope": "unknown"
+    },
+    {
+      "title": "NTV Shironam | 16 September, 2016",
+      "url": "https://www.dailymotion.com/video/x4tejh5",
+      "platform": "dailymotion",
+      "videoId": "x4tejh5",
+      "origin": "Dailymotion pesquisa",
+      "duration": 186,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA iMPACT 26 January 2016 - Part 2/2",
+      "url": "https://www.dailymotion.com/video/x3uojy3",
+      "platform": "dailymotion",
+      "videoId": "x3uojy3",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2710,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA iMPACT 26 January 2016 - Part 1/2",
+      "url": "https://www.dailymotion.com/video/x3uoiz9",
+      "platform": "dailymotion",
+      "videoId": "x3uoiz9",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2710,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA 24 May 2016 - Thrilling Conclusion To Ultimate X",
+      "url": "https://www.dailymotion.com/video/x4co7ey",
+      "platform": "dailymotion",
+      "videoId": "x4co7ey",
+      "origin": "Dailymotion pesquisa",
+      "duration": 61,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Destination X 2006 Scott Steiner debuts TNA",
+      "url": "https://www.dailymotion.com/video/x2twm32",
+      "platform": "dailymotion",
+      "videoId": "x2twm32",
+      "origin": "Dailymotion pesquisa",
+      "duration": 357,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA iMPACT! : Midway Gamers' Day 08 : The Making of Ultimate X",
+      "url": "https://www.dailymotion.com/video/x89i00h",
+      "platform": "dailymotion",
+      "videoId": "x89i00h",
+      "origin": "Dailymotion pesquisa",
+      "duration": 146,
+      "scope": "unknown"
+    },
+    {
+      "title": "05 TNA Destination X  2007",
+      "url": "https://www.dailymotion.com/video/x1fkmc",
+      "platform": "dailymotion",
+      "videoId": "x1fkmc",
+      "origin": "Dailymotion pesquisa",
+      "duration": 907,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA: Destination X  Opening Video",
+      "url": "https://www.dailymotion.com/video/x5up9b2",
+      "platform": "dailymotion",
+      "videoId": "x5up9b2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 125,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Impact ! - Ultimate X FFA",
+      "url": "https://www.dailymotion.com/video/x19qdrm",
+      "platform": "dailymotion",
+      "videoId": "x19qdrm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 93,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA: Destination X 2005 Opening Video",
+      "url": "https://www.dailymotion.com/video/x5up9h0",
+      "platform": "dailymotion",
+      "videoId": "x5up9h0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 152,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA: Team Pacman Beats Triple X",
+      "url": "https://www.dailymotion.com/video/x5vmh7e",
+      "platform": "dailymotion",
+      "videoId": "x5vmh7e",
+      "origin": "Dailymotion pesquisa",
+      "duration": 70,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA International Champion Jason Hotch will enter the World X-Cup at TNA Destination X",
+      "url": "https://www.dailymotion.com/video/xbvrjha",
+      "platform": "dailymotion",
+      "videoId": "xbvrjha",
+      "origin": "Dailymotion pesquisa",
+      "duration": 29,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA - 2003 Super X Cup Tournament",
+      "url": "https://www.dailymotion.com/video/xlbcyq",
+      "platform": "dailymotion",
+      "videoId": "xlbcyq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3466,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA One Night Only: World Cup of Wrestling 4 (2016) - Part 03",
+      "url": "https://www.dailymotion.com/video/x4nw6ip",
+      "platform": "dailymotion",
+      "videoId": "x4nw6ip",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3508,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA One Night Only: World Cup of Wrestling 4 (2016) - Part 02",
+      "url": "https://www.dailymotion.com/video/x4nw6i5",
+      "platform": "dailymotion",
+      "videoId": "x4nw6i5",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3361,
+      "scope": "unknown"
+    },
+    {
+      "title": "UCI World Cup'07",
+      "url": "https://www.dailymotion.com/video/xh1z02",
+      "platform": "dailymotion",
+      "videoId": "xh1z02",
+      "origin": "Dailymotion pesquisa",
+      "duration": 140,
+      "scope": "unknown"
+    },
+    {
+      "title": "ICC T20 World Cup 2016 Promo Song - 2016 World Cup",
+      "url": "https://www.dailymotion.com/video/x3je6wo",
+      "platform": "dailymotion",
+      "videoId": "x3je6wo",
+      "origin": "Dailymotion pesquisa",
+      "duration": 138,
+      "scope": "unknown"
+    },
+    {
+      "title": "Dubai World Cup 07",
+      "url": "https://www.dailymotion.com/video/x1lgiw",
+      "platform": "dailymotion",
+      "videoId": "x1lgiw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 155,
+      "scope": "unknown"
+    },
+    {
+      "title": "ICC T20 World Cup 2016 Promo Song - 2016 World Cup",
+      "url": "https://www.dailymotion.com/video/x3nry6x",
+      "platform": "dailymotion",
+      "videoId": "x3nry6x",
+      "origin": "Dailymotion pesquisa",
+      "duration": 138,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Impact Wrestling - 22-03-2016 - 1",
+      "url": "https://www.dailymotion.com/video/x3zutpy",
+      "platform": "dailymotion",
+      "videoId": "x3zutpy",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1680,
+      "scope": "unknown"
+    },
+    {
+      "title": "WORLD CUP 2014 - OLYMPICS 2016 Brazil hosting WORLD CUP ...",
+      "url": "https://www.dailymotion.com/video/xe0p5r",
+      "platform": "dailymotion",
+      "videoId": "xe0p5r",
+      "origin": "Dailymotion pesquisa",
+      "duration": 147,
+      "scope": "unknown"
+    },
+    {
+      "title": "ICC T20 World Cup song 2016 Promo Song - 2016 World Cup || india",
+      "url": "https://www.dailymotion.com/video/x3o4cqt",
+      "platform": "dailymotion",
+      "videoId": "x3o4cqt",
+      "origin": "Dailymotion pesquisa",
+      "duration": 138,
+      "scope": "unknown"
+    },
+    {
+      "title": "TRT World - World in Two Minutes, 2016, January 22, 07:00 GMT",
+      "url": "https://www.dailymotion.com/video/x56mmpz",
+      "platform": "dailymotion",
+      "videoId": "x56mmpz",
+      "origin": "Dailymotion pesquisa",
+      "duration": 140,
+      "scope": "unknown"
+    },
+    {
+      "title": "TRT World - World in Two Minutes, 2016, April 22, 07:00 GMT",
+      "url": "https://www.dailymotion.com/video/x56sigd",
+      "platform": "dailymotion",
+      "videoId": "x56sigd",
+      "origin": "Dailymotion pesquisa",
+      "duration": 148,
+      "scope": "unknown"
+    },
+    {
+      "title": "Sport - 2016/07/22",
+      "url": "https://www.dailymotion.com/video/x4lamd4",
+      "platform": "dailymotion",
+      "videoId": "x4lamd4",
+      "origin": "Dailymotion pesquisa",
+      "duration": 274,
+      "scope": "unknown"
+    },
+    {
+      "title": "2016 Women's World Cup Training",
+      "url": "https://www.dailymotion.com/video/x5fl8mt",
+      "platform": "dailymotion",
+      "videoId": "x5fl8mt",
+      "origin": "Dailymotion pesquisa",
+      "duration": 43,
+      "scope": "unknown"
+    },
+    {
+      "title": "2016-07-22 - Cukarin",
+      "url": "https://www.dailymotion.com/video/x4lm8mx",
+      "platform": "dailymotion",
+      "videoId": "x4lm8mx",
+      "origin": "Dailymotion pesquisa",
+      "duration": 6015,
+      "scope": "unknown"
     }
   ],
   "enabled": true
