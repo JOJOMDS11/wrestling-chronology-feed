@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-31T23:42:33.432794+00:00",
-  "cursor": 66,
+  "generatedAt": "2027-01-01T07:10:31.233025+00:00",
+  "cursor": 67,
   "done": [
     "lucha|2014",
     "lucha|2015",
@@ -67,14 +67,15 @@
     "tna|2015",
     "tna|2016",
     "tna|2017",
-    "tna|2018"
+    "tna|2018",
+    "tna|2019"
   ],
   "progress": {
-    "processed": 66,
+    "processed": 67,
     "total": 104,
     "lastGroup": [
       "tna",
-      "2018"
+      "2019"
     ]
   },
   "warnings": [],
@@ -5161,11 +5162,74 @@
       "title": "Collision in Oklahoma",
       "company": "tna",
       "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2019-11-09:turning-point",
+      "date": "2019-11-09",
+      "title": "Turning Point",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2019-10-19:all-glory",
+      "date": "2019-10-19",
+      "title": "All Glory",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2019-10-04:tales-from-the-ring-3",
+      "date": "2019-10-04",
+      "title": "Tales From The Ring 3",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2019-09-15:lucha-invades-ny",
+      "date": "2019-09-15",
+      "title": "Lucha Invades NY",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2019-09-13:operation-override",
+      "date": "2019-09-13",
+      "title": "Operation Override",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2019-07-07:slammiversary-xvii",
+      "date": "2019-07-07",
+      "title": "Slammiversary XVII",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2019-05-11:salute-to-the-troops",
+      "date": "2019-05-11",
+      "title": "Salute to the Troops",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2019-04-13:critical-transformation",
+      "date": "2019-04-13",
+      "title": "Critical Transformation",
+      "company": "tna",
+      "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2019-03-02:opening-day",
+      "date": "2019-03-02",
+      "title": "Opening Day",
+      "company": "tna",
+      "candidates": []
     }
   ],
   "references": [],
   "dailyPages": {
-    "njpw_fan": 17,
+    "njpw_fan": 18,
     "SenorLARIATO": 5,
     "lapida_ph": 4,
     "braunnnie": 17
@@ -11524,6 +11588,375 @@
         "videoId": "xab34is",
         "origin": "Dailymotion njpw_fan",
         "duration": 1080,
+        "scope": "match"
+      },
+      {
+        "title": "Master Wato vs. Valiente Jr. - A Block Tournament Match: NJPW Best Of The Super Junior 33 Day 7 (5/24/2026)",
+        "url": "https://www.dailymotion.com/video/xab34iy",
+        "platform": "dailymotion",
+        "videoId": "xab34iy",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 683,
+        "scope": "match"
+      },
+      {
+        "title": "Ryusuke Taguchi vs. Kosei Fujita - A Block Tournament Match: NJPW Best Of The Super Junior 33 Day 7 (5/24/2026)",
+        "url": "https://www.dailymotion.com/video/xab34j0",
+        "platform": "dailymotion",
+        "videoId": "xab34j0",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 774,
+        "scope": "match"
+      },
+      {
+        "title": "Nick Wayne vs. Jun Kasai - A Block Tournament Match: NJPW Best Of The Super Junior 33 Day 7 (5/24/2026)",
+        "url": "https://www.dailymotion.com/video/xab34iu",
+        "platform": "dailymotion",
+        "videoId": "xab34iu",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1571,
+        "scope": "match"
+      },
+      {
+        "title": "Saori Anou & Fuwa-chan vs. Saya Kamitani & Ruaka (5/23/2026)",
+        "url": "https://www.dailymotion.com/video/xaazx44",
+        "platform": "dailymotion",
+        "videoId": "xaazx44",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1079,
+        "scope": "match"
+      },
+      {
+        "title": "Ranna Yagami (c) vs. Kian Furusawa - Future Of Stardom Title Match: STARDOM QUEENS DYNASTY 2026 ~Tenka Fubu~ (5/23/2026)",
+        "url": "https://www.dailymotion.com/video/xaazx42",
+        "platform": "dailymotion",
+        "videoId": "xaazx42",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1036,
+        "scope": "match"
+      },
+      {
+        "title": "Hanan (c) vs. Bea Priestley - Wonder Of Stardom Title Match: STARDOM QUEENS DYNASTY 2026 ~Tenka Fubu~ (5/23/2026)",
+        "url": "https://www.dailymotion.com/video/xaazvha",
+        "platform": "dailymotion",
+        "videoId": "xaazvha",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 2032,
+        "scope": "match"
+      },
+      {
+        "title": "Starlight Kid vs. Suzu Suzuki vs. Maika vs. Natsuko Tora - World Of Stardom Title Contendership 4-Way Match: STARDOM QUEENS DYNASTY 2026 ~Tenka Fubu~ (5/23/2026)",
+        "url": "https://www.dailymotion.com/video/xaazvh8",
+        "platform": "dailymotion",
+        "videoId": "xaazvh8",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1334,
+        "scope": "match"
+      },
+      {
+        "title": "Sayaka Kurara (c) vs. Maki Itoh - World Of Stardom Title Match: STARDOM QUEENS DYNASTY 2026 ~Tenka Fubu~ (5/23/2026)",
+        "url": "https://www.dailymotion.com/video/xaazvh6",
+        "platform": "dailymotion",
+        "videoId": "xaazvh6",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 2408,
+        "scope": "match"
+      },
+      {
+        "title": "Tiger Mask & Nick Wayne vs. Robbie X & Titan - Tag Team Match: NJPW Best Of The Super Junior 33 Day 6 (5/23/2026)",
+        "url": "https://www.dailymotion.com/video/xaazk30",
+        "platform": "dailymotion",
+        "videoId": "xaazk30",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1057,
+        "scope": "match"
+      },
+      {
+        "title": "Valiente Jr. vs. Jun Kasai - A Block Tournament Match: NJPW Best Of The Super Junior 33 Day 6 (5/23/2026)",
+        "url": "https://www.dailymotion.com/video/xaazk2y",
+        "platform": "dailymotion",
+        "videoId": "xaazk2y",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 742,
+        "scope": "match"
+      },
+      {
+        "title": "Gedo & Daiki Nagai vs. Zane Jay & Francesco Akira - Tag Team Match: NJPW Best Of The Super Junior 33 Day 6 (5/23/2026)",
+        "url": "https://www.dailymotion.com/video/xaazk2u",
+        "platform": "dailymotion",
+        "videoId": "xaazk2u",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 726,
+        "scope": "match"
+      },
+      {
+        "title": "Tatsuya Matsumoto, Master Wato & Ryusuke Taguchi vs. Hartley Jackson, Ryohei Oiwa & Kosei Fujita - Six Man Tag Team Match: NJPW Best Of The Super Junior 33 Day 6 (5/23/2026)",
+        "url": "https://www.dailymotion.com/video/xaazk2w",
+        "platform": "dailymotion",
+        "videoId": "xaazk2w",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 946,
+        "scope": "match"
+      },
+      {
+        "title": "KUSHIDA vs. Hyo - B Block Tournament Match: NJPW Best Of The Super Junior 33 Day 6 (5/23/2026)",
+        "url": "https://www.dailymotion.com/video/xaazj9a",
+        "platform": "dailymotion",
+        "videoId": "xaazj9a",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1060,
+        "scope": "match"
+      },
+      {
+        "title": "Jakob Austin Young vs. Daisuke Sasaki - B Block Tournament Match: NJPW Best Of The Super Junior 33 Day 6 (5/23/2026)",
+        "url": "https://www.dailymotion.com/video/xaazj98",
+        "platform": "dailymotion",
+        "videoId": "xaazj98",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 708,
+        "scope": "match"
+      },
+      {
+        "title": "Taiji Ishimori vs. Yoshinobu Kanemaru - B Block Tournament Match: NJPW Best Of The Super Junior 33 Day 6 (5/23/2026)",
+        "url": "https://www.dailymotion.com/video/xaazj9c",
+        "platform": "dailymotion",
+        "videoId": "xaazj9c",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 484,
+        "scope": "match"
+      },
+      {
+        "title": "El Desperado vs. SHO - B Block Tournament Match: NJPW Best Of The Super Junior 33 Day 6 (5/23/2026)",
+        "url": "https://www.dailymotion.com/video/xaazj96",
+        "platform": "dailymotion",
+        "videoId": "xaazj96",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1135,
+        "scope": "match"
+      },
+      {
+        "title": "YOH vs. Robbie Eagles - B Block Tournament Match: NJPW Best Of The Super Junior 33 Day 6 (5/23/2026)",
+        "url": "https://www.dailymotion.com/video/xaazj9e",
+        "platform": "dailymotion",
+        "videoId": "xaazj9e",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1626,
+        "scope": "match"
+      },
+      {
+        "title": "YOH, Toru Yano & Tiger Mask vs. Robbie Eagles, Ryohei Oiwa & Hartley Jackson - Six Man Tag Team Match: NJPW Best Of The Super Junior 33 Day 5 (5/22/2026)",
+        "url": "https://www.dailymotion.com/video/xaau88e",
+        "platform": "dailymotion",
+        "videoId": "xaau88e",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 998,
+        "scope": "match"
+      },
+      {
+        "title": "El Desperado, KUSHIDA & Hyo vs. SHO, Yoshinobu Kanemaru & Dick Togo - Six Man Tag Team Match: NJPW Best Of The Super Junior 33 Day 5 (5/22/2026)",
+        "url": "https://www.dailymotion.com/video/xaau88c",
+        "platform": "dailymotion",
+        "videoId": "xaau88c",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1004,
+        "scope": "match"
+      },
+      {
+        "title": "Gedo & Taiji Ishimori vs. Taisei Nakahara & Tatsuya Matsumoto - Tag Team Match: NJPW Best Of The Super Junior 33 Day 5 (5/22/2026)",
+        "url": "https://www.dailymotion.com/video/xaau888",
+        "platform": "dailymotion",
+        "videoId": "xaau888",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 624,
+        "scope": "match"
+      },
+      {
+        "title": "Masatora Yasuda & Daisuke Sasaki vs. Zane Jay & Jakob Austin Young - Tag Team Match: NJPW Best Of The Super Junior 33 Day 5 (5/22/2026)",
+        "url": "https://www.dailymotion.com/video/xaau886",
+        "platform": "dailymotion",
+        "videoId": "xaau886",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 740,
+        "scope": "match"
+      },
+      {
+        "title": "Daiki Nagai vs. Nick Wayne - A Block Tournament Match: NJPW Best Of The Super Junior 33 Day 5 (5/22/2026)",
+        "url": "https://www.dailymotion.com/video/xaau6bq",
+        "platform": "dailymotion",
+        "videoId": "xaau6bq",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 583,
+        "scope": "match"
+      },
+      {
+        "title": "Ryusuke Taguchi vs. Titan - A Block Tournament Match: NJPW Best Of The Super Junior 33 Day 5 (5/22/2026)",
+        "url": "https://www.dailymotion.com/video/xaau6by",
+        "platform": "dailymotion",
+        "videoId": "xaau6by",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 787,
+        "scope": "match"
+      },
+      {
+        "title": "Valiente Jr. vs. Francesco Akira - A Block Tournament Match: NJPW Best Of The Super Junior 33 Day 5 (5/22/2026)",
+        "url": "https://www.dailymotion.com/video/xaau6bu",
+        "platform": "dailymotion",
+        "videoId": "xaau6bu",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 860,
+        "scope": "match"
+      },
+      {
+        "title": "Robbie X vs. Jun Kasai - A Block Tournament Match: NJPW Best Of The Super Junior 33 Day 5 (5/22/2026)",
+        "url": "https://www.dailymotion.com/video/xaau6bw",
+        "platform": "dailymotion",
+        "videoId": "xaau6bw",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1005,
+        "scope": "match"
+      },
+      {
+        "title": "Master Wato vs. Kosei Fujita - A Block Tournament Match: NJPW Best Of The Super Junior 33 Day 5 (5/22/2026)",
+        "url": "https://www.dailymotion.com/video/xaau6bs",
+        "platform": "dailymotion",
+        "videoId": "xaau6bs",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1275,
+        "scope": "match"
+      },
+      {
+        "title": "Shoko Nakajima & Rina Amikura vs. Mika Iwata & Sora Ayame:Stardom Aja Kong Debut 40th Anniversary Yume No Utage DREAM FESTIVAL (5/16/2026)",
+        "url": "https://www.dailymotion.com/video/xaaojec",
+        "platform": "dailymotion",
+        "videoId": "xaaojec",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 848,
+        "scope": "match"
+      },
+      {
+        "title": "Unagi Sayaka & Momoka Hanazono vs. Shin Hirota Katsushika Sakura & Mitsuki Kato:Stardom Aja Kong Debut 40th Anniversary Yume No Utage DREAM FESTIVAL (5/16/2026)",
+        "url": "https://www.dailymotion.com/video/xaaojee",
+        "platform": "dailymotion",
+        "videoId": "xaaojee",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1188,
+        "scope": "match"
+      },
+      {
+        "title": "Kyoko Inoue & Hiroyo Matsumoto vs. Rina Yamashita & Yurika Oka:Stardom Aja Kong Debut 40th Anniversary Yume No Utage DREAM FESTIVAL (5/16/2026)",
+        "url": "https://www.dailymotion.com/video/xaaoje6",
+        "platform": "dailymotion",
+        "videoId": "xaaoje6",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 883,
+        "scope": "match"
+      },
+      {
+        "title": "Syuri, Takumi Iroha & Chihiro Hashimoto vs. Kakeru Sekiguchi, Itsuki Aoki & Haruka Umesaki:Stardom Aja Kong Debut 40th Anniversary Yume No Utage DREAM FESTIVAL (5/16/2026)",
+        "url": "https://www.dailymotion.com/video/xaaojea",
+        "platform": "dailymotion",
+        "videoId": "xaaojea",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1127,
+        "scope": "match"
+      },
+      {
+        "title": "Aja Kong, Kaori Yoneyama, Ryo Mizunami & Hikaru Shida vs. Nagisa Nozaki, Saori Anou, VENY & Yuki Kamifuku (with Maya Yukihi):Stardom Aja Kong Debut 40th Anniversary Yume No Utage DREAM FESTIVAL (5/16/2026)",
+        "url": "https://www.dailymotion.com/video/xaaoje8",
+        "platform": "dailymotion",
+        "videoId": "xaaoje8",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 2009,
+        "scope": "match"
+      },
+      {
+        "title": "KUSHIDA vs. Jakob Austin Young - B Block Tournament Match: NJPW Best Of The Super Junior 33 Day 4 (5/20/2026)",
+        "url": "https://www.dailymotion.com/video/xaaga22",
+        "platform": "dailymotion",
+        "videoId": "xaaga22",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 477,
+        "scope": "match"
+      },
+      {
+        "title": "Daiki Nagai vs. Jun Kasai - A Block Tournament Match: NJPW Best Of The Super Junior 33 Day 4 (5/20/2026)",
+        "url": "https://www.dailymotion.com/video/xaaga1y",
+        "platform": "dailymotion",
+        "videoId": "xaaga1y",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 521,
+        "scope": "match"
+      },
+      {
+        "title": "Robbie Eagles vs. Yoshinobu Kanemaru - B Block Tournament Match: NJPW Best Of The Super Junior 33 Day 4 (5/20/2026)",
+        "url": "https://www.dailymotion.com/video/xaaga24",
+        "platform": "dailymotion",
+        "videoId": "xaaga24",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 588,
+        "scope": "match"
+      },
+      {
+        "title": "Ryusuke Taguchi vs. Nick Wayne - A Block Tournament Match: NJPW Best Of The Super Junior 33 Day 4 (5/20/2026)",
+        "url": "https://www.dailymotion.com/video/xaaga1w",
+        "platform": "dailymotion",
+        "videoId": "xaaga1w",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 441,
+        "scope": "match"
+      },
+      {
+        "title": "Taiji Ishimori vs. Daisuke Sasaki - B Block Tournament Match: NJPW Best Of The Super Junior 33 Day 4 (5/20/2026)",
+        "url": "https://www.dailymotion.com/video/xaaga20",
+        "platform": "dailymotion",
+        "videoId": "xaaga20",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1012,
+        "scope": "match"
+      },
+      {
+        "title": "Titan vs. Valiente Jr. - A Block Tournament Match: NJPW Best Of The Super Junior 33 Day 4 (5/20/2026)",
+        "url": "https://www.dailymotion.com/video/xaag89i",
+        "platform": "dailymotion",
+        "videoId": "xaag89i",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 779,
+        "scope": "match"
+      },
+      {
+        "title": "El Desperado vs. Hyo - B Block Tournament Match: NJPW Best Of The Super Junior 33 Day 4 (5/20/2026)",
+        "url": "https://www.dailymotion.com/video/xaag89k",
+        "platform": "dailymotion",
+        "videoId": "xaag89k",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1138,
+        "scope": "match"
+      },
+      {
+        "title": "Master Wato vs. Francesco Akira - A Block Tournament Match: NJPW Best Of The Super Junior 33 Day 4 (5/20/2026)",
+        "url": "https://www.dailymotion.com/video/xaag89m",
+        "platform": "dailymotion",
+        "videoId": "xaag89m",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 955,
+        "scope": "match"
+      },
+      {
+        "title": "YOH vs. SHO - B Block Tournament Match: NJPW Best Of The Super Junior 33 Day 4 (5/20/2026)",
+        "url": "https://www.dailymotion.com/video/xaag89e",
+        "platform": "dailymotion",
+        "videoId": "xaag89e",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1187,
+        "scope": "match"
+      },
+      {
+        "title": "Robbie X vs. Kosei Fujita - A Block Tournament Match: NJPW Best Of The Super Junior 33 Day 4 (5/20/2026)",
+        "url": "https://www.dailymotion.com/video/xaag89g",
+        "platform": "dailymotion",
+        "videoId": "xaag89g",
+        "origin": "Dailymotion njpw_fan",
+        "duration": 1681,
         "scope": "match"
       }
     ],
@@ -24989,7 +25422,7 @@
       }
     ]
   },
-  "profileCursor": 65,
+  "profileCursor": 66,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -76791,6 +77224,877 @@
           "scope": "unknown"
         }
       ]
+    },
+    "TNA Turning Point 2019-11-09": {
+      "at": 1798787427.002397,
+      "items": [
+        {
+          "title": "TNA TURNING POINT LIVE",
+          "url": "https://www.dailymotion.com/video/x3fx9a",
+          "platform": "dailymotion",
+          "videoId": "x3fx9a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 5,
+          "scope": "unknown"
+        },
+        {
+          "title": "Tna Turning Point 2008 Opening",
+          "url": "https://www.dailymotion.com/video/x7dqhf",
+          "platform": "dailymotion",
+          "videoId": "x7dqhf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 155,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA TURNING POINT 2010 PT10",
+          "url": "https://www.dailymotion.com/video/xfk8yc",
+          "platform": "dailymotion",
+          "videoId": "xfk8yc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1038,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA TURNING POINT 2010 PT9",
+          "url": "https://www.dailymotion.com/video/xfk8ya",
+          "platform": "dailymotion",
+          "videoId": "xfk8ya",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1044,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA TURNING POINT 2010 PT4",
+          "url": "https://www.dailymotion.com/video/xfk8h6",
+          "platform": "dailymotion",
+          "videoId": "xfk8h6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1044,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Wrestling Presents Turning Point",
+          "url": "https://www.dailymotion.com/video/x9s696c",
+          "platform": "dailymotion",
+          "videoId": "x9s696c",
+          "origin": "Dailymotion pesquisa",
+          "duration": 28,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA TURNING POINT 2010 PT1",
+          "url": "https://www.dailymotion.com/video/xfk88r",
+          "platform": "dailymotion",
+          "videoId": "xfk88r",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1044,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Turning Point 2013 11/21/13 Part 1",
+          "url": "https://www.dailymotion.com/video/x17h5pr",
+          "platform": "dailymotion",
+          "videoId": "x17h5pr",
+          "origin": "Dailymotion pesquisa",
+          "duration": 688,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Turning Point 2013 11/21/13 Part 8",
+          "url": "https://www.dailymotion.com/video/x17h8pk",
+          "platform": "dailymotion",
+          "videoId": "x17h8pk",
+          "origin": "Dailymotion pesquisa",
+          "duration": 423,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Turning Point 2013 11/21/13 Part 6",
+          "url": "https://www.dailymotion.com/video/x17h7d6",
+          "platform": "dailymotion",
+          "videoId": "x17h7d6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 776,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Turning Point 2013 11/21/13 Part 4",
+          "url": "https://www.dailymotion.com/video/x17h6o5",
+          "platform": "dailymotion",
+          "videoId": "x17h6o5",
+          "origin": "Dailymotion pesquisa",
+          "duration": 227,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Turning Point 2013 11/21/13 Part 2",
+          "url": "https://www.dailymotion.com/video/x17h61n",
+          "platform": "dailymotion",
+          "videoId": "x17h61n",
+          "origin": "Dailymotion pesquisa",
+          "duration": 512,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Turning Point 2008 Part 1",
+          "url": "https://www.dailymotion.com/video/x7daf2",
+          "platform": "dailymotion",
+          "videoId": "x7daf2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 436,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA: Turning Point Video En Espanol",
+          "url": "https://www.dailymotion.com/video/x5vnbqc",
+          "platform": "dailymotion",
+          "videoId": "x5vnbqc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 31,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA: Turning Point 2004 Opening Video",
+          "url": "https://www.dailymotion.com/video/x5up9fq",
+          "platform": "dailymotion",
+          "videoId": "x5up9fq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 166,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Turning Point 2008 Part 7",
+          "url": "https://www.dailymotion.com/video/x7dnow",
+          "platform": "dailymotion",
+          "videoId": "x7dnow",
+          "origin": "Dailymotion pesquisa",
+          "duration": 435,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Turning Point 2008 Part 5",
+          "url": "https://www.dailymotion.com/video/x7dnho",
+          "platform": "dailymotion",
+          "videoId": "x7dnho",
+          "origin": "Dailymotion pesquisa",
+          "duration": 434,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Turning Point 2008 Part 4",
+          "url": "https://www.dailymotion.com/video/x7dnbi",
+          "platform": "dailymotion",
+          "videoId": "x7dnbi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 439,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Turning Point 2008 Part 19",
+          "url": "https://www.dailymotion.com/video/x7espb",
+          "platform": "dailymotion",
+          "videoId": "x7espb",
+          "origin": "Dailymotion pesquisa",
+          "duration": 434,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Turning Point 2008 Part 22",
+          "url": "https://www.dailymotion.com/video/x7f4kp",
+          "platform": "dailymotion",
+          "videoId": "x7f4kp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 645,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "TNA All Glory 2019-10-19": {
+      "at": 1798787427.002397,
+      "items": [
+        {
+          "title": "Tna ppv 10  marzo 2008 ( parte 19.  19 )",
+          "url": "https://www.dailymotion.com/video/x4ol4d",
+          "platform": "dailymotion",
+          "videoId": "x4ol4d",
+          "origin": "Dailymotion pesquisa",
+          "duration": 408,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Wrestling Today (10/19/2009)",
+          "url": "https://www.dailymotion.com/video/x5vnpt5",
+          "platform": "dailymotion",
+          "videoId": "x5vnpt5",
+          "origin": "Dailymotion pesquisa",
+          "duration": 345,
+          "scope": "unknown"
+        },
+        {
+          "title": "Tna ppv 10  marzo 2008 ( parte 10.  19 )",
+          "url": "https://www.dailymotion.com/video/x4ojri",
+          "platform": "dailymotion",
+          "videoId": "x4ojri",
+          "origin": "Dailymotion pesquisa",
+          "duration": 97,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA - Bound For Glory  2014",
+          "url": "https://www.dailymotion.com/video/x65hkde",
+          "platform": "dailymotion",
+          "videoId": "x65hkde",
+          "origin": "Dailymotion pesquisa",
+          "duration": 75,
+          "scope": "unknown"
+        },
+        {
+          "title": "Tna ppv 10 marzo 2008 ( parte14.  19 )",
+          "url": "https://www.dailymotion.com/video/x4okgz",
+          "platform": "dailymotion",
+          "videoId": "x4okgz",
+          "origin": "Dailymotion pesquisa",
+          "duration": 590,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Against All Odds 2009 Part 10",
+          "url": "https://www.dailymotion.com/video/x8cs8d",
+          "platform": "dailymotion",
+          "videoId": "x8cs8d",
+          "origin": "Dailymotion pesquisa",
+          "duration": 917,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Against All Odds 02.08.09 part 10",
+          "url": "https://www.dailymotion.com/video/x8bnlv",
+          "platform": "dailymotion",
+          "videoId": "x8bnlv",
+          "origin": "Dailymotion pesquisa",
+          "duration": 852,
+          "scope": "unknown"
+        },
+        {
+          "title": "Max Caster DEBUTS in TNA | TNA Bound For Glory 2026",
+          "url": "https://www.dailymotion.com/video/xbm45pm",
+          "platform": "dailymotion",
+          "videoId": "xbm45pm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 219,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Bound For Glory Fanfest Footage",
+          "url": "https://www.dailymotion.com/video/x5vmhiv",
+          "platform": "dailymotion",
+          "videoId": "x5vmhiv",
+          "origin": "Dailymotion pesquisa",
+          "duration": 570,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Wrestling presents Bound for Glory",
+          "url": "https://www.dailymotion.com/video/xb1q362",
+          "platform": "dailymotion",
+          "videoId": "xb1q362",
+          "origin": "Dailymotion pesquisa",
+          "duration": 27,
+          "scope": "unknown"
+        },
+        {
+          "title": "Tna ppv 10  marzo 2008 ( parte 15.  19 )",
+          "url": "https://www.dailymotion.com/video/x4oklf",
+          "platform": "dailymotion",
+          "videoId": "x4oklf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 591,
+          "scope": "unknown"
+        },
+        {
+          "title": "Tna ppv 10 marzo 2008 ( parte 9.  19 )",
+          "url": "https://www.dailymotion.com/video/x4ojpd",
+          "platform": "dailymotion",
+          "videoId": "x4ojpd",
+          "origin": "Dailymotion pesquisa",
+          "duration": 588,
+          "scope": "unknown"
+        },
+        {
+          "title": "Tna ppv 10  marzo 2008 ( parte 12.  19 )",
+          "url": "https://www.dailymotion.com/video/x4ok73",
+          "platform": "dailymotion",
+          "videoId": "x4ok73",
+          "origin": "Dailymotion pesquisa",
+          "duration": 590,
+          "scope": "unknown"
+        },
+        {
+          "title": "Tna ppv 10 marzo 2008 ( parte 7.  19 )",
+          "url": "https://www.dailymotion.com/video/x4oj9k",
+          "platform": "dailymotion",
+          "videoId": "x4oj9k",
+          "origin": "Dailymotion pesquisa",
+          "duration": 596,
+          "scope": "unknown"
+        },
+        {
+          "title": "Tna ppv 10 marzo 2008 ( part 8.  19 )",
+          "url": "https://www.dailymotion.com/video/x4ojh5",
+          "platform": "dailymotion",
+          "videoId": "x4ojh5",
+          "origin": "Dailymotion pesquisa",
+          "duration": 588,
+          "scope": "unknown"
+        },
+        {
+          "title": "Tna ppv 10 marzo 2008  parte 11. 19 )",
+          "url": "https://www.dailymotion.com/video/x4ok2o",
+          "platform": "dailymotion",
+          "videoId": "x4ok2o",
+          "origin": "Dailymotion pesquisa",
+          "duration": 587,
+          "scope": "unknown"
+        },
+        {
+          "title": "Tna  ppv 10 marzo 2008 ( parte 1.  19 )",
+          "url": "https://www.dailymotion.com/video/x4ogvw",
+          "platform": "dailymotion",
+          "videoId": "x4ogvw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 587,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "TNA Tales From The Ring 3 2019-10-04": {
+      "at": 1798787427.002397,
+      "items": [
+        {
+          "title": "The Handmaid's Tale Season 3 Episode 10 Promo (2019)",
+          "url": "https://www.dailymotion.com/video/x7diqho",
+          "platform": "dailymotion",
+          "videoId": "x7diqho",
+          "origin": "Dailymotion pesquisa",
+          "duration": 128,
+          "scope": "unknown"
+        },
+        {
+          "title": "Top 10 Actors Who Appeared in Horror Movies Before Fame",
+          "url": "https://www.dailymotion.com/video/x28y6x5",
+          "platform": "dailymotion",
+          "videoId": "x28y6x5",
+          "origin": "Dailymotion pesquisa",
+          "duration": 748,
+          "scope": "unknown"
+        },
+        {
+          "title": "Top 10 Best Video Game Stories of the 8th Gen (So Far)",
+          "url": "https://www.dailymotion.com/video/x5x6ef0",
+          "platform": "dailymotion",
+          "videoId": "x5x6ef0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 578,
+          "scope": "unknown"
+        },
+        {
+          "title": "Life Story of Roman Reigns, the Biography of a Great Anoa'i Urdu-Hindi",
+          "url": "https://www.dailymotion.com/video/x6uqq05",
+          "platform": "dailymotion",
+          "videoId": "x6uqq05",
+          "origin": "Dailymotion pesquisa",
+          "duration": 486,
+          "scope": "unknown"
+        },
+        {
+          "title": "Top 10 Web Design Trends in 2020 - Every Designer Should Know",
+          "url": "https://www.dailymotion.com/video/x7s0t9o",
+          "platform": "dailymotion",
+          "videoId": "x7s0t9o",
+          "origin": "Dailymotion pesquisa",
+          "duration": 66,
+          "scope": "unknown"
+        },
+        {
+          "title": "Sokolov breg - Epizoda 10,",
+          "url": "https://www.dailymotion.com/video/x70sbxb",
+          "platform": "dailymotion",
+          "videoId": "x70sbxb",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2795,
+          "scope": "unknown"
+        },
+        {
+          "title": "Sokolov breg - Epizoda 9,",
+          "url": "https://www.dailymotion.com/video/x70sbop",
+          "platform": "dailymotion",
+          "videoId": "x70sbop",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2795,
+          "scope": "unknown"
+        },
+        {
+          "title": "Sokolov breg - Epizoda 8,",
+          "url": "https://www.dailymotion.com/video/x70sbio",
+          "platform": "dailymotion",
+          "videoId": "x70sbio",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2795,
+          "scope": "unknown"
+        },
+        {
+          "title": "Pogresan covek 80 epizoda - Pogresan covek 81 epizoda,",
+          "url": "https://www.dailymotion.com/video/x70r6fy",
+          "platform": "dailymotion",
+          "videoId": "x70r6fy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2421,
+          "scope": "unknown"
+        },
+        {
+          "title": "Pogresan covek 144 epizoda - Pogresan covek 145 epizoda,",
+          "url": "https://www.dailymotion.com/video/x70r6f7",
+          "platform": "dailymotion",
+          "videoId": "x70r6f7",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2728,
+          "scope": "unknown"
+        },
+        {
+          "title": "CK Arcelo sings Having You Near Me for The Voice blind audtions - The Voice Teens 2020",
+          "url": "https://www.dailymotion.com/video/x7ru7nw",
+          "platform": "dailymotion",
+          "videoId": "x7ru7nw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 268,
+          "scope": "unknown"
+        },
+        {
+          "title": "Pogresan covek 141 epizoda - Pogresan covek 142 epizoda,",
+          "url": "https://www.dailymotion.com/video/x70001r",
+          "platform": "dailymotion",
+          "videoId": "x70001r",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2805,
+          "scope": "unknown"
+        },
+        {
+          "title": "Ván Bài Lật Ngửa - Tập 7 - Cao Áp Và Nước Lũ - Phim Việt Nam Hay part 2/2",
+          "url": "https://www.dailymotion.com/video/x6zv28r",
+          "platform": "dailymotion",
+          "videoId": "x6zv28r",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1566,
+          "scope": "unknown"
+        },
+        {
+          "title": "KENTA VS Naomichi Marufuji, Part 3.",
+          "url": "https://www.dailymotion.com/video/x3ux9g",
+          "platform": "dailymotion",
+          "videoId": "x3ux9g",
+          "origin": "Dailymotion pesquisa",
+          "duration": 707,
+          "scope": "match"
+        },
+        {
+          "title": "Istine i lazi 2 sezona 80 epizoda - Istine i lazi 2 sezona 81 epizoda,",
+          "url": "https://www.dailymotion.com/video/x6zu8qh",
+          "platform": "dailymotion",
+          "videoId": "x6zu8qh",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2038,
+          "scope": "unknown"
+        },
+        {
+          "title": "Club Friday The Series 10 รักนอกใจ ตอน ความลับ Ep.06,",
+          "url": "https://www.dailymotion.com/video/x6zu9e2",
+          "platform": "dailymotion",
+          "videoId": "x6zu9e2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3592,
+          "scope": "unknown"
+        },
+        {
+          "title": "Istine i lazi 2 sezona 79 epizoda - Istine i lazi 2 sezona 80 epizoda",
+          "url": "https://www.dailymotion.com/video/x6zu8q3",
+          "platform": "dailymotion",
+          "videoId": "x6zu8q3",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1954,
+          "scope": "unknown"
+        },
+        {
+          "title": "Tales of Panchatantra | Hindi Animated Stories For Kids Vol 10/10",
+          "url": "https://www.dailymotion.com/video/x3l6dkm",
+          "platform": "dailymotion",
+          "videoId": "x3l6dkm",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1160,
+          "scope": "unknown"
+        },
+        {
+          "title": "Ranjha Ranjha Kardi Episode 10,",
+          "url": "https://www.dailymotion.com/video/x6zu9wy",
+          "platform": "dailymotion",
+          "videoId": "x6zu9wy",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2303,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "TNA Lucha Invades NY 2019-09-15": {
+      "at": 1798787427.002397,
+      "items": [
+        {
+          "title": "TNA Impact 15th February 2017 || TNA Impact 2/15/17 || Full Show HD || Part 1",
+          "url": "https://www.dailymotion.com/video/x5ceyaw",
+          "platform": "dailymotion",
+          "videoId": "x5ceyaw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2734,
+          "scope": "show"
+        },
+        {
+          "title": "CK Arcelo sings Having You Near Me for The Voice blind audtions - The Voice Teens 2020",
+          "url": "https://www.dailymotion.com/video/x7ru7nw",
+          "platform": "dailymotion",
+          "videoId": "x7ru7nw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 268,
+          "scope": "unknown"
+        },
+        {
+          "title": "Donald Trump Falls Off The Forbes List Of Richest Americans For Second Time In 3 Years | Forbes",
+          "url": "https://www.dailymotion.com/video/x8p0s87",
+          "platform": "dailymotion",
+          "videoId": "x8p0s87",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1360,
+          "scope": "unknown"
+        },
+        {
+          "title": "Mario Adrion: Katy Perry Challenges Shirtless Model To A WALK-OFF! All Hell Breaks Loose!",
+          "url": "https://www.dailymotion.com/video/x8922mj",
+          "platform": "dailymotion",
+          "videoId": "x8922mj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 249,
+          "scope": "unknown"
+        },
+        {
+          "title": "MODEL VS BODYBUILDER! Who gets the Ladies _Boys_!",
+          "url": "https://www.dailymotion.com/video/x899ew8",
+          "platform": "dailymotion",
+          "videoId": "x899ew8",
+          "origin": "Dailymotion pesquisa",
+          "duration": 562,
+          "scope": "match"
+        },
+        {
+          "title": "INSANE UNDERWEAR SHOOT + MALE MODEL WORKOUT!",
+          "url": "https://www.dailymotion.com/video/x899ki6",
+          "platform": "dailymotion",
+          "videoId": "x899ki6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 403,
+          "scope": "unknown"
+        },
+        {
+          "title": "FACE vs BODY! Asking Strangers to Rate me!  What do Girls REALLY want_! (SOCIAL EXPERIMENT)",
+          "url": "https://www.dailymotion.com/video/x899j5a",
+          "platform": "dailymotion",
+          "videoId": "x899j5a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 565,
+          "scope": "match"
+        },
+        {
+          "title": "Hitchhiking in my Underwear!! (SOCIAL EXPERIMENT)",
+          "url": "https://www.dailymotion.com/video/x899fh8",
+          "platform": "dailymotion",
+          "videoId": "x899fh8",
+          "origin": "Dailymotion pesquisa",
+          "duration": 528,
+          "scope": "unknown"
+        },
+        {
+          "title": "SNEAKING into Berlin Fashion Week wearing HIGH HEELS!!",
+          "url": "https://www.dailymotion.com/video/x899ifg",
+          "platform": "dailymotion",
+          "videoId": "x899ifg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 521,
+          "scope": "unknown"
+        },
+        {
+          "title": "KISSING STRANGERS",
+          "url": "https://www.dailymotion.com/video/x894y3j",
+          "platform": "dailymotion",
+          "videoId": "x894y3j",
+          "origin": "Dailymotion pesquisa",
+          "duration": 457,
+          "scope": "unknown"
+        },
+        {
+          "title": "What Straight Guys do for Money...",
+          "url": "https://www.dailymotion.com/video/x894vl2",
+          "platform": "dailymotion",
+          "videoId": "x894vl2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 519,
+          "scope": "unknown"
+        },
+        {
+          "title": "Picking up Gay Men in West Hollywood… (Social Experiment)",
+          "url": "https://www.dailymotion.com/video/x8966lf",
+          "platform": "dailymotion",
+          "videoId": "x8966lf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 414,
+          "scope": "unknown"
+        },
+        {
+          "title": "6-PACK vs SUIT_ Kissing Strangers!! (Social Experiment)",
+          "url": "https://www.dailymotion.com/video/x899hsj",
+          "platform": "dailymotion",
+          "videoId": "x899hsj",
+          "origin": "Dailymotion pesquisa",
+          "duration": 516,
+          "scope": "match"
+        },
+        {
+          "title": "What DRUNK MEN do for $1... (Social Experiment)",
+          "url": "https://www.dailymotion.com/video/x8969lk",
+          "platform": "dailymotion",
+          "videoId": "x8969lk",
+          "origin": "Dailymotion pesquisa",
+          "duration": 515,
+          "scope": "unknown"
+        },
+        {
+          "title": "Male Models Kissing at Magazine Editorial Photoshoot",
+          "url": "https://www.dailymotion.com/video/x8968yf",
+          "platform": "dailymotion",
+          "videoId": "x8968yf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 524,
+          "scope": "unknown"
+        },
+        {
+          "title": "How GAY are you",
+          "url": "https://www.dailymotion.com/video/x89542u",
+          "platform": "dailymotion",
+          "videoId": "x89542u",
+          "origin": "Dailymotion pesquisa",
+          "duration": 434,
+          "scope": "unknown"
+        },
+        {
+          "title": "Sorta Straight...",
+          "url": "https://www.dailymotion.com/video/x892325",
+          "platform": "dailymotion",
+          "videoId": "x892325",
+          "origin": "Dailymotion pesquisa",
+          "duration": 528,
+          "scope": "unknown"
+        },
+        {
+          "title": "He wouldn't stop touching me...Sexual Assault as a Man",
+          "url": "https://www.dailymotion.com/video/x895188",
+          "platform": "dailymotion",
+          "videoId": "x895188",
+          "origin": "Dailymotion pesquisa",
+          "duration": 398,
+          "scope": "unknown"
+        },
+        {
+          "title": "Top 10 Hottest Female Celebrities In The World",
+          "url": "https://www.dailymotion.com/video/x891eey",
+          "platform": "dailymotion",
+          "videoId": "x891eey",
+          "origin": "Dailymotion pesquisa",
+          "duration": 298,
+          "scope": "unknown"
+        }
+      ]
+    },
+    "TNA Operation Override 2019-09-13": {
+      "at": 1798787427.002397,
+      "items": [
+        {
+          "title": "Tna Impact! 3/19/09 pt.13",
+          "url": "https://www.dailymotion.com/video/x8rbds",
+          "platform": "dailymotion",
+          "videoId": "x8rbds",
+          "origin": "Dailymotion pesquisa",
+          "duration": 307,
+          "scope": "unknown"
+        },
+        {
+          "title": "MVP assumes control of TNA Wrestling Operations (March 13, 2014)",
+          "url": "https://www.dailymotion.com/video/x5umxdc",
+          "platform": "dailymotion",
+          "videoId": "x5umxdc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 654,
+          "scope": "unknown"
+        },
+        {
+          "title": "OPERATION OVERRIDE Neon Nights Launch Cinematic",
+          "url": "https://www.dailymotion.com/video/x88d97o",
+          "platform": "dailymotion",
+          "videoId": "x88d97o",
+          "origin": "Dailymotion pesquisa",
+          "duration": 81,
+          "scope": "unknown"
+        },
+        {
+          "title": "OPERATION: OVERRIDE  | Neon Nights Launch Cinematic - Teamfight Tactics",
+          "url": "https://www.dailymotion.com/video/x87xiux",
+          "platform": "dailymotion",
+          "videoId": "x87xiux",
+          "origin": "Dailymotion pesquisa",
+          "duration": 81,
+          "scope": "unknown"
+        },
+        {
+          "title": "OPERATION: OVERRIDE | Neon Nights Launch Cinematic - Teamfight Tactics",
+          "url": "https://www.dailymotion.com/video/x87xbow",
+          "platform": "dailymotion",
+          "videoId": "x87xbow",
+          "origin": "Dailymotion pesquisa",
+          "duration": 81,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA: The 4/13 Edition Of \"TNA Today\"",
+          "url": "https://www.dailymotion.com/video/x5vlz3x",
+          "platform": "dailymotion",
+          "videoId": "x5vlz3x",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1094,
+          "scope": "unknown"
+        },
+        {
+          "title": "Inside Story - Extended operation in Afghanistan ? - 13 July 09",
+          "url": "https://www.dailymotion.com/video/xqtn95",
+          "platform": "dailymotion",
+          "videoId": "xqtn95",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1423,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Sacrifice 2009 Part 13",
+          "url": "https://www.dailymotion.com/video/x9ebri",
+          "platform": "dailymotion",
+          "videoId": "x9ebri",
+          "origin": "Dailymotion pesquisa",
+          "duration": 600,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Xplosion August 13, 2014",
+          "url": "https://www.dailymotion.com/video/x23sq6c",
+          "platform": "dailymotion",
+          "videoId": "x23sq6c",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2775,
+          "scope": "unknown"
+        },
+        {
+          "title": "13 Continuité : opérations",
+          "url": "https://www.dailymotion.com/video/x2r3v3m",
+          "platform": "dailymotion",
+          "videoId": "x2r3v3m",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1610,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Wrestling Today (10/27/09)",
+          "url": "https://www.dailymotion.com/video/x5vnpzo",
+          "platform": "dailymotion",
+          "videoId": "x5vnpzo",
+          "origin": "Dailymotion pesquisa",
+          "duration": 448,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Wrestling Today (04/14/09)",
+          "url": "https://www.dailymotion.com/video/x5vnhx6",
+          "platform": "dailymotion",
+          "videoId": "x5vnhx6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 478,
+          "scope": "unknown"
+        },
+        {
+          "title": "[Override]",
+          "url": "https://www.dailymotion.com/video/x9vzo6w",
+          "platform": "dailymotion",
+          "videoId": "x9vzo6w",
+          "origin": "Dailymotion pesquisa",
+          "duration": 235,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Wrestling Today (04/28/09)",
+          "url": "https://www.dailymotion.com/video/x5vni80",
+          "platform": "dailymotion",
+          "videoId": "x5vni80",
+          "origin": "Dailymotion pesquisa",
+          "duration": 346,
+          "scope": "unknown"
+        },
+        {
+          "title": "Opération Frisson s2e 09",
+          "url": "https://www.dailymotion.com/video/x4euub",
+          "platform": "dailymotion",
+          "videoId": "x4euub",
+          "origin": "Dailymotion pesquisa",
+          "duration": 945,
+          "scope": "unknown"
+        },
+        {
+          "title": "Tna Impact! 2/19/09 pt.5",
+          "url": "https://www.dailymotion.com/video/x8fw1l",
+          "platform": "dailymotion",
+          "videoId": "x8fw1l",
+          "origin": "Dailymotion pesquisa",
+          "duration": 599,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Impact Wrestling - 09-02-2016 - 1",
+          "url": "https://www.dailymotion.com/video/x3rk390",
+          "platform": "dailymotion",
+          "videoId": "x3rk390",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1680,
+          "scope": "unknown"
+        },
+        {
+          "title": "Tna Impact! 4/9/09 pt.3",
+          "url": "https://www.dailymotion.com/video/x8xyxr",
+          "platform": "dailymotion",
+          "videoId": "x8xyxr",
+          "origin": "Dailymotion pesquisa",
+          "duration": 650,
+          "scope": "unknown"
+        },
+        {
+          "title": "Tna Impact! 5/21/09 pt.2",
+          "url": "https://www.dailymotion.com/video/x9d9di",
+          "platform": "dailymotion",
+          "videoId": "x9d9di",
+          "origin": "Dailymotion pesquisa",
+          "duration": 600,
+          "scope": "unknown"
+        }
+      ]
     }
   },
   "dailySearchCursor": {
@@ -76857,549 +78161,10 @@
     "tna|2015": 5,
     "tna|2016": 5,
     "tna|2017": 5,
-    "tna|2018": 5
+    "tna|2018": 5,
+    "tna|2019": 5
   },
   "individualCandidates": [
-    {
-      "title": "Owl City - All Things Bright and Beautiful (2011) HQ Full Album Free Download",
-      "url": "https://www.dailymotion.com/video/xitq5t",
-      "platform": "dailymotion",
-      "videoId": "xitq5t",
-      "origin": "Dailymotion pesquisa",
-      "duration": 7,
-      "scope": "unknown"
-    },
-    {
-      "title": "PAPER LIONS - DON'T TOUCH THAT DIAL (BalconyTV)",
-      "url": "https://www.dailymotion.com/video/xpcna4",
-      "platform": "dailymotion",
-      "videoId": "xpcna4",
-      "origin": "Dailymotion pesquisa",
-      "duration": 314,
-      "scope": "unknown"
-    },
-    {
-      "title": "Male Model Problems.",
-      "url": "https://www.dailymotion.com/video/x89d3b9",
-      "platform": "dailymotion",
-      "videoId": "x89d3b9",
-      "origin": "Dailymotion pesquisa",
-      "duration": 14,
-      "scope": "unknown"
-    },
-    {
-      "title": "After every photoshoot.",
-      "url": "https://www.dailymotion.com/video/x89d7sx",
-      "platform": "dailymotion",
-      "videoId": "x89d7sx",
-      "origin": "Dailymotion pesquisa",
-      "duration": 7,
-      "scope": "unknown"
-    },
-    {
-      "title": "Kenny Omega & Kota Ibushi (Golden Lovers) vs. Prince Devitt & Ryusuke Taguchi (Apollo 55) - DDT",
-      "url": "https://www.dailymotion.com/video/x8q04d8",
-      "platform": "dailymotion",
-      "videoId": "x8q04d8",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1037,
-      "scope": "match"
-    },
-    {
-      "title": "CMLL NJPW FANTÁSTICA MANÍA MEXICO 2025",
-      "url": "https://www.dailymotion.com/video/x9o3wmi",
-      "platform": "dailymotion",
-      "videoId": "x9o3wmi",
-      "origin": "Dailymotion pesquisa",
-      "duration": 6889,
-      "scope": "unknown"
-    },
-    {
-      "title": "NJPW CMLL Fantastica Mania 2016 Virus vs Dragon Lee",
-      "url": "https://www.dailymotion.com/video/x51d0ji",
-      "platform": "dailymotion",
-      "videoId": "x51d0ji",
-      "origin": "Dailymotion pesquisa",
-      "duration": 409,
-      "scope": "match"
-    },
-    {
-      "title": "Tiger Mask vs Magnus: NJPW Presents CMLL Fantastica Mania 2026 FINAL (2/27/2026)#njpw #cmll #njcmll",
-      "url": "https://www.dailymotion.com/video/xa0x86g",
-      "platform": "dailymotion",
-      "videoId": "xa0x86g",
-      "origin": "Dailymotion pesquisa",
-      "duration": 824,
-      "scope": "match"
-    },
-    {
-      "title": "Ultimo Guerrero vs. Templario: NJPW Presents CMLL Fantastica Mania 2026 FINAL (2/27/2026)",
-      "url": "https://www.dailymotion.com/video/xa0uysm",
-      "platform": "dailymotion",
-      "videoId": "xa0uysm",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1169,
-      "scope": "match"
-    },
-    {
-      "title": "Soberano Jr. vs. Templario: NJPW Presents CMLL Fantastica Mania 2026 Day 1 (2/18/2026)",
-      "url": "https://www.dailymotion.com/video/xa0c82s",
-      "platform": "dailymotion",
-      "videoId": "xa0c82s",
-      "origin": "Dailymotion pesquisa",
-      "duration": 985,
-      "scope": "match"
-    },
-    {
-      "title": "Mascara Dorada vs Hechicero: NJPW Presents CMLL Fantastica Mania 2026 Day 6 (2/26/2026)",
-      "url": "https://www.dailymotion.com/video/xa0sr8i",
-      "platform": "dailymotion",
-      "videoId": "xa0sr8i",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1996,
-      "scope": "match"
-    },
-    {
-      "title": "Hechicero vs. Zane Jay: NJPW Presents CMLL Fantastica Mania 2026 Day 1 (2/18/2026)",
-      "url": "https://www.dailymotion.com/video/xa0bmqs",
-      "platform": "dailymotion",
-      "videoId": "xa0bmqs",
-      "origin": "Dailymotion pesquisa",
-      "duration": 882,
-      "scope": "match"
-    },
-    {
-      "title": "Averno & Magnus vs. Stigma & Tiger Mask - Fantastica Mania 2026 Tag Team Tournament First Round Match: NJPW Presents CMLL Fantastica Mania 2026 Day 1 (2/18/2026)",
-      "url": "https://www.dailymotion.com/video/xa0bmqu",
-      "platform": "dailymotion",
-      "videoId": "xa0bmqu",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1023,
-      "scope": "match"
-    },
-    {
-      "title": "Templario vs Soberano Jr. vs Hechicero - Relampago Three Way Match: NJPW Presents CMLL Fantastica Mania 2026 Day 3 (2/22/2026)",
-      "url": "https://www.dailymotion.com/video/xa0jm90",
-      "platform": "dailymotion",
-      "videoId": "xa0jm90",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1069,
-      "scope": "match"
-    },
-    {
-      "title": "Atlantis & Atlantis Jr. vs. CozyMAX (OKUMURA & Satoshi Kojima) - Fantastica Mania 2026 Tag Team Tournament First Round Match: NJPW Presents CMLL Fantastica Mania 2026 Day 1 (2/18/2026)",
-      "url": "https://www.dailymotion.com/video/xa0bmqq",
-      "platform": "dailymotion",
-      "videoId": "xa0bmqq",
-      "origin": "Dailymotion pesquisa",
-      "duration": 757,
-      "scope": "match"
-    },
-    {
-      "title": "Shoma Kato vs Averno - Shoma Kato Sendoff Series: NJPW Presents CMLL Fantastica Mania 2026 FINAL (2/27/2026)#njpw #cmll #njcmll",
-      "url": "https://www.dailymotion.com/video/xa0x86e",
-      "platform": "dailymotion",
-      "videoId": "xa0x86e",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1054,
-      "scope": "match"
-    },
-    {
-      "title": "Averno & Magnus vs. El Sky Team (Mascara Dorada & Mistico) - Fantastica Mania 2026 Tag Team Tournament Final Match: NJPW Presents CMLL Fantastica Mania 2026 Day 5 (2/24/2026)",
-      "url": "https://www.dailymotion.com/video/xa0o3i0",
-      "platform": "dailymotion",
-      "videoId": "xa0o3i0",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2356,
-      "scope": "match"
-    },
-    {
-      "title": "Averno & Magnus vs Atlantis & Atlantis Jr. - Fantasticamania Tag Tournament Semifinal: NJPW Presents CMLL Fantastica Mania 2026 Day 3 (2/22/2026)",
-      "url": "https://www.dailymotion.com/video/xa0jm1m",
-      "platform": "dailymotion",
-      "videoId": "xa0jm1m",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1149,
-      "scope": "match"
-    },
-    {
-      "title": "Mistico & Mascara Dorada vs Futuro & Valiente Jr.- Fantasticamania Tag Tournament Semifinal: NJPW Presents CMLL Fantastica Mania 2026 Day 3 (2/22/2026)",
-      "url": "https://www.dailymotion.com/video/xa0jm1k",
-      "platform": "dailymotion",
-      "videoId": "xa0jm1k",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1975,
-      "scope": "match"
-    },
-    {
-      "title": "Tiger Mask & Tatsuya Matsumoto vs Shoma Kato & Hijo de Stuka Jr.: NJPW Presents CMLL Fantastica Mania 2026 Day 3 (2/22/2026)",
-      "url": "https://www.dailymotion.com/video/xa0jmdi",
-      "platform": "dailymotion",
-      "videoId": "xa0jmdi",
-      "origin": "Dailymotion pesquisa",
-      "duration": 965,
-      "scope": "match"
-    },
-    {
-      "title": "SHO & Ultimo Guerrero vs. El Sky Team (Mascara Dorada & Mistico) - Fantastica Mania 2026 Tag Team Tournament First Round Match: NJPW Presents CMLL Fantastica Mania 2026 Day 1 (2/18/2026)",
-      "url": "https://www.dailymotion.com/video/xa0c82u",
-      "platform": "dailymotion",
-      "videoId": "xa0c82u",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2206,
-      "scope": "match"
-    },
-    {
-      "title": "MISTICO (CARISTICO) VS AVERNO - NJPW HGHLIGHTS HD",
-      "url": "https://www.dailymotion.com/video/x60m5ps",
-      "platform": "dailymotion",
-      "videoId": "x60m5ps",
-      "origin": "Dailymotion pesquisa",
-      "duration": 163,
-      "scope": "match"
-    },
-    {
-      "title": "Shoma Kato vs Titan - Shoma Kato Sendoff Series: NJPW Presents CMLL Fantastica Mania 2026 Day 6 (2/26/2026)",
-      "url": "https://www.dailymotion.com/video/xa0sr8c",
-      "platform": "dailymotion",
-      "videoId": "xa0sr8c",
-      "origin": "Dailymotion pesquisa",
-      "duration": 596,
-      "scope": "match"
-    },
-    {
-      "title": "AJ Styles vs YOSHITATSU: NJPW Power Struggle (11/8/2014)",
-      "url": "https://www.dailymotion.com/video/x9kbwnu",
-      "platform": "dailymotion",
-      "videoId": "x9kbwnu",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1496,
-      "scope": "match"
-    },
-    {
-      "title": "NJPW Power Struggle 2026 Predictions",
-      "url": "https://www.dailymotion.com/video/xbt154i",
-      "platform": "dailymotion",
-      "videoId": "xbt154i",
-      "origin": "Dailymotion pesquisa",
-      "duration": 228,
-      "scope": "unknown"
-    },
-    {
-      "title": "Low Ki vs Prince Devitt (NJPW 40th Anniversary Power Struggle 2012)",
-      "url": "https://www.dailymotion.com/video/xb9q16y",
-      "platform": "dailymotion",
-      "videoId": "xb9q16y",
-      "origin": "Dailymotion pesquisa",
-      "duration": 867,
-      "scope": "match"
-    },
-    {
-      "title": "Full match OSKAR & Yuto-Ice (c) vsCallum Newman & Will Ospreay NJPW Power Struggle 2026/11/3",
-      "url": "https://www.dailymotion.com/video/xbt6yeu",
-      "platform": "dailymotion",
-      "videoId": "xbt6yeu",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1295,
-      "scope": "match"
-    },
-    {
-      "title": "Prince Devitt & Bad Luck Fale vs Kota Ibushi & Togi Makabe: NJPW Power Struggle (11/9/2013)",
-      "url": "https://www.dailymotion.com/video/x9hyxww",
-      "platform": "dailymotion",
-      "videoId": "x9hyxww",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1095,
-      "scope": "match"
-    },
-    {
-      "title": "NJPW Road to Power Struggle 2013 Day 1_2",
-      "url": "https://www.dailymotion.com/video/x16hgbl",
-      "platform": "dailymotion",
-      "videoId": "x16hgbl",
-      "origin": "Dailymotion pesquisa",
-      "duration": 3599,
-      "scope": "unknown"
-    },
-    {
-      "title": "Tomohiro Ishii vs KENTA (NJPW Power Struggle 2019)",
-      "url": "https://www.dailymotion.com/video/xbadx4y",
-      "platform": "dailymotion",
-      "videoId": "xbadx4y",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1834,
-      "scope": "match"
-    },
-    {
-      "title": "Hiroshi Tanahashi vs SANADA (NJPW Power Struggle 2016)",
-      "url": "https://www.dailymotion.com/video/xbac0oa",
-      "platform": "dailymotion",
-      "videoId": "xbac0oa",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1690,
-      "scope": "match"
-    },
-    {
-      "title": "Will Ospreay vs BUSHI (NJPW Power Struggle 2019)",
-      "url": "https://www.dailymotion.com/video/xbadzla",
-      "platform": "dailymotion",
-      "videoId": "xbadzla",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2048,
-      "scope": "match"
-    },
-    {
-      "title": "Kenny Omega vs Beretta (NJPW Power Struggle 2017)",
-      "url": "https://www.dailymotion.com/video/xbaduwm",
-      "platform": "dailymotion",
-      "videoId": "xbaduwm",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2177,
-      "scope": "match"
-    },
-    {
-      "title": "Tomohiro Ishii vs Minoru Suzuki (NJPW Power Struggle 2018)",
-      "url": "https://www.dailymotion.com/video/xbadvx6",
-      "platform": "dailymotion",
-      "videoId": "xbadvx6",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1551,
-      "scope": "match"
-    },
-    {
-      "title": "Tomohiro Ishii vs Tomoaki Honma (NJPW Power Struggle 2015)",
-      "url": "https://www.dailymotion.com/video/xbabsaq",
-      "platform": "dailymotion",
-      "videoId": "xbabsaq",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1617,
-      "scope": "match"
-    },
-    {
-      "title": "Shinsuke Nakamura vs Karl Anderson (NJPW Power Struggle 2015)",
-      "url": "https://www.dailymotion.com/video/xbabm6m",
-      "platform": "dailymotion",
-      "videoId": "xbabm6m",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2767,
-      "scope": "match"
-    },
-    {
-      "title": "Kazuchika Okada vs Karl Anderson (NJPW Power Struggle 2013)",
-      "url": "https://www.dailymotion.com/video/xb9q4vi",
-      "platform": "dailymotion",
-      "videoId": "xb9q4vi",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2567,
-      "scope": "match"
-    },
-    {
-      "title": "Masato Tanaka vs Hirooki Goto (NJPW Power Struggle 2011)",
-      "url": "https://www.dailymotion.com/video/xb9pqz6",
-      "platform": "dailymotion",
-      "videoId": "xb9pqz6",
-      "origin": "Dailymotion pesquisa",
-      "duration": 740,
-      "scope": "match"
-    },
-    {
-      "title": "Taiwan Weather Girls makes Japan debut as a superstar group",
-      "url": "https://www.dailymotion.com/video/xsqo61",
-      "platform": "dailymotion",
-      "videoId": "xsqo61",
-      "origin": "Dailymotion pesquisa",
-      "duration": 137,
-      "scope": "unknown"
-    },
-    {
-      "title": "WWE RAW 9/1/14 Part 1",
-      "url": "https://www.dailymotion.com/video/x43rcrp",
-      "platform": "dailymotion",
-      "videoId": "x43rcrp",
-      "origin": "Dailymotion pesquisa",
-      "duration": 347,
-      "scope": "unknown"
-    },
-    {
-      "title": "The Hospital XMAS Podcast 2012 - LIVE",
-      "url": "https://www.dailymotion.com/video/x69jhlg",
-      "platform": "dailymotion",
-      "videoId": "x69jhlg",
-      "origin": "Dailymotion pesquisa",
-      "duration": 6404,
-      "scope": "unknown"
-    },
-    {
-      "title": "when  wild animals get crazy!! because of annoying human visitors , you will not believe what happened",
-      "url": "https://www.dailymotion.com/video/x89xjbv",
-      "platform": "dailymotion",
-      "videoId": "x89xjbv",
-      "origin": "Dailymotion pesquisa",
-      "duration": 634,
-      "scope": "unknown"
-    },
-    {
-      "title": "Ostrich Vs Cheetah Vs Monkey, who could win in this weird battle , no not the one you think it is",
-      "url": "https://www.dailymotion.com/video/x89yc9l",
-      "platform": "dailymotion",
-      "videoId": "x89yc9l",
-      "origin": "Dailymotion pesquisa",
-      "duration": 623,
-      "scope": "match"
-    },
-    {
-      "title": "mamas wild dogs pure instinct , see how they act when a lion attack their babies !",
-      "url": "https://www.dailymotion.com/video/x89xjby",
-      "platform": "dailymotion",
-      "videoId": "x89xjby",
-      "origin": "Dailymotion pesquisa",
-      "duration": 619,
-      "scope": "unknown"
-    },
-    {
-      "title": "the buffaloes attacked the deadly dangerous lion ,why?",
-      "url": "https://www.dailymotion.com/video/x89ycgp",
-      "platform": "dailymotion",
-      "videoId": "x89ycgp",
-      "origin": "Dailymotion pesquisa",
-      "duration": 664,
-      "scope": "unknown"
-    },
-    {
-      "title": "Giant Porcupine VS  Hungry Leopard , who killed who ?",
-      "url": "https://www.dailymotion.com/video/x89ycgn",
-      "platform": "dailymotion",
-      "videoId": "x89ycgn",
-      "origin": "Dailymotion pesquisa",
-      "duration": 623,
-      "scope": "match"
-    },
-    {
-      "title": "Old Buffalo VS  10 Lions, but the old is gold! see what happened to the 10 lions",
-      "url": "https://www.dailymotion.com/video/x89yc96",
-      "platform": "dailymotion",
-      "videoId": "x89yc96",
-      "origin": "Dailymotion pesquisa",
-      "duration": 616,
-      "scope": "match"
-    },
-    {
-      "title": "clumsy lion got attacked by those  brave buffaloes, you will not imagine the reason!",
-      "url": "https://www.dailymotion.com/video/x89xjan",
-      "platform": "dailymotion",
-      "videoId": "x89xjan",
-      "origin": "Dailymotion pesquisa",
-      "duration": 609,
-      "scope": "unknown"
-    },
-    {
-      "title": "how many dog can beat a a wild  lion and hyena  and eat them ? see to watch",
-      "url": "https://www.dailymotion.com/video/x89qg44",
-      "platform": "dailymotion",
-      "videoId": "x89qg44",
-      "origin": "Dailymotion pesquisa",
-      "duration": 657,
-      "scope": "unknown"
-    },
-    {
-      "title": "TLMVPSP - 23-09-2012",
-      "url": "https://www.dailymotion.com/video/xttid0",
-      "platform": "dailymotion",
-      "videoId": "xttid0",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2731,
-      "scope": "unknown"
-    },
-    {
-      "title": "2012-09-23 - Прейкестолен, Норвегия",
-      "url": "https://www.dailymotion.com/video/x4hc647",
-      "platform": "dailymotion",
-      "videoId": "x4hc647",
-      "origin": "Dailymotion pesquisa",
-      "duration": 224,
-      "scope": "unknown"
-    },
-    {
-      "title": "Préfinale Douvrin 23/09/2012",
-      "url": "https://www.dailymotion.com/video/xtv0ns",
-      "platform": "dailymotion",
-      "videoId": "xtv0ns",
-      "origin": "Dailymotion pesquisa",
-      "duration": 960,
-      "scope": "unknown"
-    },
-    {
-      "title": "Programa 386 - 23/09/2012",
-      "url": "https://www.dailymotion.com/video/x6ba695",
-      "platform": "dailymotion",
-      "videoId": "x6ba695",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1639,
-      "scope": "unknown"
-    },
-    {
-      "title": "2012-09-23 Escarabats ENTREVISTES",
-      "url": "https://www.dailymotion.com/video/xtymzb",
-      "platform": "dailymotion",
-      "videoId": "xtymzb",
-      "origin": "Dailymotion pesquisa",
-      "duration": 417,
-      "scope": "unknown"
-    },
-    {
-      "title": "Shut up and Kiss me Social Experiment",
-      "url": "https://www.dailymotion.com/video/x89obs7",
-      "platform": "dailymotion",
-      "videoId": "x89obs7",
-      "origin": "Dailymotion pesquisa",
-      "duration": 501,
-      "scope": "unknown"
-    },
-    {
-      "title": "Hiroshi Tanahashi vs Tomohiro Ishii (NJPW Power Struggle 2013)",
-      "url": "https://www.dailymotion.com/video/xb9q80q",
-      "platform": "dailymotion",
-      "videoId": "xb9q80q",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1308,
-      "scope": "match"
-    },
-    {
-      "title": "NJPW Road to Power Struggle Night 9 Part 5",
-      "url": "https://www.dailymotion.com/video/x16xn1x",
-      "platform": "dailymotion",
-      "videoId": "x16xn1x",
-      "origin": "Dailymotion pesquisa",
-      "duration": 32,
-      "scope": "unknown"
-    },
-    {
-      "title": "NJPW KING OF PRO WRESTLING PART 1",
-      "url": "https://www.dailymotion.com/video/x4x0b4t",
-      "platform": "dailymotion",
-      "videoId": "x4x0b4t",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1584,
-      "scope": "unknown"
-    },
-    {
-      "title": "Shinsuke Nakamura vs Naomichi Marufuji (NJPW King Of Pro-Wrestling 2013)",
-      "url": "https://www.dailymotion.com/video/xb8j9oa",
-      "platform": "dailymotion",
-      "videoId": "xb8j9oa",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1536,
-      "scope": "match"
-    },
-    {
-      "title": "Kazuchika Okada vs Hiroshi Tanahashi (NJPW King Of Pro-Wrestling 2013)",
-      "url": "https://www.dailymotion.com/video/xb8j9oi",
-      "platform": "dailymotion",
-      "videoId": "xb8j9oi",
-      "origin": "Dailymotion pesquisa",
-      "duration": 3530,
-      "scope": "match"
-    },
     {
       "title": "Tomohiro Ishii vs Katsuyori Shibata (NJPW King Of Pro-Wrestling 2013)",
       "url": "https://www.dailymotion.com/video/xb8j9oe",
@@ -94858,6 +95623,546 @@
       "videoId": "x72v205",
       "origin": "Dailymotion pesquisa",
       "duration": 830,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA TURNING POINT LIVE",
+      "url": "https://www.dailymotion.com/video/x3fx9a",
+      "platform": "dailymotion",
+      "videoId": "x3fx9a",
+      "origin": "Dailymotion pesquisa",
+      "duration": 5,
+      "scope": "unknown"
+    },
+    {
+      "title": "Tna Turning Point 2008 Opening",
+      "url": "https://www.dailymotion.com/video/x7dqhf",
+      "platform": "dailymotion",
+      "videoId": "x7dqhf",
+      "origin": "Dailymotion pesquisa",
+      "duration": 155,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA TURNING POINT 2010 PT10",
+      "url": "https://www.dailymotion.com/video/xfk8yc",
+      "platform": "dailymotion",
+      "videoId": "xfk8yc",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1038,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA TURNING POINT 2010 PT9",
+      "url": "https://www.dailymotion.com/video/xfk8ya",
+      "platform": "dailymotion",
+      "videoId": "xfk8ya",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1044,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA TURNING POINT 2010 PT4",
+      "url": "https://www.dailymotion.com/video/xfk8h6",
+      "platform": "dailymotion",
+      "videoId": "xfk8h6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1044,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Wrestling Presents Turning Point",
+      "url": "https://www.dailymotion.com/video/x9s696c",
+      "platform": "dailymotion",
+      "videoId": "x9s696c",
+      "origin": "Dailymotion pesquisa",
+      "duration": 28,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA TURNING POINT 2010 PT1",
+      "url": "https://www.dailymotion.com/video/xfk88r",
+      "platform": "dailymotion",
+      "videoId": "xfk88r",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1044,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Turning Point 2013 11/21/13 Part 1",
+      "url": "https://www.dailymotion.com/video/x17h5pr",
+      "platform": "dailymotion",
+      "videoId": "x17h5pr",
+      "origin": "Dailymotion pesquisa",
+      "duration": 688,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Turning Point 2013 11/21/13 Part 8",
+      "url": "https://www.dailymotion.com/video/x17h8pk",
+      "platform": "dailymotion",
+      "videoId": "x17h8pk",
+      "origin": "Dailymotion pesquisa",
+      "duration": 423,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Turning Point 2013 11/21/13 Part 6",
+      "url": "https://www.dailymotion.com/video/x17h7d6",
+      "platform": "dailymotion",
+      "videoId": "x17h7d6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 776,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Turning Point 2013 11/21/13 Part 4",
+      "url": "https://www.dailymotion.com/video/x17h6o5",
+      "platform": "dailymotion",
+      "videoId": "x17h6o5",
+      "origin": "Dailymotion pesquisa",
+      "duration": 227,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Turning Point 2013 11/21/13 Part 2",
+      "url": "https://www.dailymotion.com/video/x17h61n",
+      "platform": "dailymotion",
+      "videoId": "x17h61n",
+      "origin": "Dailymotion pesquisa",
+      "duration": 512,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Turning Point 2008 Part 1",
+      "url": "https://www.dailymotion.com/video/x7daf2",
+      "platform": "dailymotion",
+      "videoId": "x7daf2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 436,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA: Turning Point Video En Espanol",
+      "url": "https://www.dailymotion.com/video/x5vnbqc",
+      "platform": "dailymotion",
+      "videoId": "x5vnbqc",
+      "origin": "Dailymotion pesquisa",
+      "duration": 31,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA: Turning Point 2004 Opening Video",
+      "url": "https://www.dailymotion.com/video/x5up9fq",
+      "platform": "dailymotion",
+      "videoId": "x5up9fq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 166,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Turning Point 2008 Part 7",
+      "url": "https://www.dailymotion.com/video/x7dnow",
+      "platform": "dailymotion",
+      "videoId": "x7dnow",
+      "origin": "Dailymotion pesquisa",
+      "duration": 435,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Turning Point 2008 Part 5",
+      "url": "https://www.dailymotion.com/video/x7dnho",
+      "platform": "dailymotion",
+      "videoId": "x7dnho",
+      "origin": "Dailymotion pesquisa",
+      "duration": 434,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Turning Point 2008 Part 4",
+      "url": "https://www.dailymotion.com/video/x7dnbi",
+      "platform": "dailymotion",
+      "videoId": "x7dnbi",
+      "origin": "Dailymotion pesquisa",
+      "duration": 439,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Turning Point 2008 Part 19",
+      "url": "https://www.dailymotion.com/video/x7espb",
+      "platform": "dailymotion",
+      "videoId": "x7espb",
+      "origin": "Dailymotion pesquisa",
+      "duration": 434,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Turning Point 2008 Part 22",
+      "url": "https://www.dailymotion.com/video/x7f4kp",
+      "platform": "dailymotion",
+      "videoId": "x7f4kp",
+      "origin": "Dailymotion pesquisa",
+      "duration": 645,
+      "scope": "unknown"
+    },
+    {
+      "title": "Tna ppv 10  marzo 2008 ( parte 19.  19 )",
+      "url": "https://www.dailymotion.com/video/x4ol4d",
+      "platform": "dailymotion",
+      "videoId": "x4ol4d",
+      "origin": "Dailymotion pesquisa",
+      "duration": 408,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Wrestling Today (10/19/2009)",
+      "url": "https://www.dailymotion.com/video/x5vnpt5",
+      "platform": "dailymotion",
+      "videoId": "x5vnpt5",
+      "origin": "Dailymotion pesquisa",
+      "duration": 345,
+      "scope": "unknown"
+    },
+    {
+      "title": "Tna ppv 10  marzo 2008 ( parte 10.  19 )",
+      "url": "https://www.dailymotion.com/video/x4ojri",
+      "platform": "dailymotion",
+      "videoId": "x4ojri",
+      "origin": "Dailymotion pesquisa",
+      "duration": 97,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA - Bound For Glory  2014",
+      "url": "https://www.dailymotion.com/video/x65hkde",
+      "platform": "dailymotion",
+      "videoId": "x65hkde",
+      "origin": "Dailymotion pesquisa",
+      "duration": 75,
+      "scope": "unknown"
+    },
+    {
+      "title": "Tna ppv 10 marzo 2008 ( parte14.  19 )",
+      "url": "https://www.dailymotion.com/video/x4okgz",
+      "platform": "dailymotion",
+      "videoId": "x4okgz",
+      "origin": "Dailymotion pesquisa",
+      "duration": 590,
+      "scope": "unknown"
+    },
+    {
+      "title": "Max Caster DEBUTS in TNA | TNA Bound For Glory 2026",
+      "url": "https://www.dailymotion.com/video/xbm45pm",
+      "platform": "dailymotion",
+      "videoId": "xbm45pm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 219,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Bound For Glory Fanfest Footage",
+      "url": "https://www.dailymotion.com/video/x5vmhiv",
+      "platform": "dailymotion",
+      "videoId": "x5vmhiv",
+      "origin": "Dailymotion pesquisa",
+      "duration": 570,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Wrestling presents Bound for Glory",
+      "url": "https://www.dailymotion.com/video/xb1q362",
+      "platform": "dailymotion",
+      "videoId": "xb1q362",
+      "origin": "Dailymotion pesquisa",
+      "duration": 27,
+      "scope": "unknown"
+    },
+    {
+      "title": "Tna ppv 10  marzo 2008 ( parte 15.  19 )",
+      "url": "https://www.dailymotion.com/video/x4oklf",
+      "platform": "dailymotion",
+      "videoId": "x4oklf",
+      "origin": "Dailymotion pesquisa",
+      "duration": 591,
+      "scope": "unknown"
+    },
+    {
+      "title": "Tna ppv 10 marzo 2008 ( parte 9.  19 )",
+      "url": "https://www.dailymotion.com/video/x4ojpd",
+      "platform": "dailymotion",
+      "videoId": "x4ojpd",
+      "origin": "Dailymotion pesquisa",
+      "duration": 588,
+      "scope": "unknown"
+    },
+    {
+      "title": "Tna ppv 10  marzo 2008 ( parte 12.  19 )",
+      "url": "https://www.dailymotion.com/video/x4ok73",
+      "platform": "dailymotion",
+      "videoId": "x4ok73",
+      "origin": "Dailymotion pesquisa",
+      "duration": 590,
+      "scope": "unknown"
+    },
+    {
+      "title": "Tna ppv 10 marzo 2008 ( parte 7.  19 )",
+      "url": "https://www.dailymotion.com/video/x4oj9k",
+      "platform": "dailymotion",
+      "videoId": "x4oj9k",
+      "origin": "Dailymotion pesquisa",
+      "duration": 596,
+      "scope": "unknown"
+    },
+    {
+      "title": "Tna ppv 10 marzo 2008 ( part 8.  19 )",
+      "url": "https://www.dailymotion.com/video/x4ojh5",
+      "platform": "dailymotion",
+      "videoId": "x4ojh5",
+      "origin": "Dailymotion pesquisa",
+      "duration": 588,
+      "scope": "unknown"
+    },
+    {
+      "title": "Tna ppv 10 marzo 2008  parte 11. 19 )",
+      "url": "https://www.dailymotion.com/video/x4ok2o",
+      "platform": "dailymotion",
+      "videoId": "x4ok2o",
+      "origin": "Dailymotion pesquisa",
+      "duration": 587,
+      "scope": "unknown"
+    },
+    {
+      "title": "Tna  ppv 10 marzo 2008 ( parte 1.  19 )",
+      "url": "https://www.dailymotion.com/video/x4ogvw",
+      "platform": "dailymotion",
+      "videoId": "x4ogvw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 587,
+      "scope": "unknown"
+    },
+    {
+      "title": "The Handmaid's Tale Season 3 Episode 10 Promo (2019)",
+      "url": "https://www.dailymotion.com/video/x7diqho",
+      "platform": "dailymotion",
+      "videoId": "x7diqho",
+      "origin": "Dailymotion pesquisa",
+      "duration": 128,
+      "scope": "unknown"
+    },
+    {
+      "title": "Top 10 Actors Who Appeared in Horror Movies Before Fame",
+      "url": "https://www.dailymotion.com/video/x28y6x5",
+      "platform": "dailymotion",
+      "videoId": "x28y6x5",
+      "origin": "Dailymotion pesquisa",
+      "duration": 748,
+      "scope": "unknown"
+    },
+    {
+      "title": "Top 10 Best Video Game Stories of the 8th Gen (So Far)",
+      "url": "https://www.dailymotion.com/video/x5x6ef0",
+      "platform": "dailymotion",
+      "videoId": "x5x6ef0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 578,
+      "scope": "unknown"
+    },
+    {
+      "title": "Life Story of Roman Reigns, the Biography of a Great Anoa'i Urdu-Hindi",
+      "url": "https://www.dailymotion.com/video/x6uqq05",
+      "platform": "dailymotion",
+      "videoId": "x6uqq05",
+      "origin": "Dailymotion pesquisa",
+      "duration": 486,
+      "scope": "unknown"
+    },
+    {
+      "title": "Top 10 Web Design Trends in 2020 - Every Designer Should Know",
+      "url": "https://www.dailymotion.com/video/x7s0t9o",
+      "platform": "dailymotion",
+      "videoId": "x7s0t9o",
+      "origin": "Dailymotion pesquisa",
+      "duration": 66,
+      "scope": "unknown"
+    },
+    {
+      "title": "CK Arcelo sings Having You Near Me for The Voice blind audtions - The Voice Teens 2020",
+      "url": "https://www.dailymotion.com/video/x7ru7nw",
+      "platform": "dailymotion",
+      "videoId": "x7ru7nw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 268,
+      "scope": "unknown"
+    },
+    {
+      "title": "Ván Bài Lật Ngửa - Tập 7 - Cao Áp Và Nước Lũ - Phim Việt Nam Hay part 2/2",
+      "url": "https://www.dailymotion.com/video/x6zv28r",
+      "platform": "dailymotion",
+      "videoId": "x6zv28r",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1566,
+      "scope": "unknown"
+    },
+    {
+      "title": "KENTA VS Naomichi Marufuji, Part 3.",
+      "url": "https://www.dailymotion.com/video/x3ux9g",
+      "platform": "dailymotion",
+      "videoId": "x3ux9g",
+      "origin": "Dailymotion pesquisa",
+      "duration": 707,
+      "scope": "match"
+    },
+    {
+      "title": "Tales of Panchatantra | Hindi Animated Stories For Kids Vol 10/10",
+      "url": "https://www.dailymotion.com/video/x3l6dkm",
+      "platform": "dailymotion",
+      "videoId": "x3l6dkm",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1160,
+      "scope": "unknown"
+    },
+    {
+      "title": "Donald Trump Falls Off The Forbes List Of Richest Americans For Second Time In 3 Years | Forbes",
+      "url": "https://www.dailymotion.com/video/x8p0s87",
+      "platform": "dailymotion",
+      "videoId": "x8p0s87",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1360,
+      "scope": "unknown"
+    },
+    {
+      "title": "Tna Impact! 3/19/09 pt.13",
+      "url": "https://www.dailymotion.com/video/x8rbds",
+      "platform": "dailymotion",
+      "videoId": "x8rbds",
+      "origin": "Dailymotion pesquisa",
+      "duration": 307,
+      "scope": "unknown"
+    },
+    {
+      "title": "MVP assumes control of TNA Wrestling Operations (March 13, 2014)",
+      "url": "https://www.dailymotion.com/video/x5umxdc",
+      "platform": "dailymotion",
+      "videoId": "x5umxdc",
+      "origin": "Dailymotion pesquisa",
+      "duration": 654,
+      "scope": "unknown"
+    },
+    {
+      "title": "OPERATION OVERRIDE Neon Nights Launch Cinematic",
+      "url": "https://www.dailymotion.com/video/x88d97o",
+      "platform": "dailymotion",
+      "videoId": "x88d97o",
+      "origin": "Dailymotion pesquisa",
+      "duration": 81,
+      "scope": "unknown"
+    },
+    {
+      "title": "OPERATION: OVERRIDE  | Neon Nights Launch Cinematic - Teamfight Tactics",
+      "url": "https://www.dailymotion.com/video/x87xiux",
+      "platform": "dailymotion",
+      "videoId": "x87xiux",
+      "origin": "Dailymotion pesquisa",
+      "duration": 81,
+      "scope": "unknown"
+    },
+    {
+      "title": "OPERATION: OVERRIDE | Neon Nights Launch Cinematic - Teamfight Tactics",
+      "url": "https://www.dailymotion.com/video/x87xbow",
+      "platform": "dailymotion",
+      "videoId": "x87xbow",
+      "origin": "Dailymotion pesquisa",
+      "duration": 81,
+      "scope": "unknown"
+    },
+    {
+      "title": "Inside Story - Extended operation in Afghanistan ? - 13 July 09",
+      "url": "https://www.dailymotion.com/video/xqtn95",
+      "platform": "dailymotion",
+      "videoId": "xqtn95",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1423,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Sacrifice 2009 Part 13",
+      "url": "https://www.dailymotion.com/video/x9ebri",
+      "platform": "dailymotion",
+      "videoId": "x9ebri",
+      "origin": "Dailymotion pesquisa",
+      "duration": 600,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Xplosion August 13, 2014",
+      "url": "https://www.dailymotion.com/video/x23sq6c",
+      "platform": "dailymotion",
+      "videoId": "x23sq6c",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2775,
+      "scope": "unknown"
+    },
+    {
+      "title": "13 Continuité : opérations",
+      "url": "https://www.dailymotion.com/video/x2r3v3m",
+      "platform": "dailymotion",
+      "videoId": "x2r3v3m",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1610,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Wrestling Today (10/27/09)",
+      "url": "https://www.dailymotion.com/video/x5vnpzo",
+      "platform": "dailymotion",
+      "videoId": "x5vnpzo",
+      "origin": "Dailymotion pesquisa",
+      "duration": 448,
+      "scope": "unknown"
+    },
+    {
+      "title": "[Override]",
+      "url": "https://www.dailymotion.com/video/x9vzo6w",
+      "platform": "dailymotion",
+      "videoId": "x9vzo6w",
+      "origin": "Dailymotion pesquisa",
+      "duration": 235,
+      "scope": "unknown"
+    },
+    {
+      "title": "Opération Frisson s2e 09",
+      "url": "https://www.dailymotion.com/video/x4euub",
+      "platform": "dailymotion",
+      "videoId": "x4euub",
+      "origin": "Dailymotion pesquisa",
+      "duration": 945,
+      "scope": "unknown"
+    },
+    {
+      "title": "Tna Impact! 2/19/09 pt.5",
+      "url": "https://www.dailymotion.com/video/x8fw1l",
+      "platform": "dailymotion",
+      "videoId": "x8fw1l",
+      "origin": "Dailymotion pesquisa",
+      "duration": 599,
+      "scope": "unknown"
+    },
+    {
+      "title": "Tna Impact! 4/9/09 pt.3",
+      "url": "https://www.dailymotion.com/video/x8xyxr",
+      "platform": "dailymotion",
+      "videoId": "x8xyxr",
+      "origin": "Dailymotion pesquisa",
+      "duration": 650,
+      "scope": "unknown"
+    },
+    {
+      "title": "Tna Impact! 5/21/09 pt.2",
+      "url": "https://www.dailymotion.com/video/x9d9di",
+      "platform": "dailymotion",
+      "videoId": "x9d9di",
+      "origin": "Dailymotion pesquisa",
+      "duration": 600,
       "scope": "unknown"
     }
   ],
