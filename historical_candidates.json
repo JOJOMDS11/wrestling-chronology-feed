@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-01T17:34:39.689763+00:00",
-  "cursor": 68,
+  "generatedAt": "2027-01-01T23:49:28.137741+00:00",
+  "cursor": 69,
   "done": [
     "lucha|2014",
     "lucha|2015",
@@ -69,14 +69,15 @@
     "tna|2017",
     "tna|2018",
     "tna|2019",
-    "tna|2021"
+    "tna|2021",
+    "tna|2022"
   ],
   "progress": {
-    "processed": 68,
+    "processed": 69,
     "total": 104,
     "lastGroup": [
       "tna",
-      "2021"
+      "2022"
     ]
   },
   "warnings": [],
@@ -5240,13 +5241,20 @@
       "title": "Knockouts Knockdown",
       "company": "tna",
       "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2022-12-02:throwback-throwdown-iii",
+      "date": "2022-12-02",
+      "title": "Throwback Throwdown III",
+      "company": "tna",
+      "candidates": []
     }
   ],
   "references": [],
   "dailyPages": {
     "njpw_fan": 18,
     "SenorLARIATO": 6,
-    "lapida_ph": 4,
+    "lapida_ph": 5,
     "braunnnie": 17
   },
   "dailyCache": {
@@ -25437,7 +25445,7 @@
       }
     ]
   },
-  "profileCursor": 67,
+  "profileCursor": 68,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -78462,6 +78470,164 @@
           "scope": "unknown"
         }
       ]
+    },
+    "TNA Throwback Throwdown III 2022-12-02": {
+      "at": 1798847366.698245,
+      "items": [
+        {
+          "title": "Mafia III Vito Scaletta - The Throwback",
+          "url": "https://www.dailymotion.com/video/x8afboc",
+          "platform": "dailymotion",
+          "videoId": "x8afboc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 51,
+          "scope": "unknown"
+        },
+        {
+          "title": "Mafia III Vito Scaletta - The Throwback (PL)",
+          "url": "https://www.dailymotion.com/video/x8afbdf",
+          "platform": "dailymotion",
+          "videoId": "x8afbdf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 51,
+          "scope": "unknown"
+        },
+        {
+          "title": "Ethan Carter III outside TNA Headquarters (11/11/15)",
+          "url": "https://www.dailymotion.com/video/x5ualcx",
+          "platform": "dailymotion",
+          "videoId": "x5ualcx",
+          "origin": "Dailymotion pesquisa",
+          "duration": 39,
+          "scope": "unknown"
+        },
+        {
+          "title": "Ethan Carter III (EC3) 1st TNA Custom Titantron- ''Trouble''",
+          "url": "https://www.dailymotion.com/video/x36cs3h",
+          "platform": "dailymotion",
+          "videoId": "x36cs3h",
+          "origin": "Dailymotion pesquisa",
+          "duration": 150,
+          "scope": "unknown"
+        },
+        {
+          "title": "2015.03.13- Rockstar Spud vs. Ethan Carter III- TNA Impact",
+          "url": "https://www.dailymotion.com/video/x2jodif",
+          "platform": "dailymotion",
+          "videoId": "x2jodif",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1256,
+          "scope": "match"
+        },
+        {
+          "title": "A1 Report - Rreze Dielli, \"Stervitje me djemve e ndeshjeve te lira, Throwdown III\"",
+          "url": "https://www.dailymotion.com/video/x32kev6",
+          "platform": "dailymotion",
+          "videoId": "x32kev6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 650,
+          "scope": "unknown"
+        },
+        {
+          "title": "Ethan Carter III vs Dewey Barnes, TNA Impact Wrestling 07.11.2013",
+          "url": "https://www.dailymotion.com/video/x2gpo77",
+          "platform": "dailymotion",
+          "videoId": "x2gpo77",
+          "origin": "Dailymotion pesquisa",
+          "duration": 327,
+          "scope": "match"
+        },
+        {
+          "title": "Bobby Lashley returns - TNA Lockdown 2014 (feat Ethan Carter III)",
+          "url": "https://www.dailymotion.com/video/x2dyr5o",
+          "platform": "dailymotion",
+          "videoId": "x2dyr5o",
+          "origin": "Dailymotion pesquisa",
+          "duration": 478,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA WORLD CHAMPIONSHIP MATCH - Ethan Carter III (#EC3) vs. \"The Big Daddy of Destruction\" J-Rocc",
+          "url": "https://www.dailymotion.com/video/x33foyb",
+          "platform": "dailymotion",
+          "videoId": "x33foyb",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1454,
+          "scope": "match"
+        },
+        {
+          "title": "TNA Slammiversary 6/12/16  part 4",
+          "url": "https://www.dailymotion.com/video/x4g8fvn",
+          "platform": "dailymotion",
+          "videoId": "x4g8fvn",
+          "origin": "Dailymotion pesquisa",
+          "duration": 3369,
+          "scope": "unknown"
+        },
+        {
+          "title": "Throwback Thursday at ShopTNA",
+          "url": "https://www.dailymotion.com/video/x5ulhek",
+          "platform": "dailymotion",
+          "videoId": "x5ulhek",
+          "origin": "Dailymotion pesquisa",
+          "duration": 138,
+          "scope": "unknown"
+        },
+        {
+          "title": "ETHAN CARTER III vs le speaker JEREMY BORASH",
+          "url": "https://www.dailymotion.com/video/x2nrge0",
+          "platform": "dailymotion",
+          "videoId": "x2nrge0",
+          "origin": "Dailymotion pesquisa",
+          "duration": 548,
+          "scope": "match"
+        },
+        {
+          "title": "(ITA) Willow (Jeff Hardy) e Kurt Angle contro EC3 e Rockstar Spud (TNA Sacrifice 2014)",
+          "url": "https://www.dailymotion.com/video/x7tobrs",
+          "platform": "dailymotion",
+          "videoId": "x7tobrs",
+          "origin": "Dailymotion pesquisa",
+          "duration": 756,
+          "scope": "unknown"
+        },
+        {
+          "title": "TONIGHT: GENESIS on SpikeTV at 9/8c LIVE from Huntsville, Alabama",
+          "url": "https://www.dailymotion.com/video/x5uokt6",
+          "platform": "dailymotion",
+          "videoId": "x5uokt6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 20,
+          "scope": "unknown"
+        },
+        {
+          "title": "Ja Rule crazy freestyle over Ruff Ryders! Throwback 2000 - Westwood",
+          "url": "https://www.dailymotion.com/video/x6krrur",
+          "platform": "dailymotion",
+          "videoId": "x6krrur",
+          "origin": "Dailymotion pesquisa",
+          "duration": 164,
+          "scope": "unknown"
+        },
+        {
+          "title": "MJF entrance with EC3 TNA theme",
+          "url": "https://www.dailymotion.com/video/x8x9w18",
+          "platform": "dailymotion",
+          "videoId": "x8x9w18",
+          "origin": "Dailymotion pesquisa",
+          "duration": 87,
+          "scope": "unknown"
+        },
+        {
+          "title": "One Night Only: Turning Point Premiers this Friday on Pay-Per-View",
+          "url": "https://www.dailymotion.com/video/x5uiehq",
+          "platform": "dailymotion",
+          "videoId": "x5uiehq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 30,
+          "scope": "unknown"
+        }
+      ]
     }
   },
   "dailySearchCursor": {
@@ -78530,162 +78696,10 @@
     "tna|2017": 5,
     "tna|2018": 5,
     "tna|2019": 5,
-    "tna|2021": 0
+    "tna|2021": 0,
+    "tna|2022": 0
   },
   "individualCandidates": [
-    {
-      "title": "Kazuchika Okada vs AJ Styles (NJPW King Of Pro-Wrestling 2015)",
-      "url": "https://www.dailymotion.com/video/xb8kqc2",
-      "platform": "dailymotion",
-      "videoId": "xb8kqc2",
-      "origin": "Dailymotion pesquisa",
-      "duration": 3012,
-      "scope": "match"
-    },
-    {
-      "title": "Prince Devitt vs Hiroshi Tanahashi: NJPW Destruction (9/29/2013)",
-      "url": "https://www.dailymotion.com/video/x9hyxws",
-      "platform": "dailymotion",
-      "videoId": "x9hyxws",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1193,
-      "scope": "match"
-    },
-    {
-      "title": "Prince Devitt vs. Hiroshi Tanahashi – NJPW Destruction (9/29/2013)",
-      "url": "https://www.dailymotion.com/video/x9w5c8c",
-      "platform": "dailymotion",
-      "videoId": "x9w5c8c",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1193,
-      "scope": "match"
-    },
-    {
-      "title": "Concert 2013-09-29",
-      "url": "https://www.dailymotion.com/video/x19h9b2",
-      "platform": "dailymotion",
-      "videoId": "x19h9b2",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1311,
-      "scope": "unknown"
-    },
-    {
-      "title": "SHBA   29 09 2013",
-      "url": "https://www.dailymotion.com/video/x32jh9d",
-      "platform": "dailymotion",
-      "videoId": "x32jh9d",
-      "origin": "Dailymotion pesquisa",
-      "duration": 70,
-      "scope": "unknown"
-    },
-    {
-      "title": "2013-09-29 VAFCP - Pleslin",
-      "url": "https://www.dailymotion.com/video/x15cacc",
-      "platform": "dailymotion",
-      "videoId": "x15cacc",
-      "origin": "Dailymotion pesquisa",
-      "duration": 158,
-      "scope": "unknown"
-    },
-    {
-      "title": "NJPW Survivor Theme 2013",
-      "url": "https://www.dailymotion.com/video/x1738mi",
-      "platform": "dailymotion",
-      "videoId": "x1738mi",
-      "origin": "Dailymotion pesquisa",
-      "duration": 204,
-      "scope": "unknown"
-    },
-    {
-      "title": "L'EQUIPE DU DIMANCHE 29/09/2013",
-      "url": "https://www.dailymotion.com/video/x15cydv",
-      "platform": "dailymotion",
-      "videoId": "x15cydv",
-      "origin": "Dailymotion pesquisa",
-      "duration": 3002,
-      "scope": "unknown"
-    },
-    {
-      "title": "Γεγονότα 20:30 29-09-2013",
-      "url": "https://www.dailymotion.com/video/x15dk24",
-      "platform": "dailymotion",
-      "videoId": "x15dk24",
-      "origin": "Dailymotion pesquisa",
-      "duration": 4726,
-      "scope": "unknown"
-    },
-    {
-      "title": "Prince Devitt vs. Hiroshi Tanahashi – NJPW Dominion (6/22/2013)",
-      "url": "https://www.dailymotion.com/video/x9w196g",
-      "platform": "dailymotion",
-      "videoId": "x9w196g",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1356,
-      "scope": "match"
-    },
-    {
-      "title": "Dragon Lee vs. Will Ospreay:  NJPW Dominion (6/9/2019)",
-      "url": "https://www.dailymotion.com/video/x9lykqe",
-      "platform": "dailymotion",
-      "videoId": "x9lykqe",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1689,
-      "scope": "match"
-    },
-    {
-      "title": "AP 90 - 22-06-2013",
-      "url": "https://www.dailymotion.com/video/x115bax",
-      "platform": "dailymotion",
-      "videoId": "x115bax",
-      "origin": "Dailymotion pesquisa",
-      "duration": 92,
-      "scope": "unknown"
-    },
-    {
-      "title": "Shinsuke Nakamura vs Katsuyori Shibata (NJPW Power Struggle 2014)",
-      "url": "https://www.dailymotion.com/video/xb9qgtq",
-      "platform": "dailymotion",
-      "videoId": "xb9qgtq",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2455,
-      "scope": "match"
-    },
-    {
-      "title": "Tomohiro Ishii vs Hirooki Goto (NJPW Power Struggle 2014)",
-      "url": "https://www.dailymotion.com/video/xba6cyi",
-      "platform": "dailymotion",
-      "videoId": "xba6cyi",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1436,
-      "scope": "match"
-    },
-    {
-      "title": "Tomohiro Ishii vs Yujiro Takahashi (NJPW King Of Pro-Wrestling 2014)",
-      "url": "https://www.dailymotion.com/video/xb8k4m2",
-      "platform": "dailymotion",
-      "videoId": "xb8k4m2",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1629,
-      "scope": "match"
-    },
-    {
-      "title": "Kazuchika Okada vs Tetsuya Naito (NJPW King Of Pro-Wrestling 2014)",
-      "url": "https://www.dailymotion.com/video/xb8k4m6",
-      "platform": "dailymotion",
-      "videoId": "xb8k4m6",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1515,
-      "scope": "match"
-    },
-    {
-      "title": "Sareee (c) vs. Syuri - IWGP Women’s Title Match: NJPW King Of Pro-Wrestling (10/13/2025)",
-      "url": "https://www.dailymotion.com/video/x9s2pc0",
-      "platform": "dailymotion",
-      "videoId": "x9s2pc0",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1275,
-      "scope": "match"
-    },
     {
       "title": "Oleg Boltin (c) vs. EVIL - NEVER Openweight Title Match: NJPW King Of Pro-Wrestling (10/13/2025)",
       "url": "https://www.dailymotion.com/video/x9s2pca",
@@ -96531,6 +96545,159 @@
       "videoId": "x89ycl9",
       "origin": "Dailymotion pesquisa",
       "duration": 621,
+      "scope": "unknown"
+    },
+    {
+      "title": "Mafia III Vito Scaletta - The Throwback",
+      "url": "https://www.dailymotion.com/video/x8afboc",
+      "platform": "dailymotion",
+      "videoId": "x8afboc",
+      "origin": "Dailymotion pesquisa",
+      "duration": 51,
+      "scope": "unknown"
+    },
+    {
+      "title": "Mafia III Vito Scaletta - The Throwback (PL)",
+      "url": "https://www.dailymotion.com/video/x8afbdf",
+      "platform": "dailymotion",
+      "videoId": "x8afbdf",
+      "origin": "Dailymotion pesquisa",
+      "duration": 51,
+      "scope": "unknown"
+    },
+    {
+      "title": "Ethan Carter III outside TNA Headquarters (11/11/15)",
+      "url": "https://www.dailymotion.com/video/x5ualcx",
+      "platform": "dailymotion",
+      "videoId": "x5ualcx",
+      "origin": "Dailymotion pesquisa",
+      "duration": 39,
+      "scope": "unknown"
+    },
+    {
+      "title": "Ethan Carter III (EC3) 1st TNA Custom Titantron- ''Trouble''",
+      "url": "https://www.dailymotion.com/video/x36cs3h",
+      "platform": "dailymotion",
+      "videoId": "x36cs3h",
+      "origin": "Dailymotion pesquisa",
+      "duration": 150,
+      "scope": "unknown"
+    },
+    {
+      "title": "2015.03.13- Rockstar Spud vs. Ethan Carter III- TNA Impact",
+      "url": "https://www.dailymotion.com/video/x2jodif",
+      "platform": "dailymotion",
+      "videoId": "x2jodif",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1256,
+      "scope": "match"
+    },
+    {
+      "title": "A1 Report - Rreze Dielli, \"Stervitje me djemve e ndeshjeve te lira, Throwdown III\"",
+      "url": "https://www.dailymotion.com/video/x32kev6",
+      "platform": "dailymotion",
+      "videoId": "x32kev6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 650,
+      "scope": "unknown"
+    },
+    {
+      "title": "Ethan Carter III vs Dewey Barnes, TNA Impact Wrestling 07.11.2013",
+      "url": "https://www.dailymotion.com/video/x2gpo77",
+      "platform": "dailymotion",
+      "videoId": "x2gpo77",
+      "origin": "Dailymotion pesquisa",
+      "duration": 327,
+      "scope": "match"
+    },
+    {
+      "title": "Bobby Lashley returns - TNA Lockdown 2014 (feat Ethan Carter III)",
+      "url": "https://www.dailymotion.com/video/x2dyr5o",
+      "platform": "dailymotion",
+      "videoId": "x2dyr5o",
+      "origin": "Dailymotion pesquisa",
+      "duration": 478,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA WORLD CHAMPIONSHIP MATCH - Ethan Carter III (#EC3) vs. \"The Big Daddy of Destruction\" J-Rocc",
+      "url": "https://www.dailymotion.com/video/x33foyb",
+      "platform": "dailymotion",
+      "videoId": "x33foyb",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1454,
+      "scope": "match"
+    },
+    {
+      "title": "TNA Slammiversary 6/12/16  part 4",
+      "url": "https://www.dailymotion.com/video/x4g8fvn",
+      "platform": "dailymotion",
+      "videoId": "x4g8fvn",
+      "origin": "Dailymotion pesquisa",
+      "duration": 3369,
+      "scope": "unknown"
+    },
+    {
+      "title": "Throwback Thursday at ShopTNA",
+      "url": "https://www.dailymotion.com/video/x5ulhek",
+      "platform": "dailymotion",
+      "videoId": "x5ulhek",
+      "origin": "Dailymotion pesquisa",
+      "duration": 138,
+      "scope": "unknown"
+    },
+    {
+      "title": "ETHAN CARTER III vs le speaker JEREMY BORASH",
+      "url": "https://www.dailymotion.com/video/x2nrge0",
+      "platform": "dailymotion",
+      "videoId": "x2nrge0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 548,
+      "scope": "match"
+    },
+    {
+      "title": "(ITA) Willow (Jeff Hardy) e Kurt Angle contro EC3 e Rockstar Spud (TNA Sacrifice 2014)",
+      "url": "https://www.dailymotion.com/video/x7tobrs",
+      "platform": "dailymotion",
+      "videoId": "x7tobrs",
+      "origin": "Dailymotion pesquisa",
+      "duration": 756,
+      "scope": "unknown"
+    },
+    {
+      "title": "TONIGHT: GENESIS on SpikeTV at 9/8c LIVE from Huntsville, Alabama",
+      "url": "https://www.dailymotion.com/video/x5uokt6",
+      "platform": "dailymotion",
+      "videoId": "x5uokt6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 20,
+      "scope": "unknown"
+    },
+    {
+      "title": "Ja Rule crazy freestyle over Ruff Ryders! Throwback 2000 - Westwood",
+      "url": "https://www.dailymotion.com/video/x6krrur",
+      "platform": "dailymotion",
+      "videoId": "x6krrur",
+      "origin": "Dailymotion pesquisa",
+      "duration": 164,
+      "scope": "unknown"
+    },
+    {
+      "title": "MJF entrance with EC3 TNA theme",
+      "url": "https://www.dailymotion.com/video/x8x9w18",
+      "platform": "dailymotion",
+      "videoId": "x8x9w18",
+      "origin": "Dailymotion pesquisa",
+      "duration": 87,
+      "scope": "unknown"
+    },
+    {
+      "title": "One Night Only: Turning Point Premiers this Friday on Pay-Per-View",
+      "url": "https://www.dailymotion.com/video/x5uiehq",
+      "platform": "dailymotion",
+      "videoId": "x5uiehq",
+      "origin": "Dailymotion pesquisa",
+      "duration": 30,
       "scope": "unknown"
     }
   ],
