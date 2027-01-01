@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T07:43:09.882379Z",
+  "generatedAt": "2027-01-01T17:29:35Z",
   "events": [
     {
       "id": "aew:2025-10-22:dynamite",
@@ -3590,24 +3590,24 @@
       "description": "Previsão semanal automática para data futura; não confirma que a emissora realizará o show nesta data. Confirme a programação oficial antes de vincular vídeo."
     },
     {
-      "id": "auto:wwe:2027-01-15:smackdown",
-      "company": "wwe",
-      "date": "2027-01-15",
-      "year": 2027,
-      "title": "Friday Night SmackDown",
-      "show": "SmackDown",
-      "status": "awaiting_video",
-      "provisional": true,
-      "sources": [],
-      "description": "Previsão semanal automática para data futura; não confirma que a emissora realizará o show nesta data. Confirme a programação oficial antes de vincular vídeo."
-    },
-    {
       "id": "auto:tna:2027-01-15:xplosion",
       "company": "tna",
       "date": "2027-01-15",
       "year": 2027,
       "title": "TNA Xplosion",
       "show": "Xplosion",
+      "status": "awaiting_video",
+      "provisional": true,
+      "sources": [],
+      "description": "Previsão semanal automática para data futura; não confirma que a emissora realizará o show nesta data. Confirme a programação oficial antes de vincular vídeo."
+    },
+    {
+      "id": "auto:wwe:2027-01-15:smackdown",
+      "company": "wwe",
+      "date": "2027-01-15",
+      "year": 2027,
+      "title": "Friday Night SmackDown",
+      "show": "SmackDown",
       "status": "awaiting_video",
       "provisional": true,
       "sources": [],
