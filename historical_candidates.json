@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-01T23:49:28.137741+00:00",
-  "cursor": 69,
+  "generatedAt": "2027-01-02T06:41:49.412761+00:00",
+  "cursor": 70,
   "done": [
     "lucha|2014",
     "lucha|2015",
@@ -70,14 +70,15 @@
     "tna|2018",
     "tna|2019",
     "tna|2021",
-    "tna|2022"
+    "tna|2022",
+    "tna|2023"
   ],
   "progress": {
-    "processed": 69,
+    "processed": 70,
     "total": 104,
     "lastGroup": [
       "tna",
-      "2022"
+      "2023"
     ]
   },
   "warnings": [],
@@ -5248,6 +5249,13 @@
       "title": "Throwback Throwdown III",
       "company": "tna",
       "candidates": []
+    },
+    {
+      "targetId": "wiki:tna:2023-10-27:turning-point",
+      "date": "2023-10-27",
+      "title": "Turning Point",
+      "company": "tna",
+      "candidates": []
     }
   ],
   "references": [],
@@ -5255,7 +5263,7 @@
     "njpw_fan": 18,
     "SenorLARIATO": 6,
     "lapida_ph": 5,
-    "braunnnie": 17
+    "braunnnie": 18
   },
   "dailyCache": {
     "njpw_fan": [
@@ -25442,10 +25450,460 @@
         "origin": "Dailymotion braunnnie",
         "duration": 1636,
         "scope": "match"
+      },
+      {
+        "title": "Tetsuya Naito vs Will Ospreay (NJPW G1 Climax 32 - Tag 19)",
+        "url": "https://www.dailymotion.com/video/xbh5nka",
+        "platform": "dailymotion",
+        "videoId": "xbh5nka",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2884,
+        "scope": "match"
+      },
+      {
+        "title": "Tetsuya Naito vs Zack Sabre Jr. (NJPW G1 Climax 2021 - Tag 1)",
+        "url": "https://www.dailymotion.com/video/xbh5lei",
+        "platform": "dailymotion",
+        "videoId": "xbh5lei",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2250,
+        "scope": "match"
+      },
+      {
+        "title": "Tomohiro Ishii vs Shingo Takagi (NJPW G1 Climax 2021 - Tag 1)",
+        "url": "https://www.dailymotion.com/video/xbh5jg6",
+        "platform": "dailymotion",
+        "videoId": "xbh5jg6",
+        "origin": "Dailymotion braunnnie",
+        "duration": 3308,
+        "scope": "match"
+      },
+      {
+        "title": "Hiroshi Tanahashi vs Kazuchika Okada (NJPW G1 Climax 2021 - Tag 2)",
+        "url": "https://www.dailymotion.com/video/xbh5gyq",
+        "platform": "dailymotion",
+        "videoId": "xbh5gyq",
+        "origin": "Dailymotion braunnnie",
+        "duration": 3155,
+        "scope": "match"
+      },
+      {
+        "title": "Kota Ibushi vs Tomohiro Ishii (NJPW G1 Climax 2021 - Tag 3)",
+        "url": "https://www.dailymotion.com/video/xbh5g7u",
+        "platform": "dailymotion",
+        "videoId": "xbh5g7u",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1541,
+        "scope": "match"
+      },
+      {
+        "title": "Shingo Takagi vs Zack Sabre Jr. (NJPW G1 Climax 2021 - Tag 3)",
+        "url": "https://www.dailymotion.com/video/xbgts7q",
+        "platform": "dailymotion",
+        "videoId": "xbgts7q",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2658,
+        "scope": "match"
+      },
+      {
+        "title": "Yuji Nagata vs Shingo Takagi (NJPW G1 Climax 2021 - Tag 5)",
+        "url": "https://www.dailymotion.com/video/xbgtr6i",
+        "platform": "dailymotion",
+        "videoId": "xbgtr6i",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1531,
+        "scope": "match"
+      },
+      {
+        "title": "Tomohiro Ishii vs KENTA (NJPW G1 Climax 2021 - Tag 5)",
+        "url": "https://www.dailymotion.com/video/xbgtppe",
+        "platform": "dailymotion",
+        "videoId": "xbgtppe",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1752,
+        "scope": "match"
+      },
+      {
+        "title": "Kota Ibushi vs Zack Sabre Jr. (NJPW G1 Climax 2021 - Tag 5)",
+        "url": "https://www.dailymotion.com/video/xbgtowy",
+        "platform": "dailymotion",
+        "videoId": "xbgtowy",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2449,
+        "scope": "match"
+      },
+      {
+        "title": "Shingo Takagi vs KENTA (NJPW G1 Climax 2021 - Tag 7)",
+        "url": "https://www.dailymotion.com/video/xbgtnsi",
+        "platform": "dailymotion",
+        "videoId": "xbgtnsi",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2349,
+        "scope": "match"
+      },
+      {
+        "title": "Tomohiro Ishii vs Zack Sabre Jr. (NJPW G1 Climax 2021 - Tag 9)",
+        "url": "https://www.dailymotion.com/video/xbgtmu2",
+        "platform": "dailymotion",
+        "videoId": "xbgtmu2",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1560,
+        "scope": "match"
+      },
+      {
+        "title": "Kota Ibushi vs Shingo Takagi (NJPW G1 Climax 2021 - Tag 9)",
+        "url": "https://www.dailymotion.com/video/xbgtm2u",
+        "platform": "dailymotion",
+        "videoId": "xbgtm2u",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2421,
+        "scope": "match"
+      },
+      {
+        "title": "Taichi vs Jeff Cobb (NJPW G1 Climax 2021 - Tag 10)",
+        "url": "https://www.dailymotion.com/video/xbgjk6m",
+        "platform": "dailymotion",
+        "videoId": "xbgjk6m",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1382,
+        "scope": "match"
+      },
+      {
+        "title": "Kazuchika Okada vs SANADA (NJPW G1 Climax 2021 - Tag 10)",
+        "url": "https://www.dailymotion.com/video/xbgiyea",
+        "platform": "dailymotion",
+        "videoId": "xbgiyea",
+        "origin": "Dailymotion braunnnie",
+        "duration": 3019,
+        "scope": "match"
+      },
+      {
+        "title": "Kazuchika Okada vs Taichi (NJPW G1 Climax 2021 - Tag 12)",
+        "url": "https://www.dailymotion.com/video/xbgiw76",
+        "platform": "dailymotion",
+        "videoId": "xbgiw76",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2689,
+        "scope": "match"
+      },
+      {
+        "title": "Tomohiro Ishii vs. Hiromu Takahashi (NJPW G1 Climax 2021 - Tag 13)",
+        "url": "https://www.dailymotion.com/video/xbgivgi",
+        "platform": "dailymotion",
+        "videoId": "xbgivgi",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1519,
+        "scope": "match"
+      },
+      {
+        "title": "Zack Sabre Jr. vs KENTA (NJPW G1 Climax 2021 - Tag 13)",
+        "url": "https://www.dailymotion.com/video/xbgitam",
+        "platform": "dailymotion",
+        "videoId": "xbgitam",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1736,
+        "scope": "match"
+      },
+      {
+        "title": "Kazuchika Okada vs Jeff Cobb (NJPW G1 Climax 2021 - Tag 18)",
+        "url": "https://www.dailymotion.com/video/xbg5kfu",
+        "platform": "dailymotion",
+        "videoId": "xbg5kfu",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2547,
+        "scope": "match"
+      },
+      {
+        "title": "Katsuyori Shibata vs Zack Sabre Jr. (NJPW G1 Climax 2021 - Tag 19)",
+        "url": "https://www.dailymotion.com/video/xbg5hee",
+        "platform": "dailymotion",
+        "videoId": "xbg5hee",
+        "origin": "Dailymotion braunnnie",
+        "duration": 649,
+        "scope": "match"
+      },
+      {
+        "title": "Kota Ibushi vs Kazuchika Okada (NJPW G1 Climax 2021 - Tag 19)",
+        "url": "https://www.dailymotion.com/video/xbg5g12",
+        "platform": "dailymotion",
+        "videoId": "xbg5g12",
+        "origin": "Dailymotion braunnnie",
+        "duration": 4123,
+        "scope": "match"
+      },
+      {
+        "title": "Tomohiro Ishii vs Minoru Suzuki (NJPW G1 Climax 2020 - Tag 1)",
+        "url": "https://www.dailymotion.com/video/xbg5bie",
+        "platform": "dailymotion",
+        "videoId": "xbg5bie",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1183,
+        "scope": "match"
+      },
+      {
+        "title": "Kazuchika Okada vs Kota Ibushi (NJPW G1 Climax 2020 - Tag 1)",
+        "url": "https://www.dailymotion.com/video/xbg5ab2",
+        "platform": "dailymotion",
+        "videoId": "xbg5ab2",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2390,
+        "scope": "match"
+      },
+      {
+        "title": "Hiroshi Tanahashi vs Tetsuya Naito (NJPW G1 Climax 2020 - Tag 2)",
+        "url": "https://www.dailymotion.com/video/xbg5902",
+        "platform": "dailymotion",
+        "videoId": "xbg5902",
+        "origin": "Dailymotion braunnnie",
+        "duration": 3076,
+        "scope": "match"
+      },
+      {
+        "title": "Tomohiro Ishii vs Will Ospreay (NJPW G1 Climax 2020 - Tag 3)",
+        "url": "https://www.dailymotion.com/video/xbg580u",
+        "platform": "dailymotion",
+        "videoId": "xbg580u",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1488,
+        "scope": "match"
+      },
+      {
+        "title": "Kota Ibushi vs Jay White (NJPW G1 Climax 2020 - Tag 3)",
+        "url": "https://www.dailymotion.com/video/xbftdb2",
+        "platform": "dailymotion",
+        "videoId": "xbftdb2",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2476,
+        "scope": "match"
+      },
+      {
+        "title": "Kota Ibushi vs Tomohiro Ishii (NJPW G1 Climax 2020 - Tag 5)",
+        "url": "https://www.dailymotion.com/video/xbftbfi",
+        "platform": "dailymotion",
+        "videoId": "xbftbfi",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1518,
+        "scope": "match"
+      },
+      {
+        "title": "Will Ospreay vs Shingo Takagi (NJPW G1 Climax 2020 - Tag 5)",
+        "url": "https://www.dailymotion.com/video/xbfta8q",
+        "platform": "dailymotion",
+        "videoId": "xbfta8q",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1773,
+        "scope": "match"
+      },
+      {
+        "title": "Will Ospreay vs Jay White (NJPW G1 Climax 2020 - Tag 7)",
+        "url": "https://www.dailymotion.com/video/xbft92u",
+        "platform": "dailymotion",
+        "videoId": "xbft92u",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1557,
+        "scope": "match"
+      },
+      {
+        "title": "Tomohiro Ishii vs Shingo Takagi (NJPW G1 Climax 2020 - Tag 7)",
+        "url": "https://www.dailymotion.com/video/xbft78e",
+        "platform": "dailymotion",
+        "videoId": "xbft78e",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2211,
+        "scope": "match"
+      },
+      {
+        "title": "Tomohiro Ishii vs Taichi (NJPW G1 Climax 2020 - Tag 9)",
+        "url": "https://www.dailymotion.com/video/xbfdvl2",
+        "platform": "dailymotion",
+        "videoId": "xbfdvl2",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1652,
+        "scope": "match"
+      },
+      {
+        "title": "Kota Ibushi vs Will Ospreay (NJPW G1 Climax 2020 - Tag 9)",
+        "url": "https://www.dailymotion.com/video/xbfdtgy",
+        "platform": "dailymotion",
+        "videoId": "xbfdtgy",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1918,
+        "scope": "match"
+      },
+      {
+        "title": "Will Ospreay vs Minoru Suzuki (NJPW G1 Climax 2020 - Tag 11)",
+        "url": "https://www.dailymotion.com/video/xbfdsge",
+        "platform": "dailymotion",
+        "videoId": "xbfdsge",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1275,
+        "scope": "match"
+      },
+      {
+        "title": "Kota Ibushi vs Shingo Takagi (NJPW G1 Climax 2020 - Tag 11)",
+        "url": "https://www.dailymotion.com/video/xbfdoo6",
+        "platform": "dailymotion",
+        "videoId": "xbfdoo6",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2292,
+        "scope": "match"
+      },
+      {
+        "title": "Will Ospreay vs Taichi (NJPW G1 Climax 2020 - Tag 13)",
+        "url": "https://www.dailymotion.com/video/xbfdngq",
+        "platform": "dailymotion",
+        "videoId": "xbfdngq",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1498,
+        "scope": "match"
+      },
+      {
+        "title": "Kazuchika Okada vs Shingo Takagi (New Japan Pro Wrestling NJPW G1 Climax 2020 - Tag 13)",
+        "url": "https://www.dailymotion.com/video/xbfdmfq",
+        "platform": "dailymotion",
+        "videoId": "xbfdmfq",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2728,
+        "scope": "match"
+      },
+      {
+        "title": "Kazuchika Okada vs Tomohiro Ishii (NJPW G1 Climax 2020 - Tag 15)",
+        "url": "https://www.dailymotion.com/video/xbfdjgy",
+        "platform": "dailymotion",
+        "videoId": "xbfdjgy",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2784,
+        "scope": "match"
+      },
+      {
+        "title": "Hiroshi Tanahashi vs SANADA (NJPW G1 Climax 2020 - Tag 16)",
+        "url": "https://www.dailymotion.com/video/xbf4rzu",
+        "platform": "dailymotion",
+        "videoId": "xbf4rzu",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2679,
+        "scope": "match"
+      },
+      {
+        "title": "Kazuchika Okada vs Will Ospreay (NJPW G1 Climax 2020 - Tag 17)",
+        "url": "https://www.dailymotion.com/video/xbf4qze",
+        "platform": "dailymotion",
+        "videoId": "xbf4qze",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1475,
+        "scope": "match"
+      },
+      {
+        "title": "Kota Ibushi vs Taichi (NJPW G1 Climax 2020 - Tag 17)",
+        "url": "https://www.dailymotion.com/video/xbf4ljy",
+        "platform": "dailymotion",
+        "videoId": "xbf4ljy",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1556,
+        "scope": "match"
+      },
+      {
+        "title": "Tomohiro Ishii vs Jay White (NJPW G1 Climax 2020 - Tag 17)",
+        "url": "https://www.dailymotion.com/video/xbf4jyy",
+        "platform": "dailymotion",
+        "videoId": "xbf4jyy",
+        "origin": "Dailymotion braunnnie",
+        "duration": 2694,
+        "scope": "match"
+      },
+      {
+        "title": "Kota Ibushi vs SANADA (NJPW G1 Climax 2020 - Tag 19)",
+        "url": "https://www.dailymotion.com/video/xbf4f1m",
+        "platform": "dailymotion",
+        "videoId": "xbf4f1m",
+        "origin": "Dailymotion braunnnie",
+        "duration": 4435,
+        "scope": "match"
+      },
+      {
+        "title": "Hiroyoshi Tenzan vs Genichiro Tenryu (NJPW Fighting Spirit 2004 - Tag 14)",
+        "url": "https://www.dailymotion.com/video/xbeoyom",
+        "platform": "dailymotion",
+        "videoId": "xbeoyom",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1237,
+        "scope": "match"
+      },
+      {
+        "title": "Yuji Nagata vs Osamu Nishimura (NJPW Fighting Spirit 2003 - Tag 3)",
+        "url": "https://www.dailymotion.com/video/xbeoxy6",
+        "platform": "dailymotion",
+        "videoId": "xbeoxy6",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1616,
+        "scope": "match"
+      },
+      {
+        "title": "Kensuke Sasaki vs Shinjiro Otani (NJPW Fighting Spirit 2001 - Tag 12)",
+        "url": "https://www.dailymotion.com/video/xbeoxbm",
+        "platform": "dailymotion",
+        "videoId": "xbeoxbm",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1170,
+        "scope": "match"
+      },
+      {
+        "title": "Jushin Thunder Liger vs Shinjiro Otani (NJPW Fighting Spirit 1998 - Tag 10)",
+        "url": "https://www.dailymotion.com/video/xbeou8y",
+        "platform": "dailymotion",
+        "videoId": "xbeou8y",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1683,
+        "scope": "match"
+      },
+      {
+        "title": "Jushin Thunder Liger vs Koji Kanemoto (NJPW Fighting Spirit 1998 - Tag 11)",
+        "url": "https://www.dailymotion.com/video/xbeotvm",
+        "platform": "dailymotion",
+        "videoId": "xbeotvm",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1564,
+        "scope": "match"
+      },
+      {
+        "title": "Shinya Hashimoto vs Kazuo Yamazaki (NJPW Fighting Spirit 1997 - Tag 16)",
+        "url": "https://www.dailymotion.com/video/xbeoq4a",
+        "platform": "dailymotion",
+        "videoId": "xbeoq4a",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1332,
+        "scope": "match"
+      },
+      {
+        "title": "Koji Kanemoto vs Taka Michinoku (NJPW Fighting Spirit 1997 - Tag 11)",
+        "url": "https://www.dailymotion.com/video/xbeopx2",
+        "platform": "dailymotion",
+        "videoId": "xbeopx2",
+        "origin": "Dailymotion braunnnie",
+        "duration": 949,
+        "scope": "match"
+      },
+      {
+        "title": "Jushin Thunder Liger vs Shinjiro Otani (NJPW Fighting Spirit 1997 - Tag 11)",
+        "url": "https://www.dailymotion.com/video/xbeopjq",
+        "platform": "dailymotion",
+        "videoId": "xbeopjq",
+        "origin": "Dailymotion braunnnie",
+        "duration": 1877,
+        "scope": "match"
+      },
+      {
+        "title": "Shinya Hashimoto＆Junji Hirata vs Yoji Anjo＆Yoshihiro Takayama (NJPW Fighting Spirit 1996 - Tag 18)",
+        "url": "https://www.dailymotion.com/video/xbdywiq",
+        "platform": "dailymotion",
+        "videoId": "xbdywiq",
+        "origin": "Dailymotion braunnnie",
+        "duration": 844,
+        "scope": "match"
       }
     ]
   },
-  "profileCursor": 68,
+  "profileCursor": 69,
   "nvCache": {},
   "nvCursor": 0,
   "nvPauseUntil": 0.0,
@@ -78628,6 +79086,191 @@
           "scope": "unknown"
         }
       ]
+    },
+    "TNA Turning Point 2023-10-27": {
+      "at": 1798872107.526823,
+      "items": [
+        {
+          "title": "TNA TURNING POINT LIVE",
+          "url": "https://www.dailymotion.com/video/x3fx9a",
+          "platform": "dailymotion",
+          "videoId": "x3fx9a",
+          "origin": "Dailymotion pesquisa",
+          "duration": 5,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA TURNING POINT 2010 PT10",
+          "url": "https://www.dailymotion.com/video/xfk8yc",
+          "platform": "dailymotion",
+          "videoId": "xfk8yc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1038,
+          "scope": "unknown"
+        },
+        {
+          "title": "Tna Turning Point 2008 Opening",
+          "url": "https://www.dailymotion.com/video/x7dqhf",
+          "platform": "dailymotion",
+          "videoId": "x7dqhf",
+          "origin": "Dailymotion pesquisa",
+          "duration": 155,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Wrestling Presents Turning Point",
+          "url": "https://www.dailymotion.com/video/x9s696c",
+          "platform": "dailymotion",
+          "videoId": "x9s696c",
+          "origin": "Dailymotion pesquisa",
+          "duration": 28,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA TURNING POINT 2010 PT4",
+          "url": "https://www.dailymotion.com/video/xfk8h6",
+          "platform": "dailymotion",
+          "videoId": "xfk8h6",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1044,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA TURNING POINT 2010 PT9",
+          "url": "https://www.dailymotion.com/video/xfk8ya",
+          "platform": "dailymotion",
+          "videoId": "xfk8ya",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1044,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA TURNING POINT 2010 PT1",
+          "url": "https://www.dailymotion.com/video/xfk88r",
+          "platform": "dailymotion",
+          "videoId": "xfk88r",
+          "origin": "Dailymotion pesquisa",
+          "duration": 1044,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Turning Point 2008 Part 1",
+          "url": "https://www.dailymotion.com/video/x7daf2",
+          "platform": "dailymotion",
+          "videoId": "x7daf2",
+          "origin": "Dailymotion pesquisa",
+          "duration": 436,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA: Turning Point Video En Espanol",
+          "url": "https://www.dailymotion.com/video/x5vnbqc",
+          "platform": "dailymotion",
+          "videoId": "x5vnbqc",
+          "origin": "Dailymotion pesquisa",
+          "duration": 31,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Turning Point 2008 Part 19",
+          "url": "https://www.dailymotion.com/video/x7espb",
+          "platform": "dailymotion",
+          "videoId": "x7espb",
+          "origin": "Dailymotion pesquisa",
+          "duration": 434,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Turning Point 2008 Part 2",
+          "url": "https://www.dailymotion.com/video/x7dn0v",
+          "platform": "dailymotion",
+          "videoId": "x7dn0v",
+          "origin": "Dailymotion pesquisa",
+          "duration": 439,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Turning Point 2008 Part 4",
+          "url": "https://www.dailymotion.com/video/x7dnbi",
+          "platform": "dailymotion",
+          "videoId": "x7dnbi",
+          "origin": "Dailymotion pesquisa",
+          "duration": 439,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Turning Point 2008 Part 7",
+          "url": "https://www.dailymotion.com/video/x7dnow",
+          "platform": "dailymotion",
+          "videoId": "x7dnow",
+          "origin": "Dailymotion pesquisa",
+          "duration": 435,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Turning Point 2008 Part 5",
+          "url": "https://www.dailymotion.com/video/x7dnho",
+          "platform": "dailymotion",
+          "videoId": "x7dnho",
+          "origin": "Dailymotion pesquisa",
+          "duration": 434,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Turning Point 2008 Part 22",
+          "url": "https://www.dailymotion.com/video/x7f4kp",
+          "platform": "dailymotion",
+          "videoId": "x7f4kp",
+          "origin": "Dailymotion pesquisa",
+          "duration": 645,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA: Turning Point 2004 Opening Video",
+          "url": "https://www.dailymotion.com/video/x5up9fq",
+          "platform": "dailymotion",
+          "videoId": "x5up9fq",
+          "origin": "Dailymotion pesquisa",
+          "duration": 166,
+          "scope": "unknown"
+        },
+        {
+          "title": "Catch TNA - Special Turning Point sur MCS",
+          "url": "https://www.dailymotion.com/video/x2nrg91",
+          "platform": "dailymotion",
+          "videoId": "x2nrg91",
+          "origin": "Dailymotion pesquisa",
+          "duration": 26,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Turning Point 2012 Watch Live Online!",
+          "url": "https://www.dailymotion.com/video/xv0eiw",
+          "platform": "dailymotion",
+          "videoId": "xv0eiw",
+          "origin": "Dailymotion pesquisa",
+          "duration": 35,
+          "scope": "unknown"
+        },
+        {
+          "title": "watch TNA Wrestling Turning Point 2010 live online",
+          "url": "https://www.dailymotion.com/video/xfkkbx",
+          "platform": "dailymotion",
+          "videoId": "xfkkbx",
+          "origin": "Dailymotion pesquisa",
+          "duration": 11,
+          "scope": "unknown"
+        },
+        {
+          "title": "TNA Impact Wrestling: Turning Point - 2016.08.25 - Part 02",
+          "url": "https://www.dailymotion.com/video/x4qekcg",
+          "platform": "dailymotion",
+          "videoId": "x4qekcg",
+          "origin": "Dailymotion pesquisa",
+          "duration": 2491,
+          "scope": "unknown"
+        }
+      ]
     }
   },
   "dailySearchCursor": {
@@ -78697,9 +79340,46 @@
     "tna|2018": 5,
     "tna|2019": 5,
     "tna|2021": 0,
-    "tna|2022": 0
+    "tna|2022": 0,
+    "tna|2023": 0
   },
   "individualCandidates": [
+    {
+      "title": "Tomohiro Ishii vs Hirooki Goto (NJPW Power Struggle 2014)",
+      "url": "https://www.dailymotion.com/video/xba6cyi",
+      "platform": "dailymotion",
+      "videoId": "xba6cyi",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1436,
+      "scope": "match"
+    },
+    {
+      "title": "Tomohiro Ishii vs Yujiro Takahashi (NJPW King Of Pro-Wrestling 2014)",
+      "url": "https://www.dailymotion.com/video/xb8k4m2",
+      "platform": "dailymotion",
+      "videoId": "xb8k4m2",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1629,
+      "scope": "match"
+    },
+    {
+      "title": "Kazuchika Okada vs Tetsuya Naito (NJPW King Of Pro-Wrestling 2014)",
+      "url": "https://www.dailymotion.com/video/xb8k4m6",
+      "platform": "dailymotion",
+      "videoId": "xb8k4m6",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1515,
+      "scope": "match"
+    },
+    {
+      "title": "Sareee (c) vs. Syuri - IWGP Women’s Title Match: NJPW King Of Pro-Wrestling (10/13/2025)",
+      "url": "https://www.dailymotion.com/video/x9s2pc0",
+      "platform": "dailymotion",
+      "videoId": "x9s2pc0",
+      "origin": "Dailymotion pesquisa",
+      "duration": 1275,
+      "scope": "match"
+    },
     {
       "title": "Oleg Boltin (c) vs. EVIL - NEVER Openweight Title Match: NJPW King Of Pro-Wrestling (10/13/2025)",
       "url": "https://www.dailymotion.com/video/x9s2pca",
@@ -79871,48 +80551,12 @@
       "scope": "unknown"
     },
     {
-      "title": "Kazuchika Okada vs Taichi (NJPW G1 Climax 2021 - Tag 12)",
-      "url": "https://www.dailymotion.com/video/xbgiw76",
-      "platform": "dailymotion",
-      "videoId": "xbgiw76",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2689,
-      "scope": "match"
-    },
-    {
       "title": "Kazuchika Okada vs. Taichi (NJPW G1 Climax 33 - Tag 5)",
       "url": "https://www.dailymotion.com/video/xb2svby",
       "platform": "dailymotion",
       "videoId": "xb2svby",
       "origin": "Dailymotion pesquisa",
       "duration": 1460,
-      "scope": "match"
-    },
-    {
-      "title": "Kazuchika Okada vs Tomohiro Ishii (NJPW G1 Climax 2020 - Tag 15)",
-      "url": "https://www.dailymotion.com/video/xbfdjgy",
-      "platform": "dailymotion",
-      "videoId": "xbfdjgy",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2784,
-      "scope": "match"
-    },
-    {
-      "title": "Kazuchika Okada vs Will Ospreay (NJPW G1 Climax 2020 - Tag 17)",
-      "url": "https://www.dailymotion.com/video/xbf4qze",
-      "platform": "dailymotion",
-      "videoId": "xbf4qze",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1475,
-      "scope": "match"
-    },
-    {
-      "title": "Kazuchika Okada vs Kota Ibushi (NJPW G1 Climax 2020 - Tag 1)",
-      "url": "https://www.dailymotion.com/video/xbg5ab2",
-      "platform": "dailymotion",
-      "videoId": "xbg5ab2",
-      "origin": "Dailymotion pesquisa",
-      "duration": 2390,
       "scope": "match"
     },
     {
@@ -80483,15 +81127,6 @@
       "scope": "match"
     },
     {
-      "title": "Hiroyoshi Tenzan vs Genichiro Tenryu (NJPW Fighting Spirit 2004 - Tag 14)",
-      "url": "https://www.dailymotion.com/video/xbeoyom",
-      "platform": "dailymotion",
-      "videoId": "xbeoyom",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1237,
-      "scope": "match"
-    },
-    {
       "title": "النشرة الرياضية 25-09-2022",
       "url": "https://www.dailymotion.com/video/x8dyz9m",
       "platform": "dailymotion",
@@ -80508,15 +81143,6 @@
       "origin": "Dailymotion pesquisa",
       "duration": 172,
       "scope": "unknown"
-    },
-    {
-      "title": "Yuji Nagata vs Osamu Nishimura (NJPW Fighting Spirit 2003 - Tag 3)",
-      "url": "https://www.dailymotion.com/video/xbeoxy6",
-      "platform": "dailymotion",
-      "videoId": "xbeoxy6",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1616,
-      "scope": "match"
     },
     {
       "title": "Soirée one Spirit Seq 09",
@@ -80778,15 +81404,6 @@
       "origin": "Dailymotion pesquisa",
       "duration": 254,
       "scope": "unknown"
-    },
-    {
-      "title": "Jushin Thunder Liger vs Shinjiro Otani (NJPW Fighting Spirit 1998 - Tag 10)",
-      "url": "https://www.dailymotion.com/video/xbeou8y",
-      "platform": "dailymotion",
-      "videoId": "xbeou8y",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1683,
-      "scope": "match"
     },
     {
       "title": "Fan Cai vs Kota Kaneko (28-10-2023) Full Fight",
@@ -81381,24 +81998,6 @@
       "origin": "Dailymotion pesquisa",
       "duration": 257,
       "scope": "unknown"
-    },
-    {
-      "title": "Jushin Thunder Liger vs Koji Kanemoto (NJPW Fighting Spirit 1998 - Tag 11)",
-      "url": "https://www.dailymotion.com/video/xbeotvm",
-      "platform": "dailymotion",
-      "videoId": "xbeotvm",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1564,
-      "scope": "match"
-    },
-    {
-      "title": "Jushin Thunder Liger vs Shinjiro Otani (NJPW Fighting Spirit 1997 - Tag 11)",
-      "url": "https://www.dailymotion.com/video/xbeopjq",
-      "platform": "dailymotion",
-      "videoId": "xbeopjq",
-      "origin": "Dailymotion pesquisa",
-      "duration": 1877,
-      "scope": "match"
     },
     {
       "title": "Troy Isley vs Tyler Howard (08-11-2024) Full Fight",
@@ -96698,6 +97297,51 @@
       "videoId": "x5uiehq",
       "origin": "Dailymotion pesquisa",
       "duration": 30,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Turning Point 2008 Part 2",
+      "url": "https://www.dailymotion.com/video/x7dn0v",
+      "platform": "dailymotion",
+      "videoId": "x7dn0v",
+      "origin": "Dailymotion pesquisa",
+      "duration": 439,
+      "scope": "unknown"
+    },
+    {
+      "title": "Catch TNA - Special Turning Point sur MCS",
+      "url": "https://www.dailymotion.com/video/x2nrg91",
+      "platform": "dailymotion",
+      "videoId": "x2nrg91",
+      "origin": "Dailymotion pesquisa",
+      "duration": 26,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Turning Point 2012 Watch Live Online!",
+      "url": "https://www.dailymotion.com/video/xv0eiw",
+      "platform": "dailymotion",
+      "videoId": "xv0eiw",
+      "origin": "Dailymotion pesquisa",
+      "duration": 35,
+      "scope": "unknown"
+    },
+    {
+      "title": "watch TNA Wrestling Turning Point 2010 live online",
+      "url": "https://www.dailymotion.com/video/xfkkbx",
+      "platform": "dailymotion",
+      "videoId": "xfkkbx",
+      "origin": "Dailymotion pesquisa",
+      "duration": 11,
+      "scope": "unknown"
+    },
+    {
+      "title": "TNA Impact Wrestling: Turning Point - 2016.08.25 - Part 02",
+      "url": "https://www.dailymotion.com/video/x4qekcg",
+      "platform": "dailymotion",
+      "videoId": "x4qekcg",
+      "origin": "Dailymotion pesquisa",
+      "duration": 2491,
       "scope": "unknown"
     }
   ],
